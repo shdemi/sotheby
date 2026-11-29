@@ -18741,18 +18741,22 @@ span.planner-char-tile-img {
 
 .tracker-combo-menu {
   position: absolute;
-  top: calc(100% + 3px);
+  top: calc(100% + 4px);
   left: 0;
   right: 0;
   max-height: 210px;
   overflow-y: auto;
-  background: #141312;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 2px;
+  background: #1d1e24;
+  border: 1px solid #3c3e47;
+  border-radius: 6px;
+  padding: 4px;
+  gap: 2px;
   z-index: 60;
   display: none;
   flex-direction: column;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.75);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+  scrollbar-width: thin;
+  scrollbar-color: #3c3e47 transparent;
 }
 
 .tracker-combo-menu.is-open {
@@ -18764,24 +18768,20 @@ span.planner-char-tile-img {
   text-align: left;
   background: transparent;
   border: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
   padding: 6px 10px;
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #ECE5D9;
-  font-family: var(--serif-font);
+  color: #f0f0f3;
+  font-family: 'gg sans', 'Noto Sans', 'Segoe UI', Arial, sans-serif;
   font-size: 0.78rem;
   cursor: pointer;
 }
 
-.tracker-combo-item:last-child {
-  border-bottom: none;
-}
-
 .tracker-combo-item:hover {
-  background: rgba(208, 81, 38, 0.18);
-  color: #F5E1C3;
+  background: #363842;
+  color: #ffffff;
 }
 
 .tracker-combo-avatar {
@@ -18789,7 +18789,7 @@ span.planner-char-tile-img {
   height: 22px;
   border-radius: 2px;
   object-fit: cover;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(181, 181, 179, 0.28);
   flex-shrink: 0;
 }
 

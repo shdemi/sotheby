@@ -10,6 +10,8 @@
   const TRACKER_STORAGE_KEY = "r1999_pull_tracker_v1";
   const DUSHUO_RATEUP_KEY = "r1999_pull_tracker_dushuo_v1";
   const COMPACT_VIEW_KEY = "r1999_pull_tracker_compact_v1";
+  const CATEGORY_BANNERS_KEY = "r1999_pull_tracker_cat_banners_v1";
+  const HISTORY_RARITIES_KEY = "r1999_pull_tracker_rarities_v1";
   const TESSERACT_CDN = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
 
   const SPECIAL_ARCANISTS = [
@@ -56,11 +58,27 @@
   let pulls = [];
   let selectedPool = "all"; // "all" | "char" | "event" | "special" | "standard"
   let selectedBanner = null; // null or banner name string
-  let showCategoryBanners = false;
+  let categoryBannersOpen = (() => {
+    try {
+      const raw = JSON.parse(localStorage.getItem(CATEGORY_BANNERS_KEY) || "{}");
+      return raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+    } catch {
+      return {};
+    }
+  })();
   let showcaseCompact = localStorage.getItem(COMPACT_VIEW_KEY) === "1";
   let dushuoRateUp = localStorage.getItem(DUSHUO_RATEUP_KEY) || "";
   let historySearch = "";
-  let historyRarities = new Set([6]);
+  let historyRarities = (() => {
+    try {
+      const raw = localStorage.getItem(HISTORY_RARITIES_KEY);
+      if (raw == null) return new Set([6]);
+      const arr = JSON.parse(raw);
+      return Array.isArray(arr) ? new Set(arr.map(Number).filter((n) => n >= 2 && n <= 6)) : new Set([6]);
+    } catch {
+      return new Set([6]);
+    }
+  })();
   let historyPage = 1;
   const HISTORY_PAGE_SIZE = 10;
   let editingRowIndex = -1;
@@ -115,9 +133,22 @@
       if (!raw) return [];
       const parsed = JSON.parse(raw);
       if (!Array.isArray(parsed)) return [];
+      const seenNormalized = new Set();
       const normalized = parsed
         .filter((p) => p && p.arcanist && p.banner && !isNaN(Number(p.timestamp)))
-        .map((p) => ({ ...p, arcanist: normalizeArcanistName(p.arcanist) }));
+        .map((p) => ({
+          ...p,
+          arcanist: normalizeArcanistName(p.arcanist),
+          banner: normalizeBannerName(p.banner),
+          _wasMilestone: String(p.banner || "").trim().toLowerCase() === "abundance of the water: the first milestone",
+        }))
+        .filter((p) => {
+          const key = `${p.timestamp}|${p.arcanist}|${p.banner}`;
+          if (p._wasMilestone && seenNormalized.has(key)) return false;
+          seenNormalized.add(key);
+          return true;
+        })
+        .map(({ _wasMilestone, ...rest }) => rest);
       // Ensure oldest-first chronological order so 10-pulls with identical timestamps preserve exact order
       if (normalized.length > 1 && Number(normalized[0].timestamp) > Number(normalized[normalized.length - 1].timestamp)) {
         normalized.reverse();
@@ -141,6 +172,15 @@
     if (!clean) return "";
     const alias = ARCANIST_ALIASES[clean.toLowerCase()];
     return alias || clean;
+  }
+
+  function normalizeBannerName(name) {
+    const clean = String(name || "").trim();
+    if (!clean) return "";
+    if (clean.toLowerCase() === "abundance of the water: the first milestone") {
+      return "Abundance of the Water";
+    }
+    return clean;
   }
 
   function getArcanistRarity(name, fallbackRarity) {
@@ -854,7 +894,8 @@
     });
     const categoryBanners = [...bannerMap.values()].sort((a, b) => b.lastTs - a.lastTs);
     const showBannersToggleBtn = !selectedBanner && categoryBanners.length > 0;
-    const categoryBannersHtml = showBannersToggleBtn && showCategoryBanners
+    const isPoolBannersOpen = Boolean(categoryBannersOpen[selectedPool]);
+    const categoryBannersHtml = showBannersToggleBtn && isPoolBannersOpen
       ? `<div class="tracker-banner-pills">${categoryBanners
           .map(
             (b) => `
@@ -891,9 +932,8 @@
       .map((entries, idx) => {
         const cnt = entries.length;
         const hPct = cnt > 0 ? Math.max(6, Math.round((cnt / max6) * 100)) : 0;
-        const softCls = idx + 1 >= 60 ? "is-soft" : "";
         const pct = total6InDist > 0 ? ((cnt / total6InDist) * 100).toFixed(1) : "0.0";
-        return `<div class="tracker-dist-col" data-dist-rarity="6" data-dist-pity="${idx + 1}" data-dist-count="${cnt}" data-dist-pct="${pct}" data-dist-entries="${escapeHtml(entries.join("\n"))}"><div class="tracker-dist-bar is-r6 ${softCls}" style="height:${hPct}%"></div></div>`;
+        return `<div class="tracker-dist-col" data-dist-rarity="6" data-dist-pity="${idx + 1}" data-dist-count="${cnt}" data-dist-pct="${pct}" data-dist-entries="${escapeHtml(entries.join("\n"))}"><div class="tracker-dist-bar is-r6" style="height:${hPct}%"></div></div>`;
       })
       .join("");
 
@@ -950,7 +990,7 @@
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
             ${selectedBanner ? `<button type="button" class="btn btn-secondary btn-sm" id="tracker-back-pool">← Back</button>` : ""}
             <h3 class="tracker-detail-title">${escapeHtml(activeTitle)}</h3>
-            ${showBannersToggleBtn ? `<button type="button" class="btn btn-secondary btn-sm" id="tracker-banners-toggle">Banners (${categoryBanners.length}) ${showCategoryBanners ? "▴" : "▾"}</button>` : ""}
+            ${showBannersToggleBtn ? `<button type="button" class="btn btn-secondary btn-sm" id="tracker-banners-toggle">Banners (${categoryBanners.length}) ${isPoolBannersOpen ? "▴" : "▾"}</button>` : ""}
           </div>
           <span class="tracker-detail-subtitle">${escapeHtml(tr("tracker.dropHint", "Drop screenshots anywhere to scan"))}</span>
         </div>
@@ -1175,7 +1215,10 @@
     });
 
     document.getElementById("tracker-banners-toggle")?.addEventListener("click", () => {
-      showCategoryBanners = !showCategoryBanners;
+      categoryBannersOpen[selectedPool] = !categoryBannersOpen[selectedPool];
+      try {
+        localStorage.setItem(CATEGORY_BANNERS_KEY, JSON.stringify(categoryBannersOpen));
+      } catch {}
       renderTracker();
     });
 
@@ -1292,6 +1335,9 @@
         const r = Number(btn.dataset.historyRarity);
         if (historyRarities.has(r)) historyRarities.delete(r);
         else historyRarities.add(r);
+        try {
+          localStorage.setItem(HISTORY_RARITIES_KEY, JSON.stringify([...historyRarities]));
+        } catch {}
         historyPage = 1;
         renderTracker();
       });
@@ -1300,22 +1346,38 @@
     bindHistoryRowEvents();
   }
 
-  function addManualPull() {
+  async function addManualPull() {
+    await ensureMetadataLoaded();
     const modal = document.getElementById("tracker-add-modal");
     if (!modal) return;
-    const arcInput = document.getElementById("tracker-add-arcanist");
+    const arcSelect = document.getElementById("tracker-add-arcanist");
     const rarSelect = document.getElementById("tracker-add-rarity");
-    const banInput = document.getElementById("tracker-add-banner");
+    const banSelect = document.getElementById("tracker-add-banner");
     const dtInput = document.getElementById("tracker-add-date");
-    if (arcInput) arcInput.value = "";
+    if (arcSelect) {
+      const sortedArcs = [...allArcanistNames].sort((a, b) =>
+        getArcanistLabel(a).localeCompare(getArcanistLabel(b))
+      );
+      arcSelect.innerHTML = `<option value="">— Select Arcanist —</option>${sortedArcs
+        .map((n) => `<option value="${escapeHtml(n)}">${escapeHtml(getArcanistLabel(n))}</option>`)
+        .join("")}`;
+      arcSelect.value = "";
+    }
     if (rarSelect) rarSelect.value = "6";
-    if (banInput) banInput.value = selectedBanner || "Amongst the Lake";
+    if (banSelect) {
+      const defaultBan = selectedBanner || "Amongst the Lake";
+      const bans = allBannerNames.includes(defaultBan) ? allBannerNames : [defaultBan, ...allBannerNames];
+      banSelect.innerHTML = bans
+        .map((b) => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`)
+        .join("");
+      banSelect.value = defaultBan;
+    }
     if (dtInput) {
       const now = new Date();
       dtInput.value = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 19);
     }
     modal.style.display = "flex";
-    arcInput?.focus();
+    arcSelect?.focus();
   }
 
   function closeAddPullModal() {
@@ -1489,7 +1551,7 @@
       reader.onload = (ev) => {
         const img = new Image();
         img.onload = () => {
-          const scale = img.width > 1920 ? 1920 / img.width : img.width < 1100 ? 1.5 : 1;
+          const scale = img.width > 1920 ? 1920 / img.width : img.width < 1400 ? Math.min(2, 1800 / img.width) : 1;
           const w = Math.round(img.width * scale);
           const h = Math.round(img.height * scale);
           const canvas = document.createElement("canvas");
@@ -1577,6 +1639,128 @@
     return bestScore <= 0.45 ? best : null;
   }
 
+  function parseOcrWords(words, imgW, imgH, isCropped) {
+    if (!Array.isArray(words) || words.length === 0 || !imgW || !imgH) return [];
+
+    const cleanWords = words
+      .map((w) => {
+        const text = String(w.text || "").trim();
+        const b = w.bbox || {};
+        return {
+          text,
+          x0: b.x0 || 0,
+          y0: b.y0 || 0,
+          x1: b.x1 || 0,
+          y1: b.y1 || 0,
+          xc: ((b.x0 || 0) + (b.x1 || 0)) / 2,
+          yc: ((b.y0 || 0) + (b.y1 || 0)) / 2,
+          h: Math.max(1, (b.y1 || 0) - (b.y0 || 0)),
+        };
+      })
+      .filter((w) => w.text && !/^[|¦]+$/.test(w.text));
+
+    if (cleanWords.length === 0) return [];
+
+    // Group words in the right-hand Summon Time region into horizontal lines to find row anchors
+    const rightWords = cleanWords
+      .filter((w) => w.xc > imgW * (isCropped ? 0.62 : 0.68))
+      .sort((a, b) => a.yc - b.yc || a.x0 - b.x0);
+
+    const rowTol = Math.max(8, imgH * 0.022);
+    const rightLines = [];
+    for (const w of rightWords) {
+      const last = rightLines[rightLines.length - 1];
+      if (last && Math.abs(w.yc - last.yc) <= rowTol) {
+        last.words.push(w);
+        last.yc = last.words.reduce((s, x) => s + x.yc, 0) / last.words.length;
+      } else {
+        rightLines.push({ yc: w.yc, words: [w] });
+      }
+    }
+
+    const dateRe = /(\d{4}[-\s]?\d{2}[-\s]?\d{2}\s*\d{2}[:\s]?\d{2}[:\s]?\d{2})/;
+    const anchors = [];
+    for (const line of rightLines) {
+      line.words.sort((a, b) => a.x0 - b.x0);
+      const joined = line.words.map((w) => w.text).join(" ");
+      const m = joined.match(dateRe);
+      if (!m) continue;
+      const dateStr = m[1].replace(
+        /(\d{4})[-\s]?(\d{2})[-\s]?(\d{2})\s*(\d{2})[:\s]?(\d{2})[:\s]?(\d{2})/,
+        "$1-$2-$3 $4:$5:$6"
+      );
+      const ts = new Date(dateStr).getTime();
+      if (isNaN(ts)) continue;
+      anchors.push({
+        ts,
+        yc: line.yc,
+        xStart: line.words[0].x0,
+      });
+    }
+
+    if (anchors.length === 0) return [];
+    anchors.sort((a, b) => a.yc - b.yc);
+
+    // Row height & half-row window (handles 2-line wrapped banner names)
+    let rowStep = imgH * 0.09;
+    if (anchors.length >= 2) {
+      const diffs = [];
+      for (let i = 1; i < anchors.length; i++) {
+        const d = anchors[i].yc - anchors[i - 1].yc;
+        if (d > imgH * 0.03) diffs.push(d);
+      }
+      if (diffs.length > 0) {
+        diffs.sort((a, b) => a - b);
+        rowStep = diffs[Math.floor(diffs.length / 2)];
+      }
+    }
+    const halfRow = rowStep * 0.48;
+
+    // Column split X: prefer header "Name" / "Type" centers if found, otherwise proportional
+    const timeColX = Math.min(...anchors.map((a) => a.xStart)) - 8;
+    const headerMaxY = anchors[0].yc - halfRow * 0.5;
+    const headerWords = cleanWords.filter((w) => w.yc < headerMaxY);
+    const nameHdr = headerWords.find((w) => /^name$/i.test(w.text));
+    const typeHdr = headerWords.find((w) => /^type$/i.test(w.text));
+    const nameTypeSplitX = nameHdr && typeHdr
+      ? (nameHdr.xc + typeHdr.xc) / 2
+      : imgW * (isCropped ? 0.34 : 0.49);
+
+    const arcCandidates = allArcanistNames.map((n) => (n === "Зима" ? "3uma" : n));
+    const parsed = [];
+
+    for (const anc of anchors) {
+      const rowWords = cleanWords.filter(
+        (w) => Math.abs(w.yc - anc.yc) <= halfRow && w.x1 <= timeColX
+      );
+      const nameWords = rowWords
+        .filter((w) => w.xc < nameTypeSplitX)
+        .sort((a, b) => (Math.abs(a.yc - b.yc) > rowTol ? a.yc - b.yc : a.x0 - b.x0));
+      const banWords = rowWords
+        .filter((w) => w.xc >= nameTypeSplitX)
+        .sort((a, b) => (Math.abs(a.yc - b.yc) > rowTol ? a.yc - b.yc : a.x0 - b.x0));
+
+      const rawArc = nameWords.map((w) => w.text).join(" ").replace(/^\W+|\W+$/g, "").trim();
+      const rawBanner = banWords.map((w) => w.text).join(" ").trim();
+      if (!rawArc) continue;
+
+      let matchedArc = bestFuzzyMatch(rawArc, arcCandidates);
+      if (!matchedArc) continue;
+      if (matchedArc === "3uma") matchedArc = "Зима";
+
+      const matchedBanner = normalizeBannerName(bestFuzzyMatch(rawBanner, allBannerNames) || rawBanner || "Amongst the Lake");
+      parsed.push({
+        id: `ocr_${anc.ts}_${Math.random().toString(36).slice(2, 6)}`,
+        arcanist: matchedArc,
+        rarity: getArcanistRarity(matchedArc),
+        banner: matchedBanner,
+        timestamp: anc.ts,
+      });
+    }
+
+    return parsed;
+  }
+
   function parseOcrText(rawText) {
     const lines = String(rawText || "")
       .split("\n")
@@ -1623,7 +1807,7 @@
       if (!matchedArc) continue;
       if (matchedArc === "3uma") matchedArc = "Зима";
 
-      const matchedBanner = bestFuzzyMatch(rawBanner, allBannerNames) || rawBanner || "Amongst the Lake";
+      const matchedBanner = normalizeBannerName(bestFuzzyMatch(rawBanner, allBannerNames) || rawBanner || "Amongst the Lake");
       parsed.push({
         id: `ocr_${ts}_${Math.random().toString(36).slice(2, 6)}`,
         arcanist: matchedArc,
@@ -1707,7 +1891,27 @@
         if (fillEl) fillEl.style.width = `${Math.round(((i + 0.3) / fileList.length) * 100)}%`;
         const processedBlob = await preprocessCanvas(fileList[i], mode);
         const res = await worker.recognize(processedBlob);
-        const rows = parseOcrText(res?.data?.text || "");
+        const isCropped = mode === "auto";
+        let rows = [];
+        if (res?.data?.words?.length) {
+          const imgDim = await new Promise((resolveDim) => {
+            const tmp = new Image();
+            const u = URL.createObjectURL(processedBlob);
+            tmp.onload = () => {
+              URL.revokeObjectURL(u);
+              resolveDim({ w: tmp.width, h: tmp.height });
+            };
+            tmp.onerror = () => {
+              URL.revokeObjectURL(u);
+              resolveDim({ w: 0, h: 0 });
+            };
+            tmp.src = u;
+          });
+          rows = parseOcrWords(res.data.words, imgDim.w, imgDim.h, isCropped && imgDim.w > imgDim.h * 1.2);
+        }
+        if (rows.length === 0) {
+          rows = parseOcrText(res?.data?.text || "");
+        }
         newlyFound = newlyFound.concat(rows);
         if (fillEl) fillEl.style.width = `${Math.round(((i + 1) / fileList.length) * 100)}%`;
       }
@@ -1791,9 +1995,8 @@
     addModal?.addEventListener("click", (e) => {
       if (e.target === addModal) closeAddPullModal();
     });
-    const addArcInput = document.getElementById("tracker-add-arcanist");
-
-    addArcInput?.addEventListener("input", (e) => {
+    const addArcSelect = document.getElementById("tracker-add-arcanist");
+    addArcSelect?.addEventListener("change", (e) => {
       const norm = normalizeArcanistName(e.target.value);
       if (rarityMap[norm]) {
         const sel = document.getElementById("tracker-add-rarity");
