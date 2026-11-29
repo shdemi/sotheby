@@ -56,6 +56,7 @@
   let pulls = [];
   let selectedPool = "all"; // "all" | "char" | "event" | "special" | "standard"
   let selectedBanner = null; // null or banner name string
+  let showCategoryBanners = false;
   let showcaseCompact = localStorage.getItem(COMPACT_VIEW_KEY) === "1";
   let dushuoRateUp = localStorage.getItem(DUSHUO_RATEUP_KEY) || "";
   let historySearch = "";
@@ -540,7 +541,7 @@
     }
 
     contentEl.innerHTML = renderSplitLayout(data, anomalies);
-    bindSplitEvents();
+    bindSplitEvents(data, anomalies);
 
     const newDetail = contentEl.querySelector(".tracker-detail");
     const newRail = contentEl.querySelector(".tracker-rail");
@@ -586,10 +587,10 @@
   function renderSplitLayout(data, anomalies) {
     const pools = [
       { id: "all", label: tr("tracker.totalSummary", "All Pools") },
-      { id: "char", label: tr("tracker.cat.char", "Character (Rate-Up)") },
-      { id: "ripples", label: "Ripples on the Water" },
-      { id: "event", label: tr("tracker.cat.event", "Event / Limited") },
       { id: "special", label: tr("tracker.cat.special", "Special Banners") },
+      { id: "char", label: tr("tracker.cat.char", "Character (Rate-Up)") },
+      { id: "event", label: tr("tracker.cat.event", "Limited Banners") },
+      { id: "ripples", label: "Ripples on the Water" },
       { id: "standard", label: `${tr("tracker.cat.standard", "Standard")} & ${tr("tracker.cat.beginner", "Beginner")}` },
     ];
 
@@ -597,19 +598,9 @@
       .map((p) => {
         const s = data.poolSummaries[p.id];
         const active = selectedPool === p.id && !selectedBanner;
-        const noSharedPity = p.id === "all" || p.id === "event" || p.id === "special";
-        const pityRowHtml = noSharedPity
-          ? `
-            <div class="tracker-pool-pities">
-              <div class="tracker-pool-pity-item">
-                <span class="tracker-pool-pity-val is-six">${s.sixCount}</span>
-                <span class="tracker-pool-pity-lbl">6✦ Total</span>
-              </div>
-              <div class="tracker-pool-pity-item">
-                <span class="tracker-pool-pity-val is-five">${s.fiveCount}</span>
-                <span class="tracker-pool-pity-lbl">5✦ Total</span>
-              </div>
-            </div>`
+        const hidePityRow = p.id === "all" || p.id === "special";
+        const pityRowHtml = hidePityRow
+          ? ""
           : `
             <div class="tracker-pool-pities">
               <div class="tracker-pool-pity-item">
@@ -680,7 +671,8 @@
     const r6p = (c6 / tot) * 100;
     const r5p = (c5 / tot) * 100;
     const r4p = (c4 / tot) * 100;
-    const r3p = Math.max(0, 100 - r6p - r5p - r4p);
+    const r3p = (c3 / tot) * 100;
+    const r2p = poolChrono.length > 0 ? Math.max(0, 100 - r6p - r5p - r4p - r3p) : 0;
 
     const railHighlightsHtml = `
       <div class="tracker-rail-highlights">
@@ -689,18 +681,19 @@
           <span class="tracker-hl-val">${earlyPct} / ${softPct}</span>
         </div>
         <div class="tracker-hl-row">
-          <span>50/50 Win Streak (Cur / Best)</span>
+          <span>Win Streak (Current / Best)</span>
           <span class="tracker-hl-val tracker-val-good">${curWinStreak}W / ${bestWinStreak}W</span>
         </div>
         <div class="tracker-hl-row">
-          <span>50/50 Lose Streak (Cur / Worst)</span>
+          <span>Lose Streak (Current / Worst)</span>
           <span class="tracker-hl-val tracker-val-bad">${curLoseStreak}L / ${worstLoseStreak}L</span>
         </div>
-        <div class="tracker-rarity-stack" title="6✦ ${r6p.toFixed(1)}% • 5✦ ${r5p.toFixed(1)}% • 4✦ ${r4p.toFixed(1)}% • 2-3✦ ${r3p.toFixed(1)}%">
+        <div class="tracker-rarity-stack" title="6✦ ${r6p.toFixed(1)}% • 5✦ ${r5p.toFixed(1)}% • 4✦ ${r4p.toFixed(1)}% • 3✦ ${r3p.toFixed(1)}% • 2✦ ${r2p.toFixed(1)}%">
           <div class="tracker-rarity-seg-6" style="width:${r6p.toFixed(2)}%"></div>
           <div class="tracker-rarity-seg-5" style="width:${r5p.toFixed(2)}%"></div>
           <div class="tracker-rarity-seg-4" style="width:${r4p.toFixed(2)}%"></div>
           <div class="tracker-rarity-seg-3" style="width:${r3p.toFixed(2)}%"></div>
+          <div class="tracker-rarity-seg-2" style="width:${r2p.toFixed(2)}%"></div>
         </div>
         <div class="tracker-rarity-legend">
           <span><i class="tracker-dot is-6"></i>6✦ ${c6}</span>
@@ -845,65 +838,36 @@
         </select>`
       : "";
 
-    // Full History Table for this selection
-    const q = historySearch.trim().toLowerCase();
-    const filteredHistory = activeDesc.filter((p) => {
-      if (historyRarities.size > 0 && !historyRarities.has(p.rarity)) return false;
-      if (q) {
-        const hay = `${p.arcanist} ${getArcanistLabel(p.arcanist)} ${p.banner}`.toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      return true;
+    // Category-specific pull numbers (#1..#N for the selected category/banner)
+    const localNumMap = new Map();
+    activeChrono.forEach((p, idx) => localNumMap.set(p._idx, idx + 1));
+
+    // Banners in current category (for the toggleable banner list)
+    const bannerMap = new Map();
+    poolChrono.forEach((p) => {
+      const b = p.banner || "Unknown";
+      if (!bannerMap.has(b)) bannerMap.set(b, { name: b, count: 0, sixCount: 0, lastTs: 0 });
+      const entry = bannerMap.get(b);
+      entry.count += 1;
+      if (p.rarity === 6) entry.sixCount += 1;
+      if (p.timestamp > entry.lastTs) entry.lastTs = p.timestamp;
     });
+    const categoryBanners = [...bannerMap.values()].sort((a, b) => b.lastTs - a.lastTs);
+    const showBannersToggleBtn = !selectedBanner && categoryBanners.length > 0;
+    const categoryBannersHtml = showBannersToggleBtn && showCategoryBanners
+      ? `<div class="tracker-banner-pills">${categoryBanners
+          .map(
+            (b) => `
+              <button type="button" class="tracker-banner-pill" data-select-banner="${escapeHtml(b.name)}">
+                <span>${escapeHtml(b.name)}</span>
+                <span class="tracker-banner-pill-meta">${b.count}</span>
+                <span class="tracker-banner-pill-six ${b.sixCount === 0 ? "is-zero" : ""}">${b.sixCount} 6✦</span>
+              </button>`
+          )
+          .join("")}</div>`
+      : "";
 
-    const totalPages = Math.max(1, Math.ceil(filteredHistory.length / HISTORY_PAGE_SIZE));
-    if (historyPage > totalPages) historyPage = totalPages;
-    const start = (historyPage - 1) * HISTORY_PAGE_SIZE;
-    const pageRows = filteredHistory.slice(start, start + HISTORY_PAGE_SIZE);
-
-    const historyRowsHtml = pageRows
-      .map((p) => {
-        const isEditing = editingRowIndex === p._idx;
-        const isAnomaly = anomalies.has(p.timestamp);
-        const rowClass = `${p.rarity === 6 ? "is-r6" : p.rarity === 5 ? "is-r5" : ""} ${isAnomaly ? "is-anomaly" : ""}`;
-        if (isEditing) {
-          const dtLocal = new Date(p.timestamp - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 19);
-          return `
-            <tr class="${rowClass}">
-              <td>#${p.pullNumber}</td>
-              <td><input type="text" id="tracker-edit-arcanist" class="tracker-inline-input" list="tracker-arcanist-datalist" value="${escapeHtml(p.arcanist)}" style="width:140px;" /></td>
-              <td><input type="text" id="tracker-edit-banner" class="tracker-inline-input" list="tracker-banner-datalist" value="${escapeHtml(p.banner)}" style="width:170px;" /></td>
-              <td>-</td>
-              <td><input type="datetime-local" step="1" id="tracker-edit-date" class="tracker-inline-input" value="${dtLocal}" /></td>
-              <td style="white-space:nowrap;">
-                <button type="button" class="btn btn-secondary btn-sm tracker-btn-accent" data-save-idx="${p._idx}">${escapeHtml(tr("tracker.save", "Save"))}</button>
-                <button type="button" class="btn btn-secondary btn-sm" data-cancel-edit="1">✕</button>
-              </td>
-            </tr>
-          `;
-        }
-        const pityCell = p.rarity === 6 ? `<span style="color:#ED7D31;font-weight:700;">${p.pity6}</span>` : p.rarity === 5 ? `<span style="color:#F6C34A;font-weight:700;">${p.pity5}</span>` : "—";
-        const starTag = p.rarity >= 5 ? ` (${p.rarity}✦)` : "";
-        return `
-          <tr class="${rowClass}">
-            <td>#${p.pullNumber}</td>
-            <td class="tracker-cell-name">
-              <div style="display:flex;align-items:center;justify-content:center;gap:7px;">
-                <img src="${escapeHtml(getArcanistIcon(p.arcanist))}" alt="" class="tracker-pull-avatar" loading="lazy" />
-                <span>${escapeHtml(getArcanistLabel(p.arcanist))}${starTag}</span>
-              </div>
-            </td>
-            <td>${escapeHtml(p.banner)}</td>
-            <td>${pityCell}</td>
-            <td style="font-family:var(--mono-font);font-size:0.72rem;color:#B5B5B3;">${new Date(p.timestamp).toLocaleString()}</td>
-            <td style="white-space:nowrap;">
-              <button type="button" class="btn btn-secondary btn-sm" data-edit-idx="${p._idx}">✎</button>
-              <button type="button" class="btn btn-secondary btn-sm" data-del-idx="${p._idx}" style="color:#E2726B;">✕</button>
-            </td>
-          </tr>
-        `;
-      })
-      .join("");
+    const historyData = buildHistoryView(activeDesc, localNumMap, anomalies);
 
     const datalists = `
       <datalist id="tracker-arcanist-datalist">
@@ -929,7 +893,7 @@
         const hPct = cnt > 0 ? Math.max(6, Math.round((cnt / max6) * 100)) : 0;
         const softCls = idx + 1 >= 60 ? "is-soft" : "";
         const pct = total6InDist > 0 ? ((cnt / total6InDist) * 100).toFixed(1) : "0.0";
-        return `<div class="tracker-dist-col" data-dist-rarity="6" data-dist-pity="${idx + 1}" data-dist-count="${cnt}" data-dist-pct="${pct}" data-dist-entries="${escapeHtml(entries.join("\n"))}"><div class="tracker-dist-bar ${softCls}" style="height:${hPct}%"></div></div>`;
+        return `<div class="tracker-dist-col" data-dist-rarity="6" data-dist-pity="${idx + 1}" data-dist-count="${cnt}" data-dist-pct="${pct}" data-dist-entries="${escapeHtml(entries.join("\n"))}"><div class="tracker-dist-bar is-r6 ${softCls}" style="height:${hPct}%"></div></div>`;
       })
       .join("");
 
@@ -943,7 +907,7 @@
       .map((cnt, idx) => {
         const hPct = cnt > 0 ? Math.max(6, Math.round((cnt / max5) * 100)) : 0;
         const pct = total5InDist > 0 ? ((cnt / total5InDist) * 100).toFixed(1) : "0.0";
-        return `<div class="tracker-dist-col" data-dist-rarity="5" data-dist-pity="${idx + 1}" data-dist-count="${cnt}" data-dist-pct="${pct}"><div class="tracker-dist-bar" style="height:${hPct}%"></div></div>`;
+        return `<div class="tracker-dist-col" data-dist-rarity="5" data-dist-pity="${idx + 1}" data-dist-count="${cnt}" data-dist-pct="${pct}"><div class="tracker-dist-bar is-r5" style="height:${hPct}%"></div></div>`;
       })
       .join("");
 
@@ -986,9 +950,12 @@
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
             ${selectedBanner ? `<button type="button" class="btn btn-secondary btn-sm" id="tracker-back-pool">← Back</button>` : ""}
             <h3 class="tracker-detail-title">${escapeHtml(activeTitle)}</h3>
+            ${showBannersToggleBtn ? `<button type="button" class="btn btn-secondary btn-sm" id="tracker-banners-toggle">Banners (${categoryBanners.length}) ${showCategoryBanners ? "▴" : "▾"}</button>` : ""}
           </div>
           <span class="tracker-detail-subtitle">${escapeHtml(tr("tracker.dropHint", "Drop screenshots anywhere to scan"))}</span>
         </div>
+
+        ${categoryBannersHtml}
 
         ${kpiHtml}
 
@@ -1007,7 +974,7 @@
 
         <div class="tracker-section">
           <div class="tracker-section-head">
-            <h4 class="tracker-section-title">${escapeHtml(tr("tracker.historyEditor", "Summon Log"))} (${filteredHistory.length})</h4>
+            <h4 class="tracker-section-title">${escapeHtml(tr("tracker.historyEditor", "Summon Log"))} <span id="tracker-history-count">(${historyData.filteredCount})</span></h4>
             <div class="tracker-filter-bar">
               <button type="button" class="btn btn-secondary btn-sm" id="tracker-add-pull-btn">${escapeHtml(tr("tracker.addPull", "+ Add Pull"))}</button>
               <input type="text" id="tracker-history-search" class="search-input" style="max-width:210px;height:28px;" placeholder="${escapeHtml(tr("tracker.search", "Search arcanist or banner..."))}" value="${escapeHtml(historySearch)}" />
@@ -1032,20 +999,157 @@
                   <th></th>
                 </tr>
               </thead>
-              <tbody>${historyRowsHtml}</tbody>
+              <tbody id="tracker-history-tbody">${historyData.rowsHtml}</tbody>
             </table>
           </div>
-          <div class="tracker-pagination">
-            <button type="button" class="btn btn-secondary btn-sm" id="tracker-page-prev" ${historyPage <= 1 ? "disabled" : ""}>‹</button>
-            <span>${historyPage} / ${totalPages}</span>
-            <button type="button" class="btn btn-secondary btn-sm" id="tracker-page-next" ${historyPage >= totalPages ? "disabled" : ""}>›</button>
+          <div class="tracker-pagination" id="tracker-history-pagination">
+            ${historyData.paginationHtml}
           </div>
         </div>
       </section>
     `;
   }
 
-  function bindSplitEvents() {
+  function buildHistoryView(activeDesc, localNumMap, anomalies) {
+    const q = historySearch.trim().toLowerCase();
+    const filteredHistory = activeDesc.filter((p) => {
+      if (historyRarities.size > 0 && !historyRarities.has(p.rarity)) return false;
+      if (q) {
+        const hay = `${p.arcanist} ${getArcanistLabel(p.arcanist)} ${p.banner}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const totalPages = Math.max(1, Math.ceil(filteredHistory.length / HISTORY_PAGE_SIZE));
+    if (historyPage > totalPages) historyPage = totalPages;
+    const start = (historyPage - 1) * HISTORY_PAGE_SIZE;
+    const pageRows = filteredHistory.slice(start, start + HISTORY_PAGE_SIZE);
+
+    const rowsHtml = pageRows
+      .map((p) => {
+        const dispNum = localNumMap.get(p._idx) ?? p.pullNumber;
+        const isEditing = editingRowIndex === p._idx;
+        const isAnomaly = anomalies.has(p.timestamp);
+        const rowClass = `${p.rarity === 6 ? "is-r6" : p.rarity === 5 ? "is-r5" : ""} ${isAnomaly ? "is-anomaly" : ""}`;
+        if (isEditing) {
+          const dtLocal = new Date(p.timestamp - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 19);
+          return `
+            <tr class="${rowClass}">
+              <td>#${dispNum}</td>
+              <td><input type="text" id="tracker-edit-arcanist" class="tracker-inline-input" list="tracker-arcanist-datalist" value="${escapeHtml(p.arcanist)}" style="width:140px;" /></td>
+              <td><input type="text" id="tracker-edit-banner" class="tracker-inline-input" list="tracker-banner-datalist" value="${escapeHtml(p.banner)}" style="width:170px;" /></td>
+              <td>-</td>
+              <td><input type="datetime-local" step="1" id="tracker-edit-date" class="tracker-inline-input" value="${dtLocal}" /></td>
+              <td style="white-space:nowrap;">
+                <div class="tracker-row-actions">
+                  <button type="button" class="btn btn-secondary btn-sm tracker-btn-accent tracker-row-save-btn" data-save-idx="${p._idx}">${escapeHtml(tr("tracker.save", "Save"))}</button>
+                  <button type="button" class="btn btn-secondary btn-icon-tool tracker-row-icon-btn" data-cancel-edit="1" title="Cancel" aria-label="Cancel">✕</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }
+        const pityCell = p.rarity === 6 ? `<span style="color:#DD9925;font-weight:700;">${p.pity6}</span>` : p.rarity === 5 ? `<span style="color:#C7AF6C;font-weight:700;">${p.pity5}</span>` : "—";
+        const starTag = p.rarity >= 5 ? ` (${p.rarity}✦)` : "";
+        return `
+          <tr class="${rowClass}">
+            <td>#${dispNum}</td>
+            <td class="tracker-cell-name">
+              <div style="display:flex;align-items:center;justify-content:center;gap:7px;">
+                <img src="${escapeHtml(getArcanistIcon(p.arcanist))}" alt="" class="tracker-pull-avatar" loading="lazy" />
+                <span>${escapeHtml(getArcanistLabel(p.arcanist))}${starTag}</span>
+              </div>
+            </td>
+            <td>${escapeHtml(p.banner)}</td>
+            <td>${pityCell}</td>
+            <td style="font-family:var(--mono-font);font-size:0.72rem;color:#B5B5B3;">${new Date(p.timestamp).toLocaleString()}</td>
+            <td style="white-space:nowrap;">
+              <div class="tracker-row-actions">
+                <button type="button" class="btn btn-secondary btn-icon-tool tracker-row-icon-btn" data-edit-idx="${p._idx}" title="Edit" aria-label="Edit">
+                  <img src="images/random_icon/options.png" alt="" class="tracker-row-icon-img" />
+                </button>
+                <button type="button" class="btn btn-secondary btn-icon-tool tracker-row-icon-btn" data-del-idx="${p._idx}" title="${escapeHtml(tr("tracker.delete", "Delete"))}" aria-label="${escapeHtml(tr("tracker.delete", "Delete"))}" style="color:#E2726B;">✕</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      })
+      .join("");
+
+    const paginationHtml = `
+      <button type="button" class="btn btn-secondary btn-sm" id="tracker-page-prev" ${historyPage <= 1 ? "disabled" : ""}>‹</button>
+      <span>${historyPage} / ${totalPages}</span>
+      <button type="button" class="btn btn-secondary btn-sm" id="tracker-page-next" ${historyPage >= totalPages ? "disabled" : ""}>›</button>
+    `;
+
+    return {
+      filteredCount: filteredHistory.length,
+      rowsHtml,
+      paginationHtml,
+    };
+  }
+
+  function bindHistoryRowEvents() {
+    document.getElementById("tracker-page-prev")?.addEventListener("click", () => {
+      if (historyPage > 1) {
+        historyPage -= 1;
+        renderTracker();
+      }
+    });
+
+    document.getElementById("tracker-page-next")?.addEventListener("click", () => {
+      historyPage += 1;
+      renderTracker();
+    });
+
+    document.querySelectorAll("[data-edit-idx]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        editingRowIndex = Number(btn.dataset.editIdx);
+        renderTracker();
+      });
+    });
+
+    document.querySelectorAll("[data-cancel-edit]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        editingRowIndex = -1;
+        renderTracker();
+      });
+    });
+
+    document.querySelectorAll("[data-save-idx]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.saveIdx);
+        const arc = normalizeArcanistName(document.getElementById("tracker-edit-arcanist")?.value);
+        const ban = String(document.getElementById("tracker-edit-banner")?.value || "").trim();
+        const dtStr = document.getElementById("tracker-edit-date")?.value;
+        const ts = dtStr ? new Date(dtStr).getTime() : pulls[idx].timestamp;
+        if (!arc || !ban || isNaN(ts)) return;
+        pulls[idx] = {
+          ...pulls[idx],
+          arcanist: arc,
+          rarity: getArcanistRarity(arc, pulls[idx].rarity),
+          banner: ban,
+          timestamp: ts,
+        };
+        editingRowIndex = -1;
+        savePullsToStorage();
+        renderTracker();
+      });
+    });
+
+    document.querySelectorAll("[data-del-idx]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.delIdx);
+        pulls.splice(idx, 1);
+        editingRowIndex = -1;
+        savePullsToStorage();
+        renderTracker();
+      });
+    });
+  }
+
+  function bindSplitEvents(data, anomalies) {
     document.querySelectorAll("[data-select-pool]").forEach((btn) => {
       btn.addEventListener("click", () => {
         selectedPool = btn.dataset.selectPool;
@@ -1067,6 +1171,11 @@
     document.getElementById("tracker-back-pool")?.addEventListener("click", () => {
       selectedBanner = null;
       historyPage = 1;
+      renderTracker();
+    });
+
+    document.getElementById("tracker-banners-toggle")?.addEventListener("click", () => {
+      showCategoryBanners = !showCategoryBanners;
       renderTracker();
     });
 
@@ -1158,10 +1267,23 @@
       });
     });
 
+    const poolChrono = data.byPool[selectedPool] || data.chrono;
+    const activeChrono = selectedBanner ? poolChrono.filter((x) => x.banner === selectedBanner) : poolChrono;
+    const activeDesc = [...activeChrono].reverse();
+    const localNumMap = new Map();
+    activeChrono.forEach((p, idx) => localNumMap.set(p._idx, idx + 1));
+
     document.getElementById("tracker-history-search")?.addEventListener("input", (e) => {
       historySearch = e.target.value;
       historyPage = 1;
-      renderTracker();
+      const view = buildHistoryView(activeDesc, localNumMap, anomalies);
+      const countEl = document.getElementById("tracker-history-count");
+      const tbodyEl = document.getElementById("tracker-history-tbody");
+      const pagEl = document.getElementById("tracker-history-pagination");
+      if (countEl) countEl.textContent = `(${view.filteredCount})`;
+      if (tbodyEl) tbodyEl.innerHTML = view.rowsHtml;
+      if (pagEl) pagEl.innerHTML = view.paginationHtml;
+      bindHistoryRowEvents();
     });
     document.getElementById("tracker-add-pull-btn")?.addEventListener("click", addManualPull);
 
@@ -1175,62 +1297,7 @@
       });
     });
 
-    document.getElementById("tracker-page-prev")?.addEventListener("click", () => {
-      if (historyPage > 1) {
-        historyPage -= 1;
-        renderTracker();
-      }
-    });
-
-    document.getElementById("tracker-page-next")?.addEventListener("click", () => {
-      historyPage += 1;
-      renderTracker();
-    });
-
-    document.querySelectorAll("[data-edit-idx]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        editingRowIndex = Number(btn.dataset.editIdx);
-        renderTracker();
-      });
-    });
-
-    document.querySelectorAll("[data-cancel-edit]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        editingRowIndex = -1;
-        renderTracker();
-      });
-    });
-
-    document.querySelectorAll("[data-save-idx]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const idx = Number(btn.dataset.saveIdx);
-        const arc = normalizeArcanistName(document.getElementById("tracker-edit-arcanist")?.value);
-        const ban = String(document.getElementById("tracker-edit-banner")?.value || "").trim();
-        const dtStr = document.getElementById("tracker-edit-date")?.value;
-        const ts = dtStr ? new Date(dtStr).getTime() : pulls[idx].timestamp;
-        if (!arc || !ban || isNaN(ts)) return;
-        pulls[idx] = {
-          ...pulls[idx],
-          arcanist: arc,
-          rarity: getArcanistRarity(arc, pulls[idx].rarity),
-          banner: ban,
-          timestamp: ts,
-        };
-        editingRowIndex = -1;
-        savePullsToStorage();
-        renderTracker();
-      });
-    });
-
-    document.querySelectorAll("[data-del-idx]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const idx = Number(btn.dataset.delIdx);
-        pulls.splice(idx, 1);
-        editingRowIndex = -1;
-        savePullsToStorage();
-        renderTracker();
-      });
-    });
+    bindHistoryRowEvents();
   }
 
   function addManualPull() {
@@ -1725,87 +1792,14 @@
       if (e.target === addModal) closeAddPullModal();
     });
     const addArcInput = document.getElementById("tracker-add-arcanist");
-    const addArcMenu = document.getElementById("tracker-add-arc-menu");
-    const addBanInput = document.getElementById("tracker-add-banner");
-    const addBanMenu = document.getElementById("tracker-add-ban-menu");
 
-    function renderArcCombo(q) {
-      if (!addArcMenu) return;
-      const ql = String(q || "").trim().toLowerCase();
-      const matches = allArcanistNames
-        .filter((n) => !ql || n.toLowerCase().includes(ql) || getArcanistLabel(n).toLowerCase().includes(ql))
-        .slice(0, 40);
-      if (matches.length === 0) {
-        addArcMenu.classList.remove("is-open");
-        return;
-      }
-      addArcMenu.innerHTML = matches
-        .map((n) => {
-          const r = getArcanistRarity(n);
-          const rCls = r === 6 ? "is-6" : r === 5 ? "is-5" : "";
-          return `
-            <button type="button" class="tracker-combo-item" data-pick-arc="${escapeHtml(n)}">
-              <img src="${escapeHtml(getArcanistIcon(n))}" alt="" class="tracker-combo-avatar" />
-              <span>${escapeHtml(getArcanistLabel(n))}</span>
-              <span class="tracker-combo-rarity ${rCls}">${r}✦</span>
-            </button>
-          `;
-        })
-        .join("");
-      addArcMenu.classList.add("is-open");
-      addArcMenu.querySelectorAll("[data-pick-arc]").forEach((btn) => {
-        btn.addEventListener("mousedown", (ev) => {
-          ev.preventDefault();
-          const picked = btn.dataset.pickArc;
-          if (addArcInput) addArcInput.value = picked;
-          const sel = document.getElementById("tracker-add-rarity");
-          if (sel) sel.value = String(getArcanistRarity(picked));
-          addArcMenu.classList.remove("is-open");
-        });
-      });
-    }
-
-    function renderBanCombo(q) {
-      if (!addBanMenu) return;
-      const ql = String(q || "").trim().toLowerCase();
-      const matches = allBannerNames.filter((b) => !ql || b.toLowerCase().includes(ql)).slice(0, 40);
-      if (matches.length === 0) {
-        addBanMenu.classList.remove("is-open");
-        return;
-      }
-      addBanMenu.innerHTML = matches
-        .map(
-          (b) => `
-          <button type="button" class="tracker-combo-item" data-pick-ban="${escapeHtml(b)}">
-            <span>${escapeHtml(b)}</span>
-          </button>
-        `
-        )
-        .join("");
-      addBanMenu.classList.add("is-open");
-      addBanMenu.querySelectorAll("[data-pick-ban]").forEach((btn) => {
-        btn.addEventListener("mousedown", (ev) => {
-          ev.preventDefault();
-          if (addBanInput) addBanInput.value = btn.dataset.pickBan;
-          addBanMenu.classList.remove("is-open");
-        });
-      });
-    }
-
-    addArcInput?.addEventListener("focus", () => renderArcCombo(addArcInput.value));
     addArcInput?.addEventListener("input", (e) => {
-      renderArcCombo(e.target.value);
       const norm = normalizeArcanistName(e.target.value);
       if (rarityMap[norm]) {
         const sel = document.getElementById("tracker-add-rarity");
         if (sel) sel.value = String(rarityMap[norm]);
       }
     });
-    addArcInput?.addEventListener("blur", () => setTimeout(() => addArcMenu?.classList.remove("is-open"), 120));
-
-    addBanInput?.addEventListener("focus", () => renderBanCombo(addBanInput.value));
-    addBanInput?.addEventListener("input", (e) => renderBanCombo(e.target.value));
-    addBanInput?.addEventListener("blur", () => setTimeout(() => addBanMenu?.classList.remove("is-open"), 120));
     document.getElementById("tracker-add-confirm")?.addEventListener("click", () => {
       const arc = normalizeArcanistName(document.getElementById("tracker-add-arcanist")?.value);
       const rar = Number(document.getElementById("tracker-add-rarity")?.value || 6);
