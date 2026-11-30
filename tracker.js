@@ -12,6 +12,8 @@
   const COMPACT_VIEW_KEY = "r1999_pull_tracker_compact_v1";
   const CATEGORY_BANNERS_KEY = "r1999_pull_tracker_cat_banners_v1";
   const HISTORY_RARITIES_KEY = "r1999_pull_tracker_rarities_v1";
+  const OCR_MODE_KEY = "r1999_pull_tracker_ocr_mode_v1";
+  const ADD_ROSTER_KEY = "r1999_pull_tracker_add_roster_v1";
   const TESSERACT_CDN = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
 
   const SPECIAL_ARCANISTS = [
@@ -609,7 +611,7 @@
   function bindEmptyStateEvents() {
     document.getElementById("tracker-empty-upload")?.addEventListener("click", (e) => {
       e.stopPropagation();
-      document.getElementById("tracker-ocr-input")?.click();
+      openTrackerUploadModal();
     });
     document.getElementById("tracker-empty-korn")?.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -620,17 +622,17 @@
       addManualPull();
     });
     document.getElementById("tracker-empty-dropzone")?.addEventListener("click", () => {
-      document.getElementById("tracker-ocr-input")?.click();
+      openTrackerUploadModal();
     });
   }
 
   function renderSplitLayout(data, anomalies) {
     const pools = [
       { id: "all", label: tr("tracker.totalSummary", "All Pools") },
-      { id: "special", label: tr("tracker.cat.special", "Special Banners") },
-      { id: "char", label: tr("tracker.cat.char", "Character (Rate-Up)") },
-      { id: "event", label: tr("tracker.cat.event", "Limited Banners") },
+      { id: "char", label: tr("tracker.cat.char", "Rate-Up Character") },
+      { id: "event", label: tr("tracker.cat.event", "Limited Banner") },
       { id: "ripples", label: "Ripples on the Water" },
+      { id: "special", label: tr("tracker.cat.special", "Special Banners") },
       { id: "standard", label: `${tr("tracker.cat.standard", "Standard")} & ${tr("tracker.cat.beginner", "Beginner")}` },
     ];
 
@@ -882,24 +884,45 @@
     const localNumMap = new Map();
     activeChrono.forEach((p, idx) => localNumMap.set(p._idx, idx + 1));
 
-    // Banners in current category (for the toggleable banner list)
+    // Banners in current category (every known banner in this category + any pulled banners)
     const bannerMap = new Map();
+    const matchesSelectedPool = (cat) => {
+      if (selectedPool === "all") return true;
+      if (selectedPool === "standard") return cat === "standard" || cat === "beginner";
+      return cat === selectedPool;
+    };
+    allBannerNames.forEach((rawName) => {
+      const b = normalizeBannerName(rawName);
+      if (!b) return;
+      const key = b.toLowerCase();
+      if (key === "the myth at her fingertips" && bannerMap.has("myth at her fingertips")) return;
+      if (key === "myth at her fingertips" && bannerMap.has("the myth at her fingertips")) return;
+      const info = getBannerInfo(b);
+      if (!matchesSelectedPool(info.category)) return;
+      if (!bannerMap.has(key)) {
+        bannerMap.set(key, { name: b, count: 0, sixCount: 0, lastTs: 0 });
+      }
+    });
     poolChrono.forEach((p) => {
-      const b = p.banner || "Unknown";
-      if (!bannerMap.has(b)) bannerMap.set(b, { name: b, count: 0, sixCount: 0, lastTs: 0 });
-      const entry = bannerMap.get(b);
+      const b = normalizeBannerName(p.banner) || "Unknown";
+      const key = b.toLowerCase();
+      if (!bannerMap.has(key)) bannerMap.set(key, { name: b, count: 0, sixCount: 0, lastTs: 0 });
+      const entry = bannerMap.get(key);
       entry.count += 1;
       if (p.rarity === 6) entry.sixCount += 1;
       if (p.timestamp > entry.lastTs) entry.lastTs = p.timestamp;
     });
-    const categoryBanners = [...bannerMap.values()].sort((a, b) => b.lastTs - a.lastTs);
+    const categoryBanners = [...bannerMap.values()].sort((a, b) => {
+      if (a.lastTs !== b.lastTs) return b.lastTs - a.lastTs;
+      return a.name.localeCompare(b.name);
+    });
     const showBannersToggleBtn = !selectedBanner && categoryBanners.length > 0;
     const isPoolBannersOpen = Boolean(categoryBannersOpen[selectedPool]);
     const categoryBannersHtml = showBannersToggleBtn && isPoolBannersOpen
       ? `<div class="tracker-banner-pills">${categoryBanners
           .map(
             (b) => `
-              <button type="button" class="tracker-banner-pill" data-select-banner="${escapeHtml(b.name)}">
+              <button type="button" class="tracker-banner-pill ${b.count === 0 ? "is-unpulled" : ""}" data-select-banner="${escapeHtml(b.name)}">
                 <span>${escapeHtml(b.name)}</span>
                 <span class="tracker-banner-pill-meta">${b.count}</span>
                 <span class="tracker-banner-pill-six ${b.sixCount === 0 ? "is-zero" : ""}">${b.sixCount} 6✦</span>
@@ -933,7 +956,8 @@
         const cnt = entries.length;
         const hPct = cnt > 0 ? Math.max(6, Math.round((cnt / max6) * 100)) : 0;
         const pct = total6InDist > 0 ? ((cnt / total6InDist) * 100).toFixed(1) : "0.0";
-        return `<div class="tracker-dist-col" data-dist-rarity="6" data-dist-pity="${idx + 1}" data-dist-count="${cnt}" data-dist-pct="${pct}" data-dist-entries="${escapeHtml(entries.join("\n"))}"><div class="tracker-dist-bar is-r6" style="height:${hPct}%"></div></div>`;
+        const delay = Math.min(idx * 4, 240);
+        return `<div class="tracker-dist-col" data-dist-rarity="6" data-dist-pity="${idx + 1}" data-dist-count="${cnt}" data-dist-pct="${pct}" data-dist-entries="${escapeHtml(entries.join("\n"))}"><div class="tracker-dist-bar is-r6" style="height:${hPct}%;animation-delay:${delay}ms"></div></div>`;
       })
       .join("");
 
@@ -947,7 +971,8 @@
       .map((cnt, idx) => {
         const hPct = cnt > 0 ? Math.max(6, Math.round((cnt / max5) * 100)) : 0;
         const pct = total5InDist > 0 ? ((cnt / total5InDist) * 100).toFixed(1) : "0.0";
-        return `<div class="tracker-dist-col" data-dist-rarity="5" data-dist-pity="${idx + 1}" data-dist-count="${cnt}" data-dist-pct="${pct}"><div class="tracker-dist-bar is-r5" style="height:${hPct}%"></div></div>`;
+        const delay = idx * 12;
+        return `<div class="tracker-dist-col" data-dist-rarity="5" data-dist-pity="${idx + 1}" data-dist-count="${cnt}" data-dist-pct="${pct}"><div class="tracker-dist-bar is-r5" style="height:${hPct}%;animation-delay:${delay}ms"></div></div>`;
       })
       .join("");
 
@@ -1865,6 +1890,7 @@
 
   async function handleOcrFiles(fileList) {
     if (!fileList || fileList.length === 0 || isScanning) return;
+    closeTrackerUploadModal();
     await ensureMetadataLoaded();
     isScanning = true;
 
@@ -1921,8 +1947,17 @@
       } else {
         pulls = mergeOcrPulls(pulls, newlyFound);
         savePullsToStorage();
+        const addToRoster = document.getElementById("tracker-add-to-roster-check")?.checked;
+        let addedToRoster = 0;
+        if (addToRoster && typeof window.addScannedCharactersToRoster === "function") {
+          addedToRoster = window.addScannedCharactersToRoster(newlyFound.map((p) => p.arcanist));
+        }
         renderTracker();
-        notify(`Recognized ${newlyFound.length} pull rows.`);
+        notify(
+          addedToRoster > 0
+            ? `Recognized ${newlyFound.length} pull rows (${addedToRoster} added to roster).`
+            : `Recognized ${newlyFound.length} pull rows.`
+        );
       }
     } catch (e) {
       console.error("OCR error:", e);
@@ -1952,9 +1987,20 @@
     if (modal) modal.style.display = "none";
     const dataModal = document.getElementById("tracker-data-modal");
     if (dataModal) dataModal.style.display = "none";
+    closeTrackerUploadModal();
     closeAddPullModal();
     const distTip = document.getElementById("tracker-dist-tooltip");
     if (distTip) distTip.style.display = "none";
+  }
+
+  function openTrackerUploadModal() {
+    const m = document.getElementById("tracker-upload-modal");
+    if (m) m.style.display = "flex";
+  }
+
+  function closeTrackerUploadModal() {
+    const m = document.getElementById("tracker-upload-modal");
+    if (m) m.style.display = "none";
   }
 
   function openTrackerDataModal() {
@@ -2026,9 +2072,51 @@
       renderTracker();
     });
 
-    document.getElementById("tracker-upload-btn")?.addEventListener("click", () => {
+    const ocrModeEl = document.getElementById("tracker-ocr-mode");
+    if (ocrModeEl) {
+      const savedMode = localStorage.getItem(OCR_MODE_KEY);
+      if (savedMode) ocrModeEl.value = savedMode;
+      ocrModeEl.addEventListener("change", (e) => {
+        try {
+          localStorage.setItem(OCR_MODE_KEY, e.target.value);
+        } catch {}
+      });
+    }
+
+    const addRosterCheck = document.getElementById("tracker-add-to-roster-check");
+    if (addRosterCheck) {
+      addRosterCheck.checked = localStorage.getItem(ADD_ROSTER_KEY) === "1";
+      addRosterCheck.addEventListener("change", (e) => {
+        try {
+          localStorage.setItem(ADD_ROSTER_KEY, e.target.checked ? "1" : "0");
+        } catch {}
+      });
+    }
+
+    const uploadModal = document.getElementById("tracker-upload-modal");
+    document.getElementById("tracker-upload-btn")?.addEventListener("click", openTrackerUploadModal);
+    document.getElementById("tracker-upload-btn-close")?.addEventListener("click", closeTrackerUploadModal);
+    uploadModal?.addEventListener("click", (e) => {
+      if (e.target === uploadModal) closeTrackerUploadModal();
+    });
+    document.getElementById("tracker-upload-choose-btn")?.addEventListener("click", (e) => {
+      e.stopPropagation();
       document.getElementById("tracker-ocr-input")?.click();
     });
+    const uploadDropzone = document.getElementById("tracker-upload-dropzone");
+    uploadDropzone?.addEventListener("click", () => {
+      document.getElementById("tracker-ocr-input")?.click();
+    });
+    uploadDropzone?.addEventListener("dragover", (e) => {
+      e.preventDefault();
+    });
+    uploadDropzone?.addEventListener("drop", (e) => {
+      e.preventDefault();
+      if (e.dataTransfer?.files?.length) {
+        handleOcrFiles(e.dataTransfer.files);
+      }
+    });
+
     document.getElementById("tracker-ocr-input")?.addEventListener("change", (e) => {
       handleOcrFiles(e.target.files);
       e.target.value = "";

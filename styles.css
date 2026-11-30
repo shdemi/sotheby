@@ -13466,6 +13466,9 @@ body.sim-mode {
     animation: none;
     opacity: 0.6;
   }
+  #mainboard-toolbar #btn-export-image:hover .mainboard-icon-img {
+    transform: none;
+  }
 }
 
 #mainboard-toolbar #btn-appearance,
@@ -13488,9 +13491,18 @@ body.sim-mode {
   background: transparent;
 }
 
+#mainboard-toolbar #btn-export-image .mainboard-icon-img {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 #mainboard-toolbar #btn-export-image:hover {
-  background: #D05126;
+  background: rgba(208, 81, 38, 0.15);
+  border-color: #D05126;
   color: #FFFFFF;
+}
+
+#mainboard-toolbar #btn-export-image:hover .mainboard-icon-img {
+  transform: rotate(360deg);
 }
 
 /* ==========================================================================
@@ -18261,11 +18273,30 @@ span.planner-char-tile-img {
   border-right: none;
 }
 
+@keyframes trackerDistBarGrow {
+  from {
+    transform: scaleY(0);
+    opacity: 0.25;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
 .tracker-dist-bar {
   width: 100%;
   background: #DD9925;
   min-height: 0;
-  transition: opacity 0.12s ease;
+  transform-origin: bottom;
+  animation: trackerDistBarGrow 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: opacity 0.12s ease, filter 0.12s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tracker-dist-bar {
+    animation: none;
+  }
 }
 
 .tracker-dist-bar.is-r6 {
@@ -18832,6 +18863,14 @@ span.planner-char-tile-img {
   background: rgba(208, 81, 38, 0.16);
   border-color: #ED7D31;
   color: #F5E1C3;
+}
+
+.tracker-banner-pill.is-unpulled {
+  opacity: 0.58;
+}
+
+.tracker-banner-pill.is-unpulled:hover {
+  opacity: 1;
 }
 
 .tracker-banner-pill-meta {

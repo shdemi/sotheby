@@ -2348,6 +2348,31 @@ function saveRoster() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(userRoster));
 }
 
+window.addScannedCharactersToRoster = function (names) {
+  if (!Array.isArray(names) || names.length === 0) return 0;
+  let added = 0;
+  for (const name of names) {
+    if (!name || typeof name !== "string") continue;
+    const existing = userRoster[name];
+    if (existing && existing.owned) continue;
+    userRoster[name] = {
+      ...(existing || {}),
+      owned: true,
+      level: 1,
+      insight: 1,
+      resonance: 1,
+      portrait: 0,
+    };
+    added += 1;
+  }
+  if (added > 0) {
+    sanitizeRosterState();
+    saveRoster();
+    renderShowcase();
+  }
+  return added;
+};
+
 // Sorting helper for owned characters: Rarity > Insight > Level > Portrait > Release order (ArcanistMap ID descending)
 function compareCharacters(nameA, nameB) {
   const charA = userRoster[nameA] || {
