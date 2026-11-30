@@ -631,8 +631,8 @@
       { id: "all", label: tr("tracker.totalSummary", "All Pools") },
       { id: "char", label: tr("tracker.cat.char", "Rate-Up Character") },
       { id: "event", label: tr("tracker.cat.event", "Limited Banner") },
-      { id: "ripples", label: "Ripples on the Water" },
       { id: "special", label: tr("tracker.cat.special", "Special Banners") },
+      { id: "ripples", label: "Ripples on the Water" },
       { id: "standard", label: `${tr("tracker.cat.standard", "Standard")} & ${tr("tracker.cat.beginner", "Beginner")}` },
     ];
 
