@@ -30,3 +30,4 @@ editor/_test/*.png
 # Local render/font scratch spaces (scripts/og/*)
 .tmp-fonts/
 .tmp-og/
+pull_tracker_calculations.pdf

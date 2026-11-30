@@ -1,4 +1,46 @@
 {
+  "Shift": [
+	[
+		{
+			"character": "Evelyn",
+			"is_essential": true,
+			"psychube": "An Edible Puzzle"
+		},
+		{
+	"character": "Shamane",
+	"psychube": "Mental Cage",
+	"euphoria": "E2"
+},
+		{
+	"character": "Centurion",
+	"euphoria": "E2",
+	"psychube": "The Soft Rain of Yesterday"
+},
+		{
+	"character": "J",
+	"psychube": "To Choose Against Fate",
+	"euphoria": "E1"
+}
+	]
+],
+  "Pursuit": [
+    [
+      { "character": "Huntsworn Lilya", "psychube": "Atop The Tempest", "is_essential": true },
+      { "character": "37", "psychube": "Flows in All Things Alike", "euphoria": "E1", "is_essential": true },
+      {
+        "character": "Rhiannon",
+        "psychube": "The Soft Rain of Yesterday"
+      },
+      {
+        "character": "Perchta",
+        "psychube": "Aurora After Winter",
+        "substitutes": [
+          { "character": "J", "psychube": "Family Mentor", "euphoria": "E1" },
+          { "character": "Kiperina", "psychube": "Aurora After Winter" }
+        ]
+      }
+    ]
+  ],
   "Conduit": [
     [
       { "character": "The Twins", "psychube": "The Art of Atoms", "is_essential": true },
@@ -192,24 +234,6 @@
         "psychube": "Tides Held Within",
         "substitutes": [
           { "character": "J", "psychube": "Family Mentor" }
-        ]
-      }
-    ]
-  ],
-  "Pursuit": [
-    [
-      { "character": "Huntsworn Lilya", "psychube": "Atop The Tempest", "is_essential": true },
-      { "character": "37", "psychube": "Flows in All Things Alike", "euphoria": "E1", "is_essential": true },
-      {
-        "character": "Rhiannon",
-        "psychube": "The Soft Rain of Yesterday"
-      },
-      {
-        "character": "Perchta",
-        "psychube": "Aurora After Winter",
-        "substitutes": [
-          { "character": "J", "psychube": "Family Mentor", "euphoria": "E1" },
-          { "character": "Kiperina", "psychube": "Aurora After Winter" }
         ]
       }
     ]
