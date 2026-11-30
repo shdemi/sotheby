@@ -90,6 +90,8 @@
   let yearningRuns = []; // [{ startMs, endMs, targets: Set<string> }]
   let dushuoTargets = []; // string[]
   let allBannerNames = [];
+  let globalBannerKeys = new Set();
+  let cnOnlyChars = new Set();
   let rarityMap = {};
   let allArcanistNames = [];
   let isScanning = false;
@@ -213,10 +215,17 @@
     if (bannersLoaded) return;
     bannersLoaded = true;
     try {
-      const [bannersRes, raritiesRes] = await Promise.all([
+      const [bannersRes, raritiesRes, fsRes] = await Promise.all([
         fetch("data/banners.json").then((r) => (r.ok ? r.json() : null)).catch(() => null),
         fetch("data/characters_by_rarity.json").then((r) => (r.ok ? r.json() : null)).catch(() => null),
+        fetch("data/future_sight.json").then((r) => (r.ok ? r.json() : null)).catch(() => null),
       ]);
+
+      if (fsRes && fsRes.Character && typeof fsRes.Character === "object") {
+        Object.values(fsRes.Character).forEach((list) => {
+          if (Array.isArray(list)) list.forEach((n) => cnOnlyChars.add(String(n || "").trim()));
+        });
+      }
 
       if (raritiesRes) {
         for (const [rStr, list] of Object.entries(raritiesRes)) {
@@ -241,6 +250,7 @@
           if (!b || !b.name) return;
           nameSet.add(b.name);
           const key = b.name.toLowerCase();
+          if (b.server === "global") globalBannerKeys.add(key);
           const cat = classifyBannerMeta(b);
           const existing = bannerMetaMap.get(key);
           const targets = new Set((b.targets || []).map((x) => x.name));
@@ -273,10 +283,15 @@
           }
         });
       }
-      SPECIAL_BANNER_NAMES.forEach((n) => nameSet.add(n));
+      SPECIAL_BANNER_NAMES.forEach((n) => {
+        nameSet.add(n);
+        globalBannerKeys.add(n.toLowerCase());
+      });
       EVENT_LIMITED_NAMES.forEach((n) => nameSet.add(n));
       nameSet.add("Amongst the Lake");
+      globalBannerKeys.add("amongst the lake");
       nameSet.add("The First Drop of Rain");
+      globalBannerKeys.add("the first drop of rain");
       allBannerNames = Array.from(nameSet);
     } catch (e) {
       console.warn("Could not load tracker metadata", e);
@@ -770,13 +785,16 @@
       : activeSummary.avg5;
 
     const hideCurrentPity = selectedPool === "all" || selectedPool === "event" || selectedPool === "special" || Boolean(selectedBanner);
+    const pityBadgeHtml = selectedPool === "ripples"
+      ? ""
+      : `<span class="tracker-badge-pill ${activeSummary.guaranteed6 ? "is-guaranteed" : "is-5050"}">${activeSummary.guaranteed6 ? escapeHtml(tr("tracker.guaranteed", "Guaranteed")) : escapeHtml(tr("tracker.fiftyFifty", "50/50"))}</span>`;
     const currentPityCardHtml = hideCurrentPity
       ? ""
       : `
         <div class="tracker-kpi-card">
           <div class="tracker-kpi-label">
             <span>${escapeHtml(tr("tracker.currentPity", "Current Pity"))}</span>
-            <span class="tracker-badge-pill ${activeSummary.guaranteed6 ? "is-guaranteed" : "is-5050"}">${activeSummary.guaranteed6 ? escapeHtml(tr("tracker.guaranteed", "Guaranteed")) : escapeHtml(tr("tracker.fiftyFifty", "50/50"))}</span>
+            ${pityBadgeHtml}
           </div>
           <div class="tracker-kpi-num">${activeSummary.currentPity6} <span style="font-size:0.78rem;color:var(--text-muted);font-family:var(--mono-font);">/ 70</span></div>
           <div class="tracker-pity-bar-wrap">
@@ -839,7 +857,7 @@
                 const pity = p.pity6 ?? 0;
                 const pCls = pity <= 43 ? "" : pity <= 59 ? "is-mid" : "is-bad";
                 const wlCls = p.wl6 === "W" || p.wl6 === "G" ? "is-win" : p.wl6 === "L" ? "is-lose" : "";
-                const spark = p.wl6 === "W" || p.wl6 === "G" ? `<span class="tracker-compact-spark">✦</span>` : "";
+                const spark = p.wl6 === "W" ? `<span class="tracker-compact-spark">✦</span>` : "";
                 return `
                   <div class="tracker-compact-item" data-select-banner="${escapeHtml(p.banner)}" data-c-name="${escapeHtml(getArcanistLabel(p.arcanist))}" data-c-banner="${escapeHtml(p.banner)}" data-c-pity="${pity}" data-c-wl="${escapeHtml(p.wl6)}" data-c-date="${escapeHtml(new Date(p.timestamp).toLocaleDateString())}">
                     <img src="${escapeHtml(getArcanistIcon(p.arcanist))}" alt="${escapeHtml(getArcanistLabel(p.arcanist))}" class="tracker-compact-avatar" loading="lazy" />
@@ -891,10 +909,12 @@
       if (selectedPool === "standard") return cat === "standard" || cat === "beginner";
       return cat === selectedPool;
     };
+    const trackerCnOn = typeof window.isCnEnabled === "function" ? window.isCnEnabled("tracker") : true;
     allBannerNames.forEach((rawName) => {
       const b = normalizeBannerName(rawName);
       if (!b) return;
       const key = b.toLowerCase();
+      if (!trackerCnOn && globalBannerKeys.size > 0 && !globalBannerKeys.has(key)) return;
       if (key === "the myth at her fingertips" && bannerMap.has("myth at her fingertips")) return;
       if (key === "myth at her fingertips" && bannerMap.has("the myth at her fingertips")) return;
       const info = getBannerInfo(b);
@@ -1073,6 +1093,13 @@
     `;
   }
 
+  function formatGameTimestamp(ts) {
+    const d = new Date(ts);
+    if (isNaN(d.getTime())) return "—";
+    const pad = (n) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+  }
+
   function buildHistoryView(activeDesc, localNumMap, anomalies) {
     const q = historySearch.trim().toLowerCase();
     const filteredHistory = activeDesc.filter((p) => {
@@ -1126,7 +1153,7 @@
             </td>
             <td>${escapeHtml(p.banner)}</td>
             <td>${pityCell}</td>
-            <td style="font-family:var(--mono-font);font-size:0.72rem;color:#B5B5B3;">${new Date(p.timestamp).toLocaleString()}</td>
+            <td style="font-family:var(--mono-font);font-size:0.72rem;color:#B5B5B3;">${formatGameTimestamp(p.timestamp)}</td>
             <td style="white-space:nowrap;">
               <div class="tracker-row-actions">
                 <button type="button" class="btn btn-secondary btn-icon-tool tracker-row-icon-btn" data-edit-idx="${p._idx}" title="Edit" aria-label="Edit">
@@ -1377,10 +1404,11 @@
     const rarSelect = document.getElementById("tracker-add-rarity");
     const banSelect = document.getElementById("tracker-add-banner");
     const dtInput = document.getElementById("tracker-add-date");
+    const trackerCnOn = typeof window.isCnEnabled === "function" ? window.isCnEnabled("tracker") : true;
     if (arcSelect) {
-      const sortedArcs = [...allArcanistNames].sort((a, b) =>
-        getArcanistLabel(a).localeCompare(getArcanistLabel(b))
-      );
+      const sortedArcs = allArcanistNames
+        .filter((n) => trackerCnOn || !cnOnlyChars.has(n))
+        .sort((a, b) => getArcanistLabel(a).localeCompare(getArcanistLabel(b)));
       arcSelect.innerHTML = `<option value="">— Select Arcanist —</option>${sortedArcs
         .map((n) => `<option value="${escapeHtml(n)}">${escapeHtml(getArcanistLabel(n))}</option>`)
         .join("")}`;
@@ -1389,7 +1417,10 @@
     if (rarSelect) rarSelect.value = "6";
     if (banSelect) {
       const defaultBan = selectedBanner || "Amongst the Lake";
-      const bans = allBannerNames.includes(defaultBan) ? allBannerNames : [defaultBan, ...allBannerNames];
+      const visibleBans = allBannerNames.filter(
+        (b) => trackerCnOn || globalBannerKeys.size === 0 || globalBannerKeys.has(String(b).toLowerCase())
+      );
+      const bans = visibleBans.includes(defaultBan) ? visibleBans : [defaultBan, ...visibleBans];
       banSelect.innerHTML = bans
         .map((b) => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`)
         .join("");

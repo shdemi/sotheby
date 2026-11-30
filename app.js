@@ -448,6 +448,20 @@ let currentEditingName = null;
 let futureSightEnabled = false;
 
 const FUTURE_SIGHT_STORAGE_KEY = "r1999_future_sight_v1";
+const CN_SCOPES_STORAGE_KEY = "r1999_cn_scopes_v1";
+let cnScopes = {
+  suitcase: false,
+  teams: false,
+  rotations: false,
+  planner: false,
+  tracker: false,
+  infobook: false,
+};
+
+function isCnEnabled(scope) {
+  return scope ? !!cnScopes[scope] : !!futureSightEnabled;
+}
+window.isCnEnabled = isCnEnabled;
 
 let customBoardBgImageUrl = null; // Session-only uploaded background image DataURL
 
@@ -1155,11 +1169,53 @@ function saveDisplayOptions() {
 
 function loadFutureSightState() {
   const saved = localStorage.getItem(FUTURE_SIGHT_STORAGE_KEY);
-  futureSightEnabled = saved === "true"; // default false
+  const legacyOn = saved === "true"; // default false
+  try {
+    const raw = localStorage.getItem(CN_SCOPES_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      cnScopes = {
+        suitcase: !!parsed.suitcase,
+        teams: !!parsed.teams,
+        rotations: !!parsed.rotations,
+        planner: !!parsed.planner,
+        tracker: !!parsed.tracker,
+        infobook: !!parsed.infobook,
+      };
+    } else {
+      cnScopes = {
+        suitcase: legacyOn,
+        teams: legacyOn,
+        rotations: legacyOn,
+        planner: legacyOn,
+        tracker: legacyOn,
+        infobook: legacyOn,
+      };
+    }
+  } catch {
+    cnScopes = {
+      suitcase: legacyOn,
+      teams: legacyOn,
+      rotations: legacyOn,
+      planner: legacyOn,
+      tracker: legacyOn,
+      infobook: legacyOn,
+    };
+  }
+  futureSightEnabled = !!cnScopes.suitcase;
+}
+
+function saveCnScopesState() {
+  try {
+    localStorage.setItem(CN_SCOPES_STORAGE_KEY, JSON.stringify(cnScopes));
+  } catch {}
+  futureSightEnabled = !!cnScopes.suitcase;
+  localStorage.setItem(FUTURE_SIGHT_STORAGE_KEY, String(futureSightEnabled));
 }
 
 function saveFutureSightState() {
-  localStorage.setItem(FUTURE_SIGHT_STORAGE_KEY, String(futureSightEnabled));
+  cnScopes.suitcase = !!futureSightEnabled;
+  saveCnScopesState();
 }
 
 // Persist the toolbar filters (ownership + rarity) so they survive reloads
@@ -4471,7 +4527,7 @@ function presetMemberEuphoria(entry) {
   const label = String(raw).trim();
   if (!label) return null;
 
-  if (!futureSightEnabled) {
+  if (!isCnEnabled("teams")) {
     // Accepts "E1" / "e1" / "1" — the leading "E" is optional in the data
     const tier = Number(label.replace(/^e/i, ""));
     if (!isNaN(tier)) {
@@ -4497,7 +4553,7 @@ function normalizeSubstitutes(raw) {
     if (!source || typeof source !== "object") continue;
     const character = resolveCharacterName(source.character);
     if (!character || !characterDb[character]) continue;
-    if (!futureSightEnabled && futureSightChars.has(character)) continue;
+    if (!isCnEnabled("teams") && futureSightChars.has(character)) continue;
     out.push({
       character,
       psychube: psychubeKeyByName(source.psychube),
@@ -4711,7 +4767,7 @@ function teamHasFutureSightContent(team) {  if (!team) return false;
 
 /** Teams that should appear in the modal right now (CN content is gated). */
 function visibleTeams() {
-  return teamsConfig.teams.filter((team) => futureSightEnabled || !teamHasFutureSightContent(team));
+  return teamsConfig.teams.filter((team) => isCnEnabled("teams") || !teamHasFutureSightContent(team));
 }
 
 /* ---------------- PNG export ---------------- */
@@ -4937,7 +4993,7 @@ function recommendableVariants() {
       const members = resolvePresetVariant(variant);
       if (!members) return;
       // CN psychubes stay gated even after the character fallback ran
-      if (!futureSightEnabled && presetVariantHasFutureSight(members)) return;
+      if (!isCnEnabled("teams") && presetVariantHasFutureSight(members)) return;
       if (!members.some((m) => m.isEssential)) return;
       out.push({ presetName, index, members });
     });
@@ -5019,7 +5075,7 @@ function recommendableVariantsForTeam(team) {
 function resolvePresetVariant(variant) {
   const members = presetVariantMembers(variant);
   if (members.length === 0) return null;
-  if (futureSightEnabled) return members;
+  if (isCnEnabled("teams")) return members;
 
   const resolved = [];
   for (const m of members) {
@@ -5493,7 +5549,7 @@ function teamUnusedCharacters() {
   const query = (teamModalSearch ? teamModalSearch.value : "").trim().toLowerCase();
   return Object.keys(characterDb)
     .filter((name) => !isCharacterExcluded(name))
-    .filter((name) => futureSightEnabled || !futureSightChars.has(name))
+    .filter((name) => isCnEnabled("teams") || !futureSightChars.has(name))
     .filter((name) => !used.has(name))
     .filter((name) => teamModalRarityFilters.size === 0 || teamModalRarityFilters.has(getCharacterRarity(name)))
     .filter((name) => {
@@ -5608,7 +5664,7 @@ function renderTeamSelectCharacter() {
 
   const names = Object.keys(characterDb)
     .filter((name) => !isCharacterExcluded(name))
-    .filter((name) => futureSightEnabled || !futureSightChars.has(name))
+    .filter((name) => isCnEnabled("teams") || !futureSightChars.has(name))
     .filter((name) => !inThisTeam.has(name))
     .filter((name) => teamSelectCharRarityFilters.size === 0 || teamSelectCharRarityFilters.has(getCharacterRarity(name)))
     .filter((name) => {
@@ -5681,7 +5737,7 @@ function renderTeamSelectPsychube() {
 
   const keys = psychubeOrder
     .filter((key) => !isSpecialPsychube(key))
-    .filter((key) => futureSightEnabled || !futureSightPsychubes.has(key))
+    .filter((key) => isCnEnabled("teams") || !futureSightPsychubes.has(key))
     .filter((key) => !inThisTeam.has(key))
     // Owned-only unless the Show Unowned toggle is on
     .filter((key) => teamsAllowUnowned || !!getPsychubeState(key).owned)
@@ -5776,7 +5832,7 @@ function renderTeamPresets() {
     let variants = (teamArchetypes[presetName] || [])
       .map((variant, index) => ({ index, members: resolvePresetVariant(variant) }))
       .filter((entry) => entry.members !== null)
-      .filter((entry) => futureSightEnabled || !presetVariantHasFutureSight(entry.members));
+      .filter((entry) => isCnEnabled("teams") || !presetVariantHasFutureSight(entry.members));
 
     // "Formable Only": every slot must be satisfiable (primary or a substitute)
     if (teamsFormableOnly) {
@@ -9130,6 +9186,7 @@ function buildsVisibleNames() {
   const input = document.getElementById("builds-search");
   const query = (input ? input.value : "").trim();
   return guideCharacterNames().filter((name) => {
+    if (!isCnEnabled("infobook") && futureSightChars.has(name)) return false;
     if (!characterMatchesQuery(name, query)) return false;
     if (buildsRarityFilter.size > 0 && !buildsRarityFilter.has(getCharacterRarity(name))) return false;
     if (buildsAfflatusFilter.size > 0 && !buildsAfflatusFilter.has(guideAfflatusKey(getCharacterAfflatus(name)))) return false;
@@ -9379,6 +9436,7 @@ function renderPsychubesRail() {
 
   const allKeys = getSortedPsychubeKeys();
   const filtered = allKeys.filter((key) => {
+    if (!isCnEnabled("infobook") && futureSightPsychubes.has(key)) return false;
     const p = psychubesDetailedData[key];
     if (!query) return true;
     return (
@@ -10494,6 +10552,9 @@ function renderRotationPresets() {
   const query = (searchEl ? searchEl.value : "").trim().toLowerCase();
 
   const filtered = rotationPresets.filter((preset) => {
+    if (!isCnEnabled("rotations") && rotationMembers(preset).some((m) => futureSightChars.has(m.character))) {
+      return false;
+    }
     // The archetype filter narrows first, so the search only has to look inside
     // the presets that already match.
     const presetArchetypes = rotationArchetypes(preset);
@@ -16244,7 +16305,7 @@ function plannerPickerNames() {
       // No billed steps, no card to plan.
       if (!charactersMatsData[name]) return false;
       if (isCharacterExcluded(name)) return false;
-      if (!futureSightEnabled && futureSightChars.has(name)) return false;
+      if (!isCnEnabled("planner") && futureSightChars.has(name)) return false;
       if (plannerPickerRarities.size > 0 && !plannerPickerRarities.has(getCharacterRarity(name))) return false;
       if (!query) return true;
       return characterMatchesQuery(name, query);
@@ -17533,7 +17594,6 @@ function setupEventListeners() {
   const checkHideOwnedNames = document.getElementById("check-hide-owned-names");
   const checkHideRarityLine = document.getElementById("check-hide-rarity-line");
   const checkHideSkin = document.getElementById("check-hide-skin");
-  const checkFutureSight = document.getElementById("check-future-sight");
   const checkShowPatternBg = document.getElementById("check-show-pattern-bg");
   const checkShowPatternBorder = document.getElementById("check-show-pattern-border");
   const checkShowNonePatternBg = document.getElementById("check-show-none-pattern-bg");
@@ -17698,7 +17758,6 @@ function setupEventListeners() {
   }
 
   function initOptionsState() {
-    if (checkFutureSight) checkFutureSight.checked = !!futureSightEnabled;
     if (checkShowPatternBg) checkShowPatternBg.checked = !!displayOptions.showPatternBg;
     if (checkShowPatternBorder) checkShowPatternBorder.checked = !!displayOptions.showPatternBorder;
 
@@ -18115,10 +18174,6 @@ function setupEventListeners() {
   if (optionsBtnClose) optionsBtnClose.addEventListener("click", closeOptionsModal);
   if (optionsBtnDone) {
     optionsBtnDone.addEventListener("click", () => {
-    if (checkFutureSight) {
-      futureSightEnabled = checkFutureSight.checked;
-      saveFutureSightState();
-    }
     if (checkShowPatternBg) displayOptions.showPatternBg = checkShowPatternBg.checked;
     if (checkShowPatternBorder) displayOptions.showPatternBorder = checkShowPatternBorder.checked;
 
@@ -19689,7 +19744,18 @@ function setupEventListeners() {
   if (btnToolsToggle && navbarMenuWrap) {
     btnToolsToggle.addEventListener("click", (e) => {
       e.stopPropagation();
-      setNavMenuOpen(!navbarMenuWrap.classList.contains("open"));
+      const willOpen = !navbarMenuWrap.classList.contains("open");
+      if (willOpen) {
+        const lw = document.getElementById("lang-dropdown-wrap");
+        const lb = document.getElementById("lang-dropdown-btn");
+        if (lw) lw.classList.remove("open");
+        if (lb) lb.setAttribute("aria-expanded", "false");
+        const cw = document.getElementById("cn-dropdown-wrap");
+        const cb = document.getElementById("cn-dropdown-btn");
+        if (cw) cw.classList.remove("open");
+        if (cb) cb.setAttribute("aria-expanded", "false");
+      }
+      setNavMenuOpen(willOpen);
     });
   }
 
@@ -19738,10 +19804,70 @@ function setupEventListeners() {
   // Language Dropdown toggle & outside click handling
   const langDropdownWrap = document.getElementById("lang-dropdown-wrap");
   const langDropdownBtn = document.getElementById("lang-dropdown-btn");
+  const cnDropdownWrap = document.getElementById("cn-dropdown-wrap");
+  const cnDropdownBtn = document.getElementById("cn-dropdown-btn");
+  const closeCnDropdown = () => {
+    if (cnDropdownWrap) cnDropdownWrap.classList.remove("open");
+    if (cnDropdownBtn) cnDropdownBtn.setAttribute("aria-expanded", "false");
+  };
+  const syncCnCheckboxes = () => {
+    document.querySelectorAll("[data-cn-scope]").forEach((cb) => {
+      cb.checked = isCnEnabled(cb.dataset.cnScope);
+    });
+  };
+  syncCnCheckboxes();
+
+  if (cnDropdownBtn && cnDropdownWrap) {
+    cnDropdownBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      closeNavMenu();
+      if (langDropdownWrap) langDropdownWrap.classList.remove("open");
+      if (langDropdownBtn) langDropdownBtn.setAttribute("aria-expanded", "false");
+      syncCnCheckboxes();
+      const isOpen = cnDropdownWrap.classList.toggle("open");
+      cnDropdownBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    });
+  }
+
+  document.querySelectorAll("[data-cn-scope]").forEach((cb) => {
+    cb.addEventListener("change", () => {
+      const scope = cb.dataset.cnScope;
+      if (!scope) return;
+      cnScopes[scope] = cb.checked;
+      saveCnScopesState();
+      if (scope === "suitcase") {
+        renderShowcase();
+        const statsM = document.getElementById("stats-modal");
+        if (statsM && statsM.style.display === "flex") renderStatsModal();
+        const rosterM = document.getElementById("roster-modal");
+        if (rosterM && rosterM.style.display === "flex") renderRosterModal();
+      } else if (scope === "teams") {
+        refreshOpenTeamModals();
+      } else if (scope === "rotations") {
+        const rotM = document.getElementById("rotations-modal");
+        if (rotM && rotM.style.display === "flex") renderRotations();
+        const presM = document.getElementById("rotation-presets-modal");
+        if (presM && presM.style.display === "flex") renderRotationPresets();
+      } else if (scope === "planner") {
+        const planM = document.getElementById("planner-modal");
+        if (planM && planM.style.display === "flex") renderPlanner();
+      } else if (scope === "tracker") {
+        const trkM = document.getElementById("tracker-modal");
+        if (trkM && trkM.style.display === "flex" && typeof window.renderTrackerModal === "function") {
+          window.renderTrackerModal();
+        }
+      } else if (scope === "infobook") {
+        const bldM = document.getElementById("builds-modal");
+        if (bldM && bldM.style.display === "flex") renderBuilds();
+      }
+    });
+  });
+
   if (langDropdownBtn && langDropdownWrap) {
     langDropdownBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       closeNavMenu();
+      closeCnDropdown();
       const isOpen = langDropdownWrap.classList.toggle("open");
       langDropdownBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
     });
@@ -19752,6 +19878,9 @@ function setupEventListeners() {
       langDropdownWrap.classList.remove("open");
       if (langDropdownBtn) langDropdownBtn.setAttribute("aria-expanded", "false");
     }
+    if (cnDropdownWrap && !cnDropdownWrap.contains(e.target)) {
+      closeCnDropdown();
+    }
     // The menu closes on any outside click, like the language dropdown.
     if (navbarMenuWrap && !navbarMenuWrap.contains(e.target)) closeNavMenu();
   });
@@ -19759,6 +19888,7 @@ function setupEventListeners() {
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
     closeNavMenu();
+    closeCnDropdown();
     if (langDropdownWrap) langDropdownWrap.classList.remove("open");
     if (langDropdownBtn) langDropdownBtn.setAttribute("aria-expanded", "false");
   });
@@ -20085,12 +20215,10 @@ function setupEventListeners() {
     }
   });
 
-  // Export JSON Modal Elements (Export Theme vs Export All)
+  // Export JSON Modal Elements
   const exportJsonModal = document.getElementById("export-json-modal");
   const exportJsonBtnClose = document.getElementById("export-json-btn-close");
   const exportJsonBtnCancel = document.getElementById("export-json-btn-cancel");
-  const btnExportJsonTheme = document.getElementById("btn-export-json-theme");
-  const btnExportJsonRoster = document.getElementById("btn-export-json-roster");
   const btnExportJsonAll = document.getElementById("btn-export-json-all");
 
   function closeExportJsonModal() {
@@ -20123,51 +20251,23 @@ function setupEventListeners() {
     });
   }
 
-  // 1. Export Theme Only (Không bao gồm roster, cho người dùng chia sẻ UI)
-  if (btnExportJsonTheme) {
-    btnExportJsonTheme.addEventListener("click", () => {
-      const themePayload = {
-        version: 2,
-        isThemeOnly: true,
-        boardTitle: localStorage.getItem(TITLE_STORAGE_KEY) || "Suitcase",
-        listingConfig: listingConfig,
-        displayOptions: displayOptions,
-      };
-      const jsonBlob = new Blob([JSON.stringify(themePayload, null, 2)], { type: "application/json" });
-      const blobUrl = URL.createObjectURL(jsonBlob);
-      triggerDownload(blobUrl, `r1999_theme_${new Date().toISOString().slice(0, 10)}.json`);
-      setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
-      closeExportJsonModal();
-    });
-  }
-
-  // 2. Export Roster Only (Chỉ xuất danh sách nhân vật, không đổi UI/Theme của người nhận)
-  if (btnExportJsonRoster) {
-    btnExportJsonRoster.addEventListener("click", () => {
-      const rosterPayload = {
-        version: 2,
-        isRosterOnly: true,
-        roster: userRoster,
-      };
-      const jsonBlob = new Blob([JSON.stringify(rosterPayload, null, 2)], { type: "application/json" });
-      const blobUrl = URL.createObjectURL(jsonBlob);
-      triggerDownload(blobUrl, `r1999_roster_${new Date().toISOString().slice(0, 10)}.json`);
-      setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
-      closeExportJsonModal();
-    });
-  }
-
-  // 3. Export All (Full backup bao gồm cả roster, teams, psychubes và styling)
+  // Export All (Full backup: roster, teams, psychubes, styling, rotations, planner, calculator, pull tracker, CN toggles & all localStorage r1999_* keys)
   if (btnExportJsonAll) {
     btnExportJsonAll.addEventListener("click", () => {
+      const storageSnapshot = {};
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith("r1999_")) {
+          storageSnapshot[k] = localStorage.getItem(k);
+        }
+      }
       const exportPayload = {
-        version: 2,
+        version: 3,
+        exportedAt: new Date().toISOString(),
         roster: userRoster,
         listingConfig: listingConfig,
         displayOptions: displayOptions,
         boardTitle: localStorage.getItem(TITLE_STORAGE_KEY) || "Suitcase",
-        // Teams ride along in the full backup only, shaped exactly like
-        // r1999_teams_v1 so a round-trip is lossless.
         teams: {
           teams: teamsConfig.teams,
           allowUnowned: teamsAllowUnowned,
@@ -20178,6 +20278,7 @@ function setupEventListeners() {
           stripRatio: teamStripRatio,
         },
         psychubes: userPsychubes,
+        storage: storageSnapshot,
       };
       const jsonBlob = new Blob([JSON.stringify(exportPayload, null, 2)], { type: "application/json" });
       const blobUrl = URL.createObjectURL(jsonBlob);
@@ -20234,7 +20335,19 @@ function setupEventListeners() {
             return;
           }
 
-          // Trường hợp 3: File Full Backup v2 (chứa cả roster và config)
+          // Trường hợp 3: File Full Backup v2/v3 (chứa cả roster, config, và toàn bộ storage nếu có)
+          if (imported.storage && typeof imported.storage === "object" && !Array.isArray(imported.storage)) {
+            for (const [k, v] of Object.entries(imported.storage)) {
+              if (k && k.startsWith("r1999_") && typeof v === "string") {
+                localStorage.setItem(k, v);
+              }
+            }
+            loadFutureSightState();
+            document.querySelectorAll("[data-cn-scope]").forEach((cb) => {
+              cb.checked = isCnEnabled(cb.dataset.cnScope);
+            });
+          }
+
           if (imported.roster && typeof imported.roster === "object" && !Array.isArray(imported.roster)) {
             userRoster = imported.roster;
             if (imported.listingConfig && typeof imported.listingConfig === "object") {
@@ -20281,15 +20394,23 @@ function setupEventListeners() {
               sanitizePsychubeState();
               savePsychubes();
             }
-          } else {
+          } else if (!imported.storage) {
             // Trường hợp 4: Direct roster map v1 cũ
             userRoster = imported;
+          } else {
+            loadRoster();
           }
 
           sanitizeRosterState();
           saveRoster();
           applyCustomAppearance();
           renderShowcase();
+          if (imported.storage) {
+            // Reload page so rotations, planner, calculator, pull tracker, and language pick up all restored keys cleanly
+            alert("Full backup imported successfully! The page will reload to apply all settings.");
+            window.location.reload();
+            return;
+          }
           alert("Data imported successfully!");
         } else {
           alert("Invalid JSON format. Please select a valid JSON file.");

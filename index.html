@@ -109,6 +109,46 @@
           </div>
         </div>
 
+        <!-- Toggle CN Dropdown (icon-only, right of Language) -->
+        <div class="cn-dropdown-wrap" id="cn-dropdown-wrap">
+          <button type="button" class="btn btn-secondary cn-dropdown-btn" id="cn-dropdown-btn" aria-haspopup="true" aria-expanded="false" title="Toggle CN" aria-label="Toggle CN">
+            <img src="images/random_icon/future_sight.png" alt="Toggle CN" class="cn-dropdown-icon" />
+          </button>
+          <div class="cn-dropdown-menu" id="cn-dropdown-menu" role="menu">
+            <div class="cn-dropdown-title">Future Sight (CN Contents)</div>
+            <label class="archetype-grid-item cn-dropdown-item">
+              <input type="checkbox" data-cn-scope="suitcase" />
+              <span class="archetype-diamond"></span>
+              <span class="archetype-item-text">Suitcase</span>
+            </label>
+            <label class="archetype-grid-item cn-dropdown-item">
+              <input type="checkbox" data-cn-scope="teams" />
+              <span class="archetype-diamond"></span>
+              <span class="archetype-item-text">Teams</span>
+            </label>
+            <label class="archetype-grid-item cn-dropdown-item">
+              <input type="checkbox" data-cn-scope="rotations" />
+              <span class="archetype-diamond"></span>
+              <span class="archetype-item-text">Rotations</span>
+            </label>
+            <label class="archetype-grid-item cn-dropdown-item">
+              <input type="checkbox" data-cn-scope="planner" />
+              <span class="archetype-diamond"></span>
+              <span class="archetype-item-text">Planner (Character)</span>
+            </label>
+            <label class="archetype-grid-item cn-dropdown-item">
+              <input type="checkbox" data-cn-scope="tracker" />
+              <span class="archetype-diamond"></span>
+              <span class="archetype-item-text">Pull Tracker</span>
+            </label>
+            <label class="archetype-grid-item cn-dropdown-item">
+              <input type="checkbox" data-cn-scope="infobook" />
+              <span class="archetype-diamond"></span>
+              <span class="archetype-item-text">InfoBook</span>
+            </label>
+          </div>
+        </div>
+
         <!-- Menu: a small dropdown for the nav links on narrow screens -->
         <div class="navbar-menu-wrap" id="navbar-menu-wrap">
           <button type="button" class="navbar-hamburger" id="btn-tools-toggle" title="Menu" data-i18n-title="toolbar.menu" aria-label="Menu" aria-haspopup="true" aria-expanded="false">
@@ -375,14 +415,8 @@
           <div class="archetype-section-divider"></div>
         </div>
 
-        <!-- Row: Show CN & Hide Chess -->
+        <!-- Row: Hide Chess & Tiers -->
         <div class="archetype-grid">
-          <label class="archetype-grid-item">
-            <input type="checkbox" id="check-future-sight" />
-            <span class="archetype-diamond"></span>
-            <span class="archetype-item-text"><span data-i18n="opt.showCn">Show CN</span></span>
-          </label>
-
           <label class="archetype-grid-item">
             <input type="checkbox" id="check-hide-chess-pieces" />
             <span class="archetype-diamond"></span>
@@ -2409,7 +2443,7 @@
             <span data-i18n="json.importFromFile">Choose a .json file…</span>
             <input type="file" id="input-import-file" accept=".json" style="display: none;" />
           </label>
-          <p class="json-hint" data-i18n="json.importHint">Theme, roster, full backup and legacy roster files are all detected automatically.</p>
+          <p class="json-hint" data-i18n="json.importHint">Restores your full backup (roster, teams, rotations, planner, pull tracker, theme &amp; settings).</p>
         </div>
 
         <div class="json-divider" role="separator"></div>
@@ -2417,12 +2451,6 @@
         <div class="json-section">
           <div class="json-section-label" data-i18n="json.export">Export</div>
           <div class="json-export-list">
-            <button type="button" class="btn btn-secondary btn-block" id="btn-export-json-theme" data-i18n="export.themeOnly">
-              Export Theme Only
-            </button>
-            <button type="button" class="btn btn-secondary btn-block" id="btn-export-json-roster" data-i18n="export.rosterOnly">
-              Export Roster Only
-            </button>
             <button type="button" class="btn btn-primary btn-block" id="btn-export-json-all" data-i18n="export.all">
               Export All
             </button>
