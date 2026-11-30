@@ -145,7 +145,7 @@ export const GUIDE_CARD_SURFACES = [
   {
     key: "ramona",
     label: "Ramona",
-    image: "images/card_modulo/surface/Ramona_Normal_Card.png",
+    image: "images/card_modulo/surface/Ramona_Normal_Card_New.png",
     frame: "normal",
   },
   {
@@ -157,19 +157,12 @@ export const GUIDE_CARD_SURFACES = [
     // longer offers it.
     hidden: true,
   },
-  {
-    key: "conduit",
-    label: "Conduit",
-    image: "images/card_modulo/surface/Conduit.png",
-    frame: "normal",
-  },
-  {
-    key: "conduit-ultimate",
-    label: "Conduit Ultimate",
-    image: "images/card_modulo/surface/Conduit_Ultimate.png",
-    frame: "ultimate",
-  },
 ];
+
+/** Whether a card is an Energy card (780* special art), drawn with the Energy frame. */
+export function guideCardIsEnergy(card) {
+  return !!(card && typeof card.special === "string" && /\/780\d+\.png$/i.test(card.special));
+}
 
 /** The surfaces the card panel offers in its Extra tab. */
 export const PANEL_CARD_SURFACES = GUIDE_CARD_SURFACES.filter((surface) => !surface.hidden);

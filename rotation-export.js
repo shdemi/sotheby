@@ -70,7 +70,7 @@
   const TEXT_FONT = '400 9.3px "gg sans", "Segoe UI", Arial, sans-serif';
   const TUNE_NOTE_FONT = '400 9.6px "gg sans", "Segoe UI", Arial, sans-serif';
   // The tag ribbon's serif; the size drops when a long tag has to fit a card.
-  const tagFont = (size) => `700 ${size}px ${AMIRI}`;
+  const tagFont = (size) => `400 ${size}px ${AMIRI}`;
 
   // AP Free is gold, Precast the sheet's amber, an authored tag a cool steel.
   const TAG_INK = {
@@ -122,10 +122,23 @@
     // ROT_ULTIMATE_FRAME is declared in app.js; fall back to the shipped numbers.
     return (
       (typeof ROT_ULTIMATE_FRAME !== "undefined" && ROT_ULTIMATE_FRAME) || {
-        image: "images/card_modulo/Ultimate.png",
-        inset: { left: 6.56, top: 7.3, width: 87.98, height: 86.35 },
+        image: "images/card_modulo/Ultimate.png?v=2",
+        inset: { left: 7.0, top: 7.0, width: 86.0, height: 90.0 },
       }
     );
+  }
+
+  function energyFrame() {
+    return (
+      (typeof ROT_ENERGY_FRAME !== "undefined" && ROT_ENERGY_FRAME) || {
+        image: "images/card_modulo/Energy.png",
+        inset: { left: -3.1, top: -20.0, width: 104.5, height: 107.1 },
+      }
+    );
+  }
+
+  function isEnergy(card) {
+    return !!(card && typeof card.special === "string" && /\/780\d+\.png$/i.test(card.special));
   }
 
   function surfaces() {
@@ -149,7 +162,7 @@
   }
 
   const NORMAL_ASPECT = 288 / 376;
-  const ULTIMATE_ASPECT = 183 / 315;
+  const ULTIMATE_ASPECT = 196 / 316;
 
   function cardSize(card, height) {
     return { w: height * (isUltimate(card) ? ULTIMATE_ASPECT : NORMAL_ASPECT), h: height };
@@ -164,7 +177,7 @@
   /* ---- slot measuring ---- */
 
   const CARD_H = 84;
-  const ULTIMATE_H = 126;
+  const ULTIMATE_H = 128;
   const LB_H = 42;
   const OR_CARD_H = 66;
   const OR_STACK_W = 78;
@@ -412,6 +425,9 @@
     const top = bottom - h;
     const art = image(cardArt(card));
     const ultimate = isUltimate(card);
+    const energy = !ultimate && isEnergy(card);
+    const surface = surfaceFor(card.surface);
+    const replacesFrame = !!(surface && surface.replacesFrame);
 
     ctx.save();
     if (opts && opts.behind) {
@@ -420,10 +436,9 @@
 
     if (ultimate) {
       const frame = ultimateFrame();
-      const plate = imageCache.get(frame.image);
-      if (plate && plate.__loaded) ctx.drawImage(plate, x, top, w, h);
       if (art && art.__loaded) {
-        const inset = frame.inset;
+        const inset = (replacesFrame && surface.artInset) || frame.inset;
+        const archRatio = inset.archRatio || 0.26;
         const ax = x + (w * inset.left) / 100;
         const ay = top + (h * inset.top) / 100;
         const aw = (w * inset.width) / 100;
@@ -432,13 +447,45 @@
         // The plate's window is an arch: clip the art to it.
         ctx.beginPath();
         ctx.moveTo(ax, ay + ah);
-        ctx.lineTo(ax, ay + ah * 0.22);
+        ctx.lineTo(ax, ay + ah * archRatio);
         ctx.quadraticCurveTo(ax, ay, ax + aw / 2, ay);
-        ctx.quadraticCurveTo(ax + aw, ay, ax + aw, ay + ah * 0.22);
+        ctx.quadraticCurveTo(ax + aw, ay, ax + aw, ay + ah * archRatio);
         ctx.lineTo(ax + aw, ay + ah);
         ctx.closePath();
         ctx.clip();
         coverDraw(ctx, art, ax, ay, aw, ah);
+        ctx.restore();
+      }
+      if (!replacesFrame) {
+        const plate = imageCache.get(frame.image);
+        if (plate && plate.__loaded) ctx.drawImage(plate, x, top, w, h);
+      }
+    } else if (energy) {
+      const frame = energyFrame();
+      const plate = imageCache.get(frame.image);
+      if (plate && plate.__loaded) {
+        const inset = frame.inset;
+        ctx.drawImage(
+          plate,
+          x + (w * inset.left) / 100,
+          top + (h * inset.top) / 100,
+          (w * inset.width) / 100,
+          (h * inset.height) / 100
+        );
+      }
+      if (art && art.__loaded) {
+        const rx = w * 0.15;
+        const ry = h * 0.12;
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(x, top);
+        ctx.lineTo(x + w - rx, top);
+        ctx.quadraticCurveTo(x + w, top, x + w, top + ry);
+        ctx.lineTo(x + w, top + h);
+        ctx.lineTo(x, top + h);
+        ctx.closePath();
+        ctx.clip();
+        coverDraw(ctx, art, x, top, w, h);
         ctx.restore();
       }
     } else {
@@ -462,11 +509,22 @@
       ctx.globalAlpha = 1;
     }
 
-    // A surface is decoration laid straight over the card, at the card's size.
-    const surface = surfaceFor(card.surface);
+    // A surface is decoration laid straight over the card, at the card's size (or its own inset).
     if (surface && !(opts && opts.behind)) {
       const img = imageCache.get(surface.image);
-      if (img && img.__loaded) ctx.drawImage(img, x, top, w, h);
+      if (img && img.__loaded) {
+        if (surface.inset) {
+          ctx.drawImage(
+            img,
+            x + (w * surface.inset.left) / 100,
+            top + (h * surface.inset.top) / 100,
+            (w * surface.inset.width) / 100,
+            (h * surface.inset.height) / 100
+          );
+        } else {
+          ctx.drawImage(img, x, top, w, h);
+        }
+      }
     }
     ctx.restore();
     return w;
@@ -491,22 +549,29 @@
       const [r, g, b] = ink;
       const px = x + left;
 
-      const grad = ctx.createLinearGradient(px, 0, px + width, 0);
+      let label = String(rotationTagLabel(tag, tagText) || "").trim();
+      let plateW = width;
+      if (key === "custom" && label) {
+        setFont(ctx, tagFont(12.5), "#FFFFFF", "0px");
+        plateW = Math.min(width, Math.max(24, Math.ceil(ctx.measureText(label).width) + 20));
+      }
+
+      const grad = ctx.createLinearGradient(px, 0, px + plateW, 0);
       grad.addColorStop(0, `rgb(${r}, ${g}, ${b})`);
-      grad.addColorStop(0.9, `rgba(${r}, ${g}, ${b}, 0.5)`);
+      grad.addColorStop(0.95, `rgba(${r}, ${g}, ${b}, 0.5)`);
       grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
       ctx.fillStyle = grad;
-      ctx.fillRect(px, y, width, h);
+      ctx.fillRect(px, y, plateW, h);
 
       // Halftone tail: a grid of dark dots on the fading end of the ribbon.
       ctx.save();
       ctx.beginPath();
-      ctx.rect(px + width - 14, y - 1, 14, h + 2);
+      ctx.rect(px + plateW - 14, y - 1, 14, h + 2);
       ctx.clip();
       ctx.fillStyle = "rgba(26, 26, 26, 0.72)";
       const step = 3;
       for (let gy = y - 2, row = 0; gy < y + h + 1; gy += step, row += 1) {
-        for (let gx = px + width - 14; gx < px + width; gx += step) {
+        for (let gx = px + plateW - 14; gx < px + plateW; gx += step) {
           ctx.beginPath();
           ctx.arc(gx + (row % 2 ? step / 2 : 0), gy, 0.9, 0, Math.PI * 2);
           ctx.fill();
@@ -514,11 +579,10 @@
       }
       ctx.restore();
 
-      let label = String(rotationTagLabel(tag, tagText) || "").trim();
       if (label) {
-        const room = width - 17;
-        let size = 11;
-        setFont(ctx, tagFont(size), "#FFFFFF", "0.1px");
+        const room = plateW - 17;
+        let size = 12.5;
+        setFont(ctx, tagFont(size), "#FFFFFF", "0px");
         while (size > 6.5 && ctx.measureText(label).width > room) {
           size -= 0.5;
           setFont(ctx, tagFont(size), "#FFFFFF", "0.1px");
@@ -529,7 +593,7 @@
         }
         ctx.save();
         ctx.beginPath();
-        ctx.rect(px + 5, y, width - 16, h);
+        ctx.rect(px + 5, y, plateW - 16, h);
         ctx.clip();
         ctx.textBaseline = "middle";
         ctx.fillText(label, px + 5, y + h / 2 + 0.5);
@@ -1113,6 +1177,7 @@
     };
 
     add(ultimateFrame().image);
+    add(energyFrame().image);
     add(EMPTY_PLATE);
     surfaces().forEach((surface) => add(surface.image));
 

@@ -885,8 +885,8 @@ console.log("\n=== rotations ===");
   check("an unknown surface is refused", tagCard().surface === "ramona-ultimate", JSON.stringify(tagCard()));
   m.setGuideCardField(id, ri, tagIndex, 0, "surface", "conduit");
   check(
-    "the Conduit surface keeps the normal frame",
-    tagCard().surface === "conduit" && !("frame" in tagCard()),
+    "the removed Conduit surface is refused",
+    tagCard().surface === "ramona-ultimate",
     JSON.stringify(tagCard())
   );
   m.setGuideCardField(id, ri, tagIndex, 0, "surface", "");

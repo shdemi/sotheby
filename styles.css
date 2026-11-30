@@ -7138,6 +7138,7 @@ body.team-resizing * {
 
 /* Share: icon-only, copies the /sim link for the team. */
 .btn-team-share {
+  display: none !important; /* Temporarily hidden until re-enabled */
   background: transparent;
   border: 1px solid rgba(50, 60, 52, 0.35);
   color: #323C34;
@@ -7969,6 +7970,7 @@ body.guide-rail-resizing * {
 
 /* Share: icon-only, copies the /sim link for this build. */
 .builds-share-btn {
+  display: none !important; /* Temporarily hidden until re-enabled */
   margin-left: auto;
   flex: 0 0 auto;
   width: 30px;
@@ -8748,6 +8750,10 @@ body.guide-rail-resizing * {
   outline: 2px solid #ED7D31;
   outline-offset: 3px;
   box-shadow: 0 4px 14px rgba(237, 125, 49, 0.35);
+}
+
+.uttu-skill-card-item.is-selected .rot-card.is-ultimate {
+  border-radius: 50% 50% 0 0 / 31% 31% 0 0;
 }
 
 .rot-card-unique-text {
@@ -11348,8 +11354,19 @@ body.guide-rail-resizing * {
 
 .rotations-filters {
   display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rotations-filter-group {
+  display: flex;
   flex-wrap: wrap;
   gap: 5px;
+}
+
+.rotations-filter-group.is-lead {
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .rotation-filter {
@@ -11685,11 +11702,18 @@ body.guide-rail-resizing * {
 
 .rot-block .archetype-section-header { margin: 0; }
 
-/* The plan's own headers (Team, Notes, Rounds) all use the banner's spine. */
+.rot-block > .build-notes {
+  margin: 0;
+  padding: 12px 16px;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 2px;
+}
+
+/* The plan's own headers (Team, Notes, Rounds) match the other modals' flat spine. */
 #rotations-card .rot-block > .archetype-section-header {
-  border-left-color: #E09532;
-  background:
-    linear-gradient(90deg, rgba(94, 69, 36, 0.4) 0%, rgba(0, 0, 0, 0.4) 45%, rgba(0, 0, 0, 0.4) 100%);
+  border-left-color: #D05126;
+  background: rgba(0, 0, 0, 0.4);
 }
 
 /* The tuning ability closes the team row. It carries the same surface and
@@ -11702,8 +11726,9 @@ body.guide-rail-resizing * {
   align-items: center;
   justify-content: center;
   padding: 7px 14px;
-  border: 1px solid rgba(181, 181, 179, 0.3);
-  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.24);
 }
 
 /* Sized like the member portraits, so the icon carries the tile. */
@@ -11726,8 +11751,15 @@ body.guide-rail-resizing * {
   align-items: center;
   gap: 10px;
   padding: 7px 14px 7px 7px;
-  border: 1px solid rgba(181, 181, 179, 0.3);
-  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.24);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.rot-member:hover {
+  border-color: rgba(237, 125, 49, 0.45);
+  background: rgba(0, 0, 0, 0.34);
 }
 
 .rot-member-avatar {
@@ -11814,9 +11846,6 @@ body.guide-rail-resizing * {
   overflow-y: visible;
   padding-bottom: 8px;
 }
-.rot-rounds-body.has-round-notes {
-  padding-right: 150px;
-}
 
 /* Rounds Scale Control in header */
 .rot-scale-control {
@@ -11871,7 +11900,7 @@ body.guide-rail-resizing * {
 .rot-rounds-column {
   display: flex;
   flex-direction: column;
-  gap: calc(22px * var(--rot-scale, 1));
+  gap: calc(14px * var(--rot-scale, 1));
 }
 
 .rot-round-notes-rail {
@@ -11890,32 +11919,44 @@ body.guide-rail-resizing * {
 .rot-round-note-label {
   position: absolute;
   transform: translateY(-50%);
-  font-family: var(--main-font-family);
-  font-size: 0.72rem;
-  line-height: 1.35;
-  color: #F0E6D2;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+  padding: 2px 10px;
+  background: #111111;
+  border: 1.5px solid rgba(223, 223, 223, 0.5);
+  border-radius: 5px;
+  font-family: 'Amiri', var(--serif-font);
+  font-size: 0.92rem;
+  font-weight: 400;
+  font-feature-settings: "liga" 0;
+  line-height: 1.25;
+  color: #DFDFDF;
   white-space: nowrap;
 }
 
-/* A round is a bracketed number in a gutter beside its cards, the way the plan
-   sheets were written. Nothing else frames the strip. */
+/* Each round sits in its own dark surface card, matching the other modals. */
 .rot-round {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  column-gap: calc(10px * var(--rot-scale, 1));
+  column-gap: calc(12px * var(--rot-scale, 1));
   align-items: start;
+  width: max-content;
+  min-width: 100%;
+  box-sizing: border-box;
+  padding: calc(12px * var(--rot-scale, 1)) calc(16px * var(--rot-scale, 1));
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 2px;
 }
 
-/* The number sits at the top of the gutter, level with the top of the cards.
-   Only its bottom-right corner is ruled: a short amber bracket, square, with the
-   number set in Amiri over whatever the gutter shows through. Zero-padded, so a
-   ten-round plan still lines up.
-   It is neither a full right rule nor a full bottom rule — the two arms are
-   `--rot-corner` long and meet in a right angle, the way a sheet index marks its
-   last entry. No radius: the corner is square on purpose. */
+/* Give rounds with Ultimate cards extra top breathing room so the taller arch
+   stays cleanly inside the round card. */
+.rot-round:has(.rot-card.is-ultimate) {
+  padding-top: calc(30px * var(--rot-scale, 1));
+}
+
+/* Round counter: transparent background with a short, rounded bottom-right
+   #E09532 corner bracket. */
 .rot-round-no {
-  --rot-corner: calc(13px * var(--rot-scale, 1));
+  --rot-corner: calc(15px * var(--rot-scale, 1));
   position: relative;
   grid-column: 1;
   grid-row: 2;
@@ -11924,7 +11965,6 @@ body.guide-rail-resizing * {
   display: flex;
   align-items: center;
   justify-content: center;
-  /* Sits level with the card strip, like the plan sheets. */
   margin-top: calc(24px * var(--rot-scale, 1));
   width: calc(36px * var(--rot-scale, 1));
   height: calc(36px * var(--rot-scale, 1));
@@ -11932,15 +11972,14 @@ body.guide-rail-resizing * {
   background: transparent;
   border: none;
   font-family: 'Amiri', var(--serif-font);
-  font-size: calc(1.4rem * var(--rot-scale, 1));
+  font-size: calc(1.35rem * var(--rot-scale, 1));
   font-weight: 700;
+  font-feature-settings: "liga" 0;
   line-height: 1;
-  letter-spacing: 0;
+  letter-spacing: -0.04em;
   color: #EADCC9;
 }
 
-/* The bracket itself: one arm up the right edge, one along the bottom, both
-   `--rot-corner` long, so the mark is the corner and nothing else. */
 .rot-round-no::after {
   content: "";
   position: absolute;
@@ -11950,6 +11989,7 @@ body.guide-rail-resizing * {
   height: var(--rot-corner);
   border-right: calc(2px * var(--rot-scale, 1)) solid #E09532;
   border-bottom: calc(2px * var(--rot-scale, 1)) solid #E09532;
+  border-bottom-right-radius: calc(8px * var(--rot-scale, 1));
   pointer-events: none;
 }
 
@@ -11974,22 +12014,17 @@ body.guide-rail-resizing * {
   display: inline-flex;
   align-items: center;
   min-height: calc(24px * var(--rot-scale, 1));
-  padding: 0 calc(14px * var(--rot-scale, 1)) 0 calc(11px * var(--rot-scale, 1));
-  border-left: calc(4px * var(--rot-scale, 1)) solid #E09532;
-  background: linear-gradient(
-    90deg,
-    #5E4524 0%,
-    rgba(94, 69, 36, 0.75) 25%,
-    rgba(94, 69, 36, 0.5) 50%,
-    rgba(94, 69, 36, 0.25) 75%,
-    rgba(94, 69, 36, 0) 100%
-  );
+  padding: 0 calc(12px * var(--rot-scale, 1)) 0 calc(10px * var(--rot-scale, 1));
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-left: calc(3px * var(--rot-scale, 1)) solid #D05126;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 2px;
   font-family: 'Amiri', var(--serif-font);
   font-size: calc(0.9rem * var(--rot-scale, 1));
   font-weight: 700;
   line-height: 1;
   letter-spacing: 0.02em;
-  color: #DFDFDF;
+  color: #ECE5D9;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
 }
 
@@ -11998,8 +12033,8 @@ body.guide-rail-resizing * {
   grid-column: 2;
   grid-row: 2;
   display: flex;
-  /* Every card is 5px from its neighbour, whatever shape it is. */
-  gap: calc(5px * var(--rot-scale, 1));
+  /* Every card is 7px from its neighbour, whatever shape it is. */
+  gap: calc(7px * var(--rot-scale, 1));
   flex-wrap: nowrap;
   align-items: flex-end;
   width: max-content;
@@ -12038,7 +12073,7 @@ body.guide-rail-resizing * {
   font-size: calc(0.46rem * var(--rot-scale, 1));
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #6f6a63;
+  color: #8f8a83;
   line-height: 1;
   white-space: nowrap;
 }
@@ -12135,6 +12170,7 @@ body.guide-rail-resizing * {
   position: relative;
   height: calc(84px * var(--rot-scale, 1));
   aspect-ratio: 288 / 376;
+  transition: transform 0.15s ease;
 }
 
 .rot-card-art {
@@ -12150,9 +12186,12 @@ body.guide-rail-resizing * {
   transition: transform 0.15s ease, border-color 0.15s ease;
 }
 
-.rot-slot:hover .rot-card:not(.is-behind):not(.is-mid) .rot-card-art {
-  border-color: rgba(237, 125, 49, 0.55);
+.rot-slot:hover .rot-card:not(.is-behind):not(.is-mid):not(.is-empty) {
   transform: translateY(-2px);
+}
+
+.rot-slot:hover .rot-card:not(.is-behind):not(.is-mid):not(.is-empty) .rot-card-art {
+  border-color: rgba(237, 125, 49, 0.55);
 }
 
 .rot-card.is-mid .rot-card-art,
@@ -12164,8 +12203,8 @@ body.guide-rail-resizing * {
 /* The Ultimate plate is opaque in the middle, so the art is drawn ON TOP of it,
    clipped to the plate's inner window (x 12–172, y 23–294 of a 183×315 card). */
 .rot-card.is-ultimate {
-  height: calc(126px * var(--rot-scale, 1));
-  aspect-ratio: 183 / 315;
+  height: calc(128px * var(--rot-scale, 1));
+  aspect-ratio: 196 / 316;
 }
 
 .rot-card.is-ultimate .rot-card-frame {
@@ -12174,18 +12213,36 @@ body.guide-rail-resizing * {
   width: 100%;
   height: 100%;
   display: block;
-  z-index: 1;
+  z-index: 3;
   pointer-events: none;
 }
 
 .rot-card.is-ultimate .rot-card-art {
-  left: 6.56%;
-  top: 7.30%;
-  width: 87.98%;
-  height: 86.35%;
+  left: 7%;
+  top: 7%;
+  width: 86%;
+  height: 90%;
   border: none;
   box-shadow: none;
-  border-radius: 50% 50% 0 0 / 22% 22% 0 0;
+  border-radius: 50% 50% 0 0 / 26% 26% 0 0;
+}
+
+/* Energy cards sit inside the gold Energy frame, with a rounded top-right corner. */
+.rot-card.is-energy .rot-card-frame {
+  position: absolute;
+  left: -3.1%;
+  top: -20%;
+  width: 104.5%;
+  height: 107.1%;
+  display: block;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.rot-card.is-energy .rot-card-art {
+  border: none;
+  box-shadow: none;
+  border-radius: 0 15% 0 0 / 0 12% 0 0;
 }
 
 /* A surface is decoration laid straight over the card, at the card's own size. */
@@ -12197,6 +12254,14 @@ body.guide-rail-resizing * {
   display: block;
   z-index: 3;
   pointer-events: none;
+}
+
+.rot-card.is-surface-ramona .rot-card-surface {
+  inset: auto;
+  left: -9.52%;
+  top: -10.95%;
+  width: 119.05%;
+  height: 121.43%;
 }
 
 /* The preferred side of an either/or slot. */
@@ -12223,7 +12288,7 @@ body.guide-rail-resizing * {
   position: absolute;
   left: 0;
   top: calc(6px * var(--rot-scale, 1));
-  z-index: 4;
+  z-index: 5;
   display: inline-flex;
   align-items: center;
   /* The ribbon is cut from the card itself: it starts at the card's left edge and
@@ -12236,25 +12301,29 @@ body.guide-rail-resizing * {
      the words, so the ribbon never withholds width the label needs: on a plan
      card that is barely 60px wide, 14px of reserved tail would force the text
      to clip. */
-  padding: 0 calc(8px * var(--rot-scale, 1)) 0 calc(6px * var(--rot-scale, 1));
+  padding: 0 calc(8px * var(--rot-scale, 1)) 0 calc(5px * var(--rot-scale, 1));
   box-sizing: border-box;
   font-family: 'Amiri', var(--serif-font);
-  font-size: calc(11px * var(--rot-scale, 1));
-  font-weight: 700;
+  font-size: calc(12.5px * var(--rot-scale, 1));
+  font-weight: 400;
   line-height: 1;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   color: #FFFFFF;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
   white-space: nowrap;
   overflow: hidden;
   pointer-events: none;
   background: linear-gradient(
     90deg,
     var(--tag-ink) 0%,
-    var(--tag-ink-soft) 90%,
+    var(--tag-ink-soft) 95%,
     var(--tag-ink-none) 100%
   );
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+  box-shadow:
+    inset 1px 0 0 rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(0, 0, 0, 0.32),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.32);
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
 }
 
 /* The halftone tail: a dark dot screen that carries the fade off the card. */
@@ -12284,6 +12353,8 @@ body.guide-rail-resizing * {
   --tag-ink: #6E88AC;
   --tag-ink-soft: rgba(110, 136, 172, 0.5);
   --tag-ink-none: rgba(110, 136, 172, 0);
+  width: fit-content;
+  padding-right: calc(16px * var(--rot-scale, 1));
 }
 
 .rot-card > .rot-tag-plate > .rot-tag-plate-text {
@@ -12294,13 +12365,15 @@ body.guide-rail-resizing * {
   text-overflow: ellipsis;
 }
 
-/* When both tags sit on one card the plaque drops clear of the badge. */
-.rot-card.has-badge > .rot-tag-plate.is-plaque { top: calc(27px * var(--rot-scale, 1)); }
+/* When multiple tags sit on one card each ribbon drops clear of the one above it. */
+.rot-card > .rot-tag-plate + .rot-tag-plate { top: calc(27px * var(--rot-scale, 1)); }
+.rot-card > .rot-tag-plate + .rot-tag-plate + .rot-tag-plate { top: calc(48px * var(--rot-scale, 1)); }
 
 /* An Ultimate card is an arch, so its top corner is empty: the ribbon drops to
    where the art begins, the way the plan sheets draw it. */
 .rot-card.is-ultimate > .rot-tag-plate { top: calc(30px * var(--rot-scale, 1)); }
-.rot-card.is-ultimate.has-badge > .rot-tag-plate.is-plaque { top: calc(51px * var(--rot-scale, 1)); }
+.rot-card.is-ultimate > .rot-tag-plate + .rot-tag-plate { top: calc(51px * var(--rot-scale, 1)); }
+.rot-card.is-ultimate > .rot-tag-plate + .rot-tag-plate + .rot-tag-plate { top: calc(72px * var(--rot-scale, 1)); }
 
 /* A Tuning slot keeps the AP box as a text box; the tuning card shrinks into
    its bottom-right corner so the note and the art never overlap. */
@@ -12357,7 +12430,7 @@ body.guide-rail-resizing * {
   grid-column: 2;
   grid-row: 3;
   position: relative;
-  margin-top: calc(2px * var(--rot-scale, 1));
+  margin-top: calc(6px * var(--rot-scale, 1));
   width: max-content;
   min-width: 100%;
 }
@@ -12382,19 +12455,25 @@ body.guide-rail-resizing * {
 
 .rot-connector {
   fill: none;
-  stroke: rgba(214, 190, 150, 0.7);
-  stroke-width: 1;
+  stroke: rgba(223, 223, 223, 0.5);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .rot-annotation-text {
   display: inline-block;
   max-width: calc(340px * var(--rot-scale, 1));
-  padding: 0 2px;
-  font-family: var(--main-font-family);
-  font-size: calc(0.72rem * var(--rot-scale, 1));
-  line-height: 1.4;
-  color: #F0E6D2;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+  padding: calc(2px * var(--rot-scale, 1)) calc(10px * var(--rot-scale, 1));
+  background: #111111;
+  border: 1.5px solid rgba(223, 223, 223, 0.5);
+  border-radius: calc(5px * var(--rot-scale, 1));
+  font-family: 'Amiri', var(--serif-font);
+  font-size: calc(0.92rem * var(--rot-scale, 1));
+  font-weight: 400;
+  font-feature-settings: "liga" 0;
+  line-height: 1.25;
+  color: #DFDFDF;
 }
 
 /* The note is plain type on the plan's dark ground, so the style only changes
@@ -12518,7 +12597,9 @@ body.guide-rail-resizing * {
     font-size: 0.56rem;
   }
   .rotations-browse-head { gap: 8px; }
-  .rotations-filters { gap: 4px; }
+  .rotations-filters { gap: 6px; }
+  .rotations-filter-group { gap: 4px; }
+  .rotations-filter-group.is-lead { padding-bottom: 6px; }
   .rotation-filter { padding: 3px 7px; font-size: 0.54rem; }
 
   /* A 280px minimum card would overflow a 360px phone. */

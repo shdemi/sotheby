@@ -8,7 +8,7 @@
  * The editor only rewrites the ranges it changes (see json-patch.js), so an
  * untouched file is never modified and a one-field edit is a one-line diff.
  */
-import { Model, FILES, READ_ONLY_FILES, RARITIES, AFFLATUSES, SHAPES, PSYCHUBE_TAGS, PSYCHUBE_RARITIES, ROTATION_ARCHETYPES, EXCLUSIVE_ARCHETYPES, ARCHETYPE_COLORS, TUNINGS, GUIDE_SLOT_TAGS, PANEL_SLOT_TAGS, GUIDE_SLOT_TAG_TEXT_KEY, PANEL_CARD_SURFACES, GUIDE_OTHER_CARDS, GUIDE_ANNOTATION_STYLES, guideSlotLayout, guideSlotTags, guideSlotTagText, guideSlotTagLabel, guideCardIsUltimate, guideSkillIsUltimate, guideCardSurface, validate, readNameTables, diffHunks } from "./model.js";
+import { Model, FILES, READ_ONLY_FILES, RARITIES, AFFLATUSES, SHAPES, PSYCHUBE_TAGS, PSYCHUBE_RARITIES, ROTATION_ARCHETYPES, EXCLUSIVE_ARCHETYPES, ARCHETYPE_COLORS, TUNINGS, GUIDE_SLOT_TAGS, PANEL_SLOT_TAGS, GUIDE_SLOT_TAG_TEXT_KEY, PANEL_CARD_SURFACES, GUIDE_OTHER_CARDS, GUIDE_ANNOTATION_STYLES, guideSlotLayout, guideSlotTags, guideSlotTagText, guideSlotTagLabel, guideCardIsUltimate, guideCardIsEnergy, guideSkillIsUltimate, guideCardSurface, validate, readNameTables, diffHunks } from "./model.js";
 import * as files from "./files.js";
 import * as icons from "./icons.js";
 
@@ -2397,23 +2397,31 @@ function guideTagInfo(key) {
   return GUIDE_SLOT_TAGS.find((tag) => tag.key === key) || null;
 }
 
-/** The card layers: the art, the Ultimate plate when it applies, then a surface. */
+/** The card layers: the art, the Ultimate/Energy plate when it applies, then a surface. */
 function guideCardLayers(card, artSrc) {
   const ultimate = guideCardIsUltimate(card);
+  const energy = !ultimate && guideCardIsEnergy(card);
+  const surface = guideCardSurface(card.surface);
   const inset = ultimate
-    ? { left: 6.56, top: 7.30, width: 87.98, height: 86.35 }
+    ? { left: 7.0, top: 7.0, width: 86.0, height: 90.0 }
     : { left: 0, top: 0, width: 100, height: 100 };
+  const radius = ultimate
+    ? "50% 50% 0 0 / 26% 26% 0 0"
+    : energy
+      ? "0 15% 0 0 / 0 12% 0 0"
+      : "0";
   const artStyle =
     `left:${inset.left}%;top:${inset.top}%;width:${inset.width}%;height:${inset.height}%;` +
-    `border-radius:${ultimate ? "50% 50% 0 0 / 22% 22% 0 0" : "0"}`;
-  const surface = guideCardSurface(card.surface);
+    `border-radius:${radius}`;
   const layers = [el("img", { class: "guide-card-art", src: artSrc, alt: "", style: artStyle })];
   if (ultimate) {
-    layers.push(el("img", { class: "guide-card-frame", src: "../images/card_modulo/Ultimate.png", alt: "" }));
+    layers.push(el("img", { class: "guide-card-frame", src: "../images/card_modulo/Ultimate.png?v=2", alt: "" }));
+  } else if (energy) {
+    layers.push(el("img", { class: "guide-card-frame", src: "../images/card_modulo/Energy.png", alt: "" }));
   }
   // A surface is the same size as its card shape, so it is simply laid on top.
   if (surface) layers.push(el("img", { class: "guide-card-surface", src: `../${surface.image}`, alt: "" }));
-  return { ultimate, surface, html: layers };
+  return { ultimate, energy, surface, html: layers };
 }
 
 /** Reads the payload a drag carries, falling back to the armed one. */
@@ -2902,7 +2910,7 @@ const SPECIAL_CARD_ICONS = SPECIAL_CARD_IDS.map((id) => `images/skills/${id}.png
  * Archetype (760100) and Myth (770*) cards are no longer offered at all.
  */
 const SPECIAL_GROUPS = [
-  { key: "special", label: "Special cards", test: (id) => id.startsWith("780") },
+  { key: "special", label: "Energy cards", test: (id) => id.startsWith("780") },
 ];
 
 function rotationMembers(rotation) {
@@ -3997,8 +4005,8 @@ function renderRotationDetail() {
           }
           const layers = guideCardLayers(card, cardIcon(card));
           const cardEl = el("span", {
-            class: `guide-slot-card${layers.ultimate ? " is-ultimate" : ""}${layers.surface ? ` has-surface is-surface-${layers.surface.key}` : ""}${type === "lb" ? " is-lb" : ""}${card.preferred ? " is-preferred" : ""}${cardIndex === 0 && badge ? " has-badge" : ""}`,
-            title: card.special ? "Special card" : `${card.character} · ${card.skill}`,
+            class: `guide-slot-card${layers.ultimate ? " is-ultimate" : ""}${layers.energy ? " is-energy" : ""}${layers.surface ? ` has-surface is-surface-${layers.surface.key}` : ""}${type === "lb" ? " is-lb" : ""}${card.preferred ? " is-preferred" : ""}${cardIndex === 0 && badge ? " has-badge" : ""}`,
+            title: card.special ? (layers.energy ? "Energy card" : "Special card") : `${card.character} · ${card.skill}`,
             dataset: { frame: layers.ultimate ? "ultimate" : "normal", surface: layers.surface?.key || "" },
           }, [
             ...layers.html,

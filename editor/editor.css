@@ -1188,6 +1188,13 @@ input.guide-round-note-input:focus { outline: none; border-left-color: #F0D060; 
   z-index: 3;
   pointer-events: none;
 }
+.guide-slot-card.is-surface-ramona > .guide-card-surface {
+  inset: auto;
+  left: -9.52%;
+  top: -10.95%;
+  width: 119.05%;
+  height: 121.43%;
+}
 .guide-slot-card.is-lb { height: 42px; }
 .guide-slot-card.is-empty {
   opacity: .55;
@@ -1208,16 +1215,25 @@ input.guide-round-note-input:focus { outline: none; border-left-color: #F0D060; 
 
 /* The Ultimate plate is taller and arched: the art is clipped into its window
    and the plate is drawn on top. */
-.guide-slot-card.is-ultimate { height: 126px; aspect-ratio: 183 / 315; }
+.guide-slot-card.is-ultimate { height: 128px; aspect-ratio: 196 / 316; }
+.guide-slot-card.is-ultimate > .guide-card-frame { z-index: 3; }
 .guide-slot-card.is-ultimate > .guide-card-art {
   inset: auto;
-  left: 6.56%;
-  top: 7.30%;
-  width: 87.98%;
-  height: 86.35%;
-  border-radius: 50% 50% 0 0 / 22% 22% 0 0;
+  left: 7%;
+  top: 7%;
+  width: 86%;
+  height: 90%;
+  border-radius: 50% 50% 0 0 / 26% 26% 0 0;
 }
 .guide-slot-card.is-lb.is-ultimate { height: 63px; }
+
+.guide-slot-card.is-energy > .guide-card-frame {
+  inset: auto;
+  left: -3.1%;
+  top: -20%;
+  width: 104.5%;
+  height: 107.1%;
+}
 
 .guide-slot-remove {
   position: absolute;

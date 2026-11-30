@@ -10411,24 +10411,35 @@ function rotationsVisible() {
   });
 }
 
-function renderRotationFilters() {
-  const host = document.getElementById("rotations-filters");
+function renderRotationFilterGroups(host, activeSet, onChange) {
   if (!host) return;
-  host.innerHTML = ROTATION_ARCHETYPES.map(
-    (tag) =>
-      `<button type="button" class="rotation-filter${rotationArchetypeFilter.has(tag) ? " is-active" : ""}" data-tag="${escapeHtml(
-        tag
-      )}">${escapeHtml(tag)}</button>`
-  ).join("");
+  const lead = ROTATION_ARCHETYPES.filter((tag) => EXCLUSIVE_ARCHETYPES.includes(tag));
+  const rest = ROTATION_ARCHETYPES.filter((tag) => !EXCLUSIVE_ARCHETYPES.includes(tag));
+  const chipHtml = (tag) =>
+    `<button type="button" class="rotation-filter${activeSet.has(tag) ? " is-active" : ""}" data-tag="${escapeHtml(
+      tag
+    )}">${escapeHtml(tag)}</button>`;
+
+  host.innerHTML =
+    `<div class="rotations-filter-group is-lead">${lead.map(chipHtml).join("")}</div>` +
+    `<div class="rotations-filter-group is-archetypes">${rest.map(chipHtml).join("")}</div>`;
 
   host.querySelectorAll(".rotation-filter").forEach((btn) => {
     btn.addEventListener("click", () => {
       const tag = btn.dataset.tag;
-      if (rotationArchetypeFilter.has(tag)) rotationArchetypeFilter.delete(tag);
-      else rotationArchetypeFilter.add(tag);
-      renderRotations();
+      if (activeSet.has(tag)) activeSet.delete(tag);
+      else activeSet.add(tag);
+      onChange();
     });
   });
+}
+
+function renderRotationFilters() {
+  renderRotationFilterGroups(
+    document.getElementById("rotations-filters"),
+    rotationArchetypeFilter,
+    renderRotations
+  );
 }
 
 /** The modal keeps the list on the left and the plan on the right. */
@@ -10500,26 +10511,16 @@ function closeRotationsModal() {
 
 /* ---- Rotation presets: the bundled rotations, copied into the user's list ---- */
 
-/** Draws the archetype filter row inside the presets modal. */
+/** Draws the archetype filter rows inside the presets modal. */
 function renderRotationPresetFilters() {
-  const host = document.getElementById("rotation-presets-filters");
-  if (!host) return;
-  host.innerHTML = ROTATION_ARCHETYPES.map(
-    (tag) =>
-      `<button type="button" class="rotation-filter${rotationPresetArchetypeFilter.has(tag) ? " is-active" : ""}" data-tag="${escapeHtml(
-        tag
-      )}">${escapeHtml(tag)}</button>`
-  ).join("");
-
-  host.querySelectorAll(".rotation-filter").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const tag = btn.dataset.tag;
-      if (rotationPresetArchetypeFilter.has(tag)) rotationPresetArchetypeFilter.delete(tag);
-      else rotationPresetArchetypeFilter.add(tag);
+  renderRotationFilterGroups(
+    document.getElementById("rotation-presets-filters"),
+    rotationPresetArchetypeFilter,
+    () => {
       renderRotationPresetFilters();
       renderRotationPresets();
-    });
-  });
+    }
+  );
 }
 
 function openRotationPresetsModal() {
@@ -10765,9 +10766,14 @@ function rotationTagLabel(tag, slotTagText) {
  * Every other card is just its art, so there is no frame to choose.
  */
 const ROT_ULTIMATE_FRAME = {
-  image: "images/card_modulo/Ultimate.png",
-  inset: { left: 6.56, top: 7.30, width: 87.98, height: 86.35 },
-  radius: "50% 50% 0 0 / 22% 22% 0 0",
+  image: "images/card_modulo/Ultimate.png?v=2",
+  inset: { left: 7.0, top: 7.0, width: 86.0, height: 90.0 },
+  radius: "50% 50% 0 0 / 26% 26% 0 0",
+};
+
+const ROT_ENERGY_FRAME = {
+  image: "images/card_modulo/Energy.png",
+  inset: { left: -3.1, top: -20.0, width: 104.5, height: 107.1 },
 };
 
 /**
@@ -10776,10 +10782,13 @@ const ROT_ULTIMATE_FRAME = {
  * card shape it belongs to.
  */
 const ROT_CARD_SURFACES = [
-  { key: "ramona", label: "Ramona", image: "images/card_modulo/surface/Ramona_Normal_Card.png" },
+  {
+    key: "ramona",
+    label: "Ramona",
+    image: "images/card_modulo/surface/Ramona_Normal_Card_New.png",
+    inset: { left: -9.52, top: -10.95, width: 119.05, height: 121.43 },
+  },
   { key: "ramona-ultimate", label: "Ramona Ultimate", image: "images/card_modulo/surface/Ramona_Ultimate_Card.png" },
-  { key: "conduit", label: "Conduit", image: "images/card_modulo/surface/Conduit.png" },
-  { key: "conduit-ultimate", label: "Conduit Ultimate", image: "images/card_modulo/surface/Conduit_Ultimate.png" },
 ];
 
 function rotationCardSurface(key) {
@@ -10810,6 +10819,11 @@ function rotationCardIsUltimate(card) {
   return rotationSkillIsUltimate(card.character, card.skill);
 }
 
+/** Whether a card is an Energy card (780* special art), drawn with the Energy frame. */
+function rotationCardIsEnergy(card) {
+  return !!(card && typeof card.special === "string" && /\/780\d+\.png$/i.test(card.special));
+}
+
 /** A card's art: a special card is its own image, else the pinned icon wins. */
 function rotationCardArtSrc(card) {
   if (!card) return "";
@@ -10832,7 +10846,9 @@ function rotationSlotLayout(slot) {
 function rotationSlotTags(slot) {
   const tags = Array.isArray(slot?.tags) ? slot.tags.filter((tag) => typeof tag === "string") : [];
   const legacy = ROT_LEGACY_SLOT_TAGS[slot?.type];
-  return legacy && !tags.includes(legacy) ? [...tags, legacy] : tags;
+  const merged = legacy && !tags.includes(legacy) ? [...tags, legacy] : tags;
+  const order = new Map(ROT_SLOT_TAGS.map((tag, index) => [tag.key, index]));
+  return [...merged].sort((a, b) => (order.get(a) ?? 99) - (order.get(b) ?? 99));
 }
 
 function rotationTagInfo(key) {
@@ -10843,8 +10859,12 @@ function rotationTagInfo(key) {
 function rotationCardHtml(card, variant, plates = "", hasBadge = false) {
   if (!card) return "";
   const ultimate = rotationCardIsUltimate(card);
+  const energy = !ultimate && rotationCardIsEnergy(card);
+  const surface = rotationCardSurface(card.surface);
   const cls = ["rot-card"];
   if (ultimate) cls.push("is-ultimate");
+  if (energy) cls.push("is-energy");
+  if (surface) cls.push(`is-surface-${surface.key}`);
   // `variant` is "lb" for a quarter-size card, or "mid" / "behind" for the cards
   // stacked behind an OR slot's front card.
   if (variant) cls.push(`is-${variant}`);
@@ -10853,14 +10873,14 @@ function rotationCardHtml(card, variant, plates = "", hasBadge = false) {
   const className = cls.join(" ");
 
   const art = escapeHtml(rotationCardArtSrc(card));
-  const surface = rotationCardSurface(card.surface);
   const title = card.special
     ? ""
     : ` title="${escapeHtml(displayCharName(resolveCharacterName(card.character) || card.character))}"`;
 
   return `<span class="${className}"${title}>
       <img class="rot-card-art" src="${art}" alt="" />
-      ${ultimate ? `<img class="rot-card-frame" src="${ROT_ULTIMATE_FRAME.image}" alt="" />` : ""}
+      ${ultimate && !(surface && surface.replacesFrame) ? `<img class="rot-card-frame" src="${ROT_ULTIMATE_FRAME.image}" alt="" />` : ""}
+      ${energy ? `<img class="rot-card-frame" src="${ROT_ENERGY_FRAME.image}" alt="" />` : ""}
       ${surface ? `<img class="rot-card-surface" src="${escapeHtml(surface.image)}" alt="" />` : ""}
       ${plates}
     </span>`;
@@ -10994,7 +11014,7 @@ function fitRotationTagPlates(root = document) {
     const fits = () => {
       const style = getComputedStyle(plate);
       const pad = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
-      const room = plate.getBoundingClientRect().width - pad;
+      const room = card.getBoundingClientRect().width - pad;
       return words() <= room - 0.5;
     };
     let size = parseFloat(getComputedStyle(plate).fontSize) || 12;
@@ -11037,8 +11057,8 @@ function drawRoundNoteRail(root = document) {
         return slots[slots.length - 1].getBoundingClientRect().right;
       })
     );
-    const spineX = contentRight - bodyBox.left + 10;
-    svg.setAttribute("width", String(Math.max(1, bodyBox.width)));
+    const spineX = contentRight - bodyBox.left + 26;
+    let maxRight = bodyBox.width;
     svg.setAttribute("height", String(Math.max(1, bodyBox.height)));
 
     labels.forEach((label, index) => {
@@ -11062,14 +11082,19 @@ function drawRoundNoteRail(root = document) {
       if (style === "box") {
         line(`M ${x} ${top} V ${bottom}`);
       } else {
-        // The ticks point back at the rounds, so the bracket reads "] rounds".
-        line(`M ${x} ${top} H ${x - 5} M ${x} ${bottom} H ${x - 5} M ${x} ${top} V ${bottom}`);
+        // Rounded bracket pointing back at the rounds, with a short horizontal branch to the note box.
+        const r = Math.min(4, Math.max(1, (bottom - top) / 4));
+        line(`M ${x - 6} ${top} H ${x - r} Q ${x} ${top} ${x} ${top + r} V ${bottom - r} Q ${x} ${bottom} ${x - r} ${bottom} H ${x - 6}`);
+        line(`M ${x} ${(top + bottom) / 2} H ${x + 8}`);
       }
 
       // The label sits beside the spine, vertically centred on its span.
       label.style.top = `${Math.round((top + bottom) / 2)}px`;
       label.style.left = `${Math.round(x + 8)}px`;
+      maxRight = Math.max(maxRight, x + 8 + label.getBoundingClientRect().width + 16);
     });
+    svg.setAttribute("width", String(Math.ceil(maxRight)));
+    rail.style.minWidth = `${Math.ceil(maxRight)}px`;
   }
 }
 
@@ -11143,12 +11168,9 @@ function drawRotationConnectors(root = document) {
       };
       if (style === "box") {
         line(`M ${mid} ${top} V ${stem}`);
-      } else if (style === "fork") {
-        line(`M ${left} ${top} V ${bar} H ${right} V ${top}`);
-        line(`M ${mid} ${bar} V ${stem}`);
       } else {
-        // Both ends start on the cards' bottom edge, then a bar, then a stem.
-        line(`M ${left} ${top} V ${bar} H ${right} V ${top}`);
+        const r = Math.min(4, Math.max(1, (right - left) / 4), Math.max(1, bar - top));
+        line(`M ${left} ${top} V ${bar - r} Q ${left} ${bar} ${left + r} ${bar} H ${right - r} Q ${right} ${bar} ${right} ${bar - r} V ${top}`);
         line(`M ${mid} ${bar} V ${stem}`);
       }
     });

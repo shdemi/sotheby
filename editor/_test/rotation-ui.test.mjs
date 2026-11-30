@@ -172,10 +172,10 @@ const afterCard = await roundInfo(0);
 check("the placeholder became a card", afterCard.placeholders === afterStamp.placeholders - 1, JSON.stringify(afterCard));
 check("the slot count is unchanged", afterCard.slots === afterStamp.slots, `${afterCard.slots}`);
 
-console.log("\n=== the special cards sit below the characters' cards ===");
+console.log("\n=== the energy cards sit below the characters' cards ===");
 const specials = await page.evaluate(() => {
   const body = document.getElementById("float-hand-body");
-  const title = [...body.querySelectorAll(".hand-group-title")].find((n) => n.textContent.trim() === "Special cards");
+  const title = [...body.querySelectorAll(".hand-group-title")].find((n) => n.textContent.trim() === "Energy cards");
   const grid = [...body.querySelectorAll(".special-card-grid")].pop() || null;
   return {
     title: title ? title.textContent.trim() : "",
@@ -194,8 +194,8 @@ const specials = await page.evaluate(() => {
   };
 });
 check(
-  "a Special cards group follows the character blocks",
-  specials.title === "Special cards" && specials.belowMembers,
+  "an Energy cards group follows the character blocks",
+  specials.title === "Energy cards" && specials.belowMembers,
   JSON.stringify(specials)
 );
 check(
@@ -390,8 +390,8 @@ const surfaceImg = await page.evaluate(() =>
 );
 check("the surface is drawn over the card", surfaceImg, String(surfaceImg));
 
-console.log("\n=== Conduit is offered as a second surface ===");
-check("the Conduit surface is offered", surfaceTiles.includes("conduit"), JSON.stringify(surfaceTiles));
+console.log("\n=== Conduit is no longer offered as a surface ===");
+check("the Conduit surface is not offered", !surfaceTiles.includes("conduit"), JSON.stringify(surfaceTiles));
 
 console.log("\n=== the free-text tag carries the author's words ===");
 await page.evaluate(() => {
