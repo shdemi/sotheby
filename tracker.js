@@ -956,8 +956,7 @@
         const cnt = entries.length;
         const hPct = cnt > 0 ? Math.max(6, Math.round((cnt / max6) * 100)) : 0;
         const pct = total6InDist > 0 ? ((cnt / total6InDist) * 100).toFixed(1) : "0.0";
-        const delay = Math.min(idx * 4, 240);
-        return `<div class="tracker-dist-col" data-dist-rarity="6" data-dist-pity="${idx + 1}" data-dist-count="${cnt}" data-dist-pct="${pct}" data-dist-entries="${escapeHtml(entries.join("\n"))}"><div class="tracker-dist-bar is-r6" style="height:${hPct}%;animation-delay:${delay}ms"></div></div>`;
+        return `<div class="tracker-dist-col" data-dist-rarity="6" data-dist-pity="${idx + 1}" data-dist-count="${cnt}" data-dist-pct="${pct}" data-dist-entries="${escapeHtml(entries.join("\n"))}"><div class="tracker-dist-bar is-r6" style="height:${hPct}%"></div></div>`;
       })
       .join("");
 
@@ -971,8 +970,7 @@
       .map((cnt, idx) => {
         const hPct = cnt > 0 ? Math.max(6, Math.round((cnt / max5) * 100)) : 0;
         const pct = total5InDist > 0 ? ((cnt / total5InDist) * 100).toFixed(1) : "0.0";
-        const delay = idx * 12;
-        return `<div class="tracker-dist-col" data-dist-rarity="5" data-dist-pity="${idx + 1}" data-dist-count="${cnt}" data-dist-pct="${pct}"><div class="tracker-dist-bar is-r5" style="height:${hPct}%;animation-delay:${delay}ms"></div></div>`;
+        return `<div class="tracker-dist-col" data-dist-rarity="5" data-dist-pity="${idx + 1}" data-dist-count="${cnt}" data-dist-pct="${pct}"><div class="tracker-dist-bar is-r5" style="height:${hPct}%"></div></div>`;
       })
       .join("");
 

@@ -18273,30 +18273,11 @@ span.planner-char-tile-img {
   border-right: none;
 }
 
-@keyframes trackerDistBarGrow {
-  from {
-    transform: scaleY(0);
-    opacity: 0.25;
-  }
-  to {
-    transform: scaleY(1);
-    opacity: 1;
-  }
-}
-
 .tracker-dist-bar {
   width: 100%;
   background: #DD9925;
   min-height: 0;
-  transform-origin: bottom;
-  animation: trackerDistBarGrow 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
-  transition: opacity 0.12s ease, filter 0.12s ease;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tracker-dist-bar {
-    animation: none;
-  }
+  transition: opacity 0.12s ease;
 }
 
 .tracker-dist-bar.is-r6 {
