@@ -28,6 +28,7 @@
     <button class="tab" data-tab="builds" role="tab">InfoBook</button>
     <button class="tab" data-tab="rotations" role="tab">Rotations</button>
     <button class="tab" data-tab="patterns" role="tab">Skins &amp; Naming</button>
+    <button class="tab" data-tab="banners" role="tab">Pull Banners</button>
     <button class="tab" data-tab="credits" role="tab">Credits</button>
     <button class="tab" data-tab="i18n" role="tab">i18n</button>
     <button class="tab" data-tab="review" role="tab">Review<span class="badge" id="review-badge" hidden>0</span></button>
@@ -169,6 +170,27 @@
     </aside>
     <div class="detail" id="i18n-detail">
       <div class="empty">Select a translation key.</div>
+    </div>
+  </section>
+
+  <!-- ============ Pull Banners ============ -->
+  <section class="pane" data-pane="banners">
+    <aside class="list" id="banner-list">
+      <div class="list-tools">
+        <input type="search" id="banner-search" placeholder="Search banner or character…" autocomplete="off">
+        <div class="list-filters" id="banner-filters">
+          <button class="chip on" data-banner-filter="all">All</button>
+          <button class="chip" data-banner-filter="custom">Custom</button>
+          <button class="chip" data-banner-filter="edited">Edited</button>
+          <button class="chip" id="banner-new">+ New banner</button>
+          <button class="chip" id="banner-aliases-btn">Normalize Rules</button>
+        </div>
+        <div class="list-count" id="banner-count"></div>
+      </div>
+      <div class="list-body" id="banner-list-body"></div>
+    </aside>
+    <div class="detail" id="banner-detail">
+      <div class="empty">Select a banner or open Normalize Rules.</div>
     </div>
   </section>
 

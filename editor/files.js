@@ -27,6 +27,7 @@ export const CONTENT_FILES = new Set([
   "guide_skills.json",
   "credits.json",
   "i18n.json",
+  "tracker_banners.json",
 ]);
 
 export const dirFor = (name) => (CONTENT_FILES.has(name) ? CONTENT_DIR : DATA_DIR);
@@ -50,10 +51,11 @@ export const WRITABLE = [
   "guide_skills.json",
   "credits.json",
   "i18n.json",
+  "tracker_banners.json",
 ];
 
 /** Files the editor reads but never writes. */
-export const READ_ONLY = ["ArcanistMap.json"];
+export const READ_ONLY = ["ArcanistMap.json", "banners.json"];
 
 /* ------------------------------------------------------------------ *
  * Reading

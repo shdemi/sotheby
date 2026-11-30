@@ -33,10 +33,13 @@ export const FILES = [
   "guide_skills.json",
   "credits.json",
   "i18n.json",
+  "tracker_banners.json",
 ];
 
 /** Read-only inputs: maintained elsewhere, never written by the editor. */
-export const READ_ONLY_FILES = ["ArcanistMap.json"];
+export const READ_ONLY_FILES = ["ArcanistMap.json", "banners.json"];
+
+export const TRACKER_BANNER_CATEGORIES = ["char", "event", "ripples", "special", "standard", "beginner"];
 
 export const RARITIES = ["2", "3", "4", "5", "6"];
 export const AFFLATUSES = ["Beast", "Plant", "Star", "Mineral", "Spirit", "Intellect", "Mineral_Star"];
@@ -492,6 +495,7 @@ export class Model {
       this.docs[name] = new JsonDoc(texts[name]);
     }
     this.arcanistMap = opts.arcanistMap || [];
+    this.baseBanners = opts.banners || [];
     this.aliases = (opts.nameTables && opts.nameTables.aliases) || {};
     this.canonicalOverrides = (opts.nameTables && opts.nameTables.canonicalOverrides) || {};
 
@@ -2469,6 +2473,191 @@ export class Model {
     return FILES.filter((name) => this.docs[name] && this.docs[name].changedFromOriginal());
   }
 
+  /* ---- Pull Tracker Banners (content/tracker_banners.json) ---- */
+
+  trackerBannersData() {
+    const val = this.value("tracker_banners.json");
+    if (!val || typeof val !== "object") return { aliases: {}, customBanners: [], overrides: {} };
+    return {
+      aliases: val.aliases && typeof val.aliases === "object" ? val.aliases : {},
+      customBanners: Array.isArray(val.customBanners) ? val.customBanners : [],
+      overrides: val.overrides && typeof val.overrides === "object" ? val.overrides : {},
+    };
+  }
+
+  _classifyBaseBanner(b) {
+    const type = String(b.type || "");
+    const name = String(b.name || "");
+    const nl = name.toLowerCase();
+    if (type === "Beginner" || name === "The First Drop of Rain") return "beginner";
+    if (type === "Standard" || name === "Amongst the Lake") return "standard";
+    if (type === "Ripples" || nl === "ripples on the water" || (b.rule && b.rule.track === "ripples")) return "ripples";
+    if (
+      type === "Yearning" ||
+      nl.startsWith("abundance of the water") ||
+      nl.startsWith("invitation from the water") ||
+      nl === "yearning of the water" ||
+      nl === "revelation of the water" ||
+      nl === "promise of the water" ||
+      nl === "boon of the water" ||
+      nl === "golden spindle" ||
+      nl === "the snow of dushuo" ||
+      nl === "from the lake's heart" ||
+      (b.rule && (b.rule.kind === "thread" || b.rule.kind === "inGroup"))
+    ) {
+      return "special";
+    }
+    if (type === "Limited" || type === "Event" || type === "Collab") return "event";
+    return "char";
+  }
+
+  trackerBannerEntries() {
+    const tb = this.trackerBannersData();
+    const baseMap = new Map();
+    for (const b of this.baseBanners) {
+      if (!b || !b.name) continue;
+      const key = b.name.toLowerCase();
+      let entry = baseMap.get(key);
+      const targets = (b.targets || []).map((x) => x && x.name).filter(Boolean);
+      const fiveStar = (b.fiveStar || []).map((x) => x && x.name).filter(Boolean);
+      if (!entry) {
+        entry = {
+          origName: b.name,
+          category: this._classifyBaseBanner(b),
+          server: b.server === "global" ? "global" : "cn",
+          targets: new Set(targets),
+          fiveStar: new Set(fiveStar),
+          version: b.version || "",
+          start: b.start || "",
+        };
+        baseMap.set(key, entry);
+      } else {
+        if (b.server === "global") entry.server = "global";
+        targets.forEach((n) => entry.targets.add(n));
+        fiveStar.forEach((n) => entry.fiveStar.add(n));
+        if (b.start && (!entry.start || b.start > entry.start)) entry.start = b.start;
+      }
+    }
+
+    const list = [];
+    tb.customBanners.forEach((cb, index) => {
+      if (!cb) return;
+      const name = String(cb.name || "").trim();
+      list.push({
+        id: `custom:${index}`,
+        isCustom: true,
+        customIndex: index,
+        origName: name,
+        displayName: name,
+        category: cb.category || "char",
+        server: cb.server || "global",
+        targets: Array.isArray(cb.targets) ? [...cb.targets] : [],
+        fiveStar: Array.isArray(cb.fiveStar) ? [...cb.fiveStar] : [],
+        version: cb.version || "",
+        start: "",
+        isOverridden: false,
+      });
+    });
+
+    const baseList = [...baseMap.values()].sort((a, b) => (b.start || "").localeCompare(a.start || ""));
+    for (const b of baseList) {
+      const ov = tb.overrides[b.origName] || null;
+      list.push({
+        id: `base:${b.origName}`,
+        isCustom: false,
+        customIndex: -1,
+        origName: b.origName,
+        displayName: ov && ov.displayName ? ov.displayName : b.origName,
+        category: ov && ov.category ? ov.category : b.category,
+        server: b.server,
+        targets: ov && Array.isArray(ov.targets) ? [...ov.targets] : [...b.targets],
+        fiveStar: ov && Array.isArray(ov.fiveStar) ? [...ov.fiveStar] : [...b.fiveStar],
+        baseCategory: b.category,
+        baseTargets: [...b.targets],
+        baseFiveStar: [...b.fiveStar],
+        version: b.version,
+        start: b.start,
+        isOverridden: Boolean(ov),
+      });
+    }
+    return list;
+  }
+
+  _ensureTrackerBannersDoc() {
+    const doc = this.doc("tracker_banners.json");
+    if (!doc) throw new Error("tracker_banners.json is not loaded");
+    if (!doc.value || typeof doc.value !== "object") doc.set([], { aliases: {}, customBanners: [], overrides: {} });
+    if (!doc.value.aliases || typeof doc.value.aliases !== "object") doc.set(["aliases"], {});
+    if (!Array.isArray(doc.value.customBanners)) doc.set(["customBanners"], []);
+    if (!doc.value.overrides || typeof doc.value.overrides !== "object") doc.set(["overrides"], {});
+    return doc;
+  }
+
+  addCustomTrackerBanner(entry) {
+    const doc = this._ensureTrackerBannersDoc();
+    const list = doc.value.customBanners;
+    const item = {
+      name: String(entry.name || "").trim(),
+      category: entry.category || "char",
+      server: entry.server || "global",
+      targets: Array.isArray(entry.targets) ? entry.targets : [],
+      fiveStar: Array.isArray(entry.fiveStar) ? entry.fiveStar : [],
+    };
+    doc.set(["customBanners"], [item, ...list]);
+    return 0;
+  }
+
+  updateCustomTrackerBanner(index, patch) {
+    const doc = this._ensureTrackerBannersDoc();
+    const cur = doc.value.customBanners[index];
+    if (!cur) return;
+    const next = { ...cur, ...patch };
+    doc.set(["customBanners", index], next);
+  }
+
+  removeCustomTrackerBanner(index) {
+    const doc = this._ensureTrackerBannersDoc();
+    const list = doc.value.customBanners.filter((_, i) => i !== index);
+    doc.set(["customBanners"], list);
+  }
+
+  setTrackerBannerOverride(origName, patch) {
+    const doc = this._ensureTrackerBannersDoc();
+    const cur = doc.value.overrides[origName] || {};
+    const next = { ...cur, ...patch };
+    for (const k of Object.keys(next)) {
+      if (next[k] === undefined || next[k] === null || next[k] === "") delete next[k];
+    }
+    if (next.displayName === origName) delete next.displayName;
+    if (Object.keys(next).length === 0) {
+      doc.remove(["overrides", origName]);
+    } else {
+      doc.set(["overrides", origName], next);
+    }
+  }
+
+  clearTrackerBannerOverride(origName) {
+    const doc = this._ensureTrackerBannersDoc();
+    if (doc.value.overrides && Object.prototype.hasOwnProperty.call(doc.value.overrides, origName)) {
+      doc.remove(["overrides", origName]);
+    }
+  }
+
+  setTrackerBannerAlias(rawKey, targetName) {
+    const doc = this._ensureTrackerBannersDoc();
+    const k = String(rawKey || "").trim().toLowerCase();
+    const v = String(targetName || "").trim();
+    if (!k || !v) return;
+    doc.set(["aliases", k], v);
+  }
+
+  removeTrackerBannerAlias(rawKey) {
+    const doc = this._ensureTrackerBannersDoc();
+    if (doc.value.aliases && Object.prototype.hasOwnProperty.call(doc.value.aliases, rawKey)) {
+      doc.remove(["aliases", rawKey]);
+    }
+  }
+
   /** { filename: patched text } for the changed files only. */
   output() {
     const out = {};
@@ -2940,6 +3129,34 @@ export function validate(model) {
         if (bar.val !== undefined && !Number.isFinite(Number(bar.val))) err(`${label}[${i}].bars[${j}]: val must be a number`);
       });
     });
+  }
+
+  if (model.doc("tracker_banners.json")) {
+    const tb = model.trackerBannersData();
+    const seenCustom = new Set();
+    tb.customBanners.forEach((cb, i) => {
+      const name = String((cb && cb.name) || "").trim();
+      if (!name) err(`tracker_banners.json → customBanners[${i}]: banner name cannot be empty`);
+      else if (seenCustom.has(name.toLowerCase())) err(`tracker_banners.json → customBanners[${i}]: duplicate banner "${name}"`);
+      else seenCustom.add(name.toLowerCase());
+      if (cb && cb.category && !TRACKER_BANNER_CATEGORIES.includes(cb.category)) {
+        err(`tracker_banners.json → customBanners[${i}]: unknown category "${cb.category}"`);
+      }
+      if (cb && Array.isArray(cb.targets)) checkList("tracker_banners.json", `customBanners[${i}].targets`, cb.targets);
+      if (cb && Array.isArray(cb.fiveStar)) checkList("tracker_banners.json", `customBanners[${i}].fiveStar`, cb.fiveStar);
+    });
+    for (const [k, v] of Object.entries(tb.aliases)) {
+      if (!String(k).trim()) err(`tracker_banners.json → aliases: alias key cannot be empty`);
+      if (!String(v || "").trim()) err(`tracker_banners.json → aliases["${k}"]: target banner name cannot be empty`);
+    }
+    for (const [orig, ov] of Object.entries(tb.overrides)) {
+      if (!ov || typeof ov !== "object") continue;
+      if (ov.category && !TRACKER_BANNER_CATEGORIES.includes(ov.category)) {
+        err(`tracker_banners.json → overrides["${orig}"]: unknown category "${ov.category}"`);
+      }
+      if (Array.isArray(ov.targets)) checkList("tracker_banners.json", `overrides["${orig}"].targets`, ov.targets);
+      if (Array.isArray(ov.fiveStar)) checkList("tracker_banners.json", `overrides["${orig}"].fiveStar`, ov.fiveStar);
+    }
   }
 
   return { errors, warnings };

@@ -8,7 +8,7 @@
  * The editor only rewrites the ranges it changes (see json-patch.js), so an
  * untouched file is never modified and a one-field edit is a one-line diff.
  */
-import { Model, FILES, READ_ONLY_FILES, RARITIES, AFFLATUSES, SHAPES, PSYCHUBE_TAGS, PSYCHUBE_RARITIES, ROTATION_ARCHETYPES, EXCLUSIVE_ARCHETYPES, ARCHETYPE_COLORS, TUNINGS, GUIDE_SLOT_TAGS, PANEL_SLOT_TAGS, GUIDE_SLOT_TAG_TEXT_KEY, PANEL_CARD_SURFACES, GUIDE_OTHER_CARDS, GUIDE_ANNOTATION_STYLES, guideSlotLayout, guideSlotTags, guideSlotTagText, guideSlotTagLabel, guideCardIsUltimate, guideCardIsEnergy, guideSkillIsUltimate, guideCardSurface, validate, readNameTables, diffHunks } from "./model.js";
+import { Model, FILES, READ_ONLY_FILES, RARITIES, AFFLATUSES, SHAPES, PSYCHUBE_TAGS, PSYCHUBE_RARITIES, ROTATION_ARCHETYPES, EXCLUSIVE_ARCHETYPES, ARCHETYPE_COLORS, TUNINGS, GUIDE_SLOT_TAGS, PANEL_SLOT_TAGS, GUIDE_SLOT_TAG_TEXT_KEY, PANEL_CARD_SURFACES, GUIDE_OTHER_CARDS, GUIDE_ANNOTATION_STYLES, TRACKER_BANNER_CATEGORIES, guideSlotLayout, guideSlotTags, guideSlotTagText, guideSlotTagLabel, guideCardIsUltimate, guideCardIsEnergy, guideSkillIsUltimate, guideCardSurface, validate, readNameTables, diffHunks } from "./model.js";
 import * as files from "./files.js";
 import * as icons from "./icons.js";
 
@@ -20,7 +20,8 @@ const state = {
   model: null,
   appJs: "",
   tab: "characters",
-  selected: { characters: null, psychubes: null, teams: null },
+  selected: { characters: null, psychubes: null, teams: null, banners: "__aliases__" },
+  bannerFilter: "all",
   filters: { rarity: null, afflatus: null, flags: new Set(), archetypes: new Set() },
   buildFilters: { rarity: null, afflatus: null, onlyWithBuild: false },
   chubeRarities: new Set(PSYCHUBE_RARITIES),
@@ -91,8 +92,10 @@ async function load() {
 
   const missing = [...files.WRITABLE, ...files.READ_ONLY].filter((n) => loaded.texts[n] === undefined);
   const nameTables = readNameTables(loaded.appJs);
+  const bannersJson = loaded.texts["banners.json"] ? JSON.parse(loaded.texts["banners.json"]) : null;
   state.model = new Model(loaded.texts, {
     arcanistMap: JSON.parse(loaded.texts["ArcanistMap.json"]),
+    banners: (bannersJson && bannersJson.banners) || [],
     nameTables,
   });
 
@@ -127,6 +130,8 @@ function renderAll() {
   renderTeamList();
   renderTeamDetail();
   renderPatterns();
+  renderBannerList();
+  renderBannerDetail();
   renderCredits();
   renderBuildList();
   renderRotationList();
@@ -167,6 +172,7 @@ function afterEdit({ list = true, detail = true } = {}) {
     if (state.tab === "teams") renderTeamList();
     if (state.tab === "builds") renderBuildList();
     if (state.tab === "rotations") renderRotationList();
+    if (state.tab === "banners") renderBannerList();
     if (state.tab === "i18n") renderI18nList();
   }
   if (detail) {
@@ -175,6 +181,7 @@ function afterEdit({ list = true, detail = true } = {}) {
     if (state.tab === "teams") renderTeamDetail();
     if (state.tab === "builds") renderBuildDetail();
     if (state.tab === "rotations") renderRotationDetail();
+    if (state.tab === "banners") renderBannerDetail();
     if (state.tab === "i18n") renderI18nDetail();
   }
   if (state.tab === "patterns") renderPatterns();
@@ -1636,6 +1643,393 @@ function addTeamFlow() {
   } catch (e) {
     banner(e.message);
   }
+}
+
+/* ------------------------------------------------------------------ *
+ * Pull Banners (content/tracker_banners.json)
+ * ------------------------------------------------------------------ */
+
+function pickArcanistForBanner(existingList, onPick) {
+  const model = state.model;
+  const items = model.characters.filter((n) => !existingList.includes(n));
+  openPicker(
+    items,
+    (picked) => onPick(picked),
+    null,
+    (name) => ({
+      label: name,
+      img: model.character(name)?.avatar || "",
+    })
+  );
+}
+
+function renderBannerList() {
+  if (!state.model) return;
+  const listEl = $("banner-list-body");
+  const countEl = $("banner-count");
+  if (!listEl || !countEl) return;
+
+  for (const chip of document.querySelectorAll("[data-banner-filter]")) {
+    chip.classList.toggle("on", chip.dataset.bannerFilter === state.bannerFilter);
+  }
+  const aliasBtn = $("banner-aliases-btn");
+  if (aliasBtn) aliasBtn.classList.toggle("on", state.selected.banners === "__aliases__");
+
+  const q = ($("banner-search")?.value || "").trim().toLowerCase();
+  const entries = state.model.trackerBannerEntries().filter((b) => {
+    if (state.bannerFilter === "custom" && !b.isCustom) return false;
+    if (state.bannerFilter === "edited" && !b.isCustom && !b.isOverridden) return false;
+    if (!q) return true;
+    return (
+      b.displayName.toLowerCase().includes(q) ||
+      b.origName.toLowerCase().includes(q) ||
+      b.targets.some((t) => t.toLowerCase().includes(q)) ||
+      b.fiveStar.some((t) => t.toLowerCase().includes(q))
+    );
+  });
+
+  countEl.textContent = `${entries.length} banner${entries.length === 1 ? "" : "s"}`;
+  listEl.replaceChildren();
+
+  for (const b of entries) {
+    const badge = b.isCustom ? "custom" : b.isOverridden ? "edited" : b.category;
+    const leadChar = b.targets[0] ? state.model.character(b.targets[0]) : null;
+    const row = el(
+      "div",
+      {
+        class: `row${state.selected.banners === b.id ? " on" : ""}`,
+        onclick: () => {
+          state.selected.banners = b.id;
+          renderBannerList();
+          renderBannerDetail();
+        },
+      },
+      [
+        leadChar && leadChar.avatar
+          ? el("img", { src: leadChar.avatar, alt: "", class: "face" })
+          : el("div", { class: "row-avatar-empty" }),
+        el("div", { class: "row-main" }, [
+          el("div", { class: "row-title", text: b.displayName || "(unnamed)" }),
+          el("div", {
+            class: "row-sub",
+            text: `${b.category} · ${b.server}${b.targets.length ? " · " + b.targets.join(", ") : ""}`,
+          }),
+        ]),
+        el("span", { class: `pill${b.isCustom || b.isOverridden ? " on" : ""}`, text: badge }),
+      ]
+    );
+    listEl.appendChild(row);
+  }
+}
+
+function renderBannerDetail() {
+  if (!state.model) return;
+  const host = $("banner-detail");
+  if (!host) return;
+  host.replaceChildren();
+
+  if (state.selected.banners === "__aliases__") {
+    renderBannerAliasesDetail(host);
+    return;
+  }
+
+  const entries = state.model.trackerBannerEntries();
+  const entry = entries.find((b) => b.id === state.selected.banners);
+  if (!entry) {
+    host.appendChild(el("div", { class: "empty", text: "Select a banner on the left, or click Normalize Rules." }));
+    return;
+  }
+
+  const model = state.model;
+  const renderArcanistChips = (list, onChange) => {
+    const wrap = el("div", { style: "display:flex;flex-wrap:wrap;gap:6px;align-items:center;" });
+    for (const name of list) {
+      const ch = model.character(name);
+      wrap.appendChild(
+        el(
+          "span",
+          {
+            class: "chip on",
+            style: "display:inline-flex;align-items:center;gap:6px;padding:3px 8px 3px 4px;",
+          },
+          [
+            ch && ch.avatar
+              ? el("img", {
+                  src: ch.avatar,
+                  alt: "",
+                  style: "width:22px;height:22px;border-radius:4px;object-fit:cover;flex:none;",
+                })
+              : null,
+            document.createTextNode(name),
+            el("button", {
+              class: "chip-x",
+              title: `Remove ${name}`,
+              text: "×",
+              style:
+                "background:none;border:none;color:inherit;cursor:pointer;padding:0 2px;font-size:14px;line-height:1;",
+              onclick: () => onChange(list.filter((x) => x !== name)),
+            }),
+          ]
+        )
+      );
+    }
+    wrap.appendChild(
+      el("button", {
+        class: "btn btn-ghost",
+        text: "+ Add character",
+        onclick: () => pickArcanistForBanner(list, (picked) => onChange([...list, picked])),
+      })
+    );
+    return wrap;
+  };
+
+  if (entry.isCustom) {
+    const idx = entry.customIndex;
+    const card = el("div", { class: "card" }, [
+      el("div", { class: "detail-head" }, [
+        el("h2", { text: entry.displayName || "New Custom Banner" }),
+        el("button", {
+          class: "btn btn-ghost",
+          text: "Delete banner",
+          onclick: () => {
+            model.removeCustomTrackerBanner(idx);
+            state.selected.banners = "__aliases__";
+            afterEdit();
+          },
+        }),
+      ]),
+      el("div", { class: "field" }, [
+        el("label", { class: "field-label", text: "Banner name" }),
+        el("input", {
+          type: "text",
+          value: entry.displayName,
+          dataset: { focusKey: `cb-name-${idx}` },
+          oninput: (e) => {
+            model.updateCustomTrackerBanner(idx, { name: e.target.value });
+            afterEdit();
+          },
+        }),
+      ]),
+      el("div", { class: "field-row" }, [
+        el("div", { class: "field" }, [
+          el("label", { class: "field-label", text: "Pool / Category" }),
+          el(
+            "select",
+            {
+              onchange: (e) => {
+                model.updateCustomTrackerBanner(idx, { category: e.target.value });
+                afterEdit();
+              },
+            },
+            TRACKER_BANNER_CATEGORIES.map((c) =>
+              el("option", { value: c, selected: entry.category === c, text: c })
+            )
+          ),
+        ]),
+        el("div", { class: "field" }, [
+          el("label", { class: "field-label", text: "Server" }),
+          el(
+            "select",
+            {
+              onchange: (e) => {
+                model.updateCustomTrackerBanner(idx, { server: e.target.value });
+                afterEdit();
+              },
+            },
+            ["global", "cn"].map((s) =>
+              el("option", { value: s, selected: entry.server === s, text: s })
+            )
+          ),
+        ]),
+      ]),
+      el("div", { class: "field" }, [
+        el("label", { class: "field-label", text: "6★ Rate-up Targets (for 50/50 WR)" }),
+        renderArcanistChips(entry.targets, (next) => {
+          model.updateCustomTrackerBanner(idx, { targets: next });
+          afterEdit();
+        }),
+      ]),
+      el("div", { class: "field" }, [
+        el("label", { class: "field-label", text: "5★ Rate-up Targets" }),
+        renderArcanistChips(entry.fiveStar, (next) => {
+          model.updateCustomTrackerBanner(idx, { fiveStar: next });
+          afterEdit();
+        }),
+      ]),
+    ]);
+    host.appendChild(card);
+    return;
+  }
+
+  // Existing banner from data/banners.json (editable via overrides)
+  const card = el("div", { class: "card" }, [
+    el("div", { class: "detail-head" }, [
+      el("h2", { text: entry.displayName }),
+      entry.isOverridden
+        ? el("button", {
+            class: "btn btn-ghost",
+            text: "Reset override",
+            onclick: () => {
+              model.clearTrackerBannerOverride(entry.origName);
+              afterEdit();
+            },
+          })
+        : null,
+    ]),
+    el("p", {
+      class: "hint",
+      text: `Base name in data/banners.json: "${entry.origName}" (${entry.server}${entry.version ? `, v${entry.version}` : ""}). Renaming it here also auto-normalizes pulls from the old name to the new display name in Pull Tracker.`,
+    }),
+    el("div", { class: "field" }, [
+      el("label", { class: "field-label", text: "Display name in Pull Tracker" }),
+      el("input", {
+        type: "text",
+        value: entry.displayName,
+        dataset: { focusKey: `ov-name-${entry.origName}` },
+        oninput: (e) => {
+          const val = e.target.value;
+          model.setTrackerBannerOverride(entry.origName, { displayName: val.trim() === entry.origName ? "" : val });
+          afterEdit();
+        },
+      }),
+    ]),
+    el("div", { class: "field" }, [
+      el("label", { class: "field-label", text: "Pool / Category" }),
+      el(
+        "select",
+        {
+          onchange: (e) => {
+            const val = e.target.value;
+            model.setTrackerBannerOverride(entry.origName, { category: val === entry.baseCategory ? "" : val });
+            afterEdit();
+          },
+        },
+        TRACKER_BANNER_CATEGORIES.map((c) =>
+          el("option", { value: c, selected: entry.category === c, text: c })
+        )
+      ),
+    ]),
+    el("div", { class: "field" }, [
+      el("label", { class: "field-label", text: "6★ Rate-up Targets" }),
+      renderArcanistChips(entry.targets, (next) => {
+        model.setTrackerBannerOverride(entry.origName, { targets: next });
+        afterEdit();
+      }),
+    ]),
+    el("div", { class: "field" }, [
+      el("label", { class: "field-label", text: "5★ Rate-up Targets" }),
+      renderArcanistChips(entry.fiveStar, (next) => {
+        model.setTrackerBannerOverride(entry.origName, { fiveStar: next });
+        afterEdit();
+      }),
+    ]),
+  ]);
+  host.appendChild(card);
+}
+
+function renderBannerAliasesDetail(host) {
+  const model = state.model;
+  const tb = model.trackerBannersData();
+  const entries = Object.entries(tb.aliases).sort((a, b) => a[0].localeCompare(b[0]));
+
+  let newRaw = "";
+  let newTarget = "";
+
+  const card = el("div", { class: "card" }, [
+    el("h2", { text: "Banner Name Normalization (Aliases)" }),
+    el("p", {
+      class: "hint",
+      text: "Any pull record whose banner matches a Raw Name (case-insensitive) is automatically normalized to the Canonical Name when Pull Tracker loads, imports, or renders.",
+    }),
+    el("div", { class: "field-row" }, [
+      el("div", { class: "field" }, [
+        el("label", { class: "field-label", text: "Raw / Variant Name (lowercase)" }),
+        el("input", {
+          type: "text",
+          placeholder: "e.g. myth at her fingertips",
+          oninput: (e) => { newRaw = e.target.value; },
+        }),
+      ]),
+      el("div", { class: "field" }, [
+        el("label", { class: "field-label", text: "Canonical Banner Name" }),
+        el("input", {
+          type: "text",
+          placeholder: "e.g. The Myth at Her Fingertips",
+          oninput: (e) => { newTarget = e.target.value; },
+        }),
+      ]),
+      el("div", { class: "field", style: "flex:0 0 auto;align-self:flex-end;" }, [
+        el("button", {
+          class: "btn btn-primary",
+          text: "+ Add rule",
+          onclick: () => {
+            if (!newRaw.trim() || !newTarget.trim()) {
+              banner("Enter both a raw name and a canonical banner name.");
+              return;
+            }
+            model.setTrackerBannerAlias(newRaw, newTarget);
+            afterEdit();
+          },
+        }),
+      ]),
+    ]),
+    el(
+      "div",
+      { class: "alias-table" },
+      entries.map(([raw, target]) =>
+        el("div", { class: "field-row", style: "align-items:center;margin-top:8px;" }, [
+          el("input", {
+            type: "text",
+            value: raw,
+            readonly: true,
+            style: "flex:1;opacity:0.85;",
+          }),
+          el("span", { text: "→", style: "padding:0 6px;opacity:0.7;" }),
+          el("input", {
+            type: "text",
+            value: target,
+            dataset: { focusKey: `alias-${raw}` },
+            style: "flex:1;",
+            oninput: (e) => {
+              if (e.target.value.trim()) {
+                model.setTrackerBannerAlias(raw, e.target.value);
+                afterEdit({ list: false, detail: false });
+              }
+            },
+          }),
+          el("button", {
+            class: "btn btn-ghost",
+            text: "Delete",
+            onclick: () => {
+              model.removeTrackerBannerAlias(raw);
+              afterEdit();
+            },
+          }),
+        ])
+      )
+    ),
+  ]);
+  host.appendChild(card);
+}
+
+function addBannerFlow() {
+  const name = window.prompt("Name for the new Pull Tracker banner:");
+  if (name === null) return;
+  const clean = name.trim();
+  if (!clean) {
+    banner("Banner name cannot be empty.");
+    return;
+  }
+  const idx = state.model.addCustomTrackerBanner({
+    name: clean,
+    category: "char",
+    server: "global",
+    targets: [],
+    fiveStar: [],
+  });
+  state.selected.banners = `custom:${idx}`;
+  setTab("banners");
+  banner(`Added banner "${clean}".`, "info");
 }
 
 /* ------------------------------------------------------------------ *
@@ -4806,7 +5200,21 @@ function wire() {
   $("team-search").addEventListener("input", renderTeamList);
   $("build-search").addEventListener("input", renderBuildList);
   $("rotation-search").addEventListener("input", renderRotationList);
+  $("banner-search")?.addEventListener("input", renderBannerList);
   $("i18n-search")?.addEventListener("input", renderI18nList);
+
+  for (const chip of document.querySelectorAll("[data-banner-filter]")) {
+    chip.addEventListener("click", () => {
+      state.bannerFilter = chip.dataset.bannerFilter;
+      renderBannerList();
+    });
+  }
+  $("banner-new")?.addEventListener("click", addBannerFlow);
+  $("banner-aliases-btn")?.addEventListener("click", () => {
+    state.selected.banners = "__aliases__";
+    renderBannerList();
+    renderBannerDetail();
+  });
 
   // psychube rarity filters and the new-psychube action
   for (const rarity of PSYCHUBE_RARITIES) {

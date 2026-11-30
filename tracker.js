@@ -179,13 +179,16 @@
     return alias || clean;
   }
 
+  let trackerBannerAliases = {
+    "abundance of the water: the first milestone": "Abundance of the Water",
+    "myth at her fingertips": "The Myth at Her Fingertips",
+  };
+
   function normalizeBannerName(name) {
     const clean = String(name || "").trim();
     if (!clean) return "";
-    if (clean.toLowerCase() === "abundance of the water: the first milestone") {
-      return "Abundance of the Water";
-    }
-    return clean;
+    const low = clean.toLowerCase();
+    return trackerBannerAliases[low] || clean;
   }
 
   function getArcanistRarity(name, fallbackRarity) {
@@ -216,8 +219,9 @@
     if (bannersLoaded) return;
     bannersLoaded = true;
     try {
-      const [bannersRes, raritiesRes, fsRes] = await Promise.all([
+      const [bannersRes, trackerBannersRes, raritiesRes, fsRes] = await Promise.all([
         fetch("data/banners.json").then((r) => (r.ok ? r.json() : null)).catch(() => null),
+        fetch("content/tracker_banners.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
         fetch("data/characters_by_rarity.json").then((r) => (r.ok ? r.json() : null)).catch(() => null),
         fetch("data/future_sight.json").then((r) => (r.ok ? r.json() : null)).catch(() => null),
       ]);
@@ -293,6 +297,86 @@
       globalBannerKeys.add("amongst the lake");
       nameSet.add("The First Drop of Rain");
       globalBannerKeys.add("the first drop of rain");
+
+      if (trackerBannersRes && typeof trackerBannersRes === "object") {
+        if (trackerBannersRes.aliases && typeof trackerBannersRes.aliases === "object") {
+          for (const [rawAlias, targetName] of Object.entries(trackerBannersRes.aliases)) {
+            const ak = String(rawAlias || "").trim().toLowerCase();
+            const tv = String(targetName || "").trim();
+            if (ak && tv) trackerBannerAliases[ak] = tv;
+          }
+        }
+
+        if (trackerBannersRes.overrides && typeof trackerBannersRes.overrides === "object") {
+          for (const [origName, ov] of Object.entries(trackerBannersRes.overrides)) {
+            if (!ov || typeof ov !== "object") continue;
+            const origKey = String(origName || "").trim().toLowerCase();
+            const meta = bannerMetaMap.get(origKey);
+            const displayName = String(ov.displayName || "").trim();
+            const finalName = displayName || (meta ? meta.name : String(origName || "").trim());
+            const finalKey = finalName.toLowerCase();
+
+            if (displayName && origKey && finalKey !== origKey) {
+              trackerBannerAliases[origKey] = displayName;
+              BANNER_ALIASES[origKey] = finalKey;
+              if (globalBannerKeys.has(origKey)) globalBannerKeys.add(finalKey);
+            }
+
+            if (meta) {
+              if (displayName) meta.name = displayName;
+              if (ov.category) {
+                meta.category = ov.category;
+                meta.track = ov.category === "ripples" ? "ripples" : (ov.category === "char" || ov.category === "event") ? "rateUp" : "solo";
+              }
+              if (Array.isArray(ov.targets)) meta.targets = new Set(ov.targets.filter(Boolean));
+              if (Array.isArray(ov.fiveStar)) meta.fiveStar = new Set(ov.fiveStar.filter(Boolean));
+              bannerMetaMap.set(finalKey, meta);
+            } else if (finalName) {
+              const cat = ov.category || "char";
+              bannerMetaMap.set(finalKey, {
+                name: finalName,
+                category: cat,
+                targets: new Set(Array.isArray(ov.targets) ? ov.targets.filter(Boolean) : []),
+                fiveStar: new Set(Array.isArray(ov.fiveStar) ? ov.fiveStar.filter(Boolean) : []),
+                track: cat === "ripples" ? "ripples" : (cat === "char" || cat === "event") ? "rateUp" : "solo",
+                kind: cat === "char" || cat === "event" ? "rateUp" : "none",
+                version: "",
+              });
+            }
+            if (finalName) nameSet.add(finalName);
+          }
+        }
+
+        if (Array.isArray(trackerBannersRes.customBanners)) {
+          trackerBannersRes.customBanners.forEach((cb) => {
+            if (!cb || !cb.name) return;
+            const name = String(cb.name).trim();
+            if (!name) return;
+            const key = name.toLowerCase();
+            const cat = cb.category || "char";
+            const server = cb.server || "global";
+            nameSet.add(name);
+            if (server === "global") globalBannerKeys.add(key);
+            bannerMetaMap.set(key, {
+              name,
+              category: cat,
+              targets: new Set(Array.isArray(cb.targets) ? cb.targets.filter(Boolean) : []),
+              fiveStar: new Set(Array.isArray(cb.fiveStar) ? cb.fiveStar.filter(Boolean) : []),
+              track: cat === "ripples" ? "ripples" : (cat === "char" || cat === "event") ? "rateUp" : "solo",
+              kind: cat === "char" || cat === "event" ? "rateUp" : "none",
+              version: cb.version || "",
+            });
+          });
+        }
+      }
+
+      if (pulls.length > 0) {
+        pulls = pulls.map((p) => {
+          const nb = normalizeBannerName(p.banner);
+          return nb !== p.banner ? { ...p, banner: nb } : p;
+        });
+      }
+
       allBannerNames = Array.from(nameSet);
     } catch (e) {
       console.warn("Could not load tracker metadata", e);
@@ -498,8 +582,8 @@
       const l5 = fives.filter((x) => x.wl5 === "L").length;
       const g5 = fives.filter((x) => x.wl5 === "G").length;
 
-      const avg6 = sixes.length > 0 ? sixes.reduce((s, x) => s + (x.pity6 || 0), 0) / sixes.length : 0;
-      const avg5 = fives.length > 0 ? fives.reduce((s, x) => s + (x.pity5 || 0), 0) / fives.length : 0;
+      const avg6 = sixes.length > 0 ? total / sixes.length : 0;
+      const avg5 = fives.length > 0 ? total / fives.length : 0;
 
       return {
         total,
@@ -940,7 +1024,7 @@
       const b = normalizeBannerName(rawName);
       if (!b) return;
       const key = b.toLowerCase();
-      if (!trackerCnOn && globalBannerKeys.size > 0 && !globalBannerKeys.has(key)) return;
+      if (!trackerCnOn && globalBannerKeys.size > 0 && !globalBannerKeys.has(key) && !(BANNER_ALIASES[key] && globalBannerKeys.has(BANNER_ALIASES[key]))) return;
       if (key === "the myth at her fingertips" && bannerMap.has("myth at her fingertips")) return;
       if (key === "myth at her fingertips" && bannerMap.has("the myth at her fingertips")) return;
       const info = getBannerInfo(b);
@@ -1541,7 +1625,7 @@
           .filter((x) => x && (x.arcanist || x.ArcanistName) && (x.banner || x.BannerType))
           .map((x, idx) => {
             const arc = normalizeArcanistName(x.arcanist || x.ArcanistName);
-            const ban = String(x.banner || x.BannerType).trim();
+            const ban = normalizeBannerName(x.banner || x.BannerType);
             const ts = Number(x.timestamp ?? x.Timestamp);
             return {
               id: x.id || `imp_${ts}_${idx}`,
@@ -1590,7 +1674,7 @@
               id: `korn_${x.Timestamp}_${idx}`,
               arcanist: arc,
               rarity: getArcanistRarity(arc, x.Rarity),
-              banner: String(x.BannerType).trim(),
+              banner: normalizeBannerName(x.BannerType),
               timestamp: Number(x.Timestamp),
             };
           });
