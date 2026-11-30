@@ -1719,62 +1719,79 @@
 
     if (cleanWords.length === 0) return [];
 
-    // Group words in the right-hand Summon Time region into horizontal lines to find row anchors
+    // Find date & time tokens in the right-hand Summon Time region directly (ignoring noisy tokens between them)
     const rightWords = cleanWords
       .filter((w) => w.xc > imgW * (isCropped ? 0.62 : 0.68))
       .sort((a, b) => a.yc - b.yc || a.x0 - b.x0);
 
-    const rowTol = Math.max(8, imgH * 0.022);
-    const rightLines = [];
+    const rowTol = Math.max(10, imgH * 0.025);
+    const datePartRe = /(\d{4}-\d{2}-\d{2})/;
+    const timePartRe = /(\d{2}:\d{2}:\d{2})/;
+    const fullDateTimeRe = /(\d{4}[-\s]?\d{2}[-\s]?\d{2}\s*\d{2}[:\s]?\d{2}[:\s]?\d{2})/;
+
+    const dateTokens = [];
+    const timeTokens = [];
+    const anchors = [];
+    const usedTimes = new Set();
+
     for (const w of rightWords) {
-      const last = rightLines[rightLines.length - 1];
-      if (last && Math.abs(w.yc - last.yc) <= rowTol) {
-        last.words.push(w);
-        last.yc = last.words.reduce((s, x) => s + x.yc, 0) / last.words.length;
-      } else {
-        rightLines.push({ yc: w.yc, words: [w] });
+      const fm = w.text.match(fullDateTimeRe);
+      if (fm) {
+        const dateStr = fm[1].replace(
+          /(\d{4})[-\s]?(\d{2})[-\s]?(\d{2})\s*(\d{2})[:\s]?(\d{2})[:\s]?(\d{2})/,
+          "$1-$2-$3 $4:$5:$6"
+        );
+        const ts = new Date(dateStr).getTime();
+        if (!isNaN(ts)) {
+          anchors.push({ ts, yc: w.yc, xStart: w.x0 });
+          continue;
+        }
+      }
+      const dm = w.text.match(datePartRe);
+      if (dm) dateTokens.push({ val: dm[1], yc: w.yc, x0: w.x0 });
+      const tm = w.text.match(timePartRe);
+      if (tm) timeTokens.push({ val: tm[1], yc: w.yc, x0: w.x0 });
+    }
+
+    for (const dt of dateTokens) {
+      let bestIdx = -1;
+      let bestDy = Infinity;
+      for (let i = 0; i < timeTokens.length; i++) {
+        if (usedTimes.has(i)) continue;
+        const dy = Math.abs(timeTokens[i].yc - dt.yc);
+        if (dy <= rowTol && timeTokens[i].x0 > dt.x0 && dy < bestDy) {
+          bestDy = dy;
+          bestIdx = i;
+        }
+      }
+      const timeStr = bestIdx >= 0 ? timeTokens[bestIdx].val : "00:00:00";
+      if (bestIdx >= 0) usedTimes.add(bestIdx);
+      const ts = new Date(`${dt.val} ${timeStr}`).getTime();
+      if (!isNaN(ts)) {
+        anchors.push({ ts, yc: dt.yc, xStart: dt.x0 });
       }
     }
 
-    const dateRe = /(\d{4}[-\s]?\d{2}[-\s]?\d{2}\s*\d{2}[:\s]?\d{2}[:\s]?\d{2})/;
-    const anchors = [];
-    for (const line of rightLines) {
-      line.words.sort((a, b) => a.x0 - b.x0);
-      const joined = line.words.map((w) => w.text).join(" ");
-      const m = joined.match(dateRe);
-      if (!m) continue;
-      const dateStr = m[1].replace(
-        /(\d{4})[-\s]?(\d{2})[-\s]?(\d{2})\s*(\d{2})[:\s]?(\d{2})[:\s]?(\d{2})/,
-        "$1-$2-$3 $4:$5:$6"
-      );
-      const ts = new Date(dateStr).getTime();
-      if (isNaN(ts)) continue;
-      anchors.push({
-        ts,
-        yc: line.yc,
-        xStart: line.words[0].x0,
-      });
-    }
-
     if (anchors.length === 0) {
-      if (debugLines) debugLines.push(`anchors=0 (rightLines=${rightLines.length}, words=${cleanWords.length}, img=${imgW}x${imgH}, cropped=${isCropped})`);
+      if (debugLines) debugLines.push(`anchors=0 (dateTokens=${dateTokens.length}, timeTokens=${timeTokens.length}, words=${cleanWords.length}, img=${imgW}x${imgH}, cropped=${isCropped})`);
       return [];
     }
     anchors.sort((a, b) => a.yc - b.yc);
 
-    // Row height & half-row window (handles 2-line wrapped banner names)
+    // Row height & half-row window (handles 2-line wrapped banner names; clamped to 1 row height)
     let rowStep = imgH * 0.09;
     if (anchors.length >= 2) {
       const diffs = [];
       for (let i = 1; i < anchors.length; i++) {
         const d = anchors[i].yc - anchors[i - 1].yc;
-        if (d > imgH * 0.03) diffs.push(d);
+        if (d > imgH * 0.04 && d < imgH * 0.16) diffs.push(d);
       }
       if (diffs.length > 0) {
         diffs.sort((a, b) => a - b);
         rowStep = diffs[Math.floor(diffs.length / 2)];
       }
     }
+    rowStep = Math.max(imgH * 0.06, Math.min(imgH * 0.13, rowStep));
     const halfRow = rowStep * 0.48;
 
     // Column split X: prefer header "Name" / "Type" centers if found, otherwise proportional
