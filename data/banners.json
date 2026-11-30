@@ -1,6 +1,6 @@
 {
   "source": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSZ_xS_5dfuvV7-yfitOqCw7e8VVkqtfWCAkcFpXLYTvx7XXR7lg2e1wjTLBZJJAleeEKm-f1Y7gNI_/pubhtml",
-  "fetchedAt": "2026-11-15T04:40:55.508Z",
+  "fetchedAt": "2026-11-30T17:38:01.837Z",
   "predictedLagDays": 84,
   "banners": [
     {
@@ -17229,6 +17229,47 @@
         {
           "id": 3103,
           "name": "Mr. Duncan"
+        }
+      ],
+      "rule": {
+        "kind": "rateUp",
+        "share": 0.5,
+        "choose": 0,
+        "separatePity": false,
+        "freePulls": 0,
+        "discountFirst10": 0,
+        "maxPulls": 0,
+        "track": "rateUp",
+        "selectFirstSix": false,
+        "guarantee": true
+      },
+      "ambiguous": false
+    },
+    {
+      "id": "cn:34121:2026-11-24",
+      "server": "cn",
+      "name": "Soaring Aspirations",
+      "nameZh": "鸿羽若有凌云志",
+      "version": "4.1",
+      "type": "Rerun",
+      "note": "",
+      "start": "2026-11-24",
+      "end": "2026-12-08",
+      "poolId": 34121,
+      "targets": [
+        {
+          "id": 3137,
+          "name": "Cheng Heguang"
+        }
+      ],
+      "fiveStar": [
+        {
+          "id": 3016,
+          "name": "Baby Blue"
+        },
+        {
+          "id": 3060,
+          "name": "Blonney"
         }
       ],
       "rule": {

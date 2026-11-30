@@ -1,6 +1,6 @@
 {
   "source": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSZ_xS_5dfuvV7-yfitOqCw7e8VVkqtfWCAkcFpXLYTvx7XXR7lg2e1wjTLBZJJAleeEKm-f1Y7gNI_/pubhtml",
-  "fetchedAt": "2026-11-15T04:40:55.508Z",
+  "fetchedAt": "2026-11-30T17:38:01.837Z",
   "global": [
     {
       "server": "global",
@@ -2242,6 +2242,17 @@
     },
     {
       "server": "cn",
+      "type": "Rerun",
+      "name": "Soaring Aspirations",
+      "version": "4.1",
+      "rateUp6": "Cheng Heguang",
+      "rateUp5": ["Blonney", "Ulu"],
+      "note": "",
+      "start": "2026-11-24",
+      "end": "2026-12-08"
+    },
+    {
+      "server": "cn",
       "type": "Limited",
       "name": "The Unswerving Navigator",
       "version": "4.0",
@@ -2323,7 +2334,7 @@
       "name": "The Future's Foundation",
       "version": "4.0",
       "rateUp6": "Cornerstone",
-      "rateUp5": [],
+      "rateUp5": ["Satsuki", "Brimley"],
       "note": "",
       "start": "2026-10-27",
       "end": "2026-11-10"

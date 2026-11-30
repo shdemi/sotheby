@@ -16431,7 +16431,7 @@ span.planner-char-tile-img {
 }
 
 .calc-chart-area {
-  fill: rgba(237, 125, 49, 0.09);
+  fill: url(#calc-area-grad);
   pointer-events: none;
 }
 
@@ -16542,6 +16542,12 @@ span.planner-char-tile-img {
   stroke-width: 1;
 }
 
+.calc-grid-v {
+  stroke: rgba(255, 255, 255, 0.05);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+
 .calc-zero-line {
   stroke: rgba(221, 56, 56, 0.55);
   stroke-width: 1;
@@ -16555,62 +16561,164 @@ span.planner-char-tile-img {
   font-variant-numeric: tabular-nums;
 }
 
+.calc-chart-glow {
+  fill: none;
+  stroke: rgba(237, 125, 49, 0.2);
+  stroke-width: 6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
 .calc-chart-line {
   fill: none;
   stroke: #ED7D31;
-  stroke-width: 2;
+  stroke-width: 2.2;
   stroke-linejoin: round;
   stroke-linecap: round;
   vector-effect: non-scaling-stroke;
 }
 
-/* One dot per planned banner, on the day its pulls are spent. The whole group is
-   the button, so the label above the dot is part of the hit box. */
-.calc-dot {
-  cursor: pointer;
-}
-
-.calc-dot circle {
+.calc-chart-end {
   fill: #ED7D31;
   stroke: #1b1b1b;
   stroke-width: 1.5;
-  transition: fill 0.15s ease;
+  pointer-events: none;
+}
+
+/* One dot per planned banner, on the day its pulls are spent. The whole group is
+   the button, so the top milestone pin and the cost pill are part of the hit box. */
+.calc-dot {
+  --calc-kind-ink: #ED7D31;
+  cursor: pointer;
+}
+
+.calc-dot[data-kind="Debut"] {
+  --calc-kind-ink: #D4EDBC;
+}
+
+.calc-dot[data-kind="Ripples"] {
+  --calc-kind-ink: #C6DBE1;
+}
+
+.calc-dot[data-kind="Rerun"] {
+  --calc-kind-ink: #FFE5A0;
+}
+
+.calc-dot[data-kind="Limited"] {
+  --calc-kind-ink: #E4695F;
+}
+
+.calc-dot[data-kind="Event"] {
+  --calc-kind-ink: #5A9BE2;
+}
+
+.calc-dot-stem {
+  stroke: var(--calc-kind-ink);
+  stroke-opacity: 0.45;
+  stroke-width: 1.25;
+  stroke-dasharray: 2.5 3;
+  transition: stroke-opacity 0.15s ease;
+}
+
+.calc-dot-ring {
+  fill: none;
+  stroke: var(--calc-kind-ink);
+  stroke-opacity: 0.75;
+  stroke-width: 1.5;
+  transition: stroke-width 0.15s ease, stroke-opacity 0.15s ease;
+}
+
+.calc-dot-point {
+  fill: var(--calc-kind-ink);
+  stroke: #1b1b1b;
+  stroke-width: 1.5;
+  transition: fill 0.15s ease, r 0.15s ease;
+}
+
+.calc-dot-pill {
+  fill: rgba(18, 17, 16, 0.9);
+  stroke: rgba(255, 255, 255, 0.14);
+  stroke-width: 1;
+  transition: border-color 0.15s ease, stroke 0.15s ease;
 }
 
 .calc-dot-label {
   fill: #ECE5D9;
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 800;
   font-family: inherit;
   font-variant-numeric: tabular-nums;
   pointer-events: none;
 }
 
-/* The banner's own date, stamped over the icon so a dot says *when* as well as
-   *who* without opening its sheet. Plain text — no outline, no plate: the number
-   is legible on its own and the ring around it read as a badge. */
 .calc-dot-date {
-  fill: #ECE5D9;
-  font-size: 9px;
-  font-weight: 800;
+  fill: #b5b5b3;
+  font-size: 9.5px;
+  font-weight: 700;
   font-family: inherit;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.02em;
   pointer-events: none;
 }
 
-.calc-dot:hover circle,
-.calc-dot:focus-visible circle,
-.calc-dot.is-hover circle {
-  fill: #ffb066;
+.calc-dot:hover .calc-dot-stem,
+.calc-dot:focus-visible .calc-dot-stem,
+.calc-dot.is-hover .calc-dot-stem {
+  stroke-opacity: 0.9;
 }
 
-.calc-dot.is-hover circle {
+.calc-dot:hover .calc-dot-ring,
+.calc-dot:focus-visible .calc-dot-ring,
+.calc-dot.is-hover .calc-dot-ring {
+  stroke-opacity: 1;
+  stroke-width: 2.2;
+}
+
+.calc-dot:hover .calc-dot-pill,
+.calc-dot:focus-visible .calc-dot-pill,
+.calc-dot.is-hover .calc-dot-pill {
+  stroke: var(--calc-kind-ink);
+}
+
+.calc-dot:hover .calc-dot-point,
+.calc-dot:focus-visible .calc-dot-point,
+.calc-dot.is-hover .calc-dot-point {
   r: 6;
 }
 
 .calc-dot:focus-visible {
   outline: none;
+}
+
+.calc-crosshair {
+  pointer-events: none;
+}
+
+.calc-crosshair-line {
+  stroke: rgba(236, 229, 217, 0.28);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.calc-crosshair-dot {
+  fill: #ECE5D9;
+  stroke: #ED7D31;
+  stroke-width: 2;
+}
+
+.calc-crosshair-bg {
+  fill: rgba(16, 15, 14, 0.92);
+  stroke: rgba(237, 125, 49, 0.55);
+  stroke-width: 1;
+}
+
+.calc-crosshair-text {
+  fill: #ECE5D9;
+  font-size: 10px;
+  font-weight: 700;
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
 }
 
 /* ---- One banner card ---- */
@@ -16639,27 +16747,32 @@ span.planner-char-tile-img {
 
 /* The left rail is the banner's kind, so a long list reads at a glance. A kind with
    no colour of its own (Collab, Yearning, …) keeps the tab's orange. */
-.calc-card[data-kind="Debut"] {
+.calc-card[data-kind="Debut"],
+.calc-pick[data-kind="Debut"] {
   --calc-kind: #D4EDBC;
   --calc-kind-ink: #D4EDBC;
 }
 
-.calc-card[data-kind="Ripples"] {
+.calc-card[data-kind="Ripples"],
+.calc-pick[data-kind="Ripples"] {
   --calc-kind: #C6DBE1;
   --calc-kind-ink: #C6DBE1;
 }
 
-.calc-card[data-kind="Rerun"] {
+.calc-card[data-kind="Rerun"],
+.calc-pick[data-kind="Rerun"] {
   --calc-kind: #FFE5A0;
   --calc-kind-ink: #FFE5A0;
 }
 
-.calc-card[data-kind="Limited"] {
+.calc-card[data-kind="Limited"],
+.calc-pick[data-kind="Limited"] {
   --calc-kind: #B10202;
   --calc-kind-ink: #E4695F;
 }
 
-.calc-card[data-kind="Event"] {
+.calc-card[data-kind="Event"],
+.calc-pick[data-kind="Event"] {
   --calc-kind: #0A53A8;
   --calc-kind-ink: #5A9BE2;
 }
@@ -17080,7 +17193,7 @@ span.planner-char-tile-img {
 .calc-picker-list {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
   padding: 10px 0 0;
 }
 
@@ -17088,17 +17201,21 @@ span.planner-char-tile-img {
   padding: 18px 0;
 }
 
-/* One banner to add: heads, name, kind + window. */
+/* One banner to add: title + tags row, kind + dates row, then all rate-up characters. */
 .calc-pick {
   display: flex;
-  align-items: center;
-  gap: 10px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
   width: 100%;
-  padding: 6px 8px;
+  padding: 9px 11px;
+  --calc-kind: rgba(237, 125, 49, 0.45);
+  --calc-kind-ink: #ED7D31;
   font-family: inherit;
   text-align: left;
   background: rgba(0, 0, 0, 0.3);
   border: 1px solid rgba(255, 255, 255, 0.07);
+  border-left: 3px solid var(--calc-kind);
   border-radius: 4px;
   cursor: pointer;
   transition: background 0.15s ease, border-color 0.15s ease;
@@ -17108,37 +17225,30 @@ span.planner-char-tile-img {
 .calc-pick:focus-visible {
   background: rgba(208, 81, 38, 0.14);
   border-color: rgba(237, 125, 49, 0.45);
+  border-left-color: var(--calc-kind);
   outline: none;
 }
 
-.calc-pick-heads {
+.calc-pick-head {
   display: flex;
   align-items: center;
-  gap: 2px;
-  flex: none;
-}
-
-.calc-pick-main {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+  justify-content: space-between;
+  gap: 8px;
   min-width: 0;
-  flex: 1;
 }
 
 .calc-pick-name {
   flex: 1;
   min-width: 0;
-  font-size: 0.78rem;
-  font-weight: 700;
+  font-size: 0.82rem;
+  font-weight: 800;
   color: #ECE5D9;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-/* The row's trailing cluster: the patch tag, and `Predicted` after it on a forecast.
-   Both sit at the row's right edge, so neither crowds the banner's name. */
+/* The row's trailing cluster: the patch tag, and `Predicted` after it on a forecast. */
 .calc-pick-tags {
   display: flex;
   align-items: center;
@@ -17162,8 +17272,58 @@ span.planner-char-tile-img {
 }
 
 .calc-pick-meta {
-  font-size: 0.62rem;
-  color: #8f8f8d;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.66rem;
+  color: #9c9c9a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.calc-pick-kind {
+  font-weight: 700;
+  color: var(--calc-kind-ink);
+}
+
+.calc-pick-sep {
+  opacity: 0.55;
+}
+
+.calc-pick-dates {
+  font-variant-numeric: tabular-nums;
+}
+
+.calc-pick-chars {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.calc-pick-char {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px 2px 2px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  max-width: 100%;
+}
+
+.calc-pick-char .calc-head {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+
+.calc-pick-char-name {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #ECE5D9;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

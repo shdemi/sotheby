@@ -12491,7 +12491,7 @@ function closePlannerSlider() {
  */
 const CALC_STORAGE_KEY = "r1999_calculator_v1";
 /** The chart's window, in months: the reader picks one of these. */
-const CALC_SPANS = [1, 2, 3, 6];
+const CALC_SPANS = [3, 6];
 const CALC_DEFAULT_SPAN = 6;
 /** A month is 30 days — the ledger's own unit (`/month` yields are priced the same). */
 const CALC_DAYS_PER_MONTH = 30;
@@ -12501,8 +12501,6 @@ function calcChartDays() {
 }
 /** Kinds the banner picker never offers: no rate-up, and they never close. */
 const CALC_SKIP_TYPES = new Set(["Standard", "Beginner"]);
-/** How many rate-up heads a picker row draws before it prints an ellipsis (`…`). */
-const CALC_PICK_HEADS = 3;
 /** The fields that are tick boxes rather than number inputs. */
 const CALC_TOGGLES = new Set([
   "guaranteedRateUp",
@@ -13132,9 +13130,10 @@ function calcPickerPool() {
     .sort(calcSortByStart);
 }
 
-/** What the picker shows: the pool narrowed by the search box. */
+/** What the picker shows: the pool narrowed by the search box (matches banner or character). */
 function calcPickerBanners() {
-  const query = calcPickerQuery.trim().toLowerCase();
+  const raw = calcPickerQuery.trim();
+  const query = raw.toLowerCase();
   return calcPickerPool()
     .filter(
       (row) =>
@@ -13142,7 +13141,12 @@ function calcPickerBanners() {
         String(row.name || "").toLowerCase().includes(query) ||
         // The version is part of the printed name (`[3.9] …`), so it is searchable too.
         String(row.version || "").toLowerCase().includes(query) ||
-        String(row.nameZh || "").includes(calcPickerQuery.trim())
+        String(row.nameZh || "").includes(raw) ||
+        (row.targets || []).some(
+          (target) =>
+            String(target.name || "").toLowerCase().includes(query) ||
+            displayCharName(target.name).toLowerCase().includes(query)
+        )
     )
     .sort(calcSortByStart);
 }
@@ -13608,11 +13612,12 @@ function calcChartHtml() {
   const schedule = calcScheduleMemo();
   const { points, dots, per } = schedule;
   const W = 760;
-  const H = 258;
-  const padL = 48;
+  const H = 270;
+  const padL = 44;
   const padR = 16;
-  // Room above the curve for a dot's whole label — the date, then the rate-up art.
-  const padT = 74;
+  // Top milestone lane holds the banner date (y=11) and portrait (y=16..46),
+  // connected by a vertical stem down to the post-drop dot so icons never cover the curve.
+  const padT = 62;
   const padB = 26;
   const innerW = W - padL - padR;
   const innerH = H - padT - padB;
@@ -13634,7 +13639,7 @@ function calcChartHtml() {
       `<line class="calc-grid-line" x1="${padL}" y1="${y(value).toFixed(1)}" x2="${W - padR}" y2="${y(
         value
       ).toFixed(1)}" />` +
-        `<text class="calc-axis-label" x="${padL - 8}" y="${(y(value) + 3).toFixed(1)}" text-anchor="end">${calcNumber(
+        `<text class="calc-axis-label" x="${padL - 8}" y="${(y(value) + 3).toFixed(1)}" text-anchor="end">${calcSigned(
           value
         )}</text>`
     );
@@ -13645,83 +13650,146 @@ function calcChartHtml() {
           1
         )}" />`
       : "";
-  const ticks = [0, Math.floor((points.length - 1) / 2), points.length - 1]
-    .map(
-      (index, order) =>
-        `<text class="calc-axis-label" x="${x(index).toFixed(1)}" y="${H - 8}" text-anchor="${
-          order === 0 ? "start" : order === 1 ? "middle" : "end"
-        }">${escapeHtml(calcShortDate(points[index].iso))}</text>`
-    )
-    .join("");
 
-  // The dot carries its banner: the date it starts on, the rate-up's head art under
-  // that says which one it is (`−80` under the point only says what it costs). The art
-  // is clipped to a circle so a square head icon still reads as a portrait, and it is
-  // drawn large enough to see at low resolution on a phone. A banner with several
-  // rate-ups (a Ripples pool) draws three at most — and only one when several banners
-  // spend the same day, because a 3-wide portrait group would cover its neighbour.
+  // Vertical month guides + x-axis ticks (start, 1st-of-month milestones, end).
+  const monthGuides = [];
+  const startX = x(0);
+  const endX = x(points.length - 1);
+  let lastTickX = startX;
+  for (let i = 1; i < points.length - 1; i += 1) {
+    if (points[i].iso.slice(8, 10) !== "01") continue;
+    const mx = x(i);
+    monthGuides.push(
+      `<line class="calc-grid-v" x1="${mx.toFixed(1)}" y1="${padT}" x2="${mx.toFixed(1)}" y2="${H - padB}" />`
+    );
+    if (mx - lastTickX >= 44 && endX - mx >= 44) {
+      monthGuides.push(
+        `<text class="calc-axis-label" x="${mx.toFixed(1)}" y="${H - 8}" text-anchor="middle">${escapeHtml(
+          calcShortDate(points[i].iso)
+        )}</text>`
+      );
+      lastTickX = mx;
+    }
+  }
+  const ticks = [
+    `<text class="calc-axis-label" x="${startX.toFixed(1)}" y="${H - 8}" text-anchor="start">${escapeHtml(
+      calcShortDate(points[0].iso)
+    )}</text>`,
+    ...monthGuides,
+    points.length > 1
+      ? `<text class="calc-axis-label" x="${endX.toFixed(1)}" y="${H - 8}" text-anchor="end">${escapeHtml(
+          calcShortDate(points[points.length - 1].iso)
+        )}</text>`
+      : "",
+  ].join("");
+
   const clips = [];
+  const headSize = 30;
+  const headTop = 16;
+  const headCenterY = headTop + headSize / 2;
   const markers = dots
     .map((dot, order) => {
       const banner = calcBanner(dot.id);
       const name = escapeHtml(calcBannerName(banner));
-      const cx = x(dot.index) + (dot.slot - (dot.slots - 1) / 2) * 28;
+      const kind = banner?.type || "";
+      const cx = x(dot.index) + (dot.slot - (dot.slots - 1) / 2) * 38;
       const cy = y(dot.balance / per);
       const heads = ((banner && banner.targets) || [])
         .map((target) => calcTargetIcon(target))
         .filter(Boolean)
         .slice(0, dot.slots > 1 ? 1 : 3);
-      const size = 22;
-      const top = cy - 18 - size;
       const draw = heads
         .map((src, slot) => {
-          const span = heads.length * size + (heads.length - 1) * 2;
-          const left = cx - span / 2 + slot * (size + 2);
-          const headTop = cy - 18 - size;
+          const span = heads.length * headSize + (heads.length - 1) * 3;
+          const left = cx - span / 2 + slot * (headSize + 3);
+          const hx = left + headSize / 2;
           const clip = `calc-dot-clip-${order}-${slot}`;
           clips.push(
-            `<clipPath id="${clip}"><circle cx="${(left + size / 2).toFixed(1)}" cy="${(headTop + size / 2).toFixed(
-              1
-            )}" r="${size / 2}" /></clipPath>`
+            `<clipPath id="${clip}"><circle cx="${hx.toFixed(1)}" cy="${headCenterY.toFixed(1)}" r="${
+              headSize / 2
+            }" /></clipPath>`
           );
-          return `<image class="calc-dot-head" href="${escapeHtml(
-            src
-          )}" x="${left.toFixed(1)}" y="${headTop.toFixed(1)}" width="${size}" height="${size}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${clip})" />`;
+          return (
+            `<image class="calc-dot-head" href="${escapeHtml(src)}" x="${left.toFixed(1)}" y="${headTop.toFixed(
+              1
+            )}" width="${headSize}" height="${headSize}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${clip})" />` +
+            `<circle class="calc-dot-ring" cx="${hx.toFixed(1)}" cy="${headCenterY.toFixed(1)}" r="${(
+              headSize / 2 +
+              0.75
+            ).toFixed(2)}" />`
+          );
         })
         .join("");
-      // The banner's own date, above the art: the icon says *who*, the date says
-      // *when*, so a dot reads without opening its sheet.
       const date = calcShortDate((banner && banner.start) || dot.iso);
-      const stamp = `<text class="calc-dot-date" x="${cx.toFixed(1)}" y="${(top - 6).toFixed(
-        1
-      )}" text-anchor="middle">${escapeHtml(date)}</text>`;
+      const stamp = `<text class="calc-dot-date" x="${cx.toFixed(1)}" y="11" text-anchor="middle">${escapeHtml(
+        date
+      )}</text>`;
+      const stemTop = heads.length ? headTop + headSize + 3 : 16;
+      const stem =
+        cy - 6 > stemTop
+          ? `<line class="calc-dot-stem" x1="${cx.toFixed(1)}" y1="${stemTop.toFixed(1)}" x2="${cx.toFixed(
+              1
+            )}" y2="${(cy - 6).toFixed(1)}" />`
+          : "";
+      const costText = `−${dot.cost}`;
+      const pillW = Math.max(32, costText.length * 7.4 + 12);
+      const pillH = 17;
+      const placeAbove = cy + 26 > H - padB;
+      const pillCenterY = placeAbove ? cy - 16 : cy + 17;
+      const badge =
+        `<rect class="calc-dot-pill" x="${(cx - pillW / 2).toFixed(1)}" y="${(pillCenterY - pillH / 2).toFixed(
+          1
+        )}" width="${pillW.toFixed(1)}" height="${pillH}" rx="8.5" />` +
+        `<text class="calc-dot-label" x="${cx.toFixed(1)}" y="${(pillCenterY + 3.8).toFixed(
+          1
+        )}" text-anchor="middle">${costText}</text>`;
       const title =
         dot.cost !== dot.pulls
           ? `${name} · ${date} — ${t("planner.calcPulls")} ${dot.pulls} → ${dot.cost} ${t("planner.calcPullsUnit")}`
           : `${name} · ${date} — ${dot.pulls} ${t("planner.calcPullsUnit")}`;
-      return `<g class="calc-dot" data-banner="${escapeHtml(dot.id)}" role="button" tabindex="0" aria-label="${escapeHtml(
+      return `<g class="calc-dot" data-banner="${escapeHtml(dot.id)}" data-kind="${escapeHtml(
+        kind
+      )}" role="button" tabindex="0" aria-label="${escapeHtml(title)}"><title>${escapeHtml(
         title
-      )}"><title>${escapeHtml(title)}</title>${stamp}${draw}<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(
+      )}</title>${stem}${stamp}${draw}<circle class="calc-dot-point" cx="${cx.toFixed(1)}" cy="${cy.toFixed(
         1
-      )}" r="4.6" /><text class="calc-dot-label" x="${cx.toFixed(1)}" y="${(cy + 19).toFixed(
-        1
-      )}" text-anchor="middle">−${dot.cost}</text></g>`;
+      )}" r="4.6" />${badge}</g>`;
     })
     .join("");
 
   const areaPoints = points.length
     ? `${x(0).toFixed(1)},${y(min).toFixed(1)} ${line} ${x(points.length - 1).toFixed(1)},${y(min).toFixed(1)}`
     : "";
+  const endDot = points.length
+    ? `<circle class="calc-chart-end" cx="${x(points.length - 1).toFixed(1)}" cy="${y(
+        points[points.length - 1].balance / per
+      ).toFixed(1)}" r="3.2" />`
+    : "";
 
   return `<svg class="calc-chart-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img"
+      data-pad-l="${padL}" data-pad-r="${padR}" data-pad-t="${padT}" data-pad-b="${padB}" data-min="${min}" data-max="${max}" data-w="${W}" data-h="${H}"
       aria-label="${escapeHtml(t("planner.calcChartHint"))}">
-      <defs>${clips.join("")}</defs>
+      <defs>
+        <linearGradient id="calc-area-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ED7D31" stop-opacity="0.28" />
+          <stop offset="100%" stop-color="#ED7D31" stop-opacity="0.02" />
+        </linearGradient>
+        ${clips.join("")}
+      </defs>
       ${grid.join("")}
       ${zero}
-      ${areaPoints ? `<polygon class="calc-chart-area" points="${areaPoints}" />` : ""}
-      <polyline class="calc-chart-line" points="${line}" />
       ${ticks}
+      ${areaPoints ? `<polygon class="calc-chart-area" points="${areaPoints}" />` : ""}
+      <polyline class="calc-chart-glow" points="${line}" />
+      <polyline class="calc-chart-line" points="${line}" />
+      ${endDot}
       ${markers}
+      <g class="calc-crosshair" style="display:none">
+        <line class="calc-crosshair-line" x1="0" y1="${padT}" x2="0" y2="${H - padB}" />
+        <circle class="calc-crosshair-dot" cx="0" cy="0" r="3.6" />
+        <rect class="calc-crosshair-bg" x="0" y="0" width="92" height="20" rx="4" />
+        <text class="calc-crosshair-text" x="0" y="0" text-anchor="middle"></text>
+      </g>
     </svg>`;
 }
 
@@ -13923,6 +13991,28 @@ function calcHelpHtml() {
       )}`;
 }
 
+/**
+ * Every rate-up hero in the Add Banner picker: circular head + localized name chip,
+ * wrapping cleanly instead of truncating after three heads.
+ */
+function calcPickerTargetsHtml(banner) {
+  const targets = banner.targets || [];
+  if (!targets.length) {
+    const any = escapeHtml(t("planner.calcAnyHero"));
+    return `<span class="calc-pick-char is-any"><span class="calc-head calc-head-any" aria-hidden="true">?</span><span class="calc-pick-char-name">${any}</span></span>`;
+  }
+  return targets
+    .map((target) => {
+      const art = calcTargetIcon(target);
+      const name = escapeHtml(displayCharName(target.name));
+      const head = art
+        ? `<img class="calc-head" src="${escapeHtml(art)}" alt="" loading="lazy" />`
+        : `<span class="calc-head calc-head-empty" aria-hidden="true"></span>`;
+      return `<span class="calc-pick-char" title="${name}">${head}<span class="calc-pick-char-name">${name}</span></span>`;
+    })
+    .join("");
+}
+
 function calcPickerHtml() {
   const rows = calcPickerBanners();
   if (!rows.length) {
@@ -13930,16 +14020,12 @@ function calcPickerHtml() {
   }
   return rows
     .map((banner) => {
-      const meta = [calcKindLabel(banner.type), `${calcShortDate(banner.start)} → ${calcShortDate(banner.end)}`]
-        .filter(Boolean)
-        .join(" · ");
+      const kind = calcKindLabel(banner.type);
+      const windowText = `${calcShortDate(banner.start)} → ${calcShortDate(banner.end)}`;
       const version = calcVersionTag(banner);
       const predicted = banner.predicted
         ? `<span class="calc-pill is-predicted">${escapeHtml(t("planner.calcPredicted"))}</span>`
         : "";
-      // The patch is a tag of its own, at the row's right edge — in front of
-      // `Predicted` when the row is a forecast, so the two read as one cluster and
-      // the name keeps the room the tag used to take beside it.
       const tags = `${
         version ? `<span class="calc-pick-version">${escapeHtml(version)}</span>` : ""
       }${predicted}`;
@@ -13947,12 +14033,16 @@ function calcPickerHtml() {
         <button type="button" class="calc-pick" data-pick-banner="${escapeHtml(banner.id)}" data-kind="${escapeHtml(
         banner.type || ""
       )}">
-          <span class="calc-pick-heads">${calcTargetsHtml(banner, CALC_PICK_HEADS)}</span>
-          <span class="calc-pick-main">
+          <span class="calc-pick-head">
             <span class="calc-pick-name">${escapeHtml(calcBannerName(banner))}</span>
-            <span class="calc-pick-meta">${escapeHtml(meta)}</span>
+            ${tags ? `<span class="calc-pick-tags">${tags}</span>` : ""}
           </span>
-          ${tags ? `<span class="calc-pick-tags">${tags}</span>` : ""}
+          <span class="calc-pick-meta">
+            <span class="calc-pick-kind">${escapeHtml(kind)}</span>
+            <span class="calc-pick-sep" aria-hidden="true">·</span>
+            <span class="calc-pick-dates">${escapeHtml(windowText)}</span>
+          </span>
+          <span class="calc-pick-chars">${calcPickerTargetsHtml(banner)}</span>
         </button>`;
     })
     .join("");
@@ -14847,6 +14937,64 @@ function setupPlannerCalculator() {
   host.addEventListener("mouseout", (event) => {
     const target = event.target.closest(".calc-dot[data-banner], .calc-card[data-banner]");
     if (target && !target.contains(event.relatedTarget)) setBannerHover(target.dataset.banner, false);
+  });
+
+  host.addEventListener("mousemove", (event) => {
+    const svg = event.target.closest(".calc-chart-svg");
+    if (!svg) return;
+    const cross = svg.querySelector(".calc-crosshair");
+    if (!cross) return;
+    if (event.target.closest(".calc-dot")) {
+      cross.style.display = "none";
+      return;
+    }
+    const schedule = calcScheduleMemo();
+    const { points, per } = schedule;
+    if (!points.length) return;
+    const rect = svg.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const W = Number(svg.dataset.w) || 760;
+    const H = Number(svg.dataset.h) || 264;
+    const padL = Number(svg.dataset.padL) || 44;
+    const padR = Number(svg.dataset.padR) || 16;
+    const padT = Number(svg.dataset.padT) || 56;
+    const padB = Number(svg.dataset.padB) || 26;
+    const min = Number(svg.dataset.min) || 0;
+    const max = Number(svg.dataset.max) || 1;
+    const svgX = ((event.clientX - rect.left) / rect.width) * W;
+    const innerW = W - padL - padR;
+    const innerH = H - padT - padB;
+    const ratio = Math.max(0, Math.min(1, (svgX - padL) / Math.max(1, innerW)));
+    const idx = Math.round(ratio * (points.length - 1));
+    const pt = points[idx];
+    if (!pt) return;
+    const px = padL + (idx / Math.max(1, points.length - 1)) * innerW;
+    const val = pt.balance / per;
+    const py = padT + (1 - (val - min) / Math.max(1e-6, max - min)) * innerH;
+    const label = `${calcShortDate(pt.iso)} · ${calcNumber(Math.floor(val))}`;
+    const boxW = Math.max(76, label.length * 6.4 + 14);
+    const boxX = Math.max(padL, Math.min(W - padR - boxW, px - boxW / 2));
+    const boxY = Math.max(padT + 2, py - 28);
+    cross.style.display = "";
+    const lineEl = cross.querySelector(".calc-crosshair-line");
+    const dotEl = cross.querySelector(".calc-crosshair-dot");
+    const bgEl = cross.querySelector(".calc-crosshair-bg");
+    const txtEl = cross.querySelector(".calc-crosshair-text");
+    lineEl.setAttribute("x1", px.toFixed(1));
+    lineEl.setAttribute("x2", px.toFixed(1));
+    dotEl.setAttribute("cx", px.toFixed(1));
+    dotEl.setAttribute("cy", py.toFixed(1));
+    bgEl.setAttribute("x", boxX.toFixed(1));
+    bgEl.setAttribute("y", boxY.toFixed(1));
+    bgEl.setAttribute("width", boxW.toFixed(1));
+    txtEl.setAttribute("x", (boxX + boxW / 2).toFixed(1));
+    txtEl.setAttribute("y", (boxY + 13.5).toFixed(1));
+    txtEl.textContent = label;
+  });
+
+  host.addEventListener("mouseleave", () => {
+    const cross = host.querySelector(".calc-crosshair");
+    if (cross) cross.style.display = "none";
   });
 
   host.addEventListener("keydown", (event) => {
