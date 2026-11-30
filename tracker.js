@@ -561,13 +561,13 @@
 
   function pityColorClass(pity) {
     if (pity == null) return "";
-    if (pity <= 43) return "tracker-val-good";
+    if (pity <= 39) return "tracker-val-good";
     if (pity <= 59) return "tracker-val-mid";
     return "tracker-val-bad";
   }
 
   function pityBarClass(pity) {
-    if (pity <= 43) return "is-good";
+    if (pity <= 39) return "is-good";
     if (pity <= 59) return "is-mid";
     return "is-bad";
   }
@@ -714,7 +714,7 @@
 
     // Overview Highlights for the Left Rail (from current pool)
     const sixesPool = poolChrono.filter((x) => x.rarity === 6 && x.pity6 != null);
-    const earlyCount = sixesPool.filter((x) => x.pity6 <= 43).length;
+    const earlyCount = sixesPool.filter((x) => x.pity6 <= 39).length;
     const softCount = sixesPool.filter((x) => x.pity6 >= 60).length;
     const earlyPct = sixesPool.length ? ((earlyCount / sixesPool.length) * 100).toFixed(0) + "%" : "—";
     const softPct = sixesPool.length ? ((softCount / sixesPool.length) * 100).toFixed(0) + "%" : "—";
@@ -881,7 +881,7 @@
           ? `<div class="tracker-compact-grid">${sixesDesc
               .map((p) => {
                 const pity = p.pity6 ?? 0;
-                const pCls = pity <= 43 ? "" : pity <= 59 ? "is-mid" : "is-bad";
+                const pCls = pity <= 39 ? "" : pity <= 59 ? "is-mid" : "is-bad";
                 const wlCls = p.wl6 === "W" || p.wl6 === "G" ? "is-win" : p.wl6 === "L" ? "is-lose" : "";
                 const spark = p.wl6 === "W" ? `<span class="tracker-compact-spark">✦</span>` : "";
                 return `
