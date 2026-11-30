@@ -1940,7 +1940,8 @@
   }
 
   async function handleOcrFiles(fileList) {
-    if (!fileList || fileList.length === 0 || isScanning) return;
+    const files = Array.from(fileList || []);
+    if (files.length === 0 || isScanning) return;
     closeTrackerUploadModal();
     await ensureMetadataLoaded();
     isScanning = true;
@@ -1950,7 +1951,7 @@
     const fillEl = document.getElementById("tracker-ocr-progress-fill");
     const mode = document.getElementById("tracker-ocr-mode")?.value || "auto";
     const debugEnabled = Boolean(document.getElementById("tracker-ocr-debug-check")?.checked);
-    const debugLines = debugEnabled ? [`=== OCR Scan (${new Date().toISOString()}) mode=${mode} files=${fileList.length} ===`] : null;
+    const debugLines = debugEnabled ? [`=== OCR Scan (${new Date().toISOString()}) mode=${mode} files=${files.length} ===`] : null;
 
     if (bannerEl) bannerEl.style.display = "flex";
     if (fillEl) fillEl.style.width = "5%";
@@ -1961,17 +1962,17 @@
       worker = await Tesseract.createWorker("eng");
       let newlyFound = [];
 
-      for (let i = 0; i < fileList.length; i++) {
+      for (let i = 0; i < files.length; i++) {
         if (statusEl) {
           statusEl.textContent = tr("tracker.ocrProcessing", "Scanning screenshot {current} / {total}...")
             .replace("{current}", String(i + 1))
-            .replace("{total}", String(fileList.length));
+            .replace("{total}", String(files.length));
         }
-        if (fillEl) fillEl.style.width = `${Math.round(((i + 0.3) / fileList.length) * 100)}%`;
-        const processedBlob = await preprocessCanvas(fileList[i], mode);
+        if (fillEl) fillEl.style.width = `${Math.round(((i + 0.3) / files.length) * 100)}%`;
+        const processedBlob = await preprocessCanvas(files[i], mode);
         const res = await worker.recognize(processedBlob);
         if (debugLines) {
-          debugLines.push(`\n--- File ${i + 1}: ${fileList[i].name} (${fileList[i].size}B) ---`);
+          debugLines.push(`\n--- File ${i + 1}: ${files[i].name} (${files[i].size}B) ---`);
         }
         const isCropped = mode === "auto";
         let rows = [];
@@ -2001,7 +2002,7 @@
           debugLines.push(`Raw text:\n${String(res?.data?.text || "").trim()}`);
         }
         newlyFound = newlyFound.concat(rows);
-        if (fillEl) fillEl.style.width = `${Math.round(((i + 1) / fileList.length) * 100)}%`;
+        if (fillEl) fillEl.style.width = `${Math.round(((i + 1) / files.length) * 100)}%`;
       }
 
       if (newlyFound.length === 0) {
@@ -2207,14 +2208,16 @@
     });
     uploadDropzone?.addEventListener("drop", (e) => {
       e.preventDefault();
-      if (e.dataTransfer?.files?.length) {
-        handleOcrFiles(e.dataTransfer.files);
+      const files = Array.from(e.dataTransfer?.files || []);
+      if (files.length) {
+        handleOcrFiles(files);
       }
     });
 
     document.getElementById("tracker-ocr-input")?.addEventListener("change", (e) => {
-      handleOcrFiles(e.target.files);
+      const files = Array.from(e.target.files || []);
       e.target.value = "";
+      handleOcrFiles(files);
     });
 
     document.getElementById("tracker-export-native-btn")?.addEventListener("click", () => {
@@ -2273,8 +2276,9 @@
       bodyEl.addEventListener("drop", (e) => {
         e.preventDefault();
         bodyEl.classList.remove("is-dragover");
-        if (e.dataTransfer?.files?.length) {
-          handleOcrFiles(e.dataTransfer.files);
+        const files = Array.from(e.dataTransfer?.files || []);
+        if (files.length) {
+          handleOcrFiles(files);
         }
       });
     }

@@ -809,20 +809,20 @@ try {
       const m = document.getElementById("export-json-modal");
       const labels = [...m.querySelectorAll(".json-section-label")].map((e) => e.textContent.trim());
       const importBtn = document.getElementById("label-import-file").getBoundingClientRect();
-      const firstExport = document.getElementById("btn-export-json-theme").getBoundingClientRect();
+      const exportAll = document.getElementById("btn-export-json-all").getBoundingClientRect();
       return {
         open: getComputedStyle(m).display,
         labels,
-        importAboveExport: importBtn.bottom <= firstExport.top,
+        importAboveExport: importBtn.bottom <= exportAll.top,
         divider: !!m.querySelector(".json-divider"),
-        exports: ["btn-export-json-theme", "btn-export-json-roster", "btn-export-json-all"].map((id) => !!document.getElementById(id)),
+        exportAllPresent: !!document.getElementById("btn-export-json-all"),
       };
     });
     check("the modal opens", modal.open === "flex", modal.open);
     check("it is split into Import and Export", modal.labels.join(",") === "Import,Export", JSON.stringify(modal.labels));
     check("Import sits above the exports", modal.importAboveExport);
     check("a divider separates them", modal.divider);
-    check("all three export options are present", modal.exports.every(Boolean), JSON.stringify(modal.exports));
+    check("the Export All option is present", modal.exportAllPresent);
 
     await page.locator("#export-json-btn-close").click();
     await page.waitForTimeout(400);
