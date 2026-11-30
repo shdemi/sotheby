@@ -14001,7 +14001,13 @@ function calcSkeleton() {
       <section class="calc-section calc-section-banners">
         <div class="archetype-section-header">
           <span class="archetype-section-title"><span>${escapeHtml(t("planner.calcBanners"))}</span></span>
-          <span class="calc-hold-total" id="calc-banner-total"></span>
+          <span class="calc-chart-bar">
+            <span class="calc-hold-total" id="calc-banner-total"></span>
+            <button type="button" class="btn btn-secondary planner-add-btn" id="calc-add" title="${escapeHtml(t("planner.calcAddBanner"))}" aria-label="${escapeHtml(t("planner.calcAddBanner"))}">
+              <span class="planner-add-plus" aria-hidden="true">+</span>
+              <span>${escapeHtml(t("planner.calcAddBanner"))}</span>
+            </button>
+          </span>
         </div>
         <div class="calc-banner-list" id="calc-banners"></div>
       </section>
@@ -14403,8 +14409,12 @@ function buildCalculatorData(banners, rules) {
 
 /** The calculator's own delegated wiring; `setupPlannerListeners` calls it once. */
 function setupPlannerCalculator() {
-  const add = document.getElementById("calc-add");
-  if (add) add.addEventListener("click", openCalcPicker);
+  const hostEl = document.getElementById("planner-calculator");
+  if (hostEl) {
+    hostEl.addEventListener("click", (e) => {
+      if (e.target.closest("#calc-add")) openCalcPicker();
+    });
+  }
 
   const settingsBtn = document.getElementById("calc-settings-btn");
   if (settingsBtn) {

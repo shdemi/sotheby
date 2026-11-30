@@ -14,6 +14,7 @@
   const HISTORY_RARITIES_KEY = "r1999_pull_tracker_rarities_v1";
   const OCR_MODE_KEY = "r1999_pull_tracker_ocr_mode_v1";
   const ADD_ROSTER_KEY = "r1999_pull_tracker_add_roster_v1";
+  const OCR_DEBUG_KEY = "r1999_pull_tracker_ocr_debug_v1";
   const TESSERACT_CDN = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
 
   const SPECIAL_ARCANISTS = [
@@ -645,7 +646,7 @@
     const pools = [
       { id: "all", label: tr("tracker.totalSummary", "All Pools") },
       { id: "char", label: tr("tracker.cat.char", "Rate-Up Character") },
-      { id: "event", label: tr("tracker.cat.event", "Limited Banner") },
+      { id: "event", label: tr("tracker.cat.event", "Limited Banners") },
       { id: "special", label: tr("tracker.cat.special", "Special Banners") },
       { id: "ripples", label: "Ripples on the Water" },
       { id: "standard", label: `${tr("tracker.cat.standard", "Standard")} & ${tr("tracker.cat.beginner", "Beginner")}` },
@@ -1693,8 +1694,11 @@
     return bestScore <= 0.45 ? best : null;
   }
 
-  function parseOcrWords(words, imgW, imgH, isCropped) {
-    if (!Array.isArray(words) || words.length === 0 || !imgW || !imgH) return [];
+  function parseOcrWords(words, imgW, imgH, isCropped, debugLines) {
+    if (!Array.isArray(words) || words.length === 0 || !imgW || !imgH) {
+      if (debugLines) debugLines.push(`parseOcrWords skipped: words=${words?.length || 0}, img=${imgW}x${imgH}`);
+      return [];
+    }
 
     const cleanWords = words
       .map((w) => {
@@ -1752,7 +1756,10 @@
       });
     }
 
-    if (anchors.length === 0) return [];
+    if (anchors.length === 0) {
+      if (debugLines) debugLines.push(`anchors=0 (rightLines=${rightLines.length}, words=${cleanWords.length}, img=${imgW}x${imgH}, cropped=${isCropped})`);
+      return [];
+    }
     anchors.sort((a, b) => a.yc - b.yc);
 
     // Row height & half-row window (handles 2-line wrapped banner names)
@@ -1780,6 +1787,12 @@
       ? (nameHdr.xc + typeHdr.xc) / 2
       : imgW * (isCropped ? 0.34 : 0.49);
 
+    if (debugLines) {
+      debugLines.push(
+        `img=${imgW}x${imgH} cropped=${isCropped} words=${cleanWords.length} anchors=${anchors.length} rowStep=${rowStep.toFixed(1)} halfRow=${halfRow.toFixed(1)} timeColX=${timeColX.toFixed(1)} splitX=${nameTypeSplitX.toFixed(1)} (hdr=${!!(nameHdr && typeHdr)})`
+      );
+    }
+
     const arcCandidates = allArcanistNames.map((n) => (n === "Зима" ? "3uma" : n));
     const parsed = [];
 
@@ -1796,13 +1809,22 @@
 
       const rawArc = nameWords.map((w) => w.text).join(" ").replace(/^\W+|\W+$/g, "").trim();
       const rawBanner = banWords.map((w) => w.text).join(" ").trim();
-      if (!rawArc) continue;
+      if (!rawArc) {
+        if (debugLines) debugLines.push(`  [${new Date(anc.ts).toISOString()} y=${anc.yc.toFixed(0)}] SKIP empty rawArc | rawBan="${rawBanner}"`);
+        continue;
+      }
 
       let matchedArc = bestFuzzyMatch(rawArc, arcCandidates);
-      if (!matchedArc) continue;
+      if (!matchedArc) {
+        if (debugLines) debugLines.push(`  [${new Date(anc.ts).toISOString()} y=${anc.yc.toFixed(0)}] SKIP noMatch rawArc="${rawArc}" | rawBan="${rawBanner}"`);
+        continue;
+      }
       if (matchedArc === "3uma") matchedArc = "Зима";
 
       const matchedBanner = normalizeBannerName(bestFuzzyMatch(rawBanner, allBannerNames) || rawBanner || "Amongst the Lake");
+      if (debugLines) {
+        debugLines.push(`  [${new Date(anc.ts).toISOString()} y=${anc.yc.toFixed(0)}] OK "${rawArc}"->"${matchedArc}" | "${rawBanner}"->"${matchedBanner}"`);
+      }
       parsed.push({
         id: `ocr_${anc.ts}_${Math.random().toString(36).slice(2, 6)}`,
         arcanist: matchedArc,
@@ -1927,6 +1949,8 @@
     const statusEl = document.getElementById("tracker-ocr-status");
     const fillEl = document.getElementById("tracker-ocr-progress-fill");
     const mode = document.getElementById("tracker-ocr-mode")?.value || "auto";
+    const debugEnabled = Boolean(document.getElementById("tracker-ocr-debug-check")?.checked);
+    const debugLines = debugEnabled ? [`=== OCR Scan (${new Date().toISOString()}) mode=${mode} files=${fileList.length} ===`] : null;
 
     if (bannerEl) bannerEl.style.display = "flex";
     if (fillEl) fillEl.style.width = "5%";
@@ -1946,6 +1970,9 @@
         if (fillEl) fillEl.style.width = `${Math.round(((i + 0.3) / fileList.length) * 100)}%`;
         const processedBlob = await preprocessCanvas(fileList[i], mode);
         const res = await worker.recognize(processedBlob);
+        if (debugLines) {
+          debugLines.push(`\n--- File ${i + 1}: ${fileList[i].name} (${fileList[i].size}B) ---`);
+        }
         const isCropped = mode === "auto";
         let rows = [];
         if (res?.data?.words?.length) {
@@ -1962,10 +1989,16 @@
             };
             tmp.src = u;
           });
-          rows = parseOcrWords(res.data.words, imgDim.w, imgDim.h, isCropped && imgDim.w > imgDim.h * 1.2);
+          rows = parseOcrWords(res.data.words, imgDim.w, imgDim.h, isCropped && imgDim.w > imgDim.h * 1.2, debugLines);
+        } else if (debugLines) {
+          debugLines.push("No res.data.words returned");
         }
         if (rows.length === 0) {
           rows = parseOcrText(res?.data?.text || "");
+          if (debugLines) debugLines.push(`Fallback parseOcrText -> ${rows.length} rows`);
+        }
+        if (debugLines) {
+          debugLines.push(`Raw text:\n${String(res?.data?.text || "").trim()}`);
         }
         newlyFound = newlyFound.concat(rows);
         if (fillEl) fillEl.style.width = `${Math.round(((i + 1) / fileList.length) * 100)}%`;
@@ -1999,6 +2032,15 @@
       }
       isScanning = false;
       if (bannerEl) bannerEl.style.display = "none";
+      if (debugLines) {
+        const logText = debugLines.join("\n");
+        console.log(logText);
+        const debugWrap = document.getElementById("tracker-ocr-debug-wrap");
+        const debugLog = document.getElementById("tracker-ocr-debug-log");
+        if (debugLog) debugLog.textContent = logText;
+        if (debugWrap) debugWrap.style.display = "flex";
+        openTrackerUploadModal();
+      }
     }
   }
 
@@ -2112,6 +2154,30 @@
       });
     }
 
+    const ocrDebugCheck = document.getElementById("tracker-ocr-debug-check");
+    if (ocrDebugCheck) {
+      ocrDebugCheck.checked = localStorage.getItem(OCR_DEBUG_KEY) === "1";
+      ocrDebugCheck.addEventListener("change", (e) => {
+        try {
+          localStorage.setItem(OCR_DEBUG_KEY, e.target.checked ? "1" : "0");
+        } catch {}
+        if (!e.target.checked) {
+          const debugWrap = document.getElementById("tracker-ocr-debug-wrap");
+          if (debugWrap) debugWrap.style.display = "none";
+        }
+      });
+    }
+
+    document.getElementById("tracker-ocr-debug-copy")?.addEventListener("click", async () => {
+      const txt = document.getElementById("tracker-ocr-debug-log")?.textContent || "";
+      if (!txt) return;
+      try {
+        await navigator.clipboard.writeText(txt);
+        notify("Copied OCR debug log.");
+      } catch {
+        notify("Could not copy automatically — select & copy manually.");
+      }
+    });
     const addRosterCheck = document.getElementById("tracker-add-to-roster-check");
     if (addRosterCheck) {
       addRosterCheck.checked = localStorage.getItem(ADD_ROSTER_KEY) === "1";
