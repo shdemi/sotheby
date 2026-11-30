@@ -13190,15 +13190,11 @@ body.sim-mode {
   top: calc(100% + 10px);
   right: 0;
   min-width: 130px;
-  background-color: #161514;
-  background-image: url("images/background.png");
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
-  border: 1px solid #B55829;
+  background: #101010;
+  border: 1px solid #B5B5B3;
   border-radius: 4px;
   padding: 6px;
-  box-shadow: 0 0 8px rgba(181, 88, 41, 0.28), 0 0 18px rgba(181, 88, 41, 0.12);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
   z-index: 1050;
   display: none;
   flex-direction: column;
@@ -13284,15 +13280,11 @@ body.sim-mode {
   top: calc(100% + 10px);
   right: 0;
   min-width: 205px;
-  background-color: #161514;
-  background-image: url("images/background.png");
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
-  border: 1px solid #B55829;
+  background: #101010;
+  border: 1px solid #B5B5B3;
   border-radius: 4px;
   padding: 8px;
-  box-shadow: 0 0 8px rgba(181, 88, 41, 0.28), 0 0 18px rgba(181, 88, 41, 0.12);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
   z-index: 1050;
   display: none;
   flex-direction: column;
@@ -13310,24 +13302,55 @@ body.sim-mode {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #E09532;
-  padding: 2px 4px 5px;
+  color: #B5B5B3;
+  padding: 2px 4px 6px;
   margin-bottom: 2px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(181, 181, 179, 0.2);
   white-space: nowrap;
 }
 
 .cn-dropdown-item {
   width: 100%;
   padding: 7px 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(181, 181, 179, 0.2);
   border-radius: 3px;
   box-sizing: border-box;
   margin: 0;
 }
 
+.cn-dropdown-item .archetype-item-text {
+  color: #9A9A98;
+}
+
+.cn-dropdown-item .archetype-diamond {
+  border-color: #7A7A78;
+}
+
+.cn-dropdown-item:has(input:checked) {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(181, 181, 179, 0.28);
+}
+
+.cn-dropdown-item:has(input:checked) .archetype-item-text {
+  color: #ECE5D9;
+}
+
+.cn-dropdown-item input:checked ~ .archetype-diamond {
+  border-color: #D05126;
+}
+
+.cn-dropdown-item input:checked ~ .archetype-diamond::after {
+  background: #D05126;
+}
+
 .cn-dropdown-item:hover {
-  background: rgba(208, 81, 38, 0.12);
-  border-color: rgba(208, 81, 38, 0.45);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(181, 181, 179, 0.45);
+}
+
+.cn-dropdown-item:hover .archetype-item-text {
+  color: #FFFFFF;
 }
 
 .navbar-right #btn-json {
@@ -13407,15 +13430,11 @@ body.sim-mode {
   top: calc(100% + 10px);
   right: 0;
   min-width: 150px;
-  background-color: #161514;
-  background-image: url("images/background.png");
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
-  border: 1px solid #B55829;
+  background: #101010;
+  border: 1px solid #B5B5B3;
   border-radius: 4px;
   padding: 6px;
-  box-shadow: 0 0 8px rgba(181, 88, 41, 0.28), 0 0 18px rgba(181, 88, 41, 0.12);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
   z-index: 1050;
   flex-direction: column;
   gap: 2px;
