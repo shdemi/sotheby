@@ -1168,8 +1168,14 @@ function saveDisplayOptions() {
 }
 
 function loadFutureSightState() {
-  const saved = localStorage.getItem(FUTURE_SIGHT_STORAGE_KEY);
-  const legacyOn = saved === "true"; // default false
+  const defaults = {
+    suitcase: false,
+    teams: false,
+    rotations: false,
+    planner: false,
+    tracker: false,
+    infobook: false,
+  };
   try {
     const raw = localStorage.getItem(CN_SCOPES_STORAGE_KEY);
     if (raw) {
@@ -1183,24 +1189,10 @@ function loadFutureSightState() {
         infobook: !!parsed.infobook,
       };
     } else {
-      cnScopes = {
-        suitcase: legacyOn,
-        teams: legacyOn,
-        rotations: legacyOn,
-        planner: legacyOn,
-        tracker: legacyOn,
-        infobook: legacyOn,
-      };
+      cnScopes = { ...defaults };
     }
   } catch {
-    cnScopes = {
-      suitcase: legacyOn,
-      teams: legacyOn,
-      rotations: legacyOn,
-      planner: legacyOn,
-      tracker: legacyOn,
-      infobook: legacyOn,
-    };
+    cnScopes = { ...defaults };
   }
   futureSightEnabled = !!cnScopes.suitcase;
 }

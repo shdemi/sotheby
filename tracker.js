@@ -909,7 +909,7 @@
       if (selectedPool === "standard") return cat === "standard" || cat === "beginner";
       return cat === selectedPool;
     };
-    const trackerCnOn = typeof window.isCnEnabled === "function" ? window.isCnEnabled("tracker") : true;
+    const trackerCnOn = typeof window.isCnEnabled === "function" ? window.isCnEnabled("tracker") : false;
     allBannerNames.forEach((rawName) => {
       const b = normalizeBannerName(rawName);
       if (!b) return;
@@ -1404,7 +1404,7 @@
     const rarSelect = document.getElementById("tracker-add-rarity");
     const banSelect = document.getElementById("tracker-add-banner");
     const dtInput = document.getElementById("tracker-add-date");
-    const trackerCnOn = typeof window.isCnEnabled === "function" ? window.isCnEnabled("tracker") : true;
+    const trackerCnOn = typeof window.isCnEnabled === "function" ? window.isCnEnabled("tracker") : false;
     if (arcSelect) {
       const sortedArcs = allArcanistNames
         .filter((n) => trackerCnOn || !cnOnlyChars.has(n))
