@@ -19605,14 +19605,15 @@ span.planner-char-tile-img {
   position: absolute;
   top: 2px;
   right: 2px;
-  padding: 1px 4px;
-  font-family: 'gg sans', 'Noto Sans', 'Segoe UI', Arial, sans-serif;
-  font-size: 9px;
-  font-weight: 800;
-  line-height: 1.1;
-  color: #101010;
-  background: #E09532;
-  border: 1px solid #101010;
+  padding: 0 3px;
+  font-family: var(--mono-font);
+  font-size: 0.55rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #E7DBCB;
+  background: #313B33;
+  z-index: 3;
+  pointer-events: none;
 }
 
 .tierlist-card-tooltip {
@@ -19912,32 +19913,43 @@ span.planner-char-tile-img {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 26px;
+  min-width: 24px;
   height: 24px;
-  padding: 0 6px;
+  padding: 0 4px;
+  font-family: var(--primary-font);
   font-weight: 700;
-  font-size: 0.82rem;
-  color: #ECE5D9;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  color: #7d776f;
+  background: transparent;
+  border: none;
+}
+
+.mane-row.is-top-1 .mane-cell-rank {
+  border-left: 3px solid #E87A3E;
+}
+
+.mane-row.is-top-2 .mane-cell-rank {
+  border-left: 3px solid #E09532;
+}
+
+.mane-row.is-top-3 .mane-cell-rank {
+  border-left: 3px solid #D9B66C;
 }
 
 .mane-row.is-top-1 .mane-rank-badge {
-  color: #101010;
-  background: #E87A3E;
-  border-color: #E87A3E;
+  color: #E87A3E;
+  font-size: 0.94rem;
 }
 
 .mane-row.is-top-2 .mane-rank-badge {
-  color: #101010;
-  background: #E09532;
-  border-color: #E09532;
+  color: #E09532;
+  font-size: 0.92rem;
 }
 
 .mane-row.is-top-3 .mane-rank-badge {
-  color: #101010;
-  background: #D9B66C;
-  border-color: #D9B66C;
+  color: #D9B66C;
+  font-size: 0.9rem;
 }
 
 .mane-carry-cards,
@@ -20000,4 +20012,190 @@ span.planner-char-tile-img {
   padding: 24px !important;
   color: #8f8a83;
   font-size: 0.82rem;
+}
+
+.arch-mode-bar {
+  align-items: center;
+}
+
+.arch-source-note {
+  font-size: 0.76rem;
+  color: #a8a299;
+}
+
+.arch-table {
+  min-width: 720px;
+}
+
+.arch-col-name {
+  text-align: left;
+  min-width: 140px;
+}
+
+.arch-col-score,
+.arch-col-num,
+.arch-col-patch {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.arch-col-team {
+  text-align: left;
+  min-width: 220px;
+}
+
+.arch-col-notes {
+  text-align: left;
+  min-width: 160px;
+}
+
+.arch-cell-name {
+  font-family: var(--primary-font);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #ECE5D9;
+}
+
+.arch-cell-score,
+.arch-cell-num,
+.arch-cell-patch {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.arch-cell-num {
+  font-size: 0.8rem;
+  color: #d6cfc4;
+  font-variant-numeric: tabular-nums;
+}
+
+.arch-score-badge {
+  display: inline-block;
+  font-family: var(--primary-font);
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: #ECE5D9;
+}
+
+.arch-score-badge.is-tier-top {
+  color: #E87A3E;
+}
+
+.arch-score-badge.is-tier-strong {
+  color: #E09532;
+}
+
+.arch-score-badge.is-tier-meta {
+  color: #82b8f8;
+}
+
+.arch-score-badge.is-tier-viable {
+  color: #81c784;
+}
+
+.arch-score-badge.is-tier-low {
+  color: #8f8a83;
+}
+
+.arch-stability-badge {
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  color: #c5bfb5;
+}
+
+.arch-patch-badge {
+  font-family: var(--mono-font);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #a8a299;
+}
+
+.arch-cell-notes {
+  font-size: 0.76rem;
+  color: #c5bfb5;
+  line-height: 1.35;
+}
+
+.arch-note-empty {
+  color: #6b665f;
+}
+
+.psychube-tierlist-head {
+  margin-bottom: 2px;
+}
+
+.tierlist-section-cond {
+  font-size: 0.76rem;
+  color: #a8a299;
+}
+
+.tierlist-card.psychube-tier-card {
+  width: 92px;
+  background: transparent;
+  border: none;
+}
+
+.tierlist-card.psychube-tier-card::after {
+  display: none;
+}
+
+.tierlist-card.psychube-tier-card:hover,
+.tierlist-card.psychube-tier-card:focus-visible {
+  border-color: transparent;
+  box-shadow: none;
+  filter: drop-shadow(0 4px 10px rgba(208, 81, 38, 0.4));
+}
+
+.tierlist-card.psychube-tier-card .tierlist-card-art {
+  height: 76px;
+  background: transparent;
+}
+
+.tierlist-card.psychube-tier-card .tierlist-card-art img {
+  object-fit: contain;
+  background: transparent;
+}
+
+.tierlist-legend-box summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tierlist-legend-credit {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #8f8a83;
+}
+
+.tierlist-legend-list {
+  list-style: none;
+  margin: 8px 0 2px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.tierlist-legend-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.tierlist-legend-tag {
+  flex: none;
+  min-width: 36px;
+  font-family: var(--primary-font);
+  font-weight: 700;
+  color: var(--legend-color, #E09532);
+}
+
+.tierlist-legend-desc {
+  color: #cfc8bc;
 }

@@ -35,6 +35,8 @@ export const FILES = [
   "i18n.json",
   "tracker_banners.json",
   "tierlist.json",
+  "psychube_tierlist.json",
+  "archetype_tierlist.json",
   "mane_bulletin.json",
 ];
 

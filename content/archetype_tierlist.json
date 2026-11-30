@@ -1,0 +1,918 @@
+{
+  "source": "1999一站式文档 (Patch 4.1)",
+  "modes": [
+    {
+      "id": "manual",
+      "label": {
+        "en": "Manual (10T)",
+        "cn": "0塑手动榜 (10回合)",
+        "vi": "Đánh tay (10 hiệp)"
+      },
+      "title": {
+        "en": "10-Turn Manual Single-Target Ranking (P0)",
+        "cn": "10回合手动综合对单榜",
+        "vi": "BXH Đánh tay 10 hiệp đơn mục tiêu (P0)"
+      },
+      "rules": {
+        "en": [
+          "Investment: All characters P0, Resonance 10 + Tuning, Max-Amplified Psychubes, standard rotation, Afflatus advantage assumed for Main DPS.",
+          "Dummies: Mane's Bulletin (1800 DEF / 40% Crit DEF / 45% DMG Reduction + 5% per turn); General (1200 DEF / 30% Crit DEF / 50% DMG Reduction).",
+          "Score: (60% Mane's Bulletin + 40% General) / 3.00M. Tiers: 80 Viable, 100 Meta, 120 Strong, 140 Top."
+        ],
+        "cn": [
+          "练度：全员0塑，共鸣10调频，满增幅心相，采用轮椅轴，默认主c克制。",
+          "木桩：（邮报环境）1800防/40%暴防/45%减伤/每回合增加5%减伤；（一般环境）1200防/30%暴防/50%减伤。",
+          "评分：（60%邮报环境+40%一般环境）/300万，80能用，100主流，120强势，140顶级。"
+        ],
+        "vi": [
+          "Mức đầu tư: Toàn đội P0, Cộng hưởng 10 + Điều tần, Tâm Tướng full khuếch đại, đánh theo trục chuẩn, mặc định Chủ C khắc hệ.",
+          "Mục tiêu: Bưu báo (1800 Thủ / 40% Kháng Bạo / 45% Giảm ST + 5% mỗi hiệp); Chung (1200 Thủ / 30% Kháng Bạo / 50% Giảm ST).",
+          "Điểm: (60% Bưu báo + 40% Chung) / 300 vạn. Mốc: 80 Dùng được, 100 Chủ lực, 120 Mạnh, 140 Đỉnh."
+        ]
+      },
+      "entries": [
+        {
+          "rank": 1,
+          "archetype": { "en": "Evelyn", "cn": "伊芙琳", "vi": "Evelyn" },
+          "score": 147,
+          "team": [
+            { "name": "Evelyn" },
+            { "name": "Shamane", "euphoria": 2 },
+            { "name": "Centurion", "euphoria": 2 },
+            { "name": "J", "euphoria": 1 }
+          ],
+          "maneDpr": 407,
+          "generalDpr": 492,
+          "note": {
+            "en": "High DMG variance; favorable RNG assumed",
+            "cn": "伤害波动大 取较优情况",
+            "vi": "Sát thương dao động lớn, lấy trường hợp tốt"
+          }
+        },
+        {
+          "rank": 2,
+          "archetype": { "en": "Huntsworn Lilya", "cn": "狩勋女巫 红弩箭", "vi": "Huntsworn Lilya" },
+          "score": 144,
+          "team": [
+            { "name": "Huntsworn Lilya" },
+            { "name": "37", "euphoria": 1 },
+            { "name": "Rhiannon" },
+            { "name": "Perchta" }
+          ],
+          "maneDpr": 390,
+          "generalDpr": 493
+        },
+        {
+          "rank": 3,
+          "archetype": { "en": "Ulrich", "cn": "乌尔里希", "vi": "Ulrich" },
+          "score": 141,
+          "team": [
+            { "name": "Ulrich", "euphoria": 1 },
+            { "name": "Charon" },
+            { "name": "Rhiannon" },
+            { "name": "Enigma" }
+          ],
+          "maneDpr": 392,
+          "generalDpr": 470
+        },
+        {
+          "rank": 4,
+          "archetype": { "en": "Coppélia", "cn": "珐琅眼", "vi": "Coppélia" },
+          "score": 137,
+          "team": [
+            { "name": "Coppélia" },
+            { "name": "Hedone" },
+            { "name": "Rhiannon" },
+            { "name": "Everecho" }
+          ],
+          "maneDpr": 368,
+          "generalDpr": 472
+        },
+        {
+          "rank": 5,
+          "archetype": { "en": "Lucy", "cn": "露西", "vi": "Lucy" },
+          "score": 133,
+          "team": [
+            { "name": "Lucy", "euphoria": 1 },
+            { "name": "Ulrich", "euphoria": 1 },
+            { "name": "Rhiannon" },
+            { "name": "Enigma" }
+          ],
+          "maneDpr": 362,
+          "generalDpr": 451,
+          "note": {
+            "en": "159 pts with 1 extra follow-up during Lv.3 Dynamo Field",
+            "cn": "3级电场期间 多追击1次 评分159",
+            "vi": "159 điểm nếu thêm 1 lần truy kích khi Điện trường Lv.3"
+          }
+        },
+        {
+          "rank": 6,
+          "archetype": { "en": "The Twins", "cn": "双生舞伶", "vi": "The Twins" },
+          "score": 131,
+          "team": [
+            { "name": "The Twins" },
+            { "name": "Hedone" },
+            { "name": "Coppélia" },
+            { "name": "Everecho" }
+          ],
+          "maneDpr": 366,
+          "generalDpr": 434
+        },
+        {
+          "rank": 7,
+          "archetype": { "en": "Recoleta", "cn": "虚构集", "vi": "Recoleta" },
+          "score": 116,
+          "team": [
+            { "name": "Recoleta", "euphoria": 1 },
+            { "name": "Moldir", "euphoria": 1 },
+            { "name": "Rhiannon" },
+            { "name": "Narcissus" }
+          ],
+          "maneDpr": 314,
+          "generalDpr": 399,
+          "note": {
+            "en": "Recoleta 2 Ultimates in 3 turns",
+            "cn": "虚构集3t2大",
+            "vi": "Recoleta 3 hiệp 2 Nộ"
+          }
+        },
+        {
+          "rank": 8,
+          "archetype": { "en": "Beryl", "cn": "贝丽尔", "vi": "Beryl" },
+          "score": 113,
+          "team": [
+            { "name": "Beryl", "euphoria": 1 },
+            { "name": "Drake" },
+            { "name": "Lorentz Butterfly" },
+            { "name": "Marsha" }
+          ],
+          "maneDpr": 307,
+          "generalDpr": 385
+        },
+        {
+          "rank": 9,
+          "archetype": { "en": "Igor", "cn": "伊戈尔", "vi": "Igor" },
+          "score": 109,
+          "team": [
+            { "name": "Igor" },
+            { "name": "Lopera", "euphoria": 1 },
+            { "name": "Moldir", "euphoria": 1 },
+            { "name": "Narcissus" }
+          ],
+          "maneDpr": 306,
+          "generalDpr": 362,
+          "note": {
+            "en": "Double Weakspot Strike",
+            "cn": "双倍直击要害",
+            "vi": "Gấp đôi Đánh Trúng Điểm Yếu"
+          }
+        },
+        {
+          "rank": 10,
+          "archetype": { "en": "Beryl", "cn": "贝丽尔", "vi": "Beryl" },
+          "score": 105,
+          "team": [
+            { "name": "Beryl", "euphoria": 1 },
+            { "name": "Flutterpage" },
+            { "name": "Matilda", "euphoria": 2 },
+            { "name": "Marsha" }
+          ],
+          "maneDpr": 300,
+          "generalDpr": 340,
+          "note": {
+            "en": "Beryl 3 Ultimates in 4 turns",
+            "cn": "贝丽尔4t3大",
+            "vi": "Beryl 4 hiệp 3 Nộ"
+          }
+        },
+        {
+          "rank": 11,
+          "archetype": { "en": "Beryl", "cn": "贝丽尔", "vi": "Beryl" },
+          "score": 105,
+          "team": [
+            { "name": "Beryl", "euphoria": 1 },
+            { "name": "Isolde", "euphoria": 1 },
+            { "name": "Lorentz Butterfly" },
+            { "name": "Marsha" }
+          ],
+          "maneDpr": 291,
+          "generalDpr": 351,
+          "note": {
+            "en": "Includes Isolde double Incantation Might bug",
+            "cn": "计入伊索双倍 术法威力bug",
+            "vi": "Tính cả bug nhân đôi Uy lực Thuật pháp của Isolde"
+          }
+        },
+        {
+          "rank": 12,
+          "archetype": { "en": "Huntsworn Lilya", "cn": "狩勋女巫 红弩箭", "vi": "Huntsworn Lilya" },
+          "score": 105,
+          "team": [
+            { "name": "Huntsworn Lilya" },
+            { "name": "37", "euphoria": 1 },
+            { "name": "Rhiannon" },
+            { "name": "J", "euphoria": 1 }
+          ],
+          "maneDpr": 289,
+          "generalDpr": 351
+        },
+        {
+          "rank": 13,
+          "archetype": { "en": "Lucy", "cn": "露西", "vi": "Lucy" },
+          "score": 104,
+          "team": [
+            { "name": "Lucy", "euphoria": 1 },
+            { "name": "Ulrich", "euphoria": 1 },
+            { "name": "Charon" },
+            { "name": "Enigma" }
+          ],
+          "maneDpr": 287,
+          "generalDpr": 347
+        },
+        {
+          "rank": 14,
+          "archetype": { "en": "Ms. Stranger", "cn": "无名者", "vi": "Ms. Stranger" },
+          "score": 104,
+          "team": [
+            { "name": "Ms. Stranger" },
+            { "name": "Moldir", "euphoria": 1 },
+            { "name": "Rhiannon" },
+            { "name": "Narcissus" }
+          ],
+          "maneDpr": 285,
+          "generalDpr": 349,
+          "note": {
+            "en": "10 Silent Flutter + 5 Special Incantations",
+            "cn": "10次振翅无声 5次特殊咒语",
+            "vi": "10 lần Vỗ Cánh Tĩnh Lặng, 5 lần Chú ngữ đặc biệt"
+          }
+        },
+        {
+          "rank": 15,
+          "archetype": { "en": "Noire", "cn": "菲林士多", "vi": "Noire" },
+          "score": 102,
+          "team": [
+            { "name": "Noire", "euphoria": 1 },
+            { "name": "Hissabeth", "euphoria": 1 },
+            { "name": "Rhiannon" },
+            { "name": "Narcissus" }
+          ],
+          "maneDpr": 267,
+          "generalDpr": 363,
+          "note": {
+            "en": "Noire Ultimate counts: 4 / 4 / 4 / 4 / 5",
+            "cn": "菲林士多大招次数：44445",
+            "vi": "Số lần Nộ Noire: 4/4/4/4/5"
+          }
+        },
+        {
+          "rank": 16,
+          "archetype": { "en": "Igor", "cn": "伊戈尔", "vi": "Igor" },
+          "score": 86,
+          "team": [
+            { "name": "Igor" },
+            { "name": "Lopera", "euphoria": 1 },
+            { "name": "Moldir", "euphoria": 1 },
+            { "name": "J", "euphoria": 1 }
+          ],
+          "maneDpr": 241,
+          "generalDpr": 281
+        },
+        {
+          "rank": 17,
+          "archetype": { "en": "Windsong", "cn": "北方哨歌", "vi": "Windsong" },
+          "score": 85,
+          "team": [
+            { "name": "Windsong", "euphoria": 1 },
+            { "name": "Flutterpage" },
+            { "name": "6", "euphoria": 1 },
+            { "name": "Marsha" }
+          ],
+          "maneDpr": 244,
+          "generalDpr": 272,
+          "note": {
+            "en": "High Resonance recommended",
+            "cn": "推荐高共鸣",
+            "vi": "Khuyến nghị Cộng hưởng cao"
+          }
+        },
+        {
+          "rank": 18,
+          "archetype": { "en": "Brume", "cn": "灰调蓝", "vi": "Brume" },
+          "score": 84,
+          "team": [
+            { "name": "Brume" },
+            { "name": "Charon" },
+            { "name": "Rhiannon" },
+            { "name": "Enigma" }
+          ],
+          "maneDpr": 231,
+          "generalDpr": 283
+        },
+        {
+          "rank": 19,
+          "archetype": { "en": "Ms. Stranger", "cn": "无名者", "vi": "Ms. Stranger" },
+          "score": 78,
+          "team": [
+            { "name": "Ms. Stranger" },
+            { "name": "Charon" },
+            { "name": "Rhiannon" },
+            { "name": "Enigma" }
+          ],
+          "maneDpr": 217,
+          "generalDpr": 261
+        },
+        {
+          "rank": 20,
+          "archetype": { "en": "Cornerstone (4-Counter)", "cn": "奠基石 4反击", "vi": "Cornerstone (4 Phản kích)" },
+          "score": 76,
+          "team": [
+            { "name": "Cornerstone" },
+            { "name": "Flutterpage" },
+            { "name": "Rhiannon" },
+            { "name": "J", "euphoria": 1 }
+          ],
+          "maneDpr": 212,
+          "generalDpr": 253
+        },
+        {
+          "rank": 21,
+          "archetype": { "en": "Regulus", "cn": "星锑", "vi": "Regulus" },
+          "score": 62,
+          "team": [
+            { "name": "Regulus", "euphoria": 2 },
+            { "name": "Coppélia" },
+            { "name": "Rhiannon" },
+            { "name": "Everecho" }
+          ],
+          "maneDpr": 163,
+          "generalDpr": 220
+        },
+        {
+          "rank": 22,
+          "archetype": { "en": "Cornerstone (2-Counter)", "cn": "奠基石 2反击", "vi": "Cornerstone (2 Phản kích)" },
+          "score": 56,
+          "team": [
+            { "name": "Cornerstone" },
+            { "name": "Flutterpage" },
+            { "name": "Rhiannon" },
+            { "name": "J", "euphoria": 1 }
+          ],
+          "maneDpr": 155,
+          "generalDpr": 186
+        }
+      ]
+    },
+    {
+      "id": "auto",
+      "label": {
+        "en": "Auto (15T)",
+        "cn": "0塑自动榜 (15回合)",
+        "vi": "Auto (15 hiệp)"
+      },
+      "title": {
+        "en": "15-Turn Auto Single-Target Ranking (P0)",
+        "cn": "15回合自动对单榜",
+        "vi": "BXH Auto 15 hiệp đơn mục tiêu (P0)"
+      },
+      "rules": {
+        "en": [
+          "All P0, Resonance 10 + Tuning, Max-Amplified Psychubes, neutral afflatus (no advantage).",
+          "5 auto-battle runs per archetype over 15 turns; team order reflects slot positioning.",
+          "Benchmark Score: Plant Impromptu = 100. Variance & Stability Rank measure consistency across runs."
+        ],
+        "cn": [
+          "全0塑，共鸣10调频，满增心相，非克制环境。",
+          "每个体系自动5把（15回合），配队顺序即为站位。",
+          "以木启为100分基准；方差与稳定性排名反映多把自动的波动情况。"
+        ],
+        "vi": [
+          "Toàn đội P0, Cộng hưởng 10 + Điều tần, Tâm Tướng full khuếch đại, môi trường không khắc hệ.",
+          "Mỗi đội hình chạy Auto 5 trận (15 hiệp); thứ tự thẻ là vị trí đứng.",
+          "Lấy đội Mộc Khởi Thị (Wood Impromptu) = 100 điểm chuẩn; Phương sai & Hạng ổn định đo độ đồng đều giữa các trận."
+        ]
+      },
+      "entries": [
+        {
+          "rank": 1,
+          "archetype": { "en": "Lucy", "cn": "露西", "vi": "Lucy" },
+          "score": 174,
+          "team": [
+            { "name": "Enigma" },
+            { "name": "Ulrich", "euphoria": 1 },
+            { "name": "Rhiannon" },
+            { "name": "Lucy", "euphoria": 1 }
+          ],
+          "variance": 56478,
+          "stabilityRank": 28,
+          "patch": "4.1"
+        },
+        {
+          "rank": 2,
+          "archetype": { "en": "Lucy", "cn": "露西", "vi": "Lucy" },
+          "score": 170,
+          "team": [
+            { "name": "Enigma" },
+            { "name": "Charon" },
+            { "name": "Ulrich", "euphoria": 1 },
+            { "name": "Lucy", "euphoria": 1 }
+          ],
+          "variance": 44160,
+          "stabilityRank": 24,
+          "patch": "4.1"
+        },
+        {
+          "rank": 3,
+          "archetype": { "en": "Huntsworn Lilya", "cn": "狩勋女巫 红弩箭", "vi": "Huntsworn Lilya" },
+          "score": 164,
+          "team": [
+            { "name": "Huntsworn Lilya" },
+            { "name": "37", "euphoria": 1 },
+            { "name": "Rhiannon" },
+            { "name": "Perchta" }
+          ],
+          "variance": 28105,
+          "stabilityRank": 15,
+          "patch": "4.1"
+        },
+        {
+          "rank": 4,
+          "archetype": { "en": "Evelyn", "cn": "伊芙琳", "vi": "Evelyn" },
+          "score": 164,
+          "team": [
+            { "name": "Evelyn" },
+            { "name": "Shamane", "euphoria": 2 },
+            { "name": "Centurion", "euphoria": 2 },
+            { "name": "J", "euphoria": 1 }
+          ],
+          "variance": 358305,
+          "stabilityRank": 37,
+          "patch": "4.1"
+        },
+        {
+          "rank": 5,
+          "archetype": { "en": "The Twins", "cn": "双生舞伶", "vi": "The Twins" },
+          "score": 159,
+          "team": [
+            { "name": "Everecho" },
+            { "name": "Hedone" },
+            { "name": "Coppélia" },
+            { "name": "The Twins" }
+          ],
+          "variance": 2821,
+          "stabilityRank": 2,
+          "patch": "4.0"
+        },
+        {
+          "rank": 6,
+          "archetype": { "en": "Ulrich", "cn": "乌尔里希", "vi": "Ulrich" },
+          "score": 158,
+          "team": [
+            { "name": "Enigma" },
+            { "name": "Charon" },
+            { "name": "Rhiannon" },
+            { "name": "Ulrich", "euphoria": 1 }
+          ],
+          "variance": 11750,
+          "stabilityRank": 10,
+          "patch": "4.1"
+        },
+        {
+          "rank": 7,
+          "archetype": { "en": "Beryl (2-Purple)", "cn": "贝丽尔", "vi": "Beryl (2 Tím)" },
+          "score": 157,
+          "team": [
+            { "name": "J", "euphoria": 1 },
+            { "name": "Drake" },
+            { "name": "Rhiannon" },
+            { "name": "Beryl", "euphoria": 1 }
+          ],
+          "variance": 96337,
+          "stabilityRank": 34,
+          "patch": "4.0"
+        },
+        {
+          "rank": 8,
+          "archetype": { "en": "The Twins", "cn": "双生舞伶", "vi": "The Twins" },
+          "score": 149,
+          "team": [
+            { "name": "Everecho" },
+            { "name": "Hedone" },
+            { "name": "Rhiannon" },
+            { "name": "The Twins" }
+          ],
+          "variance": 32984,
+          "stabilityRank": 22,
+          "patch": "4.0"
+        },
+        {
+          "rank": 9,
+          "archetype": { "en": "Igor", "cn": "伊戈尔", "vi": "Igor" },
+          "score": 144,
+          "team": [
+            { "name": "Narcissus" },
+            { "name": "Moldir", "euphoria": 1 },
+            { "name": "Lopera", "euphoria": 1 },
+            { "name": "Igor" }
+          ],
+          "variance": 25040,
+          "stabilityRank": 14,
+          "patch": "4.0"
+        },
+        {
+          "rank": 10,
+          "archetype": { "en": "Beryl (2-Blue)", "cn": "贝丽尔", "vi": "Beryl (2 Xanh)" },
+          "score": 128,
+          "team": [
+            { "name": "Marsha" },
+            { "name": "Flutterpage" },
+            { "name": "Matilda", "euphoria": 2 },
+            { "name": "Beryl", "euphoria": 1 }
+          ],
+          "variance": 30057,
+          "stabilityRank": 17,
+          "patch": "4.0"
+        },
+        {
+          "rank": 11,
+          "archetype": { "en": "Beryl (2-Purple)", "cn": "贝丽尔", "vi": "Beryl (2 Tím)" },
+          "score": 127,
+          "team": [
+            { "name": "Marsha" },
+            { "name": "Drake" },
+            { "name": "Lorentz Butterfly" },
+            { "name": "Beryl", "euphoria": 1 }
+          ],
+          "variance": 158939,
+          "stabilityRank": 36,
+          "patch": "4.0"
+        },
+        {
+          "rank": 12,
+          "archetype": { "en": "Recoleta", "cn": "虚构集", "vi": "Recoleta" },
+          "score": 121,
+          "team": [
+            { "name": "Moldir", "euphoria": 1 },
+            { "name": "Narcissus" },
+            { "name": "Rhiannon" },
+            { "name": "Recoleta", "euphoria": 1 }
+          ],
+          "variance": 31310,
+          "stabilityRank": 21,
+          "patch": "4.0"
+        },
+        {
+          "rank": 13,
+          "archetype": { "en": "Huntsworn Lilya", "cn": "狩勋女巫 红弩箭", "vi": "Huntsworn Lilya" },
+          "score": 121,
+          "team": [
+            { "name": "Huntsworn Lilya" },
+            { "name": "37", "euphoria": 1 },
+            { "name": "Rhiannon" },
+            { "name": "J", "euphoria": 1 }
+          ],
+          "variance": 46022,
+          "stabilityRank": 25,
+          "patch": "4.0"
+        },
+        {
+          "rank": 14,
+          "archetype": { "en": "Beryl (2-Purple)", "cn": "贝丽尔", "vi": "Beryl (2 Tím)" },
+          "score": 115,
+          "team": [
+            { "name": "Marsha" },
+            { "name": "Isolde", "euphoria": 1 },
+            { "name": "Lorentz Butterfly" },
+            { "name": "Beryl", "euphoria": 1 }
+          ],
+          "variance": 31001,
+          "stabilityRank": 20,
+          "patch": "4.0"
+        },
+        {
+          "rank": 15,
+          "archetype": { "en": "Coppélia", "cn": "珐琅眼", "vi": "Coppélia" },
+          "score": 114,
+          "team": [
+            { "name": "Everecho" },
+            { "name": "Hedone" },
+            { "name": "Rhiannon" },
+            { "name": "Coppélia" }
+          ],
+          "variance": 9313,
+          "stabilityRank": 9,
+          "patch": "4.0"
+        },
+        {
+          "rank": 16,
+          "archetype": { "en": "Plant Impromptu", "cn": "木系启示", "vi": "Mộc Khởi Thị" },
+          "score": 100,
+          "team": [
+            { "name": "Paper Heron" },
+            { "name": "Tooth Fairy", "euphoria": 1 },
+            { "name": "Rhiannon" },
+            { "name": "Kiperina" }
+          ],
+          "variance": 5242,
+          "stabilityRank": 6,
+          "patch": "4.0"
+        },
+        {
+          "rank": 17,
+          "archetype": { "en": "J + Anjo Nala", "cn": "J娜", "vi": "J + Anjo Nala" },
+          "score": 98,
+          "team": [
+            { "name": "Moldir", "euphoria": 1 },
+            { "name": "J", "euphoria": 1 },
+            { "name": "Rhiannon" },
+            { "name": "Anjo Nala", "euphoria": 1 }
+          ],
+          "variance": 16135,
+          "stabilityRank": 12,
+          "patch": "4.0"
+        },
+        {
+          "rank": 18,
+          "archetype": { "en": "Cornerstone", "cn": "奠基石", "vi": "Cornerstone" },
+          "score": 95,
+          "team": [
+            { "name": "J", "euphoria": 1 },
+            { "name": "Flutterpage" },
+            { "name": "Rhiannon" },
+            { "name": "Cornerstone" }
+          ],
+          "variance": 5736,
+          "stabilityRank": 7,
+          "patch": "4.0"
+        },
+        {
+          "rank": 19,
+          "archetype": { "en": "Ms. Stranger", "cn": "无名者", "vi": "Ms. Stranger" },
+          "score": 91,
+          "team": [
+            { "name": "Narcissus" },
+            { "name": "Moldir", "euphoria": 1 },
+            { "name": "Rhiannon" },
+            { "name": "Ms. Stranger" }
+          ],
+          "variance": 3404,
+          "stabilityRank": 5,
+          "patch": "4.0"
+        },
+        {
+          "rank": 20,
+          "archetype": { "en": "Recoleta + J", "cn": "虚J", "vi": "Recoleta + J" },
+          "score": 87,
+          "team": [
+            { "name": "Moldir", "euphoria": 1 },
+            { "name": "Rhiannon" },
+            { "name": "J", "euphoria": 1 },
+            { "name": "Recoleta", "euphoria": 1 }
+          ],
+          "variance": 59942,
+          "stabilityRank": 30,
+          "patch": "4.0"
+        },
+        {
+          "rank": 21,
+          "archetype": { "en": "Noire", "cn": "菲林士多", "vi": "Noire" },
+          "score": 80,
+          "team": [
+            { "name": "Narcissus" },
+            { "name": "Rhiannon" },
+            { "name": "Hissabeth", "euphoria": 1 },
+            { "name": "Noire", "euphoria": 1 }
+          ],
+          "variance": 48129,
+          "stabilityRank": 26,
+          "patch": "4.0"
+        },
+        {
+          "rank": 22,
+          "archetype": { "en": "Brume", "cn": "灰调蓝", "vi": "Brume" },
+          "score": 79,
+          "team": [
+            { "name": "Enigma" },
+            { "name": "Charon" },
+            { "name": "Rhiannon" },
+            { "name": "Brume" }
+          ],
+          "variance": 61047,
+          "stabilityRank": 31,
+          "patch": "4.0"
+        },
+        {
+          "rank": 23,
+          "archetype": { "en": "Liang Yue", "cn": "梁月", "vi": "Liang Yue" },
+          "score": 77,
+          "team": [
+            { "name": "Liang Yue", "euphoria": 1 },
+            { "name": "Rhiannon" },
+            { "name": "Cheng Heguang" },
+            { "name": "J", "euphoria": 1 }
+          ],
+          "variance": 28593,
+          "stabilityRank": 16,
+          "patch": "4.0"
+        },
+        {
+          "rank": 24,
+          "archetype": { "en": "Ms. Stranger", "cn": "无名者", "vi": "Ms. Stranger" },
+          "score": 73,
+          "team": [
+            { "name": "Enigma" },
+            { "name": "Charon" },
+            { "name": "Rhiannon" },
+            { "name": "Ms. Stranger" }
+          ],
+          "variance": 62730,
+          "stabilityRank": 32,
+          "patch": "4.0"
+        },
+        {
+          "rank": 25,
+          "archetype": { "en": "Corvus", "cn": "告死鸟", "vi": "Corvus" },
+          "score": 72,
+          "team": [
+            { "name": "Enigma" },
+            { "name": "Charon" },
+            { "name": "Rhiannon" },
+            { "name": "Corvus" }
+          ],
+          "variance": 14497,
+          "stabilityRank": 11,
+          "patch": "4.0"
+        },
+        {
+          "rank": 26,
+          "archetype": { "en": "Anjo Nala", "cn": "天使娜娜", "vi": "Anjo Nala" },
+          "score": 70,
+          "team": [
+            { "name": "Narcissus" },
+            { "name": "Rhiannon" },
+            { "name": "Moldir", "euphoria": 1 },
+            { "name": "Anjo Nala", "euphoria": 1 }
+          ],
+          "variance": 3289,
+          "stabilityRank": 4,
+          "patch": "4.0"
+        },
+        {
+          "rank": 27,
+          "archetype": { "en": "Spathodea", "cn": "可燃点", "vi": "Spathodea" },
+          "score": 69,
+          "team": [
+            { "name": "J", "euphoria": 1 },
+            { "name": "Rhiannon" },
+            { "name": "Drake" },
+            { "name": "Spathodea", "euphoria": 1 }
+          ],
+          "variance": 18717,
+          "stabilityRank": 13,
+          "patch": "4.0"
+        },
+        {
+          "rank": 28,
+          "archetype": { "en": "Hissabeth", "cn": "冷周六", "vi": "Hissabeth" },
+          "score": 69,
+          "team": [
+            { "name": "Narcissus" },
+            { "name": "Rhiannon" },
+            { "name": "Moldir", "euphoria": 1 },
+            { "name": "Hissabeth", "euphoria": 1 }
+          ],
+          "variance": 7315,
+          "stabilityRank": 8,
+          "patch": "4.0"
+        },
+        {
+          "rank": 29,
+          "archetype": { "en": "Corvus", "cn": "告死鸟", "vi": "Corvus" },
+          "score": 69,
+          "team": [
+            { "name": "Enigma" },
+            { "name": "Flutterpage" },
+            { "name": "Rhiannon" },
+            { "name": "Corvus" }
+          ],
+          "variance": 30295,
+          "stabilityRank": 18,
+          "patch": "4.0"
+        },
+        {
+          "rank": 30,
+          "archetype": { "en": "Recoleta + Stranger", "cn": "虚无", "vi": "Recoleta + Stranger" },
+          "score": 68,
+          "team": [
+            { "name": "Narcissus" },
+            { "name": "Rhiannon" },
+            { "name": "Ms. Stranger" },
+            { "name": "Recoleta", "euphoria": 1 }
+          ],
+          "variance": 43822,
+          "stabilityRank": 23,
+          "patch": "4.0"
+        },
+        {
+          "rank": 31,
+          "archetype": { "en": "Ramona", "cn": "拉莫纳", "vi": "Ramona" },
+          "score": 65,
+          "team": [
+            { "name": "Ramona" },
+            { "name": "Tuesday", "euphoria": 1 },
+            { "name": "Willow", "euphoria": 1 },
+            { "name": "Marsha" }
+          ],
+          "variance": 92696,
+          "stabilityRank": 33,
+          "patch": "4.0"
+        },
+        {
+          "rank": 32,
+          "archetype": { "en": "Brume + Corvus", "cn": "灰鸟", "vi": "Brume + Corvus" },
+          "score": 63,
+          "team": [
+            { "name": "Enigma" },
+            { "name": "Rhiannon" },
+            { "name": "Brume" },
+            { "name": "Corvus" }
+          ],
+          "variance": 59517,
+          "stabilityRank": 29,
+          "patch": "4.0"
+        },
+        {
+          "rank": 33,
+          "archetype": { "en": "Lucy", "cn": "露西", "vi": "Lucy" },
+          "score": 60,
+          "team": [
+            { "name": "Enigma" },
+            { "name": "Charon" },
+            { "name": "Rhiannon" },
+            { "name": "Lucy", "euphoria": 1 }
+          ],
+          "variance": 48691,
+          "stabilityRank": 27,
+          "patch": "4.0"
+        },
+        {
+          "rank": 34,
+          "archetype": { "en": "Nautika", "cn": "诺谛卡", "vi": "Nautika" },
+          "score": 58,
+          "team": [
+            { "name": "Semmelweis", "euphoria": 1 },
+            { "name": "Nautika", "euphoria": 1 },
+            { "name": "Rhiannon" },
+            { "name": "Rubuska" }
+          ],
+          "variance": 30937,
+          "stabilityRank": 19,
+          "patch": "4.0"
+        },
+        {
+          "rank": 35,
+          "archetype": { "en": "Windsong", "cn": "北方哨歌", "vi": "Windsong" },
+          "score": 55,
+          "team": [
+            { "name": "J", "euphoria": 1 },
+            { "name": "Flutterpage" },
+            { "name": "6", "euphoria": 1 },
+            { "name": "Windsong", "euphoria": 1 }
+          ],
+          "variance": 117754,
+          "stabilityRank": 35,
+          "patch": "4.0"
+        },
+        {
+          "rank": 36,
+          "archetype": { "en": "Regulus", "cn": "星锑术具", "vi": "Regulus" },
+          "score": 54,
+          "team": [
+            { "name": "Everecho" },
+            { "name": "Rhiannon" },
+            { "name": "Coppélia" },
+            { "name": "Regulus", "euphoria": 2 }
+          ],
+          "variance": 3008,
+          "stabilityRank": 3,
+          "patch": "4.0"
+        },
+        {
+          "rank": 37,
+          "archetype": { "en": "Brume + Anjo Nala", "cn": "灰娜", "vi": "Brume + Anjo Nala" },
+          "score": 49,
+          "team": [
+            { "name": "Enigma" },
+            { "name": "Rhiannon" },
+            { "name": "Brume" },
+            { "name": "Anjo Nala", "euphoria": 1 }
+          ],
+          "variance": 2345,
+          "stabilityRank": 1,
+          "patch": "4.0"
+        }
+      ]
+    }
+  ]
+}

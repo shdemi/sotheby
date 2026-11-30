@@ -30,7 +30,7 @@ const state = {
   guide: { build: null, rotation: null, hand: null, panelTab: "ap", lastPanelTab: "ap", panelOpen: false, notePick: null, focusNote: null, focusRoundNote: null },
   import: { art: null, frame: null, frames: [], rarity: "6", id: "", name: "", nameCN: "", tags: [], releasePatch: "", futureSight: false, open: false },
   i18n: { selectedKey: null, filterNs: null, search: "" },
-  tierlist: { subTab: "character", tierIdx: 0, patchIdx: 0 },
+  tierlist: { subTab: "mane", tierIdx: 0, patchIdx: 0, psychubeTierIdx: 0, archModeIdx: 0 },
   noteLang: "en",
 };
 
@@ -5307,18 +5307,32 @@ function wire() {
     }
   });
 
-  const subChar = $("tl-sub-char");
   const subMane = $("tl-sub-mane");
+  const subChar = $("tl-sub-char");
+  const subPsychube = $("tl-sub-psychube");
+  const subArchetype = $("tl-sub-archetype");
   const tlAdd = $("tl-ed-add");
+  if (subMane) {
+    subMane.addEventListener("click", () => {
+      state.tierlist.subTab = "mane";
+      afterEdit({ list: true, detail: true });
+    });
+  }
   if (subChar) {
     subChar.addEventListener("click", () => {
       state.tierlist.subTab = "character";
       afterEdit({ list: true, detail: true });
     });
   }
-  if (subMane) {
-    subMane.addEventListener("click", () => {
-      state.tierlist.subTab = "mane";
+  if (subPsychube) {
+    subPsychube.addEventListener("click", () => {
+      state.tierlist.subTab = "psychube";
+      afterEdit({ list: true, detail: true });
+    });
+  }
+  if (subArchetype) {
+    subArchetype.addEventListener("click", () => {
+      state.tierlist.subTab = "archetype";
       afterEdit({ list: true, detail: true });
     });
   }
@@ -5332,6 +5346,37 @@ function wire() {
         tiers.push({ id: `T${tiers.length}`, label: `T${tiers.length}`, color: "#D9B66C", characters: [] });
         doc.set(["tiers"], tiers);
         state.tierlist.tierIdx = tiers.length - 1;
+      } else if (state.tierlist.subTab === "psychube") {
+        const doc = state.model.doc("psychube_tierlist.json");
+        if (!doc) return;
+        const tiers = Array.isArray(doc.value?.tiers) ? doc.value.tiers.slice() : [];
+        const id = prompt("New tier ID (e.g. niche):");
+        if (!id || !id.trim()) return;
+        const cleanId = id.trim();
+        tiers.push({
+          id: cleanId,
+          label: { en: cleanId, cn: cleanId, vi: cleanId },
+          condition: null,
+          color: "#D9B66C",
+          psychubes: [],
+        });
+        doc.set(["tiers"], tiers);
+        state.tierlist.psychubeTierIdx = tiers.length - 1;
+      } else if (state.tierlist.subTab === "archetype") {
+        const doc = state.model.doc("archetype_tierlist.json");
+        if (!doc) return;
+        const modes = Array.isArray(doc.value?.modes) ? doc.value.modes : [];
+        const mIdx = state.tierlist.archModeIdx;
+        const mode = modes[mIdx];
+        if (!mode) return;
+        const entries = Array.isArray(mode.entries) ? mode.entries.slice() : [];
+        const nextRank = entries.length + 1;
+        const blank =
+          mode.id === "auto"
+            ? { rank: nextRank, archetype: { en: "New Team", cn: "新体系", vi: "Đội mới" }, score: 100, team: [], variance: 0, stabilityRank: nextRank, patch: "4.1" }
+            : { rank: nextRank, archetype: { en: "New Team", cn: "新体系", vi: "Đội mới" }, score: 100, team: [], maneDpr: 0, generalDpr: 0 };
+        entries.push(blank);
+        doc.set(["modes", mIdx, "entries"], entries);
       } else {
         const doc = state.model.doc("mane_bulletin.json");
         if (!doc) return;
@@ -5399,19 +5444,68 @@ function tlParseTeamInput(str) {
     });
 }
 
+function tlPsychubeMap() {
+  const map = new Map();
+  const pid = state.model?.doc("psychube_id.json")?.value;
+  if (!pid || typeof pid !== "object") return map;
+  for (const [rarity, list] of Object.entries(pid)) {
+    if (!Array.isArray(list)) continue;
+    for (const item of list) {
+      if (!item || !item.id) continue;
+      const key = `${rarity}:${item.id}`;
+      map.set(key, { key, id: String(item.id), rarity, name: item.name || "", nameCN: item.nameCN || "" });
+    }
+  }
+  return map;
+}
+
+function tlFormatArchTeamInput(list) {
+  return (Array.isArray(list) ? list : [])
+    .map((item) => {
+      if (typeof item === "string") return item;
+      if (item && typeof item === "object" && item.name) {
+        return item.euphoria ? `${item.name}:E${item.euphoria}` : item.name;
+      }
+      return "";
+    })
+    .filter(Boolean)
+    .join(", ");
+}
+
+function tlParseArchTeamInput(str) {
+  return String(str || "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .map((tok) => {
+      const m = tok.match(/^(.+?):E(\d+)$/i);
+      if (m) {
+        const rawName = m[1].trim();
+        const resolved = state.model?.resolve(rawName) || rawName;
+        return { name: resolved, euphoria: Number(m[2]) || 1 };
+      }
+      const resolved = state.model?.resolve(tok) || tok;
+      return { name: resolved };
+    });
+}
+
 function renderTierlistEditorList() {
   const body = $("tierlist-ed-list-body");
   const count = $("tierlist-ed-count");
-  const subChar = $("tl-sub-char");
   const subMane = $("tl-sub-mane");
+  const subChar = $("tl-sub-char");
+  const subPsychube = $("tl-sub-psychube");
+  const subArchetype = $("tl-sub-archetype");
   if (!body || !state.model) return;
 
-  const isChar = state.tierlist.subTab === "character";
-  if (subChar) subChar.classList.toggle("on", isChar);
-  if (subMane) subMane.classList.toggle("on", !isChar);
+  const sub = state.tierlist.subTab;
+  if (subMane) subMane.classList.toggle("on", sub === "mane");
+  if (subChar) subChar.classList.toggle("on", sub === "character");
+  if (subPsychube) subPsychube.classList.toggle("on", sub === "psychube");
+  if (subArchetype) subArchetype.classList.toggle("on", sub === "archetype");
 
   body.innerHTML = "";
-  if (isChar) {
+  if (sub === "character") {
     const tiers = state.model.doc("tierlist.json")?.value?.tiers || [];
     if (state.tierlist.tierIdx >= tiers.length) state.tierlist.tierIdx = Math.max(0, tiers.length - 1);
     if (count) count.textContent = `${tiers.length} tiers`;
@@ -5432,6 +5526,57 @@ function renderTierlistEditorList() {
           el("div", { class: "row-main" }, [
             el("div", { class: "row-name", text: tier.label || tier.id || `Tier ${idx + 1}` }),
             el("div", { class: "row-sub", text: `${(tier.characters || []).length} characters` }),
+          ]),
+        ],
+      );
+      body.appendChild(item);
+    });
+  } else if (sub === "psychube") {
+    const tiers = state.model.doc("psychube_tierlist.json")?.value?.tiers || [];
+    if (state.tierlist.psychubeTierIdx >= tiers.length) state.tierlist.psychubeTierIdx = Math.max(0, tiers.length - 1);
+    if (count) count.textContent = `${tiers.length} tiers`;
+    tiers.forEach((tier, idx) => {
+      const label = tier.label?.en || tier.id || `Tier ${idx + 1}`;
+      const item = el(
+        "div",
+        {
+          class: `row${idx === state.tierlist.psychubeTierIdx ? " on" : ""}`,
+          onclick: () => {
+            state.tierlist.psychubeTierIdx = idx;
+            afterEdit({ list: true, detail: true });
+          },
+        },
+        [
+          el("span", {
+            style: `width:10px;height:10px;border-radius:2px;flex:none;background:${tier.color || "#E09532"};`,
+          }),
+          el("div", { class: "row-main" }, [
+            el("div", { class: "row-name", text: label }),
+            el("div", { class: "row-sub", text: `${(tier.psychubes || []).length} psychubes` }),
+          ]),
+        ],
+      );
+      body.appendChild(item);
+    });
+  } else if (sub === "archetype") {
+    const modes = state.model.doc("archetype_tierlist.json")?.value?.modes || [];
+    if (state.tierlist.archModeIdx >= modes.length) state.tierlist.archModeIdx = Math.max(0, modes.length - 1);
+    if (count) count.textContent = `${modes.length} modes`;
+    modes.forEach((mode, idx) => {
+      const label = mode.label?.en || mode.id || `Mode ${idx + 1}`;
+      const item = el(
+        "div",
+        {
+          class: `row${idx === state.tierlist.archModeIdx ? " on" : ""}`,
+          onclick: () => {
+            state.tierlist.archModeIdx = idx;
+            afterEdit({ list: true, detail: true });
+          },
+        },
+        [
+          el("div", { class: "row-main" }, [
+            el("div", { class: "row-name", text: label }),
+            el("div", { class: "row-sub", text: `${(mode.entries || []).length} teams` }),
           ]),
         ],
       );
@@ -5656,6 +5801,475 @@ function renderTierlistEditorDetail() {
       charsCard.appendChild(row);
     });
     detail.appendChild(charsCard);
+    return;
+  }
+
+  if (state.tierlist.subTab === "psychube") {
+    const doc = state.model.doc("psychube_tierlist.json");
+    const tiers = doc?.value?.tiers || [];
+    const idx = state.tierlist.psychubeTierIdx;
+    const tier = tiers[idx];
+    if (!tier) {
+      detail.appendChild(el("div", { class: "empty", text: "No psychube tier selected." }));
+      return;
+    }
+
+    const head = el("div", { class: "detail-head" }, [
+      el("h2", { text: `Psychube Tier: ${tier.label?.en || tier.id}` }),
+      el("div", { class: "detail-actions" }, [
+        el("button", {
+          class: "btn btn-ghost",
+          text: "Move Up",
+          disabled: idx === 0,
+          onclick: () => {
+            const next = tiers.slice();
+            [next[idx - 1], next[idx]] = [next[idx], next[idx - 1]];
+            doc.set(["tiers"], next);
+            state.tierlist.psychubeTierIdx = idx - 1;
+            afterEdit({ list: true, detail: true });
+          },
+        }),
+        el("button", {
+          class: "btn btn-ghost",
+          text: "Move Down",
+          disabled: idx >= tiers.length - 1,
+          onclick: () => {
+            const next = tiers.slice();
+            [next[idx + 1], next[idx]] = [next[idx], next[idx + 1]];
+            doc.set(["tiers"], next);
+            state.tierlist.psychubeTierIdx = idx + 1;
+            afterEdit({ list: true, detail: true });
+          },
+        }),
+        el("button", {
+          class: "btn btn-danger",
+          text: "Delete Tier",
+          onclick: () => {
+            if (!confirm(`Delete tier "${tier.label?.en || tier.id}"?`)) return;
+            const next = tiers.filter((_, i) => i !== idx);
+            doc.set(["tiers"], next);
+            state.tierlist.psychubeTierIdx = Math.max(0, idx - 1);
+            afterEdit({ list: true, detail: true });
+          },
+        }),
+      ]),
+    ]);
+    detail.appendChild(head);
+
+    const setLocalized = (field, lang, val) => {
+      const cur = tier[field] && typeof tier[field] === "object" ? { ...tier[field] } : { en: "", cn: "", vi: "" };
+      cur[lang] = val;
+      if (field === "condition" && !cur.en && !cur.cn && !cur.vi) {
+        doc.set(["tiers", idx, field], null);
+      } else {
+        doc.set(["tiers", idx, field], cur);
+      }
+    };
+
+    const metaCard = el("div", { class: "card" }, [
+      el("div", { class: "field-row" }, [
+        el("div", { class: "field" }, [
+          el("label", { class: "field-label", text: "ID" }),
+          el("input", {
+            type: "text",
+            value: tier.id || "",
+            onchange: (e) => {
+              doc.set(["tiers", idx, "id"], e.target.value.trim());
+              afterEdit({ list: true, detail: false });
+            },
+          }),
+        ]),
+        el("div", { class: "field" }, [
+          el("label", { class: "field-label", text: "Color" }),
+          el("input", {
+            type: "text",
+            value: tier.color || "#E09532",
+            onchange: (e) => {
+              doc.set(["tiers", idx, "color"], e.target.value.trim());
+              afterEdit({ list: true, detail: false });
+            },
+          }),
+        ]),
+      ]),
+      el("div", { class: "field-row" }, [
+        el("div", { class: "field" }, [
+          el("label", { class: "field-label", text: "Label (EN)" }),
+          el("input", {
+            type: "text",
+            value: tier.label?.en || "",
+            onchange: (e) => {
+              setLocalized("label", "en", e.target.value.trim());
+              afterEdit({ list: true, detail: true });
+            },
+          }),
+        ]),
+        el("div", { class: "field" }, [
+          el("label", { class: "field-label", text: "Label (CN)" }),
+          el("input", {
+            type: "text",
+            value: tier.label?.cn || "",
+            onchange: (e) => {
+              setLocalized("label", "cn", e.target.value.trim());
+              afterEdit({ list: false, detail: false });
+            },
+          }),
+        ]),
+        el("div", { class: "field" }, [
+          el("label", { class: "field-label", text: "Label (VI)" }),
+          el("input", {
+            type: "text",
+            value: tier.label?.vi || "",
+            onchange: (e) => {
+              setLocalized("label", "vi", e.target.value.trim());
+              afterEdit({ list: false, detail: false });
+            },
+          }),
+        ]),
+      ]),
+      el("div", { class: "field-row" }, [
+        el("div", { class: "field" }, [
+          el("label", { class: "field-label", text: "Condition (EN)" }),
+          el("input", {
+            type: "text",
+            value: tier.condition?.en || "",
+            placeholder: "Optional…",
+            onchange: (e) => {
+              setLocalized("condition", "en", e.target.value.trim());
+              afterEdit({ list: false, detail: false });
+            },
+          }),
+        ]),
+        el("div", { class: "field" }, [
+          el("label", { class: "field-label", text: "Condition (CN)" }),
+          el("input", {
+            type: "text",
+            value: tier.condition?.cn || "",
+            placeholder: "Optional…",
+            onchange: (e) => {
+              setLocalized("condition", "cn", e.target.value.trim());
+              afterEdit({ list: false, detail: false });
+            },
+          }),
+        ]),
+        el("div", { class: "field" }, [
+          el("label", { class: "field-label", text: "Condition (VI)" }),
+          el("input", {
+            type: "text",
+            value: tier.condition?.vi || "",
+            placeholder: "Optional…",
+            onchange: (e) => {
+              setLocalized("condition", "vi", e.target.value.trim());
+              afterEdit({ list: false, detail: false });
+            },
+          }),
+        ]),
+      ]),
+    ]);
+    detail.appendChild(metaCard);
+
+    const chubeMap = tlPsychubeMap();
+    const dlId = "tl-psychube-datalist";
+    const dl = el("datalist", { id: dlId });
+    for (const item of chubeMap.values()) {
+      dl.appendChild(el("option", { value: item.key, label: `${item.name} (${item.nameCN})` }));
+    }
+    detail.appendChild(dl);
+
+    const list = Array.isArray(tier.psychubes) ? tier.psychubes.slice() : [];
+    const addInput = el("input", {
+      type: "text",
+      list: dlId,
+      style: "flex:1;min-width:0;",
+      placeholder: "Type psychube key (e.g. 6:1579) or name…",
+      onkeydown: (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          addBtn.click();
+        }
+      },
+    });
+    const addBtn = el("button", {
+      class: "btn btn-primary",
+      text: "Add Psychube",
+      onclick: () => {
+        const raw = addInput.value.trim();
+        if (!raw) return;
+        let resolved = chubeMap.has(raw) ? raw : "";
+        if (!resolved) {
+          const q = raw.toLowerCase();
+          for (const item of chubeMap.values()) {
+            if (item.name.toLowerCase() === q || item.nameCN === raw || item.id === raw) {
+              resolved = item.key;
+              break;
+            }
+          }
+        }
+        if (!resolved) {
+          alert(`Unknown psychube "${raw}". Pick a key like 6:1579.`);
+          return;
+        }
+        doc.set(["tiers", idx, "psychubes"], list.concat([resolved]));
+        afterEdit({ list: true, detail: true });
+      },
+    });
+
+    const chubesCard = el("div", { class: "card" }, [
+      el("div", { class: "card-title", text: `Psychubes (${list.length})` }),
+      el("div", { class: "field-row" }, [addInput, addBtn]),
+    ]);
+
+    list.forEach((key, pi) => {
+      const info = chubeMap.get(key);
+      const thumbSrc = info?.id ? `../images/equip_defaulticon/${info.id}.png` : "";
+      const labelText = info ? `${info.name} (${key})` : key;
+      const row = el("div", { class: "tl-ed-char-row" }, [
+        thumbSrc
+          ? el("img", { class: "tl-ed-thumb", style: "width:42px;object-fit:contain;", src: thumbSrc, alt: labelText })
+          : el("span", { class: "tl-ed-thumb" }),
+        el("span", { class: "tl-ed-char-name", text: labelText }),
+        el("button", {
+          class: "btn btn-ghost",
+          text: "↑",
+          disabled: pi === 0,
+          onclick: () => {
+            const next = list.slice();
+            [next[pi - 1], next[pi]] = [next[pi], next[pi - 1]];
+            doc.set(["tiers", idx, "psychubes"], next);
+            afterEdit({ list: false, detail: true });
+          },
+        }),
+        el("button", {
+          class: "btn btn-ghost",
+          text: "↓",
+          disabled: pi >= list.length - 1,
+          onclick: () => {
+            const next = list.slice();
+            [next[pi + 1], next[pi]] = [next[pi], next[pi + 1]];
+            doc.set(["tiers", idx, "psychubes"], next);
+            afterEdit({ list: false, detail: true });
+          },
+        }),
+        el("button", {
+          class: "btn btn-danger",
+          text: "×",
+          onclick: () => {
+            doc.set(["tiers", idx, "psychubes"], list.filter((_, j) => j !== pi));
+            afterEdit({ list: true, detail: true });
+          },
+        }),
+      ]);
+      chubesCard.appendChild(row);
+    });
+    detail.appendChild(chubesCard);
+    return;
+  }
+
+  if (state.tierlist.subTab === "archetype") {
+    const doc = state.model.doc("archetype_tierlist.json");
+    const modes = doc?.value?.modes || [];
+    const mIdx = state.tierlist.archModeIdx;
+    const mode = modes[mIdx];
+    if (!mode) {
+      detail.appendChild(el("div", { class: "empty", text: "No archetype mode selected." }));
+      return;
+    }
+    const isAuto = mode.id === "auto";
+    const entries = Array.isArray(mode.entries) ? mode.entries : [];
+
+    detail.appendChild(
+      el("div", { class: "detail-head" }, [
+        el("h2", { text: `Archetypes: ${mode.label?.en || mode.id}` }),
+        el("div", { class: "detail-actions" }, [
+          el("button", {
+            class: "btn btn-primary",
+            text: "+ Add Row",
+            onclick: () => {
+              const nextRank = entries.length + 1;
+              const blank = isAuto
+                ? { rank: nextRank, archetype: { en: "New Team", cn: "新体系", vi: "Đội mới" }, score: 100, team: [], variance: 0, stabilityRank: nextRank, patch: "4.1" }
+                : { rank: nextRank, archetype: { en: "New Team", cn: "新体系", vi: "Đội mới" }, score: 100, team: [], maneDpr: 0, generalDpr: 0 };
+              doc.set(["modes", mIdx, "entries"], entries.concat([blank]));
+              afterEdit({ list: true, detail: true });
+            },
+          }),
+        ]),
+      ]),
+    );
+
+    const rulesCard = el("div", { class: "card" }, [
+      el("div", { class: "card-title", text: "Rules (EN — 1 per line)" }),
+      el("textarea", {
+        rows: 3,
+        text: (mode.rules?.en || []).join("\n"),
+        onchange: (e) => {
+          const lines = e.target.value.split("\n").map((s) => s.trim()).filter(Boolean);
+          const nextRules = { ...(mode.rules || {}), en: lines };
+          doc.set(["modes", mIdx, "rules"], nextRules);
+          afterEdit({ list: false, detail: false });
+        },
+      }),
+    ]);
+    detail.appendChild(rulesCard);
+
+    const rowsCard = el("div", { class: "card" }, [
+      el("div", { class: "card-title", text: `Teams (${entries.length})` }),
+    ]);
+
+    entries.forEach((entry, ei) => {
+      const updateEntry = (patchObj, reRender = false) => {
+        const next = entries.slice();
+        next[ei] = { ...entry, ...patchObj };
+        doc.set(["modes", mIdx, "entries"], next);
+        afterEdit({ list: false, detail: reRender });
+      };
+
+      const rowCard = el("div", { class: "card arch-ed-row" }, [
+        el("div", { class: "field-row" }, [
+          el("div", { class: "field is-xs" }, [
+            el("label", { class: "field-label", text: "Rank" }),
+            el("input", {
+              type: "number",
+              value: entry.rank ?? "",
+              onchange: (e) => updateEntry({ rank: Number(e.target.value) || 0 }),
+            }),
+          ]),
+          el("div", { class: "field is-xs" }, [
+            el("label", { class: "field-label", text: "Score" }),
+            el("input", {
+              type: "number",
+              value: entry.score ?? "",
+              onchange: (e) => updateEntry({ score: Number(e.target.value) || 0 }),
+            }),
+          ]),
+          el("div", { class: "field" }, [
+            el("label", { class: "field-label", text: "Name (EN)" }),
+            el("input", {
+              type: "text",
+              value: entry.archetype?.en || "",
+              onchange: (e) => updateEntry({ archetype: { ...(entry.archetype || {}), en: e.target.value.trim() } }),
+            }),
+          ]),
+          el("div", { class: "field" }, [
+            el("label", { class: "field-label", text: "Name (CN)" }),
+            el("input", {
+              type: "text",
+              value: entry.archetype?.cn || "",
+              onchange: (e) => updateEntry({ archetype: { ...(entry.archetype || {}), cn: e.target.value.trim() } }),
+            }),
+          ]),
+          el("div", { class: "field" }, [
+            el("label", { class: "field-label", text: "Name (VI)" }),
+            el("input", {
+              type: "text",
+              value: entry.archetype?.vi || "",
+              onchange: (e) => updateEntry({ archetype: { ...(entry.archetype || {}), vi: e.target.value.trim() } }),
+            }),
+          ]),
+        ]),
+        el("div", { class: "field-row" }, [
+          el("div", { class: "field is-wide" }, [
+            el("label", { class: "field-label", text: "Team (comma-separated, optional :E1/:E2)" }),
+            el("input", {
+              type: "text",
+              value: tlFormatArchTeamInput(entry.team),
+              onchange: (e) => updateEntry({ team: tlParseArchTeamInput(e.target.value) }),
+            }),
+          ]),
+        ]),
+        isAuto
+          ? el("div", { class: "field-row" }, [
+              el("div", { class: "field is-sm" }, [
+                el("label", { class: "field-label", text: "Variance" }),
+                el("input", {
+                  type: "number",
+                  value: entry.variance ?? 0,
+                  onchange: (e) => updateEntry({ variance: Number(e.target.value) || 0 }),
+                }),
+              ]),
+              el("div", { class: "field is-sm" }, [
+                el("label", { class: "field-label", text: "Stability Rank" }),
+                el("input", {
+                  type: "number",
+                  value: entry.stabilityRank ?? 0,
+                  onchange: (e) => updateEntry({ stabilityRank: Number(e.target.value) || 0 }),
+                }),
+              ]),
+              el("div", { class: "field is-sm" }, [
+                el("label", { class: "field-label", text: "Patch" }),
+                el("input", {
+                  type: "text",
+                  value: entry.patch || "",
+                  onchange: (e) => updateEntry({ patch: e.target.value.trim() }),
+                }),
+              ]),
+            ])
+          : el("div", { class: "field-row" }, [
+              el("div", { class: "field is-sm" }, [
+                el("label", { class: "field-label", text: "Mane's DPR (万)" }),
+                el("input", {
+                  type: "number",
+                  value: entry.maneDpr ?? 0,
+                  onchange: (e) => updateEntry({ maneDpr: Number(e.target.value) || 0 }),
+                }),
+              ]),
+              el("div", { class: "field is-sm" }, [
+                el("label", { class: "field-label", text: "General DPR (万)" }),
+                el("input", {
+                  type: "number",
+                  value: entry.generalDpr ?? 0,
+                  onchange: (e) => updateEntry({ generalDpr: Number(e.target.value) || 0 }),
+                }),
+              ]),
+              el("div", { class: "field" }, [
+                el("label", { class: "field-label", text: "Note (EN)" }),
+                el("input", {
+                  type: "text",
+                  value: entry.note?.en || "",
+                  onchange: (e) => {
+                    const v = e.target.value.trim();
+                    const cur = entry.note && typeof entry.note === "object" ? { ...entry.note } : {};
+                    cur.en = v;
+                    updateEntry({ note: cur });
+                  },
+                }),
+              ]),
+            ]),
+        el("div", { class: "detail-actions", style: "margin-top:6px;" }, [
+          el("button", {
+            class: "btn btn-ghost",
+            text: "↑",
+            disabled: ei === 0,
+            onclick: () => {
+              const next = entries.slice();
+              [next[ei - 1], next[ei]] = [next[ei], next[ei - 1]];
+              doc.set(["modes", mIdx, "entries"], next);
+              afterEdit({ list: false, detail: true });
+            },
+          }),
+          el("button", {
+            class: "btn btn-ghost",
+            text: "↓",
+            disabled: ei >= entries.length - 1,
+            onclick: () => {
+              const next = entries.slice();
+              [next[ei + 1], next[ei]] = [next[ei], next[ei + 1]];
+              doc.set(["modes", mIdx, "entries"], next);
+              afterEdit({ list: false, detail: true });
+            },
+          }),
+          el("button", {
+            class: "btn btn-danger",
+            text: "Delete Row",
+            onclick: () => {
+              doc.set(["modes", mIdx, "entries"], entries.filter((_, j) => j !== ei));
+              afterEdit({ list: true, detail: true });
+            },
+          }),
+        ]),
+      ]);
+      rowsCard.appendChild(rowCard);
+    });
+    detail.appendChild(rowsCard);
     return;
   }
 

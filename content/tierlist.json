@@ -1,4 +1,52 @@
 {
+  "credit": "@绝不是dd",
+  "legend": [
+    {
+      "id": "T0",
+      "color": "#E87A3E",
+      "desc": {
+        "en": "Top-tier strength, very high longevity, meta-defining",
+        "cn": "强度极高，保值率极高，版本人权",
+        "vi": "Sức mạnh cực cao, giữ giá rất lâu, nhân vật trấn meta"
+      }
+    },
+    {
+      "id": "T0.5",
+      "color": "#E09532",
+      "desc": {
+        "en": "Strong in the current patch, solid power, good team flexibility",
+        "cn": "当前版本强势，强度可观，不错的就业",
+        "vi": "Mạnh ở phiên bản hiện tại, hiệu quả cao, dễ xếp đội"
+      }
+    },
+    {
+      "id": "T1",
+      "color": "#D9B66C",
+      "desc": {
+        "en": "Decent strength, reliable for clearing stages",
+        "cn": "有一定强度，刷本够用",
+        "vi": "Có sức mạnh ổn, đủ dùng để cày ải"
+      }
+    },
+    {
+      "id": "T2",
+      "color": "#ECE5D9",
+      "desc": {
+        "en": "Average performance, optional investment",
+        "cn": "自身强度中规中矩，可以选择性培养",
+        "vi": "Sức mạnh tầm trung, có thể cân nhắc đầu tư tùy nhu cầu"
+      }
+    },
+    {
+      "id": "T3-",
+      "color": "#B5B5B3",
+      "desc": {
+        "en": "Not recommended to build or pull unless they are a favorite",
+        "cn": "除非是真爱党，xp党，不然不推荐培养和抽取",
+        "vi": "Không khuyến nghị nuôi hoặc roll trừ khi là nhân vật yêu thích"
+      }
+    }
+  ],
   "tiers": [
     {
       "id": "T0",

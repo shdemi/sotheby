@@ -2142,3 +2142,34 @@ input.guide-round-note-input:focus { outline: none; border-left-color: #F0D060; 
     grid-template-columns: 1fr;
   }
 }
+
+.arch-ed-row {
+  margin-top: 10px;
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.arch-ed-row .field-row + .field-row {
+  margin-top: 10px;
+}
+
+.arch-ed-row .field {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+
+.arch-ed-row .field.is-xs {
+  flex: 0 0 88px;
+}
+
+.arch-ed-row .field.is-sm {
+  flex: 0 0 126px;
+}
+
+.arch-ed-row .field.is-wide {
+  flex: 1 1 100%;
+}
+
+.arch-ed-row .field input {
+  width: 100%;
+  box-sizing: border-box;
+}
