@@ -1519,9 +1519,6 @@
                 <span class="planner-add-plus" aria-hidden="true">+</span>
                 <span data-i18n="planner.addCharacter">Add character</span>
               </button>
-              <button type="button" class="btn btn-secondary planner-add-btn" id="planner-goal-btn" data-i18n-title="planner.goalTitle" aria-label="Goal" data-i18n-aria-label="planner.goalTitle">
-                <span data-i18n="planner.goal">Goal</span>
-              </button>
               <button type="button" class="btn btn-secondary planner-reset-btn" id="planner-char-clear" title="Reset the plan" data-i18n-title="planner.resetPlan" aria-label="Reset the plan" data-i18n-aria-label="planner.resetPlan">
                 <img src="images/random_icon/reset_png.png" alt="" class="planner-reset-icon" />
               </button>
@@ -1537,10 +1534,14 @@
                 <button type="button" class="calc-span-btn" data-char-view="warehouse" role="tab" aria-selected="false" data-i18n="planner.warehouse">Warehouse</button>
                 <button type="button" class="calc-span-btn" data-char-view="goal" role="tab" aria-selected="false" data-i18n="planner.goalTitle">Goal</button>
               </div>
+              <span class="planner-char-summary" id="planner-char-summary" hidden></span>
             </div>
             <div class="planner-farm" id="planner-farm"></div>
             <div class="planner-warehouse-inline" id="planner-warehouse-inline" hidden>
-              <span class="planner-warehouse-hint" data-i18n="planner.warehouseHint">Record what you already hold. The farm route only pays for the rest.</span>
+              <div class="planner-warehouse-bar">
+                <span class="planner-warehouse-hint" data-i18n="planner.warehouseHint">Record what you already hold. The farm route only pays for the rest.</span>
+                <button type="button" class="planner-farm-toggle" id="planner-warehouse-needed-btn" aria-pressed="false" data-i18n="planner.warehouseNeeded">Needed in Goal</button>
+              </div>
               <div class="planner-warehouse-grid" id="planner-warehouse-grid"></div>
               <div class="planner-warehouse-foot">
                 <button type="button" class="btn btn-secondary planner-add-btn planner-warehouse-reset" id="planner-warehouse-reset">

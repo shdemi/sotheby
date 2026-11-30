@@ -12239,6 +12239,8 @@ function setupPlannerOwnedTooltip() {
   const tip = document.getElementById("planner-owned-tooltip");
   const input = document.getElementById("planner-owned-input");
   if (!wrap || !tip) return;
+  // Portal to <body> so modal `transform` / `overflow: hidden` never hijacks `position: fixed`.
+  if (tip.parentElement !== document.body) document.body.appendChild(tip);
 
   const place = (x, y) => {
     const tw = tip.offsetWidth;
@@ -15156,6 +15158,13 @@ const PLANNER_FARM_SOLVE = { tmlim: 1.2, mipgap: 0.02 };
 
 /** What the farm route cannot buy with stamina: the two shops' own currencies. */
 const PLANNER_SHOP_FAMILIES = { "Resonate Materials": "oneiric", "Euphoria Materials": "reveries" };
+/** Standard Oneiric Shop unit prices in Oneiric Fluid (from store_goods 160201–160204). */
+const PLANNER_ONEIRIC_PRICES = {
+  "Crystal Casket": 1500,
+  "Sonorous Knell": 250,
+  "Brief Cacophony": 100,
+  "Moment of Dissonance": 40,
+};
 
 /** The tab the modal reopens on: the one the reader left, or Calculator. */
 const PLANNER_TAB_KEY = "r1999_planner_tab_v1";
@@ -15403,13 +15412,23 @@ function plannerLoadWarehouse() {
   }
 }
 
+let plannerWarehouseOnlyNeeded = false;
+
 /** One slot: the game's item sticker, then the figure the reader types under it. */
-function plannerWarehouseTileHtml(item) {
+function plannerWarehouseTileHtml(item, bill) {
   const name = escapeHtml(
     currentLang === "cn" ? item.nameZh || item.name : item.name
   );
   const qty = plannerWarehouseQty(item.name);
-  return `<div class="planner-warehouse-tile" data-ware-item="${escapeHtml(item.name)}">
+  const need = bill ? Number(bill[item.name]) || 0 : 0;
+  const met = need > 0 && qty >= need;
+  const needHint =
+    need > 0
+      ? `<span class="planner-warehouse-need${met ? " is-met" : ""}" data-ware-need="${escapeHtml(
+          item.name
+        )}">/ ${escapeHtml(plannerNumber(need))}</span>`
+      : "";
+  return `<div class="planner-warehouse-tile${met ? " is-met" : ""}" data-ware-item="${escapeHtml(item.name)}">
       <div class="item-sticker planner-warehouse-sticker" title="${name}">
         ${item.border ? `<img src="${escapeHtml(item.border)}" alt="" class="item-sticker-border" loading="lazy" />` : ""}
         ${
@@ -15418,25 +15437,35 @@ function plannerWarehouseTileHtml(item) {
             : `<span class="planner-mat-art-empty" aria-hidden="true"></span>`
         }
       </div>
-      <input type="number" inputmode="numeric" min="0" step="1" max="${PLANNER_WAREHOUSE_MAX}" value="${qty}" class="planner-warehouse-input" data-ware="${escapeHtml(
-        item.name
-      )}" aria-label="${name}" title="${name}" />
+      <div class="planner-warehouse-qty-row">
+        <input type="number" inputmode="numeric" min="0" step="1" max="${PLANNER_WAREHOUSE_MAX}" value="${qty}" class="planner-warehouse-input" data-ware="${escapeHtml(
+          item.name
+        )}" aria-label="${name}" title="${name}" />
+        ${needHint}
+      </div>
     </div>`;
 }
 
-/** The slots the current category chips leave, in the roster's own order. */
-function plannerWarehouseList() {
-  const roster = plannerWarehouseRoster();
-  if (!plannerWarehouseCats.size) return roster;
-  return roster.filter((item) => plannerWarehouseCats.has(item.category));
+/** The slots the current category chips (and optional Goal filter) leave, in the roster's own order. */
+function plannerWarehouseList(bill) {
+  let roster = plannerWarehouseRoster();
+  if (plannerWarehouseCats.size) {
+    roster = roster.filter((item) => plannerWarehouseCats.has(item.category));
+  }
+  if (plannerWarehouseOnlyNeeded && bill) {
+    roster = roster.filter((item) => (Number(bill[item.name]) || 0) > 0);
+  }
+  return roster;
 }
 
 function plannerWarehouseGridHtml() {
-  const list = plannerWarehouseList();
+  const bill = plannerFarmBill();
+  const list = plannerWarehouseList(bill);
   if (!list.length) {
-    return `<div class="guide-empty"><span>${escapeHtml(t("planner.warehouseEmpty"))}</span></div>`;
+    const key = plannerWarehouseOnlyNeeded ? "planner.warehouseNeededEmpty" : "planner.warehouseEmpty";
+    return `<div class="guide-empty"><span>${escapeHtml(t(key))}</span></div>`;
   }
-  return list.map(plannerWarehouseTileHtml).join("");
+  return list.map((item) => plannerWarehouseTileHtml(item, bill)).join("");
 }
 
 /**
@@ -15451,6 +15480,14 @@ function syncPlannerWarehouseSheet() {
   if (grid) grid.innerHTML = plannerWarehouseGridHtml();
   const reset = document.getElementById("planner-warehouse-reset");
   if (reset) reset.disabled = plannerWarehouseTotal() <= 0;
+  const neededBtn = document.getElementById("planner-warehouse-needed-btn");
+  if (neededBtn) {
+    const bill = plannerFarmBill();
+    const count = plannerWarehouseRoster().filter((item) => (Number(bill[item.name]) || 0) > 0).length;
+    neededBtn.classList.toggle("is-active", plannerWarehouseOnlyNeeded);
+    neededBtn.setAttribute("aria-pressed", plannerWarehouseOnlyNeeded ? "true" : "false");
+    neededBtn.textContent = count > 0 ? `${t("planner.warehouseNeeded")} (${count})` : t("planner.warehouseNeeded");
+  }
 }
 
 function openPlannerWarehouse() {
@@ -15471,6 +15508,16 @@ function plannerSetWarehouse(material, value) {
     `#planner-warehouse-grid [data-ware="${CSS.escape(name)}"]`
   );
   if (input && input.value !== String(qty)) input.value = String(qty);
+  const tile = input && input.closest(".planner-warehouse-tile");
+  if (tile) {
+    const needEl = tile.querySelector(".planner-warehouse-need");
+    if (needEl) {
+      const need = Number(plannerFarmBill()[name]) || 0;
+      const met = need > 0 && qty >= need;
+      tile.classList.toggle("is-met", met);
+      needEl.classList.toggle("is-met", met);
+    }
+  }
   // The stock is a constraint of the solve, so the route is worked out again; the
   // signature carries it, so an unchanged figure costs nothing.
   plannerFarmRefresh();
@@ -16063,10 +16110,18 @@ function plannerCharDetailHtml() {
       ${plannerMatGridHtml(materials, "planner.charMaterialsEmpty")}`;
 }
 
+/** Compact target summary for a character rail card, e.g. `I3 Lv60 · R10 · E1`. */
+function plannerCharGoalSummary(plan) {
+  const parts = [`I${plan.goalInsight} Lv${plan.goalLevel}`];
+  if (plan.goalReso > 0) parts.push(`R${plan.goalReso}`);
+  if ((plan.euphoria || []).length > 0) parts.push(`E${plan.euphoria.length}`);
+  if (plan.goalMastery > 0) parts.push(`M${plan.goalMastery}`);
+  return parts.join(" · ");
+}
+
 /**
- * The grid: head icons and nothing else, so the whole plan is visible at once.
- * A tile the reader has taken out of the plan stays in place, dimmed, so it is
- * one press away from coming back.
+ * The grid: head, name, goal summary, and a quick enable/disable toggle so the
+ * whole plan is readable and toggleable at a glance.
  */
 function plannerCharRailHtml() {
   if (!plannerChars.length) {
@@ -16078,9 +16133,11 @@ function plannerCharRailHtml() {
       const icon = characterDb[plan.name] || "";
       const rarity = getCharacterRarity(plan.name) || 6;
       const label = escapeHtml(displayCharName(plan.name));
-      return `<button type="button" class="planner-char-card${enabled ? "" : " is-disabled"}" data-char="${escapeHtml(
+      const summary = escapeHtml(plannerCharGoalSummary(plan));
+      const toggleLabel = escapeHtml(t("planner.toggleChar"));
+      return `<div class="planner-char-card${enabled ? "" : " is-disabled"}" data-char="${escapeHtml(
         plan.name
-      )}" data-rarity="${rarity}" title="${label}" aria-label="${label}" aria-pressed="${enabled ? "true" : "false"}">
+      )}" data-rarity="${rarity}" role="button" tabindex="0" title="${label}" aria-label="${label}">
           <span class="planner-char-card-art">
             ${
               icon
@@ -16088,10 +16145,16 @@ function plannerCharRailHtml() {
                 : `<span class="planner-char-tile-img" aria-hidden="true"></span>`
             }
           </span>
-          <span class="planner-char-card-name${
-            isItalicNameCharacter(plan.name) ? " is-italic-name" : ""
-          }">${label}</span>
-        </button>`;
+          <span class="planner-char-card-info">
+            <span class="planner-char-card-name${
+              isItalicNameCharacter(plan.name) ? " is-italic-name" : ""
+            }">${label}</span>
+            <span class="planner-char-card-goal">${summary}</span>
+          </span>
+          <button type="button" class="planner-char-toggle${enabled ? " is-on" : ""}" data-toggle-char="${escapeHtml(
+            plan.name
+          )}" aria-pressed="${enabled ? "true" : "false"}" title="${toggleLabel}" aria-label="${toggleLabel} — ${label}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.2L6.6 11.3L12.5 4.8" /></svg></button>
+        </div>`;
     })
     .join("");
 }
@@ -16105,6 +16168,23 @@ function plannerGoalHtml() {
   if (!plannerChars.length) {
     return `<div class="guide-empty"><span>${escapeHtml(t("planner.noCharacters"))}</span></div>`;
   }
+  const summaryEl = document.getElementById("planner-char-summary");
+  if (summaryEl) {
+    if (!plannerEnabledChars().length || !plannerFarmData || !plannerFarmCache) {
+      summaryEl.hidden = true;
+      summaryEl.innerHTML = "";
+    } else {
+      const perDay = plannerActivityStamina();
+      const days = perDay > 0 ? Number((plannerFarmCache.stamina / perDay).toFixed(1)) : 0;
+      summaryEl.hidden = false;
+      summaryEl.innerHTML = `<img src="images/random_icon/Stamina.webp" alt="" /><strong>${escapeHtml(
+        plannerNumber(plannerFarmCache.stamina)
+      )}</strong><span class="planner-char-summary-sep">·</span><span>${escapeHtml(
+        t("planner.farmDays", { days: plannerNumber(days) })
+      )}</span>`;
+    }
+  }
+
   if (!plannerEnabledChars().length) {
     return `<div class="guide-empty"><span>${escapeHtml(t("planner.farmEmpty"))}</span></div>`;
   }
@@ -16443,24 +16523,73 @@ function plannerFarmStickerHtml(material, quantity, exact) {
     </div>`;
 }
 
+function plannerOneiricCost(list) {
+  return (list || []).reduce(
+    (sum, row) => sum + (PLANNER_ONEIRIC_PRICES[row.material] || 0) * (Number(row.quantity) || 0),
+    0
+  );
+}
+
 function plannerFarmCardHtml(card) {
+  const perDay = Math.max(1, plannerActivityStamina());
+  const formatDays = (d) =>
+    t("planner.farmDays", { days: plannerNumber(Number(Number(d || 0).toFixed(1))) });
+
+  if (card.kind === "oneiric") {
+    const fluid = getItemByName("Oneiric Fluid");
+    const fluidIcon = (fluid && fluid.icon) || "images/items/icon/22.png";
+    const fluidName = escapeHtml(
+      fluid ? (currentLang === "cn" ? fluid.nameZh || fluid.name : fluid.name) : "Oneiric Fluid"
+    );
+    const totalCost = plannerOneiricCost(card.items);
+    const drops = card.items
+      .map((row) => plannerFarmStickerHtml(row.material, row.quantity, row.quantity))
+      .join("");
+    return `
+      <div class="planner-farm-card is-shop" data-shop="oneiric">
+        <div class="planner-farm-card-head">
+          <span class="planner-farm-stage">${escapeHtml(t("planner.farmOneiric"))}</span>
+        </div>
+        <div class="planner-farm-card-bar" title="${fluidName}">
+          <span class="planner-farm-bar-val">${escapeHtml(plannerNumber(totalCost))}</span>
+          <img src="${escapeHtml(fluidIcon)}" alt="${fluidName}" class="planner-farm-bar-icon" />
+        </div>
+        <div class="planner-farm-drops">${drops}</div>
+      </div>`;
+  }
+
+  if (card.kind === "reveries") {
+    const drops = card.items
+      .map((row) => plannerFarmStickerHtml(row.material, row.quantity, row.quantity))
+      .join("");
+    return `
+      <div class="planner-farm-card is-shop" data-shop="reveries">
+        <div class="planner-farm-card-head">
+          <span class="planner-farm-stage">${escapeHtml(t("planner.farmReveries"))}</span>
+        </div>
+        <div class="planner-farm-drops">${drops}</div>
+      </div>`;
+  }
+
   // Wilderness is not a run: it pays out over the days the rest of the route takes,
   // so the card shows the days instead of runs and stamina.
   if (card.kind === "wilderness") {
     const drops = card.drops
       .map((drop) => plannerFarmStickerHtml(drop.material, drop.quantity, drop.quantity))
       .join("");
-    const days = plannerNumber(Number(card.days.toFixed(1)));
     return `
       <div class="planner-farm-card is-wilderness" data-wilderness="1" data-days="${card.days}">
         <div class="planner-farm-card-head">
           <img src="images/items/wilderness_icon.png" alt="" class="planner-farm-wild-icon" />
           <span class="planner-farm-stage">${escapeHtml(t("planner.wilderness"))}</span>
-          <span class="planner-farm-days">${escapeHtml(t("planner.farmDays", { days }))}</span>
+        </div>
+        <div class="planner-farm-card-bar">
+          <span>${escapeHtml(formatDays(card.days))}</span>
         </div>
         <div class="planner-farm-drops">${drops}</div>
       </div>`;
   }
+
   if (card.kind === "craft") {
     const item = getItemByName(card.material);
     const name = escapeHtml(
@@ -16472,54 +16601,43 @@ function plannerFarmCardHtml(card) {
       sharpo ? (currentLang === "cn" ? sharpo.nameZh || sharpo.name : sharpo.name) : "Sharpodonty"
     );
     return `
-        <div class="planner-farm-card is-craft" data-stage="Wishing Spring" data-craft="${escapeHtml(
-          card.material
-        )}" data-runs="${card.runs}">
-          <div class="planner-farm-card-head">
-            <span class="planner-farm-stage">${name}</span>
-            <span class="planner-farm-runs">×${escapeHtml(plannerNumber(card.runs))}</span>
-          </div>
-          <div class="planner-farm-sharpo" title="${sharpoName}">
-            ${sharpoIcon ? `<img src="${escapeHtml(sharpoIcon)}" alt="" class="planner-farm-sharpo-icon" />` : ""}
-            <span>${escapeHtml(plannerNumber(card.sharpodonty))}</span>
-          </div>
-        </div>`;
+      <div class="planner-farm-card is-craft" data-stage="Wishing Spring" data-craft="${escapeHtml(
+        card.material
+      )}" data-runs="${card.runs}">
+        <div class="planner-farm-card-head">
+          <span class="planner-farm-stage">${name}</span>
+        </div>
+        <div class="planner-farm-card-bar" title="${sharpoName}">
+          <span class="planner-farm-runs">×${escapeHtml(plannerNumber(card.runs))}</span>
+          <span class="planner-farm-bar-sep" aria-hidden="true"></span>
+          <span class="planner-farm-bar-val">${escapeHtml(plannerNumber(card.sharpodonty))}</span>
+          ${sharpoIcon ? `<img src="${escapeHtml(sharpoIcon)}" alt="${sharpoName}" class="planner-farm-bar-icon" />` : ""}
+        </div>
+        <div class="planner-farm-drops">${plannerFarmStickerHtml(card.material, card.runs, card.runs)}</div>
+      </div>`;
   }
+
   const drops = card.drops
     .map((drop) => plannerFarmStickerHtml(drop.material, drop.quantity, drop.quantity))
     .join("");
+  const stageDays = card.stamina / perDay;
   return `
-      <div class="planner-farm-card" data-stage="${escapeHtml(card.stage)}" data-runs="${card.runs}" data-stamina="${card.stamina}">
-        <div class="planner-farm-card-head">
-          <span class="planner-farm-stage">${escapeHtml(card.stage)}</span>
-          <span class="planner-farm-runs">×${escapeHtml(plannerNumber(card.runs))}</span>
-          <span class="planner-farm-stamina">
-            <img src="images/random_icon/Stamina.webp" alt="" />
-            <span>${escapeHtml(plannerNumber(card.stamina))}</span>
-          </span>
-        </div>
-        <div class="planner-farm-drops">${drops}</div>
-      </div>`;
-}
-
-function plannerFarmShopHtml(list) {
-  return list
-    .map((row) => {
-      const item = getItemByName(row.material);
-      const name = escapeHtml(
-        item ? (currentLang === "cn" ? item.nameZh || item.name : item.name) : row.material
-      );
-      // A shop row is a purchase, not a run: these two currencies are not farmed with
-      // stamina, so the row carries no stamina figure at all.
-      return `
-          <div class="planner-farm-shop-row" data-item="${escapeHtml(row.material)}" data-qty="${
-        row.quantity
-      }" title="${name} × ${escapeHtml(plannerNumber(row.quantity))}">
-            ${plannerFarmStickerHtml(row.material, row.quantity, row.quantity)}
-            <span class="planner-farm-shop-name">${name}</span>
-          </div>`;
-    })
-    .join("");
+    <div class="planner-farm-card" data-stage="${escapeHtml(card.stage)}" data-runs="${card.runs}" data-stamina="${card.stamina}">
+      <div class="planner-farm-card-head">
+        <span class="planner-farm-stage">${escapeHtml(card.stage)}</span>
+      </div>
+      <div class="planner-farm-card-bar">
+        <span class="planner-farm-runs">×${escapeHtml(plannerNumber(card.runs))}</span>
+        <span class="planner-farm-bar-sep" aria-hidden="true"></span>
+        <span class="planner-farm-stamina">
+          <span>${escapeHtml(plannerNumber(card.stamina))}</span>
+          <img src="images/random_icon/Stamina.webp" alt="" />
+        </span>
+        <span class="planner-farm-bar-sep" aria-hidden="true"></span>
+        <span>${escapeHtml(formatDays(stageDays))}</span>
+      </div>
+      <div class="planner-farm-drops">${drops}</div>
+    </div>`;
 }
 
 /** Draws whatever the cache holds; the solve itself is started elsewhere. */
@@ -16537,6 +16655,23 @@ function plannerFarmPaint() {
         }" aria-pressed="${wildOn ? "true" : "false"}">${escapeHtml(t("planner.wilderness"))}</button>
       </div>
     </div>`;
+
+  const summaryEl = document.getElementById("planner-char-summary");
+  if (summaryEl) {
+    if (!plannerEnabledChars().length || !plannerFarmData || !plannerFarmCache) {
+      summaryEl.hidden = true;
+      summaryEl.innerHTML = "";
+    } else {
+      const perDay = plannerActivityStamina();
+      const days = perDay > 0 ? Number((plannerFarmCache.stamina / perDay).toFixed(1)) : 0;
+      summaryEl.hidden = false;
+      summaryEl.innerHTML = `<img src="images/random_icon/Stamina.webp" alt="" /><strong>${escapeHtml(
+        plannerNumber(plannerFarmCache.stamina)
+      )}</strong><span class="planner-char-summary-sep">·</span><span>${escapeHtml(
+        t("planner.farmDays", { days: plannerNumber(days) })
+      )}</span>`;
+    }
+  }
 
   if (!plannerEnabledChars().length) {
     host.innerHTML = `${title}<div class="guide-empty"><span>${escapeHtml(t("planner.farmEmpty"))}</span></div>`;
@@ -16563,20 +16698,21 @@ function plannerFarmPaint() {
   const perDay = plannerActivityStamina();
   const days = perDay > 0 ? Number((plan.stamina / perDay).toFixed(1)) : 0;
 
-  const oneiricHtml = plan.oneiric.length
-    ? `<div class="archetype-section-header planner-farm-head">
-        <span class="archetype-section-title"><span>${escapeHtml(t("planner.farmOneiric"))}</span></span>
-      </div>
-      <div class="planner-farm-shoplist">${plannerFarmShopHtml(plan.oneiric)}</div>`
-    : "";
+  const groups = plan.groups.map((group) => ({ key: group.key, cards: [...group.cards] }));
+  if (plan.oneiric.length) {
+    const oneiricCard = { kind: "oneiric", items: plan.oneiric };
+    const resGroup = groups.find((g) => g.key === "planner.farmResources");
+    if (resGroup) resGroup.cards.unshift(oneiricCard);
+    else groups.unshift({ key: "planner.farmResources", cards: [oneiricCard] });
+  }
   const reveriesHtml = plan.reveries.length
     ? `<div class="archetype-section-header planner-farm-head">
         <span class="archetype-section-title"><span>${escapeHtml(t("planner.farmReveries"))}</span></span>
       </div>
-      <div class="planner-farm-shoplist">${plannerFarmShopHtml(plan.reveries)}</div>`
+      <div class="planner-farm-grid">${plannerFarmCardHtml({ kind: "reveries", items: plan.reveries })}</div>`
     : "";
 
-  const groupsHtml = plan.groups
+  const groupsHtml = groups
     .map(
       (group) => `<div class="archetype-section-header planner-farm-head">
         <span class="archetype-section-title"><span>${escapeHtml(t(group.key))}</span></span>
@@ -16586,7 +16722,7 @@ function plannerFarmPaint() {
     .join("");
 
   const empty =
-    !plan.groups.length && !plan.oneiric.length && !plan.reveries.length
+    !groups.length && !plan.reveries.length
       ? `<div class="guide-empty"><span>${escapeHtml(t("planner.farmEmpty"))}</span></div>`
       : "";
 
@@ -16601,7 +16737,7 @@ function plannerFarmPaint() {
         t("planner.farmDays", { days: plannerNumber(days) })
       )}</span>
     </div>
-    ${reveriesHtml}${oneiricHtml}${groupsHtml}${empty}`;
+    ${groupsHtml}${reveriesHtml}${empty}`;
 }
 
 function renderPlannerCharacter() {
@@ -16795,8 +16931,6 @@ function setPlannerCharView(view) {
     btn.classList.toggle("is-active", active);
     btn.setAttribute("aria-selected", active ? "true" : "false");
   });
-  const goalBtn = document.getElementById("planner-goal-btn");
-  if (goalBtn) goalBtn.classList.toggle("is-active", plannerCharView === "goal");
 }
 
 function openPlannerGoal() {
@@ -17107,6 +17241,11 @@ function openPlannerModal() {
 function closePlannerModal() {
   const modal = document.getElementById("planner-modal");
   if (modal) modal.style.display = "none";
+  const tip = document.getElementById("planner-owned-tooltip");
+  if (tip) {
+    tip.classList.remove("is-visible");
+    tip.setAttribute("aria-hidden", "true");
+  }
   plannerCloseSheets();
 }
 
@@ -17283,8 +17422,22 @@ function setupPlannerListeners() {
   const charRail = document.getElementById("planner-char-rail");
   if (charRail) {
     charRail.addEventListener("click", (e) => {
+      const toggle = e.target.closest("[data-toggle-char]");
+      if (toggle) {
+        e.stopPropagation();
+        plannerToggleCharacterEnabled(toggle.dataset.toggleChar);
+        return;
+      }
       const tile = e.target.closest("[data-char]");
       if (!tile) return;
+      openPlannerEditor(tile.dataset.char);
+    });
+    charRail.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      if (e.target.closest("[data-toggle-char]")) return;
+      const tile = e.target.closest("[data-char]");
+      if (!tile) return;
+      e.preventDefault();
       openPlannerEditor(tile.dataset.char);
     });
     charRail.addEventListener("contextmenu", (e) => {
@@ -17351,8 +17504,13 @@ function setupPlannerListeners() {
 
   const addCharBtn = document.getElementById("planner-char-add");
   if (addCharBtn) addCharBtn.addEventListener("click", openPlannerPicker);
-  const goalBtn = document.getElementById("planner-goal-btn");
-  if (goalBtn) goalBtn.addEventListener("click", openPlannerGoal);
+  const warehouseNeededBtn = document.getElementById("planner-warehouse-needed-btn");
+  if (warehouseNeededBtn) {
+    warehouseNeededBtn.addEventListener("click", () => {
+      plannerWarehouseOnlyNeeded = !plannerWarehouseOnlyNeeded;
+      syncPlannerWarehouseSheet();
+    });
+  }
   const activityBtn = document.getElementById("planner-activity-btn");
   if (activityBtn) activityBtn.addEventListener("click", openPlannerActivity);
 

@@ -14712,9 +14712,15 @@ body.sim-mode {
   background: rgba(0, 0, 0, 0.45);
 }
 
-.planner-char-card-name {
+.planner-char-card-info {
   flex: 1;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.planner-char-card-name {
   font-size: 0.78rem;
   font-weight: 700;
   color: #ECE5D9;
@@ -14723,12 +14729,100 @@ body.sim-mode {
   text-overflow: ellipsis;
 }
 
+.planner-char-card-goal {
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: #9c9c9a;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.planner-char-toggle {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.35);
+  color: transparent;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.planner-char-toggle svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.planner-char-toggle.is-on {
+  border-color: #ED7D31;
+  background: rgba(208, 81, 38, 0.22);
+  color: #ECE5D9;
+}
+
+.planner-char-toggle.is-on svg {
+  opacity: 1;
+}
+
+.planner-char-toggle:hover {
+  border-color: #ED7D31;
+}
+
+.planner-char-toggle:focus-visible {
+  outline: 2px solid #ED7D31;
+  outline-offset: 1px;
+}
+
 .planner-char-viewbar {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
   margin-top: 14px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   padding-bottom: 6px;
+}
+
+.planner-char-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  color: #B5B5B3;
+  font-variant-numeric: tabular-nums;
+}
+
+.planner-char-summary[hidden] {
+  display: none;
+}
+
+.planner-char-summary img {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+}
+
+.planner-char-summary strong {
+  color: #ECE5D9;
+  font-weight: 800;
+}
+
+.planner-char-summary-sep {
+  opacity: 0.5;
 }
 
 .planner-char-viewbar[hidden] {
@@ -14902,13 +14996,6 @@ span.planner-char-tile-img {
   outline-offset: 1px;
 }
 
-/* The Wilderness card is a credit, not a run: it carries the days it paid for
-   instead of runs and stamina. */
-.planner-farm-card.is-wilderness {
-  border-color: rgba(237, 125, 49, 0.45);
-  background: rgba(237, 125, 49, 0.1);
-}
-
 .planner-farm-wild-icon {
   width: 16px;
   height: 16px;
@@ -14967,17 +15054,17 @@ span.planner-char-tile-img {
 
 .planner-farm-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
   margin-top: 8px;
 }
 
 .planner-farm-card {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 7px 8px;
-  background: rgba(0, 0, 0, 0.26);
+  padding: 0;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.28);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 4px;
 }
@@ -14985,28 +15072,58 @@ span.planner-char-tile-img {
 .planner-farm-card-head {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
   min-width: 0;
+  padding: 8px 10px 7px;
 }
 
 .planner-farm-stage {
-  flex: 1;
   min-width: 0;
-  font-size: 0.7rem;
+  font-size: 0.74rem;
   font-weight: 700;
   line-height: 1.25;
-  color: rgba(244, 239, 233, 0.92);
+  color: rgba(244, 239, 233, 0.94);
+  text-align: center;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
+.planner-farm-card-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 5px 10px;
+  background: rgba(208, 81, 38, 0.14);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-family: var(--mono-font);
+  font-size: 0.68rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #ECE5D9;
+}
+
+.planner-farm-bar-sep {
+  width: 1px;
+  height: 11px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.planner-farm-bar-icon {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+}
+
 .planner-farm-runs {
   flex: none;
   font-family: var(--mono-font);
-  font-size: 0.66rem;
-  font-weight: 700;
-  color: #ED7D31;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #ffb066;
 }
 
 .planner-farm-stamina {
@@ -15014,36 +15131,29 @@ span.planner-char-tile-img {
   align-items: center;
   gap: 3px;
   flex: none;
-  font-family: var(--mono-font);
-  font-size: 0.64rem;
-  font-weight: 700;
-  color: #b9b5ae;
+  color: #ECE5D9;
 }
 
 .planner-farm-stamina img {
-  width: 13px;
-  height: 13px;
+  width: 14px;
+  height: 14px;
   object-fit: contain;
 }
 
-/* Three drops to a line: a stage's bill is a handful of materials, and a fixed
-   three-column row keeps every card's drops in the same rhythm instead of letting
-   a wrap decide it (two on one line, one stranded under it). A card is ~200px, so
-   the columns land near 60px and the sticker shrinks to fit its column. */
 .planner-farm-drops {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 10px;
 }
 
 /* A drop is the item sticker the bill uses: the art already carries its own frame,
    so there is no card box around it. */
 .planner-farm-drop {
-  width: 100%;
-  max-width: 72px;
-  height: auto;
-  aspect-ratio: 1 / 1;
-  justify-self: start;
+  width: 50px;
+  height: 50px;
   flex: none;
   cursor: default;
 }
@@ -15638,6 +15748,14 @@ span.planner-char-tile-img {
   gap: 10px;
 }
 
+.planner-warehouse-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 .planner-warehouse-hint {
   font-family: 'gg sans', 'Noto Sans', 'Segoe UI', Arial, Helvetica, sans-serif;
   font-size: 0.7rem;
@@ -15681,6 +15799,27 @@ span.planner-char-tile-img {
   transform: none;
   box-shadow: none;
   border-color: transparent;
+}
+
+.planner-warehouse-qty-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+  max-width: 64px;
+}
+
+.planner-warehouse-need {
+  font-family: var(--mono-font);
+  font-size: 10px;
+  font-weight: 600;
+  color: #9C9791;
+  font-variant-numeric: tabular-nums;
+}
+
+.planner-warehouse-need.is-met {
+  color: #7FC98D;
 }
 
 .planner-warehouse-input {
