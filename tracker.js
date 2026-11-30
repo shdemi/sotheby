@@ -368,14 +368,39 @@
   }
 
   function computeAnalytics() {
-    const chrono = pulls
-      .map((p, idx) => ({
+    const mapped = pulls.map((p, idx) => {
+      const m = /^korn_\d+_(\d+)$/.exec(String(p.id || ""));
+      return {
         ...p,
         rarity: getArcanistRarity(p.arcanist, p.rarity),
         category: getCategoryForPull(p),
         _idx: idx,
-      }))
-      .sort((a, b) => (a.timestamp - b.timestamp) || (a._idx - b._idx));
+        _kornIdx: m ? Number(m[1]) : null,
+      };
+    });
+
+    // Kornblume assigns idx 0..N-1 in newest-first order; if an earlier import or export
+    // preserved ascending _kornIdx within same-timestamp 10-pulls, sort them descending
+    // (oldest-first) so 10-pull pity is computed in true chronological order.
+    let kornIdxIsDesc = true;
+    const kornPulls = mapped.filter((x) => x._kornIdx !== null);
+    if (kornPulls.length > 1) {
+      let minP = kornPulls[0];
+      let maxP = kornPulls[0];
+      for (const kp of kornPulls) {
+        if (kp._kornIdx < minP._kornIdx) minP = kp;
+        if (kp._kornIdx > maxP._kornIdx) maxP = kp;
+      }
+      if (minP.timestamp < maxP.timestamp) kornIdxIsDesc = false;
+    }
+
+    const chrono = mapped.sort((a, b) => {
+      if (a.timestamp !== b.timestamp) return a.timestamp - b.timestamp;
+      if (kornIdxIsDesc && a._kornIdx !== null && b._kornIdx !== null) {
+        return b._kornIdx - a._kornIdx;
+      }
+      return a._idx - b._idx;
+    });
 
     const trackState = new Map();
     const getTrack = (key) => {
@@ -1492,7 +1517,7 @@
   }
 
   function exportKornblumeJson() {
-    const desc = [...pulls].sort((a, b) => b.timestamp - a.timestamp);
+    const desc = computeAnalytics().desc;
     const kornPulls = desc.map((p) => ({
       ArcanistName: p.arcanist,
       Rarity: getArcanistRarity(p.arcanist, p.rarity),
