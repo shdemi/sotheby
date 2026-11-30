@@ -30,6 +30,7 @@ const state = {
   guide: { build: null, rotation: null, hand: null, panelTab: "ap", lastPanelTab: "ap", panelOpen: false, notePick: null, focusNote: null, focusRoundNote: null },
   import: { art: null, frame: null, frames: [], rarity: "6", id: "", name: "", nameCN: "", tags: [], releasePatch: "", futureSight: false, open: false },
   i18n: { selectedKey: null, filterNs: null, search: "" },
+  tierlist: { subTab: "character", tierIdx: 0, patchIdx: 0 },
   noteLang: "en",
 };
 
@@ -171,6 +172,7 @@ function afterEdit({ list = true, detail = true } = {}) {
     if (state.tab === "psychubes") renderPsychubeList();
     if (state.tab === "teams") renderTeamList();
     if (state.tab === "builds") renderBuildList();
+    if (state.tab === "tierlist") renderTierlistEditorList();
     if (state.tab === "rotations") renderRotationList();
     if (state.tab === "banners") renderBannerList();
     if (state.tab === "i18n") renderI18nList();
@@ -180,6 +182,7 @@ function afterEdit({ list = true, detail = true } = {}) {
     if (state.tab === "psychubes") renderPsychubeDetail();
     if (state.tab === "teams") renderTeamDetail();
     if (state.tab === "builds") renderBuildDetail();
+    if (state.tab === "tierlist") renderTierlistEditorDetail();
     if (state.tab === "rotations") renderRotationDetail();
     if (state.tab === "banners") renderBannerDetail();
     if (state.tab === "i18n") renderI18nDetail();
@@ -5303,6 +5306,609 @@ function wire() {
       e.returnValue = "";
     }
   });
+
+  const subChar = $("tl-sub-char");
+  const subMane = $("tl-sub-mane");
+  const tlAdd = $("tl-ed-add");
+  if (subChar) {
+    subChar.addEventListener("click", () => {
+      state.tierlist.subTab = "character";
+      afterEdit({ list: true, detail: true });
+    });
+  }
+  if (subMane) {
+    subMane.addEventListener("click", () => {
+      state.tierlist.subTab = "mane";
+      afterEdit({ list: true, detail: true });
+    });
+  }
+  if (tlAdd) {
+    tlAdd.addEventListener("click", () => {
+      if (!state.model) return;
+      if (state.tierlist.subTab === "character") {
+        const doc = state.model.doc("tierlist.json");
+        if (!doc) return;
+        const tiers = Array.isArray(doc.value?.tiers) ? doc.value.tiers.slice() : [];
+        tiers.push({ id: `T${tiers.length}`, label: `T${tiers.length}`, color: "#D9B66C", characters: [] });
+        doc.set(["tiers"], tiers);
+        state.tierlist.tierIdx = tiers.length - 1;
+      } else {
+        const doc = state.model.doc("mane_bulletin.json");
+        if (!doc) return;
+        const patches = Array.isArray(doc.value?.patches) ? doc.value.patches.slice() : [];
+        const id = prompt("New patch ID (e.g. 4.2):");
+        if (!id || !id.trim()) return;
+        const cleanId = id.trim();
+        patches.unshift({
+          id: cleanId,
+          label: `Patch ${cleanId}`,
+          rules: [],
+          bosses: [
+            { id: "boss1", name: "Boss 1", icon: "", favored: "", notes: [] },
+            { id: "boss2", name: "Boss 2", icon: "", favored: "", notes: [] },
+            { id: "boss3", name: "Boss 3", icon: "", favored: "", notes: [] },
+          ],
+          entries: [],
+        });
+        doc.set(["patches"], patches);
+        state.tierlist.patchIdx = 0;
+      }
+      afterEdit({ list: true, detail: true });
+    });
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Tierlist Editor (Character Tierlist + Mane's Bulletin)
+ * ------------------------------------------------------------------ */
+
+function tlNormalizeEntry(item) {
+  if (typeof item === "string") return { name: item, euphoria: 0 };
+  if (item && typeof item === "object" && item.name) return { name: String(item.name), euphoria: Number(item.euphoria) || 0 };
+  return { name: "", euphoria: 0 };
+}
+
+function tlSerializeEntry(entry) {
+  return entry.euphoria ? { name: entry.name, euphoria: entry.euphoria } : entry.name;
+}
+
+function tlFormatTeamInput(list) {
+  return (Array.isArray(list) ? list : [])
+    .map((item) => {
+      if (typeof item === "string") return item;
+      if (item && typeof item === "object" && item.label) {
+        return item.tone ? `[${item.label}:${item.tone}]` : `[${item.label}]`;
+      }
+      return "";
+    })
+    .filter(Boolean)
+    .join(", ");
+}
+
+function tlParseTeamInput(str) {
+  return String(str || "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .map((tok) => {
+      const m = tok.match(/^\[([^:\]]+)(?::([^\]]+))?\]$/);
+      if (m) {
+        return m[2] ? { label: m[1].trim(), tone: m[2].trim() } : { label: m[1].trim() };
+      }
+      return tok;
+    });
+}
+
+function renderTierlistEditorList() {
+  const body = $("tierlist-ed-list-body");
+  const count = $("tierlist-ed-count");
+  const subChar = $("tl-sub-char");
+  const subMane = $("tl-sub-mane");
+  if (!body || !state.model) return;
+
+  const isChar = state.tierlist.subTab === "character";
+  if (subChar) subChar.classList.toggle("on", isChar);
+  if (subMane) subMane.classList.toggle("on", !isChar);
+
+  body.innerHTML = "";
+  if (isChar) {
+    const tiers = state.model.doc("tierlist.json")?.value?.tiers || [];
+    if (state.tierlist.tierIdx >= tiers.length) state.tierlist.tierIdx = Math.max(0, tiers.length - 1);
+    if (count) count.textContent = `${tiers.length} tiers`;
+    tiers.forEach((tier, idx) => {
+      const item = el(
+        "div",
+        {
+          class: `row${idx === state.tierlist.tierIdx ? " on" : ""}`,
+          onclick: () => {
+            state.tierlist.tierIdx = idx;
+            afterEdit({ list: true, detail: true });
+          },
+        },
+        [
+          el("span", {
+            style: `width:10px;height:10px;border-radius:2px;flex:none;background:${tier.color || "#E68A57"};`,
+          }),
+          el("div", { class: "row-main" }, [
+            el("div", { class: "row-name", text: tier.label || tier.id || `Tier ${idx + 1}` }),
+            el("div", { class: "row-sub", text: `${(tier.characters || []).length} characters` }),
+          ]),
+        ],
+      );
+      body.appendChild(item);
+    });
+  } else {
+    const patches = state.model.doc("mane_bulletin.json")?.value?.patches || [];
+    if (state.tierlist.patchIdx >= patches.length) state.tierlist.patchIdx = Math.max(0, patches.length - 1);
+    if (count) count.textContent = `${patches.length} patches`;
+    patches.forEach((patch, idx) => {
+      const item = el(
+        "div",
+        {
+          class: `row${idx === state.tierlist.patchIdx ? " on" : ""}`,
+          onclick: () => {
+            state.tierlist.patchIdx = idx;
+            afterEdit({ list: true, detail: true });
+          },
+        },
+        [
+          el("div", { class: "row-main" }, [
+            el("div", { class: "row-name", text: patch.label || patch.id || `Patch ${idx + 1}` }),
+            el("div", { class: "row-sub", text: `${(patch.entries || []).length} rows` }),
+          ]),
+        ],
+      );
+      body.appendChild(item);
+    });
+  }
+}
+
+function renderTierlistEditorDetail() {
+  const detail = $("tierlist-ed-detail");
+  if (!detail || !state.model) return;
+  detail.innerHTML = "";
+
+  if (state.tierlist.subTab === "character") {
+    const doc = state.model.doc("tierlist.json");
+    const tiers = doc?.value?.tiers || [];
+    const idx = state.tierlist.tierIdx;
+    const tier = tiers[idx];
+    if (!tier) {
+      detail.appendChild(el("div", { class: "empty", text: "No tier selected." }));
+      return;
+    }
+
+    const head = el("div", { class: "detail-head" }, [
+      el("h2", { text: `Tier: ${tier.label || tier.id}` }),
+      el("div", { class: "detail-actions" }, [
+        el("button", {
+          class: "btn btn-ghost",
+          text: "Move Up",
+          disabled: idx === 0,
+          onclick: () => {
+            const next = tiers.slice();
+            [next[idx - 1], next[idx]] = [next[idx], next[idx - 1]];
+            doc.set(["tiers"], next);
+            state.tierlist.tierIdx = idx - 1;
+            afterEdit({ list: true, detail: true });
+          },
+        }),
+        el("button", {
+          class: "btn btn-ghost",
+          text: "Move Down",
+          disabled: idx >= tiers.length - 1,
+          onclick: () => {
+            const next = tiers.slice();
+            [next[idx + 1], next[idx]] = [next[idx], next[idx + 1]];
+            doc.set(["tiers"], next);
+            state.tierlist.tierIdx = idx + 1;
+            afterEdit({ list: true, detail: true });
+          },
+        }),
+        el("button", {
+          class: "btn btn-danger",
+          text: "Delete Tier",
+          onclick: () => {
+            if (!confirm(`Delete tier "${tier.label || tier.id}"?`)) return;
+            const next = tiers.filter((_, i) => i !== idx);
+            doc.set(["tiers"], next);
+            state.tierlist.tierIdx = Math.max(0, idx - 1);
+            afterEdit({ list: true, detail: true });
+          },
+        }),
+      ]),
+    ]);
+    detail.appendChild(head);
+
+    const metaCard = el("div", { class: "card" }, [
+      el("div", { class: "field-row" }, [
+        el("div", { class: "field" }, [
+          el("label", { class: "field-label", text: "ID" }),
+          el("input", {
+            type: "text",
+            value: tier.id || "",
+            onchange: (e) => {
+              doc.set(["tiers", idx, "id"], e.target.value.trim());
+              afterEdit({ list: true, detail: false });
+            },
+          }),
+        ]),
+        el("div", { class: "field" }, [
+          el("label", { class: "field-label", text: "Label" }),
+          el("input", {
+            type: "text",
+            value: tier.label || "",
+            onchange: (e) => {
+              doc.set(["tiers", idx, "label"], e.target.value.trim());
+              afterEdit({ list: true, detail: true });
+            },
+          }),
+        ]),
+        el("div", { class: "field" }, [
+          el("label", { class: "field-label", text: "Color" }),
+          el("input", {
+            type: "text",
+            value: tier.color || "#E68A57",
+            onchange: (e) => {
+              doc.set(["tiers", idx, "color"], e.target.value.trim());
+              afterEdit({ list: false, detail: false });
+            },
+          }),
+        ]),
+      ]),
+    ]);
+    detail.appendChild(metaCard);
+
+    const chars = (tier.characters || []).map(tlNormalizeEntry);
+    const datalistId = "tl-char-datalist";
+    const dl = el("datalist", { id: datalistId });
+    for (const name of Array.from(state.model.arcanistIdByCanonical.keys()).sort()) {
+      dl.appendChild(el("option", { value: name }));
+    }
+    detail.appendChild(dl);
+
+    const addInput = el("input", {
+      type: "text",
+      list: datalistId,
+      style: "flex:1;min-width:0;",
+      placeholder: "Type character name to add…",
+      onkeydown: (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          addBtn.click();
+        }
+      },
+    });
+    const addBtn = el("button", {
+      class: "btn btn-primary",
+      text: "Add Character",
+      onclick: () => {
+        const raw = addInput.value.trim();
+        if (!raw) return;
+        const resolved = state.model.resolve(raw) || raw;
+        const next = chars.concat([{ name: resolved, euphoria: 0 }]).map(tlSerializeEntry);
+        doc.set(["tiers", idx, "characters"], next);
+        afterEdit({ list: true, detail: true });
+      },
+    });
+
+    const charsCard = el("div", { class: "card" }, [
+      el("div", { class: "card-title", text: `Characters (${chars.length})` }),
+      el("div", { class: "field-row" }, [addInput, addBtn]),
+    ]);
+
+    chars.forEach((entry, ci) => {
+      const charId = state.model.arcanistIdByCanonical.get(entry.name);
+      const thumbSrc = charId ? `../images/headicon_small/${charId}01.png` : "";
+      const row = el("div", { class: "tl-ed-char-row" }, [
+        thumbSrc
+          ? el("img", { class: "tl-ed-thumb", src: thumbSrc, alt: entry.name })
+          : el("span", { class: "tl-ed-thumb" }),
+        el("span", { class: "tl-ed-char-name", text: entry.name }),
+        el(
+          "select",
+          {
+            onchange: (e) => {
+              const next = chars.slice();
+              next[ci] = { ...entry, euphoria: Number(e.target.value) || 0 };
+              doc.set(["tiers", idx, "characters"], next.map(tlSerializeEntry));
+              afterEdit({ list: false, detail: false });
+            },
+          },
+          [
+            el("option", { value: "0", selected: entry.euphoria === 0, text: "No Euphoria" }),
+            el("option", { value: "1", selected: entry.euphoria === 1, text: "E1" }),
+            el("option", { value: "2", selected: entry.euphoria === 2, text: "E2" }),
+          ],
+        ),
+        el("button", {
+          class: "btn btn-ghost",
+          text: "↑",
+          disabled: ci === 0,
+          onclick: () => {
+            const next = chars.slice();
+            [next[ci - 1], next[ci]] = [next[ci], next[ci - 1]];
+            doc.set(["tiers", idx, "characters"], next.map(tlSerializeEntry));
+            afterEdit({ list: false, detail: true });
+          },
+        }),
+        el("button", {
+          class: "btn btn-ghost",
+          text: "↓",
+          disabled: ci >= chars.length - 1,
+          onclick: () => {
+            const next = chars.slice();
+            [next[ci + 1], next[ci]] = [next[ci], next[ci + 1]];
+            doc.set(["tiers", idx, "characters"], next.map(tlSerializeEntry));
+            afterEdit({ list: false, detail: true });
+          },
+        }),
+        el("button", {
+          class: "btn btn-danger",
+          text: "×",
+          onclick: () => {
+            const next = chars.filter((_, j) => j !== ci).map(tlSerializeEntry);
+            doc.set(["tiers", idx, "characters"], next);
+            afterEdit({ list: true, detail: true });
+          },
+        }),
+      ]);
+      charsCard.appendChild(row);
+    });
+    detail.appendChild(charsCard);
+    return;
+  }
+
+  // Mane's Bulletin editor
+  const doc = state.model.doc("mane_bulletin.json");
+  const patches = doc?.value?.patches || [];
+  const pIdx = state.tierlist.patchIdx;
+  const patch = patches[pIdx];
+  if (!patch) {
+    detail.appendChild(el("div", { class: "empty", text: "No patch selected." }));
+    return;
+  }
+
+  detail.appendChild(
+    el("div", { class: "detail-head" }, [
+      el("h2", { text: patch.label || `Patch ${patch.id}` }),
+      el("div", { class: "detail-actions" }, [
+        el("button", {
+          class: "btn btn-danger",
+          text: "Delete Patch",
+          onclick: () => {
+            if (!confirm(`Delete patch "${patch.label || patch.id}"?`)) return;
+            const next = patches.filter((_, i) => i !== pIdx);
+            doc.set(["patches"], next);
+            state.tierlist.patchIdx = Math.max(0, pIdx - 1);
+            afterEdit({ list: true, detail: true });
+          },
+        }),
+      ]),
+    ]),
+  );
+
+  detail.appendChild(
+    el("div", { class: "card tl-ed-card" }, [
+      el("div", { class: "field-row" }, [
+        el("div", { class: "field tl-ed-field" }, [
+          el("label", { class: "field-label", text: "Patch ID" }),
+          el("input", {
+            type: "text",
+            value: patch.id || "",
+            onchange: (e) => {
+              doc.set(["patches", pIdx, "id"], e.target.value.trim());
+              afterEdit({ list: true, detail: false });
+            },
+          }),
+        ]),
+        el("div", { class: "field tl-ed-field" }, [
+          el("label", { class: "field-label", text: "Label" }),
+          el("input", {
+            type: "text",
+            value: patch.label || "",
+            onchange: (e) => {
+              doc.set(["patches", pIdx, "label"], e.target.value.trim());
+              afterEdit({ list: true, detail: true });
+            },
+          }),
+        ]),
+      ]),
+      el("div", { class: "field tl-ed-field", style: "margin-top:10px;" }, [
+        el("label", { class: "field-label", text: "Rules (one per line)" }),
+        el("textarea", {
+          rows: "3",
+          text: (patch.rules || []).join("\n"),
+          onchange: (e) => {
+            const lines = e.target.value.split("\n").map((s) => s.trim()).filter(Boolean);
+            doc.set(["patches", pIdx, "rules"], lines);
+            afterEdit({ list: false, detail: false });
+          },
+        }),
+      ]),
+    ]),
+  );
+
+  const bossesCard = el("div", { class: "card tl-ed-card" }, [el("div", { class: "card-title", text: "Bosses" })]);
+  (patch.bosses || []).forEach((b, bi) => {
+    bossesCard.appendChild(
+      el("div", { class: "tl-ed-boss-row" }, [
+        b.icon
+          ? el("img", { class: "tl-ed-boss-preview", src: `../${b.icon}`, alt: b.name || "" })
+          : el("span", { class: "tl-ed-boss-preview" }),
+        el("div", { class: "field tl-ed-field" }, [
+          el("label", { class: "field-label", text: `Boss ${bi + 1} Name` }),
+          el("input", {
+            type: "text",
+            value: b.name || "",
+            onchange: (e) => {
+              doc.set(["patches", pIdx, "bosses", bi, "name"], e.target.value.trim());
+              afterEdit({ list: false, detail: false });
+            },
+          }),
+        ]),
+        el("div", { class: "field tl-ed-field", style: "max-width:190px;" }, [
+          el("label", { class: "field-label", text: "Favored" }),
+          el("input", {
+            type: "text",
+            value: b.favored || "",
+            onchange: (e) => {
+              doc.set(["patches", pIdx, "bosses", bi, "favored"], e.target.value.trim());
+              afterEdit({ list: false, detail: false });
+            },
+          }),
+        ]),
+        el("div", { class: "field tl-ed-field" }, [
+          el("label", { class: "field-label", text: "Icon path" }),
+          el("input", {
+            type: "text",
+            value: b.icon || "",
+            onchange: (e) => {
+              doc.set(["patches", pIdx, "bosses", bi, "icon"], e.target.value.trim());
+              afterEdit({ list: false, detail: true });
+            },
+          }),
+        ]),
+      ]),
+    );
+  });
+  detail.appendChild(bossesCard);
+
+  const entries = patch.entries || [];
+  const entriesCard = el("div", { class: "card tl-ed-card" }, [
+    el("div", { class: "card-head", style: "justify-content:space-between;" }, [
+      el("div", { class: "card-title", text: `Rankings (${entries.length})` }),
+      el("button", {
+        class: "btn btn-primary",
+        text: "+ Add Row",
+        onclick: () => {
+          const next = entries.concat([
+            {
+              rank: entries.length + 1,
+              carries: [],
+              totalScore: "0.00M",
+              bosses: [
+                { team: [], score: "0.00M" },
+                { team: [], score: "0.00M" },
+                { team: [], score: "0.00M" },
+              ],
+            },
+          ]);
+          doc.set(["patches", pIdx, "entries"], next);
+          afterEdit({ list: true, detail: true });
+        },
+      }),
+    ]),
+    el("p", {
+      class: "field-note",
+      text: "Teams are comma-separated character names. Special tags use [Impromptu] or [Plantpromptu:green].",
+    }),
+  ]);
+
+  entries.forEach((entry, ei) => {
+    const rowBox = el("div", { class: "tl-ed-entry" }, [
+      el("div", { class: "tl-ed-entry-top" }, [
+        el("div", { class: "field", style: "width:68px;flex:none;" }, [
+          el("label", { class: "field-label", text: "Rank" }),
+          el("input", {
+            type: "text",
+            value: entry.rank != null ? String(entry.rank) : "",
+            onchange: (e) => {
+              const v = e.target.value.trim();
+              const parsed = /^\d+$/.test(v) ? Number(v) : v;
+              doc.set(["patches", pIdx, "entries", ei, "rank"], parsed);
+              afterEdit({ list: false, detail: false });
+            },
+          }),
+        ]),
+        el("div", { class: "field", style: "width:98px;flex:none;" }, [
+          el("label", { class: "field-label", text: "Total Score" }),
+          el("input", {
+            type: "text",
+            value: entry.totalScore || "",
+            onchange: (e) => {
+              doc.set(["patches", pIdx, "entries", ei, "totalScore"], e.target.value.trim());
+              afterEdit({ list: false, detail: false });
+            },
+          }),
+        ]),
+        el("div", { class: "field tl-ed-field" }, [
+          el("label", { class: "field-label", text: "Carries" }),
+          el("input", {
+            type: "text",
+            value: tlFormatTeamInput(entry.carries),
+            onchange: (e) => {
+              doc.set(["patches", pIdx, "entries", ei, "carries"], tlParseTeamInput(e.target.value));
+              afterEdit({ list: false, detail: false });
+            },
+          }),
+        ]),
+        el("div", { class: "tl-ed-entry-actions" }, [
+          el("button", {
+            class: "btn btn-ghost",
+            text: "↑",
+            disabled: ei === 0,
+            onclick: () => {
+              const next = entries.slice();
+              [next[ei - 1], next[ei]] = [next[ei], next[ei - 1]];
+              doc.set(["patches", pIdx, "entries"], next);
+              afterEdit({ list: false, detail: true });
+            },
+          }),
+          el("button", {
+            class: "btn btn-ghost",
+            text: "↓",
+            disabled: ei >= entries.length - 1,
+            onclick: () => {
+              const next = entries.slice();
+              [next[ei + 1], next[ei]] = [next[ei], next[ei + 1]];
+              doc.set(["patches", pIdx, "entries"], next);
+              afterEdit({ list: false, detail: true });
+            },
+          }),
+          el("button", {
+            class: "btn btn-danger",
+            text: "Delete",
+            onclick: () => {
+              const next = entries.filter((_, j) => j !== ei);
+              doc.set(["patches", pIdx, "entries"], next);
+              afterEdit({ list: true, detail: true });
+            },
+          }),
+        ]),
+      ]),
+      el(
+        "div",
+        { class: "tl-ed-boss-grid" },
+        (entry.bosses || []).map((b, bi) =>
+          el("div", { class: "field tl-ed-field" }, [
+            el("label", { class: "field-label", text: `Boss ${bi + 1} Team & Score` }),
+            el("div", { class: "tl-ed-team-pair" }, [
+              el("input", {
+                type: "text",
+                value: tlFormatTeamInput(b.team),
+                onchange: (e) => {
+                  doc.set(["patches", pIdx, "entries", ei, "bosses", bi, "team"], tlParseTeamInput(e.target.value));
+                  afterEdit({ list: false, detail: false });
+                },
+              }),
+              el("input", {
+                type: "text",
+                class: "tl-ed-score-input",
+                value: b.score || "",
+                onchange: (e) => {
+                  doc.set(["patches", pIdx, "entries", ei, "bosses", bi, "score"], e.target.value.trim());
+                  afterEdit({ list: false, detail: false });
+                },
+              }),
+            ]),
+          ]),
+        ),
+      ),
+    ]);
+    entriesCard.appendChild(rowBox);
+  });
+  detail.appendChild(entriesCard);
 }
 
 wire();

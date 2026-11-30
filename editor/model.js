@@ -34,6 +34,8 @@ export const FILES = [
   "credits.json",
   "i18n.json",
   "tracker_banners.json",
+  "tierlist.json",
+  "mane_bulletin.json",
 ];
 
 /** Read-only inputs: maintained elsewhere, never written by the editor. */

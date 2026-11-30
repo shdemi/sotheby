@@ -28,6 +28,8 @@ export const CONTENT_FILES = new Set([
   "credits.json",
   "i18n.json",
   "tracker_banners.json",
+  "tierlist.json",
+  "mane_bulletin.json",
 ]);
 
 export const dirFor = (name) => (CONTENT_FILES.has(name) ? CONTENT_DIR : DATA_DIR);
@@ -52,6 +54,8 @@ export const WRITABLE = [
   "credits.json",
   "i18n.json",
   "tracker_banners.json",
+  "tierlist.json",
+  "mane_bulletin.json",
 ];
 
 /** Files the editor reads but never writes. */

@@ -2037,3 +2037,108 @@ input.guide-round-note-input:focus { outline: none; border-left-color: #F0D060; 
   margin: 0;
 }
 .pattern-cell input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+
+/* ---------------- Tierlist & Mane's Bulletin Editor ---------------- */
+
+.tl-ed-card .tl-ed-field {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.tl-ed-card input[type="text"],
+.tl-ed-card textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.tl-ed-boss-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.tl-ed-boss-preview {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  flex: none;
+  border-radius: var(--radius);
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--border-subtle);
+}
+
+.tl-ed-char-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.tl-ed-char-row:last-child {
+  border-bottom: none;
+}
+
+.tl-ed-thumb {
+  width: 28px;
+  height: 28px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.05);
+  flex: none;
+}
+
+.tl-ed-char-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tl-ed-entry {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  margin-top: 12px;
+}
+
+.tl-ed-entry-top {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.tl-ed-entry-actions {
+  display: flex;
+  gap: 6px;
+  flex: none;
+}
+
+.tl-ed-boss-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.tl-ed-team-pair {
+  display: flex;
+  gap: 6px;
+}
+
+.tl-ed-team-pair input:first-child {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.tl-ed-score-input {
+  width: 78px !important;
+  flex: none;
+  text-align: right;
+}
+
+@media (max-width: 1100px) {
+  .tl-ed-boss-grid {
+    grid-template-columns: 1fr;
+  }
+}

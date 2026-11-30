@@ -1403,7 +1403,7 @@ function isCharacterExcluded(name, item) {
 // Initial Setup
 async function initApp() {
   try {
-    const [rarityRes, arcanistRes, futureRes, excludeRes, afflatusRes, resoShapeRes, shapePatternRes, i18nRes, nameMapRes, psychubeRes, collabRes, nameTransferRes, teamArchRes, guideBuildsRes, guideRotationsRes, guideSkillsRes, guideProgRes, creditsRes, itemsRes, matsReqRes, itemFormulasRes, charProfilesRes, patternCostsRes, charSkillsRes, charEuphoriasRes, skillGlossaryRes, tierlistRes, psychubesDataRes, psychubeKeyMapRes, codeRewardsRes, eventShopRes, levelCostsRes, farmStagesRes, bannersRes, gachaRes] = await Promise.all([
+    const [rarityRes, arcanistRes, futureRes, excludeRes, afflatusRes, resoShapeRes, shapePatternRes, i18nRes, nameMapRes, psychubeRes, collabRes, nameTransferRes, teamArchRes, guideBuildsRes, guideRotationsRes, guideSkillsRes, guideProgRes, creditsRes, itemsRes, matsReqRes, itemFormulasRes, charProfilesRes, patternCostsRes, charSkillsRes, charEuphoriasRes, skillGlossaryRes, tierlistRes, maneBulletinRes, psychubesDataRes, psychubeKeyMapRes, codeRewardsRes, eventShopRes, levelCostsRes, farmStagesRes, bannersRes, gachaRes] = await Promise.all([
       fetch("data/characters_by_rarity.json"),
       fetch("data/ArcanistMap.json"),
       fetch("data/future_sight.json").catch(() => null),
@@ -1431,6 +1431,7 @@ async function initApp() {
       fetch("data/character_euphorias.json").catch(() => null),
       fetch("content/skill_glossary.json").catch(() => null),
       fetch("content/tierlist.json").catch(() => null),
+      fetch("content/mane_bulletin.json").catch(() => null),
       fetch("data/psychubes_data.json").catch(() => null),
       fetch("data/psychube_key_map.json").catch(() => null),
       fetch("data/code_reward_index.json").catch(() => null),
@@ -1602,6 +1603,7 @@ async function initApp() {
       euphoriasData: await readJson(charEuphoriasRes),
       glossaryData: await readJson(skillGlossaryRes),
       tierlistData: await readJson(tierlistRes),
+      maneBulletinData: await readJson(maneBulletinRes),
       psychubesDetail: await readJson(psychubesDataRes),
       codeRewards: await readJson(codeRewardsRes),
     });
@@ -6973,6 +6975,7 @@ let characterSkillsData = {};
 let characterEuphoriasData = {};
 let skillGlossaryData = {};
 let tierlistData = { tiers: [] };
+let maneBulletinData = { patches: [] };
 let psychubesDetailedData = {};
 let infoBookActiveTab = "characters"; // "characters" | "psychubes" | "items" | "glossary" | "tierlist" | "codes"
 let selectedItemId = null;
@@ -6983,7 +6986,7 @@ let psychubeDetailAmp = 1;
 let itemSearchQuery = "";
 let itemCategoryFilter = "all";
 
-function buildInfoBookData({ items, formulas, matsRequired, profiles, patternCosts, skillsData, euphoriasData, glossaryData, tierlistData: tlData, psychubesDetail, codeRewards }) {
+function buildInfoBookData({ items, formulas, matsRequired, profiles, patternCosts, skillsData, euphoriasData, glossaryData, tierlistData: tlData, maneBulletinData: mbData, psychubesDetail, codeRewards }) {
   if (Array.isArray(items)) itemsData = items;
   if (codeRewards && typeof codeRewards === "object") codeRewardIndex = codeRewards;
   if (formulas && typeof formulas === "object") itemFormulasData = formulas;
@@ -6997,7 +7000,9 @@ function buildInfoBookData({ items, formulas, matsRequired, profiles, patternCos
   }
   if (glossaryData && typeof glossaryData === "object") skillGlossaryData = glossaryData;
   if (tlData && Array.isArray(tlData.tiers)) tierlistData = tlData;
+  if (mbData && Array.isArray(mbData.patches)) maneBulletinData = mbData;
   if (psychubesDetail && typeof psychubesDetail === "object") psychubesDetailedData = psychubesDetail;
+  loadInfoBookState();
 }
 
 function getItemByName(name) {
@@ -9211,6 +9216,9 @@ function renderBuilds() {
   if (buildsBody) {
     buildsBody.classList.toggle("is-tierlist-mode", infoBookActiveTab === "tierlist");
   }
+  document.querySelectorAll("#builds-modal .builds-mode-btn[data-mode]").forEach((btn) => {
+    btn.classList.toggle("is-active", btn.dataset.mode === infoBookActiveTab);
+  });
 
   if (infoBookActiveTab === "tierlist") {
     renderTierlistView();
@@ -9962,7 +9970,42 @@ function ensurePromoCodes() {
 }
 
 // ----------------- TIERLIST IN INFOBOOK -----------------
+const INFOBOOK_STATE_KEY = "r1999_infobook_state_v1";
 let tierlistSearchQuery = "";
+let tierlistSubTab = "character"; // "character" | "archetype" | "psychube" | "mane"
+let maneBulletinPatchId = "";
+
+function saveInfoBookState() {
+  try {
+    localStorage.setItem(
+      INFOBOOK_STATE_KEY,
+      JSON.stringify({
+        tab: infoBookActiveTab,
+        tierlistSubTab,
+        manePatchId: maneBulletinPatchId,
+      }),
+    );
+  } catch (_) {}
+}
+
+function loadInfoBookState() {
+  try {
+    const raw = localStorage.getItem(INFOBOOK_STATE_KEY);
+    if (!raw) return;
+    const saved = JSON.parse(raw);
+    if (saved && typeof saved === "object") {
+      if (["characters", "psychubes", "tierlist", "codes"].includes(saved.tab)) {
+        infoBookActiveTab = saved.tab;
+      }
+      if (["character", "archetype", "psychube", "mane"].includes(saved.tierlistSubTab)) {
+        tierlistSubTab = saved.tierlistSubTab;
+      }
+      if (typeof saved.manePatchId === "string" && saved.manePatchId) {
+        maneBulletinPatchId = saved.manePatchId;
+      }
+    }
+  } catch (_) {}
+}
 
 function normalizeTierlistEntry(item) {
   if (typeof item === "string") {
@@ -9974,7 +10017,50 @@ function normalizeTierlistEntry(item) {
       euphoria: Number(item.euphoria) || 0,
     };
   }
+  if (item && typeof item === "object" && item.label) {
+    return {
+      label: String(item.label).trim(),
+      tone: item.tone ? String(item.tone).trim() : "",
+      isTag: true,
+    };
+  }
   return null;
+}
+
+function renderTierlistCharCard(entry, extraClass = "") {
+  if (!entry) return "";
+  if (entry.isTag) {
+    const toneClass = entry.tone ? ` is-${escapeHtml(entry.tone)}` : "";
+    return `<span class="mane-carry-tag${toneClass}" title="${escapeHtml(entry.label)}">${escapeHtml(entry.label)}</span>`;
+  }
+  const canonical = resolveCharacterName(entry.name);
+  const imgSrc = characterDb[canonical] || characterDb[entry.name] || "";
+  const dispName = displayCharName(canonical) || entry.name;
+  const rarity = getCharacterRarity(canonical) || getCharacterRarity(entry.name) || 0;
+  const tooltipText = `${dispName}${entry.euphoria ? ` (E${entry.euphoria})` : ""}`;
+  return `
+    <button type="button" class="tierlist-card${extraClass ? ` ${extraClass}` : ""}" data-char="${escapeHtml(canonical)}" data-tooltip="${escapeHtml(tooltipText)}" aria-label="${escapeHtml(tooltipText)}" style="--card-rarity:${rarityColor(rarity)}">
+      <span class="tierlist-card-art">
+        ${imgSrc ? `<img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(dispName)}" loading="lazy" />` : ""}
+        ${entry.euphoria ? `<span class="tierlist-card-euph">E${entry.euphoria}</span>` : ""}
+      </span>
+    </button>`;
+}
+
+function wireTierlistCardClicks(container) {
+  if (!container) return;
+  container.querySelectorAll(".tierlist-card").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const tip = document.getElementById("tierlist-card-tooltip");
+      if (tip) tip.classList.remove("is-visible");
+      const target = btn.dataset.char;
+      if (target && guideCharacterNames().includes(target)) {
+        buildsSelected = target;
+        const charTab = document.getElementById("builds-tab-characters");
+        if (charTab) charTab.click();
+      }
+    });
+  });
 }
 
 function renderTierlistTable() {
@@ -10005,22 +10091,7 @@ function renderTierlistTable() {
         });
 
       const cardsHtml = cards.length
-        ? cards
-            .map((entry) => {
-              const canonical = resolveCharacterName(entry.name);
-              const imgSrc = characterDb[canonical] || characterDb[entry.name] || "";
-              const dispName = displayCharName(canonical) || entry.name;
-              const rarity = getCharacterRarity(canonical) || getCharacterRarity(entry.name) || 0;
-              const tooltipText = `${dispName}${entry.euphoria ? ` (E${entry.euphoria})` : ""}`;
-              return `
-                <button type="button" class="tierlist-card" data-char="${escapeHtml(canonical)}" data-tooltip="${escapeHtml(tooltipText)}" aria-label="${escapeHtml(tooltipText)}" style="--card-rarity:${rarityColor(rarity)}">
-                  <span class="tierlist-card-art">
-                    ${imgSrc ? `<img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(dispName)}" loading="lazy" />` : ""}
-                    ${entry.euphoria ? `<span class="tierlist-card-euph">E${entry.euphoria}</span>` : ""}
-                  </span>
-                </button>`;
-            })
-            .join("")
+        ? cards.map((entry) => renderTierlistCharCard(entry)).join("")
         : `<span class="tierlist-row-empty">No characters in ${label}</span>`;
 
       return `
@@ -10035,18 +10106,205 @@ function renderTierlistTable() {
     })
     .join("");
 
-  container.querySelectorAll(".tierlist-card").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const tip = document.getElementById("tierlist-card-tooltip");
-      if (tip) tip.classList.remove("is-visible");
-      const target = btn.dataset.char;
-      if (target && guideCharacterNames().includes(target)) {
-        buildsSelected = target;
-        const charTab = document.getElementById("builds-tab-characters");
-        if (charTab) charTab.click();
-      }
+  wireTierlistCardClicks(container);
+}
+
+function renderTierlistComingSoon(titleKey) {
+  const container = document.getElementById("tierlist-table");
+  if (!container) return;
+  const title = t(titleKey) || titleKey;
+  const msg = t("tierlist.comingSoon") || "Coming soon.";
+  container.innerHTML = `
+    <div class="tierlist-coming-soon">
+      <h3>${escapeHtml(title)}</h3>
+      <p>${escapeHtml(msg)}</p>
+    </div>
+  `;
+}
+
+function formatManeScore(raw) {
+  if (raw == null) return "";
+  const str = String(raw).trim();
+  const m = str.match(/^(\d+(?:\.\d+)?)(.*)$/);
+  if (!m) return str;
+  const num = Number(m[1]);
+  if (!Number.isFinite(num)) return str;
+  return `${num.toFixed(2)}${m[2]}`;
+}
+
+function renderManeBulletinTable() {
+  const container = document.getElementById("tierlist-table");
+  if (!container) return;
+
+  const patches = Array.isArray(maneBulletinData?.patches) ? maneBulletinData.patches : [];
+  if (!patches.length) {
+    renderTierlistComingSoon("tierlist.tabMane");
+    return;
+  }
+
+  if (!maneBulletinPatchId || !patches.some((p) => p.id === maneBulletinPatchId)) {
+    maneBulletinPatchId = patches[0].id;
+  }
+  const patch = patches.find((p) => p.id === maneBulletinPatchId) || patches[0];
+  const bosses = Array.isArray(patch.bosses) ? patch.bosses : [];
+  const rules = Array.isArray(patch.rules) ? patch.rules : [];
+  const supports = Array.isArray(patch.supportCounts) ? patch.supportCounts : [];
+  const q = tierlistSearchQuery.trim().toLowerCase();
+
+  const matchesQuery = (entry) => {
+    if (!q) return true;
+    const names = [];
+    (entry.carries || []).forEach((c) => {
+      const n = normalizeTierlistEntry(c);
+      if (n) names.push(n.isTag ? n.label : n.name);
     });
+    (entry.bosses || []).forEach((b) => {
+      (b.team || []).forEach((m) => {
+        const n = normalizeTierlistEntry(m);
+        if (n) names.push(n.isTag ? n.label : n.name);
+      });
+    });
+    return names.some((raw) => {
+      const canonical = resolveCharacterName(raw);
+      const disp = (displayCharName(canonical) || raw).toLowerCase();
+      return disp.includes(q) || raw.toLowerCase().includes(q);
+    });
+  };
+
+  const entries = (Array.isArray(patch.entries) ? patch.entries : []).filter(matchesQuery);
+
+  const patchBarHtml = `
+    <div class="mane-patch-bar">
+      <div class="mane-patch-select-wrap">
+        <label class="mane-patch-label" for="mane-patch-select">Patch</label>
+        <select id="mane-patch-select" class="mane-patch-select" aria-label="Patch">
+          ${patches
+            .map(
+              (p) => `<option value="${escapeHtml(p.id)}"${p.id === patch.id ? " selected" : ""}>${escapeHtml(p.label || `Patch ${p.id}`)}</option>`,
+            )
+            .join("")}
+        </select>
+      </div>
+    </div>
+  `;
+
+  const rulesHtml = rules.length
+    ? `
+      <details class="mane-rules-box">
+        <summary>${escapeHtml(t("tierlist.maneRules") || "Rules & Mechanics")}</summary>
+        <ul class="mane-rules-list">
+          ${rules.map((r) => `<li>${escapeHtml(r)}</li>`).join("")}
+        </ul>
+      </details>`
+    : "";
+
+  const bossesHeaderHtml = bosses
+    .map(
+      (b) => `
+      <th class="mane-col-boss">
+        <div class="mane-boss-head">
+          ${b.name ? `<span class="mane-boss-name">${escapeHtml(b.name)}</span>` : ""}
+          ${b.icon ? `<img class="mane-boss-icon" src="${escapeHtml(b.icon)}" alt="${escapeHtml(b.name || "")}" loading="lazy" />` : ""}
+          ${b.favored ? `<span class="mane-boss-favored">${escapeHtml(b.favored)}</span>` : ""}
+          ${
+            Array.isArray(b.notes) && b.notes.length
+              ? `<span class="mane-boss-notes">${b.notes.map((n) => escapeHtml(n)).join(" · ")}</span>`
+              : ""
+          }
+        </div>
+      </th>`,
+    )
+    .join("");
+
+  const rowsHtml = entries.length
+    ? entries
+        .map((entry) => {
+          const rankStr = entry.rank != null ? String(entry.rank) : "—";
+          const isTop3 = typeof entry.rank === "number" && entry.rank <= 3;
+          const carriesHtml = (entry.carries || [])
+            .map(normalizeTierlistEntry)
+            .map((c) => renderTierlistCharCard(c, "mane-card"))
+            .join("");
+
+          const bossCellsHtml = (entry.bosses || [])
+            .map((b) => {
+              const teamHtml = (b.team || [])
+                .map(normalizeTierlistEntry)
+                .map((m) => renderTierlistCharCard(m, "mane-card"))
+                .join("");
+              return `
+                <td class="mane-cell-boss">
+                  <div class="mane-boss-cell-inner">
+                    <div class="mane-team-cards">${teamHtml}</div>
+                    ${b.score ? `<span class="mane-boss-score">${escapeHtml(formatManeScore(b.score))}</span>` : ""}
+                  </div>
+                </td>`;
+            })
+            .join("");
+
+          return `
+            <tr class="mane-row${isTop3 ? ` is-top-${entry.rank}` : ""}">
+              <td class="mane-cell-rank"><span class="mane-rank-badge">${escapeHtml(rankStr)}</span></td>
+              <td class="mane-cell-carry"><div class="mane-carry-cards">${carriesHtml}</div></td>
+              <td class="mane-cell-total"><span class="mane-total-score">${escapeHtml(formatManeScore(entry.totalScore))}</span></td>
+              ${bossCellsHtml}
+            </tr>`;
+        })
+        .join("")
+    : `<tr><td colspan="${3 + bosses.length}" class="mane-empty-row">${escapeHtml(t("tierlist.rowEmpty") || "No matching teams")}</td></tr>`;
+
+  container.innerHTML = `
+    <div class="mane-bulletin-root">
+      ${patchBarHtml}
+      ${rulesHtml}
+      <div class="mane-table-wrap">
+        <table class="mane-table">
+          <thead>
+            <tr>
+              <th class="mane-col-rank">${escapeHtml(t("tierlist.maneRank") || "Rank")}</th>
+              <th class="mane-col-carry">${escapeHtml(t("tierlist.maneCarry") || "Carry")}</th>
+              <th class="mane-col-total">${escapeHtml(t("tierlist.maneTotal") || "Total")}</th>
+              ${bossesHeaderHtml}
+            </tr>
+          </thead>
+          <tbody>
+            ${rowsHtml}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+
+  const patchSelect = container.querySelector("#mane-patch-select");
+  if (patchSelect) {
+    patchSelect.addEventListener("change", () => {
+      maneBulletinPatchId = patchSelect.value || "";
+      saveInfoBookState();
+      renderManeBulletinTable();
+    });
+  }
+
+  wireTierlistCardClicks(container);
+}
+
+function renderTierlistActiveSubTab() {
+  const searchInput = document.getElementById("tierlist-search");
+  if (searchInput) {
+    searchInput.style.display = tierlistSubTab === "character" || tierlistSubTab === "mane" ? "" : "none";
+  }
+  document.querySelectorAll(".tierlist-subtab-btn").forEach((btn) => {
+    btn.classList.toggle("is-active", btn.dataset.subtab === tierlistSubTab);
   });
+
+  if (tierlistSubTab === "character") {
+    renderTierlistTable();
+  } else if (tierlistSubTab === "archetype") {
+    renderTierlistComingSoon("tierlist.tabArchetype");
+  } else if (tierlistSubTab === "psychube") {
+    renderTierlistComingSoon("tierlist.tabPsychube");
+  } else if (tierlistSubTab === "mane") {
+    renderManeBulletinTable();
+  }
 }
 
 function positionTierlistTooltip(tip, clientX, clientY) {
@@ -10071,6 +10329,12 @@ function renderTierlistView() {
     detail.innerHTML = `
       <div class="tierlist-view-root" id="tierlist-view-root">
         <div class="tierlist-toolbar">
+          <div class="builds-mode-group tierlist-subtabs" role="tablist">
+            <button type="button" class="btn btn-secondary btn-sm builds-mode-btn tierlist-subtab-btn" data-subtab="character">${escapeHtml(t("tierlist.tabCharacter") || "Character")}</button>
+            <button type="button" class="btn btn-secondary btn-sm builds-mode-btn tierlist-subtab-btn" data-subtab="archetype">${escapeHtml(t("tierlist.tabArchetype") || "Archetype")}</button>
+            <button type="button" class="btn btn-secondary btn-sm builds-mode-btn tierlist-subtab-btn" data-subtab="psychube">${escapeHtml(t("tierlist.tabPsychube") || "Psychube")}</button>
+            <button type="button" class="btn btn-secondary btn-sm builds-mode-btn tierlist-subtab-btn" data-subtab="mane">${escapeHtml(t("tierlist.tabMane") || "Mane's Bulletin")}</button>
+          </div>
           <input type="text" id="tierlist-search" class="search-input tierlist-search" placeholder="${escapeHtml(t("toolbar.search") || "Search Characters")}" value="${escapeHtml(tierlistSearchQuery)}" />
         </div>
         <div class="tierlist-table" id="tierlist-table"></div>
@@ -10097,16 +10361,26 @@ function renderTierlistView() {
       detail.addEventListener("scroll", () => tipEl.classList.remove("is-visible"));
     }
 
+    detail.querySelectorAll(".tierlist-subtab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const next = btn.dataset.subtab || "character";
+        if (next === tierlistSubTab) return;
+        tierlistSubTab = next;
+        saveInfoBookState();
+        renderTierlistActiveSubTab();
+      });
+    });
+
     const searchInput = document.getElementById("tierlist-search");
     if (searchInput) {
       searchInput.addEventListener("input", () => {
         tierlistSearchQuery = searchInput.value;
-        renderTierlistTable();
+        renderTierlistActiveSubTab();
       });
     }
   }
 
-  renderTierlistTable();
+  renderTierlistActiveSubTab();
 }
 
 function renderCodesRail() {
@@ -17726,6 +18000,7 @@ function setupGuideListeners() {
       if (mode === "items" && btnTabItems && btnTabItems.hidden) return;
       if (mode === "glossary" && btnTabGlossary && btnTabGlossary.hidden) return;
       infoBookActiveTab = mode;
+      saveInfoBookState();
       if (buildsSearchInput) buildsSearchInput.value = "";
       updateModeTabsUI();
       renderBuilds();

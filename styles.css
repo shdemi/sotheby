@@ -19561,7 +19561,7 @@ span.planner-char-tile-img {
   padding: 0;
   background: rgba(0, 0, 0, 0.35);
   border: 1px solid rgba(255, 255, 255, 0.14);
-  border-bottom: 3px solid var(--card-rarity, #9A9A98);
+  border-bottom: none;
   cursor: pointer;
   display: flex;
   flex-direction: column;
@@ -19569,11 +19569,18 @@ span.planner-char-tile-img {
   transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
+.tierlist-card::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 3px;
+  background: var(--card-rarity, #9A9A98);
+}
+
 .tierlist-card:hover,
 .tierlist-card:focus-visible {
   transform: translateY(-2px);
   border-color: #D05126;
-  border-bottom-color: var(--card-rarity, #9A9A98);
   box-shadow: 0 4px 12px rgba(208, 81, 38, 0.3);
   z-index: 25;
 }
@@ -19649,4 +19656,348 @@ span.planner-char-tile-img {
     padding: 8px 12px;
     font-size: 1.15rem;
   }
+}
+
+.tierlist-subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tierlist-coming-soon {
+  padding: 36px 20px;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #a8a299;
+}
+
+.tierlist-coming-soon h3 {
+  margin: 0 0 6px;
+  font-family: var(--primary-font);
+  font-size: 1.05rem;
+  color: #ECE5D9;
+}
+
+.tierlist-coming-soon p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #8f8a83;
+}
+
+.mane-bulletin-root {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mane-patch-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+}
+
+.mane-patch-select-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mane-patch-label {
+  font-family: var(--primary-font);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #a8a299;
+}
+
+.mane-patch-select {
+  -webkit-appearance: none;
+  appearance: none;
+  min-width: 150px;
+  height: 30px;
+  padding: 0 26px 0 10px;
+  background-color: rgba(0, 0, 0, 0.42);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0h10L5 6z' fill='%23B5B5B3'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 8px 5px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 3px;
+  color: #ECE5D9;
+  font-family: var(--primary-font);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.mane-patch-select:hover {
+  border-color: rgba(224, 149, 50, 0.75);
+  background-color: rgba(0, 0, 0, 0.55);
+}
+
+.mane-patch-select:focus-visible {
+  outline: 2px solid #E09532;
+  outline-offset: 1px;
+}
+
+.mane-patch-select option {
+  background: #1b1a18;
+  color: #ECE5D9;
+}
+
+.mane-support-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: #a8a299;
+}
+
+.mane-support-chip {
+  padding: 2px 8px;
+  background: rgba(0, 0, 0, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ECE5D9;
+}
+
+.mane-support-chip strong {
+  color: #E09532;
+  margin-left: 3px;
+}
+
+.mane-rules-box {
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 8px 12px;
+  font-size: 0.78rem;
+  color: #c5bfb5;
+}
+
+.mane-rules-box summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #E09532;
+  user-select: none;
+}
+
+.mane-rules-list {
+  margin: 8px 0 2px;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mane-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.24);
+}
+
+.mane-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 780px;
+}
+
+.mane-table th,
+.mane-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  vertical-align: middle;
+}
+
+.mane-table th:last-child,
+.mane-table td:last-child {
+  border-right: none;
+}
+
+.mane-table thead tr {
+  background: rgba(0, 0, 0, 0.48);
+}
+
+.mane-table thead th {
+  background: transparent;
+  font-family: var(--primary-font);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #ECE5D9;
+  text-align: left;
+  vertical-align: top;
+}
+
+.mane-table thead th.mane-col-rank,
+.mane-table thead th.mane-col-carry,
+.mane-table thead th.mane-col-total {
+  text-align: center;
+  vertical-align: middle;
+}
+
+.mane-col-rank {
+  width: 48px;
+}
+
+.mane-col-carry {
+  width: 102px;
+}
+
+.mane-col-total {
+  width: 82px;
+}
+
+.mane-boss-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+}
+
+.mane-boss-icon {
+  flex: none;
+  width: 88px;
+  height: 88px;
+  object-fit: contain;
+  background: transparent;
+  border: none;
+}
+
+.mane-boss-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.35em;
+  line-height: 1.18;
+  font-family: var(--primary-font);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #ECE5D9;
+  letter-spacing: 0.02em;
+}
+
+.mane-col-boss {
+  width: 26%;
+}
+
+.mane-boss-favored {
+  font-family: var(--primary-font);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #E09532;
+}
+
+.mane-boss-notes {
+  font-family: 'gg sans', 'Noto Sans', 'Segoe UI', Arial, sans-serif;
+  font-size: 0.69rem;
+  font-weight: 400;
+  color: #CFC8BC;
+  line-height: 1.35;
+}
+
+.mane-row:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.mane-cell-rank {
+  text-align: center;
+}
+
+.mane-rank-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 24px;
+  padding: 0 6px;
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: #ECE5D9;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mane-row.is-top-1 .mane-rank-badge {
+  color: #101010;
+  background: #E87A3E;
+  border-color: #E87A3E;
+}
+
+.mane-row.is-top-2 .mane-rank-badge {
+  color: #101010;
+  background: #E09532;
+  border-color: #E09532;
+}
+
+.mane-row.is-top-3 .mane-rank-badge {
+  color: #101010;
+  background: #D9B66C;
+  border-color: #D9B66C;
+}
+
+.mane-carry-cards,
+.mane-team-cards {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.tierlist-card.mane-card {
+  width: 40px;
+}
+
+.tierlist-card.mane-card .tierlist-card-art {
+  height: 40px;
+}
+
+.mane-carry-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 7px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #90caf9;
+  background: rgba(66, 165, 245, 0.14);
+  border: 1px solid rgba(66, 165, 245, 0.38);
+  white-space: nowrap;
+}
+
+.mane-carry-tag.is-green {
+  color: #81c784;
+  background: rgba(102, 187, 106, 0.14);
+  border-color: rgba(102, 187, 106, 0.42);
+}
+
+.mane-cell-total {
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: #ECE5D9;
+  white-space: nowrap;
+}
+
+.mane-boss-cell-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mane-boss-score {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #c5bfb5;
+  white-space: nowrap;
+}
+
+.mane-empty-row {
+  text-align: center;
+  padding: 24px !important;
+  color: #8f8a83;
+  font-size: 0.82rem;
 }

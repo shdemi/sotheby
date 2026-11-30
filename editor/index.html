@@ -26,6 +26,7 @@
     <button class="tab" data-tab="teams" role="tab">Team Presets</button>
 
     <button class="tab" data-tab="builds" role="tab">InfoBook</button>
+    <button class="tab" data-tab="tierlist" role="tab">Tierlist</button>
     <button class="tab" data-tab="rotations" role="tab">Rotations</button>
     <button class="tab" data-tab="patterns" role="tab">Skins &amp; Naming</button>
     <button class="tab" data-tab="banners" role="tab">Pull Banners</button>
@@ -126,6 +127,26 @@
     </aside>
     <div class="detail" id="build-detail">
       <div class="empty">Select a character.</div>
+    </div>
+  </section>
+
+  <!-- ============ Tierlist ============ -->
+  <section class="pane" data-pane="tierlist">
+    <aside class="list" id="tierlist-ed-list">
+      <div class="list-tools">
+        <div class="list-filters" id="tierlist-ed-subtabs">
+          <button class="chip on" id="tl-sub-char">Character</button>
+          <button class="chip" id="tl-sub-mane">Mane's Bulletin</button>
+        </div>
+        <div class="list-filters">
+          <button class="chip" id="tl-ed-add">+ Add</button>
+        </div>
+        <div class="list-count" id="tierlist-ed-count"></div>
+      </div>
+      <div class="list-body" id="tierlist-ed-list-body"></div>
+    </aside>
+    <div class="detail" id="tierlist-ed-detail">
+      <div class="empty">Select a tier or patch.</div>
     </div>
   </section>
 
