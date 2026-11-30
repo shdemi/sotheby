@@ -1403,7 +1403,7 @@ function isCharacterExcluded(name, item) {
 // Initial Setup
 async function initApp() {
   try {
-    const [rarityRes, arcanistRes, futureRes, excludeRes, afflatusRes, resoShapeRes, shapePatternRes, i18nRes, nameMapRes, psychubeRes, collabRes, nameTransferRes, teamArchRes, guideBuildsRes, guideRotationsRes, guideSkillsRes, guideProgRes, creditsRes, itemsRes, matsReqRes, itemFormulasRes, charProfilesRes, patternCostsRes, charSkillsRes, charEuphoriasRes, skillGlossaryRes, psychubesDataRes, psychubeKeyMapRes, codeRewardsRes, eventShopRes, levelCostsRes, farmStagesRes, bannersRes, gachaRes] = await Promise.all([
+    const [rarityRes, arcanistRes, futureRes, excludeRes, afflatusRes, resoShapeRes, shapePatternRes, i18nRes, nameMapRes, psychubeRes, collabRes, nameTransferRes, teamArchRes, guideBuildsRes, guideRotationsRes, guideSkillsRes, guideProgRes, creditsRes, itemsRes, matsReqRes, itemFormulasRes, charProfilesRes, patternCostsRes, charSkillsRes, charEuphoriasRes, skillGlossaryRes, tierlistRes, psychubesDataRes, psychubeKeyMapRes, codeRewardsRes, eventShopRes, levelCostsRes, farmStagesRes, bannersRes, gachaRes] = await Promise.all([
       fetch("data/characters_by_rarity.json"),
       fetch("data/ArcanistMap.json"),
       fetch("data/future_sight.json").catch(() => null),
@@ -1430,6 +1430,7 @@ async function initApp() {
       fetch("data/character_skills.json").catch(() => null),
       fetch("data/character_euphorias.json").catch(() => null),
       fetch("content/skill_glossary.json").catch(() => null),
+      fetch("content/tierlist.json").catch(() => null),
       fetch("data/psychubes_data.json").catch(() => null),
       fetch("data/psychube_key_map.json").catch(() => null),
       fetch("data/code_reward_index.json").catch(() => null),
@@ -1600,6 +1601,7 @@ async function initApp() {
       skillsData: await readJson(charSkillsRes),
       euphoriasData: await readJson(charEuphoriasRes),
       glossaryData: await readJson(skillGlossaryRes),
+      tierlistData: await readJson(tierlistRes),
       psychubesDetail: await readJson(psychubesDataRes),
       codeRewards: await readJson(codeRewardsRes),
     });
@@ -6970,8 +6972,9 @@ let patternCostsData = {};
 let characterSkillsData = {};
 let characterEuphoriasData = {};
 let skillGlossaryData = {};
+let tierlistData = { tiers: [] };
 let psychubesDetailedData = {};
-let infoBookActiveTab = "characters"; // "characters" | "psychubes" | "items" | "glossary" | "codes"
+let infoBookActiveTab = "characters"; // "characters" | "psychubes" | "items" | "glossary" | "tierlist" | "codes"
 let selectedItemId = null;
 let selectedPsychubeKey = null;
 let selectedGlossaryKey = null;
@@ -6980,7 +6983,7 @@ let psychubeDetailAmp = 1;
 let itemSearchQuery = "";
 let itemCategoryFilter = "all";
 
-function buildInfoBookData({ items, formulas, matsRequired, profiles, patternCosts, skillsData, euphoriasData, glossaryData, psychubesDetail, codeRewards }) {
+function buildInfoBookData({ items, formulas, matsRequired, profiles, patternCosts, skillsData, euphoriasData, glossaryData, tierlistData: tlData, psychubesDetail, codeRewards }) {
   if (Array.isArray(items)) itemsData = items;
   if (codeRewards && typeof codeRewards === "object") codeRewardIndex = codeRewards;
   if (formulas && typeof formulas === "object") itemFormulasData = formulas;
@@ -6993,6 +6996,7 @@ function buildInfoBookData({ items, formulas, matsRequired, profiles, patternCos
     buildEuphoriaMap(euphoriasData);
   }
   if (glossaryData && typeof glossaryData === "object") skillGlossaryData = glossaryData;
+  if (tlData && Array.isArray(tlData.tiers)) tierlistData = tlData;
   if (psychubesDetail && typeof psychubesDetail === "object") psychubesDetailedData = psychubesDetail;
 }
 
@@ -9203,6 +9207,15 @@ function renderBuilds() {
   const rarityGroup = document.getElementById("builds-rarity-group");
   const afflatusGroup = document.getElementById("builds-afflatus-group");
   const searchInput = document.getElementById("builds-search");
+  const buildsBody = document.querySelector("#builds-modal .builds-body");
+  if (buildsBody) {
+    buildsBody.classList.toggle("is-tierlist-mode", infoBookActiveTab === "tierlist");
+  }
+
+  if (infoBookActiveTab === "tierlist") {
+    renderTierlistView();
+    return;
+  }
 
   if (infoBookActiveTab === "glossary") {
     if (rarityGroup) rarityGroup.style.display = "none";
@@ -9830,6 +9843,26 @@ let promoCodeStatus = "idle"; // idle | loading | ready | error
 let promoCodeSelected = null;
 let promoCodeError = "";
 let promoCodesPromise = null;
+const COPIED_CODES_STORAGE_KEY = "r1999_copied_codes_v1";
+
+function loadCopiedPromoCodes() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(COPIED_CODES_STORAGE_KEY) || "[]");
+    return new Set(Array.isArray(raw) ? raw.map((c) => String(c)) : []);
+  } catch {
+    return new Set();
+  }
+}
+
+let copiedPromoCodes = loadCopiedPromoCodes();
+
+function markPromoCodeCopied(code) {
+  if (!code) return;
+  copiedPromoCodes.add(String(code));
+  try {
+    localStorage.setItem(COPIED_CODES_STORAGE_KEY, JSON.stringify([...copiedPromoCodes]));
+  } catch {}
+}
 
 /** `current` and `permanent` flattened into one list, each row tagged. */
 function promoCodeEntries() {
@@ -9928,6 +9961,154 @@ function ensurePromoCodes() {
   return promoCodesPromise;
 }
 
+// ----------------- TIERLIST IN INFOBOOK -----------------
+let tierlistSearchQuery = "";
+
+function normalizeTierlistEntry(item) {
+  if (typeof item === "string") {
+    return { name: item.trim(), euphoria: 0 };
+  }
+  if (item && typeof item === "object" && item.name) {
+    return {
+      name: String(item.name).trim(),
+      euphoria: Number(item.euphoria) || 0,
+    };
+  }
+  return null;
+}
+
+function renderTierlistTable() {
+  const container = document.getElementById("tierlist-table");
+  if (!container) return;
+
+  const tiers = Array.isArray(tierlistData?.tiers) ? tierlistData.tiers : [];
+  const q = tierlistSearchQuery.trim().toLowerCase();
+
+  container.innerHTML = tiers
+    .map((tier) => {
+      const label = escapeHtml(tier.label || tier.id || "");
+      const color = escapeHtml(tier.color || "#E68A57");
+      const rawChars = Array.isArray(tier.characters) ? tier.characters : [];
+      const cards = rawChars
+        .map(normalizeTierlistEntry)
+        .filter((entry) => {
+          if (!entry || !entry.name) return false;
+          const canonical = resolveCharacterName(entry.name);
+          if (!isCnEnabled("infobook") && (futureSightChars.has(entry.name) || futureSightChars.has(canonical))) {
+            return false;
+          }
+          if (q) {
+            const disp = (displayCharName(canonical) || entry.name).toLowerCase();
+            if (!disp.includes(q) && !entry.name.toLowerCase().includes(q)) return false;
+          }
+          return true;
+        });
+
+      const cardsHtml = cards.length
+        ? cards
+            .map((entry) => {
+              const canonical = resolveCharacterName(entry.name);
+              const imgSrc = characterDb[canonical] || characterDb[entry.name] || "";
+              const dispName = displayCharName(canonical) || entry.name;
+              const rarity = getCharacterRarity(canonical) || getCharacterRarity(entry.name) || 0;
+              const tooltipText = `${dispName}${entry.euphoria ? ` (E${entry.euphoria})` : ""}`;
+              return `
+                <button type="button" class="tierlist-card" data-char="${escapeHtml(canonical)}" data-tooltip="${escapeHtml(tooltipText)}" aria-label="${escapeHtml(tooltipText)}" style="--card-rarity:${rarityColor(rarity)}">
+                  <span class="tierlist-card-art">
+                    ${imgSrc ? `<img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(dispName)}" loading="lazy" />` : ""}
+                    ${entry.euphoria ? `<span class="tierlist-card-euph">E${entry.euphoria}</span>` : ""}
+                  </span>
+                </button>`;
+            })
+            .join("")
+        : `<span class="tierlist-row-empty">No characters in ${label}</span>`;
+
+      return `
+        <section class="tierlist-section" data-tier="${escapeHtml(tier.id || label)}" style="--tier-color:${color}">
+          <div class="tierlist-section-head">
+            <span class="tierlist-section-bar"></span>
+            <h3 class="tierlist-section-title">${label}</h3>
+            <span class="tierlist-section-count">${cards.length}</span>
+          </div>
+          <div class="tierlist-tier-cards${cards.length ? "" : " is-empty"}">${cardsHtml}</div>
+        </section>`;
+    })
+    .join("");
+
+  container.querySelectorAll(".tierlist-card").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const tip = document.getElementById("tierlist-card-tooltip");
+      if (tip) tip.classList.remove("is-visible");
+      const target = btn.dataset.char;
+      if (target && guideCharacterNames().includes(target)) {
+        buildsSelected = target;
+        const charTab = document.getElementById("builds-tab-characters");
+        if (charTab) charTab.click();
+      }
+    });
+  });
+}
+
+function positionTierlistTooltip(tip, clientX, clientY) {
+  const offsetX = 8;
+  const offsetY = 4;
+  const rect = tip.getBoundingClientRect();
+  const maxLeft = Math.max(8, window.innerWidth - rect.width - 8);
+  const left = Math.min(maxLeft, Math.max(8, clientX + offsetX));
+  let top = clientY - rect.height - offsetY;
+  if (top < 8) {
+    top = Math.min(Math.max(8, window.innerHeight - rect.height - 8), clientY + offsetY + 12);
+  }
+  tip.style.left = `${left}px`;
+  tip.style.top = `${top}px`;
+}
+
+function renderTierlistView() {
+  const detail = document.getElementById("builds-detail");
+  if (!detail) return;
+
+  if (!detail.querySelector("#tierlist-view-root")) {
+    detail.innerHTML = `
+      <div class="tierlist-view-root" id="tierlist-view-root">
+        <div class="tierlist-toolbar">
+          <input type="text" id="tierlist-search" class="search-input tierlist-search" placeholder="${escapeHtml(t("toolbar.search") || "Search Characters")}" value="${escapeHtml(tierlistSearchQuery)}" />
+        </div>
+        <div class="tierlist-table" id="tierlist-table"></div>
+        <div class="tierlist-card-tooltip" id="tierlist-card-tooltip"></div>
+      </div>
+    `;
+
+    const tableEl = document.getElementById("tierlist-table");
+    const tipEl = document.getElementById("tierlist-card-tooltip");
+    if (tableEl && tipEl) {
+      tableEl.addEventListener("mousemove", (e) => {
+        const card = e.target.closest(".tierlist-card");
+        if (!card) {
+          tipEl.classList.remove("is-visible");
+          return;
+        }
+        const text = card.dataset.tooltip || "";
+        if (!text) return;
+        if (tipEl.textContent !== text) tipEl.textContent = text;
+        tipEl.classList.add("is-visible");
+        positionTierlistTooltip(tipEl, e.clientX, e.clientY);
+      });
+      tableEl.addEventListener("mouseleave", () => tipEl.classList.remove("is-visible"));
+      detail.addEventListener("scroll", () => tipEl.classList.remove("is-visible"));
+    }
+
+    const searchInput = document.getElementById("tierlist-search");
+    if (searchInput) {
+      searchInput.addEventListener("input", () => {
+        tierlistSearchQuery = searchInput.value;
+        renderTierlistTable();
+      });
+    }
+  }
+
+  renderTierlistTable();
+}
+
 function renderCodesRail() {
   const list = document.getElementById("builds-list");
   const count = document.getElementById("builds-count");
@@ -9969,10 +10150,14 @@ function renderCodesRail() {
     promoCodeSelected = entries[0] ? entries[0].code : null;
   }
 
-  const renderCodeRow = (entry) => `
-    <button type="button" class="codes-row${entry.code === promoCodeSelected ? " is-active" : ""}" data-code="${escapeHtml(entry.code)}">
-      <span class="codes-row-code">${escapeHtml(entry.code)}</span>
-    </button>`;
+  const renderCodeRow = (entry) => {
+    const isCopied = copiedPromoCodes.has(entry.code);
+    return `
+      <button type="button" class="codes-row${entry.code === promoCodeSelected ? " is-active" : ""}${isCopied ? " is-copied" : ""}" data-code="${escapeHtml(entry.code)}">
+        <span class="codes-row-code">${escapeHtml(entry.code)}</span>
+        ${isCopied ? `<span class="codes-row-meta">✓</span>` : ""}
+      </button>`;
+  };
 
   const currentEntries = entries.filter((entry) => !entry.permanent);
   const permanentEntries = entries.filter((entry) => entry.permanent);
@@ -10059,12 +10244,14 @@ function renderCodesDetail() {
       )}</span>`
     : "";
 
+  const isCopied = copiedPromoCodes.has(entry.code);
   host.innerHTML = `
     <div class="codes-detail-card">
       <div class="codes-detail-head">
         <div class="codes-code-line">
           <span class="codes-code">${escapeHtml(entry.code)}</span>
           <button type="button" class="btn btn-secondary btn-sm codes-copy" data-copy="${escapeHtml(entry.code)}">${escapeHtml(t("codes.copy"))}</button>
+          ${isCopied ? `<span class="codes-copied-status">✓ ${escapeHtml(t("codes.copied") || "Copied")}</span>` : ""}
         </div>
         <div class="codes-badges">
           <span class="codes-badge codes-badge-${badge.kind}">${escapeHtml(badge.label)}</span>
@@ -10083,12 +10270,16 @@ function renderCodesDetail() {
 
   host.querySelectorAll(".codes-copy").forEach((btn) => {
     btn.addEventListener("click", async () => {
-      const ok = await guideCopyText(btn.dataset.copy || "");
-      btn.textContent = t(ok ? "codes.copied" : "codes.copyFailed");
-      btn.classList.toggle("is-copied", ok);
+      const code = btn.dataset.copy || "";
+      const ok = await guideCopyText(code);
+      if (ok) {
+        markPromoCodeCopied(code);
+        renderCodesRail();
+        return;
+      }
+      btn.textContent = t("codes.copyFailed");
       setTimeout(() => {
         btn.textContent = t("codes.copy");
-        btn.classList.remove("is-copied");
       }, 1600);
     });
   });
@@ -17202,22 +17393,24 @@ function setupGuideListeners() {
       storageKey: "r1999_builds_rail_height_v1",
     });
 
-    // InfoBook mode switcher (Characters / Psychubes / Items / Glossary / Codes)
+    // InfoBook mode switcher (Characters / Psychubes / Items / Glossary / Tierlist / Codes)
     const btnTabChars = document.getElementById("builds-tab-characters");
     const btnTabPsychubes = document.getElementById("builds-tab-psychubes");
     const btnTabItems = document.getElementById("builds-tab-items");
     const btnTabGlossary = document.getElementById("builds-tab-glossary");
+    const btnTabTierlist = document.getElementById("builds-tab-tierlist");
     const btnTabCodes = document.getElementById("builds-tab-codes");
     const buildsSearchInput = document.getElementById("builds-search");
 
     const updateModeTabsUI = () => {
-      [btnTabChars, btnTabPsychubes, btnTabItems, btnTabGlossary, btnTabCodes].forEach((b) => {
+      [btnTabChars, btnTabPsychubes, btnTabItems, btnTabGlossary, btnTabTierlist, btnTabCodes].forEach((b) => {
         if (b) b.classList.remove("is-active");
       });
       if (infoBookActiveTab === "characters" && btnTabChars) btnTabChars.classList.add("is-active");
       if (infoBookActiveTab === "psychubes" && btnTabPsychubes) btnTabPsychubes.classList.add("is-active");
       if (infoBookActiveTab === "items" && btnTabItems) btnTabItems.classList.add("is-active");
       if (infoBookActiveTab === "glossary" && btnTabGlossary) btnTabGlossary.classList.add("is-active");
+      if (infoBookActiveTab === "tierlist" && btnTabTierlist) btnTabTierlist.classList.add("is-active");
       if (infoBookActiveTab === "codes" && btnTabCodes) btnTabCodes.classList.add("is-active");
     };
 
@@ -17225,17 +17418,23 @@ function setupGuideListeners() {
       // The Items tab is parked for now; its button carries `hidden` in index.html.
       // The renderer stays in place so removing that attribute brings it back.
       if (mode === "items" && btnTabItems && btnTabItems.hidden) return;
+      if (mode === "glossary" && btnTabGlossary && btnTabGlossary.hidden) return;
       infoBookActiveTab = mode;
       if (buildsSearchInput) buildsSearchInput.value = "";
       updateModeTabsUI();
       renderBuilds();
-      setBuildsView("list");
+      if (mode === "tierlist") {
+        setBuildsView("detail");
+      } else {
+        setBuildsView("list");
+      }
     };
 
     if (btnTabChars) btnTabChars.addEventListener("click", () => selectMode("characters"));
     if (btnTabPsychubes) btnTabPsychubes.addEventListener("click", () => selectMode("psychubes"));
     if (btnTabItems) btnTabItems.addEventListener("click", () => selectMode("items"));
     if (btnTabGlossary) btnTabGlossary.addEventListener("click", () => selectMode("glossary"));
+    if (btnTabTierlist) btnTabTierlist.addEventListener("click", () => selectMode("tierlist"));
     if (btnTabCodes) btnTabCodes.addEventListener("click", () => selectMode("codes"));
 
     document.querySelectorAll("#builds-rarity-group .filter-btn").forEach((btn) => {

@@ -1,0 +1,122 @@
+{
+  "tiers": [
+    {
+      "id": "T0",
+      "label": "T0",
+      "color": "#E87A3E",
+      "characters": [
+        "Huntsworn Lilya",
+        "Rhiannon",
+        "The Twins",
+        "Perchta",
+        "Hedone",
+        "Beryl",
+        "J",
+        "37"
+      ]
+    },
+    {
+      "id": "T0.5",
+      "label": "T0.5",
+      "color": "#E09532",
+      "characters": [
+        "Ms. Stranger",
+        "Drake",
+        "Evelyn",
+        "Liang Yue",
+        "Paper Heron",
+        "Flutterpage",
+        "Recoleta",
+        "Coppélia",
+        "Noire",
+        "Narcissus",
+        "Ramona",
+        "Enigma",
+        "Windsong",
+        "Igor",
+        "Shamane",
+        "Moldir",
+        "Everecho",
+        "Lorentz Butterfly",
+        "Ulrich"
+      ]
+    },
+    {
+      "id": "T1",
+      "label": "T1",
+      "color": "#D9B66C",
+      "characters": [
+        "Marsha",
+        "Nautika",
+        "Charon",
+        "Kiperina",
+        "Cornerstone",
+        "Semmelweis",
+        "Lucy",
+        "Rubuska",
+        "Tuesday",
+        "Corvus",
+        "Brume",
+        "Tooth Fairy",
+        "Lopera",
+        "Sentinel",
+        "Fatutu",
+        "Centurion",
+        "6",
+        "Willow"
+      ]
+    },
+    {
+      "id": "T2",
+      "label": "T2",
+      "color": "#ECE5D9",
+      "characters": [
+        "Isolde",
+        "Mercuria",
+        "Spathodea",
+        "Anjo Nala",
+        "Aleph",
+        "Cheng Heguang",
+        "Hissabeth",
+        "Kassandra",
+        "Getian",
+        "Melania",
+        "An-an Lee",
+        "Argus",
+        "Regulus"
+      ]
+    },
+    {
+      "id": "T3",
+      "label": "T3",
+      "color": "#B5B5B3",
+      "characters": [
+        "Ezio Auditore",
+        "Barcarola",
+        "Marcus",
+        "Vila",
+        "Jiu Niangzi",
+        "Druvis III",
+        "Kaalaa Baunaa",
+        "A Knight",
+        "Voyager",
+        "Kakania",
+        "Ezra",
+        "Medicine Pocket"
+      ]
+    },
+    {
+      "id": "T4",
+      "label": "T4",
+      "color": "#7A7976",
+      "characters": [
+        "Lilya",
+        "Ms. NewBabel",
+        "Sotheby",
+        "Pickles",
+        "Jessica",
+        "Eternity"
+      ]
+    }
+  ]
+}
