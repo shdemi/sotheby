@@ -510,6 +510,7 @@
       if (p.rarity === 6) {
         pullPity6 = st.pity6;
         st.pity6 = 0;
+        st.pity5 = 0;
 
         if (p.banner === "Ripples on the Water" || info.track === "ripples") {
           // Ripples has no 50/50 — don't count toward G or WR
