@@ -20199,3 +20199,437 @@ span.planner-char-tile-img {
 .tierlist-legend-desc {
   color: #cfc8bc;
 }
+
+/* ----------------- FARM & SHOP IN INFOBOOK ----------------- */
+.farmshop-toolbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.farmshop-meta-pill {
+  font-size: 0.76rem;
+  color: #b7afa2;
+  padding: 4px 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 4px;
+}
+
+.farmshop-meta-pill a {
+  color: #e09532;
+  text-decoration: none;
+}
+
+.farmshop-meta-pill a:hover {
+  text-decoration: underline;
+}
+
+.farmshop-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.farmshop-box-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 8px;
+  padding: 10px 12px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: none;
+}
+
+.farmshop-box-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px 8px 13px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 3px 0 0 var(--box-color, #d4a64a);
+  border-radius: 0;
+}
+
+.farmshop-box-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #e8e1d5;
+}
+
+.farmshop-box-body {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: #cfc8bc;
+}
+
+.farmshop-mat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 8px;
+  padding: 10px 12px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: none;
+}
+
+.farmshop-mat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+}
+
+.farmshop-mat-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.farmshop-item-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex: none;
+}
+
+.farmshop-item-border {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.farmshop-item-img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  position: relative;
+  z-index: 1;
+}
+
+.farmshop-mat-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.farmshop-mat-name {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #efe9de;
+  line-height: 1.25;
+}
+
+.farmshop-action-badge {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 1px 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  border-radius: 3px;
+  border: 1px solid transparent;
+}
+
+.farmshop-action-badge.is-both {
+  color: #9ed4b2;
+  background: rgba(88, 165, 114, 0.16);
+  border-color: rgba(88, 165, 114, 0.35);
+}
+
+.farmshop-action-badge.is-farm {
+  color: #f3b28a;
+  background: rgba(208, 81, 38, 0.18);
+  border-color: rgba(208, 81, 38, 0.4);
+}
+
+.farmshop-action-badge.is-craft {
+  color: #9dc7f0;
+  background: rgba(83, 134, 185, 0.18);
+  border-color: rgba(83, 134, 185, 0.4);
+}
+
+.farmshop-mat-stages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.farmshop-stage-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #e4ddd0;
+  background: rgba(0, 0, 0, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+}
+
+.farmshop-stage-pill.is-optimal {
+  border-color: rgba(224, 149, 50, 0.65);
+  background: rgba(224, 149, 50, 0.15);
+  color: #ffd38a;
+}
+
+.farmshop-stage-pill em {
+  font-style: normal;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  color: #e09532;
+}
+
+.farmshop-row-note {
+  font-size: 0.77rem;
+  color: #cfc8bc;
+  line-height: 1.35;
+}
+
+.farmshop-rules-list {
+  margin: 0;
+  padding: 10px 14px 12px 28px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.8rem;
+  color: #cfc8bc;
+  line-height: 1.45;
+}
+
+.farmshop-banner-note {
+  padding: 8px 12px;
+  font-size: 0.8rem;
+  color: #d6cfc3;
+  background: rgba(224, 149, 50, 0.09);
+  border: 1px solid rgba(224, 149, 50, 0.28);
+  border-radius: 4px;
+}
+
+.farmshop-shop-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.farmshop-shop-card {
+  display: flex;
+  flex-direction: column;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.farmshop-shop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  background: rgba(0, 0, 0, 0.42);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.farmshop-shop-head-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.farmshop-shop-currency {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  font-size: 0.76rem;
+  color: #e4ddd0;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+.farmshop-shop-currency img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+.farmshop-shop-title {
+  margin: 0;
+  font-family: var(--primary-font);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #f0e8da;
+}
+
+.farmshop-shop-badge {
+  flex: none;
+  padding: 2px 7px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #ffd38a;
+  background: rgba(224, 149, 50, 0.16);
+  border: 1px solid rgba(224, 149, 50, 0.35);
+  border-radius: 3px;
+}
+
+.farmshop-shop-tiers {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+}
+
+.farmshop-shop-tier {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 10px 8px 13px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: inset 3px 0 0 #6b7280;
+  border-radius: 0;
+}
+
+.farmshop-shop-tier.is-best {
+  box-shadow: inset 3px 0 0 #e09532;
+}
+
+.farmshop-shop-tier.is-good {
+  box-shadow: inset 3px 0 0 #58a572;
+}
+
+.farmshop-shop-tier.is-situational {
+  box-shadow: inset 3px 0 0 #5386b9;
+}
+
+.farmshop-shop-tier.is-skip {
+  box-shadow: inset 3px 0 0 #c94c4c;
+  opacity: 0.88;
+}
+
+.farmshop-shop-tier-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.farmshop-priority-pill {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #efe9de;
+}
+
+.farmshop-priority-pill.is-best {
+  color: #ffd38a;
+}
+
+.farmshop-priority-pill.is-good {
+  color: #9ed4b2;
+}
+
+.farmshop-priority-pill.is-situational {
+  color: #9dc7f0;
+}
+
+.farmshop-priority-pill.is-skip {
+  color: #f29b9b;
+}
+
+.farmshop-score-range {
+  font-family: monospace;
+  font-size: 0.76rem;
+  color: #d6cfc3;
+  background: rgba(0, 0, 0, 0.35);
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+
+.farmshop-shop-tier-desc {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.79rem;
+  color: #cfc8bc;
+  line-height: 1.4;
+}
+
+.farmshop-shop-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+
+.farmshop-item-score-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.farmshop-score-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 50px;
+  max-width: 78px;
+  padding: 5px 5px 4px;
+  background: rgba(0, 0, 0, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+}
+
+.farmshop-tile-score {
+  font-family: monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #efe9de;
+  line-height: 1.1;
+}
+
+.farmshop-shop-tier.is-best .farmshop-tile-score {
+  color: #ffd38a;
+}
+
+.farmshop-shop-tier.is-good .farmshop-tile-score {
+  color: #9ed4b2;
+}
+
+.farmshop-shop-tier.is-situational .farmshop-tile-score {
+  color: #9dc7f0;
+}
+
+.farmshop-shop-tier.is-skip .farmshop-tile-score {
+  color: #f29b9b;
+}
+
+.farmshop-tile-sub {
+  font-size: 0.65rem;
+  color: #b7afa2;
+  text-align: center;
+  line-height: 1.15;
+  word-break: break-word;
+}

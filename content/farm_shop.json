@@ -1,0 +1,594 @@
+{
+  "meta": {
+    "version": "3.1.0",
+    "updated": "2025-10-23",
+    "totalRuns": 218325,
+    "sourceUrl": "https://www.kdocs.cn/l/cd5MWeCl5bKw"
+  },
+  "stages": {
+    "selectorBoxes": [
+      {
+        "rarity": "blue",
+        "label": { "en": "Blue Box", "cn": "蓝箱", "vi": "Hộp Xanh dương" },
+        "itemIds": [111001],
+        "note": { "en": "Pick Solidus", "cn": "选罗马金币", "vi": "Chọn Solidus" }
+      },
+      {
+        "rarity": "purple",
+        "label": { "en": "Purple Box", "cn": "紫箱", "vi": "Hộp Tím" },
+        "itemIds": [111012],
+        "note": { "en": "Pick Golden Beetle", "cn": "选砂金甲虫", "vi": "Chọn Golden Beetle" }
+      },
+      {
+        "rarity": "gold",
+        "label": { "en": "Gold Box", "cn": "金箱", "vi": "Hộp Vàng" },
+        "itemIds": [111013, 111003],
+        "note": { "en": "Golden Compass or Platinum Ouija", "cn": "赤金罗盘 / 铂金通灵板", "vi": "Golden Compass hoặc Platinum Ouija" }
+      },
+      {
+        "rarity": "orange",
+        "label": { "en": "Orange Box", "cn": "橙箱", "vi": "Hộp Cam" },
+        "itemIds": [],
+        "note": { "en": "Any choice is fine", "cn": "都行", "vi": "Chọn cái nào cũng được" }
+      }
+    ],
+    "rules": [
+      {
+        "en": "Farm / Craft: Efficiency difference is under 2.5% — farm or craft freely.",
+        "cn": "刷/合：直接刷与合成效率差距 < 2.5%，可自由选择。",
+        "vi": "Farm / Ghép: Chênh lệch hiệu suất dưới 2.5%, farm hay ghép đều ổn."
+      },
+      {
+        "en": "Farm Only: Do not craft — farm the purple stage directly (e.g. Bifurcated Skeleton).",
+        "cn": "刷：不要合成，直接刷对应紫色关卡（如双头形骨架）。",
+        "vi": "Chỉ Farm: Không nên ghép, farm trực tiếp ải Tím (ví dụ Bifurcated Skeleton)."
+      },
+      {
+        "en": "Craft First: Craft from lower-tier drops first; only farm the purple stage if short (Clawed Pendulum, Golden Beetle).",
+        "cn": "合：优先用下位材料合成，不够再刷紫关（金爪灵摆、砂金甲虫）。",
+        "vi": "Ưu tiên Ghép: Ghép từ nguyên liệu cấp dưới trước, thiếu mới farm ải Tím (Clawed Pendulum, Golden Beetle)."
+      },
+      {
+        "en": "Blue & Green materials are farmed from Purple-drop stages with the best byproduct efficiency (within 90% of optimal). Star count and rerun count do not affect drop efficiency.",
+        "cn": "蓝/绿材料均挑选副产物效率最高的紫材料关卡（不低于最优90%）。是否满星、复现几次均不影响关卡效率。",
+        "vi": "Nguyên liệu Xanh dương & Xanh lá được chọn từ các ải rớt Tím có phụ phẩm cao nhất (≥90% tối ưu). Số sao hay số lần rerun không ảnh hưởng hiệu suất."
+      }
+    ],
+    "purple": [
+      {
+        "itemId": 110103,
+        "action": "both",
+        "stages": [
+          { "code": "7-26H", "label": { "en": "7-26 Hard", "cn": "7-26危险", "vi": "7-26 Hard" } },
+          { "code": "5-19H", "label": { "en": "5-19 Hard", "cn": "5-19危险", "vi": "5-19 Hard" } }
+        ]
+      },
+      {
+        "itemId": 110203,
+        "action": "both",
+        "stages": [
+          { "code": "3-13H", "label": { "en": "3-13 Hard", "cn": "3-13危险", "vi": "3-13 Hard" } }
+        ]
+      },
+      {
+        "itemId": 110303,
+        "action": "farm",
+        "stages": [
+          { "code": "10-13H", "label": { "en": "10-13 Hard", "cn": "10-13危险", "vi": "10-13 Hard" } },
+          { "code": "4-20H", "label": { "en": "4-20 Hard", "cn": "4-20危险", "vi": "4-20 Hard" } }
+        ]
+      },
+      {
+        "itemId": 110403,
+        "action": "both",
+        "stages": [
+          { "code": "10-9H", "label": { "en": "10-9 Hard", "cn": "10-9危险", "vi": "10-9 Hard" }, "optimal": true },
+          { "code": "6-14H", "label": { "en": "6-14 Hard", "cn": "6-14危险", "vi": "6-14 Hard" } }
+        ]
+      },
+      {
+        "itemId": 110503,
+        "action": "both",
+        "stages": [
+          { "code": "2-6H", "label": { "en": "2-6 Hard", "cn": "2-6危险", "vi": "2-6 Hard" } },
+          { "code": "Ch.7-10", "label": { "en": "Ch. 7–10", "cn": "7/8/9/10章都可以", "vi": "Chương 7–10" } }
+        ]
+      },
+      {
+        "itemId": 110603,
+        "action": "both",
+        "stages": [
+          { "code": "9-15H", "label": { "en": "9-15 Hard", "cn": "9-15危险", "vi": "9-15 Hard" } }
+        ]
+      },
+      {
+        "itemId": 110703,
+        "action": "both",
+        "stages": [
+          { "code": "5-4H", "label": { "en": "5-4 Hard", "cn": "5-4危险", "vi": "5-4 Hard" } }
+        ]
+      },
+      {
+        "itemId": 110803,
+        "action": "both",
+        "stages": [
+          { "code": "4-4", "label": { "en": "4-4 Story", "cn": "4-4故事", "vi": "4-4 Story" } }
+        ]
+      },
+      {
+        "itemId": 110903,
+        "action": "both",
+        "stages": [
+          { "code": "9-1H", "label": { "en": "9-1 Hard", "cn": "9-1危险", "vi": "9-1 Hard" } }
+        ]
+      },
+      {
+        "itemId": 111002,
+        "action": "craft",
+        "stages": [
+          { "code": "11-5H", "label": { "en": "11-5 Hard", "cn": "11-5危险", "vi": "11-5 Hard" } }
+        ]
+      },
+      {
+        "itemId": 111012,
+        "action": "craft",
+        "stages": [
+          { "code": "10-2H", "label": { "en": "10-2 Hard", "cn": "10-2危险", "vi": "10-2 Hard" } },
+          { "code": "3-15", "label": { "en": "3-15 Story", "cn": "3-15故事", "vi": "3-15 Story" } }
+        ]
+      }
+    ],
+    "blue": [
+      {
+        "itemId": 110102,
+        "stages": [
+          { "code": "10-17H", "label": { "en": "10-17 Hard", "cn": "10-17危险", "vi": "10-17 Hard" } },
+          { "code": "9-3H", "label": { "en": "9-3 Hard", "cn": "9-3危险", "vi": "9-3 Hard" } }
+        ]
+      },
+      {
+        "itemId": 110202,
+        "stages": [
+          { "code": "5-8H", "label": { "en": "5-8 Hard", "cn": "5-8危险", "vi": "5-8 Hard" } },
+          { "code": "6-10H", "label": { "en": "6-10 Hard", "cn": "6-10危险", "vi": "6-10 Hard" } }
+        ]
+      },
+      {
+        "itemId": 110302,
+        "stages": [
+          { "code": "5-7H", "label": { "en": "5-7 Hard", "cn": "5-7危险", "vi": "5-7 Hard" } },
+          { "code": "5-3H", "label": { "en": "5-3 Hard", "cn": "5-3危险", "vi": "5-3 Hard" } }
+        ]
+      },
+      {
+        "itemId": 110402,
+        "stages": [
+          { "code": "9-6H", "label": { "en": "9-6 Hard", "cn": "9-6危险", "vi": "9-6 Hard" } },
+          { "code": "7-19H", "label": { "en": "7-19 Hard", "cn": "7-19危险", "vi": "7-19 Hard" } }
+        ]
+      },
+      {
+        "itemId": 110502,
+        "stages": [
+          { "code": "4-20H", "label": { "en": "4-20 Hard", "cn": "4-20危险", "vi": "4-20 Hard" } }
+        ]
+      },
+      {
+        "itemId": 110602,
+        "stages": [
+          { "code": "10-4H", "label": { "en": "10-4 Hard", "cn": "10-4危险", "vi": "10-4 Hard" } }
+        ]
+      },
+      {
+        "itemId": 110702,
+        "stages": [
+          { "code": "7-16H", "label": { "en": "7-16 Hard", "cn": "7-16危险", "vi": "7-16 Hard" } }
+        ]
+      },
+      {
+        "itemId": 110802,
+        "stages": [
+          { "code": "8-18H", "label": { "en": "8-18 Hard", "cn": "8-18危险", "vi": "8-18 Hard" } }
+        ]
+      },
+      {
+        "itemId": 110902,
+        "stages": [
+          { "code": "9-1H", "label": { "en": "9-1 Hard", "cn": "9-1危险", "vi": "9-1 Hard" } }
+        ]
+      },
+      {
+        "itemId": 111001,
+        "action": "craft",
+        "stages": [],
+        "note": {
+          "en": "Farm green material stages and craft",
+          "cn": "刷绿材料合成",
+          "vi": "Farm ải nguyên liệu Xanh lá rồi ghép"
+        }
+      }
+    ],
+    "green": [
+      {
+        "itemId": 110101,
+        "stages": [
+          { "code": "2-12H", "label": { "en": "2-12 Hard", "cn": "2-12危险", "vi": "2-12 Hard" } }
+        ]
+      },
+      {
+        "itemId": 110201,
+        "stages": [
+          { "code": "2-9H", "label": { "en": "2-9 Hard", "cn": "2-9危险", "vi": "2-9 Hard" } }
+        ]
+      },
+      {
+        "itemId": 110301,
+        "stages": [
+          { "code": "2-8H", "label": { "en": "2-8 Hard", "cn": "2-8危险", "vi": "2-8 Hard" } }
+        ]
+      },
+      {
+        "itemId": 110401,
+        "stages": [
+          { "code": "7-19H", "label": { "en": "7-19 Hard", "cn": "7-19危险", "vi": "7-19 Hard" } },
+          { "code": "2-3H", "label": { "en": "2-3 Hard", "cn": "2-3危险", "vi": "2-3 Hard" } }
+        ]
+      },
+      {
+        "itemId": 110501,
+        "stages": [
+          { "code": "2-6H", "label": { "en": "2-6 Hard", "cn": "2-6危险", "vi": "2-6 Hard" } },
+          { "code": "4-20H", "label": { "en": "4-20 Hard", "cn": "4-20危险", "vi": "4-20 Hard" } }
+        ]
+      }
+    ]
+  },
+  "shops": [
+    {
+      "id": "treble_counter",
+      "currencyId": 11,
+      "name": {
+        "en": "Treble Counter (Track of the Lost)",
+        "cn": "迷途鉴定·高频柜台",
+        "vi": "Treble Counter (Tiệm Cao Cấp)"
+      },
+      "badge": { "en": "Highest Scale", "cn": "高性价比", "vi": "Hiệu suất cao nhất" },
+      "groups": [
+        {
+          "label": { "en": "Core & Resonance 15", "cn": "核心道具 & 共鸣15", "vi": "Vật phẩm chính & Resonance 15" },
+          "priority": "best",
+          "items": [
+            { "icon": "images/psychube_icon/6/1000.png", "name": { "en": "Gluttony", "cn": "饕餮", "vi": "Gluttony" }, "score": "42.28" },
+            { "itemId": 140001, "score": "30.00" },
+            { "itemId": 120012, "score": "23.44" },
+            { "itemId": 120001, "score": "56.42" },
+            { "itemId": 120002, "score": "56.42" },
+            { "itemId": 120003, "score": "56.42" },
+            { "itemId": 120004, "score": "56.42" },
+            { "itemId": 120013, "score": "23.51" }
+          ]
+        },
+        {
+          "label": { "en": "Gold Materials (R5)", "cn": "金色材料", "vi": "Nguyên liệu Vàng (R5)" },
+          "priority": "good",
+          "items": [
+            { "itemId": 110804, "score": "6.81" },
+            { "itemId": 110104, "score": "6.53" },
+            { "itemId": 110704, "score": "6.21" },
+            { "itemId": 110304, "score": "6.17" },
+            { "itemId": 110904, "score": "6.14" },
+            { "itemId": 110604, "score": "6.06" },
+            { "itemId": 111013, "score": "5.95" },
+            { "itemId": 110204, "score": "5.94" },
+            { "itemId": 110404, "score": "5.32" },
+            { "itemId": 111003, "score": "5.00" },
+            { "itemId": 110504, "score": "4.80" }
+          ]
+        },
+        {
+          "label": { "en": "Purple Materials (R4)", "cn": "紫色材料", "vi": "Nguyên liệu Tím (R4)" },
+          "priority": "good",
+          "items": [
+            { "itemId": 110103, "score": "7.06" },
+            { "itemId": 110803, "score": "6.53" },
+            { "itemId": 110903, "score": "6.10" },
+            { "itemId": 110603, "score": "6.07" },
+            { "itemId": 111012, "score": "6.00" },
+            { "itemId": 110203, "score": "5.93" },
+            { "itemId": 110303, "score": "5.85" },
+            { "itemId": 110703, "score": "5.10" },
+            { "itemId": 110403, "score": "4.87" },
+            { "itemId": 111002, "score": "4.85" },
+            { "itemId": 110503, "score": "3.97" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bass_counter",
+      "currencyId": 10,
+      "name": {
+        "en": "Bass Counter (Track of the Lost)",
+        "cn": "迷途鉴定·低阶柜台",
+        "vi": "Bass Counter (Tiệm Thấp Cấp)"
+      },
+      "groups": [
+        {
+          "label": { "en": "Core & Currency", "cn": "核心与货币", "vi": "Vật phẩm chính & Tiền tệ" },
+          "priority": "best",
+          "items": [
+            { "itemId": 140001, "score": "5.00" },
+            { "icon": "images/psychube_icon/6/1000.png", "name": { "en": "Gluttony", "cn": "饕餮", "vi": "Gluttony" }, "score": "2.34" },
+            { "icon": "images/psychube_icon/5/1001.png", "name": { "en": "Greed", "cn": "贪欲", "vi": "Greed" }, "score": "1.56" },
+            { "itemId": 3, "score": "0.69" },
+            { "itemId": 5, "score": "0.52" },
+            { "itemId": 180003, "score": "0.31" }
+          ]
+        },
+        {
+          "label": { "en": "Blue Materials (R3)", "cn": "蓝色材料", "vi": "Nguyên liệu Xanh dương (R3)" },
+          "priority": "situational",
+          "items": [
+            { "itemId": 110102, "score": "0.72" },
+            { "itemId": 110602, "score": "0.72" },
+            { "itemId": 110802, "score": "0.72" },
+            { "itemId": 111001, "score": "0.70" },
+            { "itemId": 110302, "score": "0.63" },
+            { "itemId": 110702, "score": "0.60" },
+            { "itemId": 110202, "score": "0.56" },
+            { "itemId": 110902, "score": "0.56" },
+            { "itemId": 110402, "score": "0.39" },
+            { "itemId": 110502, "score": "0.38" }
+          ]
+        },
+        {
+          "label": { "en": "Green Materials (R2)", "cn": "绿色材料（按需换取）", "vi": "Nguyên liệu Xanh lá (đổi khi cần)" },
+          "priority": "situational",
+          "items": [
+            { "itemId": 110101, "score": "0.87" },
+            { "itemId": 110301, "score": "0.57" },
+            { "itemId": 110201, "score": "0.50" },
+            { "itemId": 110401, "score": "0.34" },
+            { "itemId": 110501, "score": "0.33" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "secret_counter",
+      "currencyId": 140010,
+      "name": {
+        "en": "Records Counter",
+        "cn": "秘闻鉴定",
+        "vi": "Records Counter"
+      },
+      "groups": [
+        {
+          "label": { "en": "Character Dupes", "cn": "重复角色（黄票换抽）", "vi": "Mảnh nhân vật" },
+          "priority": "best",
+          "items": [
+            { "itemId": 11, "name": { "en": "Owned (P5 Maxed)", "cn": "有角色且满塑", "vi": "Đã có & Max P5" }, "score": "4.20" },
+            { "itemId": 10, "name": { "en": "Owned (< P5)", "cn": "有角色未满塑", "vi": "Đã có (< P5)" }, "score": "1.80" }
+          ]
+        },
+        {
+          "label": { "en": "Purple Materials (R4)", "cn": "紫色材料", "vi": "Nguyên liệu Tím (R4)" },
+          "priority": "best",
+          "items": [
+            { "itemId": 111012, "score": "4.00" },
+            { "itemId": 110803, "score": "3.92" },
+            { "itemId": 110903, "score": "3.66" },
+            { "itemId": 110403, "score": "3.65" },
+            { "itemId": 110203, "score": "3.56" },
+            { "itemId": 110103, "score": "3.53" },
+            { "itemId": 110303, "score": "3.51" },
+            { "itemId": 110703, "score": "3.40" },
+            { "itemId": 111002, "score": "3.24" },
+            { "itemId": 110603, "score": "3.04" },
+            { "itemId": 110503, "score": "2.98" }
+          ]
+        },
+        {
+          "label": { "en": "Blue & Green Materials (R3 / R2)", "cn": "蓝/绿材料", "vi": "Nguyên liệu Xanh dương & Xanh lá" },
+          "priority": "good",
+          "items": [
+            { "itemId": 110802, "score": "3.60" },
+            { "itemId": 110302, "score": "3.16" },
+            { "itemId": 110602, "score": "3.02" },
+            { "itemId": 110402, "score": "2.92" },
+            { "itemId": 110502, "score": "2.87" },
+            { "itemId": 110202, "score": "2.81" },
+            { "itemId": 111001, "score": "2.80" },
+            { "itemId": 110902, "score": "2.78" },
+            { "itemId": 110102, "score": "2.72" },
+            { "itemId": 110702, "score": "2.69" },
+            { "itemId": 110101, "score": "1.74" },
+            { "itemId": 110401, "score": "1.36" },
+            { "itemId": 110501, "score": "1.33" },
+            { "itemId": 110301, "score": "1.13" },
+            { "itemId": 110201, "score": "1.00" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mane_permanent",
+      "currencyId": 26,
+      "name": {
+        "en": "Mane's Bulletin — Permanent",
+        "cn": "鬃毛常驻商店（防雨人期市 / 黄金期市）",
+        "vi": "Mane's Bulletin — Shop Thường Trực"
+      },
+      "groups": [
+        {
+          "label": { "en": "Resonance & Polarization", "cn": "共鸣与偏振", "vi": "Resonance & Polarization" },
+          "priority": "good",
+          "items": [
+            { "itemId": 120013, "score": "1.18" },
+            { "icon": "images/psychube_icon/6/1000.png", "name": { "en": "Gluttony", "cn": "饕餮", "vi": "Gluttony" }, "score": "1.17" },
+            { "itemId": 481010, "score": "1.13" },
+            { "itemId": 180004, "score": "0.67" },
+            { "itemId": 180003, "score": "0.49" },
+            { "itemId": 180002, "score": "0.47" }
+          ]
+        },
+        {
+          "label": { "en": "Unlimited Blue Mats (Skip unless urgent)", "cn": "无限蓝材料（不建议换，除非应急）", "vi": "Nguyên liệu Xanh vô hạn (nên né)" },
+          "priority": "skip",
+          "items": [
+            { "itemId": 110302, "score": "0.47" },
+            { "itemId": 110502, "score": "0.38" },
+            { "itemId": 110102, "score": "0.36" },
+            { "itemId": 110802, "score": "0.36" },
+            { "itemId": 111001, "score": "0.35" },
+            { "itemId": 110202, "score": "0.34" },
+            { "itemId": 110902, "score": "0.33" },
+            { "itemId": 110702, "score": "0.31" },
+            { "itemId": 110602, "score": "0.30" },
+            { "itemId": 110402, "score": "0.29" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fragment_psychube",
+      "currencyId": 20,
+      "name": {
+        "en": "Fragment — Psychube Observation",
+        "cn": "碎片叙事·心相观测",
+        "vi": "Fragment — Quan Sát Tâm Tướng"
+      },
+      "groups": [
+        {
+          "label": { "en": "Items", "cn": "可兑换项", "vi": "Vật phẩm" },
+          "priority": "best",
+          "items": [
+            { "icon": "images/psychube_icon/6/1000.png", "name": { "en": "Gluttony", "cn": "饕餮", "vi": "Gluttony" }, "score": "2.92" },
+            { "itemId": 180002, "score": "0.49" },
+            { "itemId": 180001, "score": "0.39" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oneiric_shop",
+      "currencyId": 22,
+      "name": {
+        "en": "Oneiric Shop",
+        "cn": "碎片叙事·梦境记述",
+        "vi": "Cửa hàng Oneiric"
+      },
+      "groups": [
+        {
+          "label": { "en": "-40% Discount (Buy First)", "cn": "4折区（优先换）", "vi": "Giảm giá -40% (Ưu tiên)" },
+          "priority": "best",
+          "items": [
+            { "itemId": 120013, "name": { "en": "Sonorous Knell (-40%)", "cn": "悠远的振响 (4折)", "vi": "Sonorous Knell (-40%)" }, "score": "1.88" },
+            { "itemId": 120012, "name": { "en": "Brief Cacophony (-40%)", "cn": "片刻的喧嚣 (4折)", "vi": "Brief Cacophony (-40%)" }, "score": "1.56" },
+            { "itemId": 120011, "name": { "en": "Moment of Dissonance (-40%)", "cn": "一瞬的躁动 (4折)", "vi": "Moment of Dissonance (-40%)" }, "score": "0.97" }
+          ]
+        },
+        {
+          "label": { "en": "Full Price Resonance", "cn": "原价共鸣材料", "vi": "Resonance nguyên giá" },
+          "priority": "good",
+          "items": [
+            { "itemId": 481010, "score": "1.13" },
+            { "itemId": 120013, "score": "1.13" },
+            { "itemId": 120012, "score": "0.94" },
+            { "itemId": 120011, "score": "0.58" }
+          ]
+        },
+        {
+          "label": { "en": "Blue Materials (Lowest Value — Skip)", "cn": "蓝材料（全表最低，不建议换）", "vi": "Nguyên liệu Xanh (Thấp nhất bảng — Bỏ qua)" },
+          "priority": "skip",
+          "items": [
+            { "itemId": 110102, "score": "0.11" },
+            { "itemId": 110802, "score": "0.11" },
+            { "itemId": 110302, "score": "0.09" },
+            { "itemId": 110202, "score": "0.08" },
+            { "itemId": 110902, "score": "0.08" },
+            { "itemId": 110402, "score": "0.06" },
+            { "itemId": 110502, "score": "0.06" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fragment_film",
+      "currencyId": 21,
+      "name": {
+        "en": "Fragment — Film Archive",
+        "cn": "碎片叙事·影像留存",
+        "vi": "Fragment — Lưu Trữ Ảnh"
+      },
+      "groups": [
+        {
+          "label": { "en": "Gold Materials (R5) & Gluttony", "cn": "金色材料 & 饕餮", "vi": "Nguyên liệu Vàng & Gluttony" },
+          "priority": "situational",
+          "items": [
+            { "itemId": 110104, "score": "0.65" },
+            { "itemId": 110604, "score": "0.63" },
+            { "itemId": 110404, "score": "0.62" },
+            { "itemId": 110804, "score": "0.60" },
+            { "icon": "images/psychube_icon/6/1000.png", "name": { "en": "Gluttony", "cn": "饕餮", "vi": "Gluttony" }, "score": "0.60" },
+            { "itemId": 110304, "score": "0.58" },
+            { "itemId": 110504, "score": "0.58" },
+            { "itemId": 110204, "score": "0.57" },
+            { "itemId": 111003, "score": "0.57" },
+            { "itemId": 111013, "score": "0.56" },
+            { "itemId": 110704, "score": "0.53" }
+          ]
+        },
+        {
+          "label": { "en": "Purple Materials (R4)", "cn": "紫色材料", "vi": "Nguyên liệu Tím (R4)" },
+          "priority": "situational",
+          "items": [
+            { "itemId": 110403, "score": "0.58" },
+            { "itemId": 110603, "score": "0.56" },
+            { "itemId": 110803, "score": "0.55" },
+            { "itemId": 110203, "score": "0.50" },
+            { "itemId": 110503, "score": "0.49" },
+            { "itemId": 110303, "score": "0.45" },
+            { "itemId": 110103, "score": "0.45" },
+            { "itemId": 111012, "score": "0.43" },
+            { "itemId": 110703, "score": "0.41" },
+            { "itemId": 111002, "score": "0.39" }
+          ]
+        },
+        {
+          "label": { "en": "Other Items", "cn": "其他道具", "vi": "Vật phẩm khác" },
+          "priority": "skip",
+          "items": [
+            { "icon": "images/psychube_icon/5/1001.png", "name": { "en": "Greed", "cn": "贪欲", "vi": "Greed" }, "score": "0.30" },
+            { "itemId": 5, "score": "0.29" },
+            { "itemId": 3, "score": "0.28" },
+            { "itemId": 120012, "score": "0.27" },
+            { "itemId": 120011, "score": "0.23" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "echo_harbor",
+      "currencyId": 28,
+      "name": {
+        "en": "Echo Harbor / Mythic Sediment",
+        "cn": "回声港湾 / 深潜纪念室（迷思沉淀）",
+        "vi": "Echo Harbor / Deep Dive"
+      },
+      "groups": [
+        {
+          "label": { "en": "All Exchangeable Items", "cn": "全部可兑换项", "vi": "Tất cả vật phẩm" },
+          "priority": "good",
+          "items": [
+            { "itemId": 110803, "score": "0.141" },
+            { "itemId": 3, "name": { "en": "Sharpodonty ×5000", "cn": "利齿子儿×5000", "vi": "Sharpodonty ×5000" }, "score": "0.139" },
+            { "itemId": 5, "name": { "en": "Dust ×5000", "cn": "微尘×5000", "vi": "Dust ×5000" }, "score": "0.122" },
+            { "itemId": 111012, "score": "0.120" },
+            { "itemId": 111001, "score": "0.093" }
+          ]
+        }
+      ]
+    }
+  ]
+}

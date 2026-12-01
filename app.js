@@ -1403,7 +1403,7 @@ function isCharacterExcluded(name, item) {
 // Initial Setup
 async function initApp() {
   try {
-    const [rarityRes, arcanistRes, futureRes, excludeRes, afflatusRes, resoShapeRes, shapePatternRes, i18nRes, nameMapRes, psychubeRes, collabRes, nameTransferRes, teamArchRes, guideBuildsRes, guideRotationsRes, guideSkillsRes, guideProgRes, creditsRes, itemsRes, matsReqRes, itemFormulasRes, charProfilesRes, patternCostsRes, charSkillsRes, charEuphoriasRes, skillGlossaryRes, tierlistRes, archetypeTierlistRes, psychubeTierlistRes, maneBulletinRes, psychubesDataRes, psychubeKeyMapRes, codeRewardsRes, eventShopRes, levelCostsRes, farmStagesRes, bannersRes, gachaRes] = await Promise.all([
+    const [rarityRes, arcanistRes, futureRes, excludeRes, afflatusRes, resoShapeRes, shapePatternRes, i18nRes, nameMapRes, psychubeRes, collabRes, nameTransferRes, teamArchRes, guideBuildsRes, guideRotationsRes, guideSkillsRes, guideProgRes, creditsRes, itemsRes, matsReqRes, itemFormulasRes, charProfilesRes, patternCostsRes, charSkillsRes, charEuphoriasRes, skillGlossaryRes, tierlistRes, archetypeTierlistRes, psychubeTierlistRes, maneBulletinRes, farmShopRes, psychubesDataRes, psychubeKeyMapRes, codeRewardsRes, eventShopRes, levelCostsRes, farmStagesRes, bannersRes, gachaRes] = await Promise.all([
       fetch("data/characters_by_rarity.json"),
       fetch("data/ArcanistMap.json"),
       fetch("data/future_sight.json").catch(() => null),
@@ -1434,6 +1434,7 @@ async function initApp() {
       fetch("content/archetype_tierlist.json").catch(() => null),
       fetch("content/psychube_tierlist.json").catch(() => null),
       fetch("content/mane_bulletin.json").catch(() => null),
+      fetch("content/farm_shop.json").catch(() => null),
       fetch("data/psychubes_data.json").catch(() => null),
       fetch("data/psychube_key_map.json").catch(() => null),
       fetch("data/code_reward_index.json").catch(() => null),
@@ -1608,6 +1609,7 @@ async function initApp() {
       archetypeTierlistData: await readJson(archetypeTierlistRes),
       psychubeTierlistData: await readJson(psychubeTierlistRes),
       maneBulletinData: await readJson(maneBulletinRes),
+      farmShopData: await readJson(farmShopRes),
       psychubesDetail: await readJson(psychubesDataRes),
       codeRewards: await readJson(codeRewardsRes),
     });
@@ -6982,8 +6984,9 @@ let tierlistData = { tiers: [] };
 let archetypeTierlistData = { modes: [] };
 let psychubeTierlistData = { tiers: [] };
 let maneBulletinData = { patches: [] };
+let farmShopData = null;
 let psychubesDetailedData = {};
-let infoBookActiveTab = "characters"; // "characters" | "psychubes" | "items" | "glossary" | "tierlist" | "codes"
+let infoBookActiveTab = "characters"; // "characters" | "psychubes" | "items" | "glossary" | "tierlist" | "farmshop" | "codes"
 let selectedItemId = null;
 let selectedPsychubeKey = null;
 let selectedGlossaryKey = null;
@@ -6992,7 +6995,7 @@ let psychubeDetailAmp = 1;
 let itemSearchQuery = "";
 let itemCategoryFilter = "all";
 
-function buildInfoBookData({ items, formulas, matsRequired, profiles, patternCosts, skillsData, euphoriasData, glossaryData, tierlistData: tlData, archetypeTierlistData: archData, psychubeTierlistData: ptData, maneBulletinData: mbData, psychubesDetail, codeRewards }) {
+function buildInfoBookData({ items, formulas, matsRequired, profiles, patternCosts, skillsData, euphoriasData, glossaryData, tierlistData: tlData, archetypeTierlistData: archData, psychubeTierlistData: ptData, maneBulletinData: mbData, farmShopData: fsData, psychubesDetail, codeRewards }) {
   if (Array.isArray(items)) itemsData = items;
   if (codeRewards && typeof codeRewards === "object") codeRewardIndex = codeRewards;
   if (formulas && typeof formulas === "object") itemFormulasData = formulas;
@@ -7009,6 +7012,7 @@ function buildInfoBookData({ items, formulas, matsRequired, profiles, patternCos
   if (archData && Array.isArray(archData.modes)) archetypeTierlistData = archData;
   if (ptData && Array.isArray(ptData.tiers)) psychubeTierlistData = ptData;
   if (mbData && Array.isArray(mbData.patches)) maneBulletinData = mbData;
+  if (fsData && typeof fsData === "object") farmShopData = fsData;
   if (psychubesDetail && typeof psychubesDetail === "object") psychubesDetailedData = psychubesDetail;
   loadInfoBookState();
 }
@@ -9222,7 +9226,7 @@ function renderBuilds() {
   const searchInput = document.getElementById("builds-search");
   const buildsBody = document.querySelector("#builds-modal .builds-body");
   if (buildsBody) {
-    buildsBody.classList.toggle("is-tierlist-mode", infoBookActiveTab === "tierlist");
+    buildsBody.classList.toggle("is-tierlist-mode", infoBookActiveTab === "tierlist" || infoBookActiveTab === "farmshop");
   }
   document.querySelectorAll("#builds-modal .builds-mode-btn[data-mode]").forEach((btn) => {
     btn.classList.toggle("is-active", btn.dataset.mode === infoBookActiveTab);
@@ -9230,6 +9234,11 @@ function renderBuilds() {
 
   if (infoBookActiveTab === "tierlist") {
     renderTierlistView();
+    return;
+  }
+
+  if (infoBookActiveTab === "farmshop") {
+    renderFarmShopView();
     return;
   }
 
@@ -9981,6 +9990,8 @@ function ensurePromoCodes() {
 const INFOBOOK_STATE_KEY = "r1999_infobook_state_v1";
 let tierlistSearchQuery = "";
 let tierlistSubTab = "mane"; // "mane" | "character" | "psychube" | "archetype"
+let farmShopSubTab = "stages"; // "stages" | "shops"
+let farmShopSearchQuery = "";
 let maneBulletinPatchId = "";
 let archetypeModeId = "manual";
 
@@ -9991,6 +10002,7 @@ function saveInfoBookState() {
       JSON.stringify({
         tab: infoBookActiveTab,
         tierlistSubTab,
+        farmShopSubTab,
         manePatchId: maneBulletinPatchId,
         archetypeModeId,
       }),
@@ -10004,11 +10016,14 @@ function loadInfoBookState() {
     if (!raw) return;
     const saved = JSON.parse(raw);
     if (saved && typeof saved === "object") {
-      if (["characters", "psychubes", "tierlist", "codes"].includes(saved.tab)) {
+      if (["characters", "psychubes", "tierlist", "farmshop", "codes"].includes(saved.tab)) {
         infoBookActiveTab = saved.tab;
       }
       if (["character", "archetype", "psychube", "mane"].includes(saved.tierlistSubTab)) {
         tierlistSubTab = saved.tierlistSubTab;
+      }
+      if (["stages", "shops"].includes(saved.farmShopSubTab)) {
+        farmShopSubTab = saved.farmShopSubTab;
       }
       if (typeof saved.manePatchId === "string" && saved.manePatchId) {
         maneBulletinPatchId = saved.manePatchId;
@@ -10699,6 +10714,268 @@ function renderTierlistView() {
   }
 
   renderTierlistActiveSubTab();
+}
+
+function pickFarmShopText(obj) {
+  if (!obj) return "";
+  if (typeof obj === "string") return obj;
+  return obj[currentLang] || obj.en || obj.cn || "";
+}
+
+function farmShopItemById(id) {
+  return itemsData.find((it) => Number(it.id) === Number(id)) || null;
+}
+
+function renderFarmShopItemChip(id) {
+  const item = farmShopItemById(id);
+  if (!item) return `<span class="farmshop-item-chip-fallback">#${escapeHtml(String(id))}</span>`;
+  const name = plannerItemName(item);
+  return `
+    <span class="farmshop-item-icon" title="${escapeHtml(name)}">
+      ${item.border ? `<img class="farmshop-item-border" src="${escapeHtml(item.border)}" alt="" loading="lazy" />` : ""}
+      <img class="farmshop-item-img" src="${escapeHtml(item.icon || "")}" alt="${escapeHtml(name)}" loading="lazy" />
+    </span>`;
+}
+
+function renderFarmShopStagesBody(q) {
+  const stagesCfg = farmShopData?.stages;
+  if (!stagesCfg) return "";
+
+  const actionLabel = (action) => {
+    if (action === "farm") return { text: t("farmShop.actionFarm") || "Farm Only", cls: "is-farm" };
+    if (action === "craft") return { text: t("farmShop.actionCraft") || "Craft First", cls: "is-craft" };
+    if (action === "both") return { text: t("farmShop.actionBoth") || "Farm / Craft", cls: "is-both" };
+    return null;
+  };
+
+  const renderGroup = (titleKey, fallbackTitle, color, rows) => {
+    const filtered = (rows || []).filter((row) => {
+      if (!q) return true;
+      const item = farmShopItemById(row.itemId);
+      const itemNames = item ? `${item.name || ""} ${item.nameZh || ""}`.toLowerCase() : "";
+      const stageText = (row.stages || []).map((s) => `${s.code} ${pickFarmShopText(s.label)}`).join(" ").toLowerCase();
+      const noteText = pickFarmShopText(row.note).toLowerCase();
+      return itemNames.includes(q) || stageText.includes(q) || noteText.includes(q);
+    });
+    if (!filtered.length) return "";
+
+    const cardsHtml = filtered.map((row) => {
+      const item = farmShopItemById(row.itemId);
+      const itemName = item ? plannerItemName(item) : `#${row.itemId}`;
+      const act = actionLabel(row.action);
+      const stagesHtml = (row.stages || []).map((st) => `
+        <span class="farmshop-stage-pill${st.optimal ? " is-optimal" : ""}">
+          ${escapeHtml(pickFarmShopText(st.label) || st.code)}
+          ${st.optimal ? `<em>${escapeHtml(t("farmShop.optimal") || "Best")}</em>` : ""}
+        </span>`).join("");
+      const noteHtml = row.note ? `<div class="farmshop-row-note">${escapeHtml(pickFarmShopText(row.note))}</div>` : "";
+      return `
+        <div class="farmshop-mat-card">
+          <div class="farmshop-mat-head">
+            ${renderFarmShopItemChip(row.itemId)}
+            <div class="farmshop-mat-info">
+              <div class="farmshop-mat-name">${escapeHtml(itemName)}</div>
+              ${act ? `<span class="farmshop-action-badge ${act.cls}">${escapeHtml(act.text)}</span>` : ""}
+            </div>
+          </div>
+          <div class="farmshop-mat-stages">
+            ${stagesHtml}
+            ${noteHtml}
+          </div>
+        </div>`;
+    }).join("");
+
+    return `
+      <section class="tierlist-section farmshop-section" style="--tier-color:${color}">
+        <div class="tierlist-section-head">
+          <span class="tierlist-section-bar"></span>
+          <h3 class="tierlist-section-title">${escapeHtml(t(titleKey) || fallbackTitle)}</h3>
+        </div>
+        <div class="farmshop-mat-grid">${cardsHtml}</div>
+      </section>`;
+  };
+
+  const boxes = Array.isArray(stagesCfg.selectorBoxes) ? stagesCfg.selectorBoxes : [];
+  const boxColors = { blue: "#5386b9", purple: "#9a6bc7", gold: "#d4a64a", orange: "#d07b3c" };
+  const boxesHtml = !q && boxes.length ? `
+    <section class="tierlist-section farmshop-section" style="--tier-color:#d4a64a">
+      <div class="tierlist-section-head">
+        <span class="tierlist-section-bar"></span>
+        <h3 class="tierlist-section-title">${escapeHtml(t("farmShop.selectorTitle") || "Material Selector Boxes")}</h3>
+      </div>
+      <div class="farmshop-box-grid">
+        ${boxes.map((b) => `
+          <div class="farmshop-box-card" style="--box-color:${boxColors[b.rarity] || "#888"}">
+            <div class="farmshop-box-label">${escapeHtml(pickFarmShopText(b.label))}</div>
+            <div class="farmshop-box-body">
+              ${(b.itemIds || []).map((id) => renderFarmShopItemChip(id)).join("")}
+              <span>${escapeHtml(pickFarmShopText(b.note))}</span>
+            </div>
+          </div>`).join("")}
+      </div>
+    </section>` : "";
+
+  const rules = Array.isArray(stagesCfg.rules) ? stagesCfg.rules : [];
+  const rulesHtml = !q && rules.length ? `
+    <section class="tierlist-section farmshop-section" style="--tier-color:#7d8590">
+      <div class="tierlist-section-head">
+        <span class="tierlist-section-bar"></span>
+        <h3 class="tierlist-section-title">${escapeHtml(t("farmShop.rulesTitle") || "Farming & Crafting Rules")}</h3>
+      </div>
+      <ul class="farmshop-rules-list">
+        ${rules.map((r) => `<li>${escapeHtml(pickFarmShopText(r))}</li>`).join("")}
+      </ul>
+    </section>` : "";
+
+  return `
+    ${boxesHtml}
+    ${renderGroup("farmShop.purpleTitle", "Purple Materials (R4)", "#9a6bc7", stagesCfg.purple)}
+    ${renderGroup("farmShop.blueTitle", "Blue Materials (R3)", "#5386b9", stagesCfg.blue)}
+    ${renderGroup("farmShop.greenTitle", "Green Materials (R2)", "#58a572", stagesCfg.green)}
+    ${rulesHtml}
+  `;
+}
+
+function renderFarmShopShopTile(entry) {
+  const item = entry.itemId ? farmShopItemById(entry.itemId) : null;
+  const label = entry.name ? pickFarmShopText(entry.name) : (item ? plannerItemName(item) : "");
+  const iconSrc = entry.icon || item?.icon || "";
+  const borderSrc = !entry.icon && item?.border ? item.border : "";
+  const titleText = label ? `${label} (${entry.score})` : String(entry.score || "");
+  return `
+    <div class="farmshop-score-tile" title="${escapeHtml(titleText)}">
+      <span class="farmshop-item-icon">
+        ${borderSrc ? `<img class="farmshop-item-border" src="${escapeHtml(borderSrc)}" alt="" loading="lazy" />` : ""}
+        <img class="farmshop-item-img" src="${escapeHtml(iconSrc)}" alt="${escapeHtml(label)}" loading="lazy" />
+      </span>
+      <span class="farmshop-tile-score">${escapeHtml(String(entry.score || ""))}</span>
+      ${entry.name ? `<span class="farmshop-tile-sub">${escapeHtml(label)}</span>` : ""}
+    </div>`;
+}
+
+function renderFarmShopShopsBody(q) {
+  const shops = Array.isArray(farmShopData?.shops) ? farmShopData.shops : [];
+  const filtered = shops.filter((shop) => {
+    if (!q) return true;
+    const nameText = `${shop.name?.en || ""} ${shop.name?.cn || ""} ${shop.name?.vi || ""}`.toLowerCase();
+    const groupsText = (shop.groups || [])
+      .map((grp) => {
+        const itemsText = (grp.items || []).map((it) => {
+          const item = it.itemId ? farmShopItemById(it.itemId) : null;
+          return `${it.name ? pickFarmShopText(it.name) : ""} ${item ? `${item.name || ""} ${item.nameZh || ""}` : ""} ${it.score || ""}`;
+        }).join(" ");
+        return `${pickFarmShopText(grp.label)} ${itemsText}`;
+      })
+      .join(" ")
+      .toLowerCase();
+    return nameText.includes(q) || groupsText.includes(q);
+  });
+
+  const noteHtml = `<div class="farmshop-banner-note">${escapeHtml(t("farmShop.shopNote") || "Higher score = better value (compare within the same shop currency).")}</div>`;
+  const cardsHtml = filtered.map((shop) => {
+    const cur = shop.currencyId ? farmShopItemById(shop.currencyId) : null;
+    const curHtml = cur ? `
+      <span class="farmshop-shop-currency" title="${escapeHtml(plannerItemName(cur))}">
+        <img src="${escapeHtml(cur.icon || "")}" alt="${escapeHtml(plannerItemName(cur))}" loading="lazy" />
+        <span>${escapeHtml(plannerItemName(cur))}</span>
+      </span>` : "";
+
+    const groupsHtml = (shop.groups || []).map((grp) => `
+      <div class="farmshop-shop-tier is-${escapeHtml(grp.priority || "good")}">
+        <div class="farmshop-shop-tier-top">
+          <span class="farmshop-priority-pill is-${escapeHtml(grp.priority || "good")}">${escapeHtml(pickFarmShopText(grp.label))}</span>
+        </div>
+        <div class="farmshop-item-score-grid">
+          ${(grp.items || []).map(renderFarmShopShopTile).join("")}
+        </div>
+      </div>`).join("");
+
+    return `
+      <article class="farmshop-shop-card">
+        <header class="farmshop-shop-head">
+          <div class="farmshop-shop-head-left">
+            <h3 class="farmshop-shop-title">${escapeHtml(pickFarmShopText(shop.name))}</h3>
+            ${curHtml}
+          </div>
+          ${shop.badge ? `<span class="farmshop-shop-badge">${escapeHtml(pickFarmShopText(shop.badge))}</span>` : ""}
+        </header>
+        <div class="farmshop-shop-tiers">${groupsHtml}</div>
+      </article>`;
+  }).join("");
+
+  return `${noteHtml}<div class="farmshop-shop-grid">${cardsHtml}</div>`;
+}
+
+function renderFarmShopActiveSubTab() {
+  const root = document.getElementById("farmshop-view-root");
+  const bodyEl = document.getElementById("farmshop-content");
+  if (!root || !bodyEl) return;
+
+  root.querySelectorAll(".farmshop-subtab-btn").forEach((btn) => {
+    btn.classList.toggle("is-active", btn.dataset.subtab === farmShopSubTab);
+  });
+
+  if (!farmShopData) {
+    bodyEl.innerHTML = `<div class="guide-empty">No Farm &amp; Shop data loaded.</div>`;
+    return;
+  }
+
+  const q = String(farmShopSearchQuery || "").trim().toLowerCase();
+  bodyEl.innerHTML = farmShopSubTab === "shops"
+    ? renderFarmShopShopsBody(q)
+    : renderFarmShopStagesBody(q);
+}
+
+function renderFarmShopView() {
+  const detail = document.getElementById("builds-detail");
+  if (!detail) return;
+
+  if (!detail.querySelector("#farmshop-view-root")) {
+    const meta = farmShopData?.meta || {};
+    const metaText = (t("farmShop.meta") || "Ver {v} · Updated {date} · {runs} runs")
+      .replace("{v}", meta.version || "3.1.0")
+      .replace("{date}", meta.updated || "2025-10-23")
+      .replace("{runs}", Number(meta.totalRuns || 0).toLocaleString());
+
+    detail.innerHTML = `
+      <div class="tierlist-view-root farmshop-view-root" id="farmshop-view-root">
+        <div class="tierlist-toolbar farmshop-toolbar">
+          <div class="builds-mode-group tierlist-subtabs" role="tablist">
+            <button type="button" class="btn btn-secondary btn-sm builds-mode-btn farmshop-subtab-btn" data-subtab="stages">${escapeHtml(t("farmShop.subStages") || "Stage Efficiency")}</button>
+            <button type="button" class="btn btn-secondary btn-sm builds-mode-btn farmshop-subtab-btn" data-subtab="shops">${escapeHtml(t("farmShop.subShops") || "Shop Efficiency")}</button>
+          </div>
+          <div class="farmshop-toolbar-right">
+            <span class="farmshop-meta-pill">
+              ${escapeHtml(metaText)}
+              ${meta.sourceUrl ? ` · <a href="${escapeHtml(meta.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("farmShop.source") || "Source Sheet")} ↗</a>` : ""}
+            </span>
+            <input type="text" id="farmshop-search" class="search-input tierlist-search" placeholder="${escapeHtml(t("farmShop.search") || "Search material, stage, or shop")}" value="${escapeHtml(farmShopSearchQuery)}" />
+          </div>
+        </div>
+        <div class="farmshop-content" id="farmshop-content"></div>
+      </div>
+    `;
+
+    detail.querySelectorAll(".farmshop-subtab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const next = btn.dataset.subtab || "stages";
+        if (next === farmShopSubTab) return;
+        farmShopSubTab = next;
+        saveInfoBookState();
+        renderFarmShopActiveSubTab();
+      });
+    });
+
+    const searchInput = document.getElementById("farmshop-search");
+    if (searchInput) {
+      searchInput.addEventListener("input", () => {
+        farmShopSearchQuery = searchInput.value;
+        renderFarmShopActiveSubTab();
+      });
+    }
+  }
+
+  renderFarmShopActiveSubTab();
 }
 
 function renderCodesRail() {
@@ -18291,17 +18568,18 @@ function setupGuideListeners() {
       storageKey: "r1999_builds_rail_height_v1",
     });
 
-    // InfoBook mode switcher (Characters / Psychubes / Items / Glossary / Tierlist / Codes)
+    // InfoBook mode switcher (Characters / Psychubes / Items / Glossary / Tierlist / Farm & Shop / Codes)
     const btnTabChars = document.getElementById("builds-tab-characters");
     const btnTabPsychubes = document.getElementById("builds-tab-psychubes");
     const btnTabItems = document.getElementById("builds-tab-items");
     const btnTabGlossary = document.getElementById("builds-tab-glossary");
     const btnTabTierlist = document.getElementById("builds-tab-tierlist");
+    const btnTabFarmShop = document.getElementById("builds-tab-farmshop");
     const btnTabCodes = document.getElementById("builds-tab-codes");
     const buildsSearchInput = document.getElementById("builds-search");
 
     const updateModeTabsUI = () => {
-      [btnTabChars, btnTabPsychubes, btnTabItems, btnTabGlossary, btnTabTierlist, btnTabCodes].forEach((b) => {
+      [btnTabChars, btnTabPsychubes, btnTabItems, btnTabGlossary, btnTabTierlist, btnTabFarmShop, btnTabCodes].forEach((b) => {
         if (b) b.classList.remove("is-active");
       });
       if (infoBookActiveTab === "characters" && btnTabChars) btnTabChars.classList.add("is-active");
@@ -18309,6 +18587,7 @@ function setupGuideListeners() {
       if (infoBookActiveTab === "items" && btnTabItems) btnTabItems.classList.add("is-active");
       if (infoBookActiveTab === "glossary" && btnTabGlossary) btnTabGlossary.classList.add("is-active");
       if (infoBookActiveTab === "tierlist" && btnTabTierlist) btnTabTierlist.classList.add("is-active");
+      if (infoBookActiveTab === "farmshop" && btnTabFarmShop) btnTabFarmShop.classList.add("is-active");
       if (infoBookActiveTab === "codes" && btnTabCodes) btnTabCodes.classList.add("is-active");
     };
 
@@ -18322,7 +18601,7 @@ function setupGuideListeners() {
       if (buildsSearchInput) buildsSearchInput.value = "";
       updateModeTabsUI();
       renderBuilds();
-      if (mode === "tierlist") {
+      if (mode === "tierlist" || mode === "farmshop") {
         setBuildsView("detail");
       } else {
         setBuildsView("list");
@@ -18334,6 +18613,7 @@ function setupGuideListeners() {
     if (btnTabItems) btnTabItems.addEventListener("click", () => selectMode("items"));
     if (btnTabGlossary) btnTabGlossary.addEventListener("click", () => selectMode("glossary"));
     if (btnTabTierlist) btnTabTierlist.addEventListener("click", () => selectMode("tierlist"));
+    if (btnTabFarmShop) btnTabFarmShop.addEventListener("click", () => selectMode("farmshop"));
     if (btnTabCodes) btnTabCodes.addEventListener("click", () => selectMode("codes"));
 
     document.querySelectorAll("#builds-rarity-group .filter-btn").forEach((btn) => {
