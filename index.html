@@ -154,6 +154,20 @@
           </div>
         </div>
 
+        <!-- Background Music Mute/Unmute Toggle -->
+        <button type="button" class="btn btn-secondary bgm-toggle-btn" id="btn-bgm-toggle" title="Mute Music" aria-label="Toggle Background Music" aria-pressed="false">
+          <svg class="bgm-icon bgm-icon-on" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg class="bgm-icon bgm-icon-off" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+
         <!-- Menu: a small dropdown for the nav links on narrow screens -->
         <div class="navbar-menu-wrap" id="navbar-menu-wrap">
           <button type="button" class="navbar-hamburger" id="btn-tools-toggle" title="Menu" data-i18n-title="toolbar.menu" aria-label="Menu" aria-haspopup="true" aria-expanded="false">
@@ -251,6 +265,7 @@
     <button type="button" class="footer-credits-btn" id="btn-credits" aria-label="Credits">
       <img src="images/random_icon/Credits.png" alt="Credits" />
     </button>
+    <p data-i18n-html="footer.contact">Contact <a href="mailto:shyniettedubois@gmail.com">shyniettedubois@gmail.com</a> if you would like any of your content removed.</p>
     <p data-i18n="footer.disclaimer">Sotheby's Mansion is not affiliated with BluePoch. All images and data belong to their respective owners.</p>
     <p data-i18n-html="footer.iconArtist">Icon Artist: <strong>ena.</strong></p>
     <p data-i18n-html="footer.credits">Developed by <strong>sh</strong>, assisted by <strong>91</strong>.</p>
@@ -1437,6 +1452,9 @@
               </span>
             </div>
             <div class="planner-toolbar-tail">
+              <a class="btn btn-secondary planner-add-btn kornblume-visit-link" href="https://docs.google.com/spreadsheets/d/e/2PACX-1vSZ_xS_5dfuvV7-yfitOqCw7e8VVkqtfWCAkcFpXLYTvx7XXR7lg2e1wjTLBZJJAleeEKm-f1Y7gNI_/pubhtml" target="_blank" rel="noopener noreferrer" title="Banner Dates Source" data-i18n-title="planner.calcBannerSource">
+                <span data-i18n="planner.calcBannerSource">Banner Dates Source ↗</span>
+              </a>
               <button type="button" class="btn btn-secondary planner-add-btn calc-settings-btn" id="calc-settings-btn" title="Settings" data-i18n-title="planner.calcSettings" aria-label="Settings" data-i18n-aria-label="planner.calcSettings" aria-expanded="false">
                 <svg class="calc-settings-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <circle cx="12" cy="12" r="3"></circle>
@@ -1524,6 +1542,9 @@
               </button>
             </div>
             <div class="planner-toolbar-tail">
+              <a class="btn btn-secondary planner-add-btn kornblume-visit-link" href="https://windbow27.github.io/kornblume/planner" target="_blank" rel="noopener noreferrer">
+                <span>Visit Kornblume ↗</span>
+              </a>
               <button type="button" class="btn btn-secondary planner-add-btn" id="planner-char-add" data-i18n-title="planner.addCharacter" aria-label="Add character" data-i18n-aria-label="planner.addCharacter">
                 <span class="planner-add-plus" aria-hidden="true">+</span>
                 <span data-i18n="planner.addCharacter">Add character</span>
@@ -1882,6 +1903,10 @@
           <input type="file" id="tracker-ocr-input" accept="image/*" multiple style="display: none;" />
           <input type="file" id="tracker-native-import-input" accept=".json,application/json" style="display: none;" />
           <input type="file" id="tracker-korn-import-input" accept=".json,application/json" style="display: none;" />
+
+          <a class="btn btn-secondary btn-sm kornblume-visit-link" href="https://windbow27.github.io/kornblume/tracker" target="_blank" rel="noopener noreferrer">
+            <span>Visit Kornblume ↗</span>
+          </a>
 
           <button type="button" class="btn btn-secondary btn-sm tracker-btn-accent" id="tracker-upload-btn">
             <span data-i18n="tracker.uploadScreens">Upload Screenshots</span>
@@ -2509,6 +2534,8 @@
       <img src="images/web_icon.png" alt="Web Icon Preview" class="web-icon-lightbox-img" />
     </div>
   </div>
+
+  <div id="bgm-yt-host" class="bgm-yt-host" aria-hidden="true"></div>
 
   <script src="app.js"></script>
   <script src="rotation-export.js"></script>

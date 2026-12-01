@@ -18,6 +18,10 @@
           "notes": [
             "Add shares damage · Boss gains damage reduction on 3-turn cycle",
             "Damage bonus to mass attacks, small penalty to attack stat · Gains additional damage reduction when hit by mental damage"
+          ],
+          "notesVi": [
+            "Quái phụ chia sẻ sát thương · Boss tăng giảm sát thương theo chu kỳ 3 hiệp",
+            "Tăng sát thương đòn đánh diện rộng, giảm nhẹ chỉ số ATK · Tăng thêm giảm sát thương khi trúng sát thương Mental"
           ]
         },
         {
@@ -28,6 +32,10 @@
           "notes": [
             "Add gives free penetration when hit by mass attack · Add gives boss additional burn stacks when dead",
             "Penalty to Ultimate might · Bonus Incantation might after casting ultimate · When hit by active attack, reduce Incantation might"
+          ],
+          "notesVi": [
+            "Quái phụ cho xuyên giáp miễn phí khi trúng đòn đánh diện rộng · Quái phụ chết sẽ cộng thêm tầng Burn cho boss",
+            "Giảm Ultimate Might · Tăng Incantation Might sau khi tung Ultimate · Khi trúng đòn chủ động, giảm Incantation Might"
           ]
         },
         {
@@ -38,6 +46,10 @@
           "notes": [
             "Additional damage reduction when attacked by shielded characters · Boss gives free shields when casting its ultimate",
             "Penalty if you leave adds up · Penalty to extra actions after 5M · Penalty to moxie"
+          ],
+          "notesVi": [
+            "Tăng thêm giảm sát thương khi bị nhân vật có khiên tấn công · Boss tạo khiên miễn phí khi tung Ultimate",
+            "Bị phạt nếu để quái phụ sống · Giảm hiệu quả Extra Action sau mốc 5M · Bị phạt Moxie"
           ]
         }
       ],
@@ -1014,6 +1026,16 @@
         "Điểm số được ghi nhận là điểm cao nhất mà đội hình đó đạt được trong thời gian diễn ra mùa.",
         "* Có nhiều lỗi liên quan đến cơ chế chuyển Poison giữa Ezio và Ramona.",
         "* Phải đạt trên 16M điểm ở cả 3 boss mới được vào bảng xếp hạng này (Hạng 1–15)."
+      ],
+      "sources": [
+        {
+          "label": "Bilibili",
+          "url": "https://www.bilibili.com/video/BV1xa1jzsEx2/"
+        },
+        {
+          "label": "u/arctia (Reddit)",
+          "url": "https://www.reddit.com/r/Reverse1999/s/MxXG8aPwDb"
+        }
       ]
     },
     {
@@ -1033,6 +1055,10 @@
           "notes": [
             "Reduce incantation might and ultimate might · Stat bonus to Star/Beast",
             "Spawn adds and gains 3 stacks of damage share every round"
+          ],
+          "notesVi": [
+            "Giảm Incantation Might và Ultimate Might · Tăng chỉ số cho hệ Star/Beast",
+            "Triệu hồi quái phụ và nhận 3 tầng chia sẻ sát thương mỗi hiệp"
           ]
         },
         {
@@ -1043,6 +1069,10 @@
           "notes": [
             "Small bonus to healers, or penalty to shielders",
             "Stat bonus to Star/Mineral · Giant penalty to Extra Actions"
+          ],
+          "notesVi": [
+            "Tăng nhẹ cho nhân vật hồi máu, hoặc phạt nhân vật tạo khiên",
+            "Tăng chỉ số cho hệ Star/Mineral · Giảm cực mạnh Extra Action"
           ]
         },
         {
@@ -1053,6 +1083,10 @@
           "notes": [
             "Small bonus to Incantation might · Penalty to ultimate might · Adds do not 'die'",
             "Penalty to teams that can't deal with random [Disarm]"
+          ],
+          "notesVi": [
+            "Tăng nhẹ Incantation Might · Giảm Ultimate Might · Quái phụ không thể bị tiêu diệt",
+            "Bất lợi cho đội hình không xử lý được [Disarm] ngẫu nhiên"
           ]
         }
       ],
@@ -2327,6 +2361,16 @@
         "Mặc định mọi nhân vật đều ở P0 R15, trang bị Psychube tối đa Amplify (A5).",
         "Điểm số được ghi nhận là điểm cao nhất mà đội hình đó đạt được trong thời gian diễn ra mùa.",
         "* Có nhiều lỗi liên quan đến cơ chế chuyển Poison giữa Ezio và Ramona."
+      ],
+      "sources": [
+        {
+          "label": "Bilibili",
+          "url": "https://www.bilibili.com/video/BV13SH56QE7B/"
+        },
+        {
+          "label": "u/arctia (Reddit)",
+          "url": "https://www.reddit.com/r/Reverse1999/s/p2ZgaZpzWb"
+        }
       ]
     },
     {
@@ -2346,6 +2390,10 @@
           "notes": [
             "Everyone on the field, including the boss, can cleanse their own debuffs by casting ultimate",
             "Stat bonus to Star/Mineral/Beast/Plant · Penalty to regular incantations"
+          ],
+          "notesVi": [
+            "Mọi đơn vị trên sân (kể cả boss) đều có thể tự giải hiệu ứng bất lợi khi tung Ultimate",
+            "Tăng chỉ số cho hệ Star/Mineral/Beast/Plant · Giảm sức mạnh thẻ thường"
           ]
         },
         {
@@ -2356,6 +2404,10 @@
           "notes": [
             "Small bonus to healers, or penalty to shielders",
             "Stat bonus to Star/Mineral · Giant penalty to Extra Actions"
+          ],
+          "notesVi": [
+            "Tăng nhẹ cho nhân vật hồi máu, hoặc phạt nhân vật tạo khiên",
+            "Tăng chỉ số cho hệ Star/Mineral · Giảm cực mạnh Extra Action"
           ]
         },
         {
@@ -2366,6 +2418,10 @@
           "notes": [
             "Almost every team can hit afflatus advantage thanks to Rhiannon",
             "Stat bonus to Mineral/Spirit"
+          ],
+          "notesVi": [
+            "Hầu hết mọi đội hình đều có thể khắc hệ nhờ Rhiannon",
+            "Tăng chỉ số cho hệ Mineral/Spirit"
           ]
         }
       ],
@@ -3275,6 +3331,16 @@
         "Carry gây sát thương chính phải chiếm trên 50% tổng sát thương của cả đội.",
         "Đội hình 2 Carry phải chiếm trên 80% tổng sát thương.",
         "Mọi nhân vật đều ở P0. Rất khuyến khích nâng R15 không chỉ cho Carry gây sát thương mà còn để sống sót trước các đòn đánh lớn từ boss Mane."
+      ],
+      "sources": [
+        {
+          "label": "Bilibili",
+          "url": "https://www.bilibili.com/video/BV1J3bP6pEZ7"
+        },
+        {
+          "label": "u/arctia (Reddit)",
+          "url": "https://www.reddit.com/r/Reverse1999/s/wah2r5r9pj"
+        }
       ]
     },
     {
@@ -3294,6 +3360,10 @@
           "notes": [
             "Stat bonus to Star/Mineral · +50% damage to physical",
             "-50% damage to mental"
+          ],
+          "notesVi": [
+            "Tăng chỉ số cho hệ Star/Mineral · +50% sát thương Reality",
+            "-50% sát thương Mental"
           ]
         },
         {
@@ -3303,6 +3373,10 @@
           "favored": "Intelligence, Beast",
           "notes": [
             "Stat bonus to Intelligence/Beast · +20% to Incantation Might",
+            "-40% Ultimate Might"
+          ],
+          "notesVi": [
+            "Tăng chỉ số cho hệ Intelligence/Beast · +20% Incantation Might",
             "-40% Ultimate Might"
           ]
         },
@@ -3314,6 +3388,10 @@
           "notes": [
             "Stat bonus to Plant/Star",
             "Reduced damage to non-advantage attacks"
+          ],
+          "notesVi": [
+            "Tăng chỉ số cho hệ Plant/Star",
+            "Giảm sát thương đối với các đòn đánh không khắc hệ"
           ]
         }
       ],
@@ -4051,6 +4129,16 @@
         "Carry gây sát thương chính phải chiếm trên 50% tổng sát thương của cả đội.",
         "Đội hình 2 Carry phải chiếm trên 80% tổng sát thương.",
         "Mọi nhân vật đều ở P0. Rất khuyến khích nâng R15 không chỉ cho Carry gây sát thương mà còn để sống sót trước các đòn đánh lớn từ boss Mane."
+      ],
+      "sources": [
+        {
+          "label": "Bilibili",
+          "url": "https://www.bilibili.com/video/BV1Fmuy6HEWt"
+        },
+        {
+          "label": "u/arctia (Reddit)",
+          "url": "https://www.reddit.com/r/Reverse1999/s/tLu8W9wtV4"
+        }
       ]
     },
     {
@@ -4070,6 +4158,10 @@
           "notes": [
             "Afflatus advantage: Star · Small bonus to healers, or penalty to shielders",
             "Small stat bonus to Star/Mineral · GIGANTIC penalty to Extra Actions"
+          ],
+          "notesVi": [
+            "Khắc hệ: Star · Tăng nhẹ cho hồi máu, hoặc phạt tạo khiên",
+            "Tăng nhẹ chỉ số cho Star/Mineral · Giảm CỰC MẠNH Extra Action"
           ]
         },
         {
@@ -4080,6 +4172,10 @@
           "notes": [
             "Almost every team can hit afflatus advantage thanks to Rhiannon",
             "Small stat bonus to Mineral/Spirit"
+          ],
+          "notesVi": [
+            "Hầu hết mọi đội hình đều có thể khắc hệ nhờ Rhiannon",
+            "Tăng nhẹ chỉ số cho hệ Mineral/Spirit"
           ]
         },
         {
@@ -4090,6 +4186,10 @@
           "notes": [
             "Can switch to Intelligence-advantage after every couple adds",
             "Small stat bonus to Beast/Spirit/Intelligence · Penalty to channelers"
+          ],
+          "notesVi": [
+            "Có thể chuyển sang khắc hệ Intelligence sau mỗi vài quái phụ",
+            "Tăng nhẹ chỉ số cho Beast/Spirit/Intelligence · Bất lợi cho nhân vật Channel"
           ]
         }
       ],
@@ -4962,6 +5062,16 @@
         "Carry gây sát thương chính phải chiếm trên 50% tổng sát thương của cả đội.",
         "Đội hình 2 Carry phải chiếm trên 80% tổng sát thương.",
         "Mọi nhân vật đều ở P0. Rất khuyến khích nâng R15 không chỉ cho Carry gây sát thương mà còn để sống sót trước các đòn đánh lớn từ boss Mane."
+      ],
+      "sources": [
+        {
+          "label": "Bilibili",
+          "url": "https://www.bilibili.com/video/BV1EaTy6yEx3"
+        },
+        {
+          "label": "u/arctia (Reddit)",
+          "url": "https://www.reddit.com/r/Reverse1999/s/rpbzcGEe4Z"
+        }
       ]
     },
     {
@@ -4981,6 +5091,10 @@
           "notes": [
             "Almost every team can hit afflatus advantage thanks to Rhiannon",
             "Small bonus to Mineral, Spirit"
+          ],
+          "notesVi": [
+            "Hầu hết mọi đội hình đều có thể khắc hệ nhờ Rhiannon",
+            "Tăng nhẹ cho hệ Mineral, Spirit"
           ]
         },
         {
@@ -4991,6 +5105,10 @@
           "notes": [
             "Afflatus favored: Intelligence, Spirit",
             "Bonus ultimate might for having an array"
+          ],
+          "notesVi": [
+            "Ưu tiên hệ: Intelligence, Spirit",
+            "Tăng Ultimate Might khi đội hình có Array"
           ]
         },
         {
@@ -5002,6 +5120,11 @@
             "Afflatus favored: Beast",
             "Significant penalty to non-FuA damage",
             "Significant penalty to reality damage"
+          ],
+          "notesVi": [
+            "Ưu tiên hệ: Beast",
+            "Giảm đáng kể sát thương không phải Truy kích (FuA)",
+            "Giảm đáng kể sát thương Reality"
           ]
         }
       ],
@@ -5878,6 +6001,16 @@
         "Carry gây sát thương chính phải chiếm trên 50% tổng sát thương của cả đội.",
         "Đội hình 2 Carry phải chiếm trên 80% tổng sát thương.",
         "Mọi nhân vật đều ở P0. Rất khuyến khích nâng R15 không chỉ cho Carry gây sát thương mà còn để sống sót trước các đòn đánh lớn từ boss Mane."
+      ],
+      "sources": [
+        {
+          "label": "Bilibili",
+          "url": "https://www.bilibili.com/video/BV1x1Gx6DEic"
+        },
+        {
+          "label": "u/arctia (Reddit)",
+          "url": "https://www.reddit.com/r/Reverse1999/s/U9UCACnSmh"
+        }
       ]
     },
     {
@@ -5897,6 +6030,10 @@
           "notes": [
             "Afflatus favored: Intelligence, Beast",
             "No significant penalty for other afflatus"
+          ],
+          "notesVi": [
+            "Ưu tiên hệ: Intelligence, Beast",
+            "Không phạt đáng kể đối với các hệ khác"
           ]
         },
         {
@@ -5907,6 +6044,10 @@
           "notes": [
             "Afflatus favored: Beast, but can switch to Intelligence-favored every 4 adds",
             "Non-advantage afflatus suffers lower crit damage"
+          ],
+          "notesVi": [
+            "Ưu tiên hệ: Beast, nhưng có thể chuyển sang ưu tiên Intelligence sau mỗi 4 quái phụ",
+            "Hệ không khắc chế sẽ bị giảm Crit DMG"
           ]
         },
         {
@@ -5917,6 +6058,10 @@
           "notes": [
             "Afflatus favored: Beast",
             "Non-advantage afflatus suffers lower crit damage"
+          ],
+          "notesVi": [
+            "Ưu tiên hệ: Beast",
+            "Hệ không khắc chế sẽ bị giảm Crit DMG"
           ]
         }
       ],
@@ -6424,6 +6569,16 @@
         "Carry gây sát thương chính phải chiếm trên 50% tổng sát thương của cả đội.",
         "Đội hình 2 Carry phải chiếm trên 80% tổng sát thương.",
         "Mọi nhân vật đều ở P0. Rất khuyến khích nâng R15 không chỉ cho Carry gây sát thương mà còn để sống sót trước các đòn đánh lớn từ boss Mane."
+      ],
+      "sources": [
+        {
+          "label": "Bilibili",
+          "url": "https://www.bilibili.com/video/BV1b1XhBqEt8/"
+        },
+        {
+          "label": "u/arctia (Reddit)",
+          "url": "https://www.reddit.com/r/Reverse1999/s/ecZyqorzFg"
+        }
       ]
     },
     {
@@ -6440,21 +6595,24 @@
           "name": "Caterpillar of Destruction",
           "icon": "images/bossrush/v3a4_bossrush_boss1_01.png",
           "favored": "Mineral, Star",
-          "notes": []
+          "notes": [],
+          "notesVi": []
         },
         {
           "id": "boss2",
           "name": "Insatiable Bloodsucker",
           "icon": "images/bossrush/v3a3_bossrush_boss1_01.png",
           "favored": "Beast, Spirit",
-          "notes": []
+          "notes": [],
+          "notesVi": []
         },
         {
           "id": "boss3",
           "name": "Distortion of Faith",
           "icon": "images/bossrush/v3a2_bossrush_boss3_01.png",
           "favored": "Intelligence, Spirit",
-          "notes": []
+          "notes": [],
+          "notesVi": []
         }
       ],
       "entries": [
@@ -7134,6 +7292,16 @@
         "Carry gây sát thương chính phải chiếm trên 50% tổng sát thương của cả đội.",
         "Đội hình 2 Carry phải chiếm trên 80% tổng sát thương.",
         "Mọi nhân vật đều ở P0. Rất khuyến khích nâng R15 không chỉ cho Carry gây sát thương mà còn để sống sót trước các đòn đánh lớn từ boss Mane."
+      ],
+      "sources": [
+        {
+          "label": "Bilibili",
+          "url": "https://www.bilibili.com/video/BV1KxZ4BYEUd/"
+        },
+        {
+          "label": "u/arctia (Reddit)",
+          "url": "https://www.reddit.com/r/Reverse1999/s/BW7hmPvKuK"
+        }
       ]
     }
   ]

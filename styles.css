@@ -4712,7 +4712,7 @@ body::before {
 
 .app-footer a {
   color: inherit;
-  text-decoration: underline;
+  text-decoration: none;
   transition: color 0.15s ease;
 }
 
@@ -13321,6 +13321,63 @@ body.sim-mode {
   pointer-events: none;
 }
 
+/* Background Music Mute/Unmute Toggle */
+.bgm-toggle-btn {
+  width: 31px;
+  min-width: 31px;
+  height: 31px;
+  padding: 0;
+  background: rgba(0, 0, 0, 0.03);
+  border: 1px solid #B5B5B3;
+  border-radius: 4px;
+  color: #ECE5D9;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  box-sizing: border-box;
+}
+
+.bgm-toggle-btn:hover {
+  background: rgba(181, 181, 179, 0.12);
+  border-color: #B5B5B3;
+  color: #FFFFFF;
+}
+
+.bgm-toggle-btn .bgm-icon-off {
+  display: none;
+}
+
+.bgm-toggle-btn.is-muted {
+  color: #8A8985;
+  border-color: rgba(181, 181, 179, 0.45);
+}
+
+.bgm-toggle-btn.is-muted:hover {
+  color: #ECE5D9;
+  border-color: #B5B5B3;
+}
+
+.bgm-toggle-btn.is-muted .bgm-icon-on {
+  display: none;
+}
+
+.bgm-toggle-btn.is-muted .bgm-icon-off {
+  display: block;
+}
+
+.bgm-yt-host {
+  position: fixed;
+  left: -9999px;
+  top: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
 .cn-dropdown-menu {
   position: absolute;
   top: calc(100% + 8px);
@@ -19784,6 +19841,48 @@ span.planner-char-tile-img {
   color: #ECE5D9;
 }
 
+.mane-patch-sources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.mane-sources-label {
+  font-family: var(--primary-font);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #a8a299;
+}
+
+.mane-source-link {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 10px;
+  background: rgba(0, 0, 0, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 3px;
+  color: #ECE5D9;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.mane-source-link:hover {
+  border-color: rgba(224, 149, 50, 0.75);
+  background: rgba(0, 0, 0, 0.55);
+  color: #ffd38a;
+}
+
+.kornblume-visit-link {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
 .mane-support-summary {
   display: flex;
   flex-wrap: wrap;
@@ -20053,6 +20152,13 @@ span.planner-char-tile-img {
   align-items: center;
 }
 
+.arch-mode-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
 .arch-source-note {
   font-size: 0.76rem;
   color: #a8a299;
@@ -20158,6 +20264,11 @@ span.planner-char-tile-img {
 }
 
 .psychube-tierlist-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
   margin-bottom: 2px;
 }
 

@@ -1,5 +1,12 @@
 {
   "credit": "@绝不是dd",
+  "sourceLabel": "绝不是dd",
+  "sourceUrl": "https://www.bilibili.com/video/BV1yBykzpETZ/?share_source=copy_web&vd_source=2680ff607e187e5122895458003efd3b",
+  "title": {
+    "en": "Patch 4.1 Character Tierlist (T0-T4)",
+    "cn": "4.1版本 角色强度榜 (T0-T4)",
+    "vi": "Tierlist Nhân Vật Bản 4.1 (T0-T4)"
+  },
   "legend": [
     {
       "id": "T0",

@@ -10113,6 +10113,15 @@ function wireTierlistCardClicks(container) {
   });
 }
 
+function renderTierlistSourceHtml(sourceUrl, sourceLabel) {
+  if (!sourceUrl) return "";
+  const prefix = currentLang === "vi" ? "Nguồn:" : currentLang === "cn" ? "来源:" : "Source:";
+  return `<div class="mane-patch-sources">
+    <span class="mane-sources-label">${escapeHtml(prefix)}</span>
+    <a class="mane-source-link" href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(sourceLabel || "Source")} ↗</a>
+  </div>`;
+}
+
 function renderTierlistTable() {
   const container = document.getElementById("tierlist-table");
   if (!container) return;
@@ -10120,15 +10129,23 @@ function renderTierlistTable() {
   const tiers = Array.isArray(tierlistData?.tiers) ? tierlistData.tiers : [];
   const q = tierlistSearchQuery.trim().toLowerCase();
 
+  const titleText = pickArchetypeText(tierlistData?.title) || "Patch 4.1 Character Tierlist (T0-T4)";
+  const charSourceHtml = renderTierlistSourceHtml(
+    tierlistData?.sourceUrl,
+    tierlistData?.sourceLabel || "绝不是dd",
+  );
+  const sourceBarHtml =
+    titleText || charSourceHtml
+      ? `<div class="psychube-tierlist-head"><span class="arch-source-note">${escapeHtml(titleText)}</span>${charSourceHtml}</div>`
+      : "";
+
   const legend = Array.isArray(tierlistData?.legend) ? tierlistData.legend : [];
   const legendTitle = currentLang === "cn" ? "梯度说明" : currentLang === "vi" ? "Giải thích phân hạng" : "Tier Definitions";
-  const creditText = tierlistData?.credit ? String(tierlistData.credit) : "";
   const legendHtml = legend.length
     ? `
       <details class="mane-rules-box tierlist-legend-box" open>
         <summary>
           <span>${escapeHtml(legendTitle)}</span>
-          ${creditText ? `<span class="tierlist-legend-credit">${escapeHtml(creditText)}</span>` : ""}
         </summary>
         <ul class="tierlist-legend-list">
           ${legend
@@ -10145,6 +10162,7 @@ function renderTierlistTable() {
     : "";
 
   container.innerHTML =
+    sourceBarHtml +
     legendHtml +
     tiers
     .map((tier) => {
@@ -10267,6 +10285,20 @@ function renderManeBulletinTable() {
     return matchesQuery(entry);
   });
 
+  const sources = Array.isArray(patch.sources) ? patch.sources : [];
+  const sourceLabel = currentLang === "vi" ? "Nguồn:" : currentLang === "cn" ? "来源:" : "Source:";
+  const sourcesHtml = sources.length
+    ? `<div class="mane-patch-sources">
+         <span class="mane-sources-label">${escapeHtml(sourceLabel)}</span>
+         ${sources
+           .map(
+             (s) =>
+               `<a class="mane-source-link" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.label)} ↗</a>`,
+           )
+           .join("")}
+       </div>`
+    : "";
+
   const patchBarHtml = `
     <div class="mane-patch-bar">
       <div class="mane-patch-select-wrap">
@@ -10279,6 +10311,7 @@ function renderManeBulletinTable() {
             .join("")}
         </select>
       </div>
+      ${sourcesHtml}
     </div>
   `;
 
@@ -10294,19 +10327,22 @@ function renderManeBulletinTable() {
 
   const bossesHeaderHtml = bosses
     .map(
-      (b) => `
+      (b) => {
+        const bossNotes = currentLang === "vi" && Array.isArray(b.notesVi) ? b.notesVi : b.notes;
+        return `
       <th class="mane-col-boss">
         <div class="mane-boss-head">
           ${b.name ? `<span class="mane-boss-name">${escapeHtml(b.name)}</span>` : ""}
           ${b.icon ? `<img class="mane-boss-icon" src="${escapeHtml(b.icon)}" alt="${escapeHtml(b.name || "")}" loading="lazy" />` : ""}
           ${b.favored ? `<span class="mane-boss-favored">${escapeHtml(b.favored)}</span>` : ""}
           ${
-            Array.isArray(b.notes) && b.notes.length
-              ? `<span class="mane-boss-notes">${b.notes.map((n) => escapeHtml(n)).join(" · ")}</span>`
+            Array.isArray(bossNotes) && bossNotes.length
+              ? `<span class="mane-boss-notes">${bossNotes.map((n) => escapeHtml(n)).join(" · ")}</span>`
               : ""
           }
         </div>
-      </th>`,
+      </th>`;
+      },
     )
     .join("");
 
@@ -10456,6 +10492,10 @@ function renderArchetypeTierlistTable() {
     return matchesQuery(entry);
   });
 
+  const archSourceHtml = renderTierlistSourceHtml(
+    archetypeTierlistData?.sourceUrl,
+    archetypeTierlistData?.sourceLabel || "Storm Diary",
+  );
   const modeBarHtml = `
     <div class="mane-patch-bar arch-mode-bar">
       <div class="builds-mode-group arch-mode-group" role="tablist" aria-label="${escapeHtml(t("tierlist.archMode") || "Ranking Mode")}">
@@ -10468,7 +10508,10 @@ function renderArchetypeTierlistTable() {
           )
           .join("")}
       </div>
-      <span class="arch-source-note">${escapeHtml(pickArchetypeText(mode.title))}</span>
+      <div class="arch-mode-right">
+        <span class="arch-source-note">${escapeHtml(pickArchetypeText(mode.title))}</span>
+        ${archSourceHtml}
+      </div>
     </div>
   `;
 
@@ -10646,8 +10689,12 @@ function renderPsychubeTierlistTable() {
     })
     .join("");
 
+  const psychubeSourceHtml = renderTierlistSourceHtml(
+    psychubeTierlistData?.sourceUrl,
+    psychubeTierlistData?.sourceLabel || "Storm Diary",
+  );
   container.innerHTML = `
-    ${titleText ? `<div class="psychube-tierlist-head"><span class="arch-source-note">${escapeHtml(titleText)}</span></div>` : ""}
+    ${titleText || psychubeSourceHtml ? `<div class="psychube-tierlist-head"><span class="arch-source-note">${escapeHtml(titleText)}</span>${psychubeSourceHtml}</div>` : ""}
     ${sectionsHtml}
   `;
 
@@ -10661,6 +10708,10 @@ function renderTierlistActiveSubTab() {
       tierlistSubTab === "character" || tierlistSubTab === "archetype" || tierlistSubTab === "psychube" || tierlistSubTab === "mane"
         ? ""
         : "none";
+    searchInput.placeholder =
+      tierlistSubTab === "psychube"
+        ? (t("builds.searchPsychubes") || "Search Psychubes")
+        : (t("toolbar.search") || "Search Characters");
   }
   document.querySelectorAll(".tierlist-subtab-btn").forEach((btn) => {
     btn.classList.toggle("is-active", btn.dataset.subtab === tierlistSubTab);
@@ -10700,12 +10751,12 @@ function renderTierlistView() {
       <div class="tierlist-view-root" id="tierlist-view-root">
         <div class="tierlist-toolbar">
           <div class="builds-mode-group tierlist-subtabs" role="tablist">
-            <button type="button" class="btn btn-secondary btn-sm builds-mode-btn tierlist-subtab-btn" data-subtab="mane">${escapeHtml(t("tierlist.tabMane") || "Mane's Bulletin")}</button>
-            <button type="button" class="btn btn-secondary btn-sm builds-mode-btn tierlist-subtab-btn" data-subtab="character">${escapeHtml(t("tierlist.tabCharacter") || "Characters")}</button>
-            <button type="button" class="btn btn-secondary btn-sm builds-mode-btn tierlist-subtab-btn" data-subtab="psychube">${escapeHtml(t("tierlist.tabPsychube") || "Psychubes")}</button>
-            <button type="button" class="btn btn-secondary btn-sm builds-mode-btn tierlist-subtab-btn" data-subtab="archetype">${escapeHtml(t("tierlist.tabArchetype") || "Archetypes")}</button>
+            <button type="button" class="btn btn-secondary btn-sm builds-mode-btn tierlist-subtab-btn" data-subtab="mane"></button>
+            <button type="button" class="btn btn-secondary btn-sm builds-mode-btn tierlist-subtab-btn" data-subtab="character"></button>
+            <button type="button" class="btn btn-secondary btn-sm builds-mode-btn tierlist-subtab-btn" data-subtab="psychube"></button>
+            <button type="button" class="btn btn-secondary btn-sm builds-mode-btn tierlist-subtab-btn" data-subtab="archetype"></button>
           </div>
-          <input type="text" id="tierlist-search" class="search-input tierlist-search" placeholder="${escapeHtml(t("toolbar.search") || "Search Characters")}" value="${escapeHtml(tierlistSearchQuery)}" />
+          <input type="text" id="tierlist-search" class="search-input tierlist-search" value="${escapeHtml(tierlistSearchQuery)}" />
         </div>
         <div class="tierlist-table" id="tierlist-table"></div>
         <div class="tierlist-card-tooltip" id="tierlist-card-tooltip"></div>
@@ -10749,6 +10800,17 @@ function renderTierlistView() {
       });
     }
   }
+
+  const tierlistLabels = {
+    mane: t("tierlist.tabMane") || "Mane's Bulletin",
+    character: t("tierlist.tabCharacter") || "Characters",
+    psychube: t("tierlist.tabPsychube") || "Psychubes",
+    archetype: t("tierlist.tabArchetype") || "Archetypes",
+  };
+  detail.querySelectorAll(".tierlist-subtab-btn").forEach((btn) => {
+    const label = tierlistLabels[btn.dataset.subtab];
+    if (label) btn.textContent = label;
+  });
 
   renderTierlistActiveSubTab();
 }
@@ -10977,26 +11039,19 @@ function renderFarmShopView() {
   const detail = document.getElementById("builds-detail");
   if (!detail) return;
 
-  if (!detail.querySelector("#farmshop-view-root")) {
-    const meta = farmShopData?.meta || {};
-    const metaText = (t("farmShop.meta") || "Ver {v} · Updated {date} · {runs} runs")
-      .replace("{v}", meta.version || "3.1.0")
-      .replace("{date}", meta.updated || "2025-10-23")
-      .replace("{runs}", Number(meta.totalRuns || 0).toLocaleString());
+  const meta = farmShopData?.meta || {};
 
+  if (!detail.querySelector("#farmshop-view-root")) {
     detail.innerHTML = `
       <div class="tierlist-view-root farmshop-view-root" id="farmshop-view-root">
         <div class="tierlist-toolbar farmshop-toolbar">
           <div class="builds-mode-group tierlist-subtabs" role="tablist">
-            <button type="button" class="btn btn-secondary btn-sm builds-mode-btn farmshop-subtab-btn" data-subtab="stages">${escapeHtml(t("farmShop.subStages") || "Stage Efficiency")}</button>
-            <button type="button" class="btn btn-secondary btn-sm builds-mode-btn farmshop-subtab-btn" data-subtab="shops">${escapeHtml(t("farmShop.subShops") || "Shop Efficiency")}</button>
+            <button type="button" class="btn btn-secondary btn-sm builds-mode-btn farmshop-subtab-btn" data-subtab="stages"></button>
+            <button type="button" class="btn btn-secondary btn-sm builds-mode-btn farmshop-subtab-btn" data-subtab="shops"></button>
           </div>
           <div class="farmshop-toolbar-right">
-            <span class="farmshop-meta-pill">
-              ${escapeHtml(metaText)}
-              ${meta.sourceUrl ? ` · <a href="${escapeHtml(meta.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("farmShop.source") || "Source Sheet")} ↗</a>` : ""}
-            </span>
-            <input type="text" id="farmshop-search" class="search-input tierlist-search" placeholder="${escapeHtml(t("farmShop.search") || "Search material, stage, or shop")}" value="${escapeHtml(farmShopSearchQuery)}" />
+            <div class="farmshop-source-wrap"></div>
+            <input type="text" id="farmshop-search" class="search-input tierlist-search" value="${escapeHtml(farmShopSearchQuery)}" />
           </div>
         </div>
         <div class="farmshop-content" id="farmshop-content"></div>
@@ -11020,6 +11075,21 @@ function renderFarmShopView() {
         renderFarmShopActiveSubTab();
       });
     }
+  }
+
+  const stageBtn = detail.querySelector('.farmshop-subtab-btn[data-subtab="stages"]');
+  if (stageBtn) stageBtn.textContent = t("farmShop.subStages") || "Stage Efficiency";
+  const shopBtn = detail.querySelector('.farmshop-subtab-btn[data-subtab="shops"]');
+  if (shopBtn) shopBtn.textContent = t("farmShop.subShops") || "Shop Efficiency";
+  const sourceWrap = detail.querySelector(".farmshop-source-wrap");
+  if (sourceWrap) {
+    sourceWrap.innerHTML = meta.sourceUrl
+      ? renderTierlistSourceHtml(meta.sourceUrl, "His Bounden Duty")
+      : `<span class="farmshop-meta-pill">Source: His Bounden Duty</span>`;
+  }
+  const searchInput = detail.querySelector("#farmshop-search");
+  if (searchInput) {
+    searchInput.placeholder = t("farmShop.search") || "Search material, stage, or shop";
   }
 
   renderFarmShopActiveSubTab();
@@ -22596,9 +22666,135 @@ function renderSimView(sim) {
     sim.mode === "default" ? "Sotheby's Mansion" : `${title} · Sotheby's Mansion`;
 }
 
+/* ==========================================================================
+   BACKGROUND MUSIC (YouTube IFrame API + localStorage mute state)
+   ========================================================================== */
+const BGM_STORAGE_KEY = "r1999_bgm_muted_v1";
+const BGM_VIDEO_ID = "AQGq122Quuk";
+
+function initBackgroundMusic() {
+  const btn = document.getElementById("btn-bgm-toggle");
+  const host = document.getElementById("bgm-yt-host");
+  if (!btn || !host) return;
+
+  let bgmMuted = localStorage.getItem(BGM_STORAGE_KEY) === "1";
+  let ytPlayer = null;
+  let ytReady = false;
+  let ytApiRequested = false;
+  let hasStartedPlaying = false;
+
+  const updateBgmUI = () => {
+    btn.classList.toggle("is-muted", bgmMuted);
+    btn.setAttribute("aria-pressed", bgmMuted ? "true" : "false");
+    btn.title = bgmMuted ? "Unmute Music" : "Mute Music";
+  };
+
+  const applyPlayerState = () => {
+    if (!ytPlayer || !ytReady) return;
+    try {
+      ytPlayer.setVolume(35);
+      if (bgmMuted) {
+        ytPlayer.mute();
+        ytPlayer.pauseVideo();
+      } else {
+        ytPlayer.unMute();
+        ytPlayer.playVideo();
+      }
+    } catch (_) {
+      // Ignore transient player state errors before iframe is fully interactive
+    }
+  };
+
+  const loadYouTubeApi = () => {
+    if (ytApiRequested) return;
+    ytApiRequested = true;
+
+    const createPlayer = () => {
+      if (ytPlayer || !window.YT || !window.YT.Player) return;
+      ytPlayer = new window.YT.Player("bgm-yt-host", {
+        width: "1",
+        height: "1",
+        videoId: BGM_VIDEO_ID,
+        playerVars: {
+          autoplay: 1,
+          loop: 1,
+          playlist: BGM_VIDEO_ID,
+          controls: 0,
+          disablekb: 1,
+          fs: 0,
+          modestbranding: 1,
+          playsinline: 1,
+          rel: 0,
+        },
+        events: {
+          onReady: () => {
+            ytReady = true;
+            applyPlayerState();
+          },
+          onStateChange: (e) => {
+            if (window.YT && window.YT.PlayerState) {
+              if (e.data === window.YT.PlayerState.PLAYING) {
+                hasStartedPlaying = true;
+              } else if (e.data === window.YT.PlayerState.ENDED && !bgmMuted) {
+                ytPlayer.playVideo();
+              }
+            }
+          },
+        },
+      });
+    };
+
+    if (window.YT && window.YT.Player) {
+      createPlayer();
+      return;
+    }
+
+    const prevReady = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => {
+      if (typeof prevReady === "function") prevReady();
+      createPlayer();
+    };
+
+    const script = document.createElement("script");
+    script.src = "https://www.youtube.com/iframe_api";
+    script.async = true;
+    document.head.appendChild(script);
+  };
+
+  // Browsers block unmuted autoplay until the first user gesture; retry once on interaction.
+  const unlockOnGesture = () => {
+    if (bgmMuted || hasStartedPlaying) return;
+    if (ytReady && ytPlayer) {
+      applyPlayerState();
+    }
+  };
+  document.addEventListener("pointerdown", unlockOnGesture, { passive: true });
+  document.addEventListener("keydown", unlockOnGesture, { passive: true });
+
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    bgmMuted = !bgmMuted;
+    localStorage.setItem(BGM_STORAGE_KEY, bgmMuted ? "1" : "0");
+    updateBgmUI();
+    if (!bgmMuted && !ytApiRequested) {
+      loadYouTubeApi();
+    } else {
+      applyPlayerState();
+    }
+  });
+
+  updateBgmUI();
+  if (!bgmMuted) {
+    loadYouTubeApi();
+  }
+}
+
 // Start
 initApp().then(() => {
-  if (!isSimPage()) return;
+  if (!isSimPage()) {
+    initBackgroundMusic();
+    return;
+  }
   const sim = readSimParams();
   if (sim.lang && sim.lang !== currentLang) {
     setLanguage(sim.lang).then(() => renderSimView(sim));
