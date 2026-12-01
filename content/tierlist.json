@@ -65,9 +65,18 @@
         "The Twins",
         "Perchta",
         "Hedone",
-        "Beryl",
-        "J",
-        "37"
+        {
+  "name": "Beryl",
+  "euphoria": 1
+},
+        {
+  "name": "J",
+  "euphoria": 1
+},
+        {
+  "name": "37",
+  "euphoria": 1
+}
       ]
     },
     {
@@ -78,22 +87,43 @@
         "Ms. Stranger",
         "Drake",
         "Evelyn",
-        "Liang Yue",
+        {
+  "name": "Liang Yue",
+  "euphoria": 1
+},
         "Paper Heron",
         "Flutterpage",
-        "Recoleta",
+        {
+  "name": "Recoleta",
+  "euphoria": 1
+},
         "Coppélia",
-        "Noire",
+        {
+  "name": "Noire",
+  "euphoria": 1
+},
         "Narcissus",
         "Ramona",
         "Enigma",
-        "Windsong",
+        {
+  "name": "Windsong",
+  "euphoria": 1
+},
         "Igor",
-        "Shamane",
-        "Moldir",
+        {
+  "name": "Shamane",
+  "euphoria": 2
+},
+        {
+  "name": "Moldir",
+  "euphoria": 1
+},
         "Everecho",
         "Lorentz Butterfly",
-        "Ulrich"
+        {
+  "name": "Ulrich",
+  "euphoria": 1
+}
       ]
     },
     {
@@ -102,23 +132,50 @@
       "color": "#D9B66C",
       "characters": [
         "Marsha",
-        "Nautika",
+        {
+  "name": "Nautika",
+  "euphoria": 1
+},
         "Charon",
         "Kiperina",
         "Cornerstone",
-        "Semmelweis",
-        "Lucy",
+        {
+  "name": "Semmelweis",
+  "euphoria": 1
+},
+        {
+  "name": "Lucy",
+  "euphoria": 1
+},
         "Rubuska",
-        "Tuesday",
+        {
+  "name": "Tuesday",
+  "euphoria": 1
+},
         "Corvus",
         "Brume",
-        "Tooth Fairy",
-        "Lopera",
+        {
+  "name": "Tooth Fairy",
+  "euphoria": 1
+},
+        {
+  "name": "Lopera",
+  "euphoria": 1
+},
         "Sentinel",
         "Fatutu",
-        "Centurion",
-        "6",
-        "Willow"
+        {
+  "name": "Centurion",
+  "euphoria": 2
+},
+        {
+  "name": "6",
+  "euphoria": 1
+},
+        {
+  "name": "Willow",
+  "euphoria": 1
+}
       ]
     },
     {
@@ -126,19 +183,49 @@
       "label": "T2",
       "color": "#ECE5D9",
       "characters": [
-        "Isolde",
-        "Mercuria",
-        "Spathodea",
-        "Anjo Nala",
+        {
+  "name": "Isolde",
+  "euphoria": 1
+},
+        {
+  "name": "Mercuria",
+  "euphoria": 1
+},
+        {
+  "name": "Spathodea",
+  "euphoria": 1
+},
+        {
+  "name": "Anjo Nala",
+  "euphoria": 1
+},
         "Aleph",
         "Cheng Heguang",
-        "Hissabeth",
+        {
+  "name": "Hissabeth",
+  "euphoria": 1
+},
         "Kassandra",
-        "Getian",
-        "Melania",
-        "An-an Lee",
-        "Argus",
-        "Regulus"
+        {
+  "name": "Getian",
+  "euphoria": 1
+},
+        {
+  "name": "Melania",
+  "euphoria": 1
+},
+        {
+  "name": "An-an Lee",
+  "euphoria": 2
+},
+        {
+  "name": "Argus",
+  "euphoria": 1
+},
+        {
+  "name": "Regulus",
+  "euphoria": 2
+}
       ]
     },
     {
@@ -148,16 +235,43 @@
       "characters": [
         "Ezio Auditore",
         "Barcarola",
-        "Marcus",
-        "Vila",
-        "Jiu Niangzi",
-        "Druvis III",
-        "Kaalaa Baunaa",
-        "A Knight",
-        "Voyager",
+        {
+  "name": "Marcus",
+  "euphoria": 1
+},
+        {
+  "name": "Vila",
+  "euphoria": 1
+},
+        {
+  "name": "Jiu Niangzi",
+  "euphoria": 1
+},
+        {
+  "name": "Druvis III",
+  "euphoria": 2
+},
+        {
+  "name": "Kaalaa Baunaa",
+  "euphoria": 1
+},
+        {
+  "name": "A Knight",
+  "euphoria": 1
+},
+        {
+  "name": "Voyager",
+  "euphoria": 1
+},
         "Kakania",
-        "Ezra",
-        "Medicine Pocket"
+        {
+  "name": "Ezra",
+  "euphoria": 2
+},
+        {
+  "name": "Medicine Pocket",
+  "euphoria": 1
+}
       ]
     },
     {
@@ -165,12 +279,30 @@
       "label": "T4",
       "color": "#7A7976",
       "characters": [
-        "Lilya",
-        "Ms. NewBabel",
-        "Sotheby",
-        "Pickles",
-        "Jessica",
-        "Eternity"
+        {
+  "name": "Lilya",
+  "euphoria": 2
+},
+        {
+  "name": "Ms. NewBabel",
+  "euphoria": 1
+},
+        {
+  "name": "Sotheby",
+  "euphoria": 1
+},
+        {
+  "name": "Pickles",
+  "euphoria": 1
+},
+        {
+  "name": "Jessica",
+  "euphoria": 2
+},
+        {
+  "name": "Eternity",
+  "euphoria": 2
+}
       ]
     }
   ]

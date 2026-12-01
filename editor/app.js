@@ -5754,9 +5754,8 @@ function renderTierlistEditorDetail() {
           "select",
           {
             onchange: (e) => {
-              const next = chars.slice();
-              next[ci] = { ...entry, euphoria: Number(e.target.value) || 0 };
-              doc.set(["tiers", idx, "characters"], next.map(tlSerializeEntry));
+              const val = Number(e.target.value) || 0;
+              doc.set(["tiers", idx, "characters", ci], tlSerializeEntry({ ...entry, euphoria: val }));
               afterEdit({ list: false, detail: false });
             },
           },
@@ -5771,9 +5770,9 @@ function renderTierlistEditorDetail() {
           text: "↑",
           disabled: ci === 0,
           onclick: () => {
-            const next = chars.slice();
-            [next[ci - 1], next[ci]] = [next[ci], next[ci - 1]];
-            doc.set(["tiers", idx, "characters"], next.map(tlSerializeEntry));
+            const cur = (doc.value?.tiers?.[idx]?.characters || []).map(tlNormalizeEntry);
+            [cur[ci - 1], cur[ci]] = [cur[ci], cur[ci - 1]];
+            doc.set(["tiers", idx, "characters"], cur.map(tlSerializeEntry));
             afterEdit({ list: false, detail: true });
           },
         }),
@@ -5782,9 +5781,9 @@ function renderTierlistEditorDetail() {
           text: "↓",
           disabled: ci >= chars.length - 1,
           onclick: () => {
-            const next = chars.slice();
-            [next[ci + 1], next[ci]] = [next[ci], next[ci + 1]];
-            doc.set(["tiers", idx, "characters"], next.map(tlSerializeEntry));
+            const cur = (doc.value?.tiers?.[idx]?.characters || []).map(tlNormalizeEntry);
+            [cur[ci + 1], cur[ci]] = [cur[ci], cur[ci + 1]];
+            doc.set(["tiers", idx, "characters"], cur.map(tlSerializeEntry));
             afterEdit({ list: false, detail: true });
           },
         }),
@@ -5792,7 +5791,8 @@ function renderTierlistEditorDetail() {
           class: "btn btn-danger",
           text: "×",
           onclick: () => {
-            const next = chars.filter((_, j) => j !== ci).map(tlSerializeEntry);
+            const cur = (doc.value?.tiers?.[idx]?.characters || []).map(tlNormalizeEntry);
+            const next = cur.filter((_, j) => j !== ci).map(tlSerializeEntry);
             doc.set(["tiers", idx, "characters"], next);
             afterEdit({ list: true, detail: true });
           },
