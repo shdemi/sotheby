@@ -248,9 +248,9 @@
       "id": "treble_counter",
       "currencyId": 11,
       "name": {
-        "en": "Treble Counter (Track of the Lost)",
+        "en": "Treble Counter",
         "cn": "迷途鉴定·高频柜台",
-        "vi": "Treble Counter (Tiệm Cao Cấp)"
+        "vi": "Treble Counter"
       },
       "badge": { "en": "Highest Scale", "cn": "高性价比", "vi": "Hiệu suất cao nhất" },
       "groups": [
@@ -258,7 +258,7 @@
           "label": { "en": "Core & Resonance 15", "cn": "核心道具 & 共鸣15", "vi": "Vật phẩm chính & Resonance 15" },
           "priority": "best",
           "items": [
-            { "icon": "images/psychube_icon/6/1000.png", "name": { "en": "Gluttony", "cn": "饕餮", "vi": "Gluttony" }, "score": "42.28" },
+            { "icon": "images/shop_efficiency/1000.png", "name": { "en": "Gluttony", "cn": "饕餮", "vi": "Gluttony" }, "score": "42.28" },
             { "itemId": 140001, "score": "30.00" },
             { "itemId": 120012, "score": "23.44" },
             { "itemId": 120001, "score": "56.42" },
@@ -308,9 +308,9 @@
       "id": "bass_counter",
       "currencyId": 10,
       "name": {
-        "en": "Bass Counter (Track of the Lost)",
+        "en": "Bass Counter",
         "cn": "迷途鉴定·低阶柜台",
-        "vi": "Bass Counter (Tiệm Thấp Cấp)"
+        "vi": "Bass Counter"
       },
       "groups": [
         {
@@ -318,8 +318,8 @@
           "priority": "best",
           "items": [
             { "itemId": 140001, "score": "5.00" },
-            { "icon": "images/psychube_icon/6/1000.png", "name": { "en": "Gluttony", "cn": "饕餮", "vi": "Gluttony" }, "score": "2.34" },
-            { "icon": "images/psychube_icon/5/1001.png", "name": { "en": "Greed", "cn": "贪欲", "vi": "Greed" }, "score": "1.56" },
+            { "icon": "images/shop_efficiency/1000.png", "name": { "en": "Gluttony", "cn": "饕餮", "vi": "Gluttony" }, "score": "2.34" },
+            { "icon": "images/shop_efficiency/1001.png", "name": { "en": "Greed", "cn": "贪欲", "vi": "Greed" }, "score": "1.56" },
             { "itemId": 3, "score": "0.69" },
             { "itemId": 5, "score": "0.52" },
             { "itemId": 180003, "score": "0.31" }
@@ -425,7 +425,7 @@
           "priority": "good",
           "items": [
             { "itemId": 120013, "score": "1.18" },
-            { "icon": "images/psychube_icon/6/1000.png", "name": { "en": "Gluttony", "cn": "饕餮", "vi": "Gluttony" }, "score": "1.17" },
+            { "icon": "images/shop_efficiency/1000.png", "name": { "en": "Gluttony", "cn": "饕餮", "vi": "Gluttony" }, "score": "1.17" },
             { "itemId": 481010, "score": "1.13" },
             { "itemId": 180004, "score": "0.67" },
             { "itemId": 180003, "score": "0.49" },
@@ -452,18 +452,18 @@
     },
     {
       "id": "fragment_psychube",
-      "currencyId": 20,
+      "currencyIds": [21, 20],
       "name": {
-        "en": "Fragment — Psychube Observation",
+        "en": "Psychube Shop",
         "cn": "碎片叙事·心相观测",
-        "vi": "Fragment — Quan Sát Tâm Tướng"
+        "vi": "Psychube Shop"
       },
       "groups": [
         {
           "label": { "en": "Items", "cn": "可兑换项", "vi": "Vật phẩm" },
           "priority": "best",
           "items": [
-            { "icon": "images/psychube_icon/6/1000.png", "name": { "en": "Gluttony", "cn": "饕餮", "vi": "Gluttony" }, "score": "2.92" },
+            { "icon": "images/shop_efficiency/1000.png", "name": { "en": "Gluttony", "cn": "饕餮", "vi": "Gluttony" }, "score": "2.92" },
             { "itemId": 180002, "score": "0.49" },
             { "itemId": 180001, "score": "0.39" }
           ]
@@ -515,11 +515,11 @@
     },
     {
       "id": "fragment_film",
-      "currencyId": 21,
+      "currencyId": 25,
       "name": {
-        "en": "Fragment — Film Archive",
+        "en": "Thoughts in Entirety",
         "cn": "碎片叙事·影像留存",
-        "vi": "Fragment — Lưu Trữ Ảnh"
+        "vi": "Thoughts in Entirety"
       },
       "groups": [
         {
@@ -530,7 +530,7 @@
             { "itemId": 110604, "score": "0.63" },
             { "itemId": 110404, "score": "0.62" },
             { "itemId": 110804, "score": "0.60" },
-            { "icon": "images/psychube_icon/6/1000.png", "name": { "en": "Gluttony", "cn": "饕餮", "vi": "Gluttony" }, "score": "0.60" },
+            { "icon": "images/shop_efficiency/1000.png", "name": { "en": "Gluttony", "cn": "饕餮", "vi": "Gluttony" }, "score": "0.60" },
             { "itemId": 110304, "score": "0.58" },
             { "itemId": 110504, "score": "0.58" },
             { "itemId": 110204, "score": "0.57" },
@@ -559,7 +559,7 @@
           "label": { "en": "Other Items", "cn": "其他道具", "vi": "Vật phẩm khác" },
           "priority": "skip",
           "items": [
-            { "icon": "images/psychube_icon/5/1001.png", "name": { "en": "Greed", "cn": "贪欲", "vi": "Greed" }, "score": "0.30" },
+            { "icon": "images/shop_efficiency/1001.png", "name": { "en": "Greed", "cn": "贪欲", "vi": "Greed" }, "score": "0.30" },
             { "itemId": 5, "score": "0.29" },
             { "itemId": 3, "score": "0.28" },
             { "itemId": 120012, "score": "0.27" },
@@ -571,10 +571,11 @@
     {
       "id": "echo_harbor",
       "currencyId": 28,
+      "currencyIcon": "images/shop_efficiency/28.png",
       "name": {
-        "en": "Echo Harbor / Mythic Sediment",
+        "en": "Brainwave Shop",
         "cn": "回声港湾 / 深潜纪念室（迷思沉淀）",
-        "vi": "Echo Harbor / Deep Dive"
+        "vi": "Brainwave Shop"
       },
       "groups": [
         {

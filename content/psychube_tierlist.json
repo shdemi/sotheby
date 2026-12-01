@@ -3,7 +3,7 @@
   "title": {
     "en": "Patch 4.0 Psychube Amplification Priority",
     "cn": "4.0版本 心相增幅推荐",
-    "vi": "Khuyến nghị Khuếch đại Tâm Tướng (Bản 4.0)"
+    "vi": "Khuyến nghị Amplify Psychube (Bản 4.0)"
   },
   "tiers": [
     {
@@ -11,7 +11,7 @@
       "label": {
         "en": "Priority Amplify",
         "cn": "优先增幅",
-        "vi": "Ưu tiên Khuếch đại"
+        "vi": "Ưu tiên Amplify"
       },
       "condition": {
         "en": "With matching DPS",

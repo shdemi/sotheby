@@ -7718,6 +7718,16 @@ function showTermPopover(targetEl, termText, charName) {
   popover.style.zIndex = `${10005 + activeTermPopovers.length}`;
 }
 
+function infoBookVisibleEuphorias(name) {
+  const canonicalName = resolveCharacterName(name);
+  const rawList = characterEuphoriasData[name] || characterEuphoriasData[canonicalName] || [];
+  if (!Array.isArray(rawList) || !rawList.length) return [];
+  if (isCnEnabled("infobook")) return rawList;
+  const futureTiers = futureSightEuphorias.get(canonicalName);
+  if (!futureTiers || !futureTiers.size) return rawList;
+  return rawList.filter((_, idx) => !futureTiers.has(idx + 1));
+}
+
 function renderCharacterSkillsSection(name) {
   const skillInfo = getCharacterSkillsInfo(name);
   if (!skillInfo) return "";
@@ -7727,9 +7737,12 @@ function renderCharacterSkillsSection(name) {
   // Top mode buttons: Skills / Weapons / Insight / Portrait / Euphoria
   const canonicalName = resolveCharacterName(name);
   activeSkillCharName = canonicalName;
-  const heroEuphoriaList = characterEuphoriasData[name] || characterEuphoriasData[canonicalName] || null;
-  const hasCharEuphoria = Array.isArray(heroEuphoriaList) && heroEuphoriaList.length > 0;
+  const heroEuphoriaList = infoBookVisibleEuphorias(name);
+  const hasCharEuphoria = heroEuphoriaList.length > 0;
   const hasWeapons = Array.isArray(skillInfo.weapons) && skillInfo.weapons.length > 0;
+  if (charSkillsActiveTab === "euphoria" && !hasCharEuphoria) {
+    charSkillsActiveTab = "skills";
+  }
 
   const tabsHtml = `
     <div class="uttu-mode-bar">
@@ -7771,7 +7784,10 @@ function renderCharacterSkillsSection(name) {
       charSkillsEuphoriaChar = canonicalName;
       charSkillsEuphoriaRank = 0;
     }
-    const euphoriaRanks = [...new Set(rawList.filter((s) => s.requires).map((s) => Number(s.requires.rank) || 1))].sort((a, b) => a - b);
+    const futureEupTiers = !isCnEnabled("infobook") ? futureSightEuphorias.get(canonicalName) : null;
+    const euphoriaRanks = [...new Set(rawList.filter((s) => s.requires).map((s) => Number(s.requires.rank) || 1))]
+      .filter((r) => !futureEupTiers || !futureEupTiers.has(r))
+      .sort((a, b) => a - b);
     if (!euphoriaRanks.includes(charSkillsEuphoriaRank)) charSkillsEuphoriaRank = 0;
     const gatedList = rawList.filter((s) => !s.requires || Number(s.requires.rank) === charSkillsEuphoriaRank);
 
@@ -9316,9 +9332,8 @@ function renderBuilds() {
         // If current tab is weapons/ability or euphoria and not available for new character, reset to skills
         const nextSkillInfo = getCharacterSkillsInfo(buildsSelected);
         const hasNextWeapons = Array.isArray(nextSkillInfo?.weapons) && nextSkillInfo.weapons.length > 0;
-        const nextCanonical = resolveCharacterName(buildsSelected);
-        const nextEuphoriaList = characterEuphoriasData[buildsSelected] || characterEuphoriasData[nextCanonical] || null;
-        const hasNextEuphoria = Array.isArray(nextEuphoriaList) && nextEuphoriaList.length > 0;
+        const nextEuphoriaList = infoBookVisibleEuphorias(buildsSelected);
+        const hasNextEuphoria = nextEuphoriaList.length > 0;
 
         if (charSkillsActiveTab === "weapons" && !hasNextWeapons) {
           charSkillsActiveTab = "skills";
@@ -10195,6 +10210,13 @@ function formatManeScore(raw) {
   return `${num.toFixed(2)}${m[2]}`;
 }
 
+function isTierlistEntryFutureSight(raw) {
+  const n = normalizeTierlistEntry(raw);
+  if (!n || n.isTag || !n.name) return false;
+  const canonical = resolveCharacterName(n.name);
+  return futureSightChars.has(n.name) || futureSightChars.has(canonical);
+}
+
 function renderManeBulletinTable() {
   const container = document.getElementById("tierlist-table");
   if (!container) return;
@@ -10210,7 +10232,9 @@ function renderManeBulletinTable() {
   }
   const patch = patches.find((p) => p.id === maneBulletinPatchId) || patches[0];
   const bosses = Array.isArray(patch.bosses) ? patch.bosses : [];
-  const rules = Array.isArray(patch.rules) ? patch.rules : [];
+  const rules = currentLang === "vi" && Array.isArray(patch.rulesVi)
+    ? patch.rulesVi
+    : (Array.isArray(patch.rules) ? patch.rules : []);
   const supports = Array.isArray(patch.supportCounts) ? patch.supportCounts : [];
   const q = tierlistSearchQuery.trim().toLowerCase();
 
@@ -10234,7 +10258,14 @@ function renderManeBulletinTable() {
     });
   };
 
-  const entries = (Array.isArray(patch.entries) ? patch.entries : []).filter(matchesQuery);
+  const entries = (Array.isArray(patch.entries) ? patch.entries : []).filter((entry) => {
+    if (!isCnEnabled("infobook")) {
+      const hasFutureCarry = (entry.carries || []).some(isTierlistEntryFutureSight);
+      const hasFutureTeam = (entry.bosses || []).some((b) => (b.team || []).some(isTierlistEntryFutureSight));
+      if (hasFutureCarry || hasFutureTeam) return false;
+    }
+    return matchesQuery(entry);
+  });
 
   const patchBarHtml = `
     <div class="mane-patch-bar">
@@ -10418,7 +10449,12 @@ function renderArchetypeTierlistTable() {
     });
   };
 
-  const entries = (Array.isArray(mode.entries) ? mode.entries : []).filter(matchesQuery);
+  const entries = (Array.isArray(mode.entries) ? mode.entries : []).filter((entry) => {
+    if (!isCnEnabled("infobook") && (entry.team || []).some(isTierlistEntryFutureSight)) {
+      return false;
+    }
+    return matchesQuery(entry);
+  });
 
   const modeBarHtml = `
     <div class="mane-patch-bar arch-mode-bar">
@@ -10568,6 +10604,7 @@ function renderPsychubeTierlistTable() {
       const cond = tier.condition ? pickArchetypeText(tier.condition) : "";
       const color = escapeHtml(tier.color || "#E09532");
       const keys = (Array.isArray(tier.psychubes) ? tier.psychubes : []).filter((key) => {
+        if (!isCnEnabled("infobook") && futureSightPsychubes.has(key)) return false;
         const p = psychubesDetailedData[key];
         if (!p) return false;
         if (!q) return true;
@@ -10593,7 +10630,7 @@ function renderPsychubeTierlistTable() {
             .join("")
         : `<span class="tierlist-row-empty">${escapeHtml(t("tierlist.rowEmpty") || "No matching psychubes")}</span>`;
 
-      const countUnit = currentLang === "cn" ? "心相" : currentLang === "vi" ? "Tâm Tướng" : keys.length === 1 ? "psychube" : "psychubes";
+      const countUnit = currentLang === "cn" ? "心相" : currentLang === "vi" ? "psychube" : keys.length === 1 ? "psychube" : "psychubes";
 
       return `
         <section class="tierlist-section" data-tier="${escapeHtml(tier.id || "")}" style="--tier-color:${color}">
@@ -10841,12 +10878,13 @@ function renderFarmShopShopTile(entry) {
   const label = entry.name ? pickFarmShopText(entry.name) : (item ? plannerItemName(item) : "");
   const iconSrc = entry.icon || item?.icon || "";
   const borderSrc = !entry.icon && item?.border ? item.border : "";
+  const isShopCustomIcon = Boolean(entry.icon && entry.icon.startsWith("images/shop_efficiency/"));
   const titleText = label ? `${label} (${entry.score})` : String(entry.score || "");
   return `
     <div class="farmshop-score-tile" title="${escapeHtml(titleText)}">
       <span class="farmshop-item-icon">
         ${borderSrc ? `<img class="farmshop-item-border" src="${escapeHtml(borderSrc)}" alt="" loading="lazy" />` : ""}
-        <img class="farmshop-item-img" src="${escapeHtml(iconSrc)}" alt="${escapeHtml(label)}" loading="lazy" />
+        <img class="farmshop-item-img${isShopCustomIcon ? " is-shop-custom" : ""}" src="${escapeHtml(iconSrc)}" alt="${escapeHtml(label)}" loading="lazy" />
       </span>
       <span class="farmshop-tile-score">${escapeHtml(String(entry.score || ""))}</span>
       ${entry.name ? `<span class="farmshop-tile-sub">${escapeHtml(label)}</span>` : ""}
@@ -10873,12 +10911,21 @@ function renderFarmShopShopsBody(q) {
 
   const noteHtml = `<div class="farmshop-banner-note">${escapeHtml(t("farmShop.shopNote") || "Higher score = better value (compare within the same shop currency).")}</div>`;
   const cardsHtml = filtered.map((shop) => {
-    const cur = shop.currencyId ? farmShopItemById(shop.currencyId) : null;
-    const curHtml = cur ? `
+    const curIds = Array.isArray(shop.currencyIds)
+      ? shop.currencyIds
+      : (shop.currencyId ? [shop.currencyId] : []);
+    const curHtml = curIds
+      .map((cid) => farmShopItemById(cid))
+      .filter(Boolean)
+      .map((cur) => {
+        const iconSrc = (!Array.isArray(shop.currencyIds) && shop.currencyIcon) ? shop.currencyIcon : (cur.icon || "");
+        return `
       <span class="farmshop-shop-currency" title="${escapeHtml(plannerItemName(cur))}">
-        <img src="${escapeHtml(cur.icon || "")}" alt="${escapeHtml(plannerItemName(cur))}" loading="lazy" />
+        <img src="${escapeHtml(iconSrc)}" alt="${escapeHtml(plannerItemName(cur))}" loading="lazy" />
         <span>${escapeHtml(plannerItemName(cur))}</span>
-      </span>` : "";
+      </span>`;
+      })
+      .join("");
 
     const groupsHtml = (shop.groups || []).map((grp) => `
       <div class="farmshop-shop-tier is-${escapeHtml(grp.priority || "good")}">
@@ -11179,7 +11226,13 @@ function renderBuildsDetail() {
   const rarity = Math.max(0, Number(getCharacterRarity(name)) || 0);
   const accent = rarityColor(rarity);
 
-  const psychubes = (Array.isArray(build.psychubes) ? build.psychubes : []).slice(0, 2);
+  const psychubes = (Array.isArray(build.psychubes) ? build.psychubes : [])
+    .filter((entry) => {
+      if (isCnEnabled("infobook")) return true;
+      const key = psychubeKeyFromName(entry);
+      return !key || !futureSightPsychubes.has(key);
+    })
+    .slice(0, 2);
   const resonance = build.resonance && typeof build.resonance === "object" ? build.resonance : {};
   const charts = guideProgressionFor(name);
 

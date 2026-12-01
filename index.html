@@ -103,9 +103,12 @@
             <span class="dropdown-caret" aria-hidden="true">▾</span>
           </button>
           <div class="lang-dropdown-menu" id="lang-dropdown-menu" role="menu">
-            <button type="button" class="lang-dropdown-item lang-btn active" data-lang="en" role="menuitem">English</button>
-            <button type="button" class="lang-dropdown-item lang-btn" data-lang="vi" role="menuitem">Tiếng Việt</button>
-            <button type="button" class="lang-dropdown-item lang-btn" data-lang="cn" role="menuitem">简体中文</button>
+            <div class="nav-dropdown-head">Language</div>
+            <div class="nav-dropdown-body">
+              <button type="button" class="lang-dropdown-item lang-btn active" data-lang="en" role="menuitem">English</button>
+              <button type="button" class="lang-dropdown-item lang-btn" data-lang="vi" role="menuitem">Tiếng Việt</button>
+              <button type="button" class="lang-dropdown-item lang-btn" data-lang="cn" role="menuitem">简体中文</button>
+            </div>
           </div>
         </div>
 
@@ -115,37 +118,39 @@
             <img src="images/random_icon/future_sight.png" alt="Toggle CN" class="cn-dropdown-icon" />
           </button>
           <div class="cn-dropdown-menu" id="cn-dropdown-menu" role="menu">
-            <div class="cn-dropdown-title">Future Sight (CN Contents)</div>
-            <label class="archetype-grid-item cn-dropdown-item">
-              <input type="checkbox" data-cn-scope="suitcase" />
-              <span class="archetype-diamond"></span>
-              <span class="archetype-item-text">Suitcase</span>
-            </label>
-            <label class="archetype-grid-item cn-dropdown-item">
-              <input type="checkbox" data-cn-scope="teams" />
-              <span class="archetype-diamond"></span>
-              <span class="archetype-item-text">Teams</span>
-            </label>
-            <label class="archetype-grid-item cn-dropdown-item">
-              <input type="checkbox" data-cn-scope="rotations" />
-              <span class="archetype-diamond"></span>
-              <span class="archetype-item-text">Rotations</span>
-            </label>
-            <label class="archetype-grid-item cn-dropdown-item">
-              <input type="checkbox" data-cn-scope="planner" />
-              <span class="archetype-diamond"></span>
-              <span class="archetype-item-text">Planner (Character)</span>
-            </label>
-            <label class="archetype-grid-item cn-dropdown-item">
-              <input type="checkbox" data-cn-scope="tracker" />
-              <span class="archetype-diamond"></span>
-              <span class="archetype-item-text">Pull Tracker</span>
-            </label>
-            <label class="archetype-grid-item cn-dropdown-item">
-              <input type="checkbox" data-cn-scope="infobook" />
-              <span class="archetype-diamond"></span>
-              <span class="archetype-item-text">InfoBook</span>
-            </label>
+            <div class="cn-dropdown-title nav-dropdown-head">Future Sight (CN)</div>
+            <div class="nav-dropdown-body">
+              <label class="archetype-grid-item cn-dropdown-item">
+                <input type="checkbox" data-cn-scope="suitcase" />
+                <span class="archetype-diamond"></span>
+                <span class="archetype-item-text">Suitcase</span>
+              </label>
+              <label class="archetype-grid-item cn-dropdown-item">
+                <input type="checkbox" data-cn-scope="teams" />
+                <span class="archetype-diamond"></span>
+                <span class="archetype-item-text">Teams</span>
+              </label>
+              <label class="archetype-grid-item cn-dropdown-item">
+                <input type="checkbox" data-cn-scope="rotations" />
+                <span class="archetype-diamond"></span>
+                <span class="archetype-item-text">Rotations</span>
+              </label>
+              <label class="archetype-grid-item cn-dropdown-item">
+                <input type="checkbox" data-cn-scope="planner" />
+                <span class="archetype-diamond"></span>
+                <span class="archetype-item-text">Planner (Character)</span>
+              </label>
+              <label class="archetype-grid-item cn-dropdown-item">
+                <input type="checkbox" data-cn-scope="tracker" />
+                <span class="archetype-diamond"></span>
+                <span class="archetype-item-text">Pull Tracker</span>
+              </label>
+              <label class="archetype-grid-item cn-dropdown-item">
+                <input type="checkbox" data-cn-scope="infobook" />
+                <span class="archetype-diamond"></span>
+                <span class="archetype-item-text">InfoBook</span>
+              </label>
+            </div>
           </div>
         </div>
 
@@ -157,26 +162,29 @@
             <span class="hamburger-bar"></span>
           </button>
           <div class="navbar-menu" id="navbar-menu" role="menu">
-            <button type="button" class="navbar-menu-item" id="drawer-nav-team" role="menuitem">
-              <img src="images/random_icon/Team_icon.png" alt="" class="nav-icon" />
-              <span data-i18n="toolbar.teams">Teams</span>
-            </button>
-            <button type="button" class="navbar-menu-item" id="drawer-nav-rotations" role="menuitem">
-              <img src="images/random_icon/Rotation_icon.png" alt="" class="nav-icon" />
-              <span data-i18n="toolbar.rotations">Rotations</span>
-            </button>
-            <button type="button" class="navbar-menu-item" id="drawer-nav-planner" role="menuitem">
-              <img src="images/random_icon/planner.png" alt="" class="nav-icon" />
-              <span data-i18n="toolbar.planner">Planner</span>
-            </button>
-            <button type="button" class="navbar-menu-item" id="drawer-nav-tracker" role="menuitem">
-              <img src="images/random_icon/wheel.png" alt="" class="nav-icon" />
-              <span data-i18n="toolbar.tracker">Pull Tracker</span>
-            </button>
-            <button type="button" class="navbar-menu-item" id="drawer-nav-builds" role="menuitem">
-              <img src="images/random_icon/Guide_icon.png" alt="" class="nav-icon" />
-              <span data-i18n="toolbar.builds">InfoBook</span>
-            </button>
+            <div class="nav-dropdown-head" data-i18n="toolbar.menu">Menu</div>
+            <div class="nav-dropdown-body">
+              <button type="button" class="navbar-menu-item" id="drawer-nav-team" role="menuitem">
+                <img src="images/random_icon/Team_icon.png" alt="" class="nav-icon" />
+                <span data-i18n="toolbar.teams">Teams</span>
+              </button>
+              <button type="button" class="navbar-menu-item" id="drawer-nav-rotations" role="menuitem">
+                <img src="images/random_icon/Rotation_icon.png" alt="" class="nav-icon" />
+                <span data-i18n="toolbar.rotations">Rotations</span>
+              </button>
+              <button type="button" class="navbar-menu-item" id="drawer-nav-planner" role="menuitem">
+                <img src="images/random_icon/planner.png" alt="" class="nav-icon" />
+                <span data-i18n="toolbar.planner">Planner</span>
+              </button>
+              <button type="button" class="navbar-menu-item" id="drawer-nav-tracker" role="menuitem">
+                <img src="images/random_icon/wheel.png" alt="" class="nav-icon" />
+                <span data-i18n="toolbar.tracker">Pull Tracker</span>
+              </button>
+              <button type="button" class="navbar-menu-item" id="drawer-nav-builds" role="menuitem">
+                <img src="images/random_icon/Guide_icon.png" alt="" class="nav-icon" />
+                <span data-i18n="toolbar.builds">InfoBook</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
