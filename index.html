@@ -1430,7 +1430,7 @@
         <div class="builds-header-actions">
           <div class="builds-mode-group" role="tablist" aria-label="Planner">
             <button type="button" class="btn btn-secondary btn-sm builds-mode-btn is-active" id="planner-tab-calculator" data-mode="calculator" data-i18n="planner.tabCalculator">Pull Calculator</button>
-            <button type="button" class="btn btn-secondary btn-sm builds-mode-btn" id="planner-tab-character" data-mode="character" data-i18n="planner.tabCharacter">Character</button>
+            <button type="button" class="btn btn-secondary btn-sm builds-mode-btn" id="planner-tab-character" data-mode="character" data-i18n="planner.tabCharacter">Build Character</button>
             <button type="button" class="btn btn-secondary btn-sm builds-mode-btn" id="planner-tab-event" data-mode="event" data-i18n="planner.tabEvent">Event</button>
           </div>
           <button class="modal-close" id="planner-btn-close"><img src="images/random_icon/cross.png" alt="Close" class="modal-close-img" /></button>
@@ -1452,9 +1452,6 @@
               </span>
             </div>
             <div class="planner-toolbar-tail">
-              <a class="btn btn-secondary planner-add-btn kornblume-visit-link" href="https://docs.google.com/spreadsheets/d/e/2PACX-1vSZ_xS_5dfuvV7-yfitOqCw7e8VVkqtfWCAkcFpXLYTvx7XXR7lg2e1wjTLBZJJAleeEKm-f1Y7gNI_/pubhtml" target="_blank" rel="noopener noreferrer" title="Banner Dates Source" data-i18n-title="planner.calcBannerSource">
-                <span data-i18n="planner.calcBannerSource">Banner Dates Source ↗</span>
-              </a>
               <button type="button" class="btn btn-secondary planner-add-btn calc-settings-btn" id="calc-settings-btn" title="Settings" data-i18n-title="planner.calcSettings" aria-label="Settings" data-i18n-aria-label="planner.calcSettings" aria-expanded="false">
                 <svg class="calc-settings-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <circle cx="12" cy="12" r="3"></circle>
@@ -1542,9 +1539,6 @@
               </button>
             </div>
             <div class="planner-toolbar-tail">
-              <a class="btn btn-secondary planner-add-btn kornblume-visit-link" href="https://windbow27.github.io/kornblume/planner" target="_blank" rel="noopener noreferrer">
-                <span>Visit Kornblume ↗</span>
-              </a>
               <button type="button" class="btn btn-secondary planner-add-btn" id="planner-char-add" data-i18n-title="planner.addCharacter" aria-label="Add character" data-i18n-aria-label="planner.addCharacter">
                 <span class="planner-add-plus" aria-hidden="true">+</span>
                 <span data-i18n="planner.addCharacter">Add character</span>
@@ -1860,9 +1854,6 @@
           <button type="button" class="btn btn-secondary btn-sm rotations-presets-btn" id="rotations-presets-btn">
             <span data-i18n="rotations.presets">Presets</span>
           </button>
-          <button type="button" class="btn btn-secondary btn-sm rotations-export-btn" id="rotations-export-btn">
-            <span data-i18n="rotations.exportPng">Export PNG</span>
-          </button>
           <button class="modal-close" id="rotations-btn-close"><img src="images/random_icon/cross.png" alt="Close" class="modal-close-img" /></button>
         </div>
       </div>
@@ -1897,16 +1888,16 @@
   <div id="tracker-modal" class="modal-backdrop" style="display: none;">
     <div class="modal-card archetype-modal-card tracker-modal-card" id="tracker-card">
       <div class="archetype-modal-header tracker-modal-header">
+        <button type="button" class="rotations-back tracker-back" id="tracker-back" hidden>
+          <img src="images/random_icon/back_button.png" alt="" />
+          <span data-i18n="rotations.back">Back</span>
+        </button>
         <h2 class="archetype-modal-title"><span data-i18n="tracker.title">Pull Tracker</span></h2>
 
         <div class="rotations-header-tools tracker-header-tools">
           <input type="file" id="tracker-ocr-input" accept="image/*" multiple style="display: none;" />
           <input type="file" id="tracker-native-import-input" accept=".json,application/json" style="display: none;" />
           <input type="file" id="tracker-korn-import-input" accept=".json,application/json" style="display: none;" />
-
-          <a class="btn btn-secondary btn-sm kornblume-visit-link" href="https://windbow27.github.io/kornblume/tracker" target="_blank" rel="noopener noreferrer">
-            <span>Visit Kornblume ↗</span>
-          </a>
 
           <button type="button" class="btn btn-secondary btn-sm tracker-btn-accent" id="tracker-upload-btn">
             <span data-i18n="tracker.uploadScreens">Upload Screenshots</span>
@@ -2538,7 +2529,6 @@
   <div id="bgm-yt-host" class="bgm-yt-host" aria-hidden="true"></div>
 
   <script src="app.js"></script>
-  <script src="rotation-export.js"></script>
   <script src="tracker.js"></script>
 </body>
 </html>

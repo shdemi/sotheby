@@ -18257,12 +18257,44 @@ span.planner-char-tile-img {
 @media (max-width: 560px) {
   .planner-modal-card {
     height: min(92vh, 820px);
+    max-height: 92dvh;
   }
-  /* Below ~560px the lead and the buttons stop fitting on one row, so the tail
-     takes a row of its own and spreads across it. */
+  #planner-modal .builds-header-actions {
+    width: 100%;
+  }
+  #planner-modal .builds-mode-group {
+    width: 100%;
+  }
+  #planner-modal .builds-mode-btn {
+    flex: 1 1 0;
+    justify-content: center;
+    padding: 0 6px;
+    font-size: 0.58rem;
+    white-space: nowrap;
+  }
+  .planner-toolbar {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+  .planner-toolbar-lead {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 8px;
+  }
+  .calc-toolbar-kpis {
+    flex-wrap: wrap;
+    gap: 4px 6px;
+  }
+  /* Keep action buttons grouped together rather than flung to opposite edges. */
   .planner-toolbar-tail {
     margin-left: 0;
     width: 100%;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  #planner-pane-event .planner-toolbar-tail {
     justify-content: space-between;
   }
   .planner-grid {
@@ -19529,9 +19561,14 @@ span.planner-char-tile-img {
 
 @media (max-width: 768px) {
   .tracker-modal-card { height: min(94vh, 900px); max-height: 94dvh; }
-  .tracker-content { flex-direction: column; overflow-y: auto; }
-  .tracker-rail { flex: none; width: 100%; border-right: none; border-bottom: 1px solid rgba(255, 255, 255, 0.1); max-height: 260px; }
-  .tracker-detail { overflow-y: visible; padding: 14px 14px 20px; }
+  #tracker-modal .tracker-modal-header { gap: 8px; }
+  #tracker-modal .archetype-modal-title { flex: 1 1 auto; min-width: 0; font-size: 19px; line-height: 1.2; }
+  .tracker-back { order: -1; padding-right: 6px; }
+  .tracker-content { flex-direction: column; overflow: hidden; }
+  .tracker-content:not(.is-detail) .tracker-detail { display: none; }
+  .tracker-content:not(.is-detail) .tracker-rail { flex: 1 1 auto; max-height: none; border-right: none; border-bottom: none; overflow-y: auto; }
+  .tracker-content.is-detail .tracker-rail { display: none; }
+  .tracker-content.is-detail .tracker-detail { flex: 1 1 auto; overflow-y: auto; padding: 14px 14px 20px; }
   .tracker-kpi-grid { grid-template-columns: 1fr; }
 }
 
@@ -20522,27 +20559,29 @@ span.planner-char-tile-img {
 .farmshop-stage-pill {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   padding: 3px 8px;
   font-size: 0.78rem;
   font-weight: 600;
   color: #e4ddd0;
   background: rgba(0, 0, 0, 0.38);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 4px;
+  border-radius: 2px;
 }
 
 .farmshop-stage-pill.is-optimal {
-  border-color: rgba(224, 149, 50, 0.65);
-  background: rgba(224, 149, 50, 0.15);
-  color: #ffd38a;
+  border-color: rgba(216, 178, 118, 0.45);
+  background: rgba(216, 178, 118, 0.09);
+  color: #efe5d4;
 }
 
 .farmshop-stage-pill em {
   font-style: normal;
-  font-size: 0.68rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #e09532;
+  color: #d8a657;
 }
 
 .farmshop-row-note {
@@ -20636,11 +20675,11 @@ span.planner-char-tile-img {
 .farmshop-shop-badge {
   flex: none;
   padding: 2px 7px;
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: #ffd38a;
-  background: rgba(224, 149, 50, 0.16);
-  border: 1px solid rgba(224, 149, 50, 0.35);
+  font-size: 0.69rem;
+  font-weight: 600;
+  color: #d8c7ab;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 3px;
 }
 
@@ -20658,24 +20697,24 @@ span.planner-char-tile-img {
   padding: 8px 10px 8px 13px;
   background: rgba(255, 255, 255, 0.025);
   border: 1px solid rgba(255, 255, 255, 0.07);
-  box-shadow: inset 3px 0 0 #6b7280;
+  border-left: 3px solid #6b7280;
   border-radius: 0;
 }
 
 .farmshop-shop-tier.is-best {
-  box-shadow: inset 3px 0 0 #e09532;
+  border-left-color: #c2a062;
 }
 
 .farmshop-shop-tier.is-good {
-  box-shadow: inset 3px 0 0 #58a572;
+  border-left-color: #5eb87d;
 }
 
 .farmshop-shop-tier.is-situational {
-  box-shadow: inset 3px 0 0 #5386b9;
+  border-left-color: #5b9bd5;
 }
 
 .farmshop-shop-tier.is-skip {
-  box-shadow: inset 3px 0 0 #c94c4c;
+  border-left-color: #d45b5b;
   opacity: 0.88;
 }
 
@@ -20693,19 +20732,19 @@ span.planner-char-tile-img {
 }
 
 .farmshop-priority-pill.is-best {
-  color: #ffd38a;
+  color: #e0c794;
 }
 
 .farmshop-priority-pill.is-good {
-  color: #9ed4b2;
+  color: #9dd8b0;
 }
 
 .farmshop-priority-pill.is-situational {
-  color: #9dc7f0;
+  color: #a3ccf2;
 }
 
 .farmshop-priority-pill.is-skip {
-  color: #f29b9b;
+  color: #eba0a0;
 }
 
 .farmshop-score-range {
@@ -20762,19 +20801,19 @@ span.planner-char-tile-img {
 }
 
 .farmshop-shop-tier.is-best .farmshop-tile-score {
-  color: #ffd38a;
+  color: #e0c794;
 }
 
 .farmshop-shop-tier.is-good .farmshop-tile-score {
-  color: #9ed4b2;
+  color: #9dd8b0;
 }
 
 .farmshop-shop-tier.is-situational .farmshop-tile-score {
-  color: #9dc7f0;
+  color: #a3ccf2;
 }
 
 .farmshop-shop-tier.is-skip .farmshop-tile-score {
-  color: #f29b9b;
+  color: #eba0a0;
 }
 
 .farmshop-tile-sub {
@@ -20783,4 +20822,57 @@ span.planner-char-tile-img {
   text-align: center;
   line-height: 1.15;
   word-break: break-word;
+}
+
+/* ================= MOBILE TAP-ZOOM & MODAL SCROLL LOCK ================= */
+html,
+body,
+button,
+a,
+input,
+select,
+textarea,
+[role="button"],
+.btn,
+.char-card,
+.psychube-card,
+.filter-btn {
+  touch-action: manipulation;
+}
+
+@media (hover: none) and (pointer: coarse), (max-width: 768px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+.modal-backdrop,
+.modal-card,
+.modal-body,
+.archetype-modal-body,
+.builds-browse,
+.builds-detail,
+.rotations-browse,
+.rotations-detail,
+.tracker-rail,
+.tracker-detail,
+.planner-scroll,
+.planner-char-scroll,
+.calc-scroll {
+  overscroll-behavior: contain;
+}
+
+html.modal-open,
+body.modal-open {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body.modal-open {
+  position: fixed;
+  left: 0;
+  right: 0;
+  width: 100%;
 }

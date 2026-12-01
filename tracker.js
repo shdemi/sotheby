@@ -61,6 +61,16 @@
   let pulls = [];
   let selectedPool = "all"; // "all" | "char" | "event" | "special" | "standard"
   let selectedBanner = null; // null or banner name string
+  const trackerStackedMedia = window.matchMedia("(max-width: 768px)");
+  let trackerMobileView = "list"; // "list" | "detail"
+
+  function syncTrackerMobileView() {
+    const contentEl = document.getElementById("tracker-content");
+    const backBtn = document.getElementById("tracker-back");
+    const isDetail = trackerMobileView === "detail" && pulls.length > 0;
+    if (contentEl) contentEl.classList.toggle("is-detail", isDetail);
+    if (backBtn) backBtn.hidden = !(isDetail && trackerStackedMedia.matches);
+  }
   let categoryBannersOpen = (() => {
     try {
       const raw = JSON.parse(localStorage.getItem(CATEGORY_BANNERS_KEY) || "{}");
@@ -705,11 +715,13 @@
     if (pulls.length === 0) {
       contentEl.innerHTML = renderEmptyState();
       bindEmptyStateEvents();
+      syncTrackerMobileView();
       return;
     }
 
     contentEl.innerHTML = renderSplitLayout(data, anomalies);
     bindSplitEvents(data, anomalies);
+    syncTrackerMobileView();
 
     const newDetail = contentEl.querySelector(".tracker-detail");
     const newRail = contentEl.querySelector(".tracker-rail");
@@ -1356,6 +1368,7 @@
         selectedPool = btn.dataset.selectPool;
         selectedBanner = null;
         historyPage = 1;
+        trackerMobileView = "detail";
         renderTracker();
       });
     });
@@ -1365,6 +1378,7 @@
         const bName = btn.dataset.selectBanner;
         selectedBanner = selectedBanner === bName ? null : bName;
         historyPage = 1;
+        trackerMobileView = "detail";
         renderTracker();
       });
     });
@@ -2175,6 +2189,7 @@
   async function openTrackerModal() {
     const modal = document.getElementById("tracker-modal");
     if (!modal) return;
+    trackerMobileView = "list";
     modal.style.display = "flex";
     await ensureMetadataLoaded();
     pulls = loadPullsFromStorage();
@@ -2217,6 +2232,13 @@
 
     document.getElementById("btn-tracker")?.addEventListener("click", openTrackerModal);
     document.getElementById("tracker-btn-close")?.addEventListener("click", closeTrackerModal);
+    document.getElementById("tracker-back")?.addEventListener("click", () => {
+      trackerMobileView = "list";
+      syncTrackerMobileView();
+    });
+    if (typeof trackerStackedMedia.addEventListener === "function") {
+      trackerStackedMedia.addEventListener("change", syncTrackerMobileView);
+    }
     document.getElementById("drawer-nav-tracker")?.addEventListener("click", () => {
       document.getElementById("navbar-menu")?.classList.remove("open");
       openTrackerModal();

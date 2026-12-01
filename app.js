@@ -9166,7 +9166,8 @@ function openBuildsModal() {
   // Remember the list visibility across openings.
   setBuildsListVisible(buildsListVisible);
   // Phones start on the list; a pick opens the detail.
-  setBuildsView("list");
+  // Tierlist and Farm & Shop have no list pane, so they open straight to detail.
+  setBuildsView(infoBookActiveTab === "tierlist" || infoBookActiveTab === "farmshop" ? "detail" : "list");
 }
 
 function closeBuildsModal() {
@@ -9182,8 +9183,9 @@ function setBuildsView(view) {
   const body = document.querySelector("#builds-modal .builds-body");
   if (body) body.classList.toggle("is-detail", detail);
 
+  const hasList = infoBookActiveTab !== "tierlist" && infoBookActiveTab !== "farmshop";
   const back = document.getElementById("builds-back");
-  if (back) back.hidden = !(detail && guideIsStacked());
+  if (back) back.hidden = !(detail && guideIsStacked() && hasList);
 }
 
 /** Opens the picked entry's detail on phones; wide layouts already show it. */
@@ -9262,6 +9264,7 @@ function renderBuilds() {
     if (rarityGroup) rarityGroup.style.display = "none";
     if (afflatusGroup) afflatusGroup.style.display = "none";
     if (searchInput) {
+      searchInput.style.display = "";
       searchInput.placeholder = t("builds.searchGlossary") || "Search Glossary";
     }
     renderGlossaryRail();
@@ -9271,7 +9274,10 @@ function renderBuilds() {
   if (infoBookActiveTab === "psychubes") {
     if (rarityGroup) rarityGroup.style.display = "none";
     if (afflatusGroup) afflatusGroup.style.display = "none";
-    if (searchInput) searchInput.placeholder = t("builds.searchPsychubes") || "Search Psychubes";
+    if (searchInput) {
+      searchInput.style.display = "";
+      searchInput.placeholder = t("builds.searchPsychubes") || "Search Psychubes";
+    }
     renderPsychubesRail();
     return;
   }
@@ -9279,7 +9285,7 @@ function renderBuilds() {
   if (infoBookActiveTab === "codes") {
     if (rarityGroup) rarityGroup.style.display = "none";
     if (afflatusGroup) afflatusGroup.style.display = "none";
-    if (searchInput) searchInput.placeholder = t("codes.search") || "Search codes";
+    if (searchInput) searchInput.style.display = "none";
     renderCodesRail();
     return;
   }
@@ -9287,14 +9293,20 @@ function renderBuilds() {
   if (infoBookActiveTab === "items") {
     if (rarityGroup) rarityGroup.style.display = "none";
     if (afflatusGroup) afflatusGroup.style.display = "none";
-    if (searchInput) searchInput.placeholder = t("builds.searchItems") || "Search Items";
+    if (searchInput) {
+      searchInput.style.display = "";
+      searchInput.placeholder = t("builds.searchItems") || "Search Items";
+    }
     renderItemsRail();
     return;
   }
 
   if (rarityGroup) rarityGroup.style.display = "";
   if (afflatusGroup) afflatusGroup.style.display = "";
-  if (searchInput) searchInput.placeholder = t("toolbar.search") || "Search Characters";
+  if (searchInput) {
+    searchInput.style.display = "";
+    searchInput.placeholder = t("toolbar.search") || "Search Characters";
+  }
 
   const names = buildsVisibleNames();
   const list = document.getElementById("builds-list");
@@ -10004,7 +10016,7 @@ function ensurePromoCodes() {
 // ----------------- TIERLIST IN INFOBOOK -----------------
 const INFOBOOK_STATE_KEY = "r1999_infobook_state_v1";
 let tierlistSearchQuery = "";
-let tierlistSubTab = "mane"; // "mane" | "character" | "psychube" | "archetype"
+let tierlistSubTab = "character"; // "character" | "psychube" | "mane" | "archetype"
 let farmShopSubTab = "stages"; // "stages" | "shops"
 let farmShopSearchQuery = "";
 let maneBulletinPatchId = "";
@@ -10174,7 +10186,7 @@ function renderTierlistTable() {
         .filter((entry) => {
           if (!entry || !entry.name) return false;
           const canonical = resolveCharacterName(entry.name);
-          if (!isCnEnabled("infobook") && (futureSightChars.has(entry.name) || futureSightChars.has(canonical))) {
+          if (!isCnEnabled("infobook") && isTierlistEntryFutureSight(entry)) {
             return false;
           }
           if (q) {
@@ -10232,14 +10244,20 @@ function isTierlistEntryFutureSight(raw) {
   const n = normalizeTierlistEntry(raw);
   if (!n || n.isTag || !n.name) return false;
   const canonical = resolveCharacterName(n.name);
-  return futureSightChars.has(n.name) || futureSightChars.has(canonical);
+  if (futureSightChars.has(n.name) || futureSightChars.has(canonical)) return true;
+  if (n.euphoria) {
+    const futureTiers = futureSightEuphorias.get(canonical) || futureSightEuphorias.get(n.name);
+    if (futureTiers && futureTiers.has(Number(n.euphoria))) return true;
+  }
+  return false;
 }
 
 function renderManeBulletinTable() {
   const container = document.getElementById("tierlist-table");
   if (!container) return;
 
-  const patches = Array.isArray(maneBulletinData?.patches) ? maneBulletinData.patches : [];
+  const allPatches = Array.isArray(maneBulletinData?.patches) ? maneBulletinData.patches : [];
+  const patches = isCnEnabled("infobook") ? allPatches : allPatches.filter((p) => !p.cnOnly);
   if (!patches.length) {
     renderTierlistComingSoon("tierlist.tabMane");
     return;
@@ -10348,9 +10366,10 @@ function renderManeBulletinTable() {
 
   const rowsHtml = entries.length
     ? entries
-        .map((entry) => {
-          const rankStr = entry.rank != null ? String(entry.rank) : "—";
-          const isTop3 = typeof entry.rank === "number" && entry.rank <= 3;
+        .map((entry, idx) => {
+          const rankNum = typeof entry.rank === "number" ? (isCnEnabled("infobook") ? entry.rank : idx + 1) : null;
+          const rankStr = rankNum != null ? String(rankNum) : (entry.rank != null ? String(entry.rank) : "—");
+          const isTop3 = typeof rankNum === "number" && rankNum <= 3;
           const carriesHtml = (entry.carries || [])
             .map(normalizeTierlistEntry)
             .map((c) => renderTierlistCharCard(c, "mane-card"))
@@ -10373,7 +10392,7 @@ function renderManeBulletinTable() {
             .join("");
 
           return `
-            <tr class="mane-row${isTop3 ? ` is-top-${entry.rank}` : ""}">
+            <tr class="mane-row${isTop3 ? ` is-top-${rankNum}` : ""}">
               <td class="mane-cell-rank"><span class="mane-rank-badge">${escapeHtml(rankStr)}</span></td>
               <td class="mane-cell-carry"><div class="mane-carry-cards">${carriesHtml}</div></td>
               <td class="mane-cell-total"><span class="mane-total-score">${escapeHtml(formatManeScore(entry.totalScore))}</span></td>
@@ -10550,9 +10569,10 @@ function renderArchetypeTierlistTable() {
 
   const rowsHtml = entries.length
     ? entries
-        .map((entry) => {
-          const rankStr = entry.rank != null ? String(entry.rank) : "—";
-          const isTop3 = typeof entry.rank === "number" && entry.rank <= 3;
+        .map((entry, idx) => {
+          const rankNum = typeof entry.rank === "number" ? (isCnEnabled("infobook") ? entry.rank : idx + 1) : null;
+          const rankStr = rankNum != null ? String(rankNum) : (entry.rank != null ? String(entry.rank) : "—");
+          const isTop3 = typeof rankNum === "number" && rankNum <= 3;
           const archLabel = pickArchetypeText(entry.archetype);
           const scoreClass = getArchetypeScoreTierClass(entry.score, isAuto);
           const teamHtml = (entry.team || [])
@@ -10565,7 +10585,7 @@ function renderArchetypeTierlistTable() {
             const stabStr = entry.stabilityRank != null ? `#${entry.stabilityRank}` : "—";
             const patchStr = entry.patch ? `v${entry.patch}` : "—";
             return `
-              <tr class="mane-row${isTop3 ? ` is-top-${entry.rank}` : ""}">
+              <tr class="mane-row${isTop3 ? ` is-top-${rankNum}` : ""}">
                 <td class="mane-cell-rank"><span class="mane-rank-badge">${escapeHtml(rankStr)}</span></td>
                 <td class="arch-cell-name">${escapeHtml(archLabel)}</td>
                 <td class="arch-cell-score"><span class="arch-score-badge ${scoreClass}">${escapeHtml(String(entry.score))}</span></td>
@@ -10578,7 +10598,7 @@ function renderArchetypeTierlistTable() {
 
           const noteStr = pickArchetypeText(entry.note);
           return `
-            <tr class="mane-row${isTop3 ? ` is-top-${entry.rank}` : ""}">
+            <tr class="mane-row${isTop3 ? ` is-top-${rankNum}` : ""}">
               <td class="mane-cell-rank"><span class="mane-rank-badge">${escapeHtml(rankStr)}</span></td>
               <td class="arch-cell-name">${escapeHtml(archLabel)}</td>
               <td class="arch-cell-score"><span class="arch-score-badge ${scoreClass}">${escapeHtml(String(entry.score))}</span></td>
@@ -10702,17 +10722,6 @@ function renderPsychubeTierlistTable() {
 }
 
 function renderTierlistActiveSubTab() {
-  const searchInput = document.getElementById("tierlist-search");
-  if (searchInput) {
-    searchInput.style.display =
-      tierlistSubTab === "character" || tierlistSubTab === "archetype" || tierlistSubTab === "psychube" || tierlistSubTab === "mane"
-        ? ""
-        : "none";
-    searchInput.placeholder =
-      tierlistSubTab === "psychube"
-        ? (t("builds.searchPsychubes") || "Search Psychubes")
-        : (t("toolbar.search") || "Search Characters");
-  }
   document.querySelectorAll(".tierlist-subtab-btn").forEach((btn) => {
     btn.classList.toggle("is-active", btn.dataset.subtab === tierlistSubTab);
   });
@@ -10751,12 +10760,11 @@ function renderTierlistView() {
       <div class="tierlist-view-root" id="tierlist-view-root">
         <div class="tierlist-toolbar">
           <div class="builds-mode-group tierlist-subtabs" role="tablist">
-            <button type="button" class="btn btn-secondary btn-sm builds-mode-btn tierlist-subtab-btn" data-subtab="mane"></button>
             <button type="button" class="btn btn-secondary btn-sm builds-mode-btn tierlist-subtab-btn" data-subtab="character"></button>
             <button type="button" class="btn btn-secondary btn-sm builds-mode-btn tierlist-subtab-btn" data-subtab="psychube"></button>
+            <button type="button" class="btn btn-secondary btn-sm builds-mode-btn tierlist-subtab-btn" data-subtab="mane"></button>
             <button type="button" class="btn btn-secondary btn-sm builds-mode-btn tierlist-subtab-btn" data-subtab="archetype"></button>
           </div>
-          <input type="text" id="tierlist-search" class="search-input tierlist-search" value="${escapeHtml(tierlistSearchQuery)}" />
         </div>
         <div class="tierlist-table" id="tierlist-table"></div>
         <div class="tierlist-card-tooltip" id="tierlist-card-tooltip"></div>
@@ -10791,14 +10799,6 @@ function renderTierlistView() {
         renderTierlistActiveSubTab();
       });
     });
-
-    const searchInput = document.getElementById("tierlist-search");
-    if (searchInput) {
-      searchInput.addEventListener("input", () => {
-        tierlistSearchQuery = searchInput.value;
-        renderTierlistActiveSubTab();
-      });
-    }
   }
 
   const tierlistLabels = {
@@ -10971,7 +10971,6 @@ function renderFarmShopShopsBody(q) {
     return nameText.includes(q) || groupsText.includes(q);
   });
 
-  const noteHtml = `<div class="farmshop-banner-note">${escapeHtml(t("farmShop.shopNote") || "Higher score = better value (compare within the same shop currency).")}</div>`;
   const cardsHtml = filtered.map((shop) => {
     const curIds = Array.isArray(shop.currencyIds)
       ? shop.currencyIds
@@ -11012,7 +11011,7 @@ function renderFarmShopShopsBody(q) {
       </article>`;
   }).join("");
 
-  return `${noteHtml}<div class="farmshop-shop-grid">${cardsHtml}</div>`;
+  return `<div class="farmshop-shop-grid">${cardsHtml}</div>`;
 }
 
 function renderFarmShopActiveSubTab() {
@@ -11051,7 +11050,6 @@ function renderFarmShopView() {
           </div>
           <div class="farmshop-toolbar-right">
             <div class="farmshop-source-wrap"></div>
-            <input type="text" id="farmshop-search" class="search-input tierlist-search" value="${escapeHtml(farmShopSearchQuery)}" />
           </div>
         </div>
         <div class="farmshop-content" id="farmshop-content"></div>
@@ -11067,14 +11065,6 @@ function renderFarmShopView() {
         renderFarmShopActiveSubTab();
       });
     });
-
-    const searchInput = document.getElementById("farmshop-search");
-    if (searchInput) {
-      searchInput.addEventListener("input", () => {
-        farmShopSearchQuery = searchInput.value;
-        renderFarmShopActiveSubTab();
-      });
-    }
   }
 
   const stageBtn = detail.querySelector('.farmshop-subtab-btn[data-subtab="stages"]');
@@ -11086,10 +11076,6 @@ function renderFarmShopView() {
     sourceWrap.innerHTML = meta.sourceUrl
       ? renderTierlistSourceHtml(meta.sourceUrl, "His Bounden Duty")
       : `<span class="farmshop-meta-pill">Source: His Bounden Duty</span>`;
-  }
-  const searchInput = detail.querySelector("#farmshop-search");
-  if (searchInput) {
-    searchInput.placeholder = t("farmShop.search") || "Search material, stage, or shop";
   }
 
   renderFarmShopActiveSubTab();
@@ -11120,15 +11106,7 @@ function renderCodesRail() {
     return;
   }
 
-  const searchInput = document.getElementById("builds-search");
-  const query = (searchInput ? searchInput.value : "").trim().toLowerCase();
-  const entries = promoCodeEntries().filter((entry) => {
-    if (!query) return true;
-    return (
-      entry.code.toLowerCase().includes(query) ||
-      (entry.rewards || []).some((reward) => String(reward.name || "").toLowerCase().includes(query))
-    );
-  });
+  const entries = promoCodeEntries();
 
   if (count) count.textContent = t("codes.count", { n: entries.length });
 
@@ -12787,8 +12765,9 @@ function syncGuideResponsiveLayout() {
 
   const buildsBody = document.querySelector("#builds-modal .builds-body");
   if (buildsBody) buildsBody.classList.toggle("is-list-hidden", !buildsListVisible && !stacked);
+  const hasBuildsList = infoBookActiveTab !== "tierlist" && infoBookActiveTab !== "farmshop";
   const buildsBack = document.getElementById("builds-back");
-  if (buildsBack) buildsBack.hidden = !(stacked && buildsView === "detail");
+  if (buildsBack) buildsBack.hidden = !(stacked && buildsView === "detail" && hasBuildsList);
 
   const rotationsBody = document.querySelector("#rotations-modal .rotations-body");
   if (rotationsBody) rotationsBody.classList.toggle("is-list-hidden", !rotationsListVisible && !stacked);
@@ -22789,7 +22768,61 @@ function initBackgroundMusic() {
   }
 }
 
+function initModalScrollLock() {
+  let locked = false;
+  let savedScrollY = 0;
+
+  const isAnyModalOpen = () => {
+    const backdrops = document.querySelectorAll(".modal-backdrop, .web-icon-lightbox");
+    for (const el of backdrops) {
+      if (el.hidden) continue;
+      if (el.style.display && el.style.display !== "none") return true;
+      if (!el.style.display && getComputedStyle(el).display !== "none") return true;
+    }
+    return false;
+  };
+
+  const sync = () => {
+    const shouldLock = isAnyModalOpen();
+    if (shouldLock === locked) return;
+    locked = shouldLock;
+    if (locked) {
+      savedScrollY = window.scrollY || window.pageYOffset || 0;
+      document.documentElement.classList.add("modal-open");
+      document.body.classList.add("modal-open");
+      document.body.style.top = `-${savedScrollY}px`;
+    } else {
+      document.documentElement.classList.remove("modal-open");
+      document.body.classList.remove("modal-open");
+      document.body.style.top = "";
+      window.scrollTo(0, savedScrollY);
+    }
+  };
+
+  const observer = new MutationObserver(sync);
+  observer.observe(document.body, {
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["style", "hidden", "class"],
+  });
+
+  // Prevent touch-drag on the dark scrim outside modal cards from scrolling iOS viewport.
+  document.addEventListener(
+    "touchmove",
+    (e) => {
+      if (!locked) return;
+      if (e.target && (e.target.classList?.contains("modal-backdrop") || e.target.classList?.contains("web-icon-lightbox"))) {
+        e.preventDefault();
+      }
+    },
+    { passive: false }
+  );
+
+  sync();
+}
+
 // Start
+initModalScrollLock();
 initApp().then(() => {
   if (!isSimPage()) {
     initBackgroundMusic();

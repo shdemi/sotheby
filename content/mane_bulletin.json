@@ -3,6 +3,7 @@
     {
       "id": "4.1",
       "label": "Patch 4.1",
+      "cnOnly": true,
       "rules": [
         "Assume every character is P0 R15, with fully amplified psychubes.",
         "The recorded scores are the max scores that a team has achieved during the contest period.",
@@ -1041,6 +1042,7 @@
     {
       "id": "4.0",
       "label": "Patch 4.0",
+      "cnOnly": true,
       "rules": [
         "Assume every character is P0 R15, with fully amplified psychubes.",
         "The recorded scores are the max scores that a team has achieved during the contest period.",
