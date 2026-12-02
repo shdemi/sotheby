@@ -7513,8 +7513,11 @@ function formatSkillKeywords(text, opts = {}) {
   const renderBracket = (cleanTerm, open, close) => {
     const norm = cleanTerm.replace(/^["'“”‘’]+|["'“”‘’]+$/g, "").trim().toLowerCase();
     const isExcluded = excludeTerms && excludeTerms.has(norm);
-    const hasTooltip = !isExcluded && Boolean(resolveTermEntry(cleanTerm, charName));
-    if (hasTooltip) {
+    const entry = !isExcluded ? resolveTermEntry(cleanTerm, charName) : null;
+    if (entry && String(entry.tagEn || "").toLowerCase() === "afflatus") {
+      return addToken(`<span class="skill-kw-bracket-plain">${open}${escapeHtml(cleanTerm)}${close}</span>`);
+    }
+    if (entry) {
       return addToken(`<span class="skill-kw-bracket" data-term="${escapeHtml(cleanTerm)}">${open}${escapeHtml(cleanTerm)}${close}</span>`);
     }
     return addToken(`<span class="skill-kw-bracket-plain">${open}${escapeHtml(cleanTerm)}${close}</span>`);
