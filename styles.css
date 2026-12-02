@@ -8348,117 +8348,27 @@ body.guide-rail-resizing * {
   color: #9e9b95;
 }
 
-.build-matrix-svg-wrap {
-  width: 100%;
-  overflow-x: auto;
+.build-matrix-bars {
+  flex: none;
+  height: 180px;
+  min-height: 180px;
+  align-items: stretch;
 }
 
-.build-matrix-svg {
-  display: block;
-  width: 100%;
-  min-width: 440px;
-  height: auto;
-  font-family: 'gg sans', 'Noto Sans', 'Segoe UI', Arial, Helvetica, sans-serif;
-  font-variant-numeric: tabular-nums;
+.build-matrix-bars .build-chart-bar.is-muted {
+  opacity: 0.35;
 }
 
-.build-matrix-grid {
-  stroke: rgba(255, 255, 255, 0.08);
-  stroke-width: 1;
-  stroke-dasharray: 3 3;
+.build-matrix-bars .build-chart-bar.is-highlight {
+  background: #ED7D31;
 }
 
-.build-matrix-axis {
-  fill: #8c8a86;
-  font-size: 10px;
-  font-weight: 600;
+.build-matrix-bars .build-chart-val.is-highlight {
+  color: #ED7D31;
 }
 
-.build-matrix-path {
-  stroke: #ED7D31;
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
-  animation: buildMatrixDraw 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.build-matrix-area {
-  opacity: 0;
-  animation: buildMatrixAreaFade 0.45s ease 0.15s forwards;
-}
-
-.build-matrix-node {
-  opacity: 0;
-  animation: buildMatrixNodeIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) calc(0.08s + var(--node-index, 0) * 0.055s) forwards;
-}
-
-@keyframes buildMatrixDraw {
-  to { stroke-dashoffset: 0; }
-}
-
-@keyframes buildMatrixAreaFade {
-  to { opacity: 1; }
-}
-
-@keyframes buildMatrixNodeIn {
-  from {
-    opacity: 0;
-    transform: translateY(5px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .build-matrix-path,
-  .build-matrix-area,
-  .build-matrix-node {
-    animation: none;
-    opacity: 1;
-    stroke-dashoffset: 0;
-  }
-}
-
-.build-matrix-dot {
-  fill: #ED7D31;
-  stroke: #1e1d1b;
-  stroke-width: 2;
-}
-
-.build-matrix-dot-halo {
-  fill: rgba(237, 125, 49, 0.22);
-}
-
-.build-matrix-dot-empty {
-  fill: #1e1d1b;
-  stroke: #6E6B66;
-  stroke-width: 1.8;
-  stroke-dasharray: 2 2;
-}
-
-.build-matrix-val {
-  fill: #ECE5D9;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.build-matrix-val.is-highlight {
-  fill: #ED7D31;
-  font-size: 12px;
-}
-
-.build-matrix-val.is-empty {
-  fill: #6E6B66;
-}
-
-.build-matrix-xlabel {
-  fill: #B5B5B3;
-  font-size: 11px;
-  font-weight: 700;
+.build-matrix-bars .build-chart-val.is-empty {
+  color: #6E6B66;
 }
 
 /* Respect the OS "reduce motion" preference: show everything immediately. */

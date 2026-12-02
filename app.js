@@ -11267,7 +11267,7 @@ function renderCodesDetail() {
 
 let activeMatrixCol = 0;
 
-function renderMatrixLineGraphHtml(chart, selfName, colIdx) {
+function renderMatrixBarChartHtml(chart, selfName, colIdx, accent) {
   const safeCol = Math.max(0, Math.min((chart.cols || []).length - 1, colIdx));
   const partnerLabel = chart.partner ? displayCharName(chart.partner) : "";
   const tabsHtml = (chart.cols || [])
@@ -11277,86 +11277,29 @@ function renderMatrixLineGraphHtml(chart, selfName, colIdx) {
     })
     .join("");
 
-  // Fixed 80%..480% scale so switching Paper Heron P0 -> P5 visibly lifts the curve up to 443%.
-  const minY = 80;
-  const maxY = 480;
-  const W = 640;
-  const H = 220;
-  const padL = 48;
-  const padR = 28;
-  const padT = 26;
-  const padB = 34;
-  const plotW = W - padL - padR;
-  const plotH = H - padT - padB;
-
-  const yFor = (val) => padT + plotH * (1 - (val - minY) / (maxY - minY));
   const rows = chart.rows || [];
-  const xFor = (i) => padL + (rows.length > 1 ? (plotW * i) / (rows.length - 1) : plotW / 2);
-
-  const gridTicks = [100, 200, 300, 400];
-  const gridHtml = gridTicks
-    .map((tick) => {
-      const y = yFor(tick).toFixed(1);
-      return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" class="build-matrix-grid" />
-        <text x="${padL - 8}" y="${(Number(y) + 3.5).toFixed(1)}" text-anchor="end" class="build-matrix-axis">${tick}%</text>`;
-    })
-    .join("");
-
-  // Build points: null (e.g. P1 '-') interpolates linearly between neighbors for the dashed bridge.
-  const rawPts = rows.map((row, i) => {
-    const val = row.vals[safeCol];
-    const isMissing = val === null || val === undefined || val === "";
-    const highlights = Array.isArray(row.highlight) ? row.highlight : [];
-    return {
-      i,
-      portrait: row.portrait,
-      val: isMissing ? null : Number(val),
-      isMissing,
-      isHighlight: highlights.includes(safeCol),
-      x: xFor(i),
-    };
-  });
-
-  // Missing point (e.g. P1 '-') means 0% change, so keep it flat at the previous value.
+  // Fixed 0..450% scale so switching Paper Heron P0 -> P5 visibly grows the bars up to 443%.
+  const maxScale = 450;
   let lastVal = 100;
-  const pts = rawPts.map((pt) => {
-    if (!pt.isMissing) {
-      lastVal = pt.val;
-      return { ...pt, y: yFor(pt.val) };
-    }
-    return { ...pt, y: yFor(lastVal) };
-  });
-
-  const areaPath = pts.length >= 2
-    ? `M ${pts[0].x.toFixed(1)},${(padT + plotH).toFixed(1)} ` +
-      pts.map((p) => `L ${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ") +
-      ` L ${pts[pts.length - 1].x.toFixed(1)},${(padT + plotH).toFixed(1)} Z`
-    : "";
-
-  const linePath = pts.length >= 2
-    ? `M ${pts[0].x.toFixed(1)},${pts[0].y.toFixed(1)} ` +
-      pts.slice(1).map((p) => `L ${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ")
-    : "";
-
-  const nodesHtml = pts
-    .map((p, idx) => {
-      const x = p.x.toFixed(1);
-      const y = p.y.toFixed(1);
-      const xLabel = `<text x="${x}" y="${H - 10}" text-anchor="middle" class="build-matrix-xlabel">${escapeHtml(fmtPortrait(p.portrait))}</text>`;
-      if (p.isMissing) {
-        return `<g class="build-matrix-node is-empty" style="--node-index:${idx}">
-          <circle cx="${x}" cy="${y}" r="4" class="build-matrix-dot-empty" />
-          <text x="${x}" y="${(p.y - 10).toFixed(1)}" text-anchor="middle" class="build-matrix-val is-empty">-</text>
-          ${xLabel}
-        </g>`;
-      }
-      const halo = p.isHighlight ? `<circle cx="${x}" cy="${y}" r="8" class="build-matrix-dot-halo" />` : "";
-      return `<g class="build-matrix-node${p.isHighlight ? " is-highlight" : ""}" style="--node-index:${idx}">
-        ${halo}
-        <circle cx="${x}" cy="${y}" r="${p.isHighlight ? 5 : 4}" class="build-matrix-dot" />
-        <text x="${x}" y="${(p.y - 11).toFixed(1)}" text-anchor="middle" class="build-matrix-val${p.isHighlight ? " is-highlight" : ""}">${p.val}%</text>
-        ${xLabel}
-      </g>`;
+  const colsHtml = rows
+    .map((row, idx) => {
+      const raw = row.vals[safeCol];
+      const isMissing = raw === null || raw === undefined || raw === "";
+      const val = isMissing ? lastVal : Number(raw);
+      if (!isMissing) lastVal = val;
+      const highlights = Array.isArray(row.highlight) ? row.highlight : [];
+      const isHighlight = !isMissing && highlights.includes(safeCol);
+      const pct = Math.max(0, Math.min(100, (val / maxScale) * 100));
+      const barCls = `build-chart-bar${isMissing ? " is-muted" : ""}${isHighlight ? " is-highlight" : ""}`;
+      const valCls = `build-chart-val${isMissing ? " is-empty" : ""}${isHighlight ? " is-highlight" : ""}`;
+      return `
+        <div class="build-chart-col" style="--bar-index:${idx}">
+          <span class="${valCls}">${isMissing ? "-" : `${val}%`}</span>
+          <span class="build-chart-track">
+            <span class="${barCls}" style="height:${pct.toFixed(1)}%"></span>
+          </span>
+          <span class="build-chart-badge">${escapeHtml(fmtPortrait(row.portrait))}</span>
+        </div>`;
     })
     .join("");
 
@@ -11367,20 +11310,7 @@ function renderMatrixLineGraphHtml(chart, selfName, colIdx) {
       <div class="build-matrix-tabs" role="tablist">${tabsHtml}</div>
       <span class="build-matrix-sub">${escapeHtml(subLabel)}</span>
     </div>
-    <div class="build-matrix-svg-wrap">
-      <svg viewBox="0 0 ${W} ${H}" class="build-matrix-svg" role="img" aria-label="${escapeHtml(subLabel)}">
-        <defs>
-          <linearGradient id="buildMatrixAreaGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#ED7D31" stop-opacity="0.24" />
-            <stop offset="100%" stop-color="#ED7D31" stop-opacity="0.02" />
-          </linearGradient>
-        </defs>
-        ${gridHtml}
-        ${areaPath ? `<path d="${areaPath}" fill="url(#buildMatrixAreaGrad)" class="build-matrix-area" />` : ""}
-        ${linePath ? `<path d="${linePath}" pathLength="100" fill="none" class="build-matrix-path" />` : ""}
-        ${nodesHtml}
-      </svg>
-    </div>
+    <div class="build-chart build-matrix-bars" style="--build-accent:${accent}">${colsHtml}</div>
   </div>`;
 }
 
@@ -11428,7 +11358,7 @@ function renderBuildsDetail() {
 
   const chartHtml = (chart) => {
     if (chart.type === "matrix") {
-      return `<div class="build-matrix-host" data-matrix-host>${renderMatrixLineGraphHtml(chart, displayCharName(name), activeMatrixCol)}</div>`;
+      return `<div class="build-matrix-host" data-matrix-host>${renderMatrixBarChartHtml(chart, displayCharName(name), activeMatrixCol, accent)}</div>`;
     }
     return `<div class="build-chart" style="--build-accent:${accent}">${chart.bars
       .map((p, index) => {
@@ -11597,7 +11527,7 @@ function renderBuildsDetail() {
       matrixHost.querySelectorAll("[data-matrix-col]").forEach((btn) => {
         btn.addEventListener("click", () => {
           activeMatrixCol = Number(btn.dataset.matrixCol) || 0;
-          matrixHost.innerHTML = renderMatrixLineGraphHtml(matrixChart, displayCharName(name), activeMatrixCol);
+          matrixHost.innerHTML = renderMatrixBarChartHtml(matrixChart, displayCharName(name), activeMatrixCol, accent);
           wireMatrixTabs();
         });
       });
