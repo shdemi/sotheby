@@ -9045,7 +9045,7 @@ function guideProgressionFor(name) {
   return raw
     .filter((chart) => chart && typeof chart === "object")
     .map((chart) => ({
-      label: String(chart.label || "").trim(),
+      label: chart.label && typeof chart.label === "object" ? chart.label : String(chart.label || "").trim(),
       bars: Array.isArray(chart.bars) ? chart.bars.filter(Boolean) : [],
     }))
     .filter((chart) => chart.bars.length);
