@@ -12091,7 +12091,6 @@ body.guide-rail-resizing * {
   height: var(--rot-corner);
   border-right: calc(2px * var(--rot-scale, 1)) solid #E09532;
   border-bottom: calc(2px * var(--rot-scale, 1)) solid #E09532;
-  border-bottom-right-radius: calc(8px * var(--rot-scale, 1));
   pointer-events: none;
 }
 

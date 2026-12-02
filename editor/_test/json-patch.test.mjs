@@ -354,18 +354,19 @@ console.log("\n=== reorderProperty ===");
   const original = read("teams.json");
   const doc = new JsonDoc(original);
   const keysBefore = Object.keys(doc.value);
+  const targetKey = keysBefore[0];
 
-  const moved = doc.reorderProperty([], "Conduit", 3);
+  const moved = doc.reorderProperty([], targetKey, 3);
   check("reorder reports a change", moved === true);
   const after = doc.toString();
   check("reordered file is valid JSON", parses(after));
 
   const keysAfter = Object.keys(JSON.parse(after));
   check("key count unchanged", keysAfter.length === keysBefore.length, `${keysBefore.length} -> ${keysAfter.length}`);
-  check("the moved key is at index 3", keysAfter[3] === "Conduit", JSON.stringify(keysAfter.slice(0, 5)));
+  check("the moved key is at index 3", keysAfter[3] === targetKey, JSON.stringify(keysAfter.slice(0, 5)));
   check(
     "the other keys kept their relative order",
-    keysAfter.filter((k) => k !== "Conduit").join("|") === keysBefore.filter((k) => k !== "Conduit").join("|")
+    keysAfter.filter((k) => k !== targetKey).join("|") === keysBefore.filter((k) => k !== targetKey).join("|")
   );
   check("no key was lost", keysBefore.every((k) => keysAfter.includes(k)));
 
@@ -383,19 +384,19 @@ console.log("\n=== reorderProperty ===");
   check("every entry block is byte-identical after the move", verbatim === keysBefore.length, `${verbatim}/${keysBefore.length}`);
 
   // Moving it back must restore the file exactly.
-  doc.reorderProperty([], "Conduit", 0);
+  doc.reorderProperty([], targetKey, 0);
   check("moving it back is byte-identical", doc.toString() === original, "differs");
 
   // A no-op reorder must not touch the file.
   const doc2 = new JsonDoc(original);
-  check("reordering to the same index is a no-op", doc2.reorderProperty([], "Conduit", 0) === false);
+  check("reordering to the same index is a no-op", doc2.reorderProperty([], targetKey, 0) === false);
   check("and it did not change the text", doc2.toString() === original);
 
   // Out-of-range indices clamp instead of throwing.
   const doc3 = new JsonDoc(original);
-  doc3.reorderProperty([], "Conduit", 999);
+  doc3.reorderProperty([], targetKey, 999);
   const clamped = Object.keys(JSON.parse(doc3.toString()));
-  check("an out-of-range index clamps to the end", clamped[clamped.length - 1] === "Conduit", JSON.stringify(clamped.slice(-2)));
+  check("an out-of-range index clamps to the end", clamped[clamped.length - 1] === targetKey, JSON.stringify(clamped.slice(-2)));
 
   // An unknown key is a no-op.
   const doc4 = new JsonDoc(original);
