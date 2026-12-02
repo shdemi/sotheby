@@ -9039,16 +9039,28 @@ function guideProgressionFor(name) {
       : [];
 
   // Legacy shape: one flat bar list, which is a single chart with no title.
-  const isLegacy = raw.every((entry) => entry && typeof entry === "object" && !Array.isArray(entry.bars));
+  const isLegacy = raw.every((entry) => entry && typeof entry === "object" && !Array.isArray(entry.bars) && entry.type !== "matrix");
   if (isLegacy) return raw.length ? [{ label: "", bars: raw }] : [];
 
   return raw
     .filter((chart) => chart && typeof chart === "object")
-    .map((chart) => ({
-      label: chart.label && typeof chart.label === "object" ? chart.label : String(chart.label || "").trim(),
-      bars: Array.isArray(chart.bars) ? chart.bars.filter(Boolean) : [],
-    }))
-    .filter((chart) => chart.bars.length);
+    .map((chart) => {
+      const label = chart.label && typeof chart.label === "object" ? chart.label : String(chart.label || "").trim();
+      if (chart.type === "matrix" && Array.isArray(chart.rows)) {
+        return {
+          type: "matrix",
+          label,
+          partner: String(chart.partner || "").trim(),
+          cols: Array.isArray(chart.cols) ? chart.cols : [],
+          rows: chart.rows.filter((r) => r && Array.isArray(r.vals)),
+        };
+      }
+      return {
+        label,
+        bars: Array.isArray(chart.bars) ? chart.bars.filter(Boolean) : [],
+      };
+    })
+    .filter((chart) => (chart.type === "matrix" ? chart.rows.length : chart.bars.length));
 }
 
 /** Build record for a character, resolved through aliases. */
@@ -9564,6 +9576,9 @@ function calculatePsychubeStats(p, lvl) {
   const specialStats = [];
   const isCn = currentLang === "cn";
   if (bAttr.attack) specialStats.push({ name: isCn ? "攻击" : "ATK", val: `${(bAttr.attack / 10).toFixed(0)}%` });
+  if (bAttr.hp) specialStats.push({ name: isCn ? "生命" : "HP", val: `${(bAttr.hp / 10).toFixed(0)}%` });
+  if (bAttr.def) specialStats.push({ name: isCn ? "现实防御" : "Reality DEF", val: `${(bAttr.def / 10).toFixed(0)}%` });
+  if (bAttr.mdef) specialStats.push({ name: isCn ? "精神防御" : "Mental DEF", val: `${(bAttr.mdef / 10).toFixed(0)}%` });
   if (bAttr.cri) specialStats.push({ name: isCn ? "暴击率" : "Crit Rate", val: `${(bAttr.cri / 10).toFixed(0)}%` });
   if (bAttr.criDmg) specialStats.push({ name: isCn ? "暴击创伤" : "Crit DMG", val: `${(bAttr.criDmg / 10).toFixed(0)}%` });
   if (bAttr.heal) specialStats.push({ name: isCn ? "治疗率" : "Healing Done", val: `${(bAttr.heal / 10).toFixed(0)}%` });
@@ -9571,6 +9586,7 @@ function calculatePsychubeStats(p, lvl) {
   if (bAttr.normalSkillRate) specialStats.push({ name: isCn ? "术法威力" : "Incantation Might", val: `${(bAttr.normalSkillRate / 10).toFixed(0)}%` });
   if (bAttr.addDmg) specialStats.push({ name: isCn ? "创伤加成" : "DMG Dealt", val: `${(bAttr.addDmg / 10).toFixed(0)}%` });
   if (bAttr.dropDmg) specialStats.push({ name: isCn ? "受创减免" : "DMG Taken Reduction", val: `${(bAttr.dropDmg / 10).toFixed(0)}%` });
+  if (bAttr.revive) specialStats.push({ name: isCn ? "受创回复" : "DMG Heal", val: `${(bAttr.revive / 10).toFixed(0)}%` });
 
   return {
     atk: curAtk,
@@ -11249,6 +11265,125 @@ function renderCodesDetail() {
   });
 }
 
+let activeMatrixCol = 0;
+
+function renderMatrixLineGraphHtml(chart, selfName, colIdx) {
+  const safeCol = Math.max(0, Math.min((chart.cols || []).length - 1, colIdx));
+  const partnerLabel = chart.partner ? displayCharName(chart.partner) : "";
+  const tabsHtml = (chart.cols || [])
+    .map((c, idx) => {
+      const text = partnerLabel ? `${partnerLabel} ${fmtPortrait(c)}` : fmtPortrait(c);
+      return `<button type="button" class="build-matrix-tab${idx === safeCol ? " is-active" : ""}" data-matrix-col="${idx}">${escapeHtml(text)}</button>`;
+    })
+    .join("");
+
+  // Fixed 80%..480% scale so switching Paper Heron P0 -> P5 visibly lifts the curve up to 443%.
+  const minY = 80;
+  const maxY = 480;
+  const W = 640;
+  const H = 220;
+  const padL = 48;
+  const padR = 28;
+  const padT = 26;
+  const padB = 34;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+
+  const yFor = (val) => padT + plotH * (1 - (val - minY) / (maxY - minY));
+  const rows = chart.rows || [];
+  const xFor = (i) => padL + (rows.length > 1 ? (plotW * i) / (rows.length - 1) : plotW / 2);
+
+  const gridTicks = [100, 200, 300, 400];
+  const gridHtml = gridTicks
+    .map((tick) => {
+      const y = yFor(tick).toFixed(1);
+      return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" class="build-matrix-grid" />
+        <text x="${padL - 8}" y="${(Number(y) + 3.5).toFixed(1)}" text-anchor="end" class="build-matrix-axis">${tick}%</text>`;
+    })
+    .join("");
+
+  // Build points: null (e.g. P1 '-') interpolates linearly between neighbors for the dashed bridge.
+  const rawPts = rows.map((row, i) => {
+    const val = row.vals[safeCol];
+    const isMissing = val === null || val === undefined || val === "";
+    const highlights = Array.isArray(row.highlight) ? row.highlight : [];
+    return {
+      i,
+      portrait: row.portrait,
+      val: isMissing ? null : Number(val),
+      isMissing,
+      isHighlight: highlights.includes(safeCol),
+      x: xFor(i),
+    };
+  });
+
+  // Missing point (e.g. P1 '-') means 0% change, so keep it flat at the previous value.
+  let lastVal = 100;
+  const pts = rawPts.map((pt) => {
+    if (!pt.isMissing) {
+      lastVal = pt.val;
+      return { ...pt, y: yFor(pt.val) };
+    }
+    return { ...pt, y: yFor(lastVal) };
+  });
+
+  const areaPath = pts.length >= 2
+    ? `M ${pts[0].x.toFixed(1)},${(padT + plotH).toFixed(1)} ` +
+      pts.map((p) => `L ${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ") +
+      ` L ${pts[pts.length - 1].x.toFixed(1)},${(padT + plotH).toFixed(1)} Z`
+    : "";
+
+  const linePath = pts.length >= 2
+    ? `M ${pts[0].x.toFixed(1)},${pts[0].y.toFixed(1)} ` +
+      pts.slice(1).map((p) => `L ${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ")
+    : "";
+
+  const nodesHtml = pts
+    .map((p, idx) => {
+      const x = p.x.toFixed(1);
+      const y = p.y.toFixed(1);
+      const xLabel = `<text x="${x}" y="${H - 10}" text-anchor="middle" class="build-matrix-xlabel">${escapeHtml(fmtPortrait(p.portrait))}</text>`;
+      if (p.isMissing) {
+        return `<g class="build-matrix-node is-empty" style="--node-index:${idx}">
+          <circle cx="${x}" cy="${y}" r="4" class="build-matrix-dot-empty" />
+          <text x="${x}" y="${(p.y - 10).toFixed(1)}" text-anchor="middle" class="build-matrix-val is-empty">-</text>
+          ${xLabel}
+        </g>`;
+      }
+      const halo = p.isHighlight ? `<circle cx="${x}" cy="${y}" r="8" class="build-matrix-dot-halo" />` : "";
+      return `<g class="build-matrix-node${p.isHighlight ? " is-highlight" : ""}" style="--node-index:${idx}">
+        ${halo}
+        <circle cx="${x}" cy="${y}" r="${p.isHighlight ? 5 : 4}" class="build-matrix-dot" />
+        <text x="${x}" y="${(p.y - 11).toFixed(1)}" text-anchor="middle" class="build-matrix-val${p.isHighlight ? " is-highlight" : ""}">${p.val}%</text>
+        ${xLabel}
+      </g>`;
+    })
+    .join("");
+
+  const subLabel = `${selfName} (${fmtPortrait(0)}–${fmtPortrait(5)})`;
+
+  return `<div class="build-matrix-board">
+    <div class="build-matrix-head">
+      <div class="build-matrix-tabs" role="tablist">${tabsHtml}</div>
+      <span class="build-matrix-sub">${escapeHtml(subLabel)}</span>
+    </div>
+    <div class="build-matrix-svg-wrap">
+      <svg viewBox="0 0 ${W} ${H}" class="build-matrix-svg" role="img" aria-label="${escapeHtml(subLabel)}">
+        <defs>
+          <linearGradient id="buildMatrixAreaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ED7D31" stop-opacity="0.24" />
+            <stop offset="100%" stop-color="#ED7D31" stop-opacity="0.02" />
+          </linearGradient>
+        </defs>
+        ${gridHtml}
+        ${areaPath ? `<path d="${areaPath}" fill="url(#buildMatrixAreaGrad)" class="build-matrix-area" />` : ""}
+        ${linePath ? `<path d="${linePath}" pathLength="100" fill="none" class="build-matrix-path" />` : ""}
+        ${nodesHtml}
+      </svg>
+    </div>
+  </div>`;
+}
+
 function renderBuildsDetail() {
   const host = document.getElementById("builds-detail");
   if (!host) return;
@@ -11292,6 +11427,9 @@ function renderBuildsDetail() {
   }
 
   const chartHtml = (chart) => {
+    if (chart.type === "matrix") {
+      return `<div class="build-matrix-host" data-matrix-host>${renderMatrixLineGraphHtml(chart, displayCharName(name), activeMatrixCol)}</div>`;
+    }
     return `<div class="build-chart" style="--build-accent:${accent}">${chart.bars
       .map((p, index) => {
         const val = Math.max(0, Number(p.val) || 0);
@@ -11386,7 +11524,7 @@ function renderBuildsDetail() {
   const sideSections = psychubeSection + resonanceSection;
   // One chart keeps the two-column layout; several charts take the full width
   // so they can sit side by side above the loadout cards.
-  const stacked = charts.length > 2;
+  const stacked = charts.length > 2 || charts.some((c) => c.type === "matrix");
   const singleColumn = !chartSection || !sideSections;
 
   const notesHtml = build.notes
@@ -11451,6 +11589,21 @@ function renderBuildsDetail() {
     </div>
   `;
   setupCharacterSkillsListeners(host);
+
+  const matrixHost = host.querySelector("[data-matrix-host]");
+  const matrixChart = charts.find((c) => c.type === "matrix");
+  if (matrixHost && matrixChart) {
+    const wireMatrixTabs = () => {
+      matrixHost.querySelectorAll("[data-matrix-col]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeMatrixCol = Number(btn.dataset.matrixCol) || 0;
+          matrixHost.innerHTML = renderMatrixLineGraphHtml(matrixChart, displayCharName(name), activeMatrixCol);
+          wireMatrixTabs();
+        });
+      });
+    };
+    wireMatrixTabs();
+  }
 
   const shareBtn = host.querySelector("[data-builds-share]");
   if (shareBtn) {

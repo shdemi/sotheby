@@ -36,6 +36,7 @@ const BREAK_KEYS = [
   "addDmg",
   "dropDmg",
   "heal",
+  "revive",
   "clutch",
   "normalSkillRate",
 ];

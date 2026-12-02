@@ -32,6 +32,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -48,6 +49,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -64,6 +66,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -80,6 +83,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -150,6 +154,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 120,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -166,6 +171,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 140,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -182,6 +188,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 160,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -198,6 +205,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 180,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -268,6 +276,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -284,6 +293,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -300,6 +310,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -316,6 +327,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -386,6 +398,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -402,6 +415,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -418,6 +432,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -434,6 +449,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -504,6 +520,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -520,6 +537,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -536,6 +554,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -552,6 +571,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -622,6 +642,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -638,6 +659,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -654,6 +676,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -670,6 +693,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -740,6 +764,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -756,6 +781,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -772,6 +798,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -788,6 +815,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -858,6 +886,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -874,6 +903,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -890,6 +920,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -906,6 +937,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -976,6 +1008,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -992,6 +1025,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -1008,6 +1042,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -1024,6 +1059,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -1094,6 +1130,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -1110,6 +1147,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -1126,6 +1164,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -1142,6 +1181,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -1212,6 +1252,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -1228,6 +1269,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -1244,6 +1286,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -1260,6 +1303,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -1330,6 +1374,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -1346,6 +1391,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -1362,6 +1408,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -1378,6 +1425,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -1448,6 +1496,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -1464,6 +1513,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -1480,6 +1530,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -1496,6 +1547,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -1566,6 +1618,7 @@
         "addDmg": 0,
         "dropDmg": 60,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -1582,6 +1635,7 @@
         "addDmg": 0,
         "dropDmg": 80,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -1598,6 +1652,7 @@
         "addDmg": 0,
         "dropDmg": 100,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -1614,6 +1669,7 @@
         "addDmg": 0,
         "dropDmg": 120,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -1684,6 +1740,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -1700,6 +1757,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -1716,6 +1774,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -1732,6 +1791,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -1802,6 +1862,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -1818,6 +1879,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -1834,6 +1896,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -1850,6 +1913,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -1920,6 +1984,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -1936,6 +2001,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -1952,6 +2018,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -1968,6 +2035,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -2038,6 +2106,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -2054,6 +2123,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -2070,6 +2140,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -2086,6 +2157,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -2156,6 +2228,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -2172,6 +2245,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -2188,6 +2262,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -2204,6 +2279,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -2274,6 +2350,7 @@
         "addDmg": 60,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -2290,6 +2367,7 @@
         "addDmg": 80,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -2306,6 +2384,7 @@
         "addDmg": 100,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -2322,6 +2401,7 @@
         "addDmg": 120,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -2392,6 +2472,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -2408,6 +2489,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -2424,6 +2506,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -2440,6 +2523,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -2510,6 +2594,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -2526,6 +2611,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -2542,6 +2628,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -2558,6 +2645,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -2628,6 +2716,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -2644,6 +2733,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -2660,6 +2750,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -2676,6 +2767,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -2746,6 +2838,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -2762,6 +2855,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -2778,6 +2872,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -2794,6 +2889,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -2864,6 +2960,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -2880,6 +2977,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -2896,6 +2994,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -2912,6 +3011,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -2982,6 +3082,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -2998,6 +3099,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -3014,6 +3116,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -3030,6 +3133,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -3100,6 +3204,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -3116,6 +3221,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -3132,6 +3238,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -3148,6 +3255,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -3218,6 +3326,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -3234,6 +3343,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -3250,6 +3360,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -3266,6 +3377,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -3336,6 +3448,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -3352,6 +3465,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -3368,6 +3482,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -3384,6 +3499,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -3454,6 +3570,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -3470,6 +3587,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -3486,6 +3604,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -3502,6 +3621,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -3572,6 +3692,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -3588,6 +3709,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -3604,6 +3726,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -3620,6 +3743,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -3690,6 +3814,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -3706,6 +3831,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -3722,6 +3848,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -3738,6 +3865,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -3808,6 +3936,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -3824,6 +3953,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -3840,6 +3970,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -3856,6 +3987,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -3926,6 +4058,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -3942,6 +4075,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -3958,6 +4092,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -3974,6 +4109,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -4044,6 +4180,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -4060,6 +4197,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -4076,6 +4214,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -4092,6 +4231,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -4162,6 +4302,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -4178,6 +4319,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -4194,6 +4336,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -4210,6 +4353,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -4280,6 +4424,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 120
       },
@@ -4296,6 +4441,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 140
       },
@@ -4312,6 +4458,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 160
       },
@@ -4328,6 +4475,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 180
       }
@@ -4398,6 +4546,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -4414,6 +4563,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -4430,6 +4580,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -4446,6 +4597,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -4516,6 +4668,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 120,
         "normalSkillRate": 0
       },
@@ -4532,6 +4685,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 140,
         "normalSkillRate": 0
       },
@@ -4548,6 +4702,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 160,
         "normalSkillRate": 0
       },
@@ -4564,6 +4719,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 180,
         "normalSkillRate": 0
       }
@@ -4634,6 +4790,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -4650,6 +4807,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -4666,6 +4824,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -4682,6 +4841,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -4752,6 +4912,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -4768,6 +4929,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -4784,6 +4946,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -4800,6 +4963,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -4870,6 +5034,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -4886,6 +5051,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -4902,6 +5068,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -4918,6 +5085,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -4988,6 +5156,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -5004,6 +5173,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -5020,6 +5190,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -5036,6 +5207,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -5106,6 +5278,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -5122,6 +5295,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -5138,6 +5312,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -5154,6 +5329,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -5224,6 +5400,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -5240,6 +5417,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -5256,6 +5434,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -5272,6 +5451,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -5342,6 +5522,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -5358,6 +5539,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -5374,6 +5556,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -5390,6 +5573,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -5460,6 +5644,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -5476,6 +5661,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -5492,6 +5678,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -5508,6 +5695,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -5578,6 +5766,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -5594,6 +5783,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -5610,6 +5800,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -5626,6 +5817,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -5696,6 +5888,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -5712,6 +5905,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -5728,6 +5922,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -5744,6 +5939,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -5814,6 +6010,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 120,
         "normalSkillRate": 0
       },
@@ -5830,6 +6027,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 140,
         "normalSkillRate": 0
       },
@@ -5846,6 +6044,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 160,
         "normalSkillRate": 0
       },
@@ -5862,6 +6061,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 180,
         "normalSkillRate": 0
       }
@@ -5932,6 +6132,7 @@
         "addDmg": 60,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -5948,6 +6149,7 @@
         "addDmg": 80,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -5964,6 +6166,7 @@
         "addDmg": 100,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -5980,6 +6183,7 @@
         "addDmg": 120,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -6050,6 +6254,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 120
       },
@@ -6066,6 +6271,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 140
       },
@@ -6082,6 +6288,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 160
       },
@@ -6098,6 +6305,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 180
       }
@@ -6168,6 +6376,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 120
       },
@@ -6184,6 +6393,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 140
       },
@@ -6200,6 +6410,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 160
       },
@@ -6216,6 +6427,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 180
       }
@@ -6286,6 +6498,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -6302,6 +6515,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -6318,6 +6532,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -6334,6 +6549,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -6404,6 +6620,7 @@
         "addDmg": 60,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -6420,6 +6637,7 @@
         "addDmg": 80,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -6436,6 +6654,7 @@
         "addDmg": 100,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -6452,6 +6671,7 @@
         "addDmg": 120,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -6522,6 +6742,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -6538,6 +6759,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -6554,6 +6776,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -6570,6 +6793,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -6640,6 +6864,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 120,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -6656,6 +6881,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 140,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -6672,6 +6898,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 160,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -6688,6 +6915,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 180,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -6758,6 +6986,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 120,
         "normalSkillRate": 0
       },
@@ -6774,6 +7003,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 140,
         "normalSkillRate": 0
       },
@@ -6790,6 +7020,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 160,
         "normalSkillRate": 0
       },
@@ -6806,6 +7037,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 180,
         "normalSkillRate": 0
       }
@@ -6876,6 +7108,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -6892,6 +7125,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -6908,6 +7142,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -6924,6 +7159,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -6994,6 +7230,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 120
       },
@@ -7010,6 +7247,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 140
       },
@@ -7026,6 +7264,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 160
       },
@@ -7042,6 +7281,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 180
       }
@@ -7112,6 +7352,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -7128,6 +7369,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -7144,6 +7386,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -7160,6 +7403,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -7230,6 +7474,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 120
       },
@@ -7246,6 +7491,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 140
       },
@@ -7262,6 +7508,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 160
       },
@@ -7278,6 +7525,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 180
       }
@@ -7348,6 +7596,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 120,
         "normalSkillRate": 0
       },
@@ -7364,6 +7613,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 140,
         "normalSkillRate": 0
       },
@@ -7380,6 +7630,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 160,
         "normalSkillRate": 0
       },
@@ -7396,6 +7647,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 180,
         "normalSkillRate": 0
       }
@@ -7466,6 +7718,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -7482,6 +7735,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -7498,6 +7752,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -7514,6 +7769,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -7584,6 +7840,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -7600,6 +7857,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -7616,6 +7874,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -7632,6 +7891,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -7702,6 +7962,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -7718,6 +7979,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -7734,6 +7996,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -7750,6 +8013,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -7820,6 +8084,7 @@
         "addDmg": 60,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -7836,6 +8101,7 @@
         "addDmg": 80,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -7852,6 +8118,7 @@
         "addDmg": 100,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -7868,6 +8135,7 @@
         "addDmg": 120,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -7938,6 +8206,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 120,
         "normalSkillRate": 0
       },
@@ -7954,6 +8223,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 140,
         "normalSkillRate": 0
       },
@@ -7970,6 +8240,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 160,
         "normalSkillRate": 0
       },
@@ -7986,6 +8257,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 180,
         "normalSkillRate": 0
       }
@@ -8056,6 +8328,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 120,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -8072,6 +8345,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 140,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -8088,6 +8362,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 160,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -8104,6 +8379,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 180,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -8174,6 +8450,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -8190,6 +8467,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -8206,6 +8484,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -8222,6 +8501,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -8292,6 +8572,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 120
       },
@@ -8308,6 +8589,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 140
       },
@@ -8324,6 +8606,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 160
       },
@@ -8340,6 +8623,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 180
       }
@@ -8410,6 +8694,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -8426,6 +8711,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -8442,6 +8728,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -8458,6 +8745,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -8528,6 +8816,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 120
       },
@@ -8544,6 +8833,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 140
       },
@@ -8560,6 +8850,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 160
       },
@@ -8576,6 +8867,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 180
       }
@@ -8646,6 +8938,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 120,
         "normalSkillRate": 0
       },
@@ -8662,6 +8955,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 140,
         "normalSkillRate": 0
       },
@@ -8678,6 +8972,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 160,
         "normalSkillRate": 0
       },
@@ -8694,6 +8989,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 180,
         "normalSkillRate": 0
       }
@@ -8793,6 +9089,7 @@
         "addDmg": 0,
         "dropDmg": 40,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -8809,6 +9106,7 @@
         "addDmg": 0,
         "dropDmg": 60,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -8825,6 +9123,7 @@
         "addDmg": 0,
         "dropDmg": 80,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -8841,6 +9140,7 @@
         "addDmg": 0,
         "dropDmg": 100,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -8911,6 +9211,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -8927,6 +9228,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -8943,6 +9245,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -8959,6 +9262,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -9029,6 +9333,7 @@
         "addDmg": 40,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -9045,6 +9350,7 @@
         "addDmg": 60,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -9061,6 +9367,7 @@
         "addDmg": 80,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -9077,6 +9384,7 @@
         "addDmg": 100,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -9147,6 +9455,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -9163,6 +9472,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -9179,6 +9489,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -9195,6 +9506,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -9265,6 +9577,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -9281,6 +9594,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -9297,6 +9611,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -9313,6 +9628,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -9383,6 +9699,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -9399,6 +9716,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -9415,6 +9733,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -9431,6 +9750,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -9501,6 +9821,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -9517,6 +9838,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -9533,6 +9855,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -9549,6 +9872,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -9619,6 +9943,7 @@
         "addDmg": 40,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -9635,6 +9960,7 @@
         "addDmg": 60,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -9651,6 +9977,7 @@
         "addDmg": 80,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -9667,6 +9994,7 @@
         "addDmg": 100,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -9737,6 +10065,7 @@
         "addDmg": 40,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -9753,6 +10082,7 @@
         "addDmg": 60,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -9769,6 +10099,7 @@
         "addDmg": 80,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -9785,6 +10116,7 @@
         "addDmg": 100,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -9855,6 +10187,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -9871,6 +10204,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -9887,6 +10221,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -9903,6 +10238,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -9973,6 +10309,7 @@
         "addDmg": 40,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -9989,6 +10326,7 @@
         "addDmg": 60,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -10005,6 +10343,7 @@
         "addDmg": 80,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -10021,6 +10360,7 @@
         "addDmg": 100,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -10091,6 +10431,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -10107,6 +10448,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -10123,6 +10465,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -10139,6 +10482,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -10209,6 +10553,7 @@
         "addDmg": 40,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -10225,6 +10570,7 @@
         "addDmg": 60,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -10241,6 +10587,7 @@
         "addDmg": 80,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -10257,6 +10604,7 @@
         "addDmg": 100,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -10327,6 +10675,7 @@
         "addDmg": 40,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -10343,6 +10692,7 @@
         "addDmg": 60,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -10359,6 +10709,7 @@
         "addDmg": 80,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -10375,6 +10726,7 @@
         "addDmg": 100,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -10445,6 +10797,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -10461,6 +10814,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -10477,6 +10831,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -10493,6 +10848,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -10563,6 +10919,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -10579,6 +10936,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -10595,6 +10953,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -10611,6 +10970,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -10681,6 +11041,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -10697,6 +11058,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -10713,6 +11075,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -10729,6 +11092,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -10799,6 +11163,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -10815,6 +11180,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -10831,6 +11197,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -10847,6 +11214,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -10917,6 +11285,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -10933,6 +11302,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -10949,6 +11319,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -10965,6 +11336,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -11035,6 +11407,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -11051,6 +11424,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -11067,6 +11441,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -11083,6 +11458,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -11153,6 +11529,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -11169,6 +11546,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -11185,6 +11563,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -11201,6 +11580,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -11271,6 +11651,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -11287,6 +11668,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -11303,6 +11685,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -11319,6 +11702,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -11389,6 +11773,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -11405,6 +11790,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -11421,6 +11807,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -11437,6 +11824,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -11507,6 +11895,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 90,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -11523,6 +11912,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 110,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -11539,6 +11929,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 130,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -11555,6 +11946,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 150,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -11625,6 +12017,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -11641,6 +12034,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -11657,6 +12051,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -11673,6 +12068,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -11743,6 +12139,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -11759,6 +12156,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -11775,6 +12173,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -11791,6 +12190,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -11861,6 +12261,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 90
       },
@@ -11877,6 +12278,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 110
       },
@@ -11893,6 +12295,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 130
       },
@@ -11909,6 +12312,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 150
       }
@@ -11979,6 +12383,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -11995,6 +12400,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -12011,6 +12417,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -12027,6 +12434,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -12097,6 +12505,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 90,
         "normalSkillRate": 0
       },
@@ -12113,6 +12522,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 110,
         "normalSkillRate": 0
       },
@@ -12129,6 +12539,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 130,
         "normalSkillRate": 0
       },
@@ -12145,6 +12556,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 150,
         "normalSkillRate": 0
       }
@@ -12215,6 +12627,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 90,
         "normalSkillRate": 0
       },
@@ -12231,6 +12644,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 110,
         "normalSkillRate": 0
       },
@@ -12247,6 +12661,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 130,
         "normalSkillRate": 0
       },
@@ -12263,6 +12678,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 150,
         "normalSkillRate": 0
       }
@@ -12333,6 +12749,7 @@
         "addDmg": 40,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -12349,6 +12766,7 @@
         "addDmg": 60,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -12365,6 +12783,7 @@
         "addDmg": 80,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -12381,6 +12800,7 @@
         "addDmg": 100,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -12451,6 +12871,7 @@
         "addDmg": 0,
         "dropDmg": 40,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -12467,6 +12888,7 @@
         "addDmg": 0,
         "dropDmg": 60,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -12483,6 +12905,7 @@
         "addDmg": 0,
         "dropDmg": 80,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -12499,6 +12922,7 @@
         "addDmg": 0,
         "dropDmg": 100,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -12569,6 +12993,7 @@
         "addDmg": 40,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -12585,6 +13010,7 @@
         "addDmg": 60,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -12601,6 +13027,7 @@
         "addDmg": 80,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -12617,6 +13044,7 @@
         "addDmg": 100,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -12687,6 +13115,7 @@
         "addDmg": 40,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -12703,6 +13132,7 @@
         "addDmg": 60,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -12719,6 +13149,7 @@
         "addDmg": 80,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -12735,6 +13166,7 @@
         "addDmg": 100,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -12805,6 +13237,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 90,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -12821,6 +13254,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 110,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -12837,6 +13271,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 130,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -12853,6 +13288,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 150,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -12923,6 +13359,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -12939,6 +13376,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -12955,6 +13393,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -12971,6 +13410,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -13041,6 +13481,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 90
       },
@@ -13057,6 +13498,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 110
       },
@@ -13073,6 +13515,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 130
       },
@@ -13089,6 +13532,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 150
       }
@@ -13159,6 +13603,7 @@
         "addDmg": 40,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -13175,6 +13620,7 @@
         "addDmg": 60,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -13191,6 +13637,7 @@
         "addDmg": 80,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -13207,6 +13654,7 @@
         "addDmg": 100,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -13277,6 +13725,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -13293,6 +13742,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -13309,6 +13759,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -13325,6 +13776,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -13395,6 +13847,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 90,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -13411,6 +13864,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 110,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -13427,6 +13881,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 130,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -13443,6 +13898,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 150,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -13513,6 +13969,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 90,
         "normalSkillRate": 0
       },
@@ -13529,6 +13986,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 110,
         "normalSkillRate": 0
       },
@@ -13545,6 +14003,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 130,
         "normalSkillRate": 0
       },
@@ -13561,6 +14020,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 150,
         "normalSkillRate": 0
       }
@@ -13631,6 +14091,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -13647,6 +14108,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -13663,6 +14125,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       },
@@ -13679,6 +14142,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 0
       }
@@ -13749,6 +14213,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 90
       },
@@ -13765,6 +14230,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 110
       },
@@ -13781,6 +14247,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 130
       },
@@ -13797,6 +14264,7 @@
         "addDmg": 0,
         "dropDmg": 0,
         "heal": 0,
+        "revive": 0,
         "clutch": 0,
         "normalSkillRate": 150
       }
