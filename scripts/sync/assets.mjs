@@ -48,6 +48,7 @@ const DIRS = {
   equipmentDefault: path.join(SRC.assets, "singlebg", "equip_defaulticon"),
   head: path.join(SRC.assets, "singlebg", "headicon_small"),
   skill: path.join(SRC.assets, "singlebg", "fight", "skill"),
+  banner: path.join(SRC.assets, "singlebg", "summon", "banner"),
 };
 
 /** First `<name>.png` that exists in `folder`, out of the given candidates. */
@@ -205,6 +206,26 @@ function eventShopAssets() {
   }));
 }
 
+/** Banner art referenced by `data/banners.json` -> `images/banners/<key>.png`. */
+function bannerAssets() {
+  const data = (() => {
+    try {
+      return readJson(path.join(OUT, "banners.json"));
+    } catch {
+      return { banners: [] };
+    }
+  })();
+  const keys = new Set();
+  for (const row of data.banners || []) {
+    if (row && row.banner) keys.add(String(row.banner).trim());
+  }
+  return [...keys].map((key) => ({
+    id: key,
+    dest: path.join("images", "banners", `${key}.png`),
+    source: pick(DIRS.banner, [key, `${key}_0`, `${key}_1`]),
+  }));
+}
+
 const groups = [
   ["items", itemAssets()],
   ["psychubes", psychubeAssets()],
@@ -213,6 +234,7 @@ const groups = [
   ["skills", skillAssets()],
   ["code items", codeItemAssets()],
   ["event shop", eventShopAssets()],
+  ["banners", bannerAssets()],
 ];
 
 for (const [name, assets] of groups) {

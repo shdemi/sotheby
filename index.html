@@ -58,6 +58,15 @@
         </div>
 
         <nav class="navbar-nav" id="navbar-nav">
+          <button type="button" class="nav-link" id="btn-timeline" title="Timeline" data-i18n-title="toolbar.timeline" aria-pressed="false">
+            <svg class="nav-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span data-i18n="toolbar.timeline">Timeline</span>
+          </button>
           <button type="button" class="nav-link" id="btn-team" title="Team Building" data-i18n-title="toolbar.team">
             <img src="images/random_icon/Team_icon.png" alt="" class="nav-icon" />
             <span data-i18n="toolbar.teams">Teams</span>
@@ -178,6 +187,15 @@
           <div class="navbar-menu" id="navbar-menu" role="menu">
             <div class="nav-dropdown-head" data-i18n="toolbar.menu">Menu</div>
             <div class="nav-dropdown-body">
+              <button type="button" class="navbar-menu-item" id="drawer-nav-timeline" role="menuitem">
+                <svg class="nav-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <span data-i18n="toolbar.timeline">Timeline</span>
+              </button>
               <button type="button" class="navbar-menu-item" id="drawer-nav-team" role="menuitem">
                 <img src="images/random_icon/Team_icon.png" alt="" class="nav-icon" />
                 <span data-i18n="toolbar.teams">Teams</span>
@@ -259,6 +277,141 @@
       <div id="tier-rows-container"></div>
     </div>
   </main>
+
+  <!-- Banner Timeline Board & Dedicated Sub-toolbar (Toggled via Timeline nav button) -->
+  <section class="showcase-wrapper timeline-wrapper" id="timeline-wrapper" style="display: none;">
+    <div class="mainboard-toolbar timeline-toolbar" id="timeline-toolbar">
+      <!-- Filter Dropdown (Left of Search) -->
+      <div class="timeline-filter-wrap" id="timeline-filter-wrap">
+        <button type="button" class="btn btn-secondary timeline-filter-btn" id="timeline-filter-btn" aria-haspopup="true" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+          </svg>
+          <span id="timeline-filter-label">Filters</span>
+          <span class="dropdown-caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="cn-dropdown-menu timeline-filter-menu" id="timeline-filter-menu" role="menu">
+          <div class="timeline-filter-cols" id="timeline-type-group">
+            <div class="timeline-filter-col">
+              <div class="cn-dropdown-title nav-dropdown-head">Banners</div>
+              <div class="nav-dropdown-body">
+                <label class="archetype-grid-item cn-dropdown-item">
+                  <input type="checkbox" data-filter-kind="banner" value="Debut" checked />
+                  <span class="archetype-diamond"></span>
+                  <span class="archetype-item-text">Debut</span>
+                </label>
+                <label class="archetype-grid-item cn-dropdown-item">
+                  <input type="checkbox" data-filter-kind="banner" value="Limited" checked />
+                  <span class="archetype-diamond"></span>
+                  <span class="archetype-item-text">Limited</span>
+                </label>
+                <label class="archetype-grid-item cn-dropdown-item">
+                  <input type="checkbox" data-filter-kind="banner" value="Rerun" checked />
+                  <span class="archetype-diamond"></span>
+                  <span class="archetype-item-text">Rerun</span>
+                </label>
+                <label class="archetype-grid-item cn-dropdown-item">
+                  <input type="checkbox" data-filter-kind="banner" value="Ripples" checked />
+                  <span class="archetype-diamond"></span>
+                  <span class="archetype-item-text">Ripples</span>
+                </label>
+                <label class="archetype-grid-item cn-dropdown-item">
+                  <input type="checkbox" data-filter-kind="banner" value="Event" checked />
+                  <span class="archetype-diamond"></span>
+                  <span class="archetype-item-text">Event</span>
+                </label>
+                <label class="archetype-grid-item cn-dropdown-item">
+                  <input type="checkbox" data-filter-kind="banner" value="Yearning" checked />
+                  <span class="archetype-diamond"></span>
+                  <span class="archetype-item-text">Yearning</span>
+                </label>
+              </div>
+            </div>
+            <div class="timeline-filter-col">
+              <div class="cn-dropdown-title nav-dropdown-head">Events</div>
+              <div class="nav-dropdown-body">
+                <label class="archetype-grid-item cn-dropdown-item">
+                  <input type="checkbox" data-filter-kind="event" value="Version Event" checked />
+                  <span class="archetype-diamond"></span>
+                  <span class="archetype-item-text">Version Event</span>
+                </label>
+                <label class="archetype-grid-item cn-dropdown-item">
+                  <input type="checkbox" data-filter-kind="event" value="Character Story" checked />
+                  <span class="archetype-diamond"></span>
+                  <span class="archetype-item-text">Character Story</span>
+                </label>
+                <label class="archetype-grid-item cn-dropdown-item">
+                  <input type="checkbox" data-filter-kind="event" value="Side Event" checked />
+                  <span class="archetype-diamond"></span>
+                  <span class="archetype-item-text">Side Event</span>
+                </label>
+                <label class="archetype-grid-item cn-dropdown-item">
+                  <input type="checkbox" data-filter-kind="event" value="Time-Limited" checked />
+                  <span class="archetype-diamond"></span>
+                  <span class="archetype-item-text">Time-Limited</span>
+                </label>
+                <label class="archetype-grid-item cn-dropdown-item">
+                  <input type="checkbox" data-filter-kind="event" value="Warm Up" checked />
+                  <span class="archetype-diamond"></span>
+                  <span class="archetype-item-text">Warm Up</span>
+                </label>
+                <label class="archetype-grid-item cn-dropdown-item">
+                  <input type="checkbox" data-filter-kind="event" value="Sign-In" checked />
+                  <span class="archetype-diamond"></span>
+                  <span class="archetype-item-text">Sign-In</span>
+                </label>
+                <label class="archetype-grid-item cn-dropdown-item">
+                  <input type="checkbox" data-filter-kind="event" value="Event Rerun" checked />
+                  <span class="archetype-diamond"></span>
+                  <span class="archetype-item-text">Event Rerun</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search -->
+      <div class="mainboard-search-wrap timeline-search-wrap">
+        <input type="text" id="timeline-search" class="search-input" data-i18n-placeholder="timeline.searchPlaceholder" placeholder="Search banners or characters…" />
+      </div>
+
+      <!-- Right Controls: Count, Direction, Today -->
+      <div class="timeline-controls-right">
+        <span class="timeline-count-badge" id="timeline-count">0 / 0</span>
+
+        <div class="filter-btn-group timeline-dir-group" id="timeline-dir-group">
+          <button type="button" class="filter-btn active" data-dir="horizontal" data-i18n="timeline.horizontal">Horizontal</button>
+          <button type="button" class="filter-btn" data-dir="vertical" data-i18n="timeline.vertical">Vertical</button>
+        </div>
+
+        <button type="button" class="btn btn-secondary timeline-today-btn" id="timeline-btn-today">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span data-i18n="timeline.today">Today</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="timeline-board" class="timeline-board">
+      <div id="timeline-content" class="timeline-content"></div>
+    </div>
+  </section>
+
+  <!-- Timeline Banner Detail Modal -->
+  <div id="timeline-detail-modal" class="modal-backdrop" style="display: none;">
+    <div class="modal-card archetype-modal-card timeline-detail-card">
+      <div class="archetype-modal-header">
+        <h2 class="archetype-modal-title" id="timeline-detail-title">Banner</h2>
+        <button type="button" class="modal-close" id="timeline-detail-close"><img src="images/random_icon/cross.png" alt="Close" class="modal-close-img" /></button>
+      </div>
+      <div class="archetype-modal-body timeline-detail-body" id="timeline-detail-body"></div>
+    </div>
+  </div>
 
   <!-- Footer Info / Credits -->
   <footer class="app-footer no-export">

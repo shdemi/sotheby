@@ -189,6 +189,8 @@ async function setLanguage(lang) {
   const buildsModalEl = document.getElementById("builds-modal");
   if (buildsModalEl && buildsModalEl.style.display === "flex") renderBuilds();
 
+  if (typeof timelineOpen !== "undefined" && timelineOpen) renderTimeline();
+
   // Slide the highlight to the language that was just picked.
   syncSlidingThumbs({ animate: true });
 }
@@ -1403,7 +1405,7 @@ function isCharacterExcluded(name, item) {
 // Initial Setup
 async function initApp() {
   try {
-    const [rarityRes, arcanistRes, futureRes, excludeRes, afflatusRes, resoShapeRes, shapePatternRes, i18nRes, nameMapRes, psychubeRes, collabRes, nameTransferRes, teamArchRes, guideBuildsRes, guideRotationsRes, guideSkillsRes, guideProgRes, creditsRes, itemsRes, matsReqRes, itemFormulasRes, charProfilesRes, patternCostsRes, charSkillsRes, charEuphoriasRes, skillGlossaryRes, tierlistRes, archetypeTierlistRes, psychubeTierlistRes, maneBulletinRes, farmShopRes, psychubesDataRes, psychubeKeyMapRes, codeRewardsRes, eventShopRes, levelCostsRes, farmStagesRes, bannersRes, gachaRes] = await Promise.all([
+    const [rarityRes, arcanistRes, futureRes, excludeRes, afflatusRes, resoShapeRes, shapePatternRes, i18nRes, nameMapRes, psychubeRes, collabRes, nameTransferRes, teamArchRes, guideBuildsRes, guideRotationsRes, guideSkillsRes, guideProgRes, creditsRes, itemsRes, matsReqRes, itemFormulasRes, charProfilesRes, patternCostsRes, charSkillsRes, charEuphoriasRes, skillGlossaryRes, tierlistRes, archetypeTierlistRes, psychubeTierlistRes, maneBulletinRes, farmShopRes, psychubesDataRes, psychubeKeyMapRes, codeRewardsRes, eventShopRes, levelCostsRes, farmStagesRes, bannersRes, gachaRes, eventsRes] = await Promise.all([
       fetch("data/characters_by_rarity.json"),
       fetch("data/ArcanistMap.json"),
       fetch("data/future_sight.json").catch(() => null),
@@ -1443,6 +1445,7 @@ async function initApp() {
       fetch("data/stages/farm.json").catch(() => null),
       fetch("data/banners.json").catch(() => null),
       fetch("data/gacha_rules.json").catch(() => null),
+      fetch("data/events.json").catch(() => null),
     ]);
 
     if (excludeRes && excludeRes.ok) {
@@ -1621,6 +1624,7 @@ async function initApp() {
     // The Calculator needs the roster (head art) and the pity curve, both already
     // built by this point.
     buildCalculatorData(await readJson(bannersRes), await readJson(gachaRes));
+    buildTimelineEvents(await readJson(eventsRes));
     plannerLoadActivity();
     plannerLoadWilderness();
     plannerLoadWarehouse();
@@ -18944,6 +18948,7 @@ function setupEventListeners() {
   }
 
   setupTeamBuildingListeners();
+  setupTimelineListeners();
 
   // Web Icon Lightbox Preview
   const btnWebIcon = document.getElementById("btn-web-icon");  const webIconModal = document.getElementById("web-icon-modal");
@@ -21359,6 +21364,14 @@ function setupEventListeners() {
   }
 
   // Nav links — the navbar buttons and the small menu's items run the same handlers.
+  const navMenuTimeline = document.getElementById("drawer-nav-timeline");
+  if (navMenuTimeline) {
+    navMenuTimeline.addEventListener("click", () => {
+      closeNavMenu();
+      toggleTimeline();
+    });
+  }
+
   const navMenuTeam = document.getElementById("drawer-nav-team");
   if (navMenuTeam) {
     navMenuTeam.addEventListener("click", () => {
@@ -22905,6 +22918,840 @@ function initModalScrollLock() {
   );
 
   sync();
+}
+
+/* ---------------- Banner Timeline Board ---------------- */
+
+const TIMELINE_OPEN_STORAGE_KEY = "r1999_timeline_open_v1";
+const TIMELINE_STATE_STORAGE_KEY = "r1999_timeline_state_v1";
+let timelineOpen = false;
+let timelineEnabledBannerTypes = new Set(["Debut", "Limited", "Rerun", "Ripples", "Event", "Yearning"]);
+let timelineEnabledEventTypes = new Set([
+  "Version Event",
+  "Character Story",
+  "Side Event",
+  "Time-Limited",
+  "Warm Up",
+  "Sign-In",
+  "Event Rerun",
+]);
+let timelineQuery = "";
+let timelineDir = "horizontal";
+let timelineInitialized = false;
+let timelineEventsData = [];
+
+function buildTimelineEvents(data) {
+  timelineEventsData = data && Array.isArray(data.events) ? data.events : [];
+}
+
+function saveTimelineState() {
+  try {
+    localStorage.setItem(
+      TIMELINE_STATE_STORAGE_KEY,
+      JSON.stringify({
+        query: timelineQuery,
+        bannerTypes: [...timelineEnabledBannerTypes],
+        eventTypes: [...timelineEnabledEventTypes],
+        dir: timelineDir,
+      })
+    );
+  } catch {}
+}
+
+function loadTimelineState() {
+  try {
+    const raw = localStorage.getItem(TIMELINE_STATE_STORAGE_KEY);
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    if (typeof parsed.query === "string") timelineQuery = parsed.query;
+    if (Array.isArray(parsed.bannerTypes)) timelineEnabledBannerTypes = new Set(parsed.bannerTypes);
+    if (Array.isArray(parsed.eventTypes)) timelineEnabledEventTypes = new Set(parsed.eventTypes);
+    if (parsed.dir === "horizontal" || parsed.dir === "vertical") timelineDir = parsed.dir;
+  } catch {}
+}
+
+function timelineCharIcon(charObj) {
+  if (!charObj) return "";
+  if (characterDb[charObj.name]) return characterDb[charObj.name];
+  if (charObj.id) return `images/headicon_small/${charObj.id}01.png`;
+  return "";
+}
+
+function timelineCharDisplay(charObj) {
+  if (!charObj) return "";
+  if (typeof getDisplayName === "function") return getDisplayName(charObj.name);
+  return charObj.name || "";
+}
+
+function timelineFormatDate(iso) {
+  if (!iso) return "";
+  const [y, m, d] = String(iso).split("-").map(Number);
+  if (!y || !m || !d) return iso;
+  const date = new Date(Date.UTC(y, m - 1, d));
+  const locale = currentLang === "cn" ? "zh-CN" : currentLang === "vi" ? "vi-VN" : "en-US";
+  return date.toLocaleDateString(locale, { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+}
+
+function timelineDayGap(a, b) {
+  if (!a || !b || a === "0000-00-00" || b === "0000-00-00") return null;
+  const toUtc = (iso) => {
+    const [y, m, d] = String(iso).split("-").map(Number);
+    return Date.UTC(y, m - 1, d);
+  };
+  return Math.round((toUtc(b) - toUtc(a)) / 86400000);
+}
+
+function timelineRelativeDayLabel(today, date) {
+  if (!date || date === "0000-00-00") return "";
+  const diff = timelineDayGap(today, date);
+  if (diff === null || Number.isNaN(diff)) return "";
+  if (diff === 0) return t("timeline.today") || "Today";
+  if (diff > 0) return `${diff}d later`;
+  return `${Math.abs(diff)}d before`;
+}
+
+function timelineFormatColDate(iso) {
+  if (!iso || iso === "0000-00-00") return t("timeline.ongoing") || "Permanent";
+  const [y, m, d] = String(iso).split("-").map(Number);
+  if (!y || !m || !d) return iso;
+  const date = new Date(Date.UTC(y, m - 1, d));
+  const locale = currentLang === "cn" ? "zh-CN" : currentLang === "vi" ? "vi-VN" : "en-US";
+  return date.toLocaleDateString(locale, { weekday: "short", month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+}
+
+function timelineFormatMonth(ym) {
+  if (!ym || ym === "0000-00") return t("timeline.ongoing") || "Permanent";
+  const [y, m] = ym.split("-").map(Number);
+  const date = new Date(Date.UTC(y, m - 1, 1));
+  const locale = currentLang === "cn" ? "zh-CN" : currentLang === "vi" ? "vi-VN" : "en-US";
+  return date.toLocaleDateString(locale, { month: "long", year: "numeric", timeZone: "UTC" });
+}
+
+const EVENT_CATEGORIES = new Set([
+  "Version Event",
+  "Character Story",
+  "Side Event",
+  "Time-Limited",
+  "Warm Up",
+  "Sign-In",
+  "Event Rerun",
+]);
+
+function timelineFilteredBanners() {
+  const server = "global";
+  const banners = ((calcHistory && calcHistory.banners) || [])
+    .filter((b) => b.server === server)
+    .map((b) => ({ ...b, _itemKind: "banner" }));
+  const events = timelineEventsData
+    .filter((e) => e.server === server)
+    .map((e) => ({ ...e, _itemKind: "event" }));
+
+  const all = [...banners, ...events];
+  const q = timelineQuery.trim().toLowerCase();
+  const filtered = all.filter((item) => {
+    const isEv = item._itemKind === "event";
+    if (isEv) {
+      if (!timelineEnabledEventTypes.has(item.category)) return false;
+    } else {
+      const bType = item.type || "Standard";
+      if (timelineEnabledBannerTypes.size === 0) return false;
+      if (["Debut", "Limited", "Rerun", "Ripples", "Event", "Yearning"].includes(bType) && !timelineEnabledBannerTypes.has(bType)) {
+        return false;
+      }
+    }
+    if (!q) return true;
+    if (String(item.name || "").toLowerCase().includes(q)) return true;
+    if (String(item.nameZh || "").toLowerCase().includes(q)) return true;
+    if (String(item.version || "").toLowerCase().includes(q)) return true;
+    const tag = isEv ? item.category : item.type;
+    if (String(tag || "").toLowerCase().includes(q)) return true;
+    if (!isEv) {
+      const chars = [...(item.targets || []), ...(item.fiveStar || [])];
+      return chars.some((c) => {
+        const n = String(c.name || "").toLowerCase();
+        const disp = String(timelineCharDisplay(c) || "").toLowerCase();
+        return n.includes(q) || disp.includes(q);
+      });
+    }
+    return false;
+  });
+  return { total: all.length, items: filtered };
+}
+
+function timelineBannerTitle(b) {
+  if (currentLang === "cn" && b.nameZh) return b.nameZh;
+  return b.name || b.nameZh || "";
+}
+
+const TIMELINE_TYPE_ORDER = {
+  Debut: 1,
+  Limited: 2,
+  Rerun: 3,
+  Ripples: 4,
+  Event: 5,
+  Yearning: 6,
+  Collab: 7,
+  Standard: 8,
+  Beginner: 9,
+  "Version Event": 20,
+  "Character Story": 21,
+  "Side Event": 22,
+  "Time-Limited": 23,
+  "Warm Up": 24,
+  "Sign-In": 25,
+  "Event Rerun": 26,
+};
+
+function timelineSortBanners(a, b) {
+  const ka = a._itemKind === "event" ? a.category : a.type;
+  const kb = b._itemKind === "event" ? b.category : b.type;
+  const oa = TIMELINE_TYPE_ORDER[ka] || 99;
+  const ob = TIMELINE_TYPE_ORDER[kb] || 99;
+  if (oa !== ob) return oa - ob;
+  return String(a.name || "").localeCompare(String(b.name || ""));
+}
+
+function timelineEventCardHtml(ev) {
+  const status = calcStatus(ev);
+  const isLive = status === "current" && Boolean(ev.end);
+  const isPred = Boolean(ev.predicted);
+  const title = timelineBannerTitle(ev);
+  const dateText = ev.start
+    ? (ev.end ? `${timelineFormatDate(ev.start)} – ${timelineFormatDate(ev.end)}` : `${timelineFormatDate(ev.start)}`)
+    : (t("timeline.ongoing") || "Permanent");
+  const versionTag = ev.version ? String(ev.version).replace(/^v/i, "") : "";
+  const pills = [
+    `<span class="calc-pill is-type">${escapeHtml(ev.category || "Event")}</span>`,
+    ...(versionTag ? [`<span class="calc-pill is-version">${escapeHtml(versionTag)}</span>`] : []),
+    ...(isLive ? [`<span class="calc-pill is-perk">${escapeHtml(t("timeline.live") || "Live")}</span>`] : []),
+    ...(isPred ? [`<span class="calc-pill is-predicted">${escapeHtml(t("timeline.predicted") || "Predicted")}</span>`] : []),
+  ];
+
+  return `
+    <article class="timeline-card is-event-card${isLive ? " is-live" : ""}${isPred ? " is-predicted" : ""}" data-event-id="${escapeHtml(ev.id)}" data-kind="${escapeHtml(ev.category || "Event")}">
+      ${ev.banner ? `<div class="timeline-card-art"><img class="timeline-banner-img" src="${escapeHtml(ev.banner)}" alt="${escapeHtml(title)}" loading="lazy" onerror="this.parentElement.style.display='none';" /></div>` : ""}
+      <div class="timeline-card-body">
+        <div class="calc-card-pills timeline-card-pills">${pills.join("")}</div>
+        <h3 class="timeline-card-title" title="${escapeHtml(title)}">${escapeHtml(title)}</h3>
+        <div class="timeline-card-dates">
+          <svg class="timeline-date-icon" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>${escapeHtml(dateText)}</span>
+        </div>
+      </div>
+    </article>`;
+}
+
+function timelineCardHtml(b, addedSet) {
+  if (b._itemKind === "event") return timelineEventCardHtml(b);
+  const status = calcStatus(b);
+  const isLive = status === "current" && Boolean(b.end);
+  const isPred = Boolean(b.predicted);
+  const title = timelineBannerTitle(b);
+  const dateText = b.start
+    ? (b.end ? `${timelineFormatDate(b.start)} – ${timelineFormatDate(b.end)}` : `${timelineFormatDate(b.start)} – ${t("timeline.ongoing") || "Permanent"}`)
+    : (t("timeline.ongoing") || "Permanent");
+
+  const sixStars = (b.targets || []).map((c) => ({ ...c, isSix: true }));
+  const fiveStars = (b.fiveStar || []).map((c) => ({ ...c, isSix: false }));
+  const allChars = [...sixStars, ...fiveStars];
+  const shownChars = allChars.slice(0, 4);
+  const extraCount = allChars.length - shownChars.length;
+
+  const fallbackImgs = allChars.slice(0, 3).map((c) => {
+    const src = timelineCharIcon(c);
+    return src ? `<img src="${escapeHtml(src)}" alt="${escapeHtml(timelineCharDisplay(c))}" loading="lazy" />` : "";
+  }).join("");
+
+  const artHtml = b.banner
+    ? `<img class="timeline-banner-img" src="images/banners/${escapeHtml(b.banner)}.png" alt="${escapeHtml(title)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+       <div class="timeline-card-art-fallback" style="display:none;">${fallbackImgs}</div>`
+    : `<div class="timeline-card-art-fallback">${fallbackImgs}</div>`;
+
+  const canPlan = b.server === "global" && !CALC_SKIP_TYPES.has(b.type) && b.start && (b.end || b.start) >= calcToday();
+  const inPlan = addedSet.has(b.id);
+  const planBtn = canPlan
+    ? `<button type="button" class="timeline-plan-btn${inPlan ? " is-added" : ""}" data-plan-id="${escapeHtml(b.id)}"${inPlan ? " disabled" : ""}>${escapeHtml(inPlan ? (t("timeline.addedToPlan") || "In Plan") : (t("timeline.addToPlan") || "+Plan"))}</button>`
+    : "";
+
+  const versionTag = typeof calcVersionTag === "function" ? calcVersionTag(b) : (b.version ? `v${b.version}` : "");
+  const kindLabel = typeof calcKindLabel === "function" ? calcKindLabel(b.type) : (b.type || "");
+  const pills = [
+    `<span class="calc-pill is-type">${escapeHtml(kindLabel)}</span>`,
+    ...(versionTag ? [`<span class="calc-pill is-version">${escapeHtml(versionTag)}</span>`] : []),
+    ...(isLive ? [`<span class="calc-pill is-perk">${escapeHtml(t("timeline.live") || "Live")}</span>`] : []),
+    ...(isPred ? [`<span class="calc-pill is-predicted">${escapeHtml(t("timeline.predicted") || "Predicted")}</span>`] : []),
+  ];
+
+  return `
+    <article class="timeline-card${isLive ? " is-live" : ""}${isPred ? " is-predicted" : ""}" data-banner-id="${escapeHtml(b.id)}" data-kind="${escapeHtml(b.type || "")}">
+      <div class="timeline-card-art">
+        ${artHtml}
+      </div>
+      <div class="timeline-card-body">
+        <div class="calc-card-pills timeline-card-pills">${pills.join("")}</div>
+        <h3 class="timeline-card-title" title="${escapeHtml(title)}">${escapeHtml(title)}</h3>
+        <div class="timeline-card-dates">
+          <svg class="timeline-date-icon" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>${escapeHtml(dateText)}</span>
+        </div>
+        <div class="timeline-card-footer">
+          <div class="timeline-card-chars">
+            ${shownChars.map((c) => {
+              const src = timelineCharIcon(c);
+              return src ? `<img class="timeline-char-thumb${c.isSix ? " is-6star" : ""}" src="${escapeHtml(src)}" alt="${escapeHtml(timelineCharDisplay(c))}" title="${escapeHtml(timelineCharDisplay(c))}" loading="lazy" />` : "";
+            }).join("")}
+            ${extraCount > 0 ? `<span class="timeline-char-more">+${extraCount}</span>` : ""}
+          </div>
+          ${planBtn}
+        </div>
+      </div>
+    </article>`;
+}
+
+function renderTimeline() {
+  const content = document.getElementById("timeline-content");
+  const countEl = document.getElementById("timeline-count");
+  if (!content) return;
+
+  const prevTrack = document.getElementById("timeline-track");
+  const prevScrollLeft = prevTrack ? prevTrack.scrollLeft : null;
+
+  const { total, items } = timelineFilteredBanners();
+  if (countEl) countEl.textContent = `${items.length} / ${total}`;
+
+  if (!items.length) {
+    content.innerHTML = `<div class="guide-empty"><span>${escapeHtml(t("timeline.empty") || "No banners match your filter.")}</span></div>`;
+    return;
+  }
+
+  const addedSet = new Set(typeof calcList !== "undefined" ? calcList : []);
+  const today = calcToday();
+
+  // Group by start date (chronological)
+  const dateGroups = [];
+  const byDate = new Map();
+  for (const b of items) {
+    const key = b.start || "0000-00-00";
+    if (!byDate.has(key)) {
+      const grp = { date: key, banners: [] };
+      byDate.set(key, grp);
+      dateGroups.push(grp);
+    }
+    byDate.get(key).banners.push(b);
+  }
+  dateGroups.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+  for (const grp of dateGroups) grp.banners.sort(timelineSortBanners);
+
+  if (timelineDir === "horizontal") {
+    let insertedToday = false;
+    const chunks = [];
+    for (let i = 0; i < dateGroups.length; i++) {
+      const grp = dateGroups[i];
+      if (!insertedToday && grp.date >= today) {
+        insertedToday = true;
+        chunks.push(`
+          <div class="timeline-today-marker" id="timeline-today-marker">
+            <div class="timeline-today-head">
+              <span class="timeline-today-pill">${escapeHtml(t("timeline.today") || "Today")}</span>
+            </div>
+            <div class="timeline-today-axis">
+              <span class="timeline-today-dot"></span>
+            </div>
+            <div class="timeline-today-line"></div>
+          </div>`);
+      }
+      const patch = grp.banners.find((b) => b.version)?.version;
+      const relLabel = timelineRelativeDayLabel(today, grp.date);
+      const countLabel = `${grp.banners.length} ${t("timeline.events") || "banners"}`;
+      const gapLabel = relLabel ? ` · ${relLabel}` : "";
+      const hasLive = grp.banners.some((b) => calcStatus(b) === "current" && Boolean(b.end));
+
+      chunks.push(`
+        <div class="timeline-col${hasLive ? " is-live-col" : ""}" data-date="${escapeHtml(grp.date)}">
+          <div class="timeline-col-head">
+            <div class="timeline-col-date">${escapeHtml(timelineFormatColDate(grp.date))}</div>
+            <div class="timeline-col-sub">
+              <span>${escapeHtml(countLabel + gapLabel)}</span>
+              ${patch ? `<span class="timeline-col-patch">v${escapeHtml(patch)}</span>` : ""}
+            </div>
+          </div>
+          <div class="timeline-col-axis">
+            <span class="timeline-node-dot"></span>
+            <span class="timeline-node-stem"></span>
+          </div>
+          <div class="timeline-col-cards">
+            ${grp.banners.map((b) => timelineCardHtml(b, addedSet)).join("")}
+          </div>
+        </div>`);
+    }
+    if (!insertedToday) {
+      chunks.push(`
+        <div class="timeline-today-marker" id="timeline-today-marker">
+          <div class="timeline-today-head">
+            <span class="timeline-today-pill">${escapeHtml(t("timeline.today") || "Today")}</span>
+          </div>
+          <div class="timeline-today-axis">
+            <span class="timeline-today-dot"></span>
+          </div>
+          <div class="timeline-today-line"></div>
+        </div>`);
+    }
+    content.innerHTML = `<div class="timeline-track" id="timeline-track">${chunks.join("")}</div>`;
+    const nextTrack = document.getElementById("timeline-track");
+    if (nextTrack && prevScrollLeft !== null) nextTrack.scrollLeft = prevScrollLeft;
+    setupTimelineTrackDrag();
+  } else {
+    // Vertical mode: group dateGroups by YYYY-MM
+    const months = [];
+    const byMonth = new Map();
+    for (const grp of dateGroups) {
+      const ym = grp.date.slice(0, 7);
+      if (!byMonth.has(ym)) {
+        const m = { ym, groups: [], count: 0 };
+        byMonth.set(ym, m);
+        months.push(m);
+      }
+      const m = byMonth.get(ym);
+      m.groups.push(grp);
+      m.count += grp.banners.length;
+    }
+
+    let insertedToday = false;
+    const monthHtml = months.map((m) => {
+      const rowsHtml = m.groups.map((grp) => {
+        let todayDivider = "";
+        if (!insertedToday && grp.date >= today) {
+          insertedToday = true;
+          todayDivider = `
+            <div class="timeline-v-today-row" id="timeline-today-marker">
+              <div class="timeline-v-today-rail">
+                <span class="timeline-today-pill">${escapeHtml(t("timeline.today") || "Today")}</span>
+              </div>
+              <div class="timeline-v-axis timeline-v-today-axis">
+                <span class="timeline-today-dot"></span>
+              </div>
+              <div class="timeline-v-today-line-wrap">
+                <div class="timeline-v-today-line"></div>
+              </div>
+            </div>`;
+        }
+        const dayNum = grp.date === "0000-00-00" ? "—" : Number(grp.date.slice(8, 10));
+        let weekday = "";
+        if (grp.date !== "0000-00-00") {
+          const [y, mo, d] = grp.date.split("-").map(Number);
+          const locale = currentLang === "cn" ? "zh-CN" : currentLang === "vi" ? "vi-VN" : "en-US";
+          weekday = new Date(Date.UTC(y, mo - 1, d)).toLocaleDateString(locale, { weekday: "short", timeZone: "UTC" });
+        }
+        const relLabel = timelineRelativeDayLabel(today, grp.date);
+        const sub = grp.date === "0000-00-00"
+          ? ""
+          : `${grp.banners.length} ${t("timeline.events") || "banners"}${relLabel ? ` · ${relLabel}` : ""}`;
+        const patch = grp.banners.find((b) => b.version)?.version;
+        const hasLive = grp.banners.some((b) => calcStatus(b) === "current" && Boolean(b.end));
+        return `${todayDivider}
+          <div class="timeline-v-row${hasLive ? " is-live-col" : ""}">
+            <div class="timeline-v-rail">
+              <div class="timeline-v-day">${escapeHtml(String(dayNum))}${weekday ? ` <span class="timeline-v-weekday">${escapeHtml(weekday)}</span>` : ""}</div>
+              <div class="timeline-v-sub">${escapeHtml(sub)}</div>
+              ${patch ? `<div class="timeline-v-patch-wrap"><span class="timeline-col-patch">v${escapeHtml(patch)}</span></div>` : ""}
+            </div>
+            <div class="timeline-v-axis">
+              <span class="timeline-node-dot"></span>
+              <span class="timeline-v-stem"></span>
+            </div>
+            <div class="timeline-v-grid">
+              ${grp.banners.map((b) => timelineCardHtml(b, addedSet)).join("")}
+            </div>
+          </div>`;
+      }).join("");
+      return `
+        <section class="timeline-month-group">
+          <div class="timeline-month-header">
+            <span>${escapeHtml(timelineFormatMonth(m.ym))}</span>
+            <span class="timeline-month-count">${m.count} ${escapeHtml(t("timeline.events") || "banners")}</span>
+          </div>
+          ${rowsHtml}
+        </section>`;
+    }).join("");
+    content.innerHTML = `<div class="timeline-vertical" id="timeline-vertical">${monthHtml}</div>`;
+    setupTimelineTrackDrag();
+  }
+}
+
+function scrollTimelineToToday(smooth = true) {
+  const marker = document.getElementById("timeline-today-marker");
+  if (!marker) return;
+  const track = document.getElementById("timeline-track");
+  const vert = document.getElementById("timeline-vertical");
+  if (timelineDir === "horizontal" && track) {
+    const targetLeft = Math.max(0, marker.offsetLeft - track.clientWidth / 2 + marker.offsetWidth / 2);
+    track.scrollTo({ left: targetLeft, behavior: smooth ? "smooth" : "auto" });
+  } else if (vert) {
+    const markerRect = marker.getBoundingClientRect();
+    const vertRect = vert.getBoundingClientRect();
+    const targetTop = Math.max(0, vert.scrollTop + (markerRect.top - vertRect.top) - vert.clientHeight / 2 + marker.offsetHeight / 2);
+    vert.scrollTo({ top: targetTop, behavior: smooth ? "smooth" : "auto" });
+  }
+}
+
+let timelineDragState = { down: false, startX: 0, startY: 0, scrollStartX: 0, scrollStartY: 0, moved: false };
+let timelineDragGlobalWired = false;
+
+function setupTimelineTrackDrag() {
+  const scroller = timelineDir === "horizontal"
+    ? document.getElementById("timeline-track")
+    : document.getElementById("timeline-vertical");
+  if (!scroller) return;
+
+  const startDrag = (e) => {
+    if ((e.button !== 0 && e.button !== 1) || e.target.closest("button, a, input, label")) return;
+    if (e.button === 1) e.preventDefault();
+    timelineDragState.down = true;
+    timelineDragState.moved = false;
+    timelineDragState.startX = e.pageX;
+    timelineDragState.startY = e.pageY;
+    timelineDragState.scrollStartX = scroller.scrollLeft;
+    timelineDragState.scrollStartY = scroller.scrollTop;
+    scroller.classList.add("is-dragging");
+  };
+  scroller.addEventListener("mousedown", startDrag);
+  scroller.addEventListener("dragstart", (e) => e.preventDefault());
+  scroller.addEventListener("pointerdown", (e) => {
+    if (e.button === 1) e.preventDefault();
+  });
+  scroller.addEventListener("auxclick", (e) => {
+    if (e.button === 1) e.preventDefault();
+  });
+  if (timelineDir === "horizontal") {
+    scroller.addEventListener(
+      "wheel",
+      (e) => {
+        if (timelineDir !== "horizontal" || e.ctrlKey) return;
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && scroller.scrollWidth > scroller.clientWidth) {
+          e.preventDefault();
+          scroller.scrollLeft += e.deltaY;
+        }
+      },
+      { passive: false }
+    );
+  }
+
+  if (!timelineDragGlobalWired) {
+    timelineDragGlobalWired = true;
+    window.addEventListener("mousemove", (e) => {
+      if (!timelineDragState.down) return;
+      const active = timelineDir === "horizontal"
+        ? document.getElementById("timeline-track")
+        : document.getElementById("timeline-vertical");
+      if (!active) return;
+      const dx = e.pageX - timelineDragState.startX;
+      const dy = e.pageY - timelineDragState.startY;
+      if (Math.abs(dx) > 5 || Math.abs(dy) > 5) timelineDragState.moved = true;
+      if (timelineDir === "horizontal") {
+        active.scrollLeft = timelineDragState.scrollStartX - dx;
+        active.scrollTop = timelineDragState.scrollStartY - dy;
+      } else {
+        active.scrollTop = timelineDragState.scrollStartY - dy;
+      }
+    });
+    window.addEventListener("mouseup", () => {
+      if (!timelineDragState.down) return;
+      timelineDragState.down = false;
+      const active = timelineDir === "horizontal"
+        ? document.getElementById("timeline-track")
+        : document.getElementById("timeline-vertical");
+      if (!active) return;
+      active.classList.remove("is-dragging");
+      if (timelineDragState.moved) active.dataset.justDragged = "1";
+      else delete active.dataset.justDragged;
+    });
+  }
+}
+
+function openTimelineEventDetail(eventId) {
+  const ev = timelineEventsData.find((row) => row.id === eventId);
+  const modal = document.getElementById("timeline-detail-modal");
+  const titleEl = document.getElementById("timeline-detail-title");
+  const bodyEl = document.getElementById("timeline-detail-body");
+  if (!ev || !modal || !titleEl || !bodyEl) return;
+
+  const title = timelineBannerTitle(ev);
+  titleEl.textContent = title;
+  const version = ev.version ? String(ev.version).replace(/^v/i, "") : "";
+  const pills = [
+    calcPillHtml("", ev.category || "Event", "is-type"),
+    ...(version ? [calcPillHtml("", version, "is-version")] : []),
+    ...(ev.start ? [calcPillHtml(t("planner.calcRelease") || "Starts", calcShortDate(ev.start))] : []),
+    ...(ev.end ? [calcPillHtml(t("planner.calcEnds") || "Ends", calcShortDate(ev.end))] : []),
+  ];
+  if (ev.predicted) pills.push(calcPillHtml("", t("planner.calcPredicted") || "Predicted", "is-predicted"));
+  const prediction = ev.predicted
+    ? `<p class="calc-note">${escapeHtml(t("planner.calcPredictedNote", { date: ev.cnStart, n: ev.lagDays }))}</p>`
+    : "";
+
+  bodyEl.innerHTML = `
+    ${ev.banner ? `<div class="timeline-detail-hero"><img src="${escapeHtml(ev.banner)}" alt="${escapeHtml(title)}" onerror="this.parentElement.style.display='none';" /></div>` : ""}
+    <div class="calc-card-pills calc-info-pills" data-kind="${escapeHtml(ev.category || "Event")}">${pills.join("")}</div>
+    ${ev.nameZh && currentLang !== "cn" && ev.nameZh !== ev.name ? `<p class="calc-info-rule">${escapeHtml(ev.nameZh)}</p>` : ""}
+    ${prediction}
+  `;
+  modal.style.display = "flex";
+}
+
+function openTimelineDetail(bannerId) {
+  const b = ((calcHistory && calcHistory.banners) || []).find((row) => row.id === bannerId);
+  const modal = document.getElementById("timeline-detail-modal");
+  const titleEl = document.getElementById("timeline-detail-title");
+  const bodyEl = document.getElementById("timeline-detail-body");
+  if (!b || !modal || !titleEl || !bodyEl) return;
+
+  const title = timelineBannerTitle(b);
+  titleEl.textContent = title;
+
+  const rule = typeof calcRuleOf === "function" ? calcRuleOf(b) : (b.rule || {});
+  const version = typeof calcVersionTag === "function" ? calcVersionTag(b) : (b.version || "");
+  const pills = [
+    calcPillHtml("", typeof calcKindLabel === "function" ? calcKindLabel(b.type) : (b.type || ""), "is-type"),
+    ...(version ? [calcPillHtml("", version, "is-version")] : []),
+    ...(b.start ? [calcPillHtml(t("planner.calcRelease") || "Starts", calcShortDate(b.start))] : []),
+    ...(b.end ? [calcPillHtml(t("planner.calcEnds") || "Ends", calcShortDate(b.end))] : []),
+  ];
+  if (b.predicted) pills.push(calcPillHtml("", t("planner.calcPredicted") || "Predicted", "is-predicted"));
+  if (Number(rule.freePulls) > 0) pills.push(calcPillHtml("", t("planner.calcPillFree", { n: calcNumber(rule.freePulls) }), "is-perk"));
+  if (Number(rule.discountFirst10) > 0) pills.push(calcPillHtml("", t("planner.calcPillDiscount", { n: calcNumber(rule.discountFirst10) }), "is-perk"));
+  if (rule.selectFirstSix) pills.push(calcPillHtml("", t("planner.calcPillSelect"), "is-perk"));
+  const exchange = typeof calcExchange === "function" ? calcExchange(rule) : null;
+  if (exchange) pills.push(calcPillHtml("", t("planner.calcPillExchange", { n: calcNumber(exchange.pulls), c: calcNumber(exchange.copies) }), "is-perk"));
+
+  const ruleSummary = typeof calcRuleNote === "function" ? calcRuleNote(b) : "";
+  const ruleNotes = typeof calcRuleNotes === "function"
+    ? calcRuleNotes(b).map((note) => `<li class="calc-info-note">${escapeHtml(note)}</li>`).join("")
+    : "";
+  const prediction = b.predicted
+    ? `<p class="calc-note">${escapeHtml(t("planner.calcPredictedNote", { date: b.cnStart, n: b.lagDays }))}</p>`
+    : "";
+
+  const renderChips = (list) => (list || []).map((c) => {
+    const src = timelineCharIcon(c);
+    return `<span class="timeline-detail-char-chip">${src ? `<img src="${escapeHtml(src)}" alt="" />` : ""}<span>${escapeHtml(timelineCharDisplay(c))}</span></span>`;
+  }).join("");
+
+  const canPlan = b.server === "global" && !CALC_SKIP_TYPES.has(b.type) && b.start && (b.end || b.start) >= calcToday();
+  const inPlan = typeof calcList !== "undefined" && calcList.includes(b.id);
+
+  bodyEl.innerHTML = `
+    ${b.banner ? `<div class="timeline-detail-hero"><img src="images/banners/${escapeHtml(b.banner)}.png" alt="${escapeHtml(title)}" onerror="this.parentElement.style.display='none';" /></div>` : ""}
+    <div class="calc-card-pills calc-info-pills" data-kind="${escapeHtml(b.type || "")}">${pills.join("")}</div>
+    ${ruleSummary ? `<p class="calc-info-rule">${escapeHtml(ruleSummary)}</p>` : ""}
+    ${ruleNotes ? `<ul class="calc-info-notes">${ruleNotes}</ul>` : ""}
+    ${prediction}
+    ${(b.targets && b.targets.length) ? `
+      <div>
+        <div class="timeline-detail-section-title">${escapeHtml(t("timeline.rateUp6") || "6✦ Rate-Up")}</div>
+        <div class="timeline-detail-chars">${renderChips(b.targets)}</div>
+      </div>` : ""}
+    ${(b.fiveStar && b.fiveStar.length) ? `
+      <div>
+        <div class="timeline-detail-section-title">${escapeHtml(t("timeline.rateUp5") || "5✦ Rate-Up")}</div>
+        <div class="timeline-detail-chars">${renderChips(b.fiveStar)}</div>
+      </div>` : ""}
+    ${canPlan ? `
+      <div style="display:flex;justify-content:flex-end;">
+        <button type="button" class="timeline-plan-btn${inPlan ? " is-added" : ""}" id="timeline-detail-plan-btn" data-plan-id="${escapeHtml(b.id)}"${inPlan ? " disabled" : ""}>
+          ${escapeHtml(inPlan ? (t("timeline.addedToPlan") || "In Plan") : (t("timeline.addToPlan") || "+Plan"))}
+        </button>
+      </div>` : ""}
+  `;
+  modal.style.display = "flex";
+}
+
+function closeTimelineDetail() {
+  const modal = document.getElementById("timeline-detail-modal");
+  if (modal) modal.style.display = "none";
+}
+
+function playBoardEnterAnimation(el) {
+  if (!el) return;
+  el.classList.remove("is-entering");
+  void el.offsetWidth;
+  el.classList.add("is-entering");
+}
+
+function toggleTimeline(forceOpen, opts = {}) {
+  const next = typeof forceOpen === "boolean" ? forceOpen : !timelineOpen;
+  timelineOpen = next;
+
+  try {
+    localStorage.setItem(TIMELINE_OPEN_STORAGE_KEY, timelineOpen ? "true" : "false");
+  } catch {}
+
+  const showcase = document.getElementById("showcase-wrapper");
+  const timeline = document.getElementById("timeline-wrapper");
+  const btn = document.getElementById("btn-timeline");
+  const drawerBtn = document.getElementById("drawer-nav-timeline");
+
+  if (showcase) showcase.style.display = timelineOpen ? "none" : "";
+  if (timeline) timeline.style.display = timelineOpen ? "" : "none";
+  if (opts.animate !== false) {
+    playBoardEnterAnimation(timelineOpen ? timeline : showcase);
+  }
+  if (btn) {
+    btn.classList.toggle("active", timelineOpen);
+    btn.setAttribute("aria-pressed", timelineOpen ? "true" : "false");
+  }
+  if (drawerBtn) drawerBtn.classList.toggle("active", timelineOpen);
+
+  if (timelineOpen) {
+    renderTimeline();
+    if (!timelineInitialized) {
+      timelineInitialized = true;
+      requestAnimationFrame(() => scrollTimelineToToday(false));
+    }
+  }
+}
+
+function setupTimelineListeners() {
+  loadTimelineState();
+
+  const btnTimeline = document.getElementById("btn-timeline");
+  if (btnTimeline) btnTimeline.addEventListener("click", () => toggleTimeline());
+
+  const filterWrap = document.getElementById("timeline-filter-wrap");
+  const filterBtn = document.getElementById("timeline-filter-btn");
+  const filterLabel = document.getElementById("timeline-filter-label");
+  const typeGroup = document.getElementById("timeline-type-group");
+  const syncFilterCheckboxes = () => {
+    if (!typeGroup) return;
+    let total = 0;
+    let checked = 0;
+    typeGroup.querySelectorAll('input[type="checkbox"][data-filter-kind]').forEach((cb) => {
+      total++;
+      const isChecked = cb.dataset.filterKind === "banner"
+        ? timelineEnabledBannerTypes.has(cb.value)
+        : timelineEnabledEventTypes.has(cb.value);
+      cb.checked = isChecked;
+      if (isChecked) checked++;
+    });
+    if (filterLabel) {
+      filterLabel.textContent = checked === total ? "Filters" : `Filters (${checked}/${total})`;
+    }
+  };
+  syncFilterCheckboxes();
+
+  if (filterBtn && filterWrap) {
+    filterBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = filterWrap.classList.toggle("open");
+      filterBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    document.addEventListener("click", (e) => {
+      if (!filterWrap.contains(e.target)) {
+        filterWrap.classList.remove("open");
+        filterBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+  if (typeGroup) {
+    typeGroup.addEventListener("change", (e) => {
+      const cb = e.target.closest('input[type="checkbox"][data-filter-kind]');
+      if (!cb) return;
+      const set = cb.dataset.filterKind === "banner" ? timelineEnabledBannerTypes : timelineEnabledEventTypes;
+      if (cb.checked) set.add(cb.value);
+      else set.delete(cb.value);
+      saveTimelineState();
+      syncFilterCheckboxes();
+      renderTimeline();
+    });
+  }
+
+  const dirGroup = document.getElementById("timeline-dir-group");
+  if (dirGroup) {
+    dirGroup.querySelectorAll("[data-dir]").forEach((el) => {
+      el.classList.toggle("active", el.dataset.dir === timelineDir);
+    });
+    dirGroup.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-dir]");
+      if (!btn) return;
+      timelineDir = btn.dataset.dir;
+      saveTimelineState();
+      dirGroup.querySelectorAll("[data-dir]").forEach((el) => el.classList.toggle("active", el === btn));
+      renderTimeline();
+      requestAnimationFrame(() => scrollTimelineToToday(false));
+    });
+  }
+
+  const searchInput = document.getElementById("timeline-search");
+  if (searchInput) {
+    if (timelineQuery) searchInput.value = timelineQuery;
+    searchInput.addEventListener("input", () => {
+      timelineQuery = searchInput.value;
+      saveTimelineState();
+      renderTimeline();
+    });
+  }
+
+  const todayBtn = document.getElementById("timeline-btn-today");
+  if (todayBtn) todayBtn.addEventListener("click", () => scrollTimelineToToday(true));
+
+  const content = document.getElementById("timeline-content");
+  if (content) {
+    content.addEventListener("click", (e) => {
+      const planBtn = e.target.closest("[data-plan-id]");
+      if (planBtn) {
+        e.stopPropagation();
+        if (typeof calcAddBanner === "function") {
+          calcAddBanner(planBtn.dataset.planId);
+          renderTimeline();
+        }
+        return;
+      }
+      const scroller = timelineDir === "horizontal"
+        ? document.getElementById("timeline-track")
+        : document.getElementById("timeline-vertical");
+      if (scroller && scroller.dataset.justDragged === "1") {
+        delete scroller.dataset.justDragged;
+        return;
+      }
+      const card = e.target.closest(".timeline-card[data-banner-id]");
+      if (card) openTimelineDetail(card.dataset.bannerId);
+    });
+  }
+
+  const detailModal = document.getElementById("timeline-detail-modal");
+  const detailClose = document.getElementById("timeline-detail-close");
+  if (detailClose) detailClose.addEventListener("click", closeTimelineDetail);
+  if (detailModal) {
+    detailModal.addEventListener("click", (e) => {
+      if (e.target === detailModal) {
+        closeTimelineDetail();
+        return;
+      }
+      const planBtn = e.target.closest("#timeline-detail-plan-btn[data-plan-id]");
+      if (planBtn && typeof calcAddBanner === "function") {
+        calcAddBanner(planBtn.dataset.planId);
+        planBtn.classList.add("is-added");
+        planBtn.disabled = true;
+        planBtn.textContent = t("timeline.addedToPlan") || "In Plan";
+        renderTimeline();
+      }
+    });
+  }
+
+  try {
+    if (!isSimPage() && localStorage.getItem(TIMELINE_OPEN_STORAGE_KEY) === "true") {
+      toggleTimeline(true, { animate: false });
+    }
+  } catch {}
 }
 
 // Start

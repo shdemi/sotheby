@@ -499,9 +499,32 @@ export function bannerData({ config, arcanists, transfer } = {}) {
         : weight.sixStar.map(hero.byId).filter(Boolean);
       const fiveStar = weight.fiveStar.map(hero.byId).filter(Boolean);
       const rule = makeRule(gachaConfig, entry.type, entry.name);
+      let start = entry.start;
+      let end = entry.end;
+      // Fix community sheet year typos:
+      // 1) Global 1.1 reruns (Nov 2023) entered as 2024-11-xx.
+      if (server === "global" && entry.version === "1.1") {
+        if (start && start.startsWith("2024-")) start = `2023-${start.slice(5)}`;
+        if (end && end.startsWith("2024-")) end = `2023-${end.slice(5)}`;
+      }
+      // 2) New-Year-crossing or inverted start/end years (e.g. Global 1.2
+      //    2024-12-30..2024-01-13 -> 2023-12-30, CN 1.5 2023-12-26..2023-01-09 -> 2024-01-09).
+      if (start && end && start > end) {
+        const [sy, sm, sd] = start.split("-").map(Number);
+        const [ey, em, ed] = end.split("-").map(Number);
+        if (sm === 12 && em <= 2) {
+          if (sy <= 2023) {
+            end = `${ey + 1}-${String(em).padStart(2, "0")}-${String(ed).padStart(2, "0")}`;
+          } else {
+            start = `${sy - 1}-${String(sm).padStart(2, "0")}-${String(sd).padStart(2, "0")}`;
+          }
+        } else if (sy > ey) {
+          start = `${ey}-${String(sm).padStart(2, "0")}-${String(sd).padStart(2, "0")}`;
+        }
+      }
 
       rows.push({
-        id: `${server}:${pool.id}:${entry.start || "x"}`,
+        id: `${server}:${pool.id}:${start || "x"}`,
         server,
         name: entry.name,
         nameZh: asText(lookup("zh", pool.nameCn).value) || entry.name,
@@ -511,9 +534,10 @@ export function bannerData({ config, arcanists, transfer } = {}) {
         version: entry.version || "",
         type: entry.type,
         note: entry.note,
-        start: entry.start,
-        end: entry.end,
+        start,
+        end,
         poolId: Number(pool.id),
+        banner: asText(pool.banner),
         // The 6★ the tab reports odds for. One entry is a real rate-up; several
         // mean the banner is a selector and the reader picks which one to chase.
         targets: targets.map(({ id, name }) => ({ id, name })),
@@ -591,6 +615,7 @@ export function bannerData({ config, arcanists, transfer } = {}) {
       start,
       end: row.end ? addDays(row.end, lag) : null,
       poolId: row.poolId,
+      banner: row.banner,
       targets: row.targets,
       fiveStar: row.fiveStar,
       rule: row.rule,

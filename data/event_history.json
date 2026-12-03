@@ -1,0 +1,3172 @@
+{
+  "fetchedAt": "2026-12-03T06:25:19.424Z",
+  "sources": [
+    "https://reverse1999.fandom.com/wiki/Events",
+    "data/huiji_holder/a.htm"
+  ],
+  "global": [
+    {
+      "server": "global",
+      "category": "Version Event",
+      "name": "The Theft of the Rimet Cup",
+      "nameZh": "",
+      "version": "1.1",
+      "start": "2023-11-09",
+      "end": "2023-12-04",
+      "banner": "images/events/fandom_The_Theft_of_the_Rimet_Cup_Banner.jpg"
+    },
+    {
+      "server": "global",
+      "category": "Version Event",
+      "name": "A Nightmare at Green Lake",
+      "nameZh": "",
+      "version": "1.2",
+      "start": "2023-12-07",
+      "end": "2024-01-15",
+      "banner": "images/events/fandom_A_Nightmare_at_Green_Lake_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Version Event",
+      "name": "Journey to Mor Pankh",
+      "nameZh": "",
+      "version": "1.3",
+      "start": "2024-01-18",
+      "end": "2024-02-26",
+      "banner": "images/events/fandom_Journey_to_Mor_Pankh_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Version Event",
+      "name": "The Prisoner in the Cave",
+      "nameZh": "",
+      "version": "1.4",
+      "start": "2024-02-29",
+      "end": "2024-04-15",
+      "banner": "images/events/fandom_The_Prisoner_in_the_Cave_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Version Event",
+      "name": "Revival! The Uluru Games",
+      "nameZh": "",
+      "version": "1.5",
+      "start": "2024-04-18",
+      "end": "2024-05-27",
+      "banner": "images/events/fandom_Revival_The_Uluru_Games_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Version Event",
+      "name": "Notes on Shuori",
+      "nameZh": "",
+      "version": "1.6",
+      "start": "2024-05-30",
+      "end": "2024-07-08",
+      "banner": "images/events/fandom_Notes_on_Shuori_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Version Event",
+      "name": "E lucevan le stelle",
+      "nameZh": "",
+      "version": "1.7",
+      "start": "2024-07-11",
+      "end": "2024-08-15",
+      "banner": "images/events/fandom_E_lucevan_le_stelle_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Version Event",
+      "name": "Farewell, Rayashki",
+      "nameZh": "",
+      "version": "1.8",
+      "start": "2024-08-15",
+      "end": "2024-09-16",
+      "banner": "images/events/fandom_Farewell_Rayashki_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Version Event",
+      "name": "Vereinsamt",
+      "nameZh": "",
+      "version": "1.9",
+      "start": "2024-09-19",
+      "end": "2024-10-28",
+      "banner": "images/events/fandom_Vereinsamt_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Version Event",
+      "name": "Floor It! To the Golden City",
+      "nameZh": "",
+      "version": "2.0",
+      "start": "2024-10-31",
+      "end": "2024-12-02",
+      "banner": "images/events/fandom_Floor_it_To_the_Golden_City_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Version Event",
+      "name": "Route 77: The Haunted Highway",
+      "nameZh": "",
+      "version": "2.1",
+      "start": "2024-12-05",
+      "end": "2025-01-06",
+      "banner": "images/events/fandom_Route_77_The_Haunted_Highway_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Version Event",
+      "name": "Tristes Tropiques",
+      "nameZh": "",
+      "version": "2.2",
+      "start": "2025-01-09",
+      "end": "2025-02-17",
+      "banner": "images/events/fandom_Tristes_Tropiques_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Version Event",
+      "name": "Chronicles of Uluru: London Dawning",
+      "nameZh": "",
+      "version": "2.3",
+      "start": "2025-02-20",
+      "end": "2025-03-24",
+      "banner": "images/events/fandom_Chronicles_of_Uluru_London_Dawning_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Version Event",
+      "name": "Last Evenings on Earth",
+      "nameZh": "",
+      "version": "2.4",
+      "start": "2025-03-27",
+      "end": "2025-04-23",
+      "banner": "images/events/fandom_Last_Evenings_on_Earth_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Version Event",
+      "name": "Showdown in Chinatown",
+      "nameZh": "",
+      "version": "2.5",
+      "start": "2025-04-24",
+      "end": "2025-05-29",
+      "banner": "images/events/fandom_Showdown_in_Chinatown_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Version Event",
+      "name": "Folie et Déraison",
+      "nameZh": "",
+      "version": "2.6",
+      "start": "2025-05-29",
+      "end": "2025-06-30",
+      "banner": "images/events/fandom_Folie_et_D_raison_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Version Event",
+      "name": "1987 Cosmic Overture",
+      "nameZh": "",
+      "version": "2.7",
+      "start": "2025-07-03",
+      "end": "2025-08-04",
+      "banner": "images/events/fandom_1987_Cosmic_Overture_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Version Event",
+      "name": "La Primavera di Firenze",
+      "nameZh": "",
+      "version": "S01",
+      "start": "2025-08-07",
+      "end": "2025-09-15",
+      "banner": "images/events/fandom_La_Primavera_di_Firenze_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Version Event",
+      "name": "Drama in Athens",
+      "nameZh": "",
+      "version": "S01",
+      "start": "2025-08-28",
+      "end": "2025-09-19",
+      "banner": "images/events/fandom_Drama_in_Athens_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Version Event",
+      "name": "Paradise Regained",
+      "nameZh": "",
+      "version": "2.8",
+      "start": "2025-09-19",
+      "end": "2025-10-27",
+      "banner": "images/events/fandom_Paradise_Regained_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Version Event",
+      "name": "A Long Long Way",
+      "nameZh": "",
+      "version": "3.0",
+      "start": "2025-10-30",
+      "end": "2025-12-08",
+      "banner": "images/events/fandom_A_Long_Long_Way_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Version Event",
+      "name": "The Midnight Whistle",
+      "nameZh": "",
+      "version": "3.1",
+      "start": "2025-12-11",
+      "end": "2026-01-19",
+      "banner": "images/events/fandom_The_Midnight_Whistle_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Version Event",
+      "name": "A Flowing Feast",
+      "nameZh": "",
+      "version": "3.2",
+      "start": "2026-01-20",
+      "end": "2026-03-02",
+      "banner": "images/events/fandom_A_Flowing_Feast_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Version Event",
+      "name": "The Campaign's Tale",
+      "nameZh": "",
+      "version": "3.3",
+      "start": "2026-03-05",
+      "end": "2026-04-13",
+      "banner": "images/events/fandom_The_Campaign_s_Tale_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Version Event",
+      "name": "Spring Unending",
+      "nameZh": "",
+      "version": "3.4",
+      "start": "2026-04-16",
+      "end": "2026-05-25",
+      "banner": "images/events/fandom_Spring_Unending_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Version Event",
+      "name": "The Turquoise Serpent Club",
+      "nameZh": "",
+      "version": "3.5",
+      "start": "2026-05-28",
+      "end": "2026-06-29",
+      "banner": "images/events/fandom_The_Turquoise_Serpent_Club_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Version Event",
+      "name": "Last and First Principles",
+      "nameZh": "",
+      "version": "3.6",
+      "start": "2026-07-02",
+      "end": "2026-07-22",
+      "banner": "images/events/fandom_Last_and_First_Principles_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Version Event",
+      "name": "Polymerized Dreams",
+      "nameZh": "",
+      "version": "S02",
+      "start": "2026-07-23",
+      "end": "2026-08-12",
+      "banner": "images/events/fandom_Polymerized_Dreams_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Version Event",
+      "name": "On Another's Sorrow",
+      "nameZh": "",
+      "version": "3.7",
+      "start": "2026-08-13",
+      "end": "2026-09-21",
+      "banner": "images/events/fandom_On_Another_s_Sorrow_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Version Event",
+      "name": "The Temporal Scale",
+      "nameZh": "",
+      "version": "3.8",
+      "start": "2026-09-24",
+      "end": "2026-11-02",
+      "banner": "images/events/fandom_The_Temporal_Scale_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Version Event",
+      "name": "Rekindled! Games of the Summer-Gold Sea",
+      "nameZh": "",
+      "version": "3.9",
+      "start": "2026-11-05",
+      "end": "2026-12-14",
+      "banner": "images/events/fandom_Rekindled_Games_of_the_Summer-Gold_Sea_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "Thief of the Thieves",
+      "nameZh": "",
+      "version": "1.1",
+      "start": "2023-11-09",
+      "end": "2023-11-23",
+      "banner": "images/events/fandom_Thief_of_the_Thieves_Banner.jpg"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "The Puppy and The Hippie",
+      "nameZh": "",
+      "version": "1.1",
+      "start": "2023-11-23",
+      "end": "2023-12-07",
+      "banner": "images/events/fandom_The_Puppy_and_The_Hippie_Banner.jpg"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "The Old Teeth and The Worn Marks",
+      "nameZh": "",
+      "version": "1.2",
+      "start": "2023-12-07",
+      "end": "2023-12-28",
+      "banner": "images/events/fandom_The_Old_Teeth_and_The_Worn_Marks_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "One Flew Over the Old House",
+      "nameZh": "",
+      "version": "1.2",
+      "start": "2023-12-28",
+      "end": "2024-01-18",
+      "banner": "images/events/fandom_One_Flew_Over_the_Old_House_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "Between Dusts and Stars",
+      "nameZh": "",
+      "version": "1.3",
+      "start": "2024-01-18",
+      "end": "2024-02-08",
+      "banner": "images/events/fandom_Between_Dusts_and_Stars_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "Bells Echoing in the Valley",
+      "nameZh": "",
+      "version": "1.3",
+      "start": "2024-02-08",
+      "end": "2024-02-29",
+      "banner": "images/events/fandom_Bells_Echoing_in_the_Valley_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "As the Sand Remembered",
+      "nameZh": "",
+      "version": "1.4",
+      "start": "2024-02-29",
+      "end": "2024-03-28",
+      "banner": "images/events/fandom_As_the_Sand_Remembered_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "Trudge in the Long Night",
+      "nameZh": "",
+      "version": "1.4",
+      "start": "2024-03-28",
+      "end": "2024-04-18",
+      "banner": "images/events/fandom_Trudge_in_the_Long_Night_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "Reunion of Fires",
+      "nameZh": "",
+      "version": "1.5",
+      "start": "2024-04-18",
+      "end": "2024-05-09",
+      "banner": "images/events/fandom_Reunion_of_Fires_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "As the Driven Snow Falls",
+      "nameZh": "",
+      "version": "1.5",
+      "start": "2024-05-09",
+      "end": "2024-05-30",
+      "banner": "images/events/fandom_As_the_Driven_Snow_Falls_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "Light to the Tavern",
+      "nameZh": "",
+      "version": "1.6",
+      "start": "2024-05-30",
+      "end": "2024-07-11",
+      "banner": "images/events/fandom_Light_to_the_Tavern_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "Flowing in the Wind",
+      "nameZh": "",
+      "version": "1.6",
+      "start": "2024-06-20",
+      "end": "2024-07-11",
+      "banner": "images/events/fandom_Flowing_in_the_Wind_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "The Small Room",
+      "nameZh": "",
+      "version": "1.7",
+      "start": "2024-07-11",
+      "end": "2024-08-01",
+      "banner": "images/events/fandom_The_Small_Room_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "The Tall Lighthouse",
+      "nameZh": "",
+      "version": "1.7",
+      "start": "2024-08-01",
+      "end": "2024-08-15",
+      "banner": "images/events/fandom_The_Tall_Lighthouse_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "Dawn Arrives as Usual",
+      "nameZh": "",
+      "version": "1.8",
+      "start": "2024-08-15",
+      "end": "2024-08-29",
+      "banner": "images/events/fandom_Dawn_Arrives_as_Usual_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "Silver Knot",
+      "nameZh": "",
+      "version": "1.8",
+      "start": "2024-08-29",
+      "end": "2024-09-19",
+      "banner": "images/events/fandom_Silver_Knot_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "Flying to the Past",
+      "nameZh": "",
+      "version": "1.9",
+      "start": "2024-09-19",
+      "end": "2024-10-31",
+      "banner": "images/events/fandom_Flying_to_the_Past_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "Through the Glass",
+      "nameZh": "",
+      "version": "1.9",
+      "start": "2024-10-10",
+      "end": "2024-10-31",
+      "banner": "images/events/fandom_Through_the_Glass_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "On the Thousandth Night",
+      "nameZh": "",
+      "version": "2.0",
+      "start": "2024-10-31",
+      "end": "2024-11-21",
+      "banner": "images/events/fandom_On_the_Thousandth_Night_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "The San Francisco Kids",
+      "nameZh": "",
+      "version": "2.0",
+      "start": "2024-11-21",
+      "end": "2024-12-05",
+      "banner": "images/events/fandom_The_San_Francisco_Kids_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "Bedtime Story",
+      "nameZh": "",
+      "version": "2.1",
+      "start": "2024-12-05",
+      "end": "2024-12-26",
+      "banner": "images/events/fandom_Bedtime_Story_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "The Red Wall",
+      "nameZh": "",
+      "version": "2.1",
+      "start": "2024-12-26",
+      "end": "2025-01-09",
+      "banner": "images/events/fandom_The_Red_Wall_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "The Overcast October",
+      "nameZh": "",
+      "version": "2.2",
+      "start": "2025-01-09",
+      "end": "2025-02-20",
+      "banner": "images/events/fandom_The_Overcast_October_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "Into the Rainforest",
+      "nameZh": "",
+      "version": "2.2",
+      "start": "2025-01-30",
+      "end": "2025-02-20",
+      "banner": "images/events/fandom_Into_the_Rainforest_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "Shadow of the Sun",
+      "nameZh": "",
+      "version": "2.3",
+      "start": "2025-02-20",
+      "end": "2025-03-06",
+      "banner": "images/events/fandom_Shadow_of_the_Sun_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "Night Escapades on Cross Street",
+      "nameZh": "",
+      "version": "2.3",
+      "start": "2025-03-06",
+      "end": "2025-03-27",
+      "banner": "images/events/fandom_Night_Escapades_on_Cross_Street_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "Beyond the Coastline",
+      "nameZh": "",
+      "version": "2.4",
+      "start": "2025-03-27",
+      "end": "2025-04-10",
+      "banner": "images/events/fandom_Beyond_the_Coastline_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "Nukutaeao: Building Paradise!",
+      "nameZh": "",
+      "version": "2.4",
+      "start": "2025-04-10",
+      "end": "2025-04-24",
+      "banner": "images/events/fandom_Nukutaeao_Building_Paradise_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "Sow and Reap",
+      "nameZh": "",
+      "version": "2.5",
+      "start": "2025-04-24",
+      "end": "2025-05-29",
+      "banner": "images/events/fandom_Sow_and_Reap_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "The Great Trickster",
+      "nameZh": "",
+      "version": "2.5",
+      "start": "2025-05-08",
+      "end": "2025-05-29",
+      "banner": "images/events/fandom_The_Great_Trickster_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "Ruinas Gloriosas y Directrices de Metáforas",
+      "nameZh": "",
+      "version": "2.6",
+      "start": "2025-05-29",
+      "end": "2025-06-19",
+      "banner": "images/events/fandom_Ruinas_Gloriosas_y_Directrices_de_Met_foras_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "The Answering Machine, the Butterfly, and the Literary Critic",
+      "nameZh": "",
+      "version": "2.6",
+      "start": "2025-06-19",
+      "end": "2025-07-03",
+      "banner": "images/events/fandom_The_Answering_Machine_the_Butterfly_and_the_Literary_Critic_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "Gap Month",
+      "nameZh": "",
+      "version": "2.7",
+      "start": "2025-07-03",
+      "end": "2025-07-24",
+      "banner": "images/events/fandom_Gap_Month_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "Doomsday & The Days After",
+      "nameZh": "",
+      "version": "2.7",
+      "start": "2025-07-24",
+      "end": "2025-08-07",
+      "banner": "images/events/fandom_Doomsday_The_Days_After_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "In Her Own Reflection",
+      "nameZh": "",
+      "version": "2.8",
+      "start": "2025-09-19",
+      "end": "2025-10-30",
+      "banner": "images/events/fandom_In_Her_Own_Reflection_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "A Moment on the White Expanse",
+      "nameZh": "",
+      "version": "2.8",
+      "start": "2025-10-09",
+      "end": "2025-10-30",
+      "banner": "images/events/fandom_A_Moment_on_the_White_Expanse_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "Dawn Rises Over the Kill Zone",
+      "nameZh": "",
+      "version": "3.0",
+      "start": "2025-10-30",
+      "end": "2025-11-20",
+      "banner": "images/events/fandom_Dawn_Rises_Over_the_Kill_Zone_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "Fuga a 3 Soggetti",
+      "nameZh": "",
+      "version": "3.0",
+      "start": "2025-11-20",
+      "end": "2025-12-11",
+      "banner": "images/events/fandom_Fuga_a_3_Soggetti_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "A Shadow's Weight",
+      "nameZh": "",
+      "version": "3.1",
+      "start": "2025-12-11",
+      "end": "2026-01-01",
+      "banner": "images/events/fandom_A_Shadow_s_Weight_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "Cold Steel",
+      "nameZh": "",
+      "version": "3.1",
+      "start": "2026-01-01",
+      "end": "2026-01-20"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "The Long Rain of Fate",
+      "nameZh": "",
+      "version": "3.2",
+      "start": "2026-01-20",
+      "end": "2026-03-05",
+      "banner": "images/events/fandom_The_Long_Rain_of_Fate_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "An Unheated Gem",
+      "nameZh": "",
+      "version": "3.2",
+      "start": "2026-02-12",
+      "end": "2026-03-05",
+      "banner": "images/events/fandom_An_Unheated_Gem_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "In the Name of Chivalry",
+      "nameZh": "",
+      "version": "3.3",
+      "start": "2026-03-05",
+      "end": "2026-03-26",
+      "banner": "images/events/fandom_In_the_Name_of_Chivalry_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "Into the Maelstrom",
+      "nameZh": "",
+      "version": "3.3",
+      "start": "2026-03-26",
+      "end": "2026-04-16",
+      "banner": "images/events/fandom_Into_the_Maelstrom_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "Spring Comes Slowly",
+      "nameZh": "",
+      "version": "3.4",
+      "start": "2026-04-16",
+      "end": "2026-05-28",
+      "banner": "images/events/fandom_Spring_Comes_Slowly_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "To Slay a Tiger",
+      "nameZh": "",
+      "version": "3.4",
+      "start": "2026-05-07",
+      "end": "2026-05-28",
+      "banner": "images/events/fandom_To_Slay_a_Tiger_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "Counterpoint of Life and Death",
+      "nameZh": "",
+      "version": "3.5",
+      "start": "2026-05-28",
+      "end": "2026-06-18",
+      "banner": "images/events/fandom_Counterpoint_of_Life_and_Death_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "Whirling Blooms",
+      "nameZh": "",
+      "version": "3.5",
+      "start": "2026-06-18",
+      "end": "2026-07-02",
+      "banner": "images/events/fandom_Whirling_Blooms_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "Complete Induction",
+      "nameZh": "",
+      "version": "3.6",
+      "start": "2026-07-02",
+      "end": "2026-07-23",
+      "banner": "images/events/fandom_Complete_Induction_Banner.jpg"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "The You That's Meant to Be",
+      "nameZh": "",
+      "version": "3.7",
+      "start": "2026-08-13",
+      "end": "2026-09-24",
+      "banner": "images/events/fandom_The_You_That_s_Meant_to_Be_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "A Stranger to Memory Lane",
+      "nameZh": "",
+      "version": "3.7",
+      "start": "2026-09-03",
+      "end": "2026-09-24",
+      "banner": "images/events/fandom_A_Stranger_to_Memory_Lane_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "A Fledgling's Brave Fall",
+      "nameZh": "",
+      "version": "3.8",
+      "start": "2026-09-24",
+      "end": "2026-10-15",
+      "banner": "images/events/fandom_A_Fledgling_s_Brave_Fall_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "See You in the New World",
+      "nameZh": "",
+      "version": "3.8",
+      "start": "2026-10-15",
+      "end": "2026-11-05",
+      "banner": "images/events/fandom_See_You_in_the_New_World_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "Of Mortals and Immortality",
+      "nameZh": "",
+      "version": "3.9",
+      "start": "2026-11-05",
+      "end": "2026-11-26",
+      "banner": "images/events/fandom_Of_Mortals_and_Immortality_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Character Story",
+      "name": "Of All Ripples, the Quietest",
+      "nameZh": "",
+      "version": "3.9",
+      "start": "2026-11-26",
+      "end": "2026-12-17",
+      "banner": "images/events/fandom_Of_All_Ripples_the_Quietest_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Side Event",
+      "name": "Bio of the Great Thief",
+      "nameZh": "",
+      "version": "1.1",
+      "start": "2023-11-09",
+      "end": "2023-11-23",
+      "banner": "images/events/fandom_Bio_of_the_Great_Thief_Banner.jpg"
+    },
+    {
+      "server": "global",
+      "category": "Side Event",
+      "name": "Pickles's Free Translation",
+      "nameZh": "",
+      "version": "1.1",
+      "start": "2023-11-23",
+      "end": "2023-12-07",
+      "banner": "images/events/fandom_Pickles_s_Free_Translation_Banner.jpg"
+    },
+    {
+      "server": "global",
+      "category": "Side Event",
+      "name": "Camping Safety Guide",
+      "nameZh": "",
+      "version": "1.2",
+      "start": "2023-12-07",
+      "end": "2023-12-21",
+      "banner": "images/events/fandom_Camping_Safety_Guide_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Side Event",
+      "name": "A Tooth for a Tooth",
+      "nameZh": "",
+      "version": "1.2",
+      "start": "2023-12-28",
+      "end": "2024-01-11",
+      "banner": "images/events/fandom_A_Tooth_for_a_Tooth_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Side Event",
+      "name": "Home Practice",
+      "nameZh": "",
+      "version": "1.3",
+      "start": "2024-01-18",
+      "end": "2024-02-01",
+      "banner": "images/events/fandom_Home_Practice_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Side Event",
+      "name": "Shamane's Left Arm",
+      "nameZh": "",
+      "version": "1.3",
+      "start": "2024-02-08",
+      "end": "2024-02-22",
+      "banner": "images/events/fandom_Shamane_s_Left_Arm_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Side Event",
+      "name": "Set Sail Again",
+      "nameZh": "",
+      "version": "1.4",
+      "start": "2024-02-29",
+      "end": "2024-03-14",
+      "banner": "images/events/fandom_Set_Sail_Again_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Side Event",
+      "name": "Sealed Records",
+      "nameZh": "",
+      "version": "1.4",
+      "start": "2024-03-28",
+      "end": "2024-04-11",
+      "banner": "images/events/fandom_Sealed_Records_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Side Event",
+      "name": "The Game News",
+      "nameZh": "",
+      "version": "1.5",
+      "start": "2024-04-18",
+      "end": "2024-05-02",
+      "banner": "images/events/fandom_The_Game_News_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Side Event",
+      "name": "Blazing RPS Arena",
+      "nameZh": "",
+      "version": "1.5",
+      "start": "2024-05-09",
+      "end": "2024-05-30"
+    },
+    {
+      "server": "global",
+      "category": "Side Event",
+      "name": "Echoes in the Mountain",
+      "nameZh": "",
+      "version": "1.6",
+      "start": "2024-06-08",
+      "end": "2024-07-11",
+      "banner": "images/events/fandom_Echoes_in_the_Mountain_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Side Event",
+      "name": "From the Depths of Space",
+      "nameZh": "",
+      "version": "2.4",
+      "start": "2025-03-27",
+      "end": "2025-04-24",
+      "banner": "images/events/fandom_From_the_Depths_of_Space.png"
+    },
+    {
+      "server": "global",
+      "category": "Side Event",
+      "name": "When the Alarm Sounds",
+      "nameZh": "",
+      "version": "2.5",
+      "start": "2025-05-01",
+      "end": "2025-05-29",
+      "banner": "images/events/fandom_When_the_Alarm_Sounds_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Side Event",
+      "name": "When the Alarm Sounds",
+      "nameZh": "",
+      "version": "2.7",
+      "start": "2025-07-17",
+      "end": "2025-08-07",
+      "banner": "images/events/fandom_When_the_Alarm_Sounds_2.7_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Side Event",
+      "name": "Pre-Storm Protocol",
+      "nameZh": "",
+      "version": "2.8",
+      "start": "2025-09-19",
+      "end": "2025-10-30",
+      "banner": "images/events/fandom_Pre-Storm_Protocol_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Side Event",
+      "name": "When the Alarm Sounds",
+      "nameZh": "",
+      "version": "2.8",
+      "start": "2025-10-09",
+      "end": "2025-10-30",
+      "banner": "images/events/fandom_When_the_Alarm_Sounds_2.8_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Side Event",
+      "name": "Pre-Storm Protocol",
+      "nameZh": "",
+      "version": "3.1",
+      "start": "2025-12-20",
+      "end": "2026-01-20",
+      "banner": "images/events/fandom_Pre-Storm_Protocol_3.1_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Side Event",
+      "name": "Pre-Storm Protocol",
+      "nameZh": "",
+      "version": "3.4",
+      "start": "2026-05-01",
+      "end": "2026-05-28",
+      "banner": "images/events/fandom_Pre-Storm_Protocol_3.4_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Side Event",
+      "name": "Pre-Storm Protocol",
+      "nameZh": "",
+      "version": "3.5",
+      "start": "2026-05-28",
+      "end": "2026-07-02",
+      "banner": "images/events/fandom_Pre-Storm_Protocol_3.5_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Side Event",
+      "name": "Truth a Posteriori",
+      "nameZh": "",
+      "version": "3.7",
+      "start": "2026-08-22",
+      "end": "2026-09-24",
+      "banner": "images/events/fandom_Truth_a_Posteriori_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Time-Limited",
+      "name": "UTTU Flash Gathering: Trophy of the Past Glory",
+      "nameZh": "",
+      "version": "1.1",
+      "start": "2023-11-23",
+      "end": "2023-12-07",
+      "banner": "images/events/fandom_Trophy_of_the_Past_Glory_Banner.jpg"
+    },
+    {
+      "server": "global",
+      "category": "Time-Limited",
+      "name": "UTTU Flash Gathering: A Night Visit to the Lake",
+      "nameZh": "",
+      "version": "1.2",
+      "start": "2023-12-28",
+      "end": "2024-01-18",
+      "banner": "images/events/fandom_A_Night_Visit_to_the_Lake_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Time-Limited",
+      "name": "UTTU Flash Gathering: The First Epic",
+      "nameZh": "",
+      "version": "1.3",
+      "start": "2024-02-08",
+      "end": "2024-02-29",
+      "banner": "images/events/fandom_The_First_Epic_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Time-Limited",
+      "name": "UTTU Flash Gathering: Wandering on the Shore",
+      "nameZh": "",
+      "version": "1.4",
+      "start": "2024-03-28",
+      "end": "2024-04-11",
+      "banner": "images/events/fandom_Wandering_on_the_Shore_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Time-Limited",
+      "name": "UTTU Flash Gathering: The Epic of Runners",
+      "nameZh": "",
+      "version": "1.5",
+      "start": "2024-05-09",
+      "end": "2024-05-23",
+      "banner": "images/events/fandom_The_Epic_of_Runners_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Time-Limited",
+      "name": "UTTU Flash Gathering: The Story of a Besieged Town",
+      "nameZh": "",
+      "version": "1.6",
+      "start": "2024-06-20",
+      "end": "2024-07-04",
+      "banner": "images/events/fandom_The_Story_of_a_Besieged_Town_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Time-Limited",
+      "name": "UTTU Spotlight Edition: Beyond the Ring",
+      "nameZh": "",
+      "version": "1.7",
+      "start": "2024-08-01",
+      "end": "2024-08-15",
+      "banner": "images/events/fandom_Beyond_the_Ring_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Time-Limited",
+      "name": "UTTU Spotlight Edition: Polar Town",
+      "nameZh": "",
+      "version": "1.8",
+      "start": "2024-08-29",
+      "end": "2024-09-19",
+      "banner": "images/events/fandom_Polar_Town_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Time-Limited",
+      "name": "UTTU Spotlight Edition: Fire Thieves",
+      "nameZh": "",
+      "version": "1.9",
+      "start": "2024-10-10",
+      "end": "2024-10-24",
+      "banner": "images/events/fandom_Fire_Thieves_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Time-Limited",
+      "name": "UTTU Spotlight Edition: Midnight Mayhem",
+      "nameZh": "",
+      "version": "2.0",
+      "start": "2024-11-21",
+      "end": "2024-12-05",
+      "banner": "images/events/fandom_Midnight_Mayhem_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Time-Limited",
+      "name": "UTTU Spotlight Edition: Stories on the Route",
+      "nameZh": "",
+      "version": "2.1",
+      "start": "2024-12-26",
+      "end": "2025-01-09",
+      "banner": "images/events/fandom_Stories_on_the_Route_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Time-Limited",
+      "name": "Mask On",
+      "nameZh": "",
+      "version": "2.2",
+      "start": "2025-01-30",
+      "end": "2025-02-20",
+      "banner": "images/events/fandom_Phototaxis-_In_Study_-_Mask_On_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Time-Limited",
+      "name": "UTTU Spotlight Edition: Tourney in the Fog",
+      "nameZh": "",
+      "version": "2.3",
+      "start": "2025-03-06",
+      "end": "2025-03-20",
+      "banner": "images/events/fandom_Tourney_in_the_Fog_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Time-Limited",
+      "name": "Phototaxis In Study: Besides the Eclipse",
+      "nameZh": "",
+      "version": "2.4",
+      "start": "2025-04-10",
+      "end": "2025-04-24",
+      "banner": "images/events/fandom_Phototaxis-_In_Study_-_Besides_the_Eclipse_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Time-Limited",
+      "name": "Critter Crash",
+      "nameZh": "",
+      "version": "2.5",
+      "start": "2025-04-24",
+      "end": "2025-05-29",
+      "banner": "images/events/fandom_Critter_Crash_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Time-Limited",
+      "name": "Phototaxis In Study: Beyond the Boundaries",
+      "nameZh": "",
+      "version": "2.6",
+      "start": "2025-06-18",
+      "end": "2025-07-02",
+      "banner": "images/events/fandom_Phototaxis-_In_Study_-_Beyond_the_Boundaries_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Time-Limited",
+      "name": "Puppet Arena - Friendly Match",
+      "nameZh": "",
+      "version": "2.7",
+      "start": "2025-07-05",
+      "end": "2025-08-07",
+      "banner": "images/events/fandom_Friendly_Match_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Time-Limited",
+      "name": "Critter Crash",
+      "nameZh": "",
+      "version": "2.8",
+      "start": "2025-09-25",
+      "end": "2025-10-30",
+      "banner": "images/events/fandom_Critter_Crash_Strategic_Team-Building_Mode_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Time-Limited",
+      "name": "UTTU Flash Gathering: Ruins and Renewal",
+      "nameZh": "",
+      "version": "3.0",
+      "start": "2025-11-20",
+      "end": "2025-12-11",
+      "banner": "images/events/fandom_Ruins_and_Renewal_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Time-Limited",
+      "name": "Puppet Arena - Artefact Masters",
+      "nameZh": "",
+      "version": "3.1",
+      "start": "2026-01-01",
+      "end": "2026-01-20",
+      "banner": "images/events/fandom_Artefact_Masters_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Time-Limited",
+      "name": "Critter Crash",
+      "nameZh": "",
+      "version": "3.2",
+      "start": "2026-02-12",
+      "end": "2026-03-05",
+      "banner": "images/events/fandom_Critter_Crash_Rimet_Cup_Sticker_Edition_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Time-Limited",
+      "name": "8-Bit Arcade Remix",
+      "nameZh": "",
+      "version": "3.3",
+      "start": "2026-03-26",
+      "end": "2026-04-16",
+      "banner": "images/events/fandom_8-Bit_Arcade_Remix_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Time-Limited",
+      "name": "Musae's Arcade",
+      "nameZh": "",
+      "version": "3.4",
+      "start": "2026-04-16",
+      "end": "2026-05-28",
+      "banner": "images/events/fandom_Musae_s_Arcade_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Time-Limited",
+      "name": "Critter Crash",
+      "nameZh": "",
+      "version": "3.5",
+      "start": "2026-05-28",
+      "end": "2026-07-02"
+    },
+    {
+      "server": "global",
+      "category": "Time-Limited",
+      "name": "Odes to the Spirits",
+      "nameZh": "",
+      "version": "3.5",
+      "start": "2026-06-18",
+      "end": "2026-07-02",
+      "banner": "images/events/fandom_Odes_to_the_Spirits_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Time-Limited",
+      "name": "Back to Chelomey",
+      "nameZh": "",
+      "version": "S02",
+      "start": "2026-07-23",
+      "end": "2026-08-13",
+      "banner": "images/events/fandom_Back_to_Chelomey_Banner.jpg"
+    },
+    {
+      "server": "global",
+      "category": "Time-Limited",
+      "name": "8-Bit Arcade Remix",
+      "nameZh": "",
+      "version": "3.7",
+      "start": "2026-08-13",
+      "end": "2026-09-24",
+      "banner": "images/events/fandom_Beach_Battle_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Time-Limited",
+      "name": "Puppet Arena - Friendly Match",
+      "nameZh": "",
+      "version": "3.8",
+      "start": "2026-10-15",
+      "end": "2026-11-05",
+      "banner": "images/events/fandom_Friendly_Match_3.8_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Time-Limited",
+      "name": "Musae's Arcade",
+      "nameZh": "",
+      "version": "3.9",
+      "start": "2026-11-07",
+      "end": "2026-12-17",
+      "banner": "images/events/fandom_Musae_s_Arcade_3.9_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Warm Up",
+      "name": "The Satellite",
+      "nameZh": "",
+      "version": "1.0",
+      "start": "2023-11-02",
+      "end": "2023-11-09",
+      "banner": "images/events/fandom_The_Satellite_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Warm Up",
+      "name": "Mysterious Waves",
+      "nameZh": "",
+      "version": "",
+      "start": "2024-02-22",
+      "end": "2024-02-29",
+      "banner": "images/events/fandom_Mysterious_Waves_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Warm Up",
+      "name": "Letter From the Attic",
+      "nameZh": "",
+      "version": "1.5",
+      "start": "2024-05-25",
+      "end": "2024-05-30",
+      "banner": "images/events/fandom_Letter_From_the_Attic_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Warm Up",
+      "name": "Andante of Music and Sound",
+      "nameZh": "",
+      "version": "1.6",
+      "start": "2024-07-06",
+      "end": "2024-07-11",
+      "banner": "images/events/fandom_Andante_of_Music_and_Sound_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Warm Up",
+      "name": "Go North, Friend!",
+      "nameZh": "",
+      "version": "1.7",
+      "start": "2024-08-10",
+      "end": "2024-08-15",
+      "banner": "images/events/fandom_Go_North_Friend_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Warm Up",
+      "name": "Flea Market & Gold Rush",
+      "nameZh": "",
+      "version": "1.9",
+      "start": "2024-10-26",
+      "end": "2024-10-31"
+    },
+    {
+      "server": "global",
+      "category": "Warm Up",
+      "name": "Peek through the Peephole",
+      "nameZh": "",
+      "version": "2.0",
+      "start": "2024-11-30",
+      "end": "2024-12-05",
+      "banner": "images/events/fandom_PEEK_through_the_PEEPHOLE_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Warm Up",
+      "name": "Gifts From Across the Equator",
+      "nameZh": "",
+      "version": "2.1",
+      "start": "2025-01-04",
+      "end": "2025-01-09"
+    },
+    {
+      "server": "global",
+      "category": "Warm Up",
+      "name": "Memo: Prepare for Victory!",
+      "nameZh": "",
+      "version": "2.2",
+      "start": "2025-02-15",
+      "end": "2025-02-20",
+      "banner": "images/events/fandom_Memo-_Prepare_for_Victory_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Warm Up",
+      "name": "Anchors Aweigh, \"Free Breeze\"!",
+      "nameZh": "",
+      "version": "2.3",
+      "start": "2025-03-22",
+      "end": "2025-03-27",
+      "banner": "images/events/fandom_Anchors_Aweigh_Free_Breeze_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Warm Up",
+      "name": "Caller ID Unknown",
+      "nameZh": "",
+      "version": "2.4",
+      "start": "2025-04-17",
+      "end": "2025-04-24",
+      "banner": "images/events/fandom_Caller_ID_Unknown_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Warm Up",
+      "name": "N/A From the End of the Earth",
+      "nameZh": "",
+      "version": "2.5",
+      "start": "2025-05-24",
+      "end": "2025-05-29"
+    },
+    {
+      "server": "global",
+      "category": "Warm Up",
+      "name": "N/A Lab Snapshots",
+      "nameZh": "",
+      "version": "2.6",
+      "start": "2025-06-28",
+      "end": "2025-07-03"
+    },
+    {
+      "server": "global",
+      "category": "Warm Up",
+      "name": "In the Margins of History",
+      "nameZh": "",
+      "version": "2.7",
+      "start": "2025-07-31",
+      "end": "2025-08-07"
+    },
+    {
+      "server": "global",
+      "category": "Warm Up",
+      "name": "A Message on the Roaring Wind",
+      "nameZh": "",
+      "version": "S01",
+      "start": "2025-09-12",
+      "end": "2025-09-19",
+      "banner": "images/events/fandom_A_Message_on_the_Roaring_Wind_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Warm Up",
+      "name": "A Letter From No Man's Land",
+      "nameZh": "",
+      "version": "2.8",
+      "start": "2025-10-23",
+      "end": "2025-10-30",
+      "banner": "images/events/fandom_A_Letter_from_No_Man_s_Land_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Warm Up",
+      "name": "Steam Whistle Prelude",
+      "nameZh": "",
+      "version": "3.0",
+      "start": "2025-12-04",
+      "end": "2025-12-11",
+      "banner": "images/events/fandom_Steam_Whistle_Prelude_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Warm Up",
+      "name": "Salut, Paname",
+      "nameZh": "",
+      "version": "3.1",
+      "start": "2026-01-13",
+      "end": "2026-01-20",
+      "banner": "images/events/fandom_Salut_Paname_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Warm Up",
+      "name": "The Steppe Before the Flames",
+      "nameZh": "",
+      "version": "3.2",
+      "start": "2026-02-26",
+      "end": "2026-03-05",
+      "banner": "images/events/fandom_The_Steppe_Before_the_Flames_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Warm Up",
+      "name": "\"Special Issue on the East: Huanzhou Spring\"",
+      "nameZh": "",
+      "version": "3.3",
+      "start": "2026-04-09",
+      "end": "2026-04-16",
+      "banner": "images/events/fandom__Special_Issue_on_the_East-_Huanzhou_Spring_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Warm Up",
+      "name": "Carvings on the Sun Stone",
+      "nameZh": "",
+      "version": "3.4",
+      "start": "2026-05-21",
+      "end": "2026-05-28",
+      "banner": "images/events/fandom_Carvings_on_the_Sun_Stone_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Warm Up",
+      "name": "Still Stands the Silver Tower",
+      "nameZh": "",
+      "version": "3.5",
+      "start": "2026-06-25",
+      "end": "2026-07-02",
+      "banner": "images/events/fandom_Still_Stands_the_Silver_Tower_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Warm Up",
+      "name": "Welcome to the Future",
+      "nameZh": "",
+      "version": "3.6",
+      "start": "2026-07-16",
+      "end": "2026-07-23",
+      "banner": "images/events/fandom_Welcome_to_the_Future_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Warm Up",
+      "name": "Call from the Alma Mater",
+      "nameZh": "",
+      "version": "S02",
+      "start": "2026-08-06",
+      "end": "2026-08-13",
+      "banner": "images/events/fandom_Call_from_the_Alma_Mater_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Warm Up",
+      "name": "What Does a Brick Want",
+      "nameZh": "",
+      "version": "3.7",
+      "start": "2026-09-17",
+      "end": "2026-09-24",
+      "banner": "images/events/fandom_What_Does_a_Brick_Want_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Warm Up",
+      "name": "Unrecorded Legends",
+      "nameZh": "",
+      "version": "3.8",
+      "start": "2026-10-29",
+      "end": "2026-11-05",
+      "banner": "images/events/fandom_Unrecorded_Legends_Banner.png"
+    },
+    {
+      "server": "global",
+      "category": "Warm Up",
+      "name": "A Glimpse of the Legend",
+      "nameZh": "",
+      "version": "3.9",
+      "start": "2026-12-10",
+      "end": "2026-12-17",
+      "banner": "images/events/fandom_A_Glimpse_of_the_Legend_Banner.png"
+    }
+  ],
+  "cn": [
+    {
+      "server": "cn",
+      "category": "Version Event",
+      "name": "A Death at Romenel Manor",
+      "nameZh": "亚特兰蒂斯谋杀案",
+      "version": "4.1",
+      "start": "2026-11-05",
+      "end": "2026-12-07",
+      "banner": "images/events/400px-Banner_亚特兰蒂斯谋杀案_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Version Event",
+      "name": "Pa gur yv y porthaur?",
+      "nameZh": "应门者",
+      "version": "4.0",
+      "start": "2026-09-24",
+      "end": "2026-11-05",
+      "banner": "images/events/400px-Banner_应门者_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Version Event",
+      "name": "Rekindled! Games of the Summer-Gold Sea",
+      "nameZh": "重燃！流金之海",
+      "version": "3.9",
+      "start": "2026-08-13",
+      "end": "2026-09-24",
+      "banner": "images/events/400px-Banner_重燃_流金之海_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Version Event",
+      "name": "Polymerized Dreams",
+      "nameZh": "聚合浪潮",
+      "version": "S02",
+      "start": "2026-07-23",
+      "end": "2026-08-13",
+      "banner": "images/events/400px-Banner_聚合浪潮_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Version Event",
+      "name": "The Temporal Scale",
+      "nameZh": "世纪末尺度",
+      "version": "3.8",
+      "start": "2026-06-11",
+      "end": "2026-07-23",
+      "banner": "images/events/400px-Banner_世纪末尺度_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Version Event",
+      "name": "On Another's Sorrow",
+      "nameZh": "他者的悲哀",
+      "version": "3.7",
+      "start": "2026-04-30",
+      "end": "2026-06-11",
+      "banner": "images/events/400px-Banner_他者的悲哀_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Version Event",
+      "name": "Last and First Principles",
+      "nameZh": "人们向何处去",
+      "version": "3.6",
+      "start": "2026-04-09",
+      "end": "2026-04-30",
+      "banner": "images/events/400px-Banner_人们向何处去_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Version Event",
+      "name": "The Turquoise Serpent Club",
+      "nameZh": "《绿松石蛇俱乐部》",
+      "version": "3.5",
+      "start": "2026-03-05",
+      "end": "2026-04-09",
+      "banner": "images/events/400px-Banner_绿松石蛇俱乐部_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Version Event",
+      "name": "Spring Unending",
+      "nameZh": "不老春",
+      "version": "3.4",
+      "start": "2026-01-20",
+      "end": "2026-03-05",
+      "banner": "images/events/400px-Banner_不老春_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Version Event",
+      "name": "Слово о полку",
+      "nameZh": "远征记",
+      "version": "3.3",
+      "start": "2025-12-11",
+      "end": "2026-01-20",
+      "banner": "images/events/400px-Banner_远征记_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Version Event",
+      "name": "A Flowing Feast",
+      "nameZh": "迁流的盛宴",
+      "version": "3.2",
+      "start": "2025-10-30",
+      "end": "2025-12-11",
+      "banner": "images/events/400px-Banner_迁流的盛宴_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Version Event",
+      "name": "The Midnight Whistle",
+      "nameZh": "长夜鸣笛",
+      "version": "3.1",
+      "start": "2025-09-19",
+      "end": "2025-10-30",
+      "banner": "images/events/400px-Banner_长夜鸣笛_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Version Event",
+      "name": "Drama in Athens",
+      "nameZh": "入雅典记",
+      "version": "S01",
+      "start": "2025-08-28",
+      "end": "2025-09-19",
+      "banner": "images/events/400px-Banner_入雅典记_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Version Event",
+      "name": "La Primavera di Firenze",
+      "nameZh": "翡冷翠之春",
+      "version": "S01",
+      "start": "2025-08-07",
+      "end": "2025-09-19",
+      "banner": "images/events/400px-Banner_翡冷翠之春_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Version Event",
+      "name": "A Long Long Way",
+      "nameZh": "行于漫漫长路上",
+      "version": "3.0",
+      "start": "2025-06-26",
+      "end": "2025-08-07",
+      "banner": "images/events/400px-Banner_行于漫漫长路上_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Version Event",
+      "name": "Paradise Regained",
+      "nameZh": "复乐园",
+      "version": "2.8",
+      "start": "2025-05-15",
+      "end": "2025-06-26",
+      "banner": "images/events/400px-Banner_复乐园_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Version Event",
+      "name": "1987 Cosmic Overture",
+      "nameZh": "1987宇宙组曲",
+      "version": "2.7",
+      "start": "2025-04-10",
+      "end": "2025-05-15",
+      "banner": "images/events/400px-Banner_1987宇宙组曲_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Version Event",
+      "name": "Folie et Déraison",
+      "nameZh": "疯癫与文明",
+      "version": "2.6",
+      "start": "2025-02-27",
+      "end": "2025-04-10",
+      "banner": "images/events/400px-Banner_疯癫与文明_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Version Event",
+      "name": "Showdown in Chinatown",
+      "nameZh": "唐人街影话",
+      "version": "2.5",
+      "start": "2025-01-16",
+      "end": "2025-02-27",
+      "banner": "images/events/400px-Banner_唐人街影话_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Version Event",
+      "name": "Last Evenings on Earth",
+      "nameZh": "地球上最后的夜晚",
+      "version": "2.4",
+      "start": "2024-12-12",
+      "end": "2025-01-16",
+      "banner": "images/events/400px-Banner_地球上最后的夜晚_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Version Event",
+      "name": "Chronicles of Uluru: London Dawning",
+      "nameZh": "圣火纪行：东区黎明",
+      "version": "2.3",
+      "start": "2024-10-31",
+      "end": "2024-12-12",
+      "banner": "images/events/400px-Banner_圣火纪行_东区黎明_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Version Event",
+      "name": "Tristes Tropiques",
+      "nameZh": "忧郁的热带",
+      "version": "2.2",
+      "start": "2024-09-19",
+      "end": "2024-10-31",
+      "banner": "images/events/400px-Banner_忧郁的热带_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Version Event",
+      "name": "Route 77: The Haunted Highway",
+      "nameZh": "77号往事",
+      "version": "2.1",
+      "start": "2024-08-08",
+      "end": "2024-09-19",
+      "banner": "images/events/400px-Banner_77号往事_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Version Event",
+      "name": "Floor It! To the Golden City",
+      "nameZh": "飞驰！明日之城",
+      "version": "2.0",
+      "start": "2024-06-27",
+      "end": "2024-08-08",
+      "banner": "images/events/400px-Banner_飞驰_明日之城_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Version Event",
+      "name": "Vereinsamt",
+      "nameZh": "孤独之歌",
+      "version": "1.9",
+      "start": "2024-05-16",
+      "end": "2024-06-27",
+      "banner": "images/events/400px-Banner_孤独之歌_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Version Event",
+      "name": "До свидания, Райяшки",
+      "nameZh": "再见，来亚什基",
+      "version": "1.8",
+      "start": "2024-04-11",
+      "end": "2024-05-16",
+      "banner": "images/events/400px-Banner_再见_来亚什基_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Version Event",
+      "name": "E lucevan le stelle",
+      "nameZh": "今夜星光灿烂",
+      "version": "1.7",
+      "start": "2024-02-22",
+      "end": "2024-04-11",
+      "banner": "images/events/400px-Banner_今夜星光灿烂_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Version Event",
+      "name": "Notes on Shuori",
+      "nameZh": "朔日手记",
+      "version": "1.6",
+      "start": "2024-01-11",
+      "end": "2024-02-22",
+      "banner": "images/events/400px-Banner_朔日手记_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Version Event",
+      "name": "Revival! The Uluru Games",
+      "nameZh": "复兴！乌卢鲁运动会",
+      "version": "1.5",
+      "start": "2023-11-30",
+      "end": "2024-01-11",
+      "banner": "images/events/400px-Banner_复兴_乌卢鲁运动会_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Version Event",
+      "name": "The Prisoner in the Cave",
+      "nameZh": "洞穴的囚徒",
+      "version": "1.4",
+      "start": "2023-10-19",
+      "end": "2023-11-30",
+      "banner": "images/events/400px-Banner_洞穴的囚徒_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Version Event",
+      "name": "Journey to Mor Pankh",
+      "nameZh": "行至摩卢旁卡",
+      "version": "1.3",
+      "start": "2023-09-07",
+      "end": "2023-10-19",
+      "banner": "images/events/400px-Banner_行至摩卢旁卡_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Version Event",
+      "name": "A Nightmare at Green Lake",
+      "nameZh": "绿湖噩梦",
+      "version": "1.2",
+      "start": "2023-07-27",
+      "end": "2023-08-10",
+      "banner": "images/events/400px-Banner_绿湖噩梦_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Version Event",
+      "name": "The Theft of the Rimet Cup",
+      "nameZh": "雷米特杯失窃案",
+      "version": "1.1",
+      "start": "2023-06-15",
+      "end": "2023-06-29",
+      "banner": "images/events/400px-Banner_雷米特杯失窃案_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Time-Limited",
+      "name": "Trophy of the Past Glory",
+      "nameZh": "昨日金杯",
+      "version": "1.1",
+      "start": "2023-07-06",
+      "end": "2023-07-20",
+      "banner": "images/events/400px-Banner_昨日金杯_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Time-Limited",
+      "name": "A Night Visit to the Lake",
+      "nameZh": "夜访幽潭",
+      "version": "1.2",
+      "start": "2023-08-17",
+      "end": "2023-08-31",
+      "banner": "images/events/400px-Banner_夜访幽潭_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Time-Limited",
+      "name": "The First Epic",
+      "nameZh": "最初的诗",
+      "version": "1.3",
+      "start": "2023-09-28",
+      "end": "2023-10-12",
+      "banner": "images/events/400px-Banner_最初的诗_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Time-Limited",
+      "name": "Wandering on the Shore",
+      "nameZh": "海岸漫步",
+      "version": "1.4",
+      "start": "2023-11-09",
+      "end": "2023-11-23",
+      "banner": "images/events/400px-Banner_海岸漫步_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Time-Limited",
+      "name": "The Epic of Runners",
+      "nameZh": "跑者史诗",
+      "version": "1.5",
+      "start": "2023-12-21",
+      "end": "2024-01-04",
+      "banner": "images/events/400px-Banner_跑者史诗_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Time-Limited",
+      "name": "The Story of a Besieged Town",
+      "nameZh": "围城漫谈",
+      "version": "1.6",
+      "start": "2024-02-01",
+      "end": "2024-02-15",
+      "banner": "images/events/400px-Banner_围城漫谈_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Time-Limited",
+      "name": "Beyond the Ring",
+      "nameZh": "环形之外",
+      "version": "1.7",
+      "start": "2024-03-21",
+      "end": "2024-04-04",
+      "banner": "images/events/400px-Banner_环形之外_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Time-Limited",
+      "name": "Polar Town",
+      "nameZh": "极地人间",
+      "version": "1.8",
+      "start": "2024-04-25",
+      "end": "2024-05-09",
+      "banner": "images/events/400px-Banner_极地人间_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Time-Limited",
+      "name": "Fire Thieves",
+      "nameZh": "盗火者们",
+      "version": "1.9",
+      "start": "2024-06-06",
+      "end": "2024-06-20",
+      "banner": "images/events/400px-Banner_盗火者们_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Time-Limited",
+      "name": "Midnight Mayhem",
+      "nameZh": "午夜驰行",
+      "version": "2.0",
+      "start": "2024-07-18",
+      "end": "2024-08-01",
+      "banner": "images/events/400px-Banner_午夜驰行_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Time-Limited",
+      "name": "Stories on the Route",
+      "nameZh": "沿路逸话",
+      "version": "2.1",
+      "start": "2024-08-29",
+      "end": "2024-09-12",
+      "banner": "images/events/400px-Banner_沿路逸话_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Time-Limited",
+      "name": "Mask On",
+      "nameZh": "面具之下",
+      "version": "2.2",
+      "start": "2024-10-10",
+      "end": "2024-10-24",
+      "banner": "images/events/400px-Banner_面具之下_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Time-Limited",
+      "name": "Tourney in the Fog",
+      "nameZh": "雾中盛会",
+      "version": "2.3",
+      "start": "2024-11-21",
+      "end": "2024-12-05",
+      "banner": "images/events/400px-Banner_雾中盛会_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Time-Limited",
+      "name": "Besides the Eclipse",
+      "nameZh": "夜幕之外",
+      "version": "2.4",
+      "start": "2024-12-26",
+      "end": "2025-01-09",
+      "banner": "images/events/400px-Banner_夜幕之外_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Time-Limited",
+      "name": "Beyond the Boundaries",
+      "nameZh": "尽头之后",
+      "version": "2.6",
+      "start": "2025-03-20",
+      "end": "2025-04-10",
+      "banner": "images/events/400px-Banner_尽头之后_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Time-Limited",
+      "name": "Wandering on the Shore",
+      "nameZh": "残垣新说",
+      "version": "3.0",
+      "start": "2025-07-17",
+      "end": "2025-08-07",
+      "banner": "images/events/400px-Banner_残垣新说_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Time-Limited",
+      "name": "Odes to the Spirits",
+      "nameZh": "亡灵欢歌",
+      "version": "3.5",
+      "start": "2026-03-26",
+      "end": "2026-04-09",
+      "banner": "images/events/400px-Banner_亡灵欢歌_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Side Event",
+      "name": "Echoes in the Mountain",
+      "nameZh": "山麓的回音",
+      "version": "1.6",
+      "start": "2024-01-25",
+      "end": "2024-02-22",
+      "banner": "images/events/400px-Banner_山麓的回音_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Side Event",
+      "name": "Into the Shadows",
+      "nameZh": "步入影中",
+      "version": "S01",
+      "start": "2025-08-07",
+      "end": "2025-09-15",
+      "banner": "images/events/400px-Banner_翡冷翠之春_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Side Event",
+      "name": "Drama in Athens",
+      "nameZh": "入雅典记",
+      "version": "S01",
+      "start": "2025-08-28",
+      "end": "2025-09-19",
+      "banner": "images/events/400px-Banner_入雅典记_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Side Event",
+      "name": "The Syndrome of Silence",
+      "nameZh": "无声综合征",
+      "version": "3.2",
+      "start": "2025-11-08",
+      "end": "2026-01-22",
+      "banner": "images/events/400px-Banner_无声综合征_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Side Event",
+      "name": "Complete Induction",
+      "nameZh": "完全归纳法",
+      "version": "3.6",
+      "start": "2025-04-09",
+      "end": "2025-04-30",
+      "banner": "images/events/400px-Banner_完全归纳法_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Side Event",
+      "name": "Truth a Posteriori",
+      "nameZh": "后验者聚落",
+      "version": "3.7",
+      "start": "2025-05-21",
+      "end": "2025-06-11",
+      "banner": "images/events/400px-Banner_后验者聚落_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Side Event",
+      "name": "Back to Chelomey",
+      "nameZh": "重返切洛梅",
+      "version": "S02",
+      "start": "2025-05-21",
+      "end": "2025-06-11"
+    },
+    {
+      "server": "cn",
+      "category": "Side Event",
+      "name": "Puppet Arena",
+      "nameZh": "和平角斗场",
+      "version": "2.3",
+      "start": "2024-11-07",
+      "end": "2024-12-12",
+      "banner": "images/events/400px-Banner_和平角斗场_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Side Event",
+      "name": "Friendly Match",
+      "nameZh": "和平角斗场·匣中交流赛",
+      "version": "2.7",
+      "start": "2025-04-17",
+      "end": "2025-05-15",
+      "banner": "images/events/400px-Banner_和平角斗场_v2a7_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Side Event",
+      "name": "Artefact Match",
+      "nameZh": "和平角斗场·拓片杂技赛",
+      "version": "3.1",
+      "start": "2025-10-09",
+      "end": "2025-10-30",
+      "banner": "images/events/400px-Banner_和平角斗场_v3a1_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Side Event",
+      "name": "Friendly Match",
+      "nameZh": "和平角斗场·匣中交流赛",
+      "version": "3.8",
+      "start": "2026-07-02",
+      "end": "2026-07-23",
+      "banner": "images/events/400px-Banner_和平角斗场_v3a8_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Side Event",
+      "name": "Critter Crash",
+      "nameZh": "小怪物翻斗棋",
+      "version": "2.5",
+      "start": "2025-01-25",
+      "end": "2025-02-27",
+      "banner": "images/events/400px-Banner_小怪物翻斗棋_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Side Event",
+      "name": "Critter Crash",
+      "nameZh": "小怪物翻斗棋",
+      "version": "2.8",
+      "start": "2025-05-17",
+      "end": "2025-06-26",
+      "banner": "images/events/400px-Banner_小怪物翻斗棋_v2a8_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Side Event",
+      "name": "Critter Crash",
+      "nameZh": "小怪物翻斗棋·雷米特贴纸杯",
+      "version": "3.2",
+      "start": "2025-11-20",
+      "end": "2025-12-11",
+      "banner": "images/events/400px-Banner_小怪物翻斗棋_v3a2_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Side Event",
+      "name": "Critter Crash",
+      "nameZh": "小怪物翻斗棋·雷米特贴纸杯",
+      "version": "3.5",
+      "start": "2026-03-05",
+      "end": "2026-04-09"
+    },
+    {
+      "server": "cn",
+      "category": "Side Event",
+      "name": "Pre-Storm Protocol",
+      "nameZh": "雨前漫游指南",
+      "version": "2.8",
+      "start": "2025-05-17",
+      "end": "2025-06-26",
+      "banner": "images/events/400px-Banner_雨前漫游指南_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Side Event",
+      "name": "Pre-Storm Protocol",
+      "nameZh": "雨前漫游指南",
+      "version": "3.1",
+      "start": "2025-09-30",
+      "end": "2025-10-30",
+      "banner": "images/events/400px-Banner_雨前漫游指南_v3a1_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Side Event",
+      "name": "Pre-Storm Protocol",
+      "nameZh": "雨前漫游指南",
+      "version": "3.4",
+      "start": "2026-02-12",
+      "end": "2026-03-05",
+      "banner": "images/events/400px-Banner_雨前漫游指南_v3a4_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Side Event",
+      "name": "8-Bit Arcade Remix",
+      "nameZh": "8-bit街机秀",
+      "version": "3.3",
+      "start": "2026-01-01",
+      "end": "2026-01-22",
+      "banner": "images/events/400px-Banner_8-bit街机秀_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Side Event",
+      "name": "8-Bit Arcade Remix: Beach Battle",
+      "nameZh": "8-bit街机秀·沙滩连击战",
+      "version": "3.7",
+      "start": "2026-04-30",
+      "end": "2026-06-11",
+      "banner": "images/events/400px-Banner_8-bit街机秀_沙滩连击战_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Side Event",
+      "name": "Musae's Arcade",
+      "nameZh": "缪斯碰碰盒",
+      "version": "3.4",
+      "start": "2026-01-29",
+      "end": "2026-03-05",
+      "banner": "images/events/400px-Banner_缪斯碰碰盒_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Side Event",
+      "name": "Musae's Arcade",
+      "nameZh": "缪斯碰碰盒",
+      "version": "3.9",
+      "start": "2026-08-15",
+      "end": "2026-09-24",
+      "banner": "images/events/400px-Banner_缪斯碰碰盒3.9_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Side Event",
+      "name": "When the Alarm Sounds",
+      "nameZh": "警铃鸣响时",
+      "version": "2.5",
+      "start": "2025-01-16",
+      "end": "2025-02-27",
+      "banner": "images/events/400px-Banner_警铃鸣响时_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Side Event",
+      "name": "When the Alarm Sounds",
+      "nameZh": "警铃鸣响时",
+      "version": "2.7",
+      "start": "2025-04-24",
+      "end": "2025-05-15",
+      "banner": "images/events/400px-Banner_警铃鸣响时_v2a7_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Side Event",
+      "name": "When the Alarm Sounds",
+      "nameZh": "警铃鸣响时",
+      "version": "2.8",
+      "start": "2025-06-05",
+      "end": "2025-06-26",
+      "banner": "images/events/400px-Banner_警铃鸣响时_v2a8_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Warm Up",
+      "name": "The Satellite",
+      "nameZh": "卫星专栏",
+      "version": "1.0",
+      "start": "2023-06-05",
+      "end": "2023-06-12"
+    },
+    {
+      "server": "cn",
+      "category": "Warm Up",
+      "name": "Mysterious Waves",
+      "nameZh": "奇怪的电波",
+      "version": "1.3",
+      "start": "2023-10-12",
+      "end": "2023-10-19",
+      "banner": "images/events/400px-Banner_奇怪的电波_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Warm Up",
+      "name": "Letter from the Attic",
+      "nameZh": "阁楼的来信",
+      "version": "1.5",
+      "start": "2024-01-16",
+      "end": "2024-01-11",
+      "banner": "images/events/400px-Banner_阁楼的来信_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Warm Up",
+      "name": "Andante of Music and Sound",
+      "nameZh": "音与声的行板",
+      "version": "1.6",
+      "start": "2024-02-17",
+      "end": "2024-02-22",
+      "banner": "images/events/400px-Banner_音与声的行板_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Warm Up",
+      "name": "Иди на север, друг!",
+      "nameZh": "朋友，向北去！",
+      "version": "1.7",
+      "start": "2024-04-04",
+      "end": "2024-04-11",
+      "banner": "images/events/400px-Banner_朋友_向北去__KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Warm Up",
+      "name": "Just Reports",
+      "nameZh": "/这只是报告",
+      "version": "1.8",
+      "start": "2024-05-11",
+      "end": "2024-05-16",
+      "banner": "images/events/400px-Banner_这只是报告_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Warm Up",
+      "name": "Flea Market Gold Rush",
+      "nameZh": "小钢镚儿淘金热",
+      "version": "1.9",
+      "start": "2024-06-22",
+      "end": "2024-06-27"
+    },
+    {
+      "server": "cn",
+      "category": "Warm Up",
+      "name": "Peek through the Peephole",
+      "nameZh": "猫眼中的觑见",
+      "version": "2.0",
+      "start": "2024-08-03",
+      "end": "2024-08-08",
+      "banner": "images/events/400px-Banner_猫眼中的觑见_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Warm Up",
+      "name": "Gifts from across the Equator",
+      "nameZh": "穿过赤道的手信",
+      "version": "2.1",
+      "start": "2024-09-14",
+      "end": "2024-09-19",
+      "banner": "images/events/400px-Banner_穿过赤道的手信_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Warm Up",
+      "name": "备忘簿：“决胜无小事！” MEMO: Prepare for Victory",
+      "nameZh": "备忘簿：“决胜无小事！” MEMO: Prepare for Victory",
+      "version": "2.2",
+      "start": "2024-10-26",
+      "end": "2024-10-31"
+    },
+    {
+      "server": "cn",
+      "category": "Warm Up",
+      "name": "Anchors Aweigh, \"Free Breeze\"!",
+      "nameZh": "起航，自由海风号！",
+      "version": "2.3",
+      "start": "2024-12-07",
+      "end": "2024-12-12"
+    },
+    {
+      "server": "cn",
+      "category": "Warm Up",
+      "name": "Caller ID Unknown",
+      "nameZh": "急铃吉铃变",
+      "version": "2.4",
+      "start": "2025-01-09",
+      "end": "2025-01-16"
+    },
+    {
+      "server": "cn",
+      "category": "Warm Up",
+      "name": "From the End of the Earth",
+      "nameZh": "世界的尽头",
+      "version": "2.5",
+      "start": "2025-02-22",
+      "end": "2025-02-27"
+    },
+    {
+      "server": "cn",
+      "category": "Warm Up",
+      "name": "Lab Snapshots",
+      "nameZh": "实验室快照",
+      "version": "2.6",
+      "start": "2025-04-05",
+      "end": "2025-04-10"
+    },
+    {
+      "server": "cn",
+      "category": "Warm Up",
+      "name": "A Message on the Roaring Wind",
+      "nameZh": "风库传信",
+      "version": "2.7",
+      "start": "2025-05-08",
+      "end": "2025-05-15"
+    },
+    {
+      "server": "cn",
+      "category": "Warm Up",
+      "name": "A Letter form No Man's Land",
+      "nameZh": "无人区来信",
+      "version": "2.8",
+      "start": "2025-06-19",
+      "end": "2025-06-26"
+    },
+    {
+      "server": "cn",
+      "category": "Warm Up",
+      "name": "In the Margins of History",
+      "nameZh": "历史的缝隙",
+      "version": "3.0",
+      "start": "2025-07-31",
+      "end": "2025-08-07",
+      "banner": "images/events/400px-Banner_历史的缝隙_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Warm Up",
+      "name": "Steam Whistle Prelude",
+      "nameZh": "汽笛前奏曲",
+      "version": "S01",
+      "start": "2025-09-12",
+      "end": "2025-09-19",
+      "banner": "images/events/400px-Banner_汽笛前奏曲_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Warm Up",
+      "name": "Salut, Paname!",
+      "nameZh": "你好，巴黎姆！",
+      "version": "3.1",
+      "start": "2025-10-23",
+      "end": "2025-10-30",
+      "banner": "images/events/400px-Banner_你好_巴黎姆__KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Warm Up",
+      "name": "The Steppe Before the Flames",
+      "nameZh": "等待野火的草原",
+      "version": "3.2",
+      "start": "2025-11-20",
+      "end": "2025-12-11",
+      "banner": "images/events/400px-Banner_等待野火的草原_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Warm Up",
+      "name": "Huanzhou Spring",
+      "nameZh": "江南春正好",
+      "version": "3.3",
+      "start": "2026-01-13",
+      "end": "2026-01-22",
+      "banner": "images/events/400px-Banner_江南春正好_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Warm Up",
+      "name": "Carvings on the Sun Stone",
+      "nameZh": "太阳石隙间",
+      "version": "3.4",
+      "start": "2026-02-26",
+      "end": "2026-03-05",
+      "banner": "images/events/400px-Banner_太阳石隙间_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Warm Up",
+      "name": "UTTU Scouting Trip",
+      "nameZh": "银色高塔仍熠熠",
+      "version": "3.5",
+      "start": "2026-04-02",
+      "end": "2026-04-09",
+      "banner": "images/events/400px-Banner_银色高塔仍熠熠_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Warm Up",
+      "name": "Call from the Alma Mater",
+      "nameZh": "母校的呼唤",
+      "version": "3.6",
+      "start": "2026-04-23",
+      "end": "2026-04-30",
+      "banner": "images/events/400px-Banner_母校的呼唤_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Warm Up",
+      "name": "砖石何踟蹰",
+      "nameZh": "砖石何踟蹰",
+      "version": "3.7",
+      "start": "2026-06-04",
+      "end": "2026-04-11",
+      "banner": "images/events/400px-Banner_砖石何踟蹰_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Warm Up",
+      "name": "Welcome to the Future",
+      "nameZh": "欢迎来到未来",
+      "version": "3.8",
+      "start": "2026-07-16",
+      "end": "2026-07-23",
+      "banner": "images/events/400px-Banner_欢迎来到未来_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Warm Up",
+      "name": "Unrecorded Legends",
+      "nameZh": "非纪实传说",
+      "version": "",
+      "start": "2026-08-06",
+      "end": "2026-08-13",
+      "banner": "images/events/400px-Banner_非纪实传说_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Warm Up",
+      "name": "可窥史诗之处",
+      "nameZh": "可窥史诗之处",
+      "version": "",
+      "start": "2026-09-17",
+      "end": "2026-09-24",
+      "banner": "images/events/400px-Banner_可窥史诗之处_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Sign-In",
+      "name": "Summer Breeze",
+      "nameZh": "夏日印象",
+      "version": "1.2",
+      "start": "2023-07-27",
+      "end": "2023-09-07",
+      "banner": "images/events/400px-Banner_夏日印象_上篇_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Sign-In",
+      "name": "During Dīpa Festival",
+      "nameZh": "星烛燃起时",
+      "version": "1.3",
+      "start": "2023-09-07",
+      "end": "2023-10-19",
+      "banner": "images/events/400px-Banner_星烛燃起时_上篇_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Sign-In",
+      "name": "Treasure in the Suitcase",
+      "nameZh": "箱中珍藏",
+      "version": "1.4",
+      "start": "2023-10-19",
+      "end": "2023-11-30",
+      "banner": "images/events/400px-Banner_箱中珍藏_上_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Sign-In",
+      "name": "Collection of Uluru",
+      "nameZh": "锦标特辑",
+      "version": "1.5",
+      "start": "2023-11-30",
+      "end": "2024-01-11",
+      "banner": "images/events/400px-Banner_锦标特辑_上_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Sign-In",
+      "name": "Treasures in the Ancient City",
+      "nameZh": "古城寻珍",
+      "version": "1.6",
+      "start": "2024-01-11",
+      "end": "2024-02-22",
+      "banner": "images/events/400px-Banner_古城寻珍_上_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Sign-In",
+      "name": "Uptain and Dome",
+      "nameZh": "帷幕与穹顶",
+      "version": "1.7",
+      "start": "2024-02-22",
+      "end": "2024-04-11",
+      "banner": "images/events/400px-Banner_帷幕与穹顶_上_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Sign-In",
+      "name": "Journey to the North",
+      "nameZh": "北地行记",
+      "version": "1.8",
+      "start": "2024-04-11",
+      "end": "2024-05-16",
+      "banner": "images/events/400px-Banner_北地行记_上_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Sign-In",
+      "name": "Our Umbrella",
+      "nameZh": "雨中行迹",
+      "version": "1.9",
+      "start": "2024-05-16",
+      "end": "2024-06-27",
+      "banner": "images/events/400px-Banner_雨中行迹_上_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Sign-In",
+      "name": "Bayside Beats",
+      "nameZh": "湾边舞曲",
+      "version": "2.0",
+      "start": "2024-06-27",
+      "end": "2024-08-08",
+      "banner": "images/events/400px-Banner_湾边舞曲_上_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Sign-In",
+      "name": "Room Service Voucher",
+      "nameZh": "客房早餐券",
+      "version": "2.1",
+      "start": "2024-08-08",
+      "end": "2024-09-19",
+      "banner": "images/events/400px-Banner_客房早餐券_上_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Sign-In",
+      "name": "Twilight Southern Hemisphere",
+      "nameZh": "南纬日暮时",
+      "version": "2.2",
+      "start": "2024-09-19",
+      "end": "2024-10-31",
+      "banner": "images/events/400px-Banner_南纬日暮时_上_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Sign-In",
+      "name": "Parade through the Fog",
+      "nameZh": "雾中行进式",
+      "version": "2.3",
+      "start": "2024-10-31",
+      "end": "2024-12-12",
+      "banner": "images/events/400px-Banner_雾中行进式_上_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Sign-In",
+      "name": "Concerto on the Cruise",
+      "nameZh": "海上协奏曲",
+      "version": "2.4",
+      "start": "2024-12-12",
+      "end": "2025-01-16",
+      "banner": "images/events/400px-Banner_海上协奏曲_上_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Sign-In",
+      "name": "Behind the Lens",
+      "nameZh": "片场影记",
+      "version": "2.5",
+      "start": "2025-01-16",
+      "end": "2025-02-27",
+      "banner": "images/events/400px-Banner_片场影记_上_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Sign-In",
+      "name": "Dialogues Behind Bars",
+      "nameZh": "狱中长谈",
+      "version": "2.6",
+      "start": "2025-02-27",
+      "end": "2025-04-10",
+      "banner": "images/events/400px-Banner_狱中长谈_上_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Sign-In",
+      "name": "Echoes in Space",
+      "nameZh": "宇宙回声",
+      "version": "2.7",
+      "start": "2025-04-10",
+      "end": "2025-05-15",
+      "banner": "images/events/400px-Banner_宇宙回声_上_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Sign-In",
+      "name": "The Dawn After the Flood",
+      "nameZh": "洪水退潮时",
+      "version": "2.8",
+      "start": "2025-05-15",
+      "end": "2025-06-26",
+      "banner": "images/events/400px-Banner_洪水退潮时_上_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Sign-In",
+      "name": "Apothegm for Peace",
+      "nameZh": "和平箴言",
+      "version": "3.0",
+      "start": "2025-06-26",
+      "end": "2025-08-07",
+      "banner": "images/events/400px-Banner_和平箴言_上_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Sign-In",
+      "name": "Dusk in Florence",
+      "nameZh": "日落翡冷翠",
+      "version": "S01",
+      "start": "2025-08-07",
+      "end": "2025-09-19",
+      "banner": "images/events/400px-Banner_日落翡冷翠_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Sign-In",
+      "name": "Through the Silver-Lit Night",
+      "nameZh": "雪夜长明",
+      "version": "3.0",
+      "start": "2025-09-19",
+      "end": "2025-10-30",
+      "banner": "images/events/400px-Banner_雪夜长明_上_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Sign-In",
+      "name": "As Fate Foretold",
+      "nameZh": "预言应验时",
+      "version": "3.2",
+      "start": "2025-10-30",
+      "end": "2025-12-11",
+      "banner": "images/events/400px-Banner_预言应验时_上篇_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Sign-In",
+      "name": "Слово о полку",
+      "nameZh": "长日将尽",
+      "version": "3.3",
+      "start": "2025-12-11",
+      "end": "2026-01-20",
+      "banner": "images/events/400px-Banner_长日将尽_上_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Sign-In",
+      "name": "Spring Unending",
+      "nameZh": "不老春",
+      "version": "3.4",
+      "start": "2026-01-20",
+      "end": "2026-03-05",
+      "banner": "images/events/400px-Banner_不老春_签到活动_上_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Sign-In",
+      "name": "The Turquoise Serpent Club",
+      "nameZh": "绿松石蛇俱乐部",
+      "version": "3.5",
+      "start": "2026-03-05",
+      "end": "2026-04-09",
+      "banner": "images/events/400px-Banner_绿松石蛇俱乐部_签到活动_上_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Sign-In",
+      "name": "Last and First Principles",
+      "nameZh": "人们向何处去",
+      "version": "3.6",
+      "start": "2026-04-09",
+      "end": "2026-04-30",
+      "banner": "images/events/400px-Banner_人们向何处去_签到活动__KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Sign-In",
+      "name": "On Another's Sorrow",
+      "nameZh": "他者的悲哀",
+      "version": "3.7",
+      "start": "2026-04-30",
+      "end": "2026-06-11",
+      "banner": "images/events/400px-Banner_他者的悲哀_签到活动_上_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Sign-In",
+      "name": "The Temporal Scale",
+      "nameZh": "世纪末尺度",
+      "version": "3.8",
+      "start": "2026-06-11",
+      "end": "2026-07-23",
+      "banner": "images/events/400px-Banner_世纪末尺度_签到活动_上_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Sign-In",
+      "name": "Polymerized Dreams",
+      "nameZh": "聚合浪潮",
+      "version": "S02",
+      "start": "2026-07-23",
+      "end": "2026-08-13",
+      "banner": "images/events/400px-Banner_聚合浪潮_签到活动__KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Sign-In",
+      "name": "Rekindled! Games of the Summer-Gold Sea",
+      "nameZh": "重燃！流金之海",
+      "version": "3.9",
+      "start": "2026-08-13",
+      "end": "2026-09-24",
+      "banner": "images/events/400px-Banner_重燃_流金之海_签到活动_上_KUyO.png"
+    },
+    {
+      "server": "cn",
+      "category": "Event Rerun",
+      "name": "The Theft of the Rimet Cup",
+      "nameZh": "雷米特杯失窃案",
+      "version": "1.6",
+      "start": "2024-02-09",
+      "end": "2024-02-19",
+      "banner": "images/events/400px-Banner_雷米特杯失窃案1.6_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Event Rerun",
+      "name": "A Nightmare at Green Lake",
+      "nameZh": "绿湖噩梦",
+      "version": "1.7",
+      "start": "2024-03-11",
+      "end": "2024-03-21",
+      "banner": "images/events/400px-Banner_绿湖噩梦1.7_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Event Rerun",
+      "name": "Journey to Mor Pankh",
+      "nameZh": "行至摩卢旁卡",
+      "version": "1.8",
+      "start": "2024-04-30",
+      "end": "2024-05-10",
+      "banner": "images/events/400px-Banner_行至摩卢旁卡1.8_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Event Rerun",
+      "name": "Revival! The Uluru Games",
+      "nameZh": "复兴！乌卢鲁运动会",
+      "version": "2.0",
+      "start": "2024-07-26",
+      "end": "2024-08-05",
+      "banner": "images/events/400px-Banner_复兴_乌卢鲁运动会2.0_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Event Rerun",
+      "name": "До свидания, Райяшки",
+      "nameZh": "再见，来亚什基",
+      "version": "2.4",
+      "start": "2024-12-30",
+      "end": "2025-01-09",
+      "banner": "images/events/400px-Banner_再见_来亚什基2.4_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Event Rerun",
+      "name": "Notes on Shuori",
+      "nameZh": "朔日手记",
+      "version": "2.5",
+      "start": "2025-02-14",
+      "end": "2025-02-24",
+      "banner": "images/events/400px-Banner_朔日手记2.5_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Event Rerun",
+      "name": "Floor It! To the Golden City",
+      "nameZh": "飞驰！明日之城",
+      "version": "2.7",
+      "start": "2025-05-01",
+      "end": "2025-05-14",
+      "banner": "images/events/400px-Banner_飞驰_明日之城2.7_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Event Rerun",
+      "name": "Route 77: The Haunted Highway",
+      "nameZh": "77号往事",
+      "version": "3.0",
+      "start": "2025-07-25",
+      "end": "2025-08-07",
+      "banner": "images/events/400px-Banner_77号往事3.0_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Event Rerun",
+      "name": "Chronicles of Uluru: London Dawning",
+      "nameZh": "圣火纪行：东区黎明",
+      "version": "S01",
+      "start": "2025-09-06",
+      "end": "2025-09-19",
+      "banner": "images/events/400px-Banner_圣火纪行_东区黎明S01_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Event Rerun",
+      "name": "Last Evenings on Earth",
+      "nameZh": "地球上最后的夜晚",
+      "version": "3.1",
+      "start": "2025-10-17",
+      "end": "2025-10-30",
+      "banner": "images/events/400px-Banner_地球上最后的夜晚3.1_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Event Rerun",
+      "name": "Showdown in Chinatown",
+      "nameZh": "唐人街影话",
+      "version": "3.4",
+      "start": "2026-02-20",
+      "end": "2026-03-04",
+      "banner": "images/events/400px-Banner_唐人街影话3.4_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Event Rerun",
+      "name": "The Midnight Whistle",
+      "nameZh": "长夜鸣笛",
+      "version": "3.8",
+      "start": "2026-07-10",
+      "end": "2026-07-23",
+      "banner": "images/events/400px-Banner_长夜鸣笛3.8_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Event Rerun",
+      "name": "A Flowing Feast",
+      "nameZh": "迁流的盛宴",
+      "version": "3.9",
+      "start": "2026-09-11",
+      "end": "2026-09-24",
+      "banner": "images/events/400px-Banner_迁流的盛宴3.9_KUyO.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Side Event",
+      "name": "箱装友谊·益友的启发",
+      "nameZh": "箱装友谊·益友的启发",
+      "version": "4.0",
+      "start": "2026-09-24",
+      "end": "2026-11-05",
+      "banner": "images/events/merui40_greetings_V-AT.webp"
+    },
+    {
+      "server": "cn",
+      "category": "Side Event",
+      "name": "成衣订购惠选",
+      "nameZh": "成衣订购惠选",
+      "version": "4.0",
+      "start": "2026-09-24",
+      "end": "2026-11-05",
+      "banner": "images/events/merui40_garment_discount_V-AT.webp"
+    },
+    {
+      "server": "cn",
+      "category": "Side Event",
+      "name": "吼吼点唱机·典藏母盘",
+      "nameZh": "吼吼点唱机·典藏母盘",
+      "version": "4.0",
+      "start": "2026-09-24",
+      "end": "2026-11-04",
+      "banner": "images/events/merui40_roar1_V-AT.webp"
+    },
+    {
+      "server": "cn",
+      "category": "Sign-In",
+      "name": "登录送十连·红隼奏鸣",
+      "nameZh": "登录送十连·红隼奏鸣",
+      "version": "4.0",
+      "start": "2026-09-24",
+      "end": "2026-11-05",
+      "banner": "images/events/merui40_login1_V-AT.webp"
+    },
+    {
+      "server": "cn",
+      "category": "Side Event",
+      "name": "双重解析",
+      "nameZh": "双重解析",
+      "version": "4.0",
+      "start": "2026-10-10",
+      "end": "2026-10-20",
+      "banner": "images/events/merui40_double_V-AT.webp"
+    },
+    {
+      "server": "cn",
+      "category": "Side Event",
+      "name": "吼吼狂欢夜",
+      "nameZh": "吼吼狂欢夜",
+      "version": "4.0",
+      "start": "2026-10-19",
+      "end": "2026-11-04",
+      "banner": "images/events/merui40_roar2_V-AT.webp"
+    },
+    {
+      "server": "cn",
+      "category": "Side Event",
+      "name": "双重熔铸",
+      "nameZh": "双重熔铸",
+      "version": "4.1",
+      "start": "2026-11-21",
+      "end": "2026-12-01",
+      "banner": "images/events/600px-Banner_双重熔铸4.1_-vS7.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Side Event",
+      "name": "鬃毛邮报",
+      "nameZh": "鬃毛邮报",
+      "version": "4.1",
+      "start": "2026-11-05",
+      "end": "2026-12-10",
+      "banner": "images/events/600px-Banner_鬃毛邮报4.1_-vS7.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Time-Limited",
+      "name": "焦点闪回",
+      "nameZh": "焦点闪回",
+      "version": "4.1",
+      "start": "2026-11-07",
+      "end": "2026-12-10",
+      "banner": "images/events/600px-Banner_焦点闪回_-vS7.jpg"
+    },
+    {
+      "server": "cn",
+      "category": "Character Story",
+      "name": "To The Sky Once Young",
+      "nameZh": "致曾年轻的天空",
+      "version": "4.0",
+      "start": "2026-09-24",
+      "end": "2026-11-05",
+      "banner": "images/events/merui40_story3_V-AT.webp"
+    },
+    {
+      "server": "cn",
+      "category": "Character Story",
+      "name": "The Unsworn",
+      "nameZh": "未誓者",
+      "version": "4.0",
+      "start": "2026-10-15",
+      "end": "2026-11-05",
+      "banner": "images/events/merui40_story4_V-AT.webp"
+    }
+  ]
+}

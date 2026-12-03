@@ -209,6 +209,20 @@ function eventShopNeeded() {
   return need;
 }
 
+function bannerNeeded() {
+  const need = new Set();
+  let data = { banners: [] };
+  try {
+    data = readJson(path.join(OUT, "banners.json"));
+  } catch {
+    return need;
+  }
+  for (const row of data.banners || []) {
+    if (row && row.banner) need.add(`images/banners/${String(row.banner).trim()}.png`);
+  }
+  return need;
+}
+
 const CACHES = [
   { dir: "images/items", needed: () => new Set([...itemNeeded(), ...eventShopNeeded()]) },
   { dir: "images/psychube_icon", needed: () => new Set([...psychubeNeeded(), ...eventShopNeeded()]) },
@@ -217,6 +231,7 @@ const CACHES = [
   { dir: "images/skills", needed: skillNeeded },
   { dir: "images/arcanists/euphoria", needed: euphoriaNeeded },
   { dir: "images/shape_pattern", needed: shapeNeeded },
+  { dir: "images/banners", needed: bannerNeeded },
 ];
 
 /* ------------------------------------------------------------------ *

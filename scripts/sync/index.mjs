@@ -30,6 +30,7 @@ import { ogIndex } from "./derive/ogIndex.mjs";
 import { codeRewardIndex } from "./derive/codeRewards.mjs";
 import { eventShopData } from "./derive/eventShop.mjs";
 import { bannerData, gachaRules } from "./derive/banners.mjs";
+import { eventsData } from "./derive/events.mjs";
 import { farmStages } from "./derive/farm.mjs";
 
 const argOut = (() => {
@@ -96,6 +97,7 @@ const files = {
   "code_reward_index.json": codeRewardIndex(),
   "event_shop.json": eventShopData(),
   "banners.json": bannerData({ arcanists, transfer }),
+  "events.json": eventsData(),
   "gacha_rules.json": gachaRules({ items }),
   "og_index.json": ogIndex({
     arcanists,

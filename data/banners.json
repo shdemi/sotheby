@@ -14,6 +14,7 @@
       "start": "2023-05-31",
       "end": null,
       "poolId": 2,
+      "banner": "bq013",
       "targets": [],
       "fiveStar": [],
       "rule": {
@@ -41,6 +42,7 @@
       "start": "2023-05-31",
       "end": "2023-06-13",
       "poolId": 10111,
+      "banner": "bq005",
       "targets": [
         {
           "id": 3009,
@@ -82,6 +84,7 @@
       "start": "2023-05-31",
       "end": null,
       "poolId": 1,
+      "banner": "bq012",
       "targets": [
         {
           "id": 3004,
@@ -122,6 +125,7 @@
       "start": "2023-06-13",
       "end": "2023-06-27",
       "poolId": 10121,
+      "banner": "bq004",
       "targets": [
         {
           "id": 3007,
@@ -163,6 +167,7 @@
       "start": "2023-06-15",
       "end": "2023-07-06",
       "poolId": 16141,
+      "banner": "bq006",
       "targets": [
         {
           "id": 3062,
@@ -204,6 +209,7 @@
       "start": "2023-06-27",
       "end": "2023-07-11",
       "poolId": 11131,
+      "banner": "yuanlv",
       "targets": [
         {
           "id": 3048,
@@ -245,6 +251,7 @@
       "start": "2023-07-06",
       "end": "2023-07-27",
       "poolId": 11121,
+      "banner": "bq007",
       "targets": [
         {
           "id": 3063,
@@ -286,6 +293,7 @@
       "start": "2023-07-11",
       "end": "2023-07-25",
       "poolId": 11141,
+      "banner": "bp015",
       "targets": [
         {
           "id": 3003,
@@ -327,6 +335,7 @@
       "start": "2023-07-25",
       "end": "2023-08-08",
       "poolId": 11151,
+      "banner": "bp008",
       "targets": [
         {
           "id": 3004,
@@ -368,6 +377,7 @@
       "start": "2023-07-27",
       "end": "2023-08-17",
       "poolId": 12111,
+      "banner": "v1a2_yaxian",
       "targets": [
         {
           "id": 3053,
@@ -409,6 +419,7 @@
       "start": "2023-08-08",
       "end": "2023-08-22",
       "poolId": 12131,
+      "banner": "bp014",
       "targets": [
         {
           "id": 3025,
@@ -450,6 +461,7 @@
       "start": "2023-08-17",
       "end": "2023-09-07",
       "poolId": 12121,
+      "banner": "jiexika",
       "targets": [
         {
           "id": 3056,
@@ -491,6 +503,7 @@
       "start": "2023-08-22",
       "end": "2023-09-05",
       "poolId": 12151,
+      "banner": "v1a2_nimeng",
       "targets": [
         {
           "id": 3039,
@@ -532,6 +545,7 @@
       "start": "2023-09-05",
       "end": "2023-09-19",
       "poolId": 12141,
+      "banner": "wenni",
       "targets": [
         {
           "id": 3051,
@@ -573,6 +587,7 @@
       "start": "2023-09-07",
       "end": "2023-09-28",
       "poolId": 13111,
+      "banner": "v1a3_zongmaoshali",
       "targets": [
         {
           "id": 3072,
@@ -614,6 +629,7 @@
       "start": "2023-09-19",
       "end": "2023-10-03",
       "poolId": 13131,
+      "banner": "bp009",
       "targets": [
         {
           "id": 3032,
@@ -655,6 +671,7 @@
       "start": "2023-09-28",
       "end": "2023-10-19",
       "poolId": 13121,
+      "banner": "v1a3_galapona",
       "targets": [
         {
           "id": 3070,
@@ -696,6 +713,7 @@
       "start": "2023-10-03",
       "end": "2023-10-17",
       "poolId": 13141,
+      "banner": "v1a3_rabbit",
       "targets": [
         {
           "id": 3047,
@@ -737,6 +755,7 @@
       "start": "2023-10-17",
       "end": "2023-10-31",
       "poolId": 13151,
+      "banner": "xinbabieta",
       "targets": [
         {
           "id": 3052,
@@ -778,6 +797,7 @@
       "start": "2023-10-19",
       "end": "2023-11-09",
       "poolId": 14111,
+      "banner": "v1a4_role37",
       "targets": [
         {
           "id": 3066,
@@ -819,6 +839,7 @@
       "start": "2023-10-26",
       "end": "2023-11-30",
       "poolId": 14161,
+      "banner": "v1a4_fourroles",
       "targets": [
         {
           "id": 3007,
@@ -863,6 +884,7 @@
       "start": "2023-10-26",
       "end": null,
       "poolId": 2,
+      "banner": "bq013",
       "targets": [],
       "fiveStar": [],
       "rule": {
@@ -890,6 +912,7 @@
       "start": "2023-10-26",
       "end": "2023-11-09",
       "poolId": 10121,
+      "banner": "bq004",
       "targets": [
         {
           "id": 3007,
@@ -931,6 +954,7 @@
       "start": "2023-10-26",
       "end": "2023-11-09",
       "poolId": 10111,
+      "banner": "bq005",
       "targets": [
         {
           "id": 3009,
@@ -972,6 +996,7 @@
       "start": "2023-10-26",
       "end": null,
       "poolId": 1,
+      "banner": "bq012",
       "targets": [
         {
           "id": 3004,
@@ -1012,6 +1037,7 @@
       "start": "2023-10-31",
       "end": "2023-11-14",
       "poolId": 12131,
+      "banner": "bp014",
       "targets": [
         {
           "id": 3025,
@@ -1053,6 +1079,7 @@
       "start": "2023-11-09",
       "end": "2023-11-30",
       "poolId": 14121,
+      "banner": "v1a4_role6",
       "targets": [
         {
           "id": 3079,
@@ -1094,6 +1121,7 @@
       "start": "2023-11-09",
       "end": "2023-11-23",
       "poolId": 11111,
+      "banner": "bq006",
       "targets": [
         {
           "id": 3062,
@@ -1125,6 +1153,48 @@
       "ambiguous": false
     },
     {
+      "id": "global:11141:2023-11-09",
+      "server": "global",
+      "name": "Whisper of the Woods",
+      "nameZh": "深林的絮语",
+      "version": "1.1",
+      "type": "Rerun",
+      "note": "",
+      "start": "2023-11-09",
+      "end": "2023-11-21",
+      "poolId": 11141,
+      "banner": "bp015",
+      "targets": [
+        {
+          "id": 3003,
+          "name": "Druvis III"
+        }
+      ],
+      "fiveStar": [
+        {
+          "id": 3049,
+          "name": "Click"
+        },
+        {
+          "id": 3037,
+          "name": "Necrologist"
+        }
+      ],
+      "rule": {
+        "kind": "rateUp",
+        "share": 0.5,
+        "choose": 0,
+        "separatePity": false,
+        "freePulls": 0,
+        "discountFirst10": 0,
+        "maxPulls": 0,
+        "track": "rateUp",
+        "selectFirstSix": false,
+        "guarantee": true
+      },
+      "ambiguous": false
+    },
+    {
       "id": "cn:14141:2023-11-14",
       "server": "cn",
       "name": "One Gram of Curiosity",
@@ -1135,6 +1205,7 @@
       "start": "2023-11-14",
       "end": "2023-11-28",
       "poolId": 14141,
+      "banner": "v1a4_sufubi",
       "targets": [
         {
           "id": 3009,
@@ -1166,6 +1237,48 @@
       "ambiguous": false
     },
     {
+      "id": "global:12131:2023-11-21",
+      "server": "global",
+      "name": "Swinging Freely",
+      "nameZh": "自由摇摆",
+      "version": "1.1",
+      "type": "Rerun",
+      "note": "",
+      "start": "2023-11-21",
+      "end": "2023-12-05",
+      "poolId": 12131,
+      "banner": "bp014",
+      "targets": [
+        {
+          "id": 3025,
+          "name": "Regulus"
+        }
+      ],
+      "fiveStar": [
+        {
+          "id": 3022,
+          "name": "Dikke"
+        },
+        {
+          "id": 3038,
+          "name": "Satsuki"
+        }
+      ],
+      "rule": {
+        "kind": "rateUp",
+        "share": 0.5,
+        "choose": 0,
+        "separatePity": false,
+        "freePulls": 0,
+        "discountFirst10": 0,
+        "maxPulls": 0,
+        "track": "rateUp",
+        "selectFirstSix": false,
+        "guarantee": true
+      },
+      "ambiguous": false
+    },
+    {
       "id": "global:11121:2023-11-23",
       "server": "global",
       "name": "Thus Spoke The Border Collie",
@@ -1176,6 +1289,7 @@
       "start": "2023-11-23",
       "end": "2023-12-07",
       "poolId": 11121,
+      "banner": "bq007",
       "targets": [
         {
           "id": 3063,
@@ -1217,6 +1331,7 @@
       "start": "2023-11-28",
       "end": "2023-12-12",
       "poolId": 11141,
+      "banner": "bp015",
       "targets": [
         {
           "id": 3003,
@@ -1258,6 +1373,7 @@
       "start": "2023-11-30",
       "end": "2023-12-21",
       "poolId": 15111,
+      "banner": "v1a5_kerandian",
       "targets": [
         {
           "id": 3073,
@@ -1299,6 +1415,7 @@
       "start": "2023-12-05",
       "end": "2023-12-19",
       "poolId": 11131,
+      "banner": "yuanlv",
       "targets": [
         {
           "id": 3048,
@@ -1340,6 +1457,7 @@
       "start": "2023-12-07",
       "end": "2023-12-28",
       "poolId": 12111,
+      "banner": "v1a2_yaxian",
       "targets": [
         {
           "id": 3053,
@@ -1381,6 +1499,7 @@
       "start": "2023-12-12",
       "end": "2023-12-26",
       "poolId": 12111,
+      "banner": "v1a2_yaxian",
       "targets": [
         {
           "id": 3053,
@@ -1422,6 +1541,7 @@
       "start": "2023-12-19",
       "end": "2024-01-02",
       "poolId": 12141,
+      "banner": "wenni",
       "targets": [
         {
           "id": 3051,
@@ -1463,6 +1583,7 @@
       "start": "2023-12-21",
       "end": "2024-01-11",
       "poolId": 15121,
+      "banner": "v1a5_aizila",
       "targets": [
         {
           "id": 3074,
@@ -1502,8 +1623,9 @@
       "type": "Rerun",
       "note": "",
       "start": "2023-12-26",
-      "end": "2023-01-09",
+      "end": "2024-01-09",
       "poolId": 13131,
+      "banner": "bp009",
       "targets": [
         {
           "id": 3032,
@@ -1545,6 +1667,7 @@
       "start": "2023-12-28",
       "end": "2024-01-18",
       "poolId": 12121,
+      "banner": "jiexika",
       "targets": [
         {
           "id": 3056,
@@ -1586,6 +1709,80 @@
       "start": "2023-12-30",
       "end": "2024-01-13",
       "poolId": 15011,
+      "banner": "v1a5_fudai",
+      "targets": [
+        {
+          "id": 3039,
+          "name": "An-an Lee"
+        },
+        {
+          "id": 3003,
+          "name": "Druvis III"
+        },
+        {
+          "id": 3009,
+          "name": "Sotheby"
+        },
+        {
+          "id": 3047,
+          "name": "Medicine Pocket"
+        },
+        {
+          "id": 3052,
+          "name": "Ms. NewBabel"
+        },
+        {
+          "id": 3032,
+          "name": "Centurion"
+        },
+        {
+          "id": 3051,
+          "name": "Eternity"
+        },
+        {
+          "id": 3004,
+          "name": "Lilya"
+        },
+        {
+          "id": 3007,
+          "name": "A Knight"
+        },
+        {
+          "id": 3048,
+          "name": "Voyager"
+        },
+        {
+          "id": 3025,
+          "name": "Regulus"
+        }
+      ],
+      "fiveStar": [],
+      "rule": {
+        "kind": "rateUp",
+        "share": 0.5,
+        "choose": 0,
+        "separatePity": false,
+        "freePulls": 0,
+        "discountFirst10": 0,
+        "maxPulls": 0,
+        "track": "solo",
+        "selectFirstSix": false,
+        "guarantee": true
+      },
+      "ambiguous": false
+    },
+    {
+      "id": "global:15011:2023-12-30",
+      "server": "global",
+      "name": "Invitation from the Water",
+      "nameZh": "湖的邀约",
+      "version": "1.2",
+      "type": "Event",
+      "note": "No rate-up 5*.\nPity Explained:\nThe only 6* is a Thread. A Thread lets you pick 1 from the designated group. Threads are random and you can only get 1.",
+      "start": "2023-12-30",
+      "end": "2024-01-13",
+      "poolId": 15011,
+      "banner": "v1a5_fudai",
       "targets": [
         {
           "id": 3039,
@@ -1658,6 +1855,7 @@
       "start": "2024-01-02",
       "end": "2024-01-16",
       "poolId": 12151,
+      "banner": "v1a2_nimeng",
       "targets": [
         {
           "id": 3039,
@@ -1699,6 +1897,7 @@
       "start": "2024-01-09",
       "end": "2024-01-23",
       "poolId": 10121,
+      "banner": "bq004",
       "targets": [
         {
           "id": 3007,
@@ -1740,6 +1939,7 @@
       "start": "2024-01-11",
       "end": "2024-02-22",
       "poolId": 16111,
+      "banner": "v1a6_quniang",
       "targets": [
         {
           "id": 3083,
@@ -1785,6 +1985,7 @@
       "start": "2024-01-16",
       "end": "2024-01-30",
       "poolId": 12161,
+      "banner": "bp009",
       "targets": [
         {
           "id": 3032,
@@ -1826,6 +2027,7 @@
       "start": "2024-01-18",
       "end": "2024-02-08",
       "poolId": 13121,
+      "banner": "v1a3_galapona",
       "targets": [
         {
           "id": 3070,
@@ -1867,6 +2069,7 @@
       "start": "2024-01-23",
       "end": "2024-02-06",
       "poolId": 11121,
+      "banner": "bq007",
       "targets": [
         {
           "id": 3063,
@@ -1908,6 +2111,7 @@
       "start": "2024-01-30",
       "end": "2024-02-13",
       "poolId": 13141,
+      "banner": "v1a3_rabbit",
       "targets": [
         {
           "id": 3047,
@@ -1949,6 +2153,7 @@
       "start": "2024-02-01",
       "end": "2024-02-22",
       "poolId": 16121,
+      "banner": "v1a6_getian",
       "targets": [
         {
           "id": 3084,
@@ -1990,6 +2195,7 @@
       "start": "2024-02-06",
       "end": "2024-02-20",
       "poolId": 16141,
+      "banner": "bq006",
       "targets": [
         {
           "id": 3062,
@@ -2031,6 +2237,7 @@
       "start": "2024-02-08",
       "end": "2024-02-22",
       "poolId": 16161,
+      "banner": "v1a6_selfselect",
       "targets": [
         {
           "id": 3009,
@@ -2127,6 +2334,7 @@
       "start": "2024-02-08",
       "end": "2024-02-29",
       "poolId": 13111,
+      "banner": "v1a3_zongmaoshali",
       "targets": [
         {
           "id": 3072,
@@ -2168,6 +2376,7 @@
       "start": "2024-02-13",
       "end": "2024-02-27",
       "poolId": 13151,
+      "banner": "xinbabieta",
       "targets": [
         {
           "id": 3052,
@@ -2209,6 +2418,7 @@
       "start": "2024-02-20",
       "end": "2024-03-05",
       "poolId": 13111,
+      "banner": "v1a3_zongmaoshali",
       "targets": [
         {
           "id": 3072,
@@ -2250,6 +2460,7 @@
       "start": "2024-02-22",
       "end": "2024-03-21",
       "poolId": 17111,
+      "banner": "v1a7_yisuerde",
       "targets": [
         {
           "id": 3081,
@@ -2291,6 +2502,7 @@
       "start": "2024-02-27",
       "end": "2024-03-12",
       "poolId": 11151,
+      "banner": "bp008",
       "targets": [
         {
           "id": 3004,
@@ -2332,6 +2544,7 @@
       "start": "2024-02-29",
       "end": "2024-03-28",
       "poolId": 14111,
+      "banner": "v1a4_role37",
       "targets": [
         {
           "id": 3066,
@@ -2373,6 +2586,7 @@
       "start": "2024-03-05",
       "end": "2024-03-19",
       "poolId": 14111,
+      "banner": "v1a4_role37",
       "targets": [
         {
           "id": 3066,
@@ -2414,6 +2628,7 @@
       "start": "2024-03-07",
       "end": "2024-04-18",
       "poolId": 14161,
+      "banner": "v1a4_fourroles",
       "targets": [
         {
           "id": 3007,
@@ -2458,6 +2673,7 @@
       "start": "2024-03-12",
       "end": "2024-03-26",
       "poolId": 11121,
+      "banner": "bq007",
       "targets": [
         {
           "id": 3063,
@@ -2499,6 +2715,7 @@
       "start": "2024-03-19",
       "end": "2024-04-02",
       "poolId": 12121,
+      "banner": "jiexika",
       "targets": [
         {
           "id": 3056,
@@ -2540,6 +2757,7 @@
       "start": "2024-03-21",
       "end": "2024-04-11",
       "poolId": 17121,
+      "banner": "v1a7_rolemakusi",
       "targets": [
         {
           "id": 3065,
@@ -2581,6 +2799,7 @@
       "start": "2024-03-26",
       "end": "2024-04-09",
       "poolId": 10111,
+      "banner": "bq005",
       "targets": [
         {
           "id": 3009,
@@ -2622,6 +2841,7 @@
       "start": "2024-03-28",
       "end": "2024-04-18",
       "poolId": 14121,
+      "banner": "v1a4_role6",
       "targets": [
         {
           "id": 3079,
@@ -2663,6 +2883,7 @@
       "start": "2024-04-02",
       "end": "2024-04-16",
       "poolId": 14121,
+      "banner": "v1a4_role6",
       "targets": [
         {
           "id": 3079,
@@ -2704,6 +2925,7 @@
       "start": "2024-04-09",
       "end": "2024-04-23",
       "poolId": 12141,
+      "banner": "wenni",
       "targets": [
         {
           "id": 3051,
@@ -2745,6 +2967,7 @@
       "start": "2024-04-11",
       "end": "2024-04-25",
       "poolId": 18111,
+      "banner": "v1a8_weila",
       "targets": [
         {
           "id": 3087,
@@ -2782,6 +3005,7 @@
       "start": "2024-04-16",
       "end": "2024-04-30",
       "poolId": 13121,
+      "banner": "v1a3_galapona",
       "targets": [
         {
           "id": 3070,
@@ -2823,6 +3047,7 @@
       "start": "2024-04-18",
       "end": "2024-05-09",
       "poolId": 15111,
+      "banner": "v1a5_kerandian",
       "targets": [
         {
           "id": 3073,
@@ -2864,6 +3089,7 @@
       "start": "2024-04-23",
       "end": "2024-05-07",
       "poolId": 11131,
+      "banner": "yuanlv",
       "targets": [
         {
           "id": 3048,
@@ -2905,6 +3131,7 @@
       "start": "2024-04-25",
       "end": "2024-05-16",
       "poolId": 18121,
+      "banner": "v1a8_windsong",
       "targets": [
         {
           "id": 3077,
@@ -2946,6 +3173,7 @@
       "start": "2024-04-30",
       "end": "2024-05-14",
       "poolId": 15111,
+      "banner": "v1a5_kerandian",
       "targets": [
         {
           "id": 3073,
@@ -2987,6 +3215,7 @@
       "start": "2024-05-01",
       "end": "2024-05-14",
       "poolId": 15161,
+      "banner": "v1a5_hopeofthelake",
       "targets": [
         {
           "id": 3053,
@@ -3023,6 +3252,7 @@
       "start": "2024-05-07",
       "end": "2024-05-21",
       "poolId": 12131,
+      "banner": "bp014",
       "targets": [
         {
           "id": 3025,
@@ -3064,6 +3294,7 @@
       "start": "2024-05-09",
       "end": "2024-05-30",
       "poolId": 15121,
+      "banner": "v1a5_aizila",
       "targets": [
         {
           "id": 3074,
@@ -3105,6 +3336,7 @@
       "start": "2024-05-14",
       "end": "2024-05-28",
       "poolId": 12131,
+      "banner": "bp014",
       "targets": [
         {
           "id": 3025,
@@ -3146,6 +3378,7 @@
       "start": "2024-05-16",
       "end": "2024-06-06",
       "poolId": 19191,
+      "banner": "v1a9_selfselect",
       "targets": [
         {
           "id": 3009,
@@ -3266,6 +3499,7 @@
       "start": "2024-05-16",
       "end": "2024-06-27",
       "poolId": 19111,
+      "banner": "v1a9_lucy",
       "targets": [
         {
           "id": 3086,
@@ -3311,6 +3545,7 @@
       "start": "2024-05-21",
       "end": "2024-06-04",
       "poolId": 10121,
+      "banner": "bq004",
       "targets": [
         {
           "id": 3007,
@@ -3352,6 +3587,7 @@
       "start": "2024-05-28",
       "end": "2024-06-11",
       "poolId": 12111,
+      "banner": "v1a2_yaxian",
       "targets": [
         {
           "id": 3053,
@@ -3393,6 +3629,7 @@
       "start": "2024-05-30",
       "end": "2024-07-11",
       "poolId": 16111,
+      "banner": "v1a6_quniang",
       "targets": [
         {
           "id": 3083,
@@ -3438,6 +3675,7 @@
       "start": "2024-06-04",
       "end": "2024-06-18",
       "poolId": 13151,
+      "banner": "xinbabieta",
       "targets": [
         {
           "id": 3052,
@@ -3479,6 +3717,7 @@
       "start": "2024-06-06",
       "end": "2024-06-27",
       "poolId": 19121,
+      "banner": "v1a9_kakaniya",
       "targets": [
         {
           "id": 3080,
@@ -3520,6 +3759,7 @@
       "start": "2024-06-08",
       "end": "2024-06-22",
       "poolId": 16161,
+      "banner": "v1a6_selfselect",
       "targets": [
         {
           "id": 3009,
@@ -3616,6 +3856,7 @@
       "start": "2024-06-11",
       "end": "2024-06-25",
       "poolId": 16121,
+      "banner": "v1a6_getian",
       "targets": [
         {
           "id": 3084,
@@ -3657,6 +3898,7 @@
       "start": "2024-06-18",
       "end": "2024-07-02",
       "poolId": 11111,
+      "banner": "bq006",
       "targets": [
         {
           "id": 3062,
@@ -3698,6 +3940,7 @@
       "start": "2024-06-20",
       "end": "2024-07-11",
       "poolId": 16121,
+      "banner": "v1a6_getian",
       "targets": [
         {
           "id": 3084,
@@ -3739,6 +3982,7 @@
       "start": "2024-06-25",
       "end": "2024-07-09",
       "poolId": 11131,
+      "banner": "yuanlv",
       "targets": [
         {
           "id": 3048,
@@ -3780,6 +4024,7 @@
       "start": "2024-06-27",
       "end": "2024-07-18",
       "poolId": 20111,
+      "banner": "v2a0_joe",
       "targets": [
         {
           "id": 3094,
@@ -3821,6 +4066,7 @@
       "start": "2024-07-02",
       "end": "2024-07-16",
       "poolId": 13111,
+      "banner": "v1a3_zongmaoshali",
       "targets": [
         {
           "id": 3072,
@@ -3862,6 +4108,7 @@
       "start": "2024-07-09",
       "end": "2024-07-23",
       "poolId": 17111,
+      "banner": "v1a7_yisuerde",
       "targets": [
         {
           "id": 3081,
@@ -3903,6 +4150,7 @@
       "start": "2024-07-11",
       "end": "2024-08-01",
       "poolId": 17111,
+      "banner": "v1a7_yisuerde",
       "targets": [
         {
           "id": 3081,
@@ -3944,6 +4192,7 @@
       "start": "2024-07-16",
       "end": "2024-07-30",
       "poolId": 11151,
+      "banner": "bp008",
       "targets": [
         {
           "id": 3004,
@@ -3985,6 +4234,7 @@
       "start": "2024-07-18",
       "end": "2024-08-08",
       "poolId": 20121,
+      "banner": "v2a0_mercury",
       "targets": [
         {
           "id": 3095,
@@ -4026,6 +4276,7 @@
       "start": "2024-07-23",
       "end": "2024-08-06",
       "poolId": 13121,
+      "banner": "v1a3_galapona",
       "targets": [
         {
           "id": 3070,
@@ -4067,6 +4318,7 @@
       "start": "2024-07-30",
       "end": "2024-08-13",
       "poolId": 12151,
+      "banner": "v1a2_nimeng",
       "targets": [
         {
           "id": 3039,
@@ -4108,6 +4360,7 @@
       "start": "2024-08-01",
       "end": "2024-08-15",
       "poolId": 17121,
+      "banner": "v1a7_rolemakusi",
       "targets": [
         {
           "id": 3065,
@@ -4149,6 +4402,7 @@
       "start": "2024-08-01",
       "end": "2024-08-14",
       "poolId": 15161,
+      "banner": "v1a5_hopeofthelake",
       "targets": [
         {
           "id": 3066,
@@ -4185,6 +4439,7 @@
       "start": "2024-08-06",
       "end": "2024-08-20",
       "poolId": 15121,
+      "banner": "v1a5_aizila",
       "targets": [
         {
           "id": 3074,
@@ -4226,6 +4481,7 @@
       "start": "2024-08-08",
       "end": "2024-08-29",
       "poolId": 21111,
+      "banner": "v2a1_tuesday",
       "targets": [
         {
           "id": 3098,
@@ -4263,6 +4519,7 @@
       "start": "2024-08-13",
       "end": "2024-08-27",
       "poolId": 14121,
+      "banner": "v1a4_role6",
       "targets": [
         {
           "id": 3079,
@@ -4304,6 +4561,7 @@
       "start": "2024-08-15",
       "end": "2024-08-29",
       "poolId": 18111,
+      "banner": "v1a8_weila",
       "targets": [
         {
           "id": 3087,
@@ -4341,6 +4599,7 @@
       "start": "2024-08-20",
       "end": "2024-09-03",
       "poolId": 17121,
+      "banner": "v1a7_rolemakusi",
       "targets": [
         {
           "id": 3065,
@@ -4382,6 +4641,7 @@
       "start": "2024-08-27",
       "end": "2024-09-10",
       "poolId": 11141,
+      "banner": "bp015",
       "targets": [
         {
           "id": 3003,
@@ -4423,6 +4683,7 @@
       "start": "2024-08-29",
       "end": "2024-09-19",
       "poolId": 21121,
+      "banner": "v2a1_aergusi",
       "targets": [
         {
           "id": 3097,
@@ -4464,6 +4725,7 @@
       "start": "2024-08-29",
       "end": "2024-09-19",
       "poolId": 18121,
+      "banner": "v1a8_windsong",
       "targets": [
         {
           "id": 3077,
@@ -4505,6 +4767,7 @@
       "start": "2024-09-01",
       "end": "2024-09-14",
       "poolId": 15161,
+      "banner": "v1a5_hopeofthelake",
       "targets": [
         {
           "id": 3073,
@@ -4541,6 +4804,7 @@
       "start": "2024-09-03",
       "end": "2024-09-17",
       "poolId": 18121,
+      "banner": "v1a8_windsong",
       "targets": [
         {
           "id": 3077,
@@ -4582,6 +4846,7 @@
       "start": "2024-09-10",
       "end": "2024-09-24",
       "poolId": 12131,
+      "banner": "bp014",
       "targets": [
         {
           "id": 3025,
@@ -4623,6 +4888,7 @@
       "start": "2024-09-17",
       "end": "2024-10-01",
       "poolId": 18111,
+      "banner": "v1a8_weila",
       "targets": [
         {
           "id": 3087,
@@ -4660,6 +4926,7 @@
       "start": "2024-09-19",
       "end": "2024-10-31",
       "poolId": 22111,
+      "banner": "v2a2_tianshinana",
       "targets": [
         {
           "id": 3100,
@@ -4701,6 +4968,7 @@
       "start": "2024-09-19",
       "end": "2024-10-31",
       "poolId": 19111,
+      "banner": "v1a9_lucy",
       "targets": [
         {
           "id": 3086,
@@ -4746,6 +5014,7 @@
       "start": "2024-09-21",
       "end": "2024-10-12",
       "poolId": 19191,
+      "banner": "v1a9_selfselect",
       "targets": [
         {
           "id": 3009,
@@ -4866,6 +5135,7 @@
       "start": "2024-09-24",
       "end": "2024-10-08",
       "poolId": 13141,
+      "banner": "v1a3_rabbit",
       "targets": [
         {
           "id": 3047,
@@ -4907,6 +5177,7 @@
       "start": "2024-09-30",
       "end": "2024-10-21",
       "poolId": 22161,
+      "banner": "v2a2_selfselect",
       "targets": [
         {
           "id": 3066,
@@ -4959,6 +5230,7 @@
       "start": "2024-10-01",
       "end": "2024-10-15",
       "poolId": 17111,
+      "banner": "v1a7_yisuerde",
       "targets": [
         {
           "id": 3081,
@@ -5000,6 +5272,7 @@
       "start": "2024-10-08",
       "end": "2024-10-22",
       "poolId": 12111,
+      "banner": "v1a2_yaxian",
       "targets": [
         {
           "id": 3053,
@@ -5041,6 +5314,7 @@
       "start": "2024-10-10",
       "end": "2024-10-31",
       "poolId": 22121,
+      "banner": "v2a2_luopeila",
       "targets": [
         {
           "id": 3102,
@@ -5082,6 +5356,7 @@
       "start": "2024-10-10",
       "end": "2024-10-31",
       "poolId": 19121,
+      "banner": "v1a9_kakaniya",
       "targets": [
         {
           "id": 3080,
@@ -5123,6 +5398,7 @@
       "start": "2024-10-15",
       "end": "2024-10-29",
       "poolId": 14121,
+      "banner": "v1a4_role6",
       "targets": [
         {
           "id": 3079,
@@ -5164,6 +5440,7 @@
       "start": "2024-10-22",
       "end": "2024-11-05",
       "poolId": 11131,
+      "banner": "yuanlv",
       "targets": [
         {
           "id": 3048,
@@ -5205,6 +5482,7 @@
       "start": "2024-10-29",
       "end": "2024-11-12",
       "poolId": 16121,
+      "banner": "v1a6_getian",
       "targets": [
         {
           "id": 3084,
@@ -5246,6 +5524,7 @@
       "start": "2024-10-31",
       "end": "2024-11-27",
       "poolId": 23161,
+      "banner": "v2a3_selfselectsix",
       "targets": [
         {
           "id": 3009,
@@ -5298,6 +5577,7 @@
       "start": "2024-10-31",
       "end": "2024-11-21",
       "poolId": 23111,
+      "banner": "v2a3_dudugu",
       "targets": [
         {
           "id": 3104,
@@ -5339,6 +5619,7 @@
       "start": "2024-10-31",
       "end": "2024-11-21",
       "poolId": 20121,
+      "banner": "v2a0_mercury",
       "targets": [
         {
           "id": 3095,
@@ -5380,6 +5661,7 @@
       "start": "2024-11-01",
       "end": "2024-11-14",
       "poolId": 15161,
+      "banner": "v1a5_hopeofthelake",
       "targets": [
         {
           "id": 3081,
@@ -5416,6 +5698,7 @@
       "start": "2024-11-05",
       "end": "2024-11-19",
       "poolId": 16121,
+      "banner": "v1a6_getian",
       "targets": [
         {
           "id": 3084,
@@ -5447,47 +5730,6 @@
       "ambiguous": false
     },
     {
-      "id": "global:11141:2024-11-09",
-      "server": "global",
-      "name": "Whisper of the Woods",
-      "nameZh": "深林的絮语",
-      "version": "1.1",
-      "type": "Rerun",
-      "note": "",
-      "start": "2024-11-09",
-      "end": "2024-11-21",
-      "poolId": 11141,
-      "targets": [
-        {
-          "id": 3003,
-          "name": "Druvis III"
-        }
-      ],
-      "fiveStar": [
-        {
-          "id": 3049,
-          "name": "Click"
-        },
-        {
-          "id": 3037,
-          "name": "Necrologist"
-        }
-      ],
-      "rule": {
-        "kind": "rateUp",
-        "share": 0.5,
-        "choose": 0,
-        "separatePity": false,
-        "freePulls": 0,
-        "discountFirst10": 0,
-        "maxPulls": 0,
-        "track": "rateUp",
-        "selectFirstSix": false,
-        "guarantee": true
-      },
-      "ambiguous": false
-    },
-    {
       "id": "cn:19121:2024-11-12",
       "server": "cn",
       "name": "Into the Mirrors",
@@ -5498,6 +5740,7 @@
       "start": "2024-11-12",
       "end": "2024-11-26",
       "poolId": 19121,
+      "banner": "v1a9_kakaniya",
       "targets": [
         {
           "id": 3080,
@@ -5539,6 +5782,7 @@
       "start": "2024-11-19",
       "end": "2024-12-03",
       "poolId": 12151,
+      "banner": "v1a2_nimeng",
       "targets": [
         {
           "id": 3039,
@@ -5580,6 +5824,7 @@
       "start": "2024-11-21",
       "end": "2024-12-12",
       "poolId": 23121,
+      "banner": "v2a3_zhixinquaner",
       "targets": [
         {
           "id": 3105,
@@ -5617,6 +5862,7 @@
       "start": "2024-11-21",
       "end": "2024-12-05",
       "poolId": 20111,
+      "banner": "v2a0_joe",
       "targets": [
         {
           "id": 3094,
@@ -5648,47 +5894,6 @@
       "ambiguous": false
     },
     {
-      "id": "global:12131:2024-11-21",
-      "server": "global",
-      "name": "Swinging Freely",
-      "nameZh": "自由摇摆",
-      "version": "1.1",
-      "type": "Rerun",
-      "note": "",
-      "start": "2024-11-21",
-      "end": "2023-12-05",
-      "poolId": 12131,
-      "targets": [
-        {
-          "id": 3025,
-          "name": "Regulus"
-        }
-      ],
-      "fiveStar": [
-        {
-          "id": 3022,
-          "name": "Dikke"
-        },
-        {
-          "id": 3038,
-          "name": "Satsuki"
-        }
-      ],
-      "rule": {
-        "kind": "rateUp",
-        "share": 0.5,
-        "choose": 0,
-        "separatePity": false,
-        "freePulls": 0,
-        "discountFirst10": 0,
-        "maxPulls": 0,
-        "track": "rateUp",
-        "selectFirstSix": false,
-        "guarantee": true
-      },
-      "ambiguous": false
-    },
-    {
       "id": "cn:20111:2024-11-26",
       "server": "cn",
       "name": "Clash 'n' Slash",
@@ -5699,6 +5904,7 @@
       "start": "2024-11-26",
       "end": "2024-12-10",
       "poolId": 20111,
+      "banner": "v2a0_joe",
       "targets": [
         {
           "id": 3094,
@@ -5740,6 +5946,7 @@
       "start": "2024-12-03",
       "end": "2024-12-17",
       "poolId": 15121,
+      "banner": "v1a5_aizila",
       "targets": [
         {
           "id": 3074,
@@ -5781,6 +5988,7 @@
       "start": "2024-12-05",
       "end": "2024-12-26",
       "poolId": 21111,
+      "banner": "v2a1_tuesday",
       "targets": [
         {
           "id": 3098,
@@ -5818,6 +6026,7 @@
       "start": "2024-12-10",
       "end": "2024-12-24",
       "poolId": 20121,
+      "banner": "v2a0_mercury",
       "targets": [
         {
           "id": 3095,
@@ -5859,6 +6068,7 @@
       "start": "2024-12-12",
       "end": "2024-12-26",
       "poolId": 24111,
+      "banner": "v2a4_bakaluoer",
       "targets": [
         {
           "id": 3108,
@@ -5900,6 +6110,7 @@
       "start": "2024-12-12",
       "end": "2025-01-09",
       "poolId": 23161,
+      "banner": "v2a3_selfselectsix",
       "targets": [
         {
           "id": 3004,
@@ -5944,6 +6155,7 @@
       "start": "2024-12-17",
       "end": "2024-12-31",
       "poolId": 14111,
+      "banner": "v1a4_role37",
       "targets": [
         {
           "id": 3066,
@@ -5985,6 +6197,7 @@
       "start": "2024-12-24",
       "end": "2025-01-07",
       "poolId": 21121,
+      "banner": "v2a1_aergusi",
       "targets": [
         {
           "id": 3097,
@@ -6026,6 +6239,7 @@
       "start": "2024-12-26",
       "end": "2025-01-16",
       "poolId": 24121,
+      "banner": "v2a4_tutushizi",
       "targets": [
         {
           "id": 3109,
@@ -6067,6 +6281,7 @@
       "start": "2024-12-26",
       "end": "2025-01-09",
       "poolId": 21121,
+      "banner": "v2a1_aergusi",
       "targets": [
         {
           "id": 3097,
@@ -6108,6 +6323,7 @@
       "start": "2024-12-28",
       "end": "2025-01-11",
       "poolId": 15011,
+      "banner": "v1a5_fudai",
       "targets": [
         {
           "id": 3004,
@@ -6220,6 +6436,7 @@
       "start": "2024-12-28",
       "end": "2025-01-11",
       "poolId": 15011,
+      "banner": "v1a5_fudai",
       "targets": [
         {
           "id": 3004,
@@ -6322,78 +6539,6 @@
       "ambiguous": false
     },
     {
-      "id": "global:15011:2024-12-30",
-      "server": "global",
-      "name": "Invitation from the Water",
-      "nameZh": "湖的邀约",
-      "version": "1.2",
-      "type": "Event",
-      "note": "No rate-up 5*.\nPity Explained:\nThe only 6* is a Thread. A Thread lets you pick 1 from the designated group. Threads are random and you can only get 1.",
-      "start": "2024-12-30",
-      "end": "2024-01-13",
-      "poolId": 15011,
-      "targets": [
-        {
-          "id": 3039,
-          "name": "An-an Lee"
-        },
-        {
-          "id": 3003,
-          "name": "Druvis III"
-        },
-        {
-          "id": 3009,
-          "name": "Sotheby"
-        },
-        {
-          "id": 3047,
-          "name": "Medicine Pocket"
-        },
-        {
-          "id": 3052,
-          "name": "Ms. NewBabel"
-        },
-        {
-          "id": 3032,
-          "name": "Centurion"
-        },
-        {
-          "id": 3051,
-          "name": "Eternity"
-        },
-        {
-          "id": 3004,
-          "name": "Lilya"
-        },
-        {
-          "id": 3007,
-          "name": "A Knight"
-        },
-        {
-          "id": 3048,
-          "name": "Voyager"
-        },
-        {
-          "id": 3025,
-          "name": "Regulus"
-        }
-      ],
-      "fiveStar": [],
-      "rule": {
-        "kind": "rateUp",
-        "share": 0.5,
-        "choose": 0,
-        "separatePity": false,
-        "freePulls": 0,
-        "discountFirst10": 0,
-        "maxPulls": 0,
-        "track": "solo",
-        "selectFirstSix": false,
-        "guarantee": true
-      },
-      "ambiguous": false
-    },
-    {
       "id": "global:13111:2024-12-31",
       "server": "global",
       "name": "Another Spring Thaw",
@@ -6404,6 +6549,7 @@
       "start": "2024-12-31",
       "end": "2025-01-14",
       "poolId": 13111,
+      "banner": "v1a3_zongmaoshali",
       "targets": [
         {
           "id": 3072,
@@ -6445,6 +6591,7 @@
       "start": "2025-01-01",
       "end": "2025-01-14",
       "poolId": 15161,
+      "banner": "v1a5_hopeofthelake",
       "targets": [
         {
           "id": 3065,
@@ -6481,6 +6628,7 @@
       "start": "2025-01-07",
       "end": "2025-01-21",
       "poolId": 18121,
+      "banner": "v1a8_windsong",
       "targets": [
         {
           "id": 3077,
@@ -6522,6 +6670,7 @@
       "start": "2025-01-09",
       "end": "2025-02-20",
       "poolId": 22111,
+      "banner": "v2a2_tianshinana",
       "targets": [
         {
           "id": 3100,
@@ -6563,6 +6712,7 @@
       "start": "2025-01-14",
       "end": "2025-01-28",
       "poolId": 13121,
+      "banner": "v1a3_galapona",
       "targets": [
         {
           "id": 3070,
@@ -6604,6 +6754,7 @@
       "start": "2025-01-16",
       "end": "2025-02-27",
       "poolId": 25111,
+      "banner": "v2a5_liangyue",
       "targets": [
         {
           "id": 3110,
@@ -6645,6 +6796,7 @@
       "start": "2025-01-16",
       "end": "2025-02-12",
       "poolId": 23161,
+      "banner": "v2a3_selfselectsix",
       "targets": [
         {
           "id": 3063,
@@ -6693,6 +6845,7 @@
       "start": "2025-01-21",
       "end": "2025-02-04",
       "poolId": 21111,
+      "banner": "v2a1_tuesday",
       "targets": [
         {
           "id": 3098,
@@ -6730,6 +6883,7 @@
       "start": "2025-01-25",
       "end": "2025-02-15",
       "poolId": 22161,
+      "banner": "v2a2_selfselect",
       "targets": [
         {
           "id": 3066,
@@ -6782,6 +6936,7 @@
       "start": "2025-01-27",
       "end": "2025-02-10",
       "poolId": 16111,
+      "banner": "v1a6_quniang",
       "targets": [
         {
           "id": 3083,
@@ -6823,6 +6978,7 @@
       "start": "2025-01-28",
       "end": "2025-02-18",
       "poolId": 16161,
+      "banner": "v1a6_selfselect",
       "targets": [
         {
           "id": 3003,
@@ -6983,6 +7139,7 @@
       "start": "2025-01-28",
       "end": "2025-02-11",
       "poolId": 14121,
+      "banner": "v1a4_role6",
       "targets": [
         {
           "id": 3079,
@@ -7024,6 +7181,7 @@
       "start": "2025-01-30",
       "end": "2025-02-20",
       "poolId": 22121,
+      "banner": "v2a2_luopeila",
       "targets": [
         {
           "id": 3102,
@@ -7065,6 +7223,7 @@
       "start": "2025-02-04",
       "end": "2025-02-18",
       "poolId": 18111,
+      "banner": "v1a8_weila",
       "targets": [
         {
           "id": 3087,
@@ -7102,6 +7261,7 @@
       "start": "2025-02-06",
       "end": "2025-02-27",
       "poolId": 25121,
+      "banner": "v2a5_feilinshiduo",
       "targets": [
         {
           "id": 3111,
@@ -7143,6 +7303,7 @@
       "start": "2025-02-11",
       "end": "2025-02-25",
       "poolId": 12121,
+      "banner": "jiexika",
       "targets": [
         {
           "id": 3056,
@@ -7184,6 +7345,7 @@
       "start": "2025-02-18",
       "end": "2025-03-04",
       "poolId": 17121,
+      "banner": "v1a7_rolemakusi",
       "targets": [
         {
           "id": 3065,
@@ -7225,6 +7387,7 @@
       "start": "2025-02-20",
       "end": "2025-03-20",
       "poolId": 23161,
+      "banner": "v2a3_selfselectsix",
       "targets": [
         {
           "id": 3009,
@@ -7277,6 +7440,7 @@
       "start": "2025-02-20",
       "end": "2025-03-06",
       "poolId": 23111,
+      "banner": "v2a3_dudugu",
       "targets": [
         {
           "id": 3104,
@@ -7318,6 +7482,7 @@
       "start": "2025-02-25",
       "end": "2025-03-11",
       "poolId": 17111,
+      "banner": "v1a7_yisuerde",
       "targets": [
         {
           "id": 3081,
@@ -7359,6 +7524,7 @@
       "start": "2025-02-27",
       "end": "2025-03-20",
       "poolId": 26111,
+      "banner": "v2a6_xugouji",
       "targets": [
         {
           "id": 3114,
@@ -7400,6 +7566,7 @@
       "start": "2025-02-27",
       "end": "2025-03-27",
       "poolId": 23161,
+      "banner": "v2a3_selfselectsix",
       "targets": [
         {
           "id": 3047,
@@ -7448,6 +7615,7 @@
       "start": "2025-03-01",
       "end": "2025-03-14",
       "poolId": 15161,
+      "banner": "v1a5_hopeofthelake",
       "targets": [
         {
           "id": 3095,
@@ -7484,6 +7652,7 @@
       "start": "2025-03-04",
       "end": "2025-03-18",
       "poolId": 23111,
+      "banner": "v2a3_dudugu",
       "targets": [
         {
           "id": 3104,
@@ -7525,6 +7694,7 @@
       "start": "2025-03-06",
       "end": "2025-03-27",
       "poolId": 23121,
+      "banner": "v2a3_zhixinquaner",
       "targets": [
         {
           "id": 3105,
@@ -7562,6 +7732,7 @@
       "start": "2025-03-11",
       "end": "2025-03-25",
       "poolId": 12131,
+      "banner": "bp014",
       "targets": [
         {
           "id": 3025,
@@ -7603,6 +7774,7 @@
       "start": "2025-03-18",
       "end": "2025-04-01",
       "poolId": 22121,
+      "banner": "v2a2_luopeila",
       "targets": [
         {
           "id": 3102,
@@ -7644,6 +7816,7 @@
       "start": "2025-03-20",
       "end": "2025-04-10",
       "poolId": 26121,
+      "banner": "v2a6_dicehero",
       "targets": [
         {
           "id": 3113,
@@ -7685,6 +7858,7 @@
       "start": "2025-03-25",
       "end": "2025-04-07",
       "poolId": 10121,
+      "banner": "bq004",
       "targets": [
         {
           "id": 3007,
@@ -7726,6 +7900,7 @@
       "start": "2025-03-27",
       "end": "2025-04-10",
       "poolId": 24111,
+      "banner": "v2a4_bakaluoer",
       "targets": [
         {
           "id": 3108,
@@ -7767,6 +7942,7 @@
       "start": "2025-03-27",
       "end": "2025-04-24",
       "poolId": 23161,
+      "banner": "v2a3_selfselectsix",
       "targets": [
         {
           "id": 3004,
@@ -7811,6 +7987,7 @@
       "start": "2025-04-01",
       "end": "2025-04-15",
       "poolId": 23121,
+      "banner": "v2a3_zhixinquaner",
       "targets": [
         {
           "id": 3105,
@@ -7848,6 +8025,7 @@
       "start": "2025-04-01",
       "end": "2025-04-14",
       "poolId": 15161,
+      "banner": "v1a5_hopeofthelake",
       "targets": [
         {
           "id": 3098,
@@ -7884,6 +8062,7 @@
       "start": "2025-04-08",
       "end": "2025-04-22",
       "poolId": 18121,
+      "banner": "v1a8_windsong",
       "targets": [
         {
           "id": 3077,
@@ -7925,6 +8104,7 @@
       "start": "2025-04-10",
       "end": "2025-05-08",
       "poolId": 23161,
+      "banner": "v2a3_selfselectsix",
       "targets": [
         {
           "id": 3074,
@@ -7973,6 +8153,7 @@
       "start": "2025-04-10",
       "end": "2025-04-24",
       "poolId": 27111,
+      "banner": "v2a7_hissabeth",
       "targets": [
         {
           "id": 3116,
@@ -8010,6 +8191,7 @@
       "start": "2025-04-10",
       "end": "2025-04-24",
       "poolId": 24121,
+      "banner": "v2a4_tutushizi",
       "targets": [
         {
           "id": 3109,
@@ -8051,6 +8233,7 @@
       "start": "2025-04-15",
       "end": "2025-04-29",
       "poolId": 24121,
+      "banner": "v2a4_tutushizi",
       "targets": [
         {
           "id": 3109,
@@ -8092,6 +8275,7 @@
       "start": "2025-04-22",
       "end": "2025-05-06",
       "poolId": 14121,
+      "banner": "v1a4_role6",
       "targets": [
         {
           "id": 3079,
@@ -8133,6 +8317,7 @@
       "start": "2025-04-24",
       "end": "2025-05-15",
       "poolId": 27121,
+      "banner": "v2a7_coopergarland",
       "targets": [
         {
           "id": 3117,
@@ -8174,6 +8359,7 @@
       "start": "2025-04-24",
       "end": "2025-05-29",
       "poolId": 25111,
+      "banner": "v2a5_liangyue",
       "targets": [
         {
           "id": 3110,
@@ -8215,6 +8401,7 @@
       "start": "2025-04-24",
       "end": "2025-05-22",
       "poolId": 23161,
+      "banner": "v2a3_selfselectsix",
       "targets": [
         {
           "id": 3063,
@@ -8263,6 +8450,7 @@
       "start": "2025-04-29",
       "end": "2025-05-13",
       "poolId": 24111,
+      "banner": "v2a4_bakaluoer",
       "targets": [
         {
           "id": 3108,
@@ -8304,6 +8492,7 @@
       "start": "2025-05-01",
       "end": "2025-05-21",
       "poolId": 16161,
+      "banner": "v1a6_selfselect",
       "targets": [
         {
           "id": 3003,
@@ -8464,6 +8653,7 @@
       "start": "2025-05-03",
       "end": "2025-05-17",
       "poolId": 16111,
+      "banner": "v1a6_quniang",
       "targets": [
         {
           "id": 3083,
@@ -8505,6 +8695,7 @@
       "start": "2025-05-06",
       "end": "2025-05-20",
       "poolId": 18111,
+      "banner": "v1a8_weila",
       "targets": [
         {
           "id": 3087,
@@ -8542,6 +8733,7 @@
       "start": "2025-05-08",
       "end": "2025-05-29",
       "poolId": 25121,
+      "banner": "v2a5_feilinshiduo",
       "targets": [
         {
           "id": 3111,
@@ -8583,6 +8775,7 @@
       "start": "2025-05-13",
       "end": "2025-05-27",
       "poolId": 21111,
+      "banner": "v2a1_tuesday",
       "targets": [
         {
           "id": 3098,
@@ -8620,6 +8813,7 @@
       "start": "2025-05-15",
       "end": "2025-06-26",
       "poolId": 28111,
+      "banner": "v2a8_nuodika",
       "targets": [
         {
           "id": 3120,
@@ -8665,6 +8859,7 @@
       "start": "2025-05-15",
       "end": "2025-06-05",
       "poolId": 19191,
+      "banner": "v1a9_selfselect",
       "targets": [],
       "fiveStar": [],
       "rule": {
@@ -8692,6 +8887,7 @@
       "start": "2025-05-15",
       "end": "2025-06-12",
       "poolId": 23161,
+      "banner": "v2a3_selfselectsix",
       "targets": [
         {
           "id": 3088,
@@ -8744,6 +8940,7 @@
       "start": "2025-05-20",
       "end": "2025-06-03",
       "poolId": 25191,
+      "banner": "v2a5_saimeierweisi",
       "targets": [
         {
           "id": 3088,
@@ -8785,6 +8982,7 @@
       "start": "2025-05-27",
       "end": "2025-06-10",
       "poolId": 20121,
+      "banner": "v2a0_mercury",
       "targets": [
         {
           "id": 3095,
@@ -8826,6 +9024,7 @@
       "start": "2025-05-29",
       "end": "2025-06-19",
       "poolId": 26111,
+      "banner": "v2a6_xugouji",
       "targets": [
         {
           "id": 3114,
@@ -8867,6 +9066,7 @@
       "start": "2025-05-29",
       "end": "2025-06-26",
       "poolId": 23161,
+      "banner": "v2a3_selfselectsix",
       "targets": [
         {
           "id": 3047,
@@ -8915,6 +9115,7 @@
       "start": "2025-05-30",
       "end": "2025-06-13",
       "poolId": 19111,
+      "banner": "v1a9_lucy",
       "targets": [
         {
           "id": 3086,
@@ -8956,6 +9157,7 @@
       "start": "2025-06-01",
       "end": "2025-06-14",
       "poolId": 15161,
+      "banner": "v1a5_hopeofthelake",
       "targets": [
         {
           "id": 3104,
@@ -8992,6 +9194,7 @@
       "start": "2025-06-03",
       "end": "2025-06-17",
       "poolId": 21111,
+      "banner": "v2a1_tuesday",
       "targets": [
         {
           "id": 3098,
@@ -9029,6 +9232,7 @@
       "start": "2025-06-05",
       "end": "2025-06-26",
       "poolId": 28112,
+      "banner": "v2a8_molideer",
       "targets": [
         {
           "id": 3121,
@@ -9070,6 +9274,7 @@
       "start": "2025-06-10",
       "end": "2025-06-24",
       "poolId": 25121,
+      "banner": "v2a5_feilinshiduo",
       "targets": [
         {
           "id": 3111,
@@ -9111,6 +9316,7 @@
       "start": "2025-06-17",
       "end": "2025-07-01",
       "poolId": 12111,
+      "banner": "v1a2_yaxian",
       "targets": [
         {
           "id": 3053,
@@ -9152,6 +9358,7 @@
       "start": "2025-06-19",
       "end": "2025-07-03",
       "poolId": 26121,
+      "banner": "v2a6_dicehero",
       "targets": [
         {
           "id": 3113,
@@ -9193,6 +9400,7 @@
       "start": "2025-06-24",
       "end": "2025-07-08",
       "poolId": 20111,
+      "banner": "v2a0_joe",
       "targets": [
         {
           "id": 3094,
@@ -9234,6 +9442,7 @@
       "start": "2025-06-26",
       "end": "2025-07-17",
       "poolId": 30111,
+      "banner": "v3a0_malianna",
       "targets": [
         {
           "id": 3126,
@@ -9275,6 +9484,7 @@
       "start": "2025-06-26",
       "end": "2025-07-24",
       "poolId": 23161,
+      "banner": "v2a3_selfselectsix",
       "targets": [
         {
           "id": 3084,
@@ -9327,6 +9537,7 @@
       "start": "2025-07-01",
       "end": "2025-07-15",
       "poolId": 21121,
+      "banner": "v2a1_aergusi",
       "targets": [
         {
           "id": 3097,
@@ -9368,6 +9579,7 @@
       "start": "2025-07-03",
       "end": "2025-07-31",
       "poolId": 23161,
+      "banner": "v2a3_selfselectsix",
       "targets": [
         {
           "id": 3074,
@@ -9416,6 +9628,7 @@
       "start": "2025-07-03",
       "end": "2025-07-24",
       "poolId": 27111,
+      "banner": "v2a7_hissabeth",
       "targets": [
         {
           "id": 3116,
@@ -9453,6 +9666,7 @@
       "start": "2025-07-08",
       "end": "2025-07-22",
       "poolId": 26111,
+      "banner": "v2a6_xugouji",
       "targets": [
         {
           "id": 3114,
@@ -9494,6 +9708,7 @@
       "start": "2025-07-15",
       "end": "2025-07-29",
       "poolId": 20121,
+      "banner": "v2a0_mercury",
       "targets": [
         {
           "id": 3095,
@@ -9535,6 +9750,7 @@
       "start": "2025-07-17",
       "end": "2025-08-07",
       "poolId": 30121,
+      "banner": "v3a0_karong",
       "targets": [
         {
           "id": 3128,
@@ -9576,6 +9792,7 @@
       "start": "2025-07-22",
       "end": "2025-08-05",
       "poolId": 14111,
+      "banner": "v1a4_role37",
       "targets": [
         {
           "id": 3066,
@@ -9617,6 +9834,7 @@
       "start": "2025-07-24",
       "end": "2025-08-07",
       "poolId": 27121,
+      "banner": "v2a7_coopergarland",
       "targets": [
         {
           "id": 3117,
@@ -9658,6 +9876,7 @@
       "start": "2025-07-29",
       "end": "2025-08-12",
       "poolId": 16121,
+      "banner": "v1a6_getian",
       "targets": [
         {
           "id": 3084,
@@ -9699,6 +9918,7 @@
       "start": "2025-08-01",
       "end": "2025-08-14",
       "poolId": 15161,
+      "banner": "v1a5_hopeofthelake",
       "targets": [
         {
           "id": 3108,
@@ -9735,6 +9955,7 @@
       "start": "2025-08-05",
       "end": "2025-08-19",
       "poolId": 23121,
+      "banner": "v2a3_zhixinquaner",
       "targets": [
         {
           "id": 3105,
@@ -9772,6 +9993,7 @@
       "start": "2025-08-07",
       "end": "2025-09-19",
       "poolId": 305111,
+      "banner": "v2a9_azio",
       "targets": [
         {
           "id": 3123,
@@ -9813,6 +10035,7 @@
       "start": "2025-08-07",
       "end": "2025-09-19",
       "poolId": 23161,
+      "banner": "v2a3_selfselectsix",
       "targets": [
         {
           "id": 3065,
@@ -9865,6 +10088,7 @@
       "start": "2025-08-07",
       "end": "2025-09-19",
       "poolId": 305111,
+      "banner": "v2a9_azio",
       "targets": [
         {
           "id": 3123,
@@ -9906,6 +10130,7 @@
       "start": "2025-08-07",
       "end": "2025-09-19",
       "poolId": 23161,
+      "banner": "v2a3_selfselectsix",
       "targets": [
         {
           "id": 3065,
@@ -9958,6 +10183,7 @@
       "start": "2025-08-12",
       "end": "2025-08-26",
       "poolId": 23111,
+      "banner": "v2a3_dudugu",
       "targets": [
         {
           "id": 3104,
@@ -9999,6 +10225,7 @@
       "start": "2025-08-19",
       "end": "2025-09-02",
       "poolId": 27111,
+      "banner": "v2a7_hissabeth",
       "targets": [
         {
           "id": 3116,
@@ -10036,6 +10263,7 @@
       "start": "2025-08-26",
       "end": "2025-09-09",
       "poolId": 13121,
+      "banner": "v1a3_galapona",
       "targets": [
         {
           "id": 3070,
@@ -10077,6 +10305,7 @@
       "start": "2025-08-28",
       "end": "2025-09-19",
       "poolId": 305121,
+      "banner": "v2a9_kashandela",
       "targets": [
         {
           "id": 3124,
@@ -10118,6 +10347,7 @@
       "start": "2025-08-28",
       "end": "2025-09-19",
       "poolId": 305121,
+      "banner": "v2a9_kashandela",
       "targets": [
         {
           "id": 3124,
@@ -10159,6 +10389,7 @@
       "start": "2025-09-02",
       "end": "2025-09-16",
       "poolId": 23111,
+      "banner": "v2a3_dudugu",
       "targets": [
         {
           "id": 3104,
@@ -10200,6 +10431,7 @@
       "start": "2025-09-09",
       "end": "2025-09-23",
       "poolId": 25121,
+      "banner": "v2a5_feilinshiduo",
       "targets": [
         {
           "id": 3111,
@@ -10241,6 +10473,7 @@
       "start": "2025-09-16",
       "end": "2025-09-30",
       "poolId": 14121,
+      "banner": "v1a4_role6",
       "targets": [
         {
           "id": 3079,
@@ -10282,6 +10515,7 @@
       "start": "2025-09-19",
       "end": "2025-10-30",
       "poolId": 23161,
+      "banner": "v2a3_selfselectsix",
       "targets": [
         {
           "id": 3097,
@@ -10330,6 +10564,7 @@
       "start": "2025-09-19",
       "end": "2025-10-09",
       "poolId": 31151,
+      "banner": "v3a1_yeshumei",
       "targets": [
         {
           "id": 3125,
@@ -10371,6 +10606,7 @@
       "start": "2025-09-19",
       "end": "2025-10-30",
       "poolId": 28111,
+      "banner": "v2a8_nuodika",
       "targets": [
         {
           "id": 3120,
@@ -10416,6 +10652,7 @@
       "start": "2025-09-19",
       "end": "2025-10-09",
       "poolId": 19191,
+      "banner": "v1a9_selfselect",
       "targets": [],
       "fiveStar": [],
       "rule": {
@@ -10443,6 +10680,7 @@
       "start": "2025-09-19",
       "end": "2025-10-30",
       "poolId": 23161,
+      "banner": "v2a3_selfselectsix",
       "targets": [
         {
           "id": 3088,
@@ -10495,6 +10733,7 @@
       "start": "2025-09-23",
       "end": "2025-10-07",
       "poolId": 19121,
+      "banner": "v1a9_kakaniya",
       "targets": [
         {
           "id": 3080,
@@ -10536,6 +10775,7 @@
       "start": "2025-09-30",
       "end": "2025-10-14",
       "poolId": 27121,
+      "banner": "v2a7_coopergarland",
       "targets": [
         {
           "id": 3117,
@@ -10577,6 +10817,7 @@
       "start": "2025-10-01",
       "end": "2025-10-15",
       "poolId": 19111,
+      "banner": "v1a9_lucy",
       "targets": [
         {
           "id": 3086,
@@ -10618,6 +10859,7 @@
       "start": "2025-10-07",
       "end": "2025-10-21",
       "poolId": 22121,
+      "banner": "v2a2_luopeila",
       "targets": [
         {
           "id": 3102,
@@ -10659,6 +10901,7 @@
       "start": "2025-10-09",
       "end": "2025-10-30",
       "poolId": 31161,
+      "banner": "v3a1_gaosiniao",
       "targets": [
         {
           "id": 3132,
@@ -10700,6 +10943,7 @@
       "start": "2025-10-09",
       "end": "2025-10-30",
       "poolId": 28112,
+      "banner": "v2a8_molideer",
       "targets": [
         {
           "id": 3121,
@@ -10741,6 +10985,7 @@
       "start": "2025-10-14",
       "end": "2025-10-28",
       "poolId": 26121,
+      "banner": "v2a6_dicehero",
       "targets": [
         {
           "id": 3113,
@@ -10782,6 +11027,7 @@
       "start": "2025-10-21",
       "end": "2025-11-04",
       "poolId": 20111,
+      "banner": "v2a0_joe",
       "targets": [
         {
           "id": 3094,
@@ -10823,6 +11069,7 @@
       "start": "2025-10-28",
       "end": "2025-11-11",
       "poolId": 19121,
+      "banner": "v1a9_kakaniya",
       "targets": [
         {
           "id": 3080,
@@ -10864,6 +11111,7 @@
       "start": "2025-10-30",
       "end": "2025-11-30",
       "poolId": 22161,
+      "banner": "v2a2_selfselect",
       "targets": [
         {
           "id": 3116,
@@ -10928,6 +11176,7 @@
       "start": "2025-10-30",
       "end": "2025-12-11",
       "poolId": 32161,
+      "banner": "v3a2_beilier",
       "targets": [
         {
           "id": 3134,
@@ -10973,6 +11222,7 @@
       "start": "2025-10-30",
       "end": "2025-12-11",
       "poolId": 23161,
+      "banner": "v2a3_selfselectsix",
       "targets": [
         {
           "id": 3081,
@@ -11025,6 +11275,7 @@
       "start": "2025-10-30",
       "end": "2025-11-20",
       "poolId": 30111,
+      "banner": "v3a0_malianna",
       "targets": [
         {
           "id": 3126,
@@ -11066,6 +11317,7 @@
       "start": "2025-10-30",
       "end": "2025-11-27",
       "poolId": 23161,
+      "banner": "v2a3_selfselectsix",
       "targets": [
         {
           "id": 3084,
@@ -11118,6 +11370,7 @@
       "start": "2025-11-01",
       "end": "2025-11-14",
       "poolId": 15161,
+      "banner": "v1a5_hopeofthelake",
       "targets": [
         {
           "id": 3109,
@@ -11154,6 +11407,7 @@
       "start": "2025-11-04",
       "end": "2025-11-18",
       "poolId": 23121,
+      "banner": "v2a3_zhixinquaner",
       "targets": [
         {
           "id": 3105,
@@ -11191,6 +11445,7 @@
       "start": "2025-11-08",
       "end": "2025-11-22",
       "poolId": 22111,
+      "banner": "v2a2_tianshinana",
       "targets": [
         {
           "id": 3100,
@@ -11228,6 +11483,7 @@
       "start": "2025-11-11",
       "end": "2025-11-25",
       "poolId": 30121,
+      "banner": "v3a0_karong",
       "targets": [
         {
           "id": 3128,
@@ -11269,6 +11525,7 @@
       "start": "2025-11-18",
       "end": "2025-12-02",
       "poolId": 17111,
+      "banner": "v1a7_yisuerde",
       "targets": [
         {
           "id": 3081,
@@ -11310,6 +11567,7 @@
       "start": "2025-11-20",
       "end": "2025-12-11",
       "poolId": 32171,
+      "banner": "v3a2_huidiaolan",
       "targets": [
         {
           "id": 3135,
@@ -11351,6 +11609,7 @@
       "start": "2025-11-20",
       "end": "2025-12-11",
       "poolId": 30121,
+      "banner": "v3a0_karong",
       "targets": [
         {
           "id": 3128,
@@ -11392,6 +11651,7 @@
       "start": "2025-11-25",
       "end": "2025-12-09",
       "poolId": 32121,
+      "banner": "v3a2_wuerlixi",
       "targets": [
         {
           "id": 3107,
@@ -11433,6 +11693,7 @@
       "start": "2025-12-02",
       "end": "2025-12-16",
       "poolId": 14111,
+      "banner": "v1a4_role37",
       "targets": [
         {
           "id": 3066,
@@ -11474,6 +11735,7 @@
       "start": "2025-12-09",
       "end": "2025-12-23",
       "poolId": 30111,
+      "banner": "v3a0_malianna",
       "targets": [
         {
           "id": 3126,
@@ -11515,6 +11777,7 @@
       "start": "2025-12-11",
       "end": "2026-01-22",
       "poolId": 23161,
+      "banner": "v2a3_selfselectsix",
       "targets": [
         {
           "id": 3039,
@@ -11567,6 +11830,7 @@
       "start": "2025-12-11",
       "end": "2026-01-01",
       "poolId": 33151,
+      "banner": "v3a3_maersha",
       "targets": [
         {
           "id": 3127,
@@ -11608,6 +11872,7 @@
       "start": "2025-12-11",
       "end": "2026-01-20",
       "poolId": 23161,
+      "banner": "v2a3_selfselectsix",
       "targets": [
         {
           "id": 3097,
@@ -11656,6 +11921,7 @@
       "start": "2025-12-11",
       "end": "2026-01-01",
       "poolId": 31151,
+      "banner": "v3a1_yeshumei",
       "targets": [
         {
           "id": 3125,
@@ -11697,6 +11963,7 @@
       "start": "2025-12-16",
       "end": "2025-12-30",
       "poolId": 20121,
+      "banner": "v2a0_mercury",
       "targets": [
         {
           "id": 3095,
@@ -11738,6 +12005,7 @@
       "start": "2025-12-20",
       "end": "2026-01-03",
       "poolId": 33141,
+      "banner": "v3a3_luckybag",
       "targets": [
         {
           "id": 3113,
@@ -11838,6 +12106,7 @@
       "start": "2025-12-20",
       "end": "2026-01-04",
       "poolId": 33141,
+      "banner": "v3a3_luckybag",
       "targets": [
         {
           "id": 3108,
@@ -11938,6 +12207,7 @@
       "start": "2025-12-23",
       "end": "2026-01-06",
       "poolId": 28112,
+      "banner": "v2a8_molideer",
       "targets": [
         {
           "id": 3121,
@@ -11979,6 +12249,7 @@
       "start": "2025-12-30",
       "end": "2026-01-13",
       "poolId": 18121,
+      "banner": "v1a8_windsong",
       "targets": [
         {
           "id": 3077,
@@ -12020,6 +12291,7 @@
       "start": "2026-01-01",
       "end": "2026-01-22",
       "poolId": 33161,
+      "banner": "v3a3_yigeer",
       "targets": [
         {
           "id": 3092,
@@ -12061,6 +12333,7 @@
       "start": "2026-01-01",
       "end": "2026-01-20",
       "poolId": 31161,
+      "banner": "v3a1_gaosiniao",
       "targets": [
         {
           "id": 3132,
@@ -12102,6 +12375,7 @@
       "start": "2026-01-01",
       "end": "2026-01-14",
       "poolId": 15161,
+      "banner": "v1a5_hopeofthelake",
       "targets": [
         {
           "id": 3117,
@@ -12138,6 +12412,7 @@
       "start": "2026-01-06",
       "end": "2026-01-20",
       "poolId": 22121,
+      "banner": "v2a2_luopeila",
       "targets": [
         {
           "id": 3102,
@@ -12179,6 +12454,7 @@
       "start": "2026-01-11",
       "end": "2026-03-05",
       "poolId": 33171,
+      "banner": "v3a3_100summon",
       "targets": [
         {
           "id": 3039,
@@ -12283,6 +12559,7 @@
       "start": "2026-01-13",
       "end": "2026-01-27",
       "poolId": 14121,
+      "banner": "v1a4_role6",
       "targets": [
         {
           "id": 3079,
@@ -12324,6 +12601,7 @@
       "start": "2026-01-20",
       "end": "2026-02-03",
       "poolId": 25121,
+      "banner": "v2a5_feilinshiduo",
       "targets": [
         {
           "id": 3111,
@@ -12365,6 +12643,7 @@
       "start": "2026-01-20",
       "end": "2026-03-05",
       "poolId": 34111,
+      "banner": "v3a4_lusijian",
       "targets": [
         {
           "id": 3141,
@@ -12410,6 +12689,7 @@
       "start": "2026-01-20",
       "end": "2026-02-24",
       "poolId": 16161,
+      "banner": "v1a6_selfselect",
       "targets": [],
       "fiveStar": [],
       "rule": {
@@ -12437,6 +12717,7 @@
       "start": "2026-01-20",
       "end": "2026-03-05",
       "poolId": 23161,
+      "banner": "v2a3_selfselectsix",
       "targets": [
         {
           "id": 3053,
@@ -12497,6 +12778,7 @@
       "start": "2026-01-20",
       "end": "2026-02-12",
       "poolId": 22161,
+      "banner": "v2a2_selfselect",
       "targets": [
         {
           "id": 3116,
@@ -12561,6 +12843,7 @@
       "start": "2026-01-20",
       "end": "2026-03-05",
       "poolId": 32161,
+      "banner": "v3a2_beilier",
       "targets": [
         {
           "id": 3134,
@@ -12606,6 +12889,7 @@
       "start": "2026-01-20",
       "end": "2026-03-05",
       "poolId": 23161,
+      "banner": "v2a3_selfselectsix",
       "targets": [
         {
           "id": 3081,
@@ -12658,6 +12942,7 @@
       "start": "2026-01-27",
       "end": "2026-02-10",
       "poolId": 15111,
+      "banner": "v1a5_kerandian",
       "targets": [
         {
           "id": 3073,
@@ -12699,6 +12984,7 @@
       "start": "2026-02-01",
       "end": "2026-02-15",
       "poolId": 22111,
+      "banner": "v2a2_tianshinana",
       "targets": [
         {
           "id": 3100,
@@ -12736,6 +13022,7 @@
       "start": "2026-02-03",
       "end": "2026-02-17",
       "poolId": 31151,
+      "banner": "v3a1_yeshumei",
       "targets": [
         {
           "id": 3125,
@@ -12777,6 +13064,7 @@
       "start": "2026-02-10",
       "end": "2026-02-24",
       "poolId": 12111,
+      "banner": "v1a2_yaxian",
       "targets": [
         {
           "id": 3053,
@@ -12818,6 +13106,7 @@
       "start": "2026-02-12",
       "end": "2026-03-05",
       "poolId": 34171,
+      "banner": "v3a4_huxinzhuishu",
       "targets": [
         {
           "id": 3083,
@@ -12858,6 +13147,7 @@
       "start": "2026-02-12",
       "end": "2026-03-05",
       "poolId": 25111,
+      "banner": "v2a5_liangyue",
       "targets": [
         {
           "id": 3110,
@@ -12895,6 +13185,7 @@
       "start": "2026-02-12",
       "end": "2026-03-05",
       "poolId": 34121,
+      "banner": "v3a4_cengheguang",
       "targets": [
         {
           "id": 3137,
@@ -12936,6 +13227,7 @@
       "start": "2026-02-12",
       "end": "2026-03-05",
       "poolId": 32171,
+      "banner": "v3a2_huidiaolan",
       "targets": [
         {
           "id": 3135,
@@ -12977,6 +13269,7 @@
       "start": "2026-02-17",
       "end": "2026-03-03",
       "poolId": 23121,
+      "banner": "v2a3_zhixinquaner",
       "targets": [
         {
           "id": 3105,
@@ -13014,6 +13307,7 @@
       "start": "2026-02-24",
       "end": "2026-03-10",
       "poolId": 32131,
+      "banner": "v3a2_wuerlixi",
       "targets": [
         {
           "id": 3107,
@@ -13055,6 +13349,7 @@
       "start": "2026-03-03",
       "end": "2026-03-17",
       "poolId": 27121,
+      "banner": "v2a7_coopergarland",
       "targets": [
         {
           "id": 3117,
@@ -13096,6 +13391,7 @@
       "start": "2026-03-05",
       "end": "2026-04-09",
       "poolId": 23161,
+      "banner": "v2a3_selfselectsix",
       "targets": [
         {
           "id": 3073,
@@ -13148,6 +13444,7 @@
       "start": "2026-03-05",
       "end": "2026-03-26",
       "poolId": 35111,
+      "banner": "v3a5_luolunzi",
       "targets": [
         {
           "id": 3139,
@@ -13189,6 +13486,7 @@
       "start": "2026-03-05",
       "end": "2026-04-16",
       "poolId": 23161,
+      "banner": "v2a3_selfselectsix",
       "targets": [
         {
           "id": 3039,
@@ -13241,6 +13539,7 @@
       "start": "2026-03-05",
       "end": "2026-03-26",
       "poolId": 33151,
+      "banner": "v3a3_maersha",
       "targets": [
         {
           "id": 3127,
@@ -13282,6 +13581,7 @@
       "start": "2026-03-10",
       "end": "2026-03-24",
       "poolId": 28112,
+      "banner": "v2a8_molideer",
       "targets": [
         {
           "id": 3121,
@@ -13323,6 +13623,7 @@
       "start": "2026-03-17",
       "end": "2026-03-31",
       "poolId": 31161,
+      "banner": "v3a1_gaosiniao",
       "targets": [
         {
           "id": 3132,
@@ -13364,6 +13665,7 @@
       "start": "2026-03-24",
       "end": "2026-04-07",
       "poolId": 21111,
+      "banner": "v2a1_tuesday",
       "targets": [
         {
           "id": 3098,
@@ -13401,6 +13703,7 @@
       "start": "2026-03-26",
       "end": "2026-04-09",
       "poolId": 35121,
+      "banner": "v3a5_lamona",
       "targets": [
         {
           "id": 3142,
@@ -13442,6 +13745,7 @@
       "start": "2026-03-26",
       "end": "2026-04-16",
       "poolId": 33161,
+      "banner": "v3a3_yigeer",
       "targets": [
         {
           "id": 3092,
@@ -13483,6 +13787,7 @@
       "start": "2026-03-31",
       "end": "2026-04-14",
       "poolId": 27111,
+      "banner": "v2a7_hissabeth",
       "targets": [
         {
           "id": 3116,
@@ -13520,6 +13825,7 @@
       "start": "2026-04-01",
       "end": "2026-04-14",
       "poolId": 15161,
+      "banner": "v1a5_hopeofthelake",
       "targets": [
         {
           "id": 3126,
@@ -13556,6 +13862,7 @@
       "start": "2026-04-04",
       "end": "2026-05-28",
       "poolId": 33171,
+      "banner": "v3a3_100summon",
       "targets": [
         {
           "id": 3039,
@@ -13660,6 +13967,7 @@
       "start": "2026-04-07",
       "end": "2026-04-21",
       "poolId": 27111,
+      "banner": "v2a7_hissabeth",
       "targets": [
         {
           "id": 3116,
@@ -13697,6 +14005,7 @@
       "start": "2026-04-09",
       "end": "2026-04-30",
       "poolId": 36141,
+      "banner": "v3a6_yami",
       "targets": [
         {
           "id": 3143,
@@ -13738,6 +14047,7 @@
       "start": "2026-04-09",
       "end": "2026-04-30",
       "poolId": 23161,
+      "banner": "v2a3_selfselectsix",
       "targets": [
         {
           "id": 3114,
@@ -13790,6 +14100,7 @@
       "start": "2026-04-14",
       "end": "2026-04-28",
       "poolId": 33151,
+      "banner": "v3a3_maersha",
       "targets": [
         {
           "id": 3127,
@@ -13831,6 +14142,7 @@
       "start": "2026-04-16",
       "end": "2026-05-28",
       "poolId": 34111,
+      "banner": "v3a4_lusijian",
       "targets": [
         {
           "id": 3141,
@@ -13876,6 +14188,7 @@
       "start": "2026-04-16",
       "end": "2026-05-18",
       "poolId": 16161,
+      "banner": "v1a6_selfselect",
       "targets": [],
       "fiveStar": [],
       "rule": {
@@ -13903,6 +14216,7 @@
       "start": "2026-04-16",
       "end": "2026-05-28",
       "poolId": 23161,
+      "banner": "v2a3_selfselectsix",
       "targets": [
         {
           "id": 3053,
@@ -13963,6 +14277,7 @@
       "start": "2026-04-21",
       "end": "2026-05-05",
       "poolId": 31151,
+      "banner": "v3a1_yeshumei",
       "targets": [
         {
           "id": 3125,
@@ -14004,6 +14319,7 @@
       "start": "2026-04-28",
       "end": "2026-05-12",
       "poolId": 30121,
+      "banner": "v3a0_karong",
       "targets": [
         {
           "id": 3128,
@@ -14045,6 +14361,7 @@
       "start": "2026-04-30",
       "end": "2026-06-11",
       "poolId": 37111,
+      "banner": "v3a7_xiaoruiannong",
       "targets": [
         {
           "id": 3146,
@@ -14090,6 +14407,7 @@
       "start": "2026-04-30",
       "end": "2026-06-11",
       "poolId": 23161,
+      "banner": "v2a3_selfselectsix",
       "targets": [
         {
           "id": 3025,
@@ -14146,6 +14464,7 @@
       "start": "2026-05-01",
       "end": "2026-05-21",
       "poolId": 28111,
+      "banner": "v2a8_nuodika",
       "targets": [
         {
           "id": 3120,
@@ -14187,6 +14506,7 @@
       "start": "2026-05-01",
       "end": "2026-05-22",
       "poolId": 34171,
+      "banner": "v3a4_huxinzhuishu",
       "targets": [
         {
           "id": 3083,
@@ -14227,6 +14547,7 @@
       "start": "2026-05-01",
       "end": "2026-05-22",
       "poolId": 25111,
+      "banner": "v2a5_liangyue",
       "targets": [
         {
           "id": 3110,
@@ -14264,6 +14585,7 @@
       "start": "2026-05-05",
       "end": "2026-05-19",
       "poolId": 25121,
+      "banner": "v2a5_feilinshiduo",
       "targets": [
         {
           "id": 3111,
@@ -14305,6 +14627,7 @@
       "start": "2026-05-07",
       "end": "2026-05-28",
       "poolId": 34121,
+      "banner": "v3a4_cengheguang",
       "targets": [
         {
           "id": 3137,
@@ -14346,6 +14669,7 @@
       "start": "2026-05-10",
       "end": "2026-06-01",
       "poolId": 19191,
+      "banner": "v1a9_selfselect",
       "targets": [],
       "fiveStar": [],
       "rule": {
@@ -14373,6 +14697,7 @@
       "start": "2026-05-12",
       "end": "2026-05-26",
       "poolId": 30111,
+      "banner": "v3a0_malianna",
       "targets": [
         {
           "id": 3126,
@@ -14414,6 +14739,7 @@
       "start": "2026-05-19",
       "end": "2026-06-02",
       "poolId": 19121,
+      "banner": "v1a9_kakaniya",
       "targets": [
         {
           "id": 3080,
@@ -14455,6 +14781,7 @@
       "start": "2026-05-21",
       "end": "2026-06-11",
       "poolId": 37121,
+      "banner": "v3a7_wumingzhe",
       "targets": [
         {
           "id": 3147,
@@ -14496,6 +14823,7 @@
       "start": "2026-05-26",
       "end": "2026-06-09",
       "poolId": 24121,
+      "banner": "v2a4_tutushizi",
       "targets": [
         {
           "id": 3109,
@@ -14537,6 +14865,7 @@
       "start": "2026-05-28",
       "end": "2026-07-02",
       "poolId": 23161,
+      "banner": "v2a3_selfselectsix",
       "targets": [
         {
           "id": 3073,
@@ -14589,6 +14918,7 @@
       "start": "2026-05-28",
       "end": "2026-06-18",
       "poolId": 35111,
+      "banner": "v3a5_luolunzi",
       "targets": [
         {
           "id": 3139,
@@ -14630,6 +14960,7 @@
       "start": "2026-05-29",
       "end": "2026-06-11",
       "poolId": 34171,
+      "banner": "v3a4_huxinzhuishu",
       "targets": [
         {
           "id": 3083,
@@ -14674,6 +15005,7 @@
       "start": "2026-06-01",
       "end": "2026-06-14",
       "poolId": 15161,
+      "banner": "v1a5_hopeofthelake",
       "targets": [
         {
           "id": 3132,
@@ -14710,6 +15042,7 @@
       "start": "2026-06-02",
       "end": "2026-06-16",
       "poolId": 27121,
+      "banner": "v2a7_coopergarland",
       "targets": [
         {
           "id": 3117,
@@ -14751,6 +15084,7 @@
       "start": "2026-06-09",
       "end": "2026-06-23",
       "poolId": 33161,
+      "banner": "v3a3_yigeer",
       "targets": [
         {
           "id": 3092,
@@ -14792,6 +15126,7 @@
       "start": "2026-06-11",
       "end": "2026-07-23",
       "poolId": 23161,
+      "banner": "v2a3_selfselectsix",
       "targets": [
         {
           "id": 3116,
@@ -14844,6 +15179,7 @@
       "start": "2026-06-11",
       "end": "2026-07-02",
       "poolId": 38111,
+      "banner": "v3a8_huishengyao",
       "targets": [
         {
           "id": 3145,
@@ -14885,6 +15221,7 @@
       "start": "2026-06-16",
       "end": "2026-06-30",
       "poolId": 20111,
+      "banner": "v2a0_joe",
       "targets": [
         {
           "id": 3094,
@@ -14926,6 +15263,7 @@
       "start": "2026-06-18",
       "end": "2026-07-02",
       "poolId": 35121,
+      "banner": "v3a5_lamona",
       "targets": [
         {
           "id": 3142,
@@ -14967,6 +15305,7 @@
       "start": "2026-06-23",
       "end": "2026-07-07",
       "poolId": 35111,
+      "banner": "v3a5_luolunzi",
       "targets": [
         {
           "id": 3139,
@@ -15008,6 +15347,7 @@
       "start": "2026-06-30",
       "end": "2026-07-14",
       "poolId": 24111,
+      "banner": "v2a4_bakaluoer",
       "targets": [
         {
           "id": 3108,
@@ -15049,6 +15389,7 @@
       "start": "2026-07-02",
       "end": "2026-07-23",
       "poolId": 38121,
+      "banner": "v3a8_dianjishi",
       "targets": [
         {
           "id": 3140,
@@ -15090,6 +15431,7 @@
       "start": "2026-07-02",
       "end": "2026-07-23",
       "poolId": 36141,
+      "banner": "v3a6_yami",
       "targets": [
         {
           "id": 3143,
@@ -15131,6 +15473,7 @@
       "start": "2026-07-02",
       "end": "2026-07-23",
       "poolId": 23161,
+      "banner": "v2a3_selfselectsix",
       "targets": [
         {
           "id": 3114,
@@ -15183,6 +15526,7 @@
       "start": "2026-07-07",
       "end": "2026-07-21",
       "poolId": 38141,
+      "banner": "v3a8_falangyan",
       "targets": [
         {
           "id": 3144,
@@ -15224,6 +15568,7 @@
       "start": "2026-07-14",
       "end": "2026-07-28",
       "poolId": 33151,
+      "banner": "v3a3_maersha",
       "targets": [
         {
           "id": 3127,
@@ -15265,6 +15610,7 @@
       "start": "2026-07-21",
       "end": "2026-08-04",
       "poolId": 23121,
+      "banner": "v2a3_zhixinquaner",
       "targets": [
         {
           "id": 3105,
@@ -15302,6 +15648,7 @@
       "start": "2026-07-23",
       "end": "2026-08-13",
       "poolId": 385111,
+      "banner": "sp02_shuangshengwuling",
       "targets": [
         {
           "id": 3149,
@@ -15343,6 +15690,7 @@
       "start": "2026-07-23",
       "end": "2026-08-13",
       "poolId": 23161,
+      "banner": "v2a3_selfselectsix",
       "targets": [
         {
           "id": 3077,
@@ -15399,6 +15747,7 @@
       "start": "2026-07-23",
       "end": "2026-08-13",
       "poolId": 385111,
+      "banner": "sp02_shuangshengwuling",
       "targets": [
         {
           "id": 3149,
@@ -15440,6 +15789,7 @@
       "start": "2026-07-23",
       "end": "2026-08-13",
       "poolId": 23161,
+      "banner": "v2a3_selfselectsix",
       "targets": [
         {
           "id": 3077,
@@ -15496,6 +15846,7 @@
       "start": "2026-07-28",
       "end": "2026-08-11",
       "poolId": 23121,
+      "banner": "v2a3_zhixinquaner",
       "targets": [
         {
           "id": 3105,
@@ -15533,6 +15884,7 @@
       "start": "2026-08-01",
       "end": "2026-08-14",
       "poolId": 15161,
+      "banner": "v1a5_hopeofthelake",
       "targets": [
         {
           "id": 3092,
@@ -15569,6 +15921,7 @@
       "start": "2026-08-04",
       "end": "2026-08-18",
       "poolId": 30111,
+      "banner": "v3a0_malianna",
       "targets": [
         {
           "id": 3126,
@@ -15610,6 +15963,7 @@
       "start": "2026-08-11",
       "end": "2026-08-25",
       "poolId": 30111,
+      "banner": "v3a0_malianna",
       "targets": [
         {
           "id": 3126,
@@ -15651,6 +16005,7 @@
       "start": "2026-08-13",
       "end": "2026-09-24",
       "poolId": 23161,
+      "banner": "v2a3_selfselectsix",
       "targets": [
         {
           "id": 3121,
@@ -15703,6 +16058,7 @@
       "start": "2026-08-13",
       "end": "2026-09-03",
       "poolId": 39121,
+      "banner": "v3a9_heduonie",
       "targets": [
         {
           "id": 3156,
@@ -15744,6 +16100,7 @@
       "start": "2026-08-13",
       "end": "2026-09-24",
       "poolId": 37111,
+      "banner": "v3a7_xiaoruiannong",
       "targets": [
         {
           "id": 3146,
@@ -15789,6 +16146,7 @@
       "start": "2026-08-13",
       "end": "2026-09-24",
       "poolId": 23161,
+      "banner": "v2a3_selfselectsix",
       "targets": [
         {
           "id": 3025,
@@ -15845,6 +16203,7 @@
       "start": "2026-08-14",
       "end": "2026-09-03",
       "poolId": 28111,
+      "banner": "v2a8_nuodika",
       "targets": [
         {
           "id": 3120,
@@ -15886,6 +16245,7 @@
       "start": "2026-08-18",
       "end": "2026-09-01",
       "poolId": 36141,
+      "banner": "v3a6_yami",
       "targets": [
         {
           "id": 3143,
@@ -15927,6 +16287,7 @@
       "start": "2026-08-22",
       "end": "2026-09-24",
       "poolId": 19191,
+      "banner": "v1a9_selfselect",
       "targets": [],
       "fiveStar": [],
       "rule": {
@@ -15954,6 +16315,7 @@
       "start": "2026-08-25",
       "end": "2026-09-08",
       "poolId": 24121,
+      "banner": "v2a4_tutushizi",
       "targets": [
         {
           "id": 3109,
@@ -15995,6 +16357,7 @@
       "start": "2026-08-28",
       "end": "2026-09-14",
       "poolId": 22161,
+      "banner": "v2a2_selfselect",
       "targets": [
         {
           "id": 3107,
@@ -16059,6 +16422,7 @@
       "start": "2026-09-01",
       "end": "2026-09-15",
       "poolId": 32171,
+      "banner": "v3a2_huidiaolan",
       "targets": [
         {
           "id": 3135,
@@ -16100,6 +16464,7 @@
       "start": "2026-09-01",
       "end": "2026-09-24",
       "poolId": 34171,
+      "banner": "v3a4_huxinzhuishu",
       "targets": [
         {
           "id": 3083,
@@ -16144,6 +16509,7 @@
       "start": "2026-09-03",
       "end": "2026-09-24",
       "poolId": 39122,
+      "banner": "v3a9_naxisuosi",
       "targets": [
         {
           "id": 3157,
@@ -16185,6 +16551,7 @@
       "start": "2026-09-03",
       "end": "2026-09-24",
       "poolId": 37121,
+      "banner": "v3a7_wumingzhe",
       "targets": [
         {
           "id": 3147,
@@ -16226,6 +16593,7 @@
       "start": "2026-09-08",
       "end": "2026-09-22",
       "poolId": 30121,
+      "banner": "v3a0_karong",
       "targets": [
         {
           "id": 3128,
@@ -16267,6 +16635,7 @@
       "start": "2026-09-15",
       "end": "2026-09-29",
       "poolId": 37121,
+      "banner": "v3a7_wumingzhe",
       "targets": [
         {
           "id": 3147,
@@ -16308,6 +16677,7 @@
       "start": "2026-09-22",
       "end": "2026-10-06",
       "poolId": 35121,
+      "banner": "v3a5_lamona",
       "targets": [
         {
           "id": 3142,
@@ -16349,6 +16719,7 @@
       "start": "2026-09-24",
       "end": "2026-11-05",
       "poolId": 23161,
+      "banner": "v2a3_selfselectsix",
       "targets": [
         {
           "id": 3066,
@@ -16401,6 +16772,7 @@
       "start": "2026-09-24",
       "end": "2026-11-05",
       "poolId": 40161,
+      "banner": "v4a0_hongnujian",
       "targets": [
         {
           "id": 3155,
@@ -16446,6 +16818,7 @@
       "start": "2026-09-24",
       "end": "2026-11-05",
       "poolId": 23161,
+      "banner": "v2a3_selfselectsix",
       "targets": [
         {
           "id": 3116,
@@ -16498,6 +16871,7 @@
       "start": "2026-09-24",
       "end": "2026-10-15",
       "poolId": 38111,
+      "banner": "v3a8_huishengyao",
       "targets": [
         {
           "id": 3145,
@@ -16539,6 +16913,7 @@
       "start": "2026-09-25",
       "end": "2026-10-15",
       "poolId": 32161,
+      "banner": "v3a2_beilier",
       "targets": [
         {
           "id": 3134,
@@ -16580,6 +16955,7 @@
       "start": "2026-09-29",
       "end": "2026-10-13",
       "poolId": 38111,
+      "banner": "v3a8_huishengyao",
       "targets": [
         {
           "id": 3145,
@@ -16621,6 +16997,7 @@
       "start": "2026-10-01",
       "end": "2026-10-14",
       "poolId": 15161,
+      "banner": "v1a5_hopeofthelake",
       "targets": [
         {
           "id": 3143,
@@ -16657,6 +17034,7 @@
       "start": "2026-10-06",
       "end": "2026-10-20",
       "poolId": 33161,
+      "banner": "v3a3_yigeer",
       "targets": [
         {
           "id": 3092,
@@ -16698,6 +17076,7 @@
       "start": "2026-10-13",
       "end": "2026-10-27",
       "poolId": 27121,
+      "banner": "v2a7_coopergarland",
       "targets": [
         {
           "id": 3117,
@@ -16739,6 +17118,7 @@
       "start": "2026-10-15",
       "end": "2026-11-05",
       "poolId": 34171,
+      "banner": "v3a4_huxinzhuishu",
       "targets": [
         {
           "id": 3083,
@@ -16787,6 +17167,7 @@
       "start": "2026-10-15",
       "end": "2026-11-05",
       "poolId": 40171,
+      "banner": "v4a0_deleike",
       "targets": [
         {
           "id": 3158,
@@ -16828,6 +17209,7 @@
       "start": "2026-10-15",
       "end": "2026-11-05",
       "poolId": 38121,
+      "banner": "v3a8_dianjishi",
       "targets": [
         {
           "id": 3140,
@@ -16869,6 +17251,7 @@
       "start": "2026-10-20",
       "end": "2026-11-03",
       "poolId": 26121,
+      "banner": "v2a6_dicehero",
       "targets": [
         {
           "id": 3113,
@@ -16910,6 +17293,7 @@
       "start": "2026-10-27",
       "end": "2026-11-10",
       "poolId": 38121,
+      "banner": "v3a8_dianjishi",
       "targets": [
         {
           "id": 3140,
@@ -16951,6 +17335,7 @@
       "start": "2026-11-03",
       "end": "2026-11-17",
       "poolId": 32131,
+      "banner": "v3a2_wuerlixi",
       "targets": [
         {
           "id": 3107,
@@ -16992,6 +17377,7 @@
       "start": "2026-11-05",
       "end": "2026-11-26",
       "poolId": 41111,
+      "banner": "v4a1_peishita",
       "targets": [
         {
           "id": 3159,
@@ -17033,6 +17419,7 @@
       "start": "2026-11-05",
       "end": "2026-12-10",
       "poolId": 23161,
+      "banner": "v2a3_selfselectsix",
       "targets": [
         {
           "id": 3107,
@@ -17081,6 +17468,7 @@
       "start": "2026-11-05",
       "end": "2026-12-17",
       "poolId": 23161,
+      "banner": "v2a3_selfselectsix",
       "targets": [
         {
           "id": 3121,
@@ -17133,6 +17521,7 @@
       "start": "2026-11-05",
       "end": "2026-11-26",
       "poolId": 39121,
+      "banner": "v3a9_heduonie",
       "targets": [
         {
           "id": 3156,
@@ -17174,6 +17563,7 @@
       "start": "2026-11-10",
       "end": "2026-11-24",
       "poolId": 35111,
+      "banner": "v3a5_luolunzi",
       "targets": [
         {
           "id": 3139,
@@ -17215,6 +17605,7 @@
       "start": "2026-11-17",
       "end": "2026-12-01",
       "poolId": 32171,
+      "banner": "v3a2_huidiaolan",
       "targets": [
         {
           "id": 3135,
@@ -17256,6 +17647,7 @@
       "start": "2026-11-24",
       "end": "2026-12-08",
       "poolId": 34121,
+      "banner": "v3a4_cengheguang",
       "targets": [
         {
           "id": 3137,
@@ -17297,6 +17689,7 @@
       "start": "2026-11-26",
       "end": "2026-12-10",
       "poolId": 41121,
+      "banner": "v4a1_yifulin",
       "targets": [
         {
           "id": 3160,
@@ -17338,6 +17731,7 @@
       "start": "2026-11-26",
       "end": "2026-12-17",
       "poolId": 39122,
+      "banner": "v3a9_naxisuosi",
       "targets": [
         {
           "id": 3157,
@@ -17379,6 +17773,7 @@
       "start": "2026-12-01",
       "end": "2026-12-17",
       "poolId": 22161,
+      "banner": "v2a2_selfselect",
       "targets": [
         {
           "id": 3107,
@@ -17443,6 +17838,7 @@
       "start": "2026-12-01",
       "end": "2026-12-15",
       "poolId": 36141,
+      "banner": "v3a6_yami",
       "targets": [
         {
           "id": 3143,
@@ -17484,6 +17880,7 @@
       "start": "2026-12-15",
       "end": "2026-12-29",
       "poolId": 23121,
+      "banner": "v2a3_zhixinquaner",
       "targets": [
         {
           "id": 3105,
@@ -17521,6 +17918,7 @@
       "start": "2026-12-17",
       "end": "2027-01-28",
       "poolId": 23161,
+      "banner": "v2a3_selfselectsix",
       "targets": [
         {
           "id": 3066,
@@ -17578,6 +17976,7 @@
       "start": "2026-12-17",
       "end": "2027-01-28",
       "poolId": 40161,
+      "banner": "v4a0_hongnujian",
       "targets": [
         {
           "id": 3155,
@@ -17628,6 +18027,7 @@
       "start": "2026-12-18",
       "end": "2027-01-07",
       "poolId": 32161,
+      "banner": "v3a2_beilier",
       "targets": [
         {
           "id": 3134,
@@ -17674,6 +18074,7 @@
       "start": "2027-01-07",
       "end": "2027-01-28",
       "poolId": 34171,
+      "banner": "v3a4_huxinzhuishu",
       "targets": [
         {
           "id": 3083,
@@ -17727,6 +18128,7 @@
       "start": "2027-01-07",
       "end": "2027-01-28",
       "poolId": 40171,
+      "banner": "v4a0_deleike",
       "targets": [
         {
           "id": 3158,
@@ -17773,6 +18175,7 @@
       "start": "2027-01-28",
       "end": "2027-02-18",
       "poolId": 41111,
+      "banner": "v4a1_peishita",
       "targets": [
         {
           "id": 3159,
@@ -17819,6 +18222,7 @@
       "start": "2027-01-28",
       "end": "2027-03-04",
       "poolId": 23161,
+      "banner": "v2a3_selfselectsix",
       "targets": [
         {
           "id": 3107,
@@ -17872,6 +18276,7 @@
       "start": "2027-02-18",
       "end": "2027-03-04",
       "poolId": 41121,
+      "banner": "v4a1_yifulin",
       "targets": [
         {
           "id": 3160,
@@ -17918,6 +18323,7 @@
       "start": null,
       "end": null,
       "poolId": 1,
+      "banner": "bq012",
       "targets": [
         {
           "id": 3088,
@@ -17958,6 +18364,7 @@
       "start": null,
       "end": null,
       "poolId": 1,
+      "banner": "bq012",
       "targets": [
         {
           "id": 3088,
