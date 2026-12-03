@@ -21803,22 +21803,85 @@ body.modal-open {
 }
 
 @media (max-width: 768px) {
+  .timeline-toolbar {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+  .timeline-search-wrap {
+    max-width: none;
+    min-width: 0;
+  }
   .timeline-controls-right {
     margin-left: 0;
     width: 100%;
-    justify-content: space-between;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+  .timeline-count-badge {
+    margin-right: auto;
+  }
+  .timeline-board {
+    padding: 10px 12px 14px;
+  }
+  .timeline-track,
+  .timeline-v-list {
+    max-height: calc(100vh - 230px);
   }
   .timeline-v-row {
     grid-template-columns: 1fr;
     gap: 8px;
+  }
+  .timeline-v-axis {
+    display: none;
   }
   .timeline-v-rail {
     border-right: none;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     text-align: left;
     display: flex;
-    align-items: baseline;
-    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+    padding: 6px 0;
+  }
+  .timeline-v-sub {
+    margin-top: 0;
+  }
+  .timeline-v-patch-wrap {
+    margin-top: 0;
+    margin-left: auto;
+  }
+  .timeline-v-grid {
+    padding: 0 0 12px 0;
+  }
+  .timeline-v-today-row {
+    grid-template-columns: auto 1fr;
+    gap: 10px;
     padding: 4px 0;
+  }
+  .timeline-v-today-rail {
+    padding-right: 0;
+    justify-content: flex-start;
+  }
+  .timeline-v-today-line-wrap {
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .timeline-filter-menu {
+    min-width: 0;
+    width: min(340px, calc(100vw - 28px));
+  }
+  .timeline-filter-col {
+    min-width: 0;
+  }
+  .timeline-count-badge {
+    padding: 0 2px;
+    font-size: 0.68rem;
+  }
+  .timeline-today-btn {
+    padding: 0 9px;
+    font-size: 0.68rem;
   }
 }

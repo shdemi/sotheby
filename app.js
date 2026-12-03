@@ -23114,7 +23114,7 @@ function timelineSortBanners(a, b) {
 function timelineEventCardHtml(ev) {
   const status = calcStatus(ev);
   const isLive = status === "current" && Boolean(ev.end);
-  const isPred = Boolean(ev.predicted);
+  const isPred = Boolean(ev.predicted) && status === "upcoming";
   const title = timelineBannerTitle(ev);
   const dateText = ev.start
     ? (ev.end ? `${timelineFormatDate(ev.start)} – ${timelineFormatDate(ev.end)}` : `${timelineFormatDate(ev.start)}`)
@@ -23150,7 +23150,7 @@ function timelineCardHtml(b, addedSet) {
   if (b._itemKind === "event") return timelineEventCardHtml(b);
   const status = calcStatus(b);
   const isLive = status === "current" && Boolean(b.end);
-  const isPred = Boolean(b.predicted);
+  const isPred = Boolean(b.predicted) && status === "upcoming";
   const title = timelineBannerTitle(b);
   const dateText = b.start
     ? (b.end ? `${timelineFormatDate(b.start)} – ${timelineFormatDate(b.end)}` : `${timelineFormatDate(b.start)} – ${t("timeline.ongoing") || "Permanent"}`)
@@ -23526,7 +23526,7 @@ function openTimelineDetail(bannerId) {
     ...(b.start ? [calcPillHtml(t("planner.calcRelease") || "Starts", calcShortDate(b.start))] : []),
     ...(b.end ? [calcPillHtml(t("planner.calcEnds") || "Ends", calcShortDate(b.end))] : []),
   ];
-  if (b.predicted) pills.push(calcPillHtml("", t("planner.calcPredicted") || "Predicted", "is-predicted"));
+  if (b.predicted && calcStatus(b) === "upcoming") pills.push(calcPillHtml("", t("planner.calcPredicted") || "Predicted", "is-predicted"));
   if (Number(rule.freePulls) > 0) pills.push(calcPillHtml("", t("planner.calcPillFree", { n: calcNumber(rule.freePulls) }), "is-perk"));
   if (Number(rule.discountFirst10) > 0) pills.push(calcPillHtml("", t("planner.calcPillDiscount", { n: calcNumber(rule.discountFirst10) }), "is-perk"));
   if (rule.selectFirstSix) pills.push(calcPillHtml("", t("planner.calcPillSelect"), "is-perk"));
