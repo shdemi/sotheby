@@ -20969,7 +20969,7 @@ body.modal-open {
 @keyframes boardPanelEnter {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -20979,7 +20979,14 @@ body.modal-open {
 
 .showcase-wrapper.is-entering,
 .timeline-wrapper.is-entering {
-  animation: boardPanelEnter 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: boardPanelEnter 0.26s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase-wrapper.is-entering,
+  .timeline-wrapper.is-entering {
+    animation: none;
+  }
 }
 
 .timeline-wrapper {
@@ -20987,6 +20994,8 @@ body.modal-open {
 }
 
 .timeline-toolbar {
+  position: relative;
+  z-index: 30;
   gap: 10px;
   padding: 8px 16px;
 }
@@ -21107,9 +21116,6 @@ body.modal-open {
 
 /* --- Horizontal Timeline Track --- */
 .timeline-track {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
   overflow-x: auto;
   overflow-y: auto;
   max-height: calc(100vh - 185px);
@@ -21118,6 +21124,15 @@ body.modal-open {
   user-select: none;
   scrollbar-width: thin;
   scrollbar-color: rgba(230, 217, 166, 0.35) rgba(255, 255, 255, 0.04);
+}
+
+.timeline-track-inner {
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  width: max-content;
+  min-width: 100%;
+  min-height: calc(100vh - 210px);
 }
 
 .timeline-track.is-dragging {
@@ -21144,6 +21159,8 @@ body.modal-open {
 
 .timeline-col {
   flex: 0 0 214px;
+  width: 214px;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 0;
@@ -21248,7 +21265,7 @@ body.modal-open {
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-height: 280px;
+  min-height: calc(100vh - 210px);
   padding: 0 2px;
 }
 
@@ -21305,6 +21322,7 @@ body.modal-open {
 .timeline-today-line {
   width: 1px;
   flex: 1 1 auto;
+  margin-bottom: -16px;
   background: #FF8A65;
 }
 
@@ -21495,6 +21513,7 @@ body.modal-open {
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 10px;
   overflow: hidden;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   cursor: pointer;
@@ -21507,6 +21526,7 @@ body.modal-open {
 .timeline-card[data-kind="Rerun"] { --calc-kind: #FFE5A0; --calc-kind-ink: #FFE5A0; }
 .timeline-card[data-kind="Limited"] { --calc-kind: #B10202; --calc-kind-ink: #E4695F; }
 .timeline-card[data-kind="Event"] { --calc-kind: #0A53A8; --calc-kind-ink: #5A9BE2; }
+.timeline-card[data-kind="Collab"] { --calc-kind: #db2777; --calc-kind-ink: #f472b6; }
 .timeline-card[data-kind="Version Event"] { --calc-kind: #7c3aed; --calc-kind-ink: #c4b5fd; }
 .timeline-card[data-kind="Character Story"] { --calc-kind: #0d9488; --calc-kind-ink: #5eead4; }
 .timeline-card[data-kind="Side Event"] { --calc-kind: #0284c7; --calc-kind-ink: #7dd3fc; }
@@ -21600,6 +21620,7 @@ body.modal-open {
 
 .timeline-card-body {
   padding: 8px 9px 9px;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -21709,6 +21730,7 @@ body.modal-open {
 .timeline-detail-body .calc-info-pills[data-kind="Rerun"] .calc-pill.is-type { color: #FFE5A0; border-color: #FFE5A0; }
 .timeline-detail-body .calc-info-pills[data-kind="Limited"] .calc-pill.is-type { color: #E4695F; border-color: #B10202; }
 .timeline-detail-body .calc-info-pills[data-kind="Event"] .calc-pill.is-type { color: #5A9BE2; border-color: #0A53A8; }
+.timeline-detail-body .calc-info-pills[data-kind="Collab"] .calc-pill.is-type { color: #f472b6; border-color: #db2777; }
 
 .timeline-plan-btn:hover:not(:disabled) {
   background: #D05126;
@@ -21826,6 +21848,9 @@ body.modal-open {
   .timeline-track,
   .timeline-v-list {
     max-height: calc(100vh - 230px);
+  }
+  .timeline-today-marker {
+    min-height: calc(100vh - 260px);
   }
   .timeline-v-row {
     grid-template-columns: 1fr;

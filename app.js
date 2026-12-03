@@ -22938,10 +22938,12 @@ let timelineEnabledEventTypes = new Set([
 let timelineQuery = "";
 let timelineDir = "horizontal";
 let timelineInitialized = false;
+let timelineDirty = true;
 let timelineEventsData = [];
 
 function buildTimelineEvents(data) {
   timelineEventsData = data && Array.isArray(data.events) ? data.events : [];
+  timelineDirty = true;
 }
 
 function saveTimelineState() {
@@ -23010,6 +23012,12 @@ function timelineRelativeDayLabel(today, date) {
   return `${Math.abs(diff)}d before`;
 }
 
+function timelineCountLabel(n) {
+  const unit = t("timeline.events") || "events";
+  if (n === 1 && unit === "events") return "1 event";
+  return `${n} ${unit}`;
+}
+
 function timelineFormatColDate(iso) {
   if (!iso || iso === "0000-00-00") return t("timeline.ongoing") || "Permanent";
   const [y, m, d] = String(iso).split("-").map(Number);
@@ -23055,8 +23063,13 @@ function timelineFilteredBanners() {
     } else {
       const bType = item.type || "Standard";
       if (timelineEnabledBannerTypes.size === 0) return false;
-      if (["Debut", "Limited", "Rerun", "Ripples", "Event", "Yearning"].includes(bType) && !timelineEnabledBannerTypes.has(bType)) {
-        return false;
+      if (bType === "Standard" || bType === "Beginner") {
+        if (timelineEnabledBannerTypes.size < 6) return false;
+      } else {
+        const filterKey = bType === "Collab" ? "Limited" : bType;
+        if (["Debut", "Limited", "Rerun", "Ripples", "Event", "Yearning"].includes(filterKey) && !timelineEnabledBannerTypes.has(filterKey)) {
+          return false;
+        }
       }
     }
     if (!q) return true;
@@ -23091,8 +23104,8 @@ const TIMELINE_TYPE_ORDER = {
   Event: 5,
   Yearning: 6,
   Collab: 7,
-  Standard: 8,
-  Beginner: 9,
+  Beginner: 8,
+  Standard: 9,
   "Version Event": 20,
   "Character Story": 21,
   "Side Event": 22,
@@ -23146,6 +23159,65 @@ function timelineEventCardHtml(ev) {
     </article>`;
 }
 
+const TIMELINE_BANNER_ART_OVERRIDES = {
+  "global:15011:2023-12-30": "images/banners/v1a5_fudai.webp",
+  "global:14161:2024-03-07": "images/banners/v1a4_fourroles.webp",
+  "global:15161:2024-05-01": "images/banners/v1a5_hopeofthelake.webp",
+  "global:16161:2024-06-08": "images/banners/v1a6_selfselect.webp",
+  "global:15161:2024-08-01": "images/banners/v1a7_lake.webp",
+  "global:15161:2024-09-01": "images/banners/v1a8_lake.webp",
+  "global:19191:2024-09-21": "images/banners/v1a9_selfselect.webp",
+  "global:15161:2024-11-01": "images/banners/v2a0_lake.webp",
+  "global:15011:2024-12-28": "images/banners/v2a4_fudai.webp",
+  "global:15161:2025-01-01": "images/banners/v2a1_lake.webp",
+  "global:23161:2025-02-20": "images/banners/v2a3_selfselectsix.webp",
+  "global:15161:2025-03-01": "images/banners/v2a3_lake.webp",
+  "global:23161:2025-03-27": "images/banners/v2a4_selfselectsix.webp",
+  "global:15161:2025-04-01": "images/banners/v2a4_lake.webp",
+  "global:23161:2025-04-24": "images/banners/v2a5_selfselectsix2.webp",
+  "global:16161:2025-05-01": "images/banners/v2a5_selfselectsix.webp",
+  "global:23161:2025-05-29": "images/banners/v2a6_selfselectsix.webp",
+  "global:15161:2025-06-01": "images/banners/v2a6_lake.webp",
+  "global:23161:2025-07-03": "images/banners/v2a7_selfselectsix.webp",
+  "global:15161:2025-08-01": "images/banners/v2a7_lake.webp",
+  "global:23161:2025-08-07": "images/banners/sp02_selfselectsix.webp",
+  "global:19191:2025-09-19": "images/banners/v2a8_selfselectsix2.webp",
+  "global:23161:2025-09-19": "images/banners/v2a8_selfselectsix.webp",
+  "global:23161:2025-10-30": "images/banners/v3a0_selfselectsix.webp",
+  "global:15161:2025-11-01": "images/banners/v3a0_lake.webp",
+  "global:23161:2025-12-11": "images/banners/v3a1_selfselectsix.webp",
+  "global:15161:2026-01-01": "images/banners/v3a1_lake.webp",
+  "global:22161:2026-01-20": "images/banners/v3a2_selfselectnine.webp",
+  "global:23161:2026-01-20": "images/banners/v3a2_selfselectsix.webp",
+  "global:23161:2026-03-05": "images/banners/v3a3_selfselectsix.webp",
+  "global:15161:2026-04-01": "images/banners/v3a3_lake.webp",
+  "global:33171:2026-04-04": "images/banners/v3a3_100summon.webp",
+  "global:16161:2026-04-16": "images/banners/v3a4_selfselectsix.webp",
+  "global:23161:2026-04-16": "images/banners/v3a4_selfselectsix2.webp",
+  "global:34171:2026-05-01": "images/banners/v3a4_huxinzhuishu.webp",
+  "global:23161:2026-05-28": "images/banners/v3a5_selfselectsix.webp",
+  "global:15161:2026-06-01": "images/banners/v3a5_lake.webp",
+  "global:23161:2026-07-02": "images/banners/v3a6_selfselectsix.webp",
+  "global:23161:2026-07-23": "images/banners/sp02_selfselectsix.webp",
+  "global:15161:2026-08-01": "images/banners/sp02_lake.webp",
+  "global:23161:2026-08-13": "images/banners/v3a7_selfselectsix.webp",
+  "global:19191:2026-08-22": "images/banners/v3a7_selfselect2.webp",
+  "global:34171:2026-09-01": "images/banners/v3a4_huxinzhuishu.webp",
+  "global:23161:2026-09-24": "images/banners/v3a8_selfselectsix.webp",
+  "global:15161:2026-10-01": "images/banners/v3a8_lake.webp",
+  "global:23161:2026-11-05": "images/banners/v3a9_selfselectsix.webp",
+  "global:22161:2026-12-01": "images/banners/v3a9_selfselectnine.webp",
+  "global:pred:23161:2026-09-24": "images/banners/v4a0_selfselectsix.png",
+  "global:pred:34171:2026-10-15": "images/banners/v3a4_huxinzhuishu.webp",
+  "global:pred:23161:2026-11-05": "images/banners/v4a1_selfselectsix.png",
+};
+
+function timelineBannerArtSrc(b) {
+  if (!b) return "";
+  if (b.id && TIMELINE_BANNER_ART_OVERRIDES[b.id]) return TIMELINE_BANNER_ART_OVERRIDES[b.id];
+  return b.banner ? `images/banners/${b.banner}.png` : "";
+}
+
 function timelineCardHtml(b, addedSet) {
   if (b._itemKind === "event") return timelineEventCardHtml(b);
   const status = calcStatus(b);
@@ -23167,8 +23239,9 @@ function timelineCardHtml(b, addedSet) {
     return src ? `<img src="${escapeHtml(src)}" alt="${escapeHtml(timelineCharDisplay(c))}" loading="lazy" />` : "";
   }).join("");
 
-  const artHtml = b.banner
-    ? `<img class="timeline-banner-img" src="images/banners/${escapeHtml(b.banner)}.png" alt="${escapeHtml(title)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+  const bannerSrc = timelineBannerArtSrc(b);
+  const artHtml = bannerSrc
+    ? `<img class="timeline-banner-img" src="${escapeHtml(bannerSrc)}" alt="${escapeHtml(title)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
        <div class="timeline-card-art-fallback" style="display:none;">${fallbackImgs}</div>`
     : `<div class="timeline-card-art-fallback">${fallbackImgs}</div>`;
 
@@ -23219,6 +23292,7 @@ function timelineCardHtml(b, addedSet) {
 }
 
 function renderTimeline() {
+  timelineDirty = false;
   const content = document.getElementById("timeline-content");
   const countEl = document.getElementById("timeline-count");
   if (!content) return;
@@ -23237,11 +23311,19 @@ function renderTimeline() {
   const addedSet = new Set(typeof calcList !== "undefined" ? calcList : []);
   const today = calcToday();
 
+  // Map each version to its earliest Global start date for undated permanent banners (e.g. v3.8 Beginner)
+  const versionStartMap = new Map();
+  for (const row of (calcHistory && calcHistory.banners) || []) {
+    if (row.server !== "global" || !row.version || !row.start) continue;
+    const prev = versionStartMap.get(row.version);
+    if (!prev || row.start < prev) versionStartMap.set(row.version, row.start);
+  }
+
   // Group by start date (chronological)
   const dateGroups = [];
   const byDate = new Map();
   for (const b of items) {
-    const key = b.start || "0000-00-00";
+    const key = b.start || (b.version && versionStartMap.get(b.version)) || "0000-00-00";
     if (!byDate.has(key)) {
       const grp = { date: key, banners: [] };
       byDate.set(key, grp);
@@ -23272,7 +23354,7 @@ function renderTimeline() {
       }
       const patch = grp.banners.find((b) => b.version)?.version;
       const relLabel = timelineRelativeDayLabel(today, grp.date);
-      const countLabel = `${grp.banners.length} ${t("timeline.events") || "banners"}`;
+      const countLabel = timelineCountLabel(grp.banners.length);
       const gapLabel = relLabel ? ` · ${relLabel}` : "";
       const hasLive = grp.banners.some((b) => calcStatus(b) === "current" && Boolean(b.end));
 
@@ -23306,7 +23388,7 @@ function renderTimeline() {
           <div class="timeline-today-line"></div>
         </div>`);
     }
-    content.innerHTML = `<div class="timeline-track" id="timeline-track">${chunks.join("")}</div>`;
+    content.innerHTML = `<div class="timeline-track" id="timeline-track"><div class="timeline-track-inner">${chunks.join("")}</div></div>`;
     const nextTrack = document.getElementById("timeline-track");
     if (nextTrack && prevScrollLeft !== null) nextTrack.scrollLeft = prevScrollLeft;
     setupTimelineTrackDrag();
@@ -23355,7 +23437,7 @@ function renderTimeline() {
         const relLabel = timelineRelativeDayLabel(today, grp.date);
         const sub = grp.date === "0000-00-00"
           ? ""
-          : `${grp.banners.length} ${t("timeline.events") || "banners"}${relLabel ? ` · ${relLabel}` : ""}`;
+          : `${timelineCountLabel(grp.banners.length)}${relLabel ? ` · ${relLabel}` : ""}`;
         const patch = grp.banners.find((b) => b.version)?.version;
         const hasLive = grp.banners.some((b) => calcStatus(b) === "current" && Boolean(b.end));
         return `${todayDivider}
@@ -23378,7 +23460,7 @@ function renderTimeline() {
         <section class="timeline-month-group">
           <div class="timeline-month-header">
             <span>${escapeHtml(timelineFormatMonth(m.ym))}</span>
-            <span class="timeline-month-count">${m.count} ${escapeHtml(t("timeline.events") || "banners")}</span>
+            <span class="timeline-month-count">${escapeHtml(timelineCountLabel(m.count))}</span>
           </div>
           ${rowsHtml}
         </section>`;
@@ -23549,8 +23631,9 @@ function openTimelineDetail(bannerId) {
   const canPlan = b.server === "global" && !CALC_SKIP_TYPES.has(b.type) && b.start && (b.end || b.start) >= calcToday();
   const inPlan = typeof calcList !== "undefined" && calcList.includes(b.id);
 
+  const detailBannerSrc = timelineBannerArtSrc(b);
   bodyEl.innerHTML = `
-    ${b.banner ? `<div class="timeline-detail-hero"><img src="images/banners/${escapeHtml(b.banner)}.png" alt="${escapeHtml(title)}" onerror="this.parentElement.style.display='none';" /></div>` : ""}
+    ${detailBannerSrc ? `<div class="timeline-detail-hero"><img src="${escapeHtml(detailBannerSrc)}" alt="${escapeHtml(title)}" onerror="this.parentElement.style.display='none';" /></div>` : ""}
     <div class="calc-card-pills calc-info-pills" data-kind="${escapeHtml(b.type || "")}">${pills.join("")}</div>
     ${ruleSummary ? `<p class="calc-info-rule">${escapeHtml(ruleSummary)}</p>` : ""}
     ${ruleNotes ? `<ul class="calc-info-notes">${ruleNotes}</ul>` : ""}
@@ -23602,21 +23685,32 @@ function toggleTimeline(forceOpen, opts = {}) {
 
   if (showcase) showcase.style.display = timelineOpen ? "none" : "";
   if (timeline) timeline.style.display = timelineOpen ? "" : "none";
-  if (opts.animate !== false) {
-    playBoardEnterAnimation(timelineOpen ? timeline : showcase);
-  }
   if (btn) {
     btn.classList.toggle("active", timelineOpen);
     btn.setAttribute("aria-pressed", timelineOpen ? "true" : "false");
   }
   if (drawerBtn) drawerBtn.classList.toggle("active", timelineOpen);
-
   if (timelineOpen) {
-    renderTimeline();
-    if (!timelineInitialized) {
-      timelineInitialized = true;
-      requestAnimationFrame(() => scrollTimelineToToday(false));
+    const needsRender = !timelineInitialized || timelineDirty;
+    if (needsRender) {
+      if (timeline && opts.animate !== false) timeline.style.opacity = "0";
+      renderTimeline();
+      if (!timelineInitialized) {
+        timelineInitialized = true;
+        scrollTimelineToToday(false);
+      }
+      if (opts.animate !== false) {
+        requestAnimationFrame(() => {
+          if (!timelineOpen || !timeline) return;
+          timeline.style.opacity = "";
+          playBoardEnterAnimation(timeline);
+        });
+      }
+    } else if (opts.animate !== false) {
+      playBoardEnterAnimation(timeline);
     }
+  } else if (opts.animate !== false) {
+    playBoardEnterAnimation(showcase);
   }
 }
 
