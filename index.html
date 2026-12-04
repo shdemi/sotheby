@@ -73,6 +73,10 @@
             </svg>
             <span data-i18n="toolbar.suitcase">Suitcase</span>
           </button>
+          <button type="button" class="nav-link" id="btn-team" title="Team Building" data-i18n-title="toolbar.team">
+            <img src="images/random_icon/Team_icon.png" alt="" class="nav-icon" />
+            <span data-i18n="toolbar.teams">Teams</span>
+          </button>
           <button type="button" class="nav-link" id="btn-timeline" title="Timeline" data-i18n-title="toolbar.timeline" aria-pressed="false">
             <svg class="nav-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
@@ -82,11 +86,7 @@
             </svg>
             <span data-i18n="toolbar.timeline">Timeline</span>
           </button>
-          <button type="button" class="nav-link" id="btn-team" title="Team Building" data-i18n-title="toolbar.team">
-            <img src="images/random_icon/Team_icon.png" alt="" class="nav-icon" />
-            <span data-i18n="toolbar.teams">Teams</span>
-          </button>
-          <button type="button" class="nav-link" id="btn-rotations" title="Skill Rotations" data-i18n-title="rotations.title">
+          <button type="button" class="nav-link" id="btn-rotations" title="Skill Rotations" data-i18n-title="rotations.title" aria-pressed="false">
             <img src="images/random_icon/Rotation_icon.png" alt="" class="nav-icon" />
             <span data-i18n="toolbar.rotations">Rotations</span>
           </button>
@@ -217,6 +217,10 @@
                 </svg>
                 <span data-i18n="toolbar.suitcase">Suitcase</span>
               </button>
+              <button type="button" class="navbar-menu-item" id="drawer-nav-team" role="menuitem">
+                <img src="images/random_icon/Team_icon.png" alt="" class="nav-icon" />
+                <span data-i18n="toolbar.teams">Teams</span>
+              </button>
               <button type="button" class="navbar-menu-item" id="drawer-nav-timeline" role="menuitem">
                 <svg class="nav-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
@@ -225,10 +229,6 @@
                   <line x1="3" y1="10" x2="21" y2="10"></line>
                 </svg>
                 <span data-i18n="toolbar.timeline">Timeline</span>
-              </button>
-              <button type="button" class="navbar-menu-item" id="drawer-nav-team" role="menuitem">
-                <img src="images/random_icon/Team_icon.png" alt="" class="nav-icon" />
-                <span data-i18n="toolbar.teams">Teams</span>
               </button>
               <button type="button" class="navbar-menu-item" id="drawer-nav-rotations" role="menuitem">
                 <img src="images/random_icon/Rotation_icon.png" alt="" class="nav-icon" />
@@ -437,6 +437,97 @@
 
     <div id="timeline-board" class="timeline-board">
       <div id="timeline-content" class="timeline-content"></div>
+    </div>
+  </section>
+
+  <!-- Team Building Board & Sub-toolbar -->
+  <section class="showcase-wrapper team-wrapper" id="team-wrapper" style="display: none;">
+    <div class="mainboard-toolbar team-toolbar" id="team-toolbar">
+      <div class="team-toolbar-left">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-team-presets"><span data-i18n="team.presets">Presets</span></button>
+        <button type="button" class="btn btn-secondary btn-sm team-unowned-toggle" id="btn-team-hide-warning" aria-pressed="false"><span data-i18n="team.hideWarning">Hide Warning</span></button>
+      </div>
+      <div class="team-header-actions">
+        <button type="button" class="btn btn-primary mainboard-icon-btn" id="btn-team-export" title="Export PNG" data-i18n-title="team.exportPng" aria-label="Export PNG" data-i18n-aria-label="team.exportPng">
+          <img src="images/random_icon/export.png" alt="" class="mainboard-icon-img" />
+        </button>
+      </div>
+    </div>
+
+    <div id="team-board" class="team-board">
+      <div class="team-body">
+        <div class="team-list-wrap">
+          <div class="team-list" id="team-list">
+            <!-- Team cards are populated dynamically -->
+          </div>
+        </div>
+
+        <div class="team-strip-resizer" id="team-strip-resizer" role="separator" aria-orientation="horizontal" tabindex="0" data-i18n-title="team.dragResize" title="Drag to resize"></div>
+
+        <div class="team-unused-wrap">
+          <div class="team-unused-head">
+            <span class="team-unused-title" data-i18n="team.unusedCharacters">Characters that have not been used</span>
+            <div class="team-unused-controls">
+              <input type="text" id="team-search" class="search-input" data-i18n-placeholder="toolbar.search" placeholder="Search Characters" />
+              <div class="filter-btn-group" id="team-filter-rarity-group">
+                <button type="button" class="filter-btn" data-rarity="6">✦6</button>
+                <button type="button" class="filter-btn" data-rarity="5">✦5</button>
+                <button type="button" class="filter-btn" data-rarity="4">✦4</button>
+                <button type="button" class="filter-btn" data-rarity="3">✦3</button>
+                <button type="button" class="filter-btn" data-rarity="2">✦2</button>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm team-unowned-toggle" id="btn-team-allow-unowned" aria-pressed="false"><span data-i18n="team.showUnowned">Show Unowned</span></button>
+            </div>
+          </div>
+          <div class="team-unused-grid" id="team-unused-grid">
+            <!-- Unused characters are populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skill Rotations Board & Sub-toolbar -->
+  <section class="showcase-wrapper rotations-wrapper" id="rotations-wrapper" style="display: none;">
+    <div class="mainboard-toolbar rotations-toolbar" id="rotations-toolbar">
+      <div class="rotations-toolbar-left">
+        <button type="button" class="rotations-back" id="rotations-back" hidden>
+          <img src="images/random_icon/back_button.png" alt="" />
+          <span data-i18n="rotations.back">Back</span>
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm rotations-presets-btn" id="rotations-presets-btn">
+          <span data-i18n="rotations.presets">Presets</span>
+        </button>
+      </div>
+      <div class="rotations-header-tools">
+        <input type="text" id="rotations-search" class="search-input" data-i18n-placeholder="rotations.search" placeholder="Search Rotations" />
+      </div>
+    </div>
+
+    <div id="rotations-board" class="rotations-board">
+      <div class="rotations-body">
+        <aside class="rotations-browse" id="rotations-browse">
+          <div class="rotations-browse-head">
+            <span class="archetype-section-title"><span data-i18n="rotations.filters">Filters</span></span>
+            <button type="button" class="rotations-clear" id="rotations-clear-filters"><span data-i18n="rotations.clear">Clear</span></button>
+          </div>
+          <div class="rotations-filters" id="rotations-filters" role="group" aria-label="Archetype"></div>
+
+          <div class="rotations-browse-separator"></div>
+
+          <div class="rotations-browse-head">
+            <span class="archetype-section-title"><span data-i18n="rotations.list">Rotations</span></span>
+            <span class="rotations-browse-count" id="rotations-count"></span>
+          </div>
+          <div class="rotations-list" id="rotations-list"></div>
+        </aside>
+
+        <div class="guide-rail-resizer" id="rotations-rail-resizer" role="separator" aria-orientation="vertical" tabindex="0" data-i18n-title="team.dragResize" title="Drag to resize the list"></div>
+
+        <div class="rotations-detail" id="rotations-detail">
+          <div class="guide-empty"><span data-i18n="rotations.select">Select a rotation to see its card plan.</span></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2031,50 +2122,6 @@
     </div>
   </div>
 
-  <!-- Skill Rotations Modal -->
-  <div id="rotations-modal" class="modal-backdrop" style="display: none;">
-    <div class="modal-card archetype-modal-card rotations-modal-card" id="rotations-card">
-      <div class="archetype-modal-header">
-        <button type="button" class="rotations-back" id="rotations-back" hidden>
-          <img src="images/random_icon/back_button.png" alt="" />
-          <span data-i18n="rotations.back">Back</span>
-        </button>
-        <h2 class="archetype-modal-title"><span data-i18n="rotations.title">Skill Rotations</span></h2>
-        <div class="rotations-header-tools">
-          <input type="text" id="rotations-search" class="search-input" data-i18n-placeholder="rotations.search" placeholder="Search Rotations" />
-          <button type="button" class="btn btn-secondary btn-sm rotations-presets-btn" id="rotations-presets-btn">
-            <span data-i18n="rotations.presets">Presets</span>
-          </button>
-          <button class="modal-close" id="rotations-btn-close"><img src="images/random_icon/cross.png" alt="Close" class="modal-close-img" /></button>
-        </div>
-      </div>
-
-      <div class="rotations-body">
-        <aside class="rotations-browse" id="rotations-browse">
-          <div class="rotations-browse-head">
-            <span class="archetype-section-title"><span data-i18n="rotations.filters">Filters</span></span>
-            <button type="button" class="rotations-clear" id="rotations-clear-filters"><span data-i18n="rotations.clear">Clear</span></button>
-          </div>
-          <div class="rotations-filters" id="rotations-filters" role="group" aria-label="Archetype"></div>
-
-          <div class="rotations-browse-separator"></div>
-
-          <div class="rotations-browse-head">
-            <span class="archetype-section-title"><span data-i18n="rotations.list">Rotations</span></span>
-            <span class="rotations-browse-count" id="rotations-count"></span>
-          </div>
-          <div class="rotations-list" id="rotations-list"></div>
-        </aside>
-
-        <div class="guide-rail-resizer" id="rotations-rail-resizer" role="separator" aria-orientation="vertical" tabindex="0" data-i18n-title="team.dragResize" title="Drag to resize the list"></div>
-
-        <div class="rotations-detail" id="rotations-detail">
-          <div class="guide-empty"><span data-i18n="rotations.select">Select a rotation to see its card plan.</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- Pull Tracker Modal -->
   <div id="tracker-modal" class="modal-backdrop" style="display: none;">
     <div class="modal-card archetype-modal-card tracker-modal-card" id="tracker-card">
@@ -2277,56 +2324,6 @@
         </div>
         <p class="builds-muted" data-i18n="rotations.presetsHint">Add a preset to your rotation list.</p>
         <div class="rotation-presets-list" id="rotation-presets-list"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Team Building Modal -->
-  <div id="team-modal" class="modal-backdrop" style="display: none;">
-    <div class="modal-card archetype-modal-card team-modal-card">
-      <div class="archetype-modal-header">
-        <h2 class="archetype-modal-title"><span data-i18n="team.title">Team Building</span></h2>
-        <div class="team-header-actions">
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-team-presets"><span data-i18n="team.presets">Presets</span></button>
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-team-export"><span data-i18n="team.exportPng">Export PNG</span></button>
-          <div class="filter-btn-group team-columns-group" id="team-columns-group" role="group" aria-label="Teams per row" data-i18n-aria-label="team.columnsPerRow">
-            <button type="button" class="filter-btn team-cols-btn" data-cols="3" title="3 teams per row" data-i18n-title="team.cols3">3</button>
-            <button type="button" class="filter-btn team-cols-btn" data-cols="2" title="2 teams per row" data-i18n-title="team.cols2">2</button>
-            <button type="button" class="filter-btn team-cols-btn" data-cols="1" title="1 team per row" data-i18n-title="team.cols1">1</button>
-          </div>
-          <button type="button" class="btn btn-secondary btn-sm team-unowned-toggle" id="btn-team-hide-warning" aria-pressed="false"><span data-i18n="team.hideWarning">Hide Warning</span></button>
-          <button type="button" class="btn btn-secondary btn-sm team-unowned-toggle" id="btn-team-allow-unowned" aria-pressed="false"><span data-i18n="team.showUnowned">Show Unowned</span></button>
-          <button class="modal-close" id="team-btn-close"><img src="images/random_icon/cross.png" alt="Close" class="modal-close-img" /></button>
-        </div>
-      </div>
-
-      <div class="team-body">
-        <div class="team-list-wrap">
-          <div class="team-list" id="team-list">
-            <!-- Team cards are populated dynamically -->
-          </div>
-        </div>
-
-        <div class="team-strip-resizer" id="team-strip-resizer" role="separator" aria-orientation="horizontal" tabindex="0" data-i18n-title="team.dragResize" title="Drag to resize"></div>
-
-        <div class="team-unused-wrap">
-          <div class="team-unused-head">
-            <span class="team-unused-title" data-i18n="team.unusedCharacters">Characters that have not been used</span>
-            <div class="team-unused-controls">
-              <input type="text" id="team-search" class="search-input" data-i18n-placeholder="toolbar.search" placeholder="Search Characters" />
-              <div class="filter-btn-group" id="team-filter-rarity-group">
-                <button type="button" class="filter-btn" data-rarity="6">✦6</button>
-                <button type="button" class="filter-btn" data-rarity="5">✦5</button>
-                <button type="button" class="filter-btn" data-rarity="4">✦4</button>
-                <button type="button" class="filter-btn" data-rarity="3">✦3</button>
-                <button type="button" class="filter-btn" data-rarity="2">✦2</button>
-              </div>
-            </div>
-          </div>
-          <div class="team-unused-grid" id="team-unused-grid">
-            <!-- Unused characters are populated dynamically -->
-          </div>
-        </div>
       </div>
     </div>
   </div>

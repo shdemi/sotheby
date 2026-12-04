@@ -178,8 +178,7 @@ async function setLanguage(lang) {
   syncRotationsToggleLabel();
 
   // The rotation cards carry generated labels (the Preset tag, remove tooltip).
-  const rotationsModalEl = document.getElementById("rotations-modal");
-  if (rotationsModalEl && rotationsModalEl.style.display === "flex") renderRotations();
+  if (typeof activeBoard !== "undefined" && activeBoard === "rotations") renderRotations();
   const presetsModalEl = document.getElementById("rotation-presets-modal");
   if (presetsModalEl && presetsModalEl.style.display === "flex") renderRotationPresets();
 
@@ -272,7 +271,7 @@ function refreshOpenTeamModals() {
     const el = document.getElementById(id);
     return !!el && el.style.display === "flex";
   };
-  if (isOpen("team-modal")) renderTeamModal();
+  if (activeBoard === "team") renderTeamModal();
   if (isOpen("team-select-char-modal")) renderTeamSelectCharacter();
   if (isOpen("team-select-chube-modal")) renderTeamSelectPsychube();
   if (isOpen("team-presets-modal")) renderTeamPresets();
@@ -398,8 +397,7 @@ function refreshDynamicTranslations() {
   // Both guide modals build their section titles in JS, so re-render them.
   const buildsModal = document.getElementById("builds-modal");
   if (buildsModal && buildsModal.style.display !== "none") renderBuilds();
-  const rotationsModal = document.getElementById("rotations-modal");
-  if (rotationsModal && rotationsModal.style.display !== "none") {
+  if (typeof activeBoard !== "undefined" && activeBoard === "rotations") {
     renderRotations();
   }
   // The Planner builds its section titles and row labels in JS too.
@@ -4715,27 +4713,12 @@ function effectiveTeamColumns() {
  * offers counts the viewport can host, so narrow screens never get a cramped grid.
  */
 function applyTeamColumns() {
-  const cols = effectiveTeamColumns();
+  const cols = maxTeamColumnsForViewport();
   const list = document.getElementById("team-list");
   if (list) list.style.setProperty("--team-columns", String(cols));
 
-  const card = document.querySelector("#team-modal .team-modal-card");
-  if (card) card.style.setProperty("--team-modal-max-width", `${TEAM_MODAL_MAX_WIDTH[cols]}px`);
-
-  const group = document.getElementById("team-columns-group");
-  if (!group) return;
-  const max = maxTeamColumnsForViewport();
-  // "1" is never offered: it only appears when the viewport cannot host two
-  // columns, and then there is nothing to choose, so the selector is hidden.
-  const options = [];
-  for (let n = 2; n <= max; n++) options.push(n);
-  group.hidden = options.length < 2;
-  group.querySelectorAll(".team-cols-btn").forEach((btn) => {
-    const n = Number(btn.dataset.cols);
-    btn.hidden = !options.includes(n);
-    btn.classList.toggle("active", n === cols);
-    btn.setAttribute("aria-pressed", String(n === cols));
-  });
+  const wrapper = document.getElementById("team-wrapper");
+  if (wrapper) wrapper.style.removeProperty("--team-modal-max-width");
 }
 
 /** How many DISTINCT teams field this character. */
@@ -5292,33 +5275,33 @@ function setTeamSlotPsychube(teamId, slotIndex, key) {
  * tile is a separate
  * sibling block (see renderTeamCard) so the two never share a hover frame.
  */
-function teamSlotPortraitHtml(character) {
+function teamSlotPortraitHtml(character, { showDupe = true, showAfflatus = true, showMeta = true, defaultSkin = false } = {}) {
   const char = userRoster[character] || {};
-  const iconUrl = getCardAvatarUrl(character, char, characterDb[character]);
+  const iconUrl = defaultSkin ? characterDb[character] : getCardAvatarUrl(character, char, characterDb[character]);
   const insight = Number(char.insight) || 0;
   const level = Number(char.level) || 0;
-  const afflatus = getCharacterAfflatus(character);
+  const afflatus = showAfflatus ? getCharacterAfflatus(character) : "";
 
   const afflatusHtml = afflatus
     ? `<span class="team-slot-afflatus"><img src="images/afflatus_icon/${escapeHtml(afflatus)}.png" alt="${escapeHtml(displayAfflatus(afflatus))}" loading="lazy" decoding="async" /></span>`
     : "";
 
-  const dupeHtml = !teamsHideWarning && duplicatedTeamCharacters().has(character)
+  const dupeHtml = showDupe && !teamsHideWarning && duplicatedTeamCharacters().has(character)
     ? `<img src="images/random_icon/Used_icon.png" alt="" class="team-slot-used" loading="lazy" decoding="async" />`
     : "";
 
   // Insight sits beside the level in the bottom band; the portrait tier line
   // runs under that band.
-  const insightHtml = char.owned && insight > 0
+  const insightHtml = showMeta && char.owned && insight > 0
     ? `<img src="images/insight_icon/I${insight}.png" alt="${escapeHtml(fmtInsight(insight))}" class="team-slot-insight" loading="lazy" decoding="async" />`
     : "";
 
-  const metaHtml = char.owned
+  const metaHtml = showMeta && char.owned
     ? `<span class="team-slot-meta">${insightHtml}<span class="team-slot-level">${escapeHtml(fmtLevel(level))}</span></span>`
     : "";
 
   // Portrait tier line: two pixels of dashes inside the portrait, under the level
-  const portraitBarHtml = char.owned
+  const portraitBarHtml = showMeta && char.owned
     ? `<span class="team-slot-portrait-bar">${rotationPortraitDashesHtml(char.portrait, getCharacterRarity(character))}</span>`
     : "";
 
@@ -5606,10 +5589,7 @@ function renderTeamModal() {
       tile.className = "team-unused-tile" + (char.owned ? "" : " is-unowned");
       if (pendingTeamCharacter === name) tile.classList.add("is-pending");
       tile.title = displayCharName(name);
-      tile.innerHTML = `
-        <img src="${escapeHtml(characterDb[name])}" alt="${escapeHtml(displayCharName(name))}" loading="lazy" decoding="async" />
-        <span class="team-unused-name${isItalicNameCharacter(name) ? " is-italic-name" : ""}">${escapeHtml(displayCharName(name))}</span>
-      `;
+      tile.innerHTML = teamSlotPortraitHtml(name, { showDupe: false, showAfflatus: true, showMeta: false, defaultSkin: true });
       // Picking a character arms the next slot click; picking it again disarms.
       tile.addEventListener("click", () => {
         pendingTeamCharacter = pendingTeamCharacter === name ? null : name;
@@ -5621,19 +5601,11 @@ function renderTeamModal() {
 }
 
 function openTeamModal() {
-  pendingTeamCharacter = null;
-  renderTeamModal();
-  document.getElementById("team-modal").style.display = "flex";
+  switchBoard("team");
 }
 
 function closeTeamModal() {
-  document.getElementById("team-modal").style.display = "none";
-  pendingTeamCharacter = null;
-  // The board itself does not show teams, but the roster may have changed
-  if (teamModalDirty) {
-    teamModalDirty = false;
-    renderShowcase();
-  }
+  if (activeBoard === "team") switchBoard("suitcase");
 }
 
 /* ---------------- Team: Select Character ---------------- */
@@ -5889,7 +5861,7 @@ function renderTeamPresets() {
       teamModalDirty = true;
       renderTeamModal();
       closeTeamPresets();
-      document.getElementById("team-modal").style.display = "flex";
+      if (activeBoard !== "team") switchBoard("team");
     },
   });
 }
@@ -6131,17 +6103,15 @@ function closeTeamPresets() {
 
 /** Wires the Team Building modals. Called once from setupEventListeners(). */
 function setupTeamBuildingListeners() {
-  const teamModal = document.getElementById("team-modal");
+  const teamWrapper = document.getElementById("team-wrapper");
   const btnTeam = document.getElementById("btn-team");
-  if (!teamModal || !btnTeam) return;
+  if (!teamWrapper || !btnTeam) return;
 
   teamModalSearch = document.getElementById("team-search");
   teamPresetSearch = document.getElementById("team-preset-search");
   teamRecommendSearch = document.getElementById("team-recommend-search");
 
-  btnTeam.addEventListener("click", openTeamModal);
-  document.getElementById("team-btn-close").addEventListener("click", closeTeamModal);
-  teamModal.addEventListener("click", (e) => { if (e.target === teamModal) closeTeamModal(); });
+  btnTeam.addEventListener("click", () => switchBoard("team"));
 
   // Export PNG modal & action handlers
   const btnTeamExport = document.getElementById("btn-team-export");
@@ -6252,14 +6222,14 @@ function setupTeamBuildingListeners() {
     });
   }
   window.addEventListener("resize", () => {
-    if (teamModal.style.display !== "none") applyTeamColumns();
+    if (activeBoard === "team") applyTeamColumns();
   });
 
   setupTeamStripResizer();
 
   // Drag handle between the team list and the unused strip
   function setupTeamStripResizer() {
-    const body = document.querySelector("#team-modal .team-body");
+    const body = document.querySelector("#team-wrapper .team-body");
     const handle = document.getElementById("team-strip-resizer");
     if (!body || !handle) return;
 
@@ -6877,6 +6847,74 @@ const ARCHETYPE_COLORS = {
   Raid: "#F5E1C3",
   "Focused Flashback": "#A5B9E7",
 };
+
+/** Matte banner plaque colours per combat archetype (inspired by R1999 UI plaques). */
+const ROTATION_PLAQUE_COLORS = {
+  Dynamo: "#5D421C",
+  Poison: "#1C523D",
+  Ritual: "#235340",
+  Bloodtithe: "#532C5E",
+  Burn: "#6B341E",
+  "Lingering Glow": "#63481B",
+  Inspiration: "#1E4D5C",
+  "HP Sacrifice": "#5E2432",
+  "Rank Up": "#57481D",
+  "Extra Action": "#612F27",
+  Shift: "#25455E",
+  Conduit: "#583D22",
+  Pursuit: "#5E3820",
+  "Focused Flashback": "#2C3E5E",
+  Raid: "#564733",
+};
+
+function rotationPlaqueColor(rotationOrArchetypes) {
+  const custom =
+    rotationOrArchetypes && !Array.isArray(rotationOrArchetypes)
+      ? String(rotationOrArchetypes.plaqueColor || "").trim()
+      : "";
+  if (/^#[0-9a-f]{6}$/i.test(custom)) return custom;
+  const list = Array.isArray(rotationOrArchetypes)
+    ? rotationOrArchetypes
+    : rotationArchetypes(rotationOrArchetypes || {});
+  const primary = list.find((tag) => !EXCLUSIVE_ARCHETYPES.includes(tag)) || list[0] || "";
+  return ROTATION_PLAQUE_COLORS[primary] || "#5D421C";
+}
+
+function brightenPlaqueToTagColor(hex) {
+  const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || "").trim());
+  if (!m) return "#ED7D31";
+  const n = parseInt(m[1], 16);
+  const r = ((n >> 16) & 255) / 255;
+  const g = ((n >> 8) & 255) / 255;
+  const b = (n & 255) / 255;
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  const d = max - min;
+  let h = 0;
+  let s = 0;
+  if (d > 0) {
+    s = d / (1 - Math.abs(max + min - 1));
+    if (max === r) h = ((g - b) / d) % 6;
+    else if (max === g) h = (b - r) / d + 2;
+    else h = (r - g) / d + 4;
+    h *= 60;
+    if (h < 0) h += 360;
+  }
+  const sat = s > 0.08 ? Math.max(s, 0.58) : s;
+  const lit = 0.68;
+  const c = (1 - Math.abs(2 * lit - 1)) * sat;
+  const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+  const m0 = lit - c / 2;
+  let r1 = 0, g1 = 0, b1 = 0;
+  if (h < 60) [r1, g1, b1] = [c, x, 0];
+  else if (h < 120) [r1, g1, b1] = [x, c, 0];
+  else if (h < 180) [r1, g1, b1] = [0, c, x];
+  else if (h < 240) [r1, g1, b1] = [0, x, c];
+  else if (h < 300) [r1, g1, b1] = [x, 0, c];
+  else [r1, g1, b1] = [c, 0, x];
+  const toHex = (v) => Math.round((v + m0) * 255).toString(16).padStart(2, "0");
+  return `#${toHex(r1)}${toHex(g1)}${toHex(b1)}`;
+}
 
 /** Bar colour per rarity, taken from the game's rarity palette. */
 const RARITY_COLORS = { 6: "#CB7820", 5: "#C8AF6C", 4: "#9E6BAD", 3: "#555E7F", 2: "#496441" };
@@ -11694,22 +11732,22 @@ function renderRotationFilters() {
   );
 }
 
-/** The modal keeps the list on the left and the plan on the right. */
+/** The board keeps the list on the left and the plan on the right. */
 function setRotationsView(view) {
-  const card = document.getElementById("rotations-card");
-  if (card) card.classList.toggle("is-detail", view === "detail");
+  const board = document.getElementById("rotations-board");
+  if (board) board.classList.toggle("is-detail", view === "detail");
 
   // Phones replace the list with the plan; the back button returns to it.
   const back = document.getElementById("rotations-back");
   if (back) back.hidden = !(view === "detail" && guideIsStacked());
 }
 
-/** Shows or hides the rotation list, so the plan can use the full modal. */
+/** Shows or hides the rotation list, so the plan can use the full board. */
 let rotationsListVisible = true;
 
 function setRotationsListVisible(visible) {
   rotationsListVisible = !!visible;
-  const body = document.querySelector("#rotations-modal .rotations-body");
+  const body = document.querySelector("#rotations-board .rotations-body");
   // The stacked layout drives its own panes, so the desktop toggle is ignored there.
   if (body) body.classList.toggle("is-list-hidden", !rotationsListVisible && !guideIsStacked());
 
@@ -11740,7 +11778,7 @@ function openRotationDetail(id) {
 function showRotationsList() {
   // Re-rendering the list would jump it back to the top, so remember where
   // the reader was before restoring it.
-  const browse = document.querySelector("#rotations-modal .rotations-browse");
+  const browse = document.querySelector("#rotations-board .rotations-browse");
   const scrollTop = browse ? browse.scrollTop : 0;
   rotationsSelected = null;
   setRotationsView("browse");
@@ -11749,16 +11787,11 @@ function showRotationsList() {
 }
 
 function openRotationsModal() {
-  rotationsSelected = null;
-  setRotationsView("browse");
-  renderRotations();
-  document.getElementById("rotations-modal").style.display = "flex";
-  // Remember the list visibility across openings.
-  setRotationsListVisible(rotationsListVisible);
+  switchBoard("rotations");
 }
 
 function closeRotationsModal() {
-  document.getElementById("rotations-modal").style.display = "none";
+  if (activeBoard === "rotations") switchBoard("home");
 }
 
 /* ---- Rotation presets: the bundled rotations, copied into the user's list ---- */
@@ -12616,17 +12649,30 @@ function rotationPlanHtml(rotation, { share = true } = {}) {
      </div>`
   );
 
+  const plaqueBg = rotationPlaqueColor(rotation);
+  const tagColor = brightenPlaqueToTagColor(plaqueBg);
+
   return `
-    <div class="rot-hero">
-      <div class="rot-hero-head">
+    <div class="rot-hero" style="--rot-plaque-bg: ${escapeHtml(plaqueBg)}; --rot-tag-color: ${escapeHtml(tagColor)}">
+      <div class="rot-hero-plaque">
+        <span class="rot-hero-plaque-grid" aria-hidden="true"></span>
         <h3 class="rot-hero-name">${escapeHtml(rotation.name || rotation.id || "")}</h3>
-        ${
-          share
-            ? `<button type="button" class="builds-share-btn rot-share-btn" data-rot-share title="${escapeHtml(
-                t("rotations.share")
-              )}" aria-label="${escapeHtml(t("rotations.share"))}"><img src="images/random_icon/share_icon.png" alt="" /></button>`
-            : ""
-        }
+        <div class="rot-hero-plaque-right">
+          ${
+            share
+              ? `<button type="button" class="builds-share-btn rot-share-btn" data-rot-share title="${escapeHtml(
+                  t("rotations.share")
+                )}" aria-label="${escapeHtml(t("rotations.share"))}"><img src="images/random_icon/share_icon.png" alt="" /></button>`
+              : ""
+          }
+          <span class="rot-hero-plaque-ornament" aria-hidden="true">
+            <svg class="rot-plaque-tris" viewBox="0 0 28 11" width="28" height="11">
+              <polygon points="1,1 11,1 6,9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+              <polygon points="17,1 27,1 22,9.5" fill="currentColor" />
+            </svg>
+            <span class="rot-plaque-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </span>
+        </div>
       </div>
       ${
         archetypes.length
@@ -12664,10 +12710,15 @@ function renderRotationsDetail() {
 
   const rotation = rotationEntry(rotationsSelected);
   if (!rotation) {
+    host.style.removeProperty("--rot-plaque-bg");
+    host.style.removeProperty("--rot-tag-color");
     host.innerHTML = guideEmptyState("rotations.select");
     return;
   }
 
+  const plaqueBg = rotationPlaqueColor(rotation);
+  host.style.setProperty("--rot-plaque-bg", plaqueBg);
+  host.style.setProperty("--rot-tag-color", brightenPlaqueToTagColor(plaqueBg));
   host.innerHTML = rotationPlanHtml(rotation);
   wireRotationPlan(host, rotation);
 }
@@ -12756,8 +12807,7 @@ function wireRotationPlan(host, rotation) {
 
 // Card widths change with the viewport, so the connectors are redrawn on resize.
 window.addEventListener("resize", () => {
-  const modal = document.getElementById("rotations-modal");
-  if (modal && modal.style.display === "flex") {
+  if (typeof activeBoard !== "undefined" && activeBoard === "rotations") {
     fitRotationTagPlates();
     drawRotationConnectors();
     drawRoundNoteRail();
@@ -12860,7 +12910,7 @@ function syncGuideResponsiveLayout() {
   const buildsBack = document.getElementById("builds-back");
   if (buildsBack) buildsBack.hidden = !(stacked && buildsView === "detail" && hasBuildsList);
 
-  const rotationsBody = document.querySelector("#rotations-modal .rotations-body");
+  const rotationsBody = document.querySelector("#rotations-board .rotations-body");
   if (rotationsBody) rotationsBody.classList.toggle("is-list-hidden", !rotationsListVisible && !stacked);
   const rotationsBack = document.getElementById("rotations-back");
   if (rotationsBack) rotationsBack.hidden = !(stacked && !!rotationsSelected);
@@ -18831,19 +18881,15 @@ function setupGuideListeners() {
   }
 
   const rotationsBtn = document.getElementById("btn-rotations");
-  const rotationsModal = document.getElementById("rotations-modal");
-  if (rotationsBtn && rotationsModal) {
-    rotationsBtn.addEventListener("click", openRotationsModal);
-    document.getElementById("rotations-btn-close").addEventListener("click", closeRotationsModal);
-    rotationsModal.addEventListener("click", (e) => {
-      if (e.target === rotationsModal) closeRotationsModal();
-    });
+  const rotationsBoard = document.getElementById("rotations-board");
+  if (rotationsBtn && rotationsBoard) {
+    rotationsBtn.addEventListener("click", () => switchBoard("rotations"));
 
     const search = document.getElementById("rotations-search");
     if (search) search.addEventListener("input", renderRotations);
 
     setupGuideRailResizer({
-      bodySelector: "#rotations-modal .rotations-body",
+      bodySelector: "#rotations-board .rotations-body",
       handleId: "rotations-rail-resizer",
       cssVar: "--rotations-rail-h",
       storageKey: "r1999_rotations_rail_height_v1",
@@ -21393,7 +21439,7 @@ function setupEventListeners() {
   if (navMenuTeam) {
     navMenuTeam.addEventListener("click", () => {
       closeNavMenu();
-      openTeamModal();
+      switchBoard("team");
     });
   }
 
@@ -21401,7 +21447,7 @@ function setupEventListeners() {
   if (navMenuRotations) {
     navMenuRotations.addEventListener("click", () => {
       closeNavMenu();
-      openRotationsModal();
+      switchBoard("rotations");
     });
   }
 
@@ -21464,8 +21510,7 @@ function setupEventListeners() {
       } else if (scope === "teams") {
         refreshOpenTeamModals();
       } else if (scope === "rotations") {
-        const rotM = document.getElementById("rotations-modal");
-        if (rotM && rotM.style.display === "flex") renderRotations();
+        if (typeof activeBoard !== "undefined" && activeBoard === "rotations") renderRotations();
         const presM = document.getElementById("rotation-presets-modal");
         if (presM && presM.style.display === "flex") renderRotationPresets();
       } else if (scope === "planner") {
@@ -23692,7 +23737,9 @@ function playBoardEnterAnimation(el) {
 const BOARD_CONFIG = {
   home: { wrapperId: "home-wrapper", btnId: "btn-home", drawerId: "drawer-nav-home" },
   suitcase: { wrapperId: "showcase-wrapper", btnId: "btn-suitcase", drawerId: "drawer-nav-suitcase" },
+  team: { wrapperId: "team-wrapper", btnId: "btn-team", drawerId: "drawer-nav-team" },
   timeline: { wrapperId: "timeline-wrapper", btnId: "btn-timeline", drawerId: "drawer-nav-timeline" },
+  rotations: { wrapperId: "rotations-wrapper", btnId: "btn-rotations", drawerId: "drawer-nav-rotations" },
 };
 
 function renderHomeRewardPillHtml(reward) {
@@ -24211,8 +24258,28 @@ function switchBoard(boardName, opts = {}) {
   });
 
   const activeWrapper = document.getElementById(BOARD_CONFIG[activeBoard].wrapperId);
+  if (activeBoard !== "team") {
+    pendingTeamCharacter = null;
+  }
+  if (activeBoard === "suitcase" && teamModalDirty) {
+    teamModalDirty = false;
+    renderShowcase();
+  }
   if (activeBoard === "home") {
     renderHomeBoard();
+  } else if (activeBoard === "team") {
+    pendingTeamCharacter = null;
+    renderTeamModal();
+  } else if (activeBoard === "rotations") {
+    setRotationsView(rotationsSelected ? "detail" : "browse");
+    renderRotations();
+    setRotationsListVisible(rotationsListVisible);
+    requestAnimationFrame(() => {
+      if (activeBoard !== "rotations") return;
+      fitRotationTagPlates();
+      drawRotationConnectors();
+      drawRoundNoteRail();
+    });
   }
   if (timelineOpen) {
     const needsRender = !timelineInitialized || timelineDirty;

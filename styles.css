@@ -6105,9 +6105,9 @@ a.credit-name:hover {
 }
 
 .team-unowned-toggle.active {
-  background: rgba(208, 81, 38, 0.22);
-  border-color: #ED7D31;
-  color: #FFFFFF;
+  background: rgba(0, 0, 0, 0.03);
+  border-color: #D6502D;
+  color: #D6502D;
 }
 
 .team-body {
@@ -6126,6 +6126,9 @@ a.credit-name:hover {
   flex: 1 1 auto;
   min-height: 96px;
   overflow-y: auto;
+  background: #111111;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0 0 10px 10px;
 }
 
 .team-list {
@@ -6145,7 +6148,7 @@ a.credit-name:hover {
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: var(--team-card-bg);
   padding: 10px 12px 12px;
-  border-radius: 0;
+  border-radius: 3px;
   box-sizing: border-box;
 }
 
@@ -6492,6 +6495,7 @@ a.credit-name:hover {
   gap: 6px;
   min-height: 96px;
   border: 1px dashed rgba(181, 181, 179, 0.4);
+  border-radius: 3px;
   background: rgba(0, 0, 0, 0.25);
   color: #B5B5B3;
   cursor: pointer;
@@ -6592,11 +6596,11 @@ a.credit-name:hover {
 /* ---- Drag handle between the list and the unused strip ---- */
 .team-strip-resizer {
   flex: 0 0 auto;
-  height: 10px;
+  height: 14px;
   cursor: row-resize;
-  background: rgba(255, 255, 255, 0.03);
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: transparent;
+  border-top: none;
+  border-bottom: none;
   position: relative;
   touch-action: none;
 }
@@ -6608,7 +6612,8 @@ a.credit-name:hover {
   top: 50%;
   transform: translate(-50%, -50%);
   width: 42px;
-  height: 2px;
+  height: 3px;
+  border-radius: 999px;
   background: #6a6a68;
   transition: background 0.15s ease;
 }
@@ -6632,8 +6637,11 @@ body.team-resizing * {
 
 /* ---- Bottom strip: characters not committed to any team ---- */
 .team-unused-wrap {
-  border-top: none;
-  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #111111;
+  padding-bottom: 10px;
   flex: 0 0 auto;
   /* Height comes from the shared split ratio, so the handle can resize it */
   height: calc(var(--team-strip-ratio, 0.32) * 100%);
@@ -6677,11 +6685,11 @@ body.team-resizing * {
    into the grid's height (crushing every tile to a sliver) instead of scrolling. */
 .team-unused-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
   grid-auto-rows: max-content;
   align-content: start;
   gap: 8px;
-  padding: 0 18px 14px;
+  padding: 0 18px 6px;
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
@@ -6689,6 +6697,8 @@ body.team-resizing * {
 
 .team-unused-tile {
   position: relative;
+  display: flex;
+  flex-direction: column;
   padding: 0;
   border: 1px solid rgba(255, 255, 255, 0.15);
   background: #0f0e0c;
@@ -6696,6 +6706,27 @@ body.team-resizing * {
   border-radius: 0;
   overflow: hidden;
   transition: border-color 0.15s ease;
+}
+
+.team-unused-tile .team-slot-portrait {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  flex: 0 0 auto;
+}
+
+.team-unused-tile .team-slot-meta {
+  padding: 2px 3px 4px;
+  gap: 3px;
+}
+
+.team-unused-tile .team-slot-insight {
+  width: 11px;
+  height: 11px;
+}
+
+.team-unused-tile .team-slot-level {
+  font-size: 0.62rem;
 }
 
 .team-unused-tile:hover {
@@ -6713,7 +6744,7 @@ body.team-resizing * {
   outline-offset: 2px;
 }
 
-.team-unused-tile img {
+.team-unused-tile > img {
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
@@ -11240,53 +11271,12 @@ body.guide-rail-resizing * {
 
 /* ================= SKILL ROTATIONS ================= */
 
-#rotations-modal { z-index: 1000; }
-
-.rotations-modal-card {
-  max-width: 1320px;
-  width: 100%;
-  height: min(90vh, 860px);
-}
-
-/* The modal pops in from slightly below, a touch deeper than the other modals. */
-#rotations-card {
-  animation: rotationsModalIn 0.32s cubic-bezier(0.16, 0.84, 0.32, 1) both;
-}
-
-@keyframes rotationsModalIn {
-  from {
-    opacity: 0;
-    transform: translateY(14px) scale(0.975);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-/* Cards follow the modal in, one after another, so the list reads as it lands. */
-.rotation-card {
-  animation: rotationsCardIn 0.3s cubic-bezier(0.16, 0.84, 0.32, 1) both;
-  animation-delay: calc(var(--card-index, 0) * 28ms);
-}
-
-@keyframes rotationsCardIn {
-  from {
-    opacity: 0;
-    transform: translateY(8px) scale(0.985);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
 /* Opening a plan: the hero settles first, then each block slides up. */
-#rotations-card.is-detail .rot-hero {
+#rotations-board.is-detail .rot-hero {
   animation: rotationsBlockIn 0.26s ease-out both;
 }
 
-#rotations-card.is-detail .rot-block {
+#rotations-board.is-detail .rot-block {
   animation: rotationsBlockIn 0.3s ease-out both;
   animation-delay: calc(60ms + var(--block-index, 0) * 45ms);
 }
@@ -11303,18 +11293,34 @@ body.guide-rail-resizing * {
 }
 
 /* Stagger the plan's sections in reading order. */
-#rotations-card.is-detail .rot-block:nth-of-type(1) { --block-index: 0; }
-#rotations-card.is-detail .rot-block:nth-of-type(2) { --block-index: 1; }
-#rotations-card.is-detail .rot-block:nth-of-type(3) { --block-index: 2; }
-#rotations-card.is-detail .rot-block:nth-of-type(4) { --block-index: 3; }
+#rotations-board.is-detail .rot-block:nth-of-type(1) { --block-index: 0; }
+#rotations-board.is-detail .rot-block:nth-of-type(2) { --block-index: 1; }
+#rotations-board.is-detail .rot-block:nth-of-type(3) { --block-index: 2; }
+#rotations-board.is-detail .rot-block:nth-of-type(4) { --block-index: 3; }
 
 /* Respect the OS "reduce motion" preference: show everything immediately. */
 @media (prefers-reduced-motion: reduce) {
-  #rotations-card,
   .rotation-card,
-  #rotations-card.is-detail .rot-hero,
-  #rotations-card.is-detail .rot-block {
+  #rotations-board.is-detail .rot-hero,
+  #rotations-board.is-detail .rot-block {
     animation: none;
+  }
+}
+
+/* Cards follow the board in, one after another, so the list reads as it lands. */
+.rotation-card {
+  animation: rotationsCardIn 0.3s cubic-bezier(0.16, 0.84, 0.32, 1) both;
+  animation-delay: calc(var(--card-index, 0) * 28ms);
+}
+
+@keyframes rotationsCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
 
@@ -11385,7 +11391,7 @@ body.guide-rail-resizing * {
   flex-direction: column;
   gap: 12px;
   border-right: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(0, 0, 0, 0.2);
+  background: #0F0F0F;
 }
 
 .rotations-browse-head {
@@ -11477,7 +11483,8 @@ body.guide-rail-resizing * {
   font-size: 0.56rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 3px 8px;
+  padding: 3px 9px;
+  border-radius: 999px;
   color: #B5B5B3;
   background: rgba(0, 0, 0, 0.28);
   border: 1px solid rgba(181, 181, 179, 0.35);
@@ -11489,9 +11496,9 @@ body.guide-rail-resizing * {
 .rotation-filter:hover { color: #fff; border-color: #EBE3D7; }
 
 .rotation-filter.is-active {
-  color: #fff;
-  border-color: #ED7D31;
-  background: rgba(208, 81, 38, 0.24);
+  background: rgba(0, 0, 0, 0.03);
+  border-color: #E6D9A6;
+  color: #E6D9A6;
 }
 
 /* Rotation cards sit in the left rail, so they are a single column that fits
@@ -11586,7 +11593,8 @@ body.guide-rail-resizing * {
 }
 
 .rotation-card-tag {
-  padding: 1px 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
   border: 1px solid rgba(31, 28, 25, 0.35);
   background: rgba(255, 255, 255, 0.28);
   color: #2a2622;
@@ -11752,16 +11760,90 @@ body.guide-rail-resizing * {
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-/* The title and the share button share one line; the tags stay under both. */
-.rot-hero-head {
+/* Title plaque: matte archetype-coloured banner with left grid & right ornament. */
+.rot-hero-plaque {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  justify-content: flex-start;
+  min-height: 54px;
+  padding: 10px 96px 10px 24px;
+  background: var(--rot-plaque-bg, #5D421C);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
-.rot-hero-head .rot-hero-name {
+.rot-hero-plaque-grid {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 118px;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.3) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 1px, transparent 1px);
+  background-size: 11px 11px;
+  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.6) 44%, transparent 94%);
+  mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.6) 44%, transparent 94%);
+}
+
+.rot-hero-plaque .rot-hero-name {
+  position: relative;
+  z-index: 1;
   min-width: 0;
+  text-align: left;
+  line-height: 1.15;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+.rot-hero-plaque-right {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  bottom: 6px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rot-hero-plaque .rot-share-btn {
+  background: rgba(0, 0, 0, 0.28);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.rot-hero-plaque .rot-share-btn:hover {
+  background: rgba(0, 0, 0, 0.45);
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.rot-hero-plaque-ornament {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  align-self: stretch;
+  color: rgba(0, 0, 0, 0.44);
+  pointer-events: none;
+}
+
+.rot-plaque-tris {
+  display: block;
+}
+
+.rot-plaque-dots {
+  display: grid;
+  grid-template-columns: repeat(3, 3px);
+  gap: 3px;
+}
+
+.rot-plaque-dots i {
+  display: block;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
 }
 
 .rot-hero-name {
@@ -11782,10 +11864,11 @@ body.guide-rail-resizing * {
 
 .rot-hero-tag {
   padding: 3px 10px;
+  border-radius: 999px;
   /* The old chip shape, with the fill dropped so the words stand alone. */
-  border: 1px solid #ED7D31;
+  border: 1px solid var(--rot-tag-color, #ED7D31);
   background: none;
-  color: #ED7D31;
+  color: var(--rot-tag-color, #ED7D31);
   font-family: 'gg sans', 'Noto Sans', 'Segoe UI', Arial, Helvetica, sans-serif;
   font-size: 0.58rem;
   letter-spacing: 0.08em;
@@ -11807,15 +11890,15 @@ body.guide-rail-resizing * {
 .rot-block > .build-notes {
   margin: 0;
   padding: 12px 16px;
-  background: rgba(0, 0, 0, 0.22);
+  background: #161616;
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 2px;
 }
 
-/* The plan's own headers (Team, Notes, Rounds) match the other modals' flat spine. */
-#rotations-card .rot-block > .archetype-section-header {
-  border-left-color: #D05126;
-  background: rgba(0, 0, 0, 0.4);
+/* The plan's own headers (Team, Notes, Rounds) match the rotation's title colour. */
+#rotations-board .rot-block > .archetype-section-header {
+  border-left-color: var(--rot-tag-color, #D05126);
+  background: #161616;
 }
 
 /* The tuning ability closes the team row. It carries the same surface and
@@ -11830,7 +11913,7 @@ body.guide-rail-resizing * {
   padding: 7px 14px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 2px;
-  background: rgba(0, 0, 0, 0.24);
+  background: #161616;
 }
 
 /* Sized like the member portraits, so the icon carries the tile. */
@@ -11855,13 +11938,13 @@ body.guide-rail-resizing * {
   padding: 7px 14px 7px 7px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 2px;
-  background: rgba(0, 0, 0, 0.24);
+  background: #161616;
   transition: border-color 0.15s ease, background 0.15s ease;
 }
 
 .rot-member:hover {
   border-color: rgba(237, 125, 49, 0.45);
-  background: rgba(0, 0, 0, 0.34);
+  background: #1C1C1C;
 }
 
 .rot-member-avatar {
@@ -12044,7 +12127,7 @@ body.guide-rail-resizing * {
   min-width: 100%;
   box-sizing: border-box;
   padding: calc(12px * var(--rot-scale, 1)) calc(16px * var(--rot-scale, 1));
-  background: rgba(0, 0, 0, 0.22);
+  background: #161616;
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 2px;
 }
@@ -12602,17 +12685,9 @@ body.guide-rail-resizing * {
 }
 
 @media (max-width: 900px) {
-  .rotations-modal-card {
-    height: min(92vh, 900px);
-    max-height: 92dvh;
-  }
-
-  #rotations-modal .archetype-modal-header { gap: 8px; padding: 12px 16px 10px; }
-  #rotations-modal .archetype-modal-title { font-size: 21px; }
-
   .rotations-header-tools { gap: 8px; min-width: 0; }
   .rotations-header-tools .search-input {
-    width: 150px;
+    width: 170px;
     min-width: 0;
     height: 30px;
     font-size: 0.64rem;
@@ -12627,20 +12702,17 @@ body.guide-rail-resizing * {
 }
 
 @media (max-width: 768px) {
-  .rotations-modal-card {
-    height: min(94vh, 900px);
-    max-height: 94dvh;
+  .rotations-board {
+    height: clamp(460px, calc(100dvh - 195px), 820px);
+    min-height: 420px;
   }
 
-  /* Row 1: Back + title. Row 2: the full-width search field. */
-  #rotations-modal .archetype-modal-header,
   #rotation-presets-modal .archetype-modal-header {
     flex-wrap: wrap;
     gap: 8px;
     padding: 12px 44px 10px 12px;
   }
 
-  #rotations-modal .archetype-modal-title,
   #rotation-presets-modal .archetype-modal-title {
     flex: 1 1 auto;
     min-width: 0;
@@ -12648,14 +12720,17 @@ body.guide-rail-resizing * {
     line-height: 1.2;
   }
 
-  .rotations-back { order: -1; padding-right: 6px; }
+  .rotations-back { padding-right: 6px; }
 
-  .rotations-header-tools { flex: 1 1 100%; margin-left: 0; gap: 8px; flex-wrap: wrap; }
+  .rotations-toolbar {
+    flex-wrap: wrap;
+  }
+  .rotations-header-tools { flex: 1 1 auto; margin-left: auto; gap: 8px; flex-wrap: wrap; }
   .rotations-header-tools .search-input {
     flex: 1 1 auto;
     width: auto;
-    min-width: 0;
-    height: 34px;
+    min-width: 120px;
+    height: 32px;
     font-size: 0.72rem;
   }
   .rotations-header-tools .modal-close {
@@ -12686,8 +12761,8 @@ body.guide-rail-resizing * {
   .rotations-body.is-list-hidden .rotations-browse { display: flex; }
 
   /* Detail view: the picked plan takes the whole body. */
-  #rotations-card.is-detail .rotations-browse { display: none; }
-  #rotations-card.is-detail .rotations-detail { display: flex; flex: 1 1 auto; }
+  #rotations-board.is-detail .rotations-browse { display: none; }
+  #rotations-board.is-detail .rotations-detail { display: flex; flex: 1 1 auto; }
 
   .rotations-body .guide-rail-resizer { display: none; }
   .rotations-rail-toggle { display: none; }
@@ -12712,6 +12787,8 @@ body.guide-rail-resizing * {
 
   .rotations-detail { padding: 14px 12px 20px; gap: 16px; }
   .rot-hero { gap: 8px; padding-bottom: 12px; }
+  .rot-hero-plaque { min-height: 44px; padding: 8px 66px 8px 16px; justify-content: flex-start; }
+  .rot-hero-plaque .rot-hero-name { text-align: left; }
   .rot-hero-name { font-size: 19px; }
   .rot-hero-tag { font-size: 0.52rem; padding: 2px 8px; }
 
@@ -13824,7 +13901,8 @@ body.sim-mode {
 /* Appearance / Manage / Export PNG are icon-only: the label would push the
    sub-toolbar onto a second row long before the chips needed it, and the
    tooltip (`title`) plus `aria-label` still say what each one does. */
-#mainboard-toolbar .mainboard-icon-btn {
+#mainboard-toolbar .mainboard-icon-btn,
+#team-toolbar .mainboard-icon-btn {
   width: 32px;
   min-width: 32px;
   height: 32px;
@@ -13902,23 +13980,27 @@ body.sim-mode {
   color: #FFFFFF;
 }
 
-#mainboard-toolbar #btn-export-image {
+#mainboard-toolbar #btn-export-image,
+#team-toolbar #btn-team-export {
   border: 1px solid #D05126;
   color: #ECE5D9;
   background: transparent;
 }
 
-#mainboard-toolbar #btn-export-image .mainboard-icon-img {
+#mainboard-toolbar #btn-export-image .mainboard-icon-img,
+#team-toolbar #btn-team-export .mainboard-icon-img {
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-#mainboard-toolbar #btn-export-image:hover {
+#mainboard-toolbar #btn-export-image:hover,
+#team-toolbar #btn-team-export:hover {
   background: rgba(208, 81, 38, 0.15);
   border-color: #D05126;
   color: #FFFFFF;
 }
 
-#mainboard-toolbar #btn-export-image:hover .mainboard-icon-img {
+#mainboard-toolbar #btn-export-image:hover .mainboard-icon-img,
+#team-toolbar #btn-team-export:hover .mainboard-icon-img {
   transform: rotate(360deg);
 }
 
@@ -20994,19 +21076,31 @@ body.modal-open {
 
 .showcase-wrapper.is-entering,
 .home-wrapper.is-entering,
-.timeline-wrapper.is-entering {
+.team-wrapper.is-entering,
+.timeline-wrapper.is-entering,
+.rotations-wrapper.is-entering {
   animation: boardPanelEnter 0.26s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .showcase-wrapper.is-entering,
   .home-wrapper.is-entering,
-  .timeline-wrapper.is-entering {
+  .team-wrapper.is-entering,
+  .timeline-wrapper.is-entering,
+  .rotations-wrapper.is-entering {
     animation: none;
   }
 }
 
 .home-wrapper {
+  max-width: 1440px;
+}
+
+.team-wrapper {
+  max-width: 1440px;
+}
+
+.rotations-wrapper {
   max-width: 1440px;
 }
 
@@ -21019,11 +21113,35 @@ body.modal-open {
 }
 
 .home-toolbar,
-.timeline-toolbar {
+.team-toolbar,
+.timeline-toolbar,
+.rotations-toolbar {
   position: relative;
   z-index: 30;
   gap: 10px;
   padding: 8px 16px;
+}
+
+.team-toolbar-left,
+.rotations-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.team-toolbar,
+.rotations-toolbar {
+  border-radius: 8px 8px 0 0;
+  border-bottom: none;
+}
+
+#btn-team-presets,
+#btn-team-export,
+#btn-team-hide-warning,
+#btn-team-allow-unowned,
+#rotations-presets-btn {
+  border-radius: 4px;
 }
 
 .home-toolbar {
@@ -21057,9 +21175,13 @@ body.modal-open {
 #btn-home.active,
 #btn-suitcase.active,
 #btn-timeline.active,
+#btn-team.active,
+#btn-rotations.active,
 #drawer-nav-home.active,
 #drawer-nav-suitcase.active,
-#drawer-nav-timeline.active {
+#drawer-nav-timeline.active,
+#drawer-nav-team.active,
+#drawer-nav-rotations.active {
   background: rgba(0, 0, 0, 0.03);
   border-color: #E6D9A6;
   color: #E6D9A6;
@@ -21147,6 +21269,38 @@ body.modal-open {
   box-shadow: none;
   font-family: var(--primary-font);
   min-height: calc(100vh - 150px);
+}
+
+.team-board {
+  position: relative;
+  background: transparent;
+  padding: 0;
+  margin-top: 0;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+  font-family: var(--primary-font);
+  display: flex;
+  flex-direction: column;
+  height: clamp(500px, calc(100vh - 175px), 860px);
+  min-height: 420px;
+  overflow: hidden;
+}
+
+.rotations-board {
+  position: relative;
+  background: #0F0F0F;
+  padding: 0;
+  margin-top: 0;
+  border-radius: 0 0 10px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  font-family: var(--primary-font);
+  display: flex;
+  flex-direction: column;
+  height: clamp(500px, calc(100vh - 175px), 860px);
+  min-height: 440px;
+  overflow: hidden;
 }
 
 .timeline-board {
@@ -22516,9 +22670,17 @@ body.modal-open {
 
 @media (max-width: 768px) {
   .home-toolbar,
+  .team-toolbar,
   .timeline-toolbar {
     padding: 8px 12px;
     gap: 8px;
+  }
+  .team-board {
+    height: clamp(460px, calc(100dvh - 150px), 820px);
+  }
+  .team-toolbar .team-header-actions {
+    width: 100%;
+    justify-content: flex-start;
   }
   .timeline-search-wrap {
     max-width: none;

@@ -4080,12 +4080,77 @@ function renderRotationDetail() {
     );
   }
 
+  const ROTATION_PLAQUE_DEFAULTS = {
+    Dynamo: "#5D421C",
+    Poison: "#1C523D",
+    Ritual: "#235340",
+    Bloodtithe: "#532C5E",
+    Burn: "#6B341E",
+    "Lingering Glow": "#63481B",
+    Inspiration: "#1E4D5C",
+    "HP Sacrifice": "#5E2432",
+    "Rank Up": "#57481D",
+    "Extra Action": "#612F27",
+    Shift: "#25455E",
+    Conduit: "#583D22",
+    Pursuit: "#5E3820",
+    "Focused Flashback": "#2C3E5E",
+    Raid: "#564733",
+  };
+  const primaryArch = archetypes.find((t) => !EXCLUSIVE_ARCHETYPES.includes(t)) || archetypes[0] || "";
+  const defaultPlaque = ROTATION_PLAQUE_DEFAULTS[primaryArch] || "#5D421C";
+  const customPlaque = /^#[0-9a-f]{6}$/i.test(String(rotation.plaqueColor || "").trim())
+    ? String(rotation.plaqueColor).trim().toUpperCase()
+    : "";
+  const effectivePlaque = customPlaque || defaultPlaque;
+
+  const plaqueRow = el("div", { class: "plaque-color-row" });
+  const uniqueSwatches = [...new Set(Object.values(ROTATION_PLAQUE_DEFAULTS))];
+  for (const hex of uniqueSwatches) {
+    plaqueRow.appendChild(
+      el("button", {
+        type: "button",
+        class: `plaque-swatch${effectivePlaque.toUpperCase() === hex.toUpperCase() ? " on" : ""}`,
+        style: `background:${hex}`,
+        title: hex,
+        onclick: () => {
+          model.setGuideRotationField(id, "plaqueColor", hex);
+          afterEdit({ list: false });
+        },
+      })
+    );
+  }
+  const colorPicker = el("input", {
+    type: "color",
+    class: "plaque-color-input",
+    value: effectivePlaque,
+    title: "Custom title plaque colour",
+  });
+  colorPicker.addEventListener("change", () => {
+    model.setGuideRotationField(id, "plaqueColor", colorPicker.value);
+    afterEdit({ list: false });
+  });
+  plaqueRow.appendChild(colorPicker);
+  plaqueRow.appendChild(
+    el("button", {
+      type: "button",
+      class: `btn btn-sm${customPlaque ? "" : " is-muted"}`,
+      text: customPlaque ? "Reset to archetype" : "Auto (archetype)",
+      disabled: !customPlaque,
+      onclick: () => {
+        model.setGuideRotationField(id, "plaqueColor", "");
+        afterEdit({ list: false });
+      },
+    })
+  );
+
   host.appendChild(
     el("div", { class: "card" }, [
       el("h2", { text: "Rotation" }),
       el("div", { class: "field" }, [el("label", { class: "field-label", text: "Name" }), nameInput]),
       el("div", { class: "field" }, [el("label", { class: "field-label", text: "Tuning" }), tuningRow]),
       el("div", { class: "field" }, [el("label", { class: "field-label", text: "Archetype tags" }), archetypeRow]),
+      el("div", { class: "field" }, [el("label", { class: "field-label", text: "Title colour" }), plaqueRow]),
       notesField,
     ])
   );

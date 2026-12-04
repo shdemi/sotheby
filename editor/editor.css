@@ -2173,3 +2173,46 @@ input.guide-round-note-input:focus { outline: none; border-left-color: #F0D060; 
   width: 100%;
   box-sizing: border-box;
 }
+
+.plaque-color-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.plaque-swatch {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.plaque-swatch:hover {
+  transform: scale(1.1);
+  border-color: #fff;
+}
+
+.plaque-swatch.on {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+  border-color: #fff;
+}
+
+.plaque-color-input {
+  width: 30px;
+  height: 24px;
+  padding: 1px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+
+.plaque-color-row .btn.is-muted {
+  opacity: 0.5;
+  cursor: default;
+}
