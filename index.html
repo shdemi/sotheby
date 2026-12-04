@@ -269,6 +269,16 @@
     </div>
   </section>
 
+  <!-- Statistics Board & Dedicated Sub-toolbar -->
+  <section class="showcase-wrapper home-wrapper stats-wrapper" id="stats-wrapper" style="display: none;">
+    <div class="mainboard-toolbar home-toolbar stats-toolbar" id="stats-toolbar">
+      <h2 class="credits-board-title" data-i18n="modal.statistics">Statistics</h2>
+    </div>
+    <div id="stats-board" class="home-board stats-board">
+      <div id="stats-content" class="home-content stats-content"></div>
+    </div>
+  </section>
+
   <!-- Main Showcase Board & Dedicated Sub-toolbar (Evenly Aligned) -->
   <main class="showcase-wrapper" id="showcase-wrapper" style="display: none;">
     <!-- Mainboard Sub-toolbar (Dedicated to Mainboard Suitcase) -->
@@ -591,12 +601,12 @@
                 <img src="images/random_icon/cross.png" alt="Close" class="modal-close-img" />
               </button>
             </div>
-            <div class="modal-body archetype-modal-body calc-picker-body">
-              <div class="roster-toolbar calc-picker-toolbar">
-                <div class="roster-toolbar-left">
-                  <input type="text" class="search-input" id="calc-picker-search" placeholder="Search banners" data-i18n-placeholder="planner.calcSearchBanner" aria-label="Search banners" data-i18n-aria-label="planner.calcSearchBanner" />
-                </div>
+            <div class="roster-toolbar calc-picker-toolbar">
+              <div class="roster-toolbar-left">
+                <input type="text" class="search-input" id="calc-picker-search" placeholder="Search banners" data-i18n-placeholder="planner.calcSearchBanner" aria-label="Search banners" data-i18n-aria-label="planner.calcSearchBanner" />
               </div>
+            </div>
+            <div class="modal-body archetype-modal-body calc-picker-body">
               <div class="calc-picker-list" id="calc-picker-list"></div>
             </div>
           </div>
@@ -1083,29 +1093,7 @@
     </div>
   </div>
 
-  <!-- Footer Info / Credits -->
-  <footer class="app-footer no-export">
-    <button type="button" class="footer-credits-btn" id="btn-credits" aria-label="Credits">
-      <img src="images/random_icon/Credits.png" alt="Credits" />
-    </button>
-    <p data-i18n-html="footer.contact">Contact <a href="mailto:shyniettedubois@gmail.com">shyniettedubois@gmail.com</a> if you would like any of your content removed.</p>
-    <p data-i18n="footer.disclaimer">Sotheby's Mansion is not affiliated with BluePoch. All images and data belong to their respective owners.</p>
-    <p data-i18n-html="footer.iconArtist">Icon Artist: <strong>ena.</strong></p>
-    <p data-i18n-html="footer.credits">Developed by <strong>sh</strong>, assisted by <strong>91</strong>.</p>
-  </footer>
-
-  <!-- Credits Modal -->
-  <div id="credits-modal" class="modal-backdrop" style="display: none;">
-    <div class="modal-card archetype-modal-card credits-modal-card">
-      <div class="archetype-modal-header">
-        <h2 class="archetype-modal-title"><span data-i18n="credits.title">Credits</span></h2>
-        <button class="modal-close" id="credits-btn-close"><img src="images/random_icon/cross.png" alt="Close" class="modal-close-img" /></button>
-      </div>
-      <div class="archetype-modal-body credits-modal-body">
-        <ul class="credits-list" id="credits-list"></ul>
-      </div>
-    </div>
-  </div>
+  <!-- Footer removed: moved into Home Contact Information widget -->
 
   <!-- Edit Character Modal (Pop-up when clicking a character) -->
   <div id="edit-modal" class="modal-backdrop" style="display: none;">
@@ -2445,19 +2433,6 @@
         </div>
       </div>
       <div class="modal-body archetype-modal-body team-presets-body" id="team-recommend-body">
-        <!-- Populated dynamically -->
-      </div>
-    </div>
-  </div>
-
-  <!-- Statistic Modal -->
-  <div id="stats-modal" class="modal-backdrop" style="display: none;">
-    <div class="modal-card archetype-modal-card" style="max-width: 520px;">
-      <div class="archetype-modal-header">
-        <h2 class="archetype-modal-title"><span data-i18n="modal.statistics">Statistics</span></h2>
-        <button class="modal-close" id="stats-btn-close"><img src="images/random_icon/cross.png" alt="Close" class="modal-close-img" /></button>
-      </div>
-      <div class="modal-body archetype-modal-body" id="stats-modal-body">
         <!-- Populated dynamically -->
       </div>
     </div>

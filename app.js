@@ -189,6 +189,7 @@ async function setLanguage(lang) {
   if (typeof activeBoard !== "undefined" && activeBoard === "tierlist") renderTierlistView();
 
   if (typeof activeBoard !== "undefined" && activeBoard === "home") renderHomeBoard();
+  if (typeof activeBoard !== "undefined" && activeBoard === "stats") renderStatsModal();
   if (typeof timelineOpen !== "undefined" && timelineOpen) renderTimeline();
 
   // Slide the highlight to the language that was just picked.
@@ -6543,7 +6544,6 @@ function statsChessHtml() {
 /** Tooltip for the Statistics chess pieces — reuses the pattern-tooltip surface. */
 function setupStatsChessTooltip() {
   const tip = document.getElementById("pattern-tooltip");
-  const row = document.querySelector("#stats-modal-body .stats-chess-row");
   if (!tip) return;
 
   let hovered = null;
@@ -6571,9 +6571,8 @@ function setupStatsChessTooltip() {
     tip.setAttribute("aria-hidden", "true");
   };
 
-  // Delegated so it keeps working after the modal body is re-rendered
   document.addEventListener("mouseover", (e) => {
-    const el = e.target.closest && e.target.closest("#stats-modal-body .stats-chess-piece");
+    const el = e.target.closest && e.target.closest("#stats-content .stats-chess-piece");
     if (el && el !== hovered) {
       hovered = el;
       show(el, e.clientX, e.clientY);
@@ -6583,14 +6582,175 @@ function setupStatsChessTooltip() {
     if (hovered) show(hovered, e.clientX, e.clientY);
   });
   document.addEventListener("mouseout", (e) => {
-    if (e.target.closest && e.target.closest("#stats-modal-body .stats-chess-piece")) hide();
+    if (e.target.closest && e.target.closest("#stats-content .stats-chess-piece")) hide();
   });
   document.addEventListener("scroll", hide, true);
 }
 
+const STATS_LAYOUT_STORAGE_KEY = "r1999_stats_layout_v1";
+let statsWidgetLayout = loadStatsLayout();
+let statsResizeBound = false;
+
+function loadStatsLayout() {
+  try {
+    const raw = localStorage.getItem(STATS_LAYOUT_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object") return null;
+    const out = {};
+    for (const [key, item] of Object.entries(parsed)) {
+      if (!item || typeof item !== "object") continue;
+      if (Number.isFinite(item.x) && Number.isFinite(item.y)) {
+        out[key] = {
+          x: Math.max(0, Math.round(item.x)),
+          y: Math.max(0, Math.round(item.y)),
+          z: Number.isFinite(item.z) ? Math.max(1, Math.round(item.z)) : 1,
+        };
+      }
+    }
+    return Object.keys(out).length ? out : null;
+  } catch {}
+  return null;
+}
+
+function saveStatsLayout() {
+  try {
+    if (statsWidgetLayout) {
+      localStorage.setItem(STATS_LAYOUT_STORAGE_KEY, JSON.stringify(statsWidgetLayout));
+    }
+  } catch {}
+}
+
+function getStatsDefaultLayout(canvas) {
+  const layout = {};
+  if (!canvas) return layout;
+  const gap = 16;
+  const cardW = 340;
+  const canvasW = canvas.clientWidth || Math.max(340, window.innerWidth - 84);
+  const cols = Math.max(1, Math.min(4, Math.floor((canvasW + gap) / (cardW + gap))));
+  const colHeights = new Array(cols).fill(0);
+  Array.from(canvas.querySelectorAll(".stats-widget[data-widget]")).forEach((el, idx) => {
+    let bestCol = 0;
+    for (let c = 1; c < cols; c++) {
+      if (colHeights[c] < colHeights[bestCol]) bestCol = c;
+    }
+    const x = bestCol * (cardW + gap);
+    const y = colHeights[bestCol];
+    layout[el.dataset.widget] = { x, y, z: idx + 1 };
+    colHeights[bestCol] += (el.offsetHeight || 120) + gap;
+  });
+  return layout;
+}
+
+function applyStatsCanvasLayout(canvas) {
+  if (!canvas) return;
+  if (window.innerWidth <= 768) {
+    canvas.style.minHeight = "";
+    return;
+  }
+  const canvasW = canvas.clientWidth || 1000;
+  let maxBottom = 520;
+  canvas.querySelectorAll(".stats-widget[data-widget]").forEach((el) => {
+    const key = el.dataset.widget;
+    const pos = statsWidgetLayout && statsWidgetLayout[key];
+    if (!pos) return;
+    const maxX = Math.max(0, canvasW - el.offsetWidth);
+    const x = Math.min(Math.max(0, pos.x), maxX);
+    const y = Math.max(0, pos.y);
+    el.style.left = `${x}px`;
+    el.style.top = `${y}px`;
+    el.style.zIndex = String(pos.z || 1);
+    maxBottom = Math.max(maxBottom, y + el.offsetHeight + 24);
+  });
+  canvas.style.minHeight = `${maxBottom}px`;
+}
+
+function setupStatsCanvasDrag(canvas) {
+  if (!canvas) return;
+  canvas.querySelectorAll(".stats-widget[data-widget]").forEach((widget) => {
+    const handle = widget.querySelector(".home-widget-handle");
+    if (!handle) return;
+    handle.addEventListener("pointerdown", (e) => {
+      if (window.innerWidth <= 768) return;
+      if (e.button !== 0) return;
+      if (e.target.closest("button, a, input")) return;
+
+      const key = widget.dataset.widget;
+      if (!key || !statsWidgetLayout || !statsWidgetLayout[key]) return;
+
+      e.preventDefault();
+      let maxZ = 1;
+      for (const k of Object.keys(statsWidgetLayout)) {
+        if ((statsWidgetLayout[k].z || 1) > maxZ) maxZ = statsWidgetLayout[k].z;
+      }
+      statsWidgetLayout[key].z = maxZ + 1;
+      widget.style.zIndex = String(statsWidgetLayout[key].z);
+      widget.classList.add("is-dragging");
+
+      const startX = e.clientX;
+      const startY = e.clientY;
+      const origX = parseFloat(widget.style.left) || 0;
+      const origY = parseFloat(widget.style.top) || 0;
+      const canvasW = canvas.clientWidth || 1000;
+      const maxX = Math.max(0, canvasW - widget.offsetWidth);
+
+      try {
+        handle.setPointerCapture(e.pointerId);
+      } catch {}
+
+      widget.style.transform = "scale(1.015)";
+      let curX = origX;
+      let curY = origY;
+
+      const onMove = (ev) => {
+        const rawX = origX + (ev.clientX - startX);
+        const rawY = origY + (ev.clientY - startY);
+        curX = Math.min(Math.max(0, rawX), maxX);
+        curY = Math.min(Math.max(0, rawY), 2200);
+        const dx = curX - origX;
+        const dy = curY - origY;
+        widget.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(1.015)`;
+        const neededH = Math.max(520, curY + widget.offsetHeight + 24);
+        if (neededH > (parseFloat(canvas.style.minHeight) || 0)) {
+          canvas.style.minHeight = `${neededH}px`;
+        }
+      };
+
+      const onUp = () => {
+        const snappedX = Math.min(Math.max(0, Math.round(curX / 8) * 8), maxX);
+        const snappedY = Math.min(Math.max(0, Math.round(curY / 8) * 8), 2200);
+        statsWidgetLayout[key].x = snappedX;
+        statsWidgetLayout[key].y = snappedY;
+        widget.style.transform = "";
+        widget.style.left = `${snappedX}px`;
+        widget.style.top = `${snappedY}px`;
+        widget.classList.remove("is-dragging");
+        handle.removeEventListener("pointermove", onMove);
+        handle.removeEventListener("pointerup", onUp);
+        handle.removeEventListener("pointercancel", onUp);
+        applyStatsCanvasLayout(canvas);
+        saveStatsLayout();
+      };
+
+      handle.addEventListener("pointermove", onMove);
+      handle.addEventListener("pointerup", onUp);
+      handle.addEventListener("pointercancel", onUp);
+    });
+  });
+
+  if (!statsResizeBound) {
+    statsResizeBound = true;
+    window.addEventListener("resize", () => {
+      if (activeBoard !== "stats") return;
+      const c = document.getElementById("stats-canvas");
+      if (c) applyStatsCanvasLayout(c);
+    });
+  }
+}
+
 function renderStatsModal() {
-  const body = document.getElementById("stats-modal-body");
-  if (!body) return;
+  const host = document.getElementById("stats-content");
+  if (!host) return;
   const m = buildStatsModel();
   const app = displayOptions.appearance || DEFAULT_THEME_APPEARANCE;
   const rarityColors = {
@@ -6601,66 +6761,114 @@ function renderStatsModal() {
     2: app.portraitColorR2 || "#496441",
   };
 
-  body.innerHTML = `
-    <div class="stat-section">
-      <div class="stat-el">${t("stats.characters")}</div>
-      ${statsBarHtml(t("stats.ownedAmount"), m.characters.hit, m.characters.total)}
-      ${statsChessHtml()}
-      <div class="stat-note">${t("stats.includesCollab")}</div>
-    </div>
-    <div class="stat-sep"></div>
-    <div class="stat-section">
-      ${statsValueRowHtml(t("stats.maxLevel"), m.maxLevelChars)}
-    </div>
-    <div class="stat-sep"></div>
-    <div class="stat-section">
-      ${statsRarityBlockHtml(t("stats.euphorias"), m.euphoriaByRarity, rarityColors, { rarities: [6, 5] })}
-    </div>
-    <div class="stat-sep"></div>
-    <div class="stat-section">
-      ${statsRarityBlockHtml(t("stats.totalR10"), m.r10ByRarity, rarityColors)}
-    </div>
-    <div class="stat-sep"></div>
-    <div class="stat-section">
-      ${statsValueRowHtml(t("stats.overInvestment"), m.overInvested)}
-    </div>
-    <div class="stat-sep"></div>
-    <div class="stat-section">
-      ${statsRarityBlockHtml(t("stats.patternUnlocked"), m.patternByRarity, rarityColors)}
-    </div>
-    <div class="stat-sep"></div>
-    <div class="stat-section">
-      <div class="stat-el">${t("stats.psychubes")}</div>
-      ${statsBarHtml(t("stats.ownedPsychube"), m.chubeOwned.hit, m.chubeOwned.total)}
-      ${statsSpecialChubesHtml()}
-      ${statsRarityBlockHtml(t("stats.chubeCount"), {
-        6: { hit: m.chubeOwnedByRarity[6], total: m.chubeTotalByRarity[6] },
-        5: { hit: m.chubeOwnedByRarity[5], total: m.chubeTotalByRarity[5] },
-      }, rarityColors, { rarities: [6, 5] })}
-    </div>
-    <div class="stat-sep"></div>
-    <div class="stat-section">
-      ${statsRarityBlockHtml(t("stats.chubeLv60"), m.chubeLv60, rarityColors, { rarities: [6, 5] })}
-    </div>
-    <div class="stat-sep"></div>
-    <div class="stat-section">
-      ${statsRarityBlockHtml(t("stats.chubeAmp"), m.chubeAmpMax, rarityColors, { rarities: [6, 5] })}
-    </div>
-  `;
+  const widgets = [
+    {
+      key: "chars",
+      title: t("stats.characters"),
+      body: `
+        ${statsBarHtml(t("stats.ownedAmount"), m.characters.hit, m.characters.total)}
+        ${statsChessHtml()}
+        <div class="stat-note">${t("stats.includesCollab")}</div>`,
+    },
+    {
+      key: "maxLevel",
+      title: t("stats.maxLevel"),
+      body: statsValueRowHtml(t("stats.maxLevel"), m.maxLevelChars),
+    },
+    {
+      key: "euphorias",
+      title: t("stats.euphorias"),
+      body: statsRarityBlockHtml("", m.euphoriaByRarity, rarityColors, { rarities: [6, 5] }),
+    },
+    {
+      key: "r10",
+      title: t("stats.totalR10"),
+      body: statsRarityBlockHtml("", m.r10ByRarity, rarityColors),
+    },
+    {
+      key: "overInvest",
+      title: t("stats.overInvestment"),
+      body: statsValueRowHtml(t("stats.overInvestment"), m.overInvested),
+    },
+    {
+      key: "pattern",
+      title: t("stats.patternUnlocked"),
+      body: statsRarityBlockHtml("", m.patternByRarity, rarityColors),
+    },
+    {
+      key: "psychubes",
+      title: t("stats.psychubes"),
+      body: `
+        ${statsBarHtml(t("stats.ownedPsychube"), m.chubeOwned.hit, m.chubeOwned.total)}
+        ${statsSpecialChubesHtml()}
+        ${statsRarityBlockHtml(t("stats.chubeCount"), {
+          6: { hit: m.chubeOwnedByRarity[6], total: m.chubeTotalByRarity[6] },
+          5: { hit: m.chubeOwnedByRarity[5], total: m.chubeTotalByRarity[5] },
+        }, rarityColors, { rarities: [6, 5] })}`,
+    },
+    {
+      key: "chubeLv60",
+      title: t("stats.chubeLv60"),
+      body: statsRarityBlockHtml("", m.chubeLv60, rarityColors, { rarities: [6, 5] }),
+    },
+    {
+      key: "chubeAmp",
+      title: t("stats.chubeAmp"),
+      body: statsRarityBlockHtml("", m.chubeAmpMax, rarityColors, { rarities: [6, 5] }),
+    },
+  ];
 
-  // Stagger the sections so the modal fills in top-down as it opens.
-  body.querySelectorAll(".stat-section").forEach((section, index) => {
-    section.style.setProperty("--stat-index", String(index));
-  });
+  const cardsHtml = widgets
+    .map((w) => {
+      const pos = statsWidgetLayout && statsWidgetLayout[w.key];
+      const posStyle = pos ? `left: ${pos.x}px; top: ${pos.y}px; z-index: ${pos.z};` : "";
+      return `
+        <section class="home-widget stats-widget" data-widget="${escapeHtml(w.key)}" style="${posStyle}">
+          <div class="home-section-head home-widget-handle stats-widget-head">
+            <div class="home-section-title-wrap">
+              <span class="home-widget-grip" aria-hidden="true">⋮⋮</span>
+              <h3 class="home-section-title">${escapeHtml(w.title)}</h3>
+            </div>
+          </div>
+          <div class="stats-widget-body">${w.body}</div>
+        </section>`;
+    })
+    .join("");
+
+  host.innerHTML = `
+    <div class="home-canvas-bar">
+      <button type="button" class="home-reset-btn" id="stats-reset-layout">${escapeHtml(t("home.resetLayout") || "Reset layout")}</button>
+    </div>
+    <div class="home-canvas stats-canvas" id="stats-canvas">
+      ${cardsHtml}
+    </div>`;
+
+  const canvas = host.querySelector("#stats-canvas");
+  const missingAny = widgets.some((w) => !statsWidgetLayout || !statsWidgetLayout[w.key]);
+  if (missingAny) {
+    statsWidgetLayout = getStatsDefaultLayout(canvas);
+    saveStatsLayout();
+  }
+  applyStatsCanvasLayout(canvas);
+  setupStatsCanvasDrag(canvas);
+
+  const resetBtn = host.querySelector("#stats-reset-layout");
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      statsWidgetLayout = getStatsDefaultLayout(canvas);
+      saveStatsLayout();
+      applyStatsCanvasLayout(canvas);
+    });
+  }
 }
 
 function openStatsModal() {
-  renderStatsModal();
-  document.getElementById("stats-modal").style.display = "flex";
+  switchBoard("stats");
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function closeStatsModal() {
-  document.getElementById("stats-modal").style.display = "none";
+  if (activeBoard === "stats") switchBoard("home");
 }
 
 // Confirm Action Modal Helper
@@ -9016,55 +9224,20 @@ function creditSafeUrl(url) {
 }
 
 function renderCredits() {
-  const host = document.getElementById("credits-list");
-  if (!host) return;
-
-  host.innerHTML = creditEntries.length
-    ? creditEntries
-        .map((entry) => {
-          const href = creditSafeUrl(entry.url);
-          const name = escapeHtml(entry.name || entry.url || "");
-          const title = href
-            ? `<a class="credit-name" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${name}</a>`
-            : `<span class="credit-name">${name}</span>`;
-          return `
-            <li class="credit-entry">
-              <div class="credit-head">
-                <svg class="credit-link-icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M10.6 13.4a1 1 0 0 1 0-1.4l3.5-3.5a3 3 0 0 1 4.2 4.2l-1.8 1.8a1 1 0 0 1-1.4-1.4l1.8-1.8a1 1 0 0 0-1.4-1.4l-3.5 3.5a1 1 0 0 1-1.4 0Z" />
-                  <path d="M13.4 10.6a1 1 0 0 1 0 1.4l-3.5 3.5a3 3 0 0 1-4.2-4.2l1.8-1.8a1 1 0 0 1 1.4 1.4l-1.8 1.8a1 1 0 0 0 1.4 1.4l3.5-3.5a1 1 0 0 1 1.4 0Z" />
-                </svg>
-                ${title}
-              </div>
-              ${entry.description ? `<p class="credit-desc">${escapeHtml(entry.description)}</p>` : ""}
-            </li>`;
-        })
-        .join("")
-    : guideEmptyState("credits.empty");
-}
-
-function openCreditsModal() {
-  renderCredits();
-  const modal = document.getElementById("credits-modal");
-  if (modal) modal.style.display = "flex";
-}
-
-function closeCreditsModal() {
-  const modal = document.getElementById("credits-modal");
-  if (modal) modal.style.display = "none";
+  if (typeof activeBoard !== "undefined" && activeBoard === "home") renderHomeBoard();
 }
 
 function setupCreditsListeners() {
   const trigger = document.getElementById("btn-credits");
-  if (trigger) trigger.addEventListener("click", openCreditsModal);
-
-  const modal = document.getElementById("credits-modal");
-  if (!modal) return;
-  const close = document.getElementById("credits-btn-close");
-  if (close) close.addEventListener("click", closeCreditsModal);
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) closeCreditsModal();
-  });
+  if (trigger) {
+    trigger.addEventListener("click", () => {
+      switchBoard("home");
+      requestAnimationFrame(() => {
+        const card = document.querySelector('#home-canvas .home-credits-panel');
+        if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    });
+  }
 }
 
 /** Skill cards for a character, as `{ skill, icon }`. */
@@ -19003,12 +19176,9 @@ function setupEventListeners() {
     });
   }
 
-  // Statistics modal (opened from the roster stat badge)
-  const statsModal = document.getElementById("stats-modal");
-  if (statsModal && rosterStat) {
+  // Statistics board (opened from the roster stat badge)
+  if (rosterStat) {
     rosterStat.addEventListener("click", openStatsModal);
-    document.getElementById("stats-btn-close").addEventListener("click", closeStatsModal);
-    statsModal.addEventListener("click", (e) => { if (e.target === statsModal) closeStatsModal(); });
     setupStatsChessTooltip();
   }
 
@@ -21529,8 +21699,7 @@ function setupEventListeners() {
       saveCnScopesState();
       if (scope === "suitcase") {
         renderShowcase();
-        const statsM = document.getElementById("stats-modal");
-        if (statsM && statsM.style.display === "flex") renderStatsModal();
+        if (typeof activeBoard !== "undefined" && activeBoard === "stats") renderStatsModal();
         const rosterM = document.getElementById("roster-modal");
         if (rosterM && rosterM.style.display === "flex") renderRosterModal();
       } else if (scope === "teams") {
@@ -23096,8 +23265,8 @@ function timelineRelativeDayLabel(today, date) {
   const diff = timelineDayGap(today, date);
   if (diff === null || Number.isNaN(diff)) return "";
   if (diff === 0) return t("timeline.today") || "Today";
-  if (diff > 0) return `${diff}d later`;
-  return `${Math.abs(diff)}d before`;
+  if (diff > 0) return (t("timeline.daysLater") || "{n}d later").replace("{n}", String(diff));
+  return (t("timeline.daysBefore") || "{n}d before").replace("{n}", String(Math.abs(diff)));
 }
 
 function timelineCountLabel(n) {
@@ -23427,7 +23596,10 @@ function renderTimeline() {
     const chunks = [];
     for (let i = 0; i < dateGroups.length; i++) {
       const grp = dateGroups[i];
-      if (!insertedToday && grp.date >= today) {
+      const isTodayCol = grp.date === today;
+      if (isTodayCol) {
+        insertedToday = true;
+      } else if (!insertedToday && grp.date > today) {
         insertedToday = true;
         chunks.push(`
           <div class="timeline-today-marker" id="timeline-today-marker">
@@ -23447,7 +23619,7 @@ function renderTimeline() {
       const hasLive = grp.banners.some((b) => calcStatus(b) === "current" && Boolean(b.end));
 
       chunks.push(`
-        <div class="timeline-col${hasLive ? " is-live-col" : ""}" data-date="${escapeHtml(grp.date)}">
+        <div class="timeline-col${hasLive ? " is-live-col" : ""}${isTodayCol ? " is-today-col" : ""}"${isTodayCol ? ' id="timeline-today-marker"' : ""} data-date="${escapeHtml(grp.date)}">
           <div class="timeline-col-head">
             <div class="timeline-col-date">${escapeHtml(timelineFormatColDate(grp.date))}</div>
             <div class="timeline-col-sub">
@@ -23500,7 +23672,10 @@ function renderTimeline() {
     const monthHtml = months.map((m) => {
       const rowsHtml = m.groups.map((grp) => {
         let todayDivider = "";
-        if (!insertedToday && grp.date >= today) {
+        const isTodayCol = grp.date === today;
+        if (isTodayCol) {
+          insertedToday = true;
+        } else if (!insertedToday && grp.date > today) {
           insertedToday = true;
           todayDivider = `
             <div class="timeline-v-today-row" id="timeline-today-marker">
@@ -23529,7 +23704,7 @@ function renderTimeline() {
         const patch = grp.banners.find((b) => b.version)?.version;
         const hasLive = grp.banners.some((b) => calcStatus(b) === "current" && Boolean(b.end));
         return `${todayDivider}
-          <div class="timeline-v-row${hasLive ? " is-live-col" : ""}">
+          <div class="timeline-v-row${hasLive ? " is-live-col" : ""}${isTodayCol ? " is-today-col" : ""}"${isTodayCol ? ' id="timeline-today-marker"' : ""}>
             <div class="timeline-v-rail">
               <div class="timeline-v-day">${escapeHtml(String(dayNum))}${weekday ? ` <span class="timeline-v-weekday">${escapeHtml(weekday)}</span>` : ""}</div>
               <div class="timeline-v-sub">${escapeHtml(sub)}</div>
@@ -23760,6 +23935,7 @@ function playBoardEnterAnimation(el) {
 
 const BOARD_CONFIG = {
   home: { wrapperId: "home-wrapper", btnId: "btn-home", drawerId: "drawer-nav-home" },
+  stats: { wrapperId: "stats-wrapper", btnId: "roster-stat", drawerId: "" },
   suitcase: { wrapperId: "showcase-wrapper", btnId: "btn-suitcase", drawerId: "drawer-nav-suitcase" },
   team: { wrapperId: "team-wrapper", btnId: "btn-team", drawerId: "drawer-nav-team" },
   timeline: { wrapperId: "timeline-wrapper", btnId: "btn-timeline", drawerId: "drawer-nav-timeline" },
@@ -23785,12 +23961,14 @@ function renderHomeRewardPillHtml(reward) {
 
 let homeBannerSlideIndex = 0;
 let homeBannerSlideDir = 0;
-const HOME_LAYOUT_STORAGE_KEY = "r1999_home_layout_v1";
+const HOME_LAYOUT_STORAGE_KEY = "r1999_home_layout_v2";
 const HOME_DEFAULT_LAYOUT = {
   banners: { x: 0, y: 0, z: 1 },
   about: { x: 0, y: 204, z: 2 },
   codes: { x: 280, y: 0, z: 3 },
   events: { x: 900, y: 0, z: 4 },
+  credits: { x: 280, y: 346, z: 5 },
+  contact: { x: 0, y: 425, z: 6 },
 };
 
 function getHomeDefaultLayout(canvasW) {
@@ -23801,21 +23979,27 @@ function getHomeDefaultLayout(canvasW) {
       about: { x: 0, y: 204, z: 2 },
       codes: { x: 280, y: 0, z: 3 },
       events: { x: 900, y: 0, z: 4 },
+      credits: { x: 280, y: 346, z: 5 },
+      contact: { x: 0, y: 425, z: 6 },
     };
   }
   if (w >= 920) {
     return {
       banners: { x: 0, y: 0, z: 1 },
       about: { x: 0, y: 204, z: 2 },
-      codes: { x: 320, y: 0, z: 3 },
-      events: { x: 320, y: 336, z: 4 },
+      codes: { x: 280, y: 0, z: 3 },
+      events: { x: 280, y: 346, z: 4 },
+      credits: { x: 280, y: 820, z: 5 },
+      contact: { x: 0, y: 425, z: 6 },
     };
   }
   return {
     banners: { x: 0, y: 0, z: 1 },
     about: { x: 280, y: 0, z: 2 },
     events: { x: 0, y: 224, z: 3 },
-    codes: { x: 0, y: 616, z: 4 },
+    codes: { x: 0, y: 696, z: 4 },
+    credits: { x: 0, y: 1040, z: 5 },
+    contact: { x: 280, y: 224, z: 6 },
   };
 }
 
@@ -23825,6 +24009,8 @@ function loadHomeLayout() {
     about: { ...HOME_DEFAULT_LAYOUT.about },
     events: { ...HOME_DEFAULT_LAYOUT.events },
     codes: { ...HOME_DEFAULT_LAYOUT.codes },
+    credits: { ...HOME_DEFAULT_LAYOUT.credits },
+    contact: { ...HOME_DEFAULT_LAYOUT.contact },
   };
   try {
     const raw = localStorage.getItem(HOME_LAYOUT_STORAGE_KEY);
@@ -24104,6 +24290,29 @@ function renderHomeBoard() {
     return `left: ${p.x}px; top: ${p.y}px; z-index: ${p.z};`;
   };
 
+  const homeCreditsHtml = creditEntries.length
+    ? `<ul class="home-credits-list">${creditEntries
+        .map((entry) => {
+          const href = creditSafeUrl(entry.url);
+          const name = escapeHtml(entry.name || entry.url || "");
+          const title = href
+            ? `<a class="credit-name" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${name}</a>`
+            : `<span class="credit-name">${name}</span>`;
+          return `
+            <li class="home-credit-item">
+              <div class="credit-head">
+                <svg class="credit-link-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M10.6 13.4a1 1 0 0 1 0-1.4l3.5-3.5a3 3 0 0 1 4.2 4.2l-1.8 1.8a1 1 0 0 1-1.4-1.4l1.8-1.8a1 1 0 0 0-1.4-1.4l-3.5 3.5a1 1 0 0 1-1.4 0Z" />
+                  <path d="M13.4 10.6a1 1 0 0 1 0 1.4l-3.5 3.5a3 3 0 0 1-4.2-4.2l1.8-1.8a1 1 0 0 1 1.4 1.4l-1.8 1.8a1 1 0 0 0 1.4 1.4l3.5-3.5a1 1 0 0 1 1.4 0Z" />
+                </svg>
+                ${title}
+              </div>
+              ${entry.description ? `<p class="credit-desc">${escapeHtml(entry.description)}</p>` : ""}
+            </li>`;
+        })
+        .join("")}</ul>`
+    : `<div class="guide-empty"><span>${escapeHtml(t("credits.empty") || "No credits.")}</span></div>`;
+
   host.innerHTML = `
     <div class="home-canvas-bar">
       <button type="button" class="home-reset-btn" id="home-reset-layout">${escapeHtml(t("home.resetLayout") || "Reset layout")}</button>
@@ -24127,8 +24336,33 @@ function renderHomeBoard() {
             <h2 class="home-section-title">${escapeHtml(t("home.about") || "About")}</h2>
           </div>
         </div>
-        <p class="home-about-body">Sotheby's Mansion started out as a joke, originally made just to visualize our suitcase spreadsheet, with more features added along the way.</p>
-        <p class="home-about-body">I still update the site weekly. If you need anything, feel free to contact <span class="home-about-handle">@sh263</span> on Discord.</p>
+        <p class="home-about-body">${escapeHtml(
+          t("home.aboutBody1") ||
+            "Sotheby's Mansion started out as a joke, evolving from a fanfic site to a light novel simulator before becoming a way to visualize our suitcase spreadsheet, with more features added along the way."
+        )}</p>
+      </section>
+
+      <section class="home-widget home-credits-panel" data-widget="credits" style="${posStyle("credits")}">
+        <div class="home-section-head home-widget-handle">
+          <div class="home-section-title-wrap">
+            <span class="home-widget-grip" aria-hidden="true">⋮⋮</span>
+            <h2 class="home-section-title">${escapeHtml(t("credits.title") || "Credits")}</h2>
+          </div>
+        </div>
+        ${homeCreditsHtml}
+      </section>
+
+      <section class="home-widget home-contact-panel" data-widget="contact" style="${posStyle("contact")}">
+        <div class="home-section-head home-widget-handle">
+          <div class="home-section-title-wrap">
+            <span class="home-widget-grip" aria-hidden="true">⋮⋮</span>
+            <h2 class="home-section-title">${escapeHtml(t("home.contactInfo") || "Information")}</h2>
+          </div>
+        </div>
+        <p class="home-about-body">${t("footer.contact") || 'Contact <a href="mailto:shyniettedubois@gmail.com">shyniettedubois@gmail.com</a> if you would like any of your content removed.'}</p>
+        <p class="home-about-body">${escapeHtml(t("footer.disclaimer") || "Sotheby's Mansion is not affiliated with BluePoch. All images and data belong to their respective owners.")}</p>
+        <p class="home-about-body">${t("footer.iconArtist") || "Icon Artist: <strong>ena.</strong>"}</p>
+        <p class="home-about-body">${t("footer.credits") || "Developed by <strong>sh</strong>, assisted by <strong>91</strong>."}</p>
       </section>
 
       <section class="home-widget home-events-panel" data-widget="events" style="${posStyle("events")}">
@@ -24304,6 +24538,8 @@ function switchBoard(boardName, opts = {}) {
   }
   if (activeBoard === "home") {
     renderHomeBoard();
+  } else if (activeBoard === "stats") {
+    renderStatsModal();
   } else if (activeBoard === "team") {
     pendingTeamCharacter = null;
     renderTeamModal();
