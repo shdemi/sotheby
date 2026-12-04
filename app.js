@@ -189,6 +189,7 @@ async function setLanguage(lang) {
   const buildsModalEl = document.getElementById("builds-modal");
   if (buildsModalEl && buildsModalEl.style.display === "flex") renderBuilds();
 
+  if (typeof activeBoard !== "undefined" && activeBoard === "home") renderHomeBoard();
   if (typeof timelineOpen !== "undefined" && timelineOpen) renderTimeline();
 
   // Slide the highlight to the language that was just picked.
@@ -21364,11 +21365,27 @@ function setupEventListeners() {
   }
 
   // Nav links — the navbar buttons and the small menu's items run the same handlers.
+  const navMenuHome = document.getElementById("drawer-nav-home");
+  if (navMenuHome) {
+    navMenuHome.addEventListener("click", () => {
+      closeNavMenu();
+      switchBoard("home");
+    });
+  }
+
+  const navMenuSuitcase = document.getElementById("drawer-nav-suitcase");
+  if (navMenuSuitcase) {
+    navMenuSuitcase.addEventListener("click", () => {
+      closeNavMenu();
+      switchBoard("suitcase");
+    });
+  }
+
   const navMenuTimeline = document.getElementById("drawer-nav-timeline");
   if (navMenuTimeline) {
     navMenuTimeline.addEventListener("click", () => {
       closeNavMenu();
-      toggleTimeline();
+      switchBoard("timeline");
     });
   }
 
@@ -22922,8 +22939,10 @@ function initModalScrollLock() {
 
 /* ---------------- Banner Timeline Board ---------------- */
 
+const ACTIVE_BOARD_STORAGE_KEY = "r1999_active_board_v1";
 const TIMELINE_OPEN_STORAGE_KEY = "r1999_timeline_open_v1";
 const TIMELINE_STATE_STORAGE_KEY = "r1999_timeline_state_v1";
+let activeBoard = "home";
 let timelineOpen = false;
 let timelineEnabledBannerTypes = new Set(["Debut", "Limited", "Rerun", "Ripples", "Event", "Yearning"]);
 let timelineEnabledEventTypes = new Set([
@@ -23670,30 +23689,535 @@ function playBoardEnterAnimation(el) {
   el.classList.add("is-entering");
 }
 
-function toggleTimeline(forceOpen, opts = {}) {
-  const next = typeof forceOpen === "boolean" ? forceOpen : !timelineOpen;
-  timelineOpen = next;
+const BOARD_CONFIG = {
+  home: { wrapperId: "home-wrapper", btnId: "btn-home", drawerId: "drawer-nav-home" },
+  suitcase: { wrapperId: "showcase-wrapper", btnId: "btn-suitcase", drawerId: "drawer-nav-suitcase" },
+  timeline: { wrapperId: "timeline-wrapper", btnId: "btn-timeline", drawerId: "drawer-nav-timeline" },
+};
 
-  try {
-    localStorage.setItem(TIMELINE_OPEN_STORAGE_KEY, timelineOpen ? "true" : "false");
-  } catch {}
+function renderHomeRewardPillHtml(reward) {
+  const item = getItemByName(reward?.name);
+  const title = escapeHtml(item?.name || reward?.name || "");
+  const qty = reward?.qty !== null && reward?.qty !== undefined ? formatMaterialQuantity(reward.qty) : "";
+  const iconSrc = item?.icon || "";
+  const rarity = item?.rarity ? ` data-rarity="${escapeHtml(String(item.rarity))}"` : "";
+  return `
+    <span class="home-reward-pill"${rarity} title="${title}">
+      ${qty ? `<span class="home-reward-qty">${escapeHtml(String(qty))}</span>` : ""}
+      ${iconSrc ? `<img src="${escapeHtml(iconSrc)}" alt="${title}" class="home-reward-icon" loading="lazy" />` : `<span>${title}</span>`}
+    </span>`;
+}
 
-  const showcase = document.getElementById("showcase-wrapper");
-  const timeline = document.getElementById("timeline-wrapper");
-  const btn = document.getElementById("btn-timeline");
-  const drawerBtn = document.getElementById("drawer-nav-timeline");
+let homeBannerSlideIndex = 0;
+let homeBannerSlideDir = 0;
+const HOME_LAYOUT_STORAGE_KEY = "r1999_home_layout_v1";
+const HOME_DEFAULT_LAYOUT = {
+  banners: { x: 0, y: 0, z: 1 },
+  about: { x: 0, y: 204, z: 2 },
+  codes: { x: 280, y: 0, z: 3 },
+  events: { x: 900, y: 0, z: 4 },
+};
 
-  if (showcase) showcase.style.display = timelineOpen ? "none" : "";
-  if (timeline) timeline.style.display = timelineOpen ? "" : "none";
-  if (btn) {
-    btn.classList.toggle("active", timelineOpen);
-    btn.setAttribute("aria-pressed", timelineOpen ? "true" : "false");
+function getHomeDefaultLayout(canvasW) {
+  const w = canvasW || 1392;
+  if (w >= 1380) {
+    return {
+      banners: { x: 0, y: 0, z: 1 },
+      about: { x: 0, y: 204, z: 2 },
+      codes: { x: 280, y: 0, z: 3 },
+      events: { x: 900, y: 0, z: 4 },
+    };
   }
-  if (drawerBtn) drawerBtn.classList.toggle("active", timelineOpen);
+  if (w >= 920) {
+    return {
+      banners: { x: 0, y: 0, z: 1 },
+      about: { x: 0, y: 204, z: 2 },
+      codes: { x: 320, y: 0, z: 3 },
+      events: { x: 320, y: 336, z: 4 },
+    };
+  }
+  return {
+    banners: { x: 0, y: 0, z: 1 },
+    about: { x: 280, y: 0, z: 2 },
+    events: { x: 0, y: 224, z: 3 },
+    codes: { x: 0, y: 616, z: 4 },
+  };
+}
+
+function loadHomeLayout() {
+  const layout = {
+    banners: { ...HOME_DEFAULT_LAYOUT.banners },
+    about: { ...HOME_DEFAULT_LAYOUT.about },
+    events: { ...HOME_DEFAULT_LAYOUT.events },
+    codes: { ...HOME_DEFAULT_LAYOUT.codes },
+  };
+  try {
+    const raw = localStorage.getItem(HOME_LAYOUT_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object") return null;
+    for (const key of Object.keys(layout)) {
+      const item = parsed[key];
+      if (!item || typeof item !== "object") continue;
+      if (Number.isFinite(item.x)) layout[key].x = Math.max(0, Math.round(item.x));
+      if (Number.isFinite(item.y)) layout[key].y = Math.max(0, Math.round(item.y));
+      if (Number.isFinite(item.z)) layout[key].z = Math.max(1, Math.round(item.z));
+    }
+    return layout;
+  } catch {}
+  return null;
+}
+
+let homeWidgetLayout = loadHomeLayout() || getHomeDefaultLayout(window.innerWidth - 48);
+let homeResizeBound = false;
+
+function saveHomeLayout() {
+  try {
+    localStorage.setItem(HOME_LAYOUT_STORAGE_KEY, JSON.stringify(homeWidgetLayout));
+  } catch {}
+}
+
+function applyHomeCanvasLayout(canvas) {
+  if (!canvas) return;
+  if (window.innerWidth <= 768) {
+    canvas.style.minHeight = "";
+    return;
+  }
+  const canvasW = canvas.clientWidth || 1000;
+  let maxBottom = 520;
+  canvas.querySelectorAll(".home-widget[data-widget]").forEach((el) => {
+    const key = el.dataset.widget;
+    const pos = homeWidgetLayout[key];
+    if (!pos) return;
+    const maxX = Math.max(0, canvasW - el.offsetWidth);
+    const x = Math.min(Math.max(0, pos.x), maxX);
+    const y = Math.max(0, pos.y);
+    el.style.left = `${x}px`;
+    el.style.top = `${y}px`;
+    el.style.zIndex = String(pos.z || 1);
+    maxBottom = Math.max(maxBottom, y + el.offsetHeight + 24);
+  });
+  canvas.style.minHeight = `${maxBottom}px`;
+}
+
+function setupHomeCanvasDrag(canvas) {
+  if (!canvas) return;
+  canvas.querySelectorAll(".home-widget[data-widget]").forEach((widget) => {
+    const handle = widget.querySelector(".home-widget-handle");
+    if (!handle) return;
+    handle.addEventListener("pointerdown", (e) => {
+      if (window.innerWidth <= 768) return;
+      if (e.button !== 0) return;
+      if (e.target.closest("button, a, input, .home-banner-dots")) return;
+
+      const key = widget.dataset.widget;
+      if (!key || !homeWidgetLayout[key]) return;
+
+      e.preventDefault();
+      let maxZ = 1;
+      for (const k of Object.keys(homeWidgetLayout)) {
+        if ((homeWidgetLayout[k].z || 1) > maxZ) maxZ = homeWidgetLayout[k].z;
+      }
+      homeWidgetLayout[key].z = maxZ + 1;
+      widget.style.zIndex = String(homeWidgetLayout[key].z);
+      widget.classList.add("is-dragging");
+
+      const startX = e.clientX;
+      const startY = e.clientY;
+      const origX = parseFloat(widget.style.left) || 0;
+      const origY = parseFloat(widget.style.top) || 0;
+      const canvasW = canvas.clientWidth || 1000;
+      const maxX = Math.max(0, canvasW - widget.offsetWidth);
+
+      try {
+        handle.setPointerCapture(e.pointerId);
+      } catch {}
+
+      widget.style.transform = "scale(1.015)";
+      let curX = origX;
+      let curY = origY;
+
+      const onMove = (ev) => {
+        const rawX = origX + (ev.clientX - startX);
+        const rawY = origY + (ev.clientY - startY);
+        curX = Math.min(Math.max(0, rawX), maxX);
+        curY = Math.min(Math.max(0, rawY), 2200);
+        const dx = curX - origX;
+        const dy = curY - origY;
+        widget.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(1.015)`;
+        const neededH = Math.max(520, curY + widget.offsetHeight + 24);
+        if (neededH > (parseFloat(canvas.style.minHeight) || 0)) {
+          canvas.style.minHeight = `${neededH}px`;
+        }
+      };
+
+      const onUp = () => {
+        const snappedX = Math.min(Math.max(0, Math.round(curX / 8) * 8), maxX);
+        const snappedY = Math.min(Math.max(0, Math.round(curY / 8) * 8), 2200);
+        homeWidgetLayout[key].x = snappedX;
+        homeWidgetLayout[key].y = snappedY;
+        widget.style.transform = "";
+        widget.style.left = `${snappedX}px`;
+        widget.style.top = `${snappedY}px`;
+        widget.classList.remove("is-dragging");
+        handle.removeEventListener("pointermove", onMove);
+        handle.removeEventListener("pointerup", onUp);
+        handle.removeEventListener("pointercancel", onUp);
+        applyHomeCanvasLayout(canvas);
+        saveHomeLayout();
+      };
+
+      handle.addEventListener("pointermove", onMove);
+      handle.addEventListener("pointerup", onUp);
+      handle.addEventListener("pointercancel", onUp);
+    });
+  });
+
+  if (!homeResizeBound) {
+    homeResizeBound = true;
+    window.addEventListener("resize", () => {
+      if (activeBoard !== "home") return;
+      const c = document.getElementById("home-canvas");
+      if (c) applyHomeCanvasLayout(c);
+    });
+  }
+}
+
+function homeBannerDayLabel(endIso) {
+  if (!endIso) return t("timeline.ongoing") || "Permanent";
+  const today = calcToday();
+  const diff = timelineDayGap(today, endIso);
+  if (diff === null || Number.isNaN(diff)) return timelineFormatDate(endIso);
+  if (diff <= 0) return t("timeline.today") || "Today";
+  return `${diff}day`;
+}
+
+function renderHomeBoard() {
+  const host = document.getElementById("home-content");
+  if (!host) return;
+
+  if (promoCodeStatus === "idle") {
+    ensurePromoCodes().then(() => {
+      if (activeBoard === "home") renderHomeBoard();
+    });
+  }
+
+  let codesBodyHtml = "";
+
+  if (promoCodeStatus === "loading") {
+    codesBodyHtml = `<div class="home-codes-empty">${guideEmptyState("codes.loading")}</div>`;
+  } else if (promoCodeStatus === "error") {
+    codesBodyHtml = `
+      <div class="home-codes-empty">
+        <div class="codes-detail-card codes-detail-error">
+          <p class="codes-error-text">${escapeHtml(t("codes.error"))}</p>
+          <p class="codes-error-detail">${escapeHtml(promoCodeError)}</p>
+          <button type="button" class="btn btn-secondary btn-sm" id="home-codes-retry">${escapeHtml(t("codes.retry"))}</button>
+        </div>
+      </div>`;
+  } else {
+    const limitedEntries = promoCodeEntries().filter((entry) => !entry.permanent);
+    if (!limitedEntries.length) {
+      codesBodyHtml = `<div class="home-codes-empty">${guideEmptyState("codes.empty")}</div>`;
+    } else {
+      const copyIconSvg = `
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>`;
+      const checkIconSvg = `
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>`;
+
+      codesBodyHtml = `
+        <div class="home-codes-list">
+          ${limitedEntries
+            .map((entry) => {
+              const isCopied = copiedPromoCodes.has(entry.code);
+              const badge = promoExpiryBadge(entry);
+              const rewards = Array.isArray(entry.rewards) ? entry.rewards : [];
+              const rewardsHtml = rewards.map(renderHomeRewardPillHtml).join("");
+              return `
+                <div class="home-codes-row${isCopied ? " is-copied" : ""}">
+                  <div class="home-code-cell">
+                    <span class="home-code-value">${escapeHtml(entry.code)}</span>
+                    <button type="button" class="home-code-copy${isCopied ? " is-copied" : ""}" data-copy="${escapeHtml(entry.code)}" title="${escapeHtml(t("codes.copy"))}" aria-label="${escapeHtml(t("codes.copy"))}">
+                      ${isCopied ? checkIconSvg : copyIconSvg}
+                    </button>
+                  </div>
+                  <div class="home-rewards-cell">${rewardsHtml}</div>
+                  <div class="home-duration-cell${badge.kind === "soon" ? " is-soon" : ""}">${escapeHtml(badge.label)}</div>
+                </div>`;
+            })
+            .join("")}
+        </div>`;
+    }
+  }
+
+  const activeBanners = ((calcHistory && calcHistory.banners) || [])
+    .filter((b) => b.server === "global" && calcStatus(b) === "current" && Boolean(b.end))
+    .sort(timelineSortBanners);
+  const activeEvents = (Array.isArray(timelineEventsData) ? timelineEventsData : [])
+    .filter((e) => e.server === "global" && calcStatus(e) === "current");
+
+  if (homeBannerSlideIndex >= activeBanners.length) homeBannerSlideIndex = 0;
+  if (homeBannerSlideIndex < 0) homeBannerSlideIndex = Math.max(0, activeBanners.length - 1);
+
+  let activeBannersHtml = `<div class="guide-empty"><span>${escapeHtml(t("timeline.empty") || "No active banners.")}</span></div>`;
+  let activeBannerHeaderTitle = escapeHtml(t("home.activeBanners"));
+  let bannerDotsHtml = "";
+  if (activeBanners.length) {
+    const b = activeBanners[homeBannerSlideIndex];
+    const title = timelineBannerTitle(b);
+    activeBannerHeaderTitle = `<span class="home-banner-head-title" title="${escapeHtml(title)}">${escapeHtml(title)}</span>`;
+    const artSrc = timelineBannerArtSrc(b);
+    const remaining = homeBannerDayLabel(b.end);
+    bannerDotsHtml = activeBanners.length > 1
+      ? `<div class="home-banner-dots">${activeBanners
+          .map((_, idx) => `<button type="button" class="home-banner-dot${idx === homeBannerSlideIndex ? " is-active" : ""}" data-slide-idx="${idx}" aria-label="Banner ${idx + 1}"></button>`)
+          .join("")}</div>`
+      : "";
+    const slideAnimClass = homeBannerSlideDir > 0 ? " is-slide-next" : homeBannerSlideDir < 0 ? " is-slide-prev" : "";
+    homeBannerSlideDir = 0;
+    activeBannersHtml = `
+      <div class="home-banner-carousel" data-banner-id="${escapeHtml(b.id)}">
+        ${artSrc ? `<img class="home-banner-slide-img${slideAnimClass}" src="${escapeHtml(artSrc)}" alt="${escapeHtml(title)}" />` : ""}
+        <div class="home-banner-scrim"></div>
+        ${activeBanners.length > 1 ? `
+          <button type="button" class="home-banner-nav is-prev" data-slide-dir="-1" aria-label="Previous">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <button type="button" class="home-banner-nav is-next" data-slide-dir="1" aria-label="Next">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        ` : ""}
+        <div class="home-banner-overlay">
+          <div class="home-live-pill">
+            <span class="home-live-dot"></span>
+            <span>${escapeHtml(remaining)}</span>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  const activeEventsHtml = activeEvents.length
+    ? `<div class="home-events-list">${activeEvents
+        .map((ev) => {
+          const title = timelineBannerTitle(ev);
+          const remaining = homeBannerDayLabel(ev.end);
+          return `
+            <div class="home-event-strip">
+              ${ev.banner ? `<img class="home-event-art" src="${escapeHtml(ev.banner)}" alt="${escapeHtml(title)}" loading="lazy" onerror="this.style.display='none';" />` : ""}
+              <div class="home-event-info">
+                <div class="home-event-title" title="${escapeHtml(title)}">${escapeHtml(title)}</div>
+                <div class="home-event-sub">
+                  <div class="home-live-pill">
+                    <span class="home-live-dot"></span>
+                    <span>${escapeHtml(remaining)}</span>
+                  </div>
+                  ${ev.category ? `<span class="home-event-cat">${escapeHtml(ev.category)}</span>` : ""}
+                </div>
+              </div>
+            </div>`;
+        })
+        .join("")}</div>`
+    : `<div class="guide-empty"><span>${escapeHtml(t("timeline.empty") || "No active events.")}</span></div>`;
+
+  const posStyle = (key) => {
+    const p = homeWidgetLayout[key] || { x: 0, y: 0, z: 1 };
+    return `left: ${p.x}px; top: ${p.y}px; z-index: ${p.z};`;
+  };
+
+  host.innerHTML = `
+    <div class="home-canvas-bar">
+      <button type="button" class="home-reset-btn" id="home-reset-layout">${escapeHtml(t("home.resetLayout") || "Reset layout")}</button>
+    </div>
+    <div class="home-canvas" id="home-canvas">
+      <section class="home-widget home-banner-panel" data-widget="banners" style="${posStyle("banners")}">
+        <div class="home-section-head home-widget-handle">
+          <div class="home-section-title-wrap">
+            <span class="home-widget-grip" aria-hidden="true">⋮⋮</span>
+            ${activeBannerHeaderTitle}
+          </div>
+          ${bannerDotsHtml}
+        </div>
+        ${activeBannersHtml}
+      </section>
+
+      <section class="home-widget home-about-panel" data-widget="about" style="${posStyle("about")}">
+        <div class="home-section-head home-widget-handle">
+          <div class="home-section-title-wrap">
+            <span class="home-widget-grip" aria-hidden="true">⋮⋮</span>
+            <h2 class="home-section-title">${escapeHtml(t("home.about") || "About")}</h2>
+          </div>
+        </div>
+        <p class="home-about-body">Sotheby's Mansion started out as a joke, originally made just to visualize our suitcase spreadsheet, with more features added along the way.</p>
+        <p class="home-about-body">I still update the site weekly. If you need anything, feel free to contact <span class="home-about-handle">@sh263</span> on Discord.</p>
+      </section>
+
+      <section class="home-widget home-events-panel" data-widget="events" style="${posStyle("events")}">
+        <div class="home-section-head home-widget-handle">
+          <span class="home-widget-grip" aria-hidden="true">⋮⋮</span>
+          <button type="button" class="home-section-link" id="home-goto-timeline">${escapeHtml(t("toolbar.timeline"))} →</button>
+        </div>
+        ${activeEventsHtml}
+      </section>
+
+      <section class="home-widget home-codes-panel" data-widget="codes" style="${posStyle("codes")}">
+        <div class="home-codes-thead home-widget-handle">
+          <span class="home-codes-thead-code"><span class="home-widget-grip" aria-hidden="true">⋮⋮</span>Code</span>
+          <span>${escapeHtml(t("codes.rewards"))}</span>
+          <span class="home-codes-thead-dur">${escapeHtml(t("codes.duration"))}</span>
+        </div>
+        ${codesBodyHtml}
+      </section>
+    </div>`;
+
+  const canvas = host.querySelector("#home-canvas");
+  applyHomeCanvasLayout(canvas);
+  setupHomeCanvasDrag(canvas);
+
+  const resetBtn = host.querySelector("#home-reset-layout");
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      const w = canvas ? canvas.clientWidth : (window.innerWidth - 48);
+      homeWidgetLayout = getHomeDefaultLayout(w);
+      saveHomeLayout();
+      applyHomeCanvasLayout(canvas);
+    });
+  }
+
+  const retryBtn = host.querySelector("#home-codes-retry");
+  if (retryBtn) {
+    retryBtn.addEventListener("click", () => {
+      promoCodeStatus = "idle";
+      promoCodesPromise = null;
+      renderHomeBoard();
+    });
+  }
+
+  const checkIconSvg = `
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>`;
+
+  host.querySelectorAll(".home-code-copy").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const code = btn.dataset.copy || "";
+      const ok = await guideCopyText(code);
+      if (ok) {
+        markPromoCodeCopied(code);
+        btn.classList.add("is-copied");
+        btn.innerHTML = checkIconSvg;
+        const row = btn.closest(".home-codes-row");
+        if (row) row.classList.add("is-copied");
+      }
+    });
+  });
+
+  const refreshBannerWidget = () => {
+    const bannerWidget = host.querySelector('.home-widget[data-widget="banners"]');
+    if (!bannerWidget || !activeBanners.length) return;
+    if (homeBannerSlideIndex >= activeBanners.length) homeBannerSlideIndex = 0;
+    if (homeBannerSlideIndex < 0) homeBannerSlideIndex = activeBanners.length - 1;
+    const b = activeBanners[homeBannerSlideIndex];
+    const title = timelineBannerTitle(b);
+    const artSrc = timelineBannerArtSrc(b);
+    const remaining = homeBannerDayLabel(b.end);
+    const slideAnimClass = homeBannerSlideDir > 0 ? " is-slide-next" : homeBannerSlideDir < 0 ? " is-slide-prev" : "";
+    homeBannerSlideDir = 0;
+
+    const titleEl = bannerWidget.querySelector(".home-banner-head-title");
+    if (titleEl) {
+      titleEl.textContent = title;
+      titleEl.title = title;
+    }
+    bannerWidget.querySelectorAll(".home-banner-dot").forEach((dot) => {
+      dot.classList.toggle("is-active", Number(dot.dataset.slideIdx) === homeBannerSlideIndex);
+    });
+    const carouselEl = bannerWidget.querySelector(".home-banner-carousel");
+    if (carouselEl) {
+      carouselEl.dataset.bannerId = b.id;
+      const oldImg = carouselEl.querySelector(".home-banner-slide-img");
+      if (oldImg && artSrc) {
+        const nextImg = document.createElement("img");
+        nextImg.className = `home-banner-slide-img${slideAnimClass}`;
+        nextImg.src = artSrc;
+        nextImg.alt = title;
+        oldImg.replaceWith(nextImg);
+      }
+      const pillSpan = carouselEl.querySelector(".home-live-pill span:last-child");
+      if (pillSpan) pillSpan.textContent = remaining;
+    }
+  };
+
+  host.querySelectorAll(".home-banner-dot").forEach((dot) => {
+    dot.addEventListener("click", () => {
+      const nextIdx = Number(dot.dataset.slideIdx) || 0;
+      homeBannerSlideDir = nextIdx > homeBannerSlideIndex ? 1 : nextIdx < homeBannerSlideIndex ? -1 : 0;
+      homeBannerSlideIndex = nextIdx;
+      refreshBannerWidget();
+    });
+  });
+
+  host.querySelectorAll(".home-banner-nav").forEach((nav) => {
+    nav.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const delta = Number(nav.dataset.slideDir) || 0;
+      if (!activeBanners.length) return;
+      homeBannerSlideDir = delta >= 0 ? 1 : -1;
+      homeBannerSlideIndex = (homeBannerSlideIndex + delta + activeBanners.length) % activeBanners.length;
+      refreshBannerWidget();
+    });
+  });
+
+  const bannerCarousel = host.querySelector(".home-banner-carousel[data-banner-id]");
+  if (bannerCarousel) {
+    bannerCarousel.addEventListener("click", () => {
+      if (bannerCarousel.dataset.bannerId) openTimelineDetail(bannerCarousel.dataset.bannerId);
+    });
+  }
+
+  const gotoTimelineBtn = host.querySelector("#home-goto-timeline");
+  if (gotoTimelineBtn) {
+    gotoTimelineBtn.addEventListener("click", () => switchBoard("timeline"));
+  }
+}
+
+function switchBoard(boardName, opts = {}) {
+  const nextBoard = Object.prototype.hasOwnProperty.call(BOARD_CONFIG, boardName) ? boardName : "home";
+  activeBoard = nextBoard;
+  timelineOpen = nextBoard === "timeline";
+
+  if (opts.persist !== false) {
+    try {
+      localStorage.setItem(ACTIVE_BOARD_STORAGE_KEY, activeBoard);
+      localStorage.setItem(TIMELINE_OPEN_STORAGE_KEY, timelineOpen ? "true" : "false");
+    } catch {}
+  }
+
+  Object.entries(BOARD_CONFIG).forEach(([key, cfg]) => {
+    const isActive = key === activeBoard;
+    const wrapper = document.getElementById(cfg.wrapperId);
+    const btn = document.getElementById(cfg.btnId);
+    const drawerBtn = document.getElementById(cfg.drawerId);
+    if (wrapper) wrapper.style.display = isActive ? "" : "none";
+    if (btn) {
+      btn.classList.toggle("active", isActive);
+      btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+    }
+    if (drawerBtn) drawerBtn.classList.toggle("active", isActive);
+  });
+
+  const activeWrapper = document.getElementById(BOARD_CONFIG[activeBoard].wrapperId);
+  if (activeBoard === "home") {
+    renderHomeBoard();
+  }
   if (timelineOpen) {
     const needsRender = !timelineInitialized || timelineDirty;
     if (needsRender) {
-      if (timeline && opts.animate !== false) timeline.style.opacity = "0";
+      if (activeWrapper && opts.animate !== false) activeWrapper.style.opacity = "0";
       renderTimeline();
       if (!timelineInitialized) {
         timelineInitialized = true;
@@ -23701,24 +24225,35 @@ function toggleTimeline(forceOpen, opts = {}) {
       }
       if (opts.animate !== false) {
         requestAnimationFrame(() => {
-          if (!timelineOpen || !timeline) return;
-          timeline.style.opacity = "";
-          playBoardEnterAnimation(timeline);
+          if (activeBoard !== "timeline" || !activeWrapper) return;
+          activeWrapper.style.opacity = "";
+          playBoardEnterAnimation(activeWrapper);
         });
       }
     } else if (opts.animate !== false) {
-      playBoardEnterAnimation(timeline);
+      playBoardEnterAnimation(activeWrapper);
     }
   } else if (opts.animate !== false) {
-    playBoardEnterAnimation(showcase);
+    playBoardEnterAnimation(activeWrapper);
   }
+}
+
+function toggleTimeline(forceOpen, opts = {}) {
+  const next = typeof forceOpen === "boolean" ? forceOpen : activeBoard !== "timeline";
+  switchBoard(next ? "timeline" : "home", opts);
 }
 
 function setupTimelineListeners() {
   loadTimelineState();
 
+  const btnHome = document.getElementById("btn-home");
+  if (btnHome) btnHome.addEventListener("click", () => switchBoard("home"));
+
+  const btnSuitcase = document.getElementById("btn-suitcase");
+  if (btnSuitcase) btnSuitcase.addEventListener("click", () => switchBoard("suitcase"));
+
   const btnTimeline = document.getElementById("btn-timeline");
-  if (btnTimeline) btnTimeline.addEventListener("click", () => toggleTimeline());
+  if (btnTimeline) btnTimeline.addEventListener("click", () => switchBoard("timeline"));
 
   const filterWrap = document.getElementById("timeline-filter-wrap");
   const filterBtn = document.getElementById("timeline-filter-btn");
@@ -23842,10 +24377,19 @@ function setupTimelineListeners() {
   }
 
   try {
-    if (!isSimPage() && localStorage.getItem(TIMELINE_OPEN_STORAGE_KEY) === "true") {
-      toggleTimeline(true, { animate: false });
+    if (!isSimPage()) {
+      const savedBoard = localStorage.getItem(ACTIVE_BOARD_STORAGE_KEY);
+      if (savedBoard && Object.prototype.hasOwnProperty.call(BOARD_CONFIG, savedBoard)) {
+        switchBoard(savedBoard, { animate: false, persist: false });
+      } else if (localStorage.getItem(TIMELINE_OPEN_STORAGE_KEY) === "true") {
+        switchBoard("timeline", { animate: false, persist: false });
+      } else {
+        switchBoard("home", { animate: false, persist: false });
+      }
     }
-  } catch {}
+  } catch {
+    if (!isSimPage()) switchBoard("home", { animate: false, persist: false });
+  }
 }
 
 // Start

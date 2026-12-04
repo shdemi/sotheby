@@ -58,6 +58,21 @@
         </div>
 
         <nav class="navbar-nav" id="navbar-nav">
+          <button type="button" class="nav-link active" id="btn-home" title="Home" data-i18n-title="toolbar.home" aria-pressed="true">
+            <svg class="nav-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 10.5 12 3l9 7.5"></path>
+              <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path>
+            </svg>
+            <span data-i18n="toolbar.home">Home</span>
+          </button>
+          <button type="button" class="nav-link" id="btn-suitcase" title="Suitcase" data-i18n-title="toolbar.suitcase" aria-pressed="false">
+            <svg class="nav-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="7" width="18" height="14" rx="2" ry="2"></rect>
+              <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+            </svg>
+            <span data-i18n="toolbar.suitcase">Suitcase</span>
+          </button>
           <button type="button" class="nav-link" id="btn-timeline" title="Timeline" data-i18n-title="toolbar.timeline" aria-pressed="false">
             <svg class="nav-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
@@ -92,36 +107,21 @@
 
       <!-- Right Utility Actions -->
       <div class="navbar-right">
-        <!-- Quick JSON Action -->
-        <button type="button" class="btn btn-secondary btn-icon-tool" id="btn-json" title="Import or export JSON" data-i18n-title="toolbar.json">
-          <span data-i18n="toolbar.json">JSON</span>
+        <!-- Background Music Mute/Unmute Toggle -->
+        <button type="button" class="btn btn-secondary bgm-toggle-btn" id="btn-bgm-toggle" title="Mute Music" aria-label="Toggle Background Music" aria-pressed="false">
+          <svg class="bgm-icon bgm-icon-on" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg class="bgm-icon bgm-icon-off" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
         </button>
 
-        <!-- Roster Crew Stats -->
-        <div class="stat-badge-wrap">
-          <span class="stat-badge" id="roster-stat" style="cursor: pointer;">
-            Crew 0/0 <img src="images/random_icon/vertin_crew_icon.png" alt="Crew" class="roster-stat-icon" />
-          </span>
-        </div>
-
-        <!-- Language Dropdown (single button, dropdown on click; sits right of Crew) -->
-        <div class="lang-dropdown-wrap" id="lang-dropdown-wrap">
-          <button type="button" class="btn btn-secondary lang-dropdown-btn" id="lang-dropdown-btn" aria-haspopup="true" aria-expanded="false" title="Change Language">
-            <span id="lang-current-label">English</span>
-            <span id="lang-current-short" aria-hidden="true">EN</span>
-            <span class="dropdown-caret" aria-hidden="true">▾</span>
-          </button>
-          <div class="lang-dropdown-menu" id="lang-dropdown-menu" role="menu">
-            <div class="nav-dropdown-head">Language</div>
-            <div class="nav-dropdown-body">
-              <button type="button" class="lang-dropdown-item lang-btn active" data-lang="en" role="menuitem">English</button>
-              <button type="button" class="lang-dropdown-item lang-btn" data-lang="vi" role="menuitem">Tiếng Việt</button>
-              <button type="button" class="lang-dropdown-item lang-btn" data-lang="cn" role="menuitem">简体中文</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Toggle CN Dropdown (icon-only, right of Language) -->
+        <!-- Toggle CN Dropdown (Future Sight) -->
         <div class="cn-dropdown-wrap" id="cn-dropdown-wrap">
           <button type="button" class="btn btn-secondary cn-dropdown-btn" id="cn-dropdown-btn" aria-haspopup="true" aria-expanded="false" title="Toggle CN" aria-label="Toggle CN">
             <img src="images/random_icon/future_sight.png" alt="Toggle CN" class="cn-dropdown-icon" />
@@ -163,19 +163,34 @@
           </div>
         </div>
 
-        <!-- Background Music Mute/Unmute Toggle -->
-        <button type="button" class="btn btn-secondary bgm-toggle-btn" id="btn-bgm-toggle" title="Mute Music" aria-label="Toggle Background Music" aria-pressed="false">
-          <svg class="bgm-icon bgm-icon-on" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-          </svg>
-          <svg class="bgm-icon bgm-icon-off" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-            <line x1="23" y1="9" x2="17" y2="15"></line>
-            <line x1="17" y1="9" x2="23" y2="15"></line>
-          </svg>
+        <!-- Quick JSON Action -->
+        <button type="button" class="btn btn-secondary btn-icon-tool" id="btn-json" title="Import or export JSON" data-i18n-title="toolbar.json">
+          <span data-i18n="toolbar.json">JSON</span>
         </button>
+
+        <!-- Roster Crew Stats -->
+        <div class="stat-badge-wrap">
+          <span class="stat-badge" id="roster-stat" style="cursor: pointer;">
+            Crew 0/0 <img src="images/random_icon/vertin_crew_icon.png" alt="Crew" class="roster-stat-icon" />
+          </span>
+        </div>
+
+        <!-- Language Dropdown -->
+        <div class="lang-dropdown-wrap" id="lang-dropdown-wrap">
+          <button type="button" class="btn btn-secondary lang-dropdown-btn" id="lang-dropdown-btn" aria-haspopup="true" aria-expanded="false" title="Change Language">
+            <span id="lang-current-label">English</span>
+            <span id="lang-current-short" aria-hidden="true">EN</span>
+            <span class="dropdown-caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="lang-dropdown-menu" id="lang-dropdown-menu" role="menu">
+            <div class="nav-dropdown-head">Language</div>
+            <div class="nav-dropdown-body">
+              <button type="button" class="lang-dropdown-item lang-btn active" data-lang="en" role="menuitem">English</button>
+              <button type="button" class="lang-dropdown-item lang-btn" data-lang="vi" role="menuitem">Tiếng Việt</button>
+              <button type="button" class="lang-dropdown-item lang-btn" data-lang="cn" role="menuitem">简体中文</button>
+            </div>
+          </div>
+        </div>
 
         <!-- Menu: a small dropdown for the nav links on narrow screens -->
         <div class="navbar-menu-wrap" id="navbar-menu-wrap">
@@ -187,6 +202,21 @@
           <div class="navbar-menu" id="navbar-menu" role="menu">
             <div class="nav-dropdown-head" data-i18n="toolbar.menu">Menu</div>
             <div class="nav-dropdown-body">
+              <button type="button" class="navbar-menu-item active" id="drawer-nav-home" role="menuitem">
+                <svg class="nav-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 10.5 12 3l9 7.5"></path>
+                  <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path>
+                </svg>
+                <span data-i18n="toolbar.home">Home</span>
+              </button>
+              <button type="button" class="navbar-menu-item" id="drawer-nav-suitcase" role="menuitem">
+                <svg class="nav-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="7" width="18" height="14" rx="2" ry="2"></rect>
+                  <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                  <line x1="3" y1="12" x2="21" y2="12"></line>
+                </svg>
+                <span data-i18n="toolbar.suitcase">Suitcase</span>
+              </button>
               <button type="button" class="navbar-menu-item" id="drawer-nav-timeline" role="menuitem">
                 <svg class="nav-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
@@ -223,8 +253,16 @@
     </div>
   </header>
 
+  <!-- Home Board & Dedicated Sub-toolbar (Default landing board) -->
+  <section class="showcase-wrapper home-wrapper" id="home-wrapper">
+    <div class="mainboard-toolbar home-toolbar" id="home-toolbar"></div>
+    <div id="home-board" class="home-board">
+      <div id="home-content" class="home-content"></div>
+    </div>
+  </section>
+
   <!-- Main Showcase Board & Dedicated Sub-toolbar (Evenly Aligned) -->
-  <main class="showcase-wrapper" id="showcase-wrapper">
+  <main class="showcase-wrapper" id="showcase-wrapper" style="display: none;">
     <!-- Mainboard Sub-toolbar (Dedicated to Mainboard Suitcase) -->
     <div class="mainboard-toolbar no-export" id="mainboard-toolbar">
       <!-- Appearance, then Manage, then the search field -->
