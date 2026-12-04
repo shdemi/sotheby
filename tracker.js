@@ -1184,9 +1184,9 @@
             <div class="tracker-filter-bar">
               <button type="button" class="btn btn-secondary btn-sm" id="tracker-add-pull-btn">${escapeHtml(tr("tracker.addPull", "+ Add Pull"))}</button>
               <input type="text" id="tracker-history-search" class="search-input" style="max-width:210px;height:28px;" placeholder="${escapeHtml(tr("tracker.search", "Search arcanist or banner..."))}" value="${escapeHtml(historySearch)}" />
-              <div style="display:flex;gap:4px;">
+              <div class="filter-btn-group">
                 ${[6, 5, 4, 3, 2]
-                  .map((r) => `<button type="button" class="tracker-rarity-chip ${historyRarities.has(r) ? "is-active" : ""}" data-history-rarity="${r}">${r}✦</button>`)
+                  .map((r) => `<button type="button" class="filter-btn ${historyRarities.has(r) ? "active" : ""}" data-history-rarity="${r}">${r}✦</button>`)
                   .join("")}
               </div>
             </div>
@@ -2187,18 +2187,14 @@
   }
 
   async function openTrackerModal() {
-    const modal = document.getElementById("tracker-modal");
-    if (!modal) return;
+    if (!document.getElementById("tracker-board")) return;
     trackerMobileView = "list";
-    modal.style.display = "flex";
     await ensureMetadataLoaded();
     pulls = loadPullsFromStorage();
     renderTracker();
   }
 
   function closeTrackerModal() {
-    const modal = document.getElementById("tracker-modal");
-    if (modal) modal.style.display = "none";
     const dataModal = document.getElementById("tracker-data-modal");
     if (dataModal) dataModal.style.display = "none";
     closeTrackerUploadModal();
@@ -2230,8 +2226,10 @@
   function initTracker() {
     pulls = loadPullsFromStorage();
 
-    document.getElementById("btn-tracker")?.addEventListener("click", openTrackerModal);
-    document.getElementById("tracker-btn-close")?.addEventListener("click", closeTrackerModal);
+    document.getElementById("btn-tracker")?.addEventListener("click", () => {
+      if (typeof switchBoard === "function") switchBoard("tracker");
+      else openTrackerModal();
+    });
     document.getElementById("tracker-back")?.addEventListener("click", () => {
       trackerMobileView = "list";
       syncTrackerMobileView();
@@ -2241,12 +2239,8 @@
     }
     document.getElementById("drawer-nav-tracker")?.addEventListener("click", () => {
       document.getElementById("navbar-menu")?.classList.remove("open");
-      openTrackerModal();
-    });
-
-    const modal = document.getElementById("tracker-modal");
-    modal?.addEventListener("click", (e) => {
-      if (e.target === modal) closeTrackerModal();
+      if (typeof switchBoard === "function") switchBoard("tracker");
+      else openTrackerModal();
     });
 
     const dataModal = document.getElementById("tracker-data-modal");

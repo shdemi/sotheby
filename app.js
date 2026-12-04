@@ -185,8 +185,8 @@ async function setLanguage(lang) {
   // The credits modal's empty state is translated too.
   renderCredits();
 
-  const buildsModalEl = document.getElementById("builds-modal");
-  if (buildsModalEl && buildsModalEl.style.display === "flex") renderBuilds();
+  if (typeof activeBoard !== "undefined" && activeBoard === "builds") renderBuilds();
+  if (typeof activeBoard !== "undefined" && activeBoard === "tierlist") renderTierlistView();
 
   if (typeof activeBoard !== "undefined" && activeBoard === "home") renderHomeBoard();
   if (typeof timelineOpen !== "undefined" && timelineOpen) renderTimeline();
@@ -395,16 +395,14 @@ function refreshDynamicTranslations() {
 
   // The Guide builds its section titles in JS, so re-render it on a language change.
   // Both guide modals build their section titles in JS, so re-render them.
-  const buildsModal = document.getElementById("builds-modal");
-  if (buildsModal && buildsModal.style.display !== "none") renderBuilds();
+  if (typeof activeBoard !== "undefined" && activeBoard === "builds") renderBuilds();
+  if (typeof activeBoard !== "undefined" && activeBoard === "tierlist") renderTierlistView();
   if (typeof activeBoard !== "undefined" && activeBoard === "rotations") {
     renderRotations();
   }
   // The Planner builds its section titles and row labels in JS too.
-  const plannerModal = document.getElementById("planner-modal");
-  if (plannerModal && plannerModal.style.display !== "none") renderPlanner();
-  const trackerModal = document.getElementById("tracker-modal");
-  if (trackerModal && trackerModal.style.display !== "none" && typeof window.renderTrackerModal === "function") {
+  if (typeof activeBoard !== "undefined" && activeBoard === "planner") renderPlanner();
+  if (typeof activeBoard !== "undefined" && activeBoard === "tracker" && typeof window.renderTrackerModal === "function") {
     window.renderTrackerModal();
   }
 }
@@ -8813,7 +8811,7 @@ function renderCharacterSkillsSection(name) {
   }
 
   return `
-    <section class="build-section char-skills-section" id="char-skills-section-panel">
+    <section class="build-section char-skills-section" id="char-skills-section-panel" data-section-key="skills">
       <h4 class="build-section-title">${escapeHtml(t("builds.skillsInsight"))}</h4>
       ${tabsHtml}
       <div class="uttu-skills-container">${mainBodyHtml}</div>
@@ -8989,7 +8987,10 @@ function setupCharacterSkillsListeners(host) {
     if (panel) {
       panel.outerHTML = renderCharacterSkillsSection(currentName);
       const newPanel = document.getElementById("char-skills-section-panel");
-      if (newPanel) setupCharacterSkillsListeners(newPanel);
+      if (newPanel) {
+        setupCharacterSkillsListeners(newPanel);
+        wireBuildsSectionToggles(newPanel);
+      }
     }
   }
 }
@@ -9220,28 +9221,26 @@ let buildsView = "list";
 
 function openBuildsModal() {
   renderBuilds();
-  document.getElementById("builds-modal").style.display = "flex";
   // Remember the list visibility across openings.
   setBuildsListVisible(buildsListVisible);
   // Phones start on the list; a pick opens the detail.
-  // Tierlist and Farm & Shop have no list pane, so they open straight to detail.
-  setBuildsView(infoBookActiveTab === "tierlist" || infoBookActiveTab === "farmshop" ? "detail" : "list");
+  // Farm & Shop has no list pane, so it opens straight to detail.
+  setBuildsView(infoBookActiveTab === "farmshop" ? "detail" : "list");
 }
 
 function closeBuildsModal() {
-  const buildsCard = document.querySelector("#builds-modal .builds-modal-card");
-  if (buildsCard) buildsCard.classList.remove("is-sotheby-theme");
-  document.getElementById("builds-modal").style.display = "none";
+  const buildsBoard = document.getElementById("builds-board");
+  if (buildsBoard) buildsBoard.classList.remove("is-sotheby-theme");
 }
 
 /** Switches the stacked layout between the list and one detail pane. */
 function setBuildsView(view) {
   const detail = view === "detail";
   buildsView = detail ? "detail" : "list";
-  const body = document.querySelector("#builds-modal .builds-body");
+  const body = document.querySelector("#builds-board .builds-body");
   if (body) body.classList.toggle("is-detail", detail);
 
-  const hasList = infoBookActiveTab !== "tierlist" && infoBookActiveTab !== "farmshop";
+  const hasList = infoBookActiveTab !== "farmshop";
   const back = document.getElementById("builds-back");
   if (back) back.hidden = !(detail && guideIsStacked() && hasList);
 }
@@ -9253,7 +9252,7 @@ function showBuildsDetail() {
 
 function setBuildsListVisible(visible) {
   buildsListVisible = !!visible;
-  const body = document.querySelector("#builds-modal .builds-body");
+  const body = document.querySelector("#builds-board .builds-body");
   // The stacked layout drives its own panes, so the desktop toggle is ignored there.
   if (body) body.classList.toggle("is-list-hidden", !buildsListVisible && !guideIsStacked());
 
@@ -9300,18 +9299,13 @@ function renderBuilds() {
   const rarityGroup = document.getElementById("builds-rarity-group");
   const afflatusGroup = document.getElementById("builds-afflatus-group");
   const searchInput = document.getElementById("builds-search");
-  const buildsBody = document.querySelector("#builds-modal .builds-body");
+  const buildsBody = document.querySelector("#builds-board .builds-body");
   if (buildsBody) {
-    buildsBody.classList.toggle("is-tierlist-mode", infoBookActiveTab === "tierlist" || infoBookActiveTab === "farmshop");
+    buildsBody.classList.toggle("is-tierlist-mode", infoBookActiveTab === "farmshop");
   }
-  document.querySelectorAll("#builds-modal .builds-mode-btn[data-mode]").forEach((btn) => {
+  document.querySelectorAll("#builds-wrapper .builds-mode-btn[data-mode]").forEach((btn) => {
     btn.classList.toggle("is-active", btn.dataset.mode === infoBookActiveTab);
   });
-
-  if (infoBookActiveTab === "tierlist") {
-    renderTierlistView();
-    return;
-  }
 
   if (infoBookActiveTab === "farmshop") {
     renderFarmShopView();
@@ -10083,6 +10077,7 @@ let farmShopSubTab = "stages"; // "stages" | "shops"
 let farmShopSearchQuery = "";
 let maneBulletinPatchId = "";
 let archetypeModeId = "manual";
+const buildsCollapsedSections = new Set();
 
 function saveInfoBookState() {
   try {
@@ -10094,6 +10089,7 @@ function saveInfoBookState() {
         farmShopSubTab,
         manePatchId: maneBulletinPatchId,
         archetypeModeId,
+        collapsedSections: [...buildsCollapsedSections],
       }),
     );
   } catch (_) {}
@@ -10105,7 +10101,7 @@ function loadInfoBookState() {
     if (!raw) return;
     const saved = JSON.parse(raw);
     if (saved && typeof saved === "object") {
-      if (["characters", "psychubes", "tierlist", "farmshop", "codes"].includes(saved.tab)) {
+      if (["characters", "psychubes", "farmshop"].includes(saved.tab)) {
         infoBookActiveTab = saved.tab;
       }
       if (["character", "archetype", "psychube", "mane"].includes(saved.tierlistSubTab)) {
@@ -10119,6 +10115,12 @@ function loadInfoBookState() {
       }
       if (["manual", "auto"].includes(saved.archetypeModeId)) {
         archetypeModeId = saved.archetypeModeId;
+      }
+      if (Array.isArray(saved.collapsedSections)) {
+        buildsCollapsedSections.clear();
+        saved.collapsedSections.forEach((k) => {
+          if (typeof k === "string" && k) buildsCollapsedSections.add(k);
+        });
       }
     }
   } catch (_) {}
@@ -10173,15 +10175,17 @@ function wireTierlistCardClicks(container) {
       const target = btn.dataset.char;
       if (target && guideCharacterNames().includes(target)) {
         buildsSelected = target;
-        const charTab = document.getElementById("builds-tab-characters");
-        if (charTab) charTab.click();
+        infoBookActiveTab = "characters";
+        saveInfoBookState();
+        switchBoard("builds");
         return;
       }
       const chubeKey = btn.dataset.chubeKey;
       if (chubeKey && psychubesDetailedData[chubeKey]) {
         selectedPsychubeKey = chubeKey;
-        const psychubeTab = document.getElementById("builds-tab-psychubes");
-        if (psychubeTab) psychubeTab.click();
+        infoBookActiveTab = "psychubes";
+        saveInfoBookState();
+        switchBoard("builds");
       }
     });
   });
@@ -10814,25 +10818,12 @@ function positionTierlistTooltip(tip, clientX, clientY) {
 }
 
 function renderTierlistView() {
-  const detail = document.getElementById("builds-detail");
-  if (!detail) return;
+  const wrapper = document.getElementById("tierlist-wrapper");
+  const root = document.getElementById("tierlist-view-root");
+  if (!wrapper || !root) return;
 
-  if (!detail.querySelector("#tierlist-view-root")) {
-    detail.innerHTML = `
-      <div class="tierlist-view-root" id="tierlist-view-root">
-        <div class="tierlist-toolbar">
-          <div class="builds-mode-group tierlist-subtabs" role="tablist">
-            <button type="button" class="btn btn-secondary btn-sm builds-mode-btn tierlist-subtab-btn" data-subtab="character"></button>
-            <button type="button" class="btn btn-secondary btn-sm builds-mode-btn tierlist-subtab-btn" data-subtab="psychube"></button>
-            <button type="button" class="btn btn-secondary btn-sm builds-mode-btn tierlist-subtab-btn" data-subtab="mane"></button>
-            <button type="button" class="btn btn-secondary btn-sm builds-mode-btn tierlist-subtab-btn" data-subtab="archetype"></button>
-          </div>
-        </div>
-        <div class="tierlist-table" id="tierlist-table"></div>
-        <div class="tierlist-card-tooltip" id="tierlist-card-tooltip"></div>
-      </div>
-    `;
-
+  if (root.dataset.wired !== "1") {
+    root.dataset.wired = "1";
     const tableEl = document.getElementById("tierlist-table");
     const tipEl = document.getElementById("tierlist-card-tooltip");
     if (tableEl && tipEl) {
@@ -10849,10 +10840,10 @@ function renderTierlistView() {
         positionTierlistTooltip(tipEl, e.clientX, e.clientY);
       });
       tableEl.addEventListener("mouseleave", () => tipEl.classList.remove("is-visible"));
-      detail.addEventListener("scroll", () => tipEl.classList.remove("is-visible"));
+      root.addEventListener("scroll", () => tipEl.classList.remove("is-visible"));
     }
 
-    detail.querySelectorAll(".tierlist-subtab-btn").forEach((btn) => {
+    wrapper.querySelectorAll(".tierlist-subtab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const next = btn.dataset.subtab || "character";
         if (next === tierlistSubTab) return;
@@ -10869,7 +10860,7 @@ function renderTierlistView() {
     psychube: t("tierlist.tabPsychube") || "Psychubes",
     archetype: t("tierlist.tabArchetype") || "Archetypes",
   };
-  detail.querySelectorAll(".tierlist-subtab-btn").forEach((btn) => {
+  wrapper.querySelectorAll(".tierlist-subtab-btn").forEach((btn) => {
     const label = tierlistLabels[btn.dataset.subtab];
     if (label) btn.textContent = label;
   });
@@ -11060,17 +11051,20 @@ function renderFarmShopShopsBody(q) {
         </div>
       </div>`).join("");
 
+    const shopColors = ["#d4a64a", "#5386b9", "#9a6bc7", "#5eb87d", "#d07b3c"];
+    const shopColor = shopColors[filtered.indexOf(shop) % shopColors.length];
     return `
-      <article class="farmshop-shop-card">
-        <header class="farmshop-shop-head">
+      <section class="tierlist-section farmshop-section farmshop-shop-card" style="--tier-color:${shopColor}">
+        <header class="tierlist-section-head farmshop-shop-head">
           <div class="farmshop-shop-head-left">
-            <h3 class="farmshop-shop-title">${escapeHtml(pickFarmShopText(shop.name))}</h3>
+            <span class="tierlist-section-bar"></span>
+            <h3 class="tierlist-section-title farmshop-shop-title">${escapeHtml(pickFarmShopText(shop.name))}</h3>
             ${curHtml}
           </div>
           ${shop.badge ? `<span class="farmshop-shop-badge">${escapeHtml(pickFarmShopText(shop.badge))}</span>` : ""}
         </header>
         <div class="farmshop-shop-tiers">${groupsHtml}</div>
-      </article>`;
+      </section>`;
   }).join("");
 
   return `<div class="farmshop-shop-grid">${cardsHtml}</div>`;
@@ -11364,7 +11358,7 @@ function renderBuildsDetail() {
   const host = document.getElementById("builds-detail");
   if (!host) return;
 
-  const buildsCard = document.querySelector("#builds-modal .builds-modal-card");
+  const buildsCard = document.getElementById("builds-board");
 
   const name = buildsSelected;
   if (!name) {
@@ -11460,7 +11454,7 @@ function renderBuildsDetail() {
     : `<span class="builds-muted">${escapeHtml(t("builds.noData"))}</span>`;
 
   const chartSection = charts.length
-    ? `<section class="build-section build-section-chart">
+    ? `<section class="build-section build-section-chart" data-section-key="portrait">
          <h4 class="build-section-title">${escapeHtml(t("builds.portrait"))}</h4>
          <div class="build-charts${charts.length > 1 ? " is-multi" : ""}${charts.length > 2 ? " is-many" : ""}">${charts
            .map(
@@ -11480,7 +11474,7 @@ function renderBuildsDetail() {
     : "";
 
   const psychubeSection = psychubes.length
-    ? `<section class="build-section">
+    ? `<section class="build-section" data-section-key="psychubes">
          <h4 class="build-section-title">${escapeHtml(t("builds.psychubes"))}</h4>
          <div class="build-psychubes">${psychubeHtml}</div>
        </section>`
@@ -11488,7 +11482,7 @@ function renderBuildsDetail() {
 
   const resonanceSection =
     build.pattern || Object.keys(resonance).length
-      ? `<section class="build-section">
+      ? `<section class="build-section" data-section-key="resonance">
            <h4 class="build-section-title">${escapeHtml(t("builds.resonance"))}</h4>
            <div class="build-resonance-block">
              ${patternHtml}
@@ -11600,6 +11594,44 @@ function renderBuildsDetail() {
         btn.classList.remove("is-copied");
       }, 1100);
     });
+  });
+
+  wireBuildsSectionToggles(host);
+}
+
+function wireBuildsSectionToggles(host) {
+  if (!host) return;
+  const sections = host.matches?.(".build-section") ? [host] : host.querySelectorAll(".build-section");
+  sections.forEach((section, index) => {
+    const title = section.querySelector(":scope > .build-section-title");
+    if (!title) return;
+    const key = section.dataset.sectionKey || section.id || `section-${index}`;
+    section.dataset.sectionKey = key;
+
+    const isCollapsed = buildsCollapsedSections.has(key);
+    section.classList.toggle("is-collapsed", isCollapsed);
+
+    let toggleBtn = title.querySelector(".build-section-toggle");
+    if (!toggleBtn) {
+      toggleBtn = document.createElement("button");
+      toggleBtn.type = "button";
+      toggleBtn.className = "build-section-toggle";
+      toggleBtn.textContent = "▾";
+      title.appendChild(toggleBtn);
+    }
+    toggleBtn.setAttribute("aria-expanded", String(!isCollapsed));
+
+    if (title.dataset.toggleWired !== "1") {
+      title.dataset.toggleWired = "1";
+      title.addEventListener("click", () => {
+        const nextCollapsed = !section.classList.contains("is-collapsed");
+        section.classList.toggle("is-collapsed", nextCollapsed);
+        if (nextCollapsed) buildsCollapsedSections.add(key);
+        else buildsCollapsedSections.delete(key);
+        toggleBtn.setAttribute("aria-expanded", String(!nextCollapsed));
+        saveInfoBookState();
+      });
+    }
   });
 }
 
@@ -12904,9 +12936,9 @@ function setupGuideRailResizer({ bodySelector, handleId, cssVar, storageKey }) {
 function syncGuideResponsiveLayout() {
   const stacked = guideIsStacked();
 
-  const buildsBody = document.querySelector("#builds-modal .builds-body");
+  const buildsBody = document.querySelector("#builds-board .builds-body");
   if (buildsBody) buildsBody.classList.toggle("is-list-hidden", !buildsListVisible && !stacked);
-  const hasBuildsList = infoBookActiveTab !== "tierlist" && infoBookActiveTab !== "farmshop";
+  const hasBuildsList = infoBookActiveTab !== "farmshop";
   const buildsBack = document.getElementById("builds-back");
   if (buildsBack) buildsBack.hidden = !(stacked && buildsView === "detail" && hasBuildsList);
 
@@ -18316,16 +18348,16 @@ function plannerQuickGoal() {
 function setPlannerTab(tab) {
   plannerActiveTab = PLANNER_TABS.includes(tab) ? tab : PLANNER_TABS[0];
   savePlannerTab();
-  const modalCard = document.querySelector("#planner-modal .planner-modal-card");
-  if (modalCard) modalCard.classList.toggle("is-calculator", plannerActiveTab === "calculator");
-  document.querySelectorAll("#planner-modal .builds-mode-btn").forEach((btn) => {
+  const board = document.getElementById("planner-board");
+  if (board) board.classList.toggle("is-calculator", plannerActiveTab === "calculator");
+  document.querySelectorAll("#planner-wrapper .builds-mode-btn").forEach((btn) => {
     const active = btn.dataset.mode === plannerActiveTab;
     btn.classList.toggle("is-active", active);
     btn.setAttribute("aria-selected", active ? "true" : "false");
   });
   // Each pane names itself through `data-pane`, so showing the active one never
   // needs a section per tab.
-  document.querySelectorAll("#planner-modal .planner-pane").forEach((pane) => {
+  document.querySelectorAll("#planner-board .planner-pane").forEach((pane) => {
     pane.hidden = pane.dataset.pane !== plannerActiveTab;
   });
   closePlannerPicker();
@@ -18344,15 +18376,10 @@ function renderPlanner() {
 }
 
 function openPlannerModal() {
-  const modal = document.getElementById("planner-modal");
-  if (!modal) return;
-  setPlannerTab(plannerActiveTab);
-  modal.style.display = "flex";
+  switchBoard("planner");
 }
 
 function closePlannerModal() {
-  const modal = document.getElementById("planner-modal");
-  if (modal) modal.style.display = "none";
   const tip = document.getElementById("planner-owned-tooltip");
   if (tip) {
     tip.classList.remove("is-visible");
@@ -18364,15 +18391,10 @@ function closePlannerModal() {
 
 function setupPlannerListeners() {
   const plannerBtn = document.getElementById("btn-planner");
-  const modal = document.getElementById("planner-modal");
-  if (!modal) return;
+  const board = document.getElementById("planner-board");
+  if (!board) return;
 
-  if (plannerBtn) plannerBtn.addEventListener("click", openPlannerModal);
-  const closeBtn = document.getElementById("planner-btn-close");
-  if (closeBtn) closeBtn.addEventListener("click", closePlannerModal);
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) closePlannerModal();
-  });
+  if (plannerBtn) plannerBtn.addEventListener("click", () => switchBoard("planner"));
 
   const select = document.getElementById("planner-shop-select");
   if (select) {
@@ -18785,13 +18807,9 @@ function setupPlannerListeners() {
 
 function setupGuideListeners() {
   const buildsBtn = document.getElementById("btn-builds");
-  const buildsModal = document.getElementById("builds-modal");
-  if (buildsBtn && buildsModal) {
-    buildsBtn.addEventListener("click", openBuildsModal);
-    document.getElementById("builds-btn-close").addEventListener("click", closeBuildsModal);
-    buildsModal.addEventListener("click", (e) => {
-      if (e.target === buildsModal) closeBuildsModal();
-    });
+  const buildsBoard = document.getElementById("builds-board");
+  if (buildsBtn && buildsBoard) {
+    buildsBtn.addEventListener("click", () => switchBoard("builds"));
 
     const back = document.getElementById("builds-back");
     if (back) back.addEventListener("click", () => setBuildsView("list"));
@@ -18805,33 +18823,29 @@ function setupGuideListeners() {
     if (search) search.addEventListener("input", renderBuilds);
 
     setupGuideRailResizer({
-      bodySelector: "#builds-modal .builds-body",
+      bodySelector: "#builds-board .builds-body",
       handleId: "builds-rail-resizer",
       cssVar: "--builds-rail-h",
       storageKey: "r1999_builds_rail_height_v1",
     });
 
-    // InfoBook mode switcher (Characters / Psychubes / Items / Glossary / Tierlist / Farm & Shop / Codes)
+    // InfoBook mode switcher (Characters / Psychubes / Items / Glossary / Farm & Shop)
     const btnTabChars = document.getElementById("builds-tab-characters");
     const btnTabPsychubes = document.getElementById("builds-tab-psychubes");
     const btnTabItems = document.getElementById("builds-tab-items");
     const btnTabGlossary = document.getElementById("builds-tab-glossary");
-    const btnTabTierlist = document.getElementById("builds-tab-tierlist");
     const btnTabFarmShop = document.getElementById("builds-tab-farmshop");
-    const btnTabCodes = document.getElementById("builds-tab-codes");
     const buildsSearchInput = document.getElementById("builds-search");
 
     const updateModeTabsUI = () => {
-      [btnTabChars, btnTabPsychubes, btnTabItems, btnTabGlossary, btnTabTierlist, btnTabFarmShop, btnTabCodes].forEach((b) => {
+      [btnTabChars, btnTabPsychubes, btnTabItems, btnTabGlossary, btnTabFarmShop].forEach((b) => {
         if (b) b.classList.remove("is-active");
       });
       if (infoBookActiveTab === "characters" && btnTabChars) btnTabChars.classList.add("is-active");
       if (infoBookActiveTab === "psychubes" && btnTabPsychubes) btnTabPsychubes.classList.add("is-active");
       if (infoBookActiveTab === "items" && btnTabItems) btnTabItems.classList.add("is-active");
       if (infoBookActiveTab === "glossary" && btnTabGlossary) btnTabGlossary.classList.add("is-active");
-      if (infoBookActiveTab === "tierlist" && btnTabTierlist) btnTabTierlist.classList.add("is-active");
       if (infoBookActiveTab === "farmshop" && btnTabFarmShop) btnTabFarmShop.classList.add("is-active");
-      if (infoBookActiveTab === "codes" && btnTabCodes) btnTabCodes.classList.add("is-active");
     };
 
     const selectMode = (mode) => {
@@ -18844,7 +18858,7 @@ function setupGuideListeners() {
       if (buildsSearchInput) buildsSearchInput.value = "";
       updateModeTabsUI();
       renderBuilds();
-      if (mode === "tierlist" || mode === "farmshop") {
+      if (mode === "farmshop") {
         setBuildsView("detail");
       } else {
         setBuildsView("list");
@@ -18855,9 +18869,7 @@ function setupGuideListeners() {
     if (btnTabPsychubes) btnTabPsychubes.addEventListener("click", () => selectMode("psychubes"));
     if (btnTabItems) btnTabItems.addEventListener("click", () => selectMode("items"));
     if (btnTabGlossary) btnTabGlossary.addEventListener("click", () => selectMode("glossary"));
-    if (btnTabTierlist) btnTabTierlist.addEventListener("click", () => selectMode("tierlist"));
     if (btnTabFarmShop) btnTabFarmShop.addEventListener("click", () => selectMode("farmshop"));
-    if (btnTabCodes) btnTabCodes.addEventListener("click", () => selectMode("codes"));
 
     document.querySelectorAll("#builds-rarity-group .filter-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -18878,6 +18890,12 @@ function setupGuideListeners() {
         renderBuilds();
       });
     });
+  }
+
+  const tierlistBtn = document.getElementById("btn-tierlist");
+  const tierlistBoard = document.getElementById("tierlist-board");
+  if (tierlistBtn && tierlistBoard) {
+    tierlistBtn.addEventListener("click", () => switchBoard("tierlist"));
   }
 
   const rotationsBtn = document.getElementById("btn-rotations");
@@ -21455,7 +21473,15 @@ function setupEventListeners() {
   if (navMenuBuilds) {
     navMenuBuilds.addEventListener("click", () => {
       closeNavMenu();
-      openBuildsModal();
+      switchBoard("builds");
+    });
+  }
+
+  const navMenuTierlist = document.getElementById("drawer-nav-tierlist");
+  if (navMenuTierlist) {
+    navMenuTierlist.addEventListener("click", () => {
+      closeNavMenu();
+      switchBoard("tierlist");
     });
   }
 
@@ -21463,7 +21489,7 @@ function setupEventListeners() {
   if (navMenuPlanner) {
     navMenuPlanner.addEventListener("click", () => {
       closeNavMenu();
-      openPlannerModal();
+      switchBoard("planner");
     });
   }
 
@@ -21514,16 +21540,14 @@ function setupEventListeners() {
         const presM = document.getElementById("rotation-presets-modal");
         if (presM && presM.style.display === "flex") renderRotationPresets();
       } else if (scope === "planner") {
-        const planM = document.getElementById("planner-modal");
-        if (planM && planM.style.display === "flex") renderPlanner();
+        if (typeof activeBoard !== "undefined" && activeBoard === "planner") renderPlanner();
       } else if (scope === "tracker") {
-        const trkM = document.getElementById("tracker-modal");
-        if (trkM && trkM.style.display === "flex" && typeof window.renderTrackerModal === "function") {
+        if (typeof activeBoard !== "undefined" && activeBoard === "tracker" && typeof window.renderTrackerModal === "function") {
           window.renderTrackerModal();
         }
       } else if (scope === "infobook") {
-        const bldM = document.getElementById("builds-modal");
-        if (bldM && bldM.style.display === "flex") renderBuilds();
+        if (typeof activeBoard !== "undefined" && activeBoard === "builds") renderBuilds();
+        if (typeof activeBoard !== "undefined" && activeBoard === "tierlist") renderTierlistView();
       }
     });
   });
@@ -23740,6 +23764,10 @@ const BOARD_CONFIG = {
   team: { wrapperId: "team-wrapper", btnId: "btn-team", drawerId: "drawer-nav-team" },
   timeline: { wrapperId: "timeline-wrapper", btnId: "btn-timeline", drawerId: "drawer-nav-timeline" },
   rotations: { wrapperId: "rotations-wrapper", btnId: "btn-rotations", drawerId: "drawer-nav-rotations" },
+  planner: { wrapperId: "planner-wrapper", btnId: "btn-planner", drawerId: "drawer-nav-planner" },
+  tracker: { wrapperId: "tracker-wrapper", btnId: "btn-tracker", drawerId: "drawer-nav-tracker" },
+  builds: { wrapperId: "builds-wrapper", btnId: "btn-builds", drawerId: "drawer-nav-builds" },
+  tierlist: { wrapperId: "tierlist-wrapper", btnId: "btn-tierlist", drawerId: "drawer-nav-tierlist" },
 };
 
 function renderHomeRewardPillHtml(reward) {
@@ -24261,6 +24289,15 @@ function switchBoard(boardName, opts = {}) {
   if (activeBoard !== "team") {
     pendingTeamCharacter = null;
   }
+  if (activeBoard !== "planner") {
+    closePlannerModal();
+  }
+  if (activeBoard !== "tracker" && typeof window.closeTrackerModal === "function") {
+    window.closeTrackerModal();
+  }
+  if (activeBoard !== "builds") {
+    closeBuildsModal();
+  }
   if (activeBoard === "suitcase" && teamModalDirty) {
     teamModalDirty = false;
     renderShowcase();
@@ -24280,6 +24317,14 @@ function switchBoard(boardName, opts = {}) {
       drawRotationConnectors();
       drawRoundNoteRail();
     });
+  } else if (activeBoard === "planner") {
+    setPlannerTab(plannerActiveTab);
+  } else if (activeBoard === "tracker") {
+    if (typeof window.openTrackerModal === "function") window.openTrackerModal();
+  } else if (activeBoard === "builds") {
+    openBuildsModal();
+  } else if (activeBoard === "tierlist") {
+    renderTierlistView();
   }
   if (timelineOpen) {
     const needsRender = !timelineInitialized || timelineDirty;
