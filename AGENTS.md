@@ -2428,3 +2428,24 @@ pity tracks, the summary labels, the tick-box yield, the span chips, the `[?]`
 sheet's title/groups/note, the empty note, the `+ Add banner` label and each banner kind come
 out Chinese, and switching back restores the English labels). The removal of the Limbo /
 Lucidscape help line is asserted at the same time: Drop income carries **no** `.calc-hint`.
+
+---
+
+## 16. UI Design Rules (Navbar, Home, Suitcase Toolbar & Appearance)
+
+1. **Selected toggle/select buttons use a SOLID fill (`#F2F3F5` with `#111111` text, no outline; primary commit buttons like `Apply`/`Add`/`Yes` use solid `#D05126` with `#FFFFFF` text) — NEVER a translucent `rgba(...)` wash with a border.** (Only navigation/tab pills use `#2B2D31`.)
+2. **`border-left` never has `border-radius`.** Whenever an element uses a `border-left` accent stripe (such as `.listing-tier-header-row` or `.listing-rule-group-box`), keep `border-radius: 0` so the left border stays straight.
+2. **Discord-inspired dark surfaces with site orange (`#ED7D31`) accents:**
+   - Surfaces: `#111111` (bar / modal chrome / Home cards), `#0B0B0D` (modal body), `#121213` with `#27272A` border (Discord-style buttons, search inputs, filter trays), `#16171A` / `#1A1B1E` (inner cards, pills, option tiles).
+   - Hairlines & dividers: `rgba(255, 255, 255, 0.06)`–`0.08`.
+   - Typography & colors: primary text `#F2F3F5` / `#DBDEE1`, secondary/body card text `#B3B4B6`, muted nav/control text `#949BA4`, links & active/checked accents `#ED7D31` (never Discord blue), status green `#23A55A`, warning amber `#F0B232`.
+   - Font: `'gg sans', 'Noto Sans', 'Segoe UI', Arial, Helvetica, sans-serif` on body/UI controls; avoid `text-transform: uppercase` on navbar links (`.nav-link`), Appearance tabs (`.appearance-tab`), danger/reset buttons (`#btn-reset-custom-appearance`), and Home/Appearance section titles (`.home-section-title`, `#appearance-modal .archetype-section-title`).
+3. **Borderless pill selection:** Active navigation tabs (`.nav-link.active`) and Appearance modal tabs (`.appearance-tab.active`) use a soft filled pill (`background: #2B2D31`, `border: none`, `border-radius: 8px`, `color: #F2F3F5`). Hover on unselected tabs uses `rgba(255, 255, 255, 0.06)`.
+4. **Home promo rewards (`.home-reward-pill`):** Full pills (`border-radius: 999px`) on `#1A1B1E` with subtle `rgba(255, 255, 255, 0.05)` border; **only Clear Drop (`[data-rarity="6"]`)** carries the colored rarity border (`rgba(208, 81, 38, 0.85)`).
+5. **Appearance modal (`#appearance-modal`):** Rounded `12px` modal card with smooth `max-width` transition (`0.26s cubic-bezier(0.22, 1, 0.36, 1)`) and `appearancePanelIn` tab-panel fade/slide when switching between `Options`/`Styling` and `Tiers`. Section headers (`.archetype-section-header`) use `border: none; border-bottom: 1px solid rgba(255, 255, 255, 0.08)` (no box border) with natural Title Case text (`#F2F3F5`, `0.9rem`, `600`). Checked `.archetype-grid-item` tiles use `#ED7D31` accents. Danger/reset buttons (`#btn-reset-custom-appearance`) use a borderless soft red pill (`background: rgba(242, 63, 67, 0.12)`, `color: #FA777C`, `border-radius: 8px`).
+6. **Manage modal (`#roster-modal`):** `#111111` card (`12px` radius) / `#0B0B0D` body, `#2B2D31` pill tabs, borderless red danger Reset button, `#121213` / `#27272A` search + rarity filter (with pill pop animation) + `Select` toggle, `#ED7D31` bulk apply & selected highlight, and **square (`border-radius: 0`) character/psychube portrait tiles (`.roster-avatar-box`)** — never round them.
+7. **Mainboard toolbar (`#mainboard-toolbar`):**
+   - Search input, filter trays (`.filter-btn-group`), and tool icon buttons (`#btn-appearance`, `#btn-manage-all`) use `#121213` fill with `#27272A` border and `8px` radius; `#btn-export-image` uses `#121213` fill with soft orange border (`rgba(237, 125, 49, 0.55)`).
+   - Monochrome tool icons (`#btn-appearance`, `#btn-manage-all`) are tinted to Discord off-white (`brightness(0) invert(0.84)`, hover `0.96`).
+   - **Filter animations:** Single-select ownership filter (`#filter-ownership-group`) uses a sliding `#2B2D31` pill indicator (`::before` driven by `--pill-x` / `--pill-w` via `syncOwnershipFilterIndicator()`). Multi-select rarity filter (`#filter-rarity-group`) uses per-button `#2B2D31` pill pop (`scale(0.84) -> 1` + `opacity` + `:active` press).
+

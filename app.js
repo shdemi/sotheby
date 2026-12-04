@@ -1239,6 +1239,20 @@ function loadFilterState() {
   }
 }
 
+/** Positions the sliding pill indicator under the active ownership filter button. */
+function syncOwnershipFilterIndicator() {
+  const group = document.getElementById("filter-ownership-group");
+  if (!group) return;
+  const active = group.querySelector(".filter-btn.active");
+  if (!active || !active.offsetWidth) {
+    group.style.setProperty("--pill-opacity", "0");
+    return;
+  }
+  group.style.setProperty("--pill-x", `${active.offsetLeft}px`);
+  group.style.setProperty("--pill-w", `${active.offsetWidth}px`);
+  group.style.setProperty("--pill-opacity", "1");
+}
+
 /** Syncs the filter buttons' .active class with the restored state. */
 function applyFilterButtonState() {
   filterOwnershipBtns.forEach((btn) => {
@@ -1247,6 +1261,7 @@ function applyFilterButtonState() {
   filterRarityBtns.forEach((btn) => {
     btn.classList.toggle("active", activeRarityFilters.has(Number(btn.dataset.rarity)));
   });
+  syncOwnershipFilterIndicator();
 }
 
 function buildFutureSightMap(data) {
@@ -6111,6 +6126,10 @@ function setupTeamBuildingListeners() {
   teamRecommendSearch = document.getElementById("team-recommend-search");
 
   btnTeam.addEventListener("click", () => switchBoard("team"));
+  const btnTeamBack = document.getElementById("btn-team-back");
+  if (btnTeamBack) btnTeamBack.addEventListener("click", () => switchBoard("suitcase"));
+  const btnStatsBack = document.getElementById("btn-stats-back");
+  if (btnStatsBack) btnStatsBack.addEventListener("click", () => switchBoard("suitcase"));
 
   // Export PNG modal & action handlers
   const btnTeamExport = document.getElementById("btn-team-export");
@@ -10670,6 +10689,8 @@ function renderManeBulletinTable() {
       saveInfoBookState();
       renderManeBulletinTable();
     });
+    enhanceDiscordSelect(patchSelect);
+    if (patchSelect._discordSync) patchSelect._discordSync();
   }
 
   wireTierlistCardClicks(container);
@@ -13410,6 +13431,149 @@ function plannerGroupHtml(shop, group) {
       </section>`;
 }
 
+let activeDiscordSelectCleanup = null;
+
+function closeActiveDiscordSelect() {
+  if (typeof activeDiscordSelectCleanup === "function") {
+    activeDiscordSelectCleanup();
+    activeDiscordSelectCleanup = null;
+  }
+}
+
+/** Replaces native <select> popup with a Discord-styled floating dropdown while keeping the <select> synced. */
+function enhanceDiscordSelect(selectEl) {
+  if (!selectEl || selectEl.dataset.discordEnhanced === "1") return;
+  selectEl.dataset.discordEnhanced = "1";
+  selectEl.classList.add("is-enhanced-native");
+
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "discord-select-btn";
+  btn.setAttribute("aria-haspopup", "listbox");
+  btn.setAttribute("aria-expanded", "false");
+
+  const labelSpan = document.createElement("span");
+  labelSpan.className = "discord-select-label";
+  const chevron = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  chevron.setAttribute("class", "discord-select-chevron");
+  chevron.setAttribute("viewBox", "0 0 16 16");
+  chevron.setAttribute("fill", "none");
+  chevron.innerHTML = '<path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>';
+
+  btn.appendChild(labelSpan);
+  btn.appendChild(chevron);
+
+  const syncLabel = () => {
+    const selOpt = selectEl.options[selectEl.selectedIndex];
+    labelSpan.textContent = selOpt ? selOpt.textContent : "";
+  };
+  const syncVisibility = () => {
+    btn.style.display = selectEl.hidden || selectEl.style.display === "none" ? "none" : "";
+  };
+
+  syncLabel();
+  syncVisibility();
+  selectEl._discordSync = () => {
+    syncLabel();
+    syncVisibility();
+  };
+  selectEl.addEventListener("change", syncLabel);
+
+  if (typeof MutationObserver === "function") {
+    new MutationObserver(syncVisibility).observe(selectEl, {
+      attributes: true,
+      attributeFilter: ["style", "hidden"],
+    });
+  }
+
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const wasOpen = btn.classList.contains("is-open");
+    closeActiveDiscordSelect();
+    if (wasOpen) return;
+
+    const menu = document.createElement("div");
+    menu.className = "discord-select-menu";
+    menu.setAttribute("role", "listbox");
+
+    Array.from(selectEl.options).forEach((opt) => {
+      const item = document.createElement("button");
+      item.type = "button";
+      item.className = "discord-select-option" + (opt.selected ? " is-selected" : "");
+      item.setAttribute("role", "option");
+      item.setAttribute("aria-selected", opt.selected ? "true" : "false");
+
+      const text = document.createElement("span");
+      text.textContent = opt.textContent;
+      item.appendChild(text);
+
+      if (opt.selected) {
+        const check = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        check.setAttribute("class", "discord-select-check");
+        check.setAttribute("viewBox", "0 0 16 16");
+        check.setAttribute("fill", "none");
+        check.innerHTML = '<path d="M3.5 8.5l3 3 6-6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>';
+        item.appendChild(check);
+      }
+
+      item.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        if (selectEl.value !== opt.value) {
+          selectEl.value = opt.value;
+          syncLabel();
+          selectEl.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        closeActiveDiscordSelect();
+      });
+      menu.appendChild(item);
+    });
+
+    document.body.appendChild(menu);
+
+    const rect = btn.getBoundingClientRect();
+    const menuRect = menu.getBoundingClientRect();
+    const spaceBelow = window.innerHeight - rect.bottom - 8;
+    const openUp = spaceBelow < Math.min(menuRect.height, 200) && rect.top > spaceBelow;
+    const top = openUp ? Math.max(8, rect.top - menuRect.height - 4) : rect.bottom + 4;
+    const left = Math.min(rect.left, window.innerWidth - Math.max(rect.width, menuRect.width) - 8);
+
+    menu.style.minWidth = `${Math.max(rect.width, 130)}px`;
+    menu.style.top = `${top}px`;
+    menu.style.left = `${Math.max(8, left)}px`;
+
+    btn.classList.add("is-open");
+    btn.setAttribute("aria-expanded", "true");
+
+    const onDocDown = (ev) => {
+      if (!menu.contains(ev.target) && ev.target !== btn) closeActiveDiscordSelect();
+    };
+    const onKeyDown = (ev) => {
+      if (ev.key === "Escape") closeActiveDiscordSelect();
+    };
+    const onScroll = (ev) => {
+      if (ev.target && menu.contains(ev.target)) return;
+      closeActiveDiscordSelect();
+    };
+
+    document.addEventListener("pointerdown", onDocDown, true);
+    document.addEventListener("keydown", onKeyDown, true);
+    window.addEventListener("scroll", onScroll, true);
+
+    activeDiscordSelectCleanup = () => {
+      menu.remove();
+      btn.classList.remove("is-open");
+      btn.setAttribute("aria-expanded", "false");
+      document.removeEventListener("pointerdown", onDocDown, true);
+      document.removeEventListener("keydown", onKeyDown, true);
+      window.removeEventListener("scroll", onScroll, true);
+    };
+  });
+
+  selectEl.after(btn);
+}
+
+window.enhanceDiscordSelect = enhanceDiscordSelect;
+
 function renderPlannerEvent() {
   const sections = document.getElementById("planner-sections");
   if (!sections) return;
@@ -13446,6 +13610,8 @@ function renderPlannerEvent() {
     }
     select.value = shop.id;
     select.hidden = shops.length < 2;
+    enhanceDiscordSelect(select);
+    if (select._discordSync) select._discordSync();
   }
   if (patchEl) patchEl.textContent = shop.patch ? t("planner.patch", { v: shop.patch }) : "";
 
@@ -19214,10 +19380,15 @@ function setupEventListeners() {
   });
 
   // Ownership Filter Buttons
+  const ownershipGroup = document.getElementById("filter-ownership-group");
+  if (ownershipGroup && typeof ResizeObserver === "function") {
+    new ResizeObserver(() => syncOwnershipFilterIndicator()).observe(ownershipGroup);
+  }
   filterOwnershipBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       filterOwnershipBtns.forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
+      syncOwnershipFilterIndicator();
       activeOwnershipFilter = btn.dataset.ownership;
       saveFilterState();
       renderShowcase();
@@ -21341,6 +21512,7 @@ function setupEventListeners() {
                 cond.value = e.target.value === "true";
               });
               valContainer.appendChild(boolSel);
+              enhanceDiscordSelect(boolSel);
             } else if (currentFieldDef.type === "text") {
               opSel.style.display = "none";
               cond.op = "=";
@@ -21372,6 +21544,7 @@ function setupEventListeners() {
                 cond.value = numeric ? Number(e.target.value) : e.target.value;
               });
               valContainer.appendChild(selEl);
+              enhanceDiscordSelect(selEl);
             } else {
               opSel.style.display = "inline-block";
               const numInput = document.createElement("input");
@@ -21401,7 +21574,9 @@ function setupEventListeners() {
           updateValueControl();
 
           condRow.appendChild(fieldSel);
+          enhanceDiscordSelect(fieldSel);
           condRow.appendChild(opSel);
+          enhanceDiscordSelect(opSel);
           condRow.appendChild(valContainer);
 
           if (group.length > 1) {
@@ -24333,7 +24508,7 @@ function renderHomeBoard() {
         <div class="home-section-head home-widget-handle">
           <div class="home-section-title-wrap">
             <span class="home-widget-grip" aria-hidden="true">⋮⋮</span>
-            <h2 class="home-section-title">${escapeHtml(t("home.about") || "About")}</h2>
+            <h2 class="home-section-title">${escapeHtml(t("home.about") || "About Sotheby Mansion")}</h2>
           </div>
         </div>
         <p class="home-about-body">${escapeHtml(

@@ -59,23 +59,12 @@
 
         <nav class="navbar-nav" id="navbar-nav">
           <button type="button" class="nav-link active" id="btn-home" title="Home" data-i18n-title="toolbar.home" aria-pressed="true">
-            <svg class="nav-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3 10.5 12 3l9 7.5"></path>
-              <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path>
-            </svg>
+            <img src="images/random_icon/home_icon.png" alt="" class="nav-icon" />
             <span data-i18n="toolbar.home">Home</span>
           </button>
           <button type="button" class="nav-link" id="btn-suitcase" title="Suitcase" data-i18n-title="toolbar.suitcase" aria-pressed="false">
-            <svg class="nav-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="7" width="18" height="14" rx="2" ry="2"></rect>
-              <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-              <line x1="3" y1="12" x2="21" y2="12"></line>
-            </svg>
+            <img src="images/random_icon/suitcase_icon.png" alt="" class="nav-icon" />
             <span data-i18n="toolbar.suitcase">Suitcase</span>
-          </button>
-          <button type="button" class="nav-link" id="btn-team" title="Team Building" data-i18n-title="toolbar.team">
-            <img src="images/random_icon/Team_icon.png" alt="" class="nav-icon" />
-            <span data-i18n="toolbar.teams">Teams</span>
           </button>
           <button type="button" class="nav-link" id="btn-rotations" title="Skill Rotations" data-i18n-title="rotations.title" aria-pressed="false">
             <img src="images/random_icon/Rotation_icon.png" alt="" class="nav-icon" />
@@ -113,16 +102,7 @@
       <div class="navbar-right">
         <!-- Background Music Mute/Unmute Toggle -->
         <button type="button" class="btn btn-secondary bgm-toggle-btn" id="btn-bgm-toggle" title="Mute Music" aria-label="Toggle Background Music" aria-pressed="false">
-          <svg class="bgm-icon bgm-icon-on" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-          </svg>
-          <svg class="bgm-icon bgm-icon-off" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-            <line x1="23" y1="9" x2="17" y2="15"></line>
-            <line x1="17" y1="9" x2="23" y2="15"></line>
-          </svg>
+          <img src="images/random_icon/cd_disk.webp" alt="" class="bgm-cd-icon" aria-hidden="true" />
         </button>
 
         <!-- Toggle CN Dropdown (Future Sight) -->
@@ -172,13 +152,6 @@
           <span data-i18n="toolbar.json">JSON</span>
         </button>
 
-        <!-- Roster Crew Stats -->
-        <div class="stat-badge-wrap">
-          <span class="stat-badge" id="roster-stat" style="cursor: pointer;">
-            Crew 0/0 <img src="images/random_icon/vertin_crew_icon.png" alt="Crew" class="roster-stat-icon" />
-          </span>
-        </div>
-
         <!-- Language Dropdown -->
         <div class="lang-dropdown-wrap" id="lang-dropdown-wrap">
           <button type="button" class="btn btn-secondary lang-dropdown-btn" id="lang-dropdown-btn" aria-haspopup="true" aria-expanded="false" title="Change Language">
@@ -207,18 +180,11 @@
             <div class="nav-dropdown-head" data-i18n="toolbar.menu">Menu</div>
             <div class="nav-dropdown-body">
               <button type="button" class="navbar-menu-item active" id="drawer-nav-home" role="menuitem">
-                <svg class="nav-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M3 10.5 12 3l9 7.5"></path>
-                  <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path>
-                </svg>
+                <img src="images/random_icon/home_icon.png" alt="" class="nav-icon" />
                 <span data-i18n="toolbar.home">Home</span>
               </button>
               <button type="button" class="navbar-menu-item" id="drawer-nav-suitcase" role="menuitem">
-                <svg class="nav-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="3" y="7" width="18" height="14" rx="2" ry="2"></rect>
-                  <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-                  <line x1="3" y1="12" x2="21" y2="12"></line>
-                </svg>
+                <img src="images/random_icon/suitcase_icon.png" alt="" class="nav-icon" />
                 <span data-i18n="toolbar.suitcase">Suitcase</span>
               </button>
               <button type="button" class="navbar-menu-item" id="drawer-nav-team" role="menuitem">
@@ -272,6 +238,12 @@
   <!-- Statistics Board & Dedicated Sub-toolbar -->
   <section class="showcase-wrapper home-wrapper stats-wrapper" id="stats-wrapper" style="display: none;">
     <div class="mainboard-toolbar home-toolbar stats-toolbar" id="stats-toolbar">
+      <button type="button" class="btn btn-secondary btn-sm stats-back-btn" id="btn-stats-back">
+        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10 3.5L5.5 8l4.5 4.5"></path>
+        </svg>
+        <span data-i18n="rotations.back">Back</span>
+      </button>
       <h2 class="credits-board-title" data-i18n="modal.statistics">Statistics</h2>
     </div>
     <div id="stats-board" class="home-board stats-board">
@@ -317,6 +289,12 @@
 
       <!-- Mainboard Actions -->
       <div class="mainboard-actions-group">
+        <button type="button" class="btn btn-secondary mainboard-action-pill" id="btn-team" title="Team Building" data-i18n-title="toolbar.team">
+          <span data-i18n="toolbar.teams">Teams Building</span>
+        </button>
+        <button type="button" class="btn btn-secondary mainboard-action-pill stat-badge" id="roster-stat" title="Statistics" data-i18n-title="modal.statistics">
+          <span data-i18n="toolbar.crew">Crew</span> 0/0 <img src="images/random_icon/vertin_crew_icon.png" alt="Crew" class="roster-stat-icon" />
+        </button>
         <button type="button" class="btn btn-primary mainboard-icon-btn" id="btn-export-image" title="Export clean image as PNG" data-i18n-title="toolbar.exportPng" aria-label="Export PNG" data-i18n-aria-label="toolbar.exportPng">
           <img src="images/random_icon/export.png" alt="" class="mainboard-icon-img" />
         </button>
@@ -462,6 +440,12 @@
   <section class="showcase-wrapper team-wrapper" id="team-wrapper" style="display: none;">
     <div class="mainboard-toolbar team-toolbar" id="team-toolbar">
       <div class="team-toolbar-left">
+        <button type="button" class="btn btn-secondary btn-sm team-back-btn" id="btn-team-back">
+          <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 3.5L5.5 8l4.5 4.5"></path>
+          </svg>
+          <span data-i18n="rotations.back">Back</span>
+        </button>
         <button type="button" class="btn btn-secondary btn-sm" id="btn-team-presets"><span data-i18n="team.presets">Presets</span></button>
         <button type="button" class="btn btn-secondary btn-sm team-unowned-toggle" id="btn-team-hide-warning" aria-pressed="false"><span data-i18n="team.hideWarning">Hide Warning</span></button>
       </div>
@@ -2075,7 +2059,7 @@
       </div>
       <div class="modal-footer" style="display: flex; justify-content: space-between; gap: 10px;">
         <button class="btn btn-danger btn-sm" id="btn-reset-listing"><span data-i18n="action.resetDefault">Reset Default</span><img src="images/random_icon/reset_default.png" alt="" class="btn-reset-default-icon" /></button>
-        <button class="btn btn-primary" id="btn-save-listing" style="min-width: 100px;"><span data-i18n="action.saveApply">Save</span></button>
+        <button class="btn btn-primary" id="btn-save-listing" style="min-width: 100px;"><span data-i18n="action.saveApply">Apply</span></button>
       </div>
     </div>
   </div>
@@ -2306,10 +2290,7 @@
     <div class="modal-card archetype-modal-card rotation-presets-card">
       <div class="archetype-modal-header">
         <h2 class="archetype-modal-title"><span data-i18n="rotations.presetsTitle">Rotation Presets</span></h2>
-        <div class="rotations-header-tools">
-          <input type="text" id="rotation-presets-search" class="search-input" data-i18n-placeholder="rotations.search" placeholder="Search Rotations" />
-          <button class="modal-close" id="rotation-presets-btn-close"><img src="images/random_icon/cross.png" alt="Close" class="modal-close-img" /></button>
-        </div>
+        <button class="modal-close" id="rotation-presets-btn-close"><img src="images/random_icon/cross.png" alt="Close" class="modal-close-img" /></button>
       </div>
       <div class="modal-body archetype-modal-body rotation-presets-body">
         <div class="rotations-presets-filters">
@@ -2319,7 +2300,10 @@
           </div>
           <div class="rotations-filters" id="rotation-presets-filters" role="group" aria-label="Archetype"></div>
         </div>
-        <p class="builds-muted" data-i18n="rotations.presetsHint">Add a preset to your rotation list.</p>
+        <div class="rotation-presets-toolbar-row">
+          <p class="builds-muted" data-i18n="rotations.presetsHint">Add a preset to your rotation list.</p>
+          <input type="text" id="rotation-presets-search" class="search-input" data-i18n-placeholder="rotations.search" placeholder="Search Rotations" />
+        </div>
         <div class="rotation-presets-list" id="rotation-presets-list"></div>
       </div>
     </div>
