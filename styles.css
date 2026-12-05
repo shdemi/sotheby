@@ -23820,303 +23820,8 @@ select.is-enhanced-native,
   font-size: 0.8rem;
 }
 
-#builds-board .fsx-layout {
-  display: grid;
-  grid-template-columns: 270px minmax(0, 1fr);
-  gap: 14px;
-  align-items: start;
-}
-
-#builds-board .fsx-list {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  position: sticky;
-  top: 0;
-}
-
-#builds-board .fsx-shop-btn {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  padding: 10px 12px;
-  background: rgba(0, 0, 0, 0.4);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 4px;
-  color: #B5B5B3;
-  text-align: left;
-  cursor: pointer;
-  font-family: inherit;
-  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-}
-
-#builds-board .fsx-shop-btn:hover,
-#builds-board .fsx-shop-btn:focus-visible {
-  background: rgba(255, 255, 255, 0.05);
-  border-color: rgba(255, 255, 255, 0.2);
-  color: #ffffff;
-  outline: none;
-}
-
-#builds-board .fsx-shop-btn.is-active {
-  background: #1d1d1d;
-  border-color: #D05126;
-  color: #ffffff;
-}
-
-#builds-board .fsx-shop-btn-cur,
-#builds-board .fsx-detail-cur {
-  display: inline-flex;
-  align-items: center;
-  flex: none;
-}
-
-#builds-board .fsx-cur-icon {
-  width: 26px;
-  height: 26px;
-  object-fit: contain;
-}
-
-#builds-board .fsx-cur-icon + .fsx-cur-icon {
-  margin-left: -8px;
-}
-
-#builds-board .fsx-shop-btn-text {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-  flex: 1;
-}
-
-#builds-board .fsx-shop-btn-name {
-  font-size: 0.88rem;
-  font-weight: 600;
-  line-height: 1.25;
-}
-
-#builds-board .fsx-shop-btn-badge {
-  font-size: 0.68rem;
-  color: #D05126;
-}
-
-#builds-board .fsx-shop-btn-count {
-  flex: none;
-  min-width: 24px;
-  padding: 1px 7px;
-  background: rgba(0, 0, 0, 0.4);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 4px;
-  font-size: 0.7rem;
-  text-align: center;
-  color: #8e8e8c;
-}
-
-#builds-board .fsx-detail {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-width: 0;
-}
-
-#builds-board .fsx-detail-head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
-  background: rgba(0, 0, 0, 0.4);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 4px;
-}
-
-#builds-board .fsx-detail-head .fsx-cur-icon {
-  width: 34px;
-  height: 34px;
-}
-
-#builds-board .fsx-detail-title {
-  margin: 0;
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: #ffffff;
-}
-
-#builds-board .fsx-detail-badge {
-  margin-left: auto;
-  padding: 3px 10px;
-  background: rgba(200, 126, 221, 0.12);
-  border: 1px solid rgba(200, 126, 221, 0.4);
-  border-radius: 4px;
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: #D05126;
-}
-
-#builds-board .fsx-group {
-  --fsx-accent: #B5B5B3;
-  background: rgba(0, 0, 0, 0.4);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 4px;
-  overflow: hidden;
-}
-
-#builds-board .fsx-group.is-best {
-  --fsx-accent: #D05126;
-}
-
-#builds-board .fsx-group.is-good {
-  --fsx-accent: #B5B5B3;
-}
-
-#builds-board .fsx-group.is-situational {
-  --fsx-accent: #6f6f6d;
-}
-
-#builds-board .fsx-group.is-skip {
-  --fsx-accent: #444443;
-}
-
-#builds-board .fsx-group.is-skip .fsx-tile {
-  opacity: 0.6;
-}
-
-#builds-board .fsx-group-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 9px 14px;
-  background: rgba(0, 0, 0, 0.4);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-#builds-board .fsx-group-title {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: var(--fsx-accent);
-}
-
-#builds-board .fsx-group-title::before {
-  content: "";
-  width: 3px;
-  height: 14px;
-  background: var(--fsx-accent);
-  flex: none;
-}
-
-#builds-board .fsx-group.is-skip .fsx-group-title {
-  color: #7a7a78;
-}
-
-#builds-board .fsx-group-count {
-  font-size: 0.7rem;
-  color: #6f6f6d;
-}
-
-#builds-board .fsx-tile-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
-  gap: 8px;
-  padding: 12px;
-}
-
-#builds-board .fsx-tile {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  padding: 8px 4px 7px;
-  background: rgba(0, 0, 0, 0.4);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-bottom: 2px solid var(--fsx-rarity, #6f6f6d);
-  border-radius: 4px;
-  transition: background 0.15s ease, transform 0.15s ease;
-}
-
-#builds-board .fsx-tile:hover {
-  background: #1f1f1f;
-  transform: translateY(-1px);
-}
-
-#builds-board .fsx-tile-score {
-  font-size: 0.98rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: #ffffff;
-}
-
-#builds-board .fsx-group.is-best .fsx-tile-score {
-  color: #E6D9A6;
-}
-
-#builds-board .fsx-tile-name {
-  width: 100%;
-  padding: 0 2px;
-  font-size: 0.68rem;
-  line-height: 1.25;
-  text-align: center;
-  color: #8e8e8c;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-@media (max-width: 760px) {
-  #builds-board .fsx-layout {
-    grid-template-columns: 1fr;
-  }
-
-  #builds-board .fsx-list {
-    position: static;
-    flex-direction: row;
-    overflow-x: auto;
-    padding-bottom: 4px;
-  }
-
-  #builds-board .fsx-shop-btn {
-    width: auto;
-    flex: none;
-  }
-}
-
 #builds-board .psychube-stat-val.is-special {
   color: #E6D9A6;
-}
-
-#builds-board .fsx-list {
-  gap: 2px;
-}
-
-#builds-board .fsx-shop-btn {
-  background: transparent;
-  border: none;
-  border-radius: 4px;
-  color: #B5B5B3;
-}
-
-#builds-board .fsx-shop-btn:hover,
-#builds-board .fsx-shop-btn:focus-visible {
-  background: rgba(78, 80, 88, 0.3);
-  color: #ECE5D9;
-  outline: none;
-}
-
-#builds-board .fsx-shop-btn.is-active {
-  background: rgba(78, 80, 88, 0.6);
-  color: #ffffff;
-}
-
-#builds-board .fsx-shop-btn-count {
-  background: transparent;
-  border: none;
-  color: #B5B5B3;
 }
 
 #rotation-presets-modal .rotation-card-title {
@@ -24616,6 +24321,219 @@ select.is-enhanced-native,
 
 .tlg-bar[data-kind="Event Rerun"] {
   --tlg-color: #A06A2C;
+}
+
+/* ---- Shop efficiency ------------------------------------------------------
+   The same two panes as the Character and Psychube tabs: a rail of
+   `.builds-row`s on the left (currency icon, name, a small line, the count) and
+   a detail pane whose groups are the site's orange-railed section bars over a
+   grid of item cards with a rarity rule under each one. */
+#builds-board .fsx-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 0;
+  min-height: 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.25);
+}
+
+#builds-board .fsx-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.3);
+  align-self: stretch;
+}
+
+#builds-board .fsx-shop-btn {
+  padding: 6px 8px;
+}
+
+#builds-board .fsx-shop-btn .builds-row-name {
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: normal;
+}
+
+#builds-board .fsx-shop-btn-cur {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  background: #1A1816;
+}
+
+#builds-board .fsx-cur-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+#builds-board .fsx-shop-btn-cur .fsx-cur-icon + .fsx-cur-icon {
+  display: none;
+}
+
+#builds-board .fsx-shop-btn-sub {
+  font-size: 0.62rem;
+  color: #B5B5B3;
+}
+
+#builds-board .fsx-shop-btn-badge {
+  color: #ED7D31;
+}
+
+#builds-board .fsx-shop-btn-count {
+  flex: none;
+  min-width: 22px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #B5B5B3;
+  text-align: right;
+}
+
+#builds-board .fsx-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 16px 18px 20px;
+}
+
+#builds-board .fsx-detail-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#builds-board .fsx-detail-cur {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+#builds-board .fsx-detail-head .fsx-cur-icon {
+  width: 44px;
+  height: 44px;
+}
+
+#builds-board .fsx-detail-title {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 26px;
+  font-weight: normal;
+  color: #ECE5D9;
+}
+
+#builds-board .fsx-detail-badge {
+  margin-left: auto;
+  padding: 3px 10px;
+  border: 1px solid #D05126;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #ED7D31;
+}
+
+#builds-board .fsx-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#builds-board .fsx-group-head {
+  margin-bottom: 0;
+}
+
+#builds-board .fsx-group.is-best .fsx-group-head {
+  border-left-color: #F6C34A;
+}
+
+#builds-board .fsx-group.is-situational .fsx-group-head {
+  border-left-color: #6A4972;
+}
+
+#builds-board .fsx-group.is-skip .fsx-group-head {
+  border-left-color: #6f6f6d;
+}
+
+#builds-board .fsx-group-count {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #B5B5B3;
+}
+
+#builds-board .fsx-tile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 8px;
+}
+
+#builds-board .fsx-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 6px 8px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 2px solid var(--fsx-rarity, #6f6f6d);
+  border-radius: 0;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+#builds-board .fsx-tile:hover {
+  border-color: #ED7D31;
+  border-bottom-color: var(--fsx-rarity, #6f6f6d);
+  background: rgba(208, 81, 38, 0.08);
+}
+
+#builds-board .fsx-group.is-skip .fsx-tile {
+  opacity: 0.6;
+}
+
+#builds-board .fsx-tile-score {
+  font-family: var(--primary-font);
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ECE5D9;
+}
+
+#builds-board .fsx-group.is-best .fsx-tile-score {
+  color: #F6C34A;
+}
+
+#builds-board .fsx-tile-name {
+  font-size: 0.66rem;
+  line-height: 1.25;
+  text-align: center;
+  color: #B5B5B3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@media (max-width: 760px) {
+  #builds-board .fsx-layout {
+    grid-template-columns: 1fr;
+  }
+
+  #builds-board .fsx-list {
+    flex-direction: row;
+    overflow-x: auto;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  #builds-board .fsx-shop-btn {
+    width: auto;
+    flex: none;
+  }
 }
 
 /* ==========================================================================

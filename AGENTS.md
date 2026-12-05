@@ -2452,14 +2452,14 @@ new theme unless the owner asks.
    rules for elements the original page did not have (Timeline, Home, Tierlist, Farm & Shop,
    …), then the **Boards** section. Restyle an original component by editing its original
    rule, never by appending an override; no `!important` override layers.
-6. **A board is a modal laid on the page.** Each board `<section>` carries `board-section`;
-   its toolbar carries `archetype-modal-header board-head` and starts with
-   `<h2 class="archetype-modal-title board-head-title">` (Georgia 26px, after the Back button
-   when there is one). The header and the board under it share one frame: orange border,
-   `0 20px 0 0` corner on the header, wallpaper on the body. Header buttons are orange-outlined
-   4px caps; tabs are grey-outlined with the open one `#ED7D31` on `#2A2825`; Back is the
-   outlined `board-back` / `rotations-back` caps button. The Timeline body alone keeps its dark
-   `#0F0F0F` field (owner's call, 2026-12-05) so the banner bars read; its pop-up does not.
+6. **A board is a Suitcase-style toolbar over a framed card** (owner's call, 2026-12-05).
+   Each board `<section>` carries `board-section`; its toolbar (`.mainboard-toolbar board-head`)
+   is a separate bar exactly like the Suitcase's, with **no title**: buttons are the Suitcase's
+   grey action pills, tabs its segmented chip group, the Team export its orange icon button.
+   The board under it is its own card (orange frame, `0 20px 0 0` corner, wallpaper). The
+   Timeline board uses the wallpaper under a smoked layer (no flat black), its bars carry
+   kind/version/live tags plus a date line, grouped in Summon Banners / Events / Permanent bands.
+   The navbar buttons are outlined; the open board only changes border and label to orange.
 7. Section rails are `#D05126` everywhere, the Planner included (no per-tab colours).
 8. `editor/_test/ui.test.mjs` predates the boards (it expects the Suitcase as the landing
    page) and stops at "Reset lives in the Manage tab row"; that failure is older than the

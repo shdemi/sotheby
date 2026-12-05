@@ -11257,12 +11257,14 @@ function renderFarmShopShopsBody(q) {
 
   const listHtml = filtered.map((shop) => {
     const count = (shop.groups || []).reduce((n, g) => n + (g.items || []).length, 0);
+    // Same row as the Character / Psychube rails: icon box, name, a small
+    // line under it, and the item count at the end.
     return `
-      <button type="button" class="fsx-shop-btn${shop.id === selected.id ? " is-active" : ""}" data-shop-id="${escapeHtml(shop.id)}">
-        <span class="fsx-shop-btn-cur">${renderFarmShopCurrencyChips(shop)}</span>
-        <span class="fsx-shop-btn-text">
-          <span class="fsx-shop-btn-name">${escapeHtml(pickFarmShopText(shop.name))}</span>
-          ${shop.badge ? `<span class="fsx-shop-btn-badge">${escapeHtml(pickFarmShopText(shop.badge))}</span>` : ""}
+      <button type="button" class="builds-row fsx-shop-btn${shop.id === selected.id ? " is-active" : ""}" data-shop-id="${escapeHtml(shop.id)}">
+        <span class="builds-row-portrait fsx-shop-btn-cur">${renderFarmShopCurrencyChips(shop)}</span>
+        <span class="builds-row-text">
+          <span class="builds-row-name">${escapeHtml(pickFarmShopText(shop.name))}</span>
+          <span class="fsx-shop-btn-sub">${shop.badge ? `<span class="fsx-shop-btn-badge">${escapeHtml(pickFarmShopText(shop.badge))}</span>` : `${count} ${escapeHtml(t("farmShop.items") || "items")}`}</span>
         </span>
         <span class="fsx-shop-btn-count">${count}</span>
       </button>`;
@@ -11272,8 +11274,8 @@ function renderFarmShopShopsBody(q) {
     const priority = grp.priority || "good";
     return `
       <section class="fsx-group is-${escapeHtml(priority)}">
-        <header class="fsx-group-head">
-          <span class="fsx-group-title">${escapeHtml(pickFarmShopText(grp.label))}</span>
+        <header class="archetype-section-header fsx-group-head">
+          <span class="archetype-section-title fsx-group-title">${escapeHtml(pickFarmShopText(grp.label))}</span>
           <span class="fsx-group-count">${(grp.items || []).length}</span>
         </header>
         <div class="fsx-tile-grid">${(grp.items || []).map(renderFarmShopShopTile).join("")}</div>
