@@ -24910,8 +24910,8 @@ select.is-enhanced-native,
   background: rgba(10, 9, 8, 0.35);
   border: 1px solid #B55829;
   border-top: none;
-  border-radius: 0;
   clip-path: inset(0 -30px -30px -30px);
+  border-radius: 0 0 0 20px;
 }
 
 .board-section > .tierlist-board {
