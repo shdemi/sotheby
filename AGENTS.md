@@ -2442,3 +2442,21 @@ new theme unless the owner asks.
    a soft orange glow. Boards that used to be pop-ups keep the same frame.
 3. Newer features with no old version borrow these rules.
 4. `border-left` accent stripes keep `border-radius: 0`; roster portrait tiles stay square.
+5. **`styles.css` is the d72f500 file plus an appended tail.** The top ~20,960 lines are
+   `d72f500:styles.css` verbatim (old `#planner-modal`-style scopes are widened to
+   `:is(#planner-modal, #planner-wrapper)` so they reach the boards). Below it come only the
+   rules for elements the original page did not have (Timeline, Home, Tierlist, Farm & Shop,
+   …), then the **Boards** section. Restyle an original component by editing its original
+   rule, never by appending an override; no `!important` override layers.
+6. **A board is a modal laid on the page.** Each board `<section>` carries `board-section`;
+   its toolbar carries `archetype-modal-header board-head` and starts with
+   `<h2 class="archetype-modal-title board-head-title">` (Georgia 26px, after the Back button
+   when there is one). The header and the board under it share one frame: orange border,
+   `0 20px 0 0` corner on the header, wallpaper on the body. Header buttons are orange-outlined
+   4px caps; tabs are grey-outlined with the open one `#ED7D31` on `#2A2825`; Back is the
+   outlined `board-back` / `rotations-back` caps button. The Timeline body alone keeps its dark
+   `#0F0F0F` field (owner's call, 2026-12-05) so the banner bars read; its pop-up does not.
+7. Section rails are `#D05126` everywhere, the Planner included (no per-tab colours).
+8. `editor/_test/ui.test.mjs` predates the boards (it expects the Suitcase as the landing
+   page) and stops at "Reset lives in the Manage tab row"; that failure is older than the
+   board restyle. Visual checks for board work are screenshots against d72f500.

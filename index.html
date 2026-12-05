@@ -238,15 +238,15 @@
   </section>
 
   <!-- Statistics Board & Dedicated Sub-toolbar -->
-  <section class="showcase-wrapper home-wrapper stats-wrapper" id="stats-wrapper" style="display: none;">
-    <div class="mainboard-toolbar home-toolbar stats-toolbar" id="stats-toolbar">
-      <button type="button" class="btn btn-secondary btn-sm stats-back-btn" id="btn-stats-back">
+  <section class="showcase-wrapper home-wrapper stats-wrapper board-section" id="stats-wrapper" style="display: none;">
+    <div class="mainboard-toolbar home-toolbar stats-toolbar archetype-modal-header board-head" id="stats-toolbar">
+      <button type="button" class="board-back stats-back-btn" id="btn-stats-back">
         <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M10 3.5L5.5 8l4.5 4.5"></path>
         </svg>
         <span data-i18n="rotations.back">Back</span>
       </button>
-      <h2 class="credits-board-title" data-i18n="modal.statistics">Statistics</h2>
+      <h2 class="archetype-modal-title board-head-title" data-i18n="modal.statistics">Statistics</h2>
     </div>
     <div id="stats-board" class="home-board stats-board">
       <div id="stats-content" class="home-content stats-content"></div>
@@ -315,8 +315,9 @@
   </main>
 
   <!-- Banner Timeline Board & Dedicated Sub-toolbar (Toggled via Timeline nav button) -->
-  <section class="showcase-wrapper timeline-wrapper" id="timeline-wrapper" style="display: none;">
-    <div class="mainboard-toolbar timeline-toolbar" id="timeline-toolbar">
+  <section class="showcase-wrapper timeline-wrapper board-section" id="timeline-wrapper" style="display: none;">
+    <div class="mainboard-toolbar timeline-toolbar archetype-modal-header board-head" id="timeline-toolbar">
+      <h2 class="archetype-modal-title board-head-title" data-i18n="timeline.title">Timeline</h2>
       <!-- Filter Dropdown (Left of Search) -->
       <div class="timeline-filter-wrap" id="timeline-filter-wrap">
         <button type="button" class="btn btn-secondary timeline-filter-btn" id="timeline-filter-btn" aria-haspopup="true" aria-expanded="false">
@@ -439,15 +440,16 @@
   </section>
 
   <!-- Team Building Board & Sub-toolbar -->
-  <section class="showcase-wrapper team-wrapper" id="team-wrapper" style="display: none;">
-    <div class="mainboard-toolbar team-toolbar" id="team-toolbar">
+  <section class="showcase-wrapper team-wrapper board-section" id="team-wrapper" style="display: none;">
+    <div class="mainboard-toolbar team-toolbar archetype-modal-header board-head" id="team-toolbar">
       <div class="team-toolbar-left">
-        <button type="button" class="btn btn-secondary btn-sm team-back-btn" id="btn-team-back">
+        <button type="button" class="board-back team-back-btn" id="btn-team-back">
           <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M10 3.5L5.5 8l4.5 4.5"></path>
           </svg>
           <span data-i18n="rotations.back">Back</span>
         </button>
+        <h2 class="archetype-modal-title board-head-title" data-i18n="team.title">Team Building</h2>
         <button type="button" class="btn btn-secondary btn-sm" id="btn-team-presets"><span data-i18n="team.presets">Presets</span></button>
         <button type="button" class="btn btn-secondary btn-sm team-unowned-toggle" id="btn-team-hide-warning" aria-pressed="false"><span data-i18n="team.hideWarning">Hide Warning</span></button>
       </div>
@@ -492,13 +494,14 @@
   </section>
 
   <!-- Skill Rotations Board & Sub-toolbar -->
-  <section class="showcase-wrapper rotations-wrapper" id="rotations-wrapper" style="display: none;">
-    <div class="mainboard-toolbar rotations-toolbar" id="rotations-toolbar">
+  <section class="showcase-wrapper rotations-wrapper board-section" id="rotations-wrapper" style="display: none;">
+    <div class="mainboard-toolbar rotations-toolbar archetype-modal-header board-head" id="rotations-toolbar">
       <div class="rotations-toolbar-left">
         <button type="button" class="rotations-back" id="rotations-back" hidden>
           <img src="images/random_icon/back_button.png" alt="" />
           <span data-i18n="rotations.back">Back</span>
         </button>
+        <h2 class="archetype-modal-title board-head-title" data-i18n="rotations.title">Skill Rotations</h2>
         <button type="button" class="btn btn-secondary btn-sm rotations-presets-btn" id="rotations-presets-btn">
           <span data-i18n="rotations.presets">Presets</span>
         </button>
@@ -536,8 +539,9 @@
   </section>
 
   <!-- Planner Board & Sub-toolbar -->
-  <section class="showcase-wrapper planner-wrapper" id="planner-wrapper" style="display: none;">
-    <div class="mainboard-toolbar planner-board-toolbar" id="planner-board-toolbar">
+  <section class="showcase-wrapper planner-wrapper board-section" id="planner-wrapper" style="display: none;">
+    <div class="mainboard-toolbar planner-board-toolbar archetype-modal-header board-head" id="planner-board-toolbar">
+      <h2 class="archetype-modal-title board-head-title" data-i18n="planner.title">Planner</h2>
       <div class="builds-mode-group" role="tablist" aria-label="Planner">
         <button type="button" class="btn btn-secondary btn-sm builds-mode-btn is-active" id="planner-tab-calculator" data-mode="calculator" data-i18n="planner.tabCalculator">Pull Calculator</button>
         <button type="button" class="btn btn-secondary btn-sm builds-mode-btn" id="planner-tab-character" data-mode="character" data-i18n="planner.tabCharacter">Build Character</button>
@@ -950,13 +954,14 @@
   </section>
 
   <!-- Pull Tracker Board & Sub-toolbar -->
-  <section class="showcase-wrapper tracker-wrapper" id="tracker-wrapper" style="display: none;">
-    <div class="mainboard-toolbar tracker-toolbar" id="tracker-toolbar">
+  <section class="showcase-wrapper tracker-wrapper board-section" id="tracker-wrapper" style="display: none;">
+    <div class="mainboard-toolbar tracker-toolbar archetype-modal-header board-head" id="tracker-toolbar">
       <div class="tracker-toolbar-left">
         <button type="button" class="rotations-back tracker-back" id="tracker-back" hidden>
           <img src="images/random_icon/back_button.png" alt="" />
           <span data-i18n="rotations.back">Back</span>
         </button>
+        <h2 class="archetype-modal-title board-head-title" data-i18n="tracker.title">Pull Tracker</h2>
       </div>
       <div class="rotations-header-tools tracker-header-tools">
         <input type="file" id="tracker-ocr-input" accept="image/*" multiple style="display: none;" />
@@ -993,13 +998,14 @@
   </section>
 
   <!-- InfoBook Board & Sub-toolbar -->
-  <section class="showcase-wrapper builds-wrapper" id="builds-wrapper" style="display: none;">
-    <div class="mainboard-toolbar builds-board-toolbar" id="builds-board-toolbar">
+  <section class="showcase-wrapper builds-wrapper board-section" id="builds-wrapper" style="display: none;">
+    <div class="mainboard-toolbar builds-board-toolbar archetype-modal-header board-head" id="builds-board-toolbar">
       <div class="builds-toolbar-left">
         <button type="button" class="rotations-back builds-back" id="builds-back" hidden>
           <img src="images/random_icon/back_button.png" alt="" />
           <span data-i18n="builds.back">Back</span>
         </button>
+        <h2 class="archetype-modal-title board-head-title" data-i18n="builds.title">InfoBook</h2>
         <div class="builds-mode-group" role="tablist" aria-label="InfoBook">
           <button type="button" class="btn btn-secondary btn-sm builds-mode-btn is-active" id="builds-tab-characters" data-mode="characters" data-i18n="builds.tabCharacters">Characters</button>
           <button type="button" class="btn btn-secondary btn-sm builds-mode-btn" id="builds-tab-psychubes" data-mode="psychubes" data-i18n="builds.subTabPsychubes">Psychubes</button>
@@ -1050,8 +1056,9 @@
   </section>
 
   <!-- Tier List Board & Sub-toolbar -->
-  <section class="showcase-wrapper tierlist-wrapper" id="tierlist-wrapper" style="display: none;">
-    <div class="mainboard-toolbar tierlist-board-toolbar" id="tierlist-board-toolbar">
+  <section class="showcase-wrapper tierlist-wrapper board-section" id="tierlist-wrapper" style="display: none;">
+    <div class="mainboard-toolbar tierlist-board-toolbar archetype-modal-header board-head" id="tierlist-board-toolbar">
+      <h2 class="archetype-modal-title board-head-title" data-i18n="builds.tabTierlist">Tierlist</h2>
       <div class="builds-mode-group tierlist-subtabs" role="tablist" aria-label="Tierlist">
         <button type="button" class="btn btn-secondary btn-sm builds-mode-btn tierlist-subtab-btn is-active" data-subtab="character" data-i18n="tierlist.tabCharacter">Characters</button>
         <button type="button" class="btn btn-secondary btn-sm builds-mode-btn tierlist-subtab-btn" data-subtab="psychube" data-i18n="tierlist.tabPsychube">Psychubes</button>
