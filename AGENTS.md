@@ -2439,8 +2439,8 @@ new theme unless the owner asks.
 
 1. Toolbar buttons are outlined, square-cornered, with spaced capitals. **The navbar is the
    exception** (owner's call, 2026-12-05): it spans the full window width (brand flush left,
-   utilities flush right), and its buttons have no border at all; hover is a solid `#2A2825`
-   block and the open board (or an open dropdown) a solid `#D05126` block. The phone drawer and
+   utilities flush right), and its buttons have no border at all; hover is a solid `#242220`
+   block and the open board (or an open dropdown) a solid copper `#3A2418` block with a `#F0A06A` label and icon; all of them have a 6px corner. The phone drawer and
    the Menu button follow the same rule.
 2. Pop-ups use `images/background.png`, a 1px `#B55829` border, `0 20px 0 0` corners and
    a soft orange glow. Boards that used to be pop-ups keep the same frame.

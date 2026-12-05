@@ -13167,7 +13167,7 @@ body.sim-mode {
   padding: 0 14px;
   background: transparent;
   border: none;
-  border-radius: 0;
+  border-radius: 6px;
   color: #B5B5B3;
   font-family: var(--primary-font);
   font-size: 0.74rem;
@@ -13184,18 +13184,18 @@ body.sim-mode {
 }
 
 .nav-link:hover {
-  background: #1F1E1D;
+  background: #242220;
   border-color: transparent;
   color: #ffffff;
 }
 
-/* The open board: the warm dark block of the original open tab (#2A2825) with
-   its label and icon in the accent orange. */
+/* The open board: a deep copper block with its label and icon in a soft copper
+   orange, so the accent reads without shouting. */
 .nav-link.active,
 .nav-link.active:hover {
-  background: #2A2825;
+  background: #3A2418;
   border-color: transparent;
-  color: #ED7D31;
+  color: #F0A06A;
 }
 
 .nav-icon {
@@ -13212,7 +13212,7 @@ body.sim-mode {
 }
 
 .nav-link.active img.nav-icon {
-  filter: brightness(0) invert(58%) sepia(70%) saturate(1500%) hue-rotate(345deg) brightness(98%);
+  filter: brightness(0) invert(72%) sepia(41%) saturate(760%) hue-rotate(330deg) brightness(101%);
 }
 
 /* Right cluster: Everything pushed far to the right */
@@ -13281,7 +13281,7 @@ body.sim-mode {
   padding: 0 12px;
   background: transparent;
   border: none;
-  border-radius: 0;
+  border-radius: 6px;
   color: #ECE5D9;
   font-family: var(--primary-font);
   font-size: 0.74rem;
@@ -13296,15 +13296,15 @@ body.sim-mode {
 }
 
 .lang-dropdown-btn:hover {
-  background: #1F1E1D;
+  background: #242220;
   border-color: transparent;
   color: #FFFFFF;
 }
 
 .lang-dropdown-wrap.open .lang-dropdown-btn {
   border-color: transparent;
-  background: #2A2825;
-  color: #ED7D31;
+  background: #3A2418;
+  color: #F0A06A;
 }
 
 .dropdown-caret {
@@ -13392,7 +13392,7 @@ body.sim-mode {
   padding: 0;
   background: transparent;
   border: none;
-  border-radius: 0;
+  border-radius: 6px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -13402,13 +13402,13 @@ body.sim-mode {
 }
 
 .cn-dropdown-btn:hover {
-  background: #1F1E1D;
+  background: #242220;
   border-color: transparent;
 }
 
 .cn-dropdown-wrap.open .cn-dropdown-btn {
   border-color: transparent;
-  background: #2A2825;
+  background: #3A2418;
 }
 
 .cn-dropdown-icon {
@@ -13427,7 +13427,7 @@ body.sim-mode {
   padding: 0;
   background: transparent;
   border: none;
-  border-radius: 0;
+  border-radius: 6px;
   color: #ECE5D9;
   display: inline-flex;
   align-items: center;
@@ -13438,7 +13438,7 @@ body.sim-mode {
 }
 
 .bgm-toggle-btn:hover {
-  background: #1F1E1D;
+  background: #242220;
   border-color: transparent;
   color: #FFFFFF;
 }
@@ -13559,7 +13559,7 @@ body.sim-mode {
   padding: 0 14px;
   border: none;
   color: #ECE5D9;
-  border-radius: 0;
+  border-radius: 6px;
   background: transparent;
   font-family: var(--primary-font);
   font-size: 0.74rem;
@@ -13575,7 +13575,7 @@ body.sim-mode {
 }
 
 .navbar-right #btn-json:hover {
-  background: #2A2825;
+  background: #242220;
   border-color: transparent;
   color: #FFFFFF;
 }
@@ -13584,7 +13584,7 @@ body.sim-mode {
   display: none !important;
   background: transparent;
   border: none;
-  border-radius: 0;
+  border-radius: 6px;
   padding: 0;
   cursor: pointer;
   flex-direction: column;
@@ -13598,15 +13598,15 @@ body.sim-mode {
 }
 
 .navbar-hamburger:hover {
-  background: #2A2825;
+  background: #242220;
 }
 
 .navbar-menu-wrap.open .navbar-hamburger {
-  background: #2A2825;
+  background: #3A2418;
 }
 
 .navbar-menu-wrap.open .hamburger-bar {
-  background: #ED7D31;
+  background: #F0A06A;
 }
 
 .hamburger-bar {
@@ -13658,7 +13658,7 @@ body.sim-mode {
   padding: 0 10px;
   background: transparent;
   border: none;
-  border-radius: 0;
+  border-radius: 6px;
   color: rgba(244, 239, 233, 0.84);
   font-family: 'gg sans', 'Noto Sans', 'Segoe UI', Arial, Helvetica, sans-serif;
   font-size: 12px;
@@ -13671,13 +13671,21 @@ body.sim-mode {
 }
 
 .navbar-menu-item:hover {
-  background: #1F1E1D;
+  background: #242220;
   color: #FFFFFF;
 }
 
 .navbar-menu-item.active {
-  background: #2A2825;
-  color: #ED7D31;
+  background: #3A2418;
+  color: #F0A06A;
+}
+
+.navbar-menu-item:hover img.nav-icon {
+  filter: brightness(0) invert(1);
+}
+
+.navbar-menu-item.active img.nav-icon {
+  filter: brightness(0) invert(72%) sepia(41%) saturate(760%) hue-rotate(330deg) brightness(101%);
 }
 
 .navbar-menu-item .nav-icon {
