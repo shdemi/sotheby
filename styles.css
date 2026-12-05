@@ -13189,14 +13189,15 @@ body.sim-mode {
   color: #E9DCCD;
 }
 
-/* Colours come from the logo's cream (#E9DCCD): labels and icons are that
-   cream, hover is a warm dark block, the open board a solid cream block with
-   dark-brown text. */
+/* Colours come from the logo's cream (#E9DCCD) and the Home cards: labels and
+   icons are cream, hover is a warm dark block, and the open board is a card -
+   smoked fill, faint edge, the cards' soft orange glow. */
 .nav-link.active,
 .nav-link.active:hover {
-  background: #E9DCCD;
+  box-shadow: 0 0 8px rgba(181, 88, 41, 0.35), 0 0 18px rgba(181, 88, 41, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  background: #1C1A19;
   border-color: transparent;
-  color: #2A221B;
+  color: #E9DCCD;
 }
 
 .nav-icon {
@@ -13217,7 +13218,7 @@ body.sim-mode {
 }
 
 .nav-link.active img.nav-icon {
-  filter: brightness(0) invert(12%) sepia(20%) saturate(900%) hue-rotate(350deg);
+  filter: brightness(0) invert(93%) sepia(9%) saturate(390%) hue-rotate(337deg) brightness(97%);
 }
 
 /* Right cluster: Everything pushed far to the right */
@@ -13307,9 +13308,10 @@ body.sim-mode {
 }
 
 .lang-dropdown-wrap.open .lang-dropdown-btn {
+  box-shadow: 0 0 8px rgba(181, 88, 41, 0.35), 0 0 18px rgba(181, 88, 41, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
   border-color: transparent;
-  background: #E9DCCD;
-  color: #2A221B;
+  background: #1C1A19;
+  color: #E9DCCD;
 }
 
 .dropdown-caret {
@@ -13412,8 +13414,9 @@ body.sim-mode {
 }
 
 .cn-dropdown-wrap.open .cn-dropdown-btn {
+  box-shadow: 0 0 8px rgba(181, 88, 41, 0.35), 0 0 18px rgba(181, 88, 41, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
   border-color: transparent;
-  background: #E9DCCD;
+  background: #1C1A19;
 }
 
 .cn-dropdown-icon {
@@ -13607,11 +13610,12 @@ body.sim-mode {
 }
 
 .navbar-menu-wrap.open .navbar-hamburger {
-  background: #E9DCCD;
+  box-shadow: 0 0 8px rgba(181, 88, 41, 0.35), 0 0 18px rgba(181, 88, 41, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  background: #1C1A19;
 }
 
 .navbar-menu-wrap.open .hamburger-bar {
-  background: #2A221B;
+  background: #E9DCCD;
 }
 
 .hamburger-bar {
@@ -13681,8 +13685,9 @@ body.sim-mode {
 }
 
 .navbar-menu-item.active {
-  background: #E9DCCD;
-  color: #2A221B;
+  box-shadow: 0 0 8px rgba(181, 88, 41, 0.35), 0 0 18px rgba(181, 88, 41, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  background: #1C1A19;
+  color: #E9DCCD;
 }
 
 .navbar-menu-item:hover img.nav-icon {
@@ -13690,7 +13695,7 @@ body.sim-mode {
 }
 
 .navbar-menu-item.active img.nav-icon {
-  filter: brightness(0) invert(12%) sepia(20%) saturate(900%) hue-rotate(350deg);
+  filter: brightness(0) invert(93%) sepia(9%) saturate(390%) hue-rotate(337deg) brightness(97%);
 }
 
 .navbar-menu-item .nav-icon {
