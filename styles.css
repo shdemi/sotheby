@@ -24139,8 +24139,8 @@ select.is-enhanced-native,
   cursor: grab;
   user-select: none;
   scrollbar-width: thin;
-  scrollbar-color: #3a3b3f #0F0F0F;
   font-family: 'gg sans', 'Noto Sans', 'Segoe UI', Arial, Helvetica, sans-serif;
+  scrollbar-color: #5a4a40 transparent;
 }
 
 .tlg-scroller.is-dragging {
@@ -24156,8 +24156,8 @@ select.is-enhanced-native,
   position: sticky;
   top: 0;
   z-index: 5;
-  background: #0F0F0F;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(18, 17, 16, 0.94);
+  border-bottom: 1px solid rgba(208, 81, 38, 0.35);
 }
 
 .tlg-months {
@@ -24280,13 +24280,15 @@ select.is-enhanced-native,
   height: var(--tlg-bar-h, 36px);
   box-sizing: border-box;
   display: flex;
-  align-items: center;
   overflow: visible;
   background: var(--tlg-color);
-  border-radius: 7px;
   cursor: pointer;
   z-index: 2;
   transition: filter 0.15s ease, transform 0.15s ease;
+  border-radius: 4px;
+  align-items: stretch;
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.07), rgba(0, 0, 0, 0.12));
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
 }
 
 .tlg-bar:hover {
@@ -24355,7 +24357,6 @@ select.is-enhanced-native,
   right: 0;
   bottom: 0;
   top: auto;
-  height: 48px;
   width: auto;
   max-width: min(50%, 200px);
   pointer-events: none;
@@ -24364,6 +24365,7 @@ select.is-enhanced-native,
   z-index: 3;
   -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 40%);
   mask-image: linear-gradient(to right, transparent 0%, #000 40%);
+  height: 66px;
 }
 
 .tlg-bar.is-banner .tlg-bar-art img {
@@ -24376,23 +24378,24 @@ select.is-enhanced-native,
 }
 
 .tlg-bar-title {
-  position: sticky;
-  left: 10px;
   z-index: 1;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 0 10px;
   flex: 0 1 auto;
   min-width: 0;
-  max-width: calc(100% - 20px);
-  font-size: 0.8rem;
   font-weight: 700;
-  color: #FFFFFF;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  position: static;
+  left: auto;
+  padding: 0;
+  max-width: 100%;
+  font-family: var(--primary-font);
+  font-size: 0.92rem;
+  color: #F4EFE9;
 }
 
 .tlg-bar-title span {
@@ -24402,12 +24405,105 @@ select.is-enhanced-native,
 
 .tlg-ver {
   flex: none;
-  padding: 0 6px;
-  background: rgba(0, 0, 0, 0.35);
-  border-radius: 4px;
-  font-size: 0.64rem;
   font-style: normal;
   font-weight: 700;
+  background: rgba(0, 0, 0, 0.32);
+  border-radius: 3px;
+  font-size: 0.6rem;
+  padding: 1px 6px;
+  letter-spacing: 0.04em;
+  color: #F4EFE9;
+}
+
+
+/* A bar reads like a line of the game's event calendar: tags on top, the
+   name, then the dates, all pinned to the visible left edge. */
+.tlg-bar-text {
+  position: sticky;
+  left: 10px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  max-width: calc(100% - 20px);
+  padding: 0 12px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+}
+
+.tlg-bar-tags {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.tlg-tag {
+  flex: none;
+  padding: 1px 6px;
+  background: rgba(0, 0, 0, 0.32);
+  border-radius: 3px;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #F4EFE9;
+  text-shadow: none;
+}
+
+.tlg-tag.is-live {
+  background: rgba(74, 222, 128, 0.28);
+}
+
+.tlg-tag.is-pred {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.tlg-bar-dates {
+  font-family: var(--primary-font);
+  font-size: 0.72rem;
+  color: rgba(244, 239, 233, 0.82);
+  white-space: nowrap;
+}
+
+/* Section bands (Summon Banners / Events / Permanent), like the calendar's
+   side tabs: a faint band with an orange-railed label pinned to the left. */
+.tlg-group {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px solid rgba(208, 81, 38, 0.3);
+  background: rgba(255, 255, 255, 0.015);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.tlg-group-label {
+  position: sticky;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 16px 0 12px;
+  border-left: 3px solid #D05126;
+  border-radius: 0;
+  background: linear-gradient(to right, rgba(208, 81, 38, 0.28), rgba(208, 81, 38, 0));
+  font-family: var(--primary-font);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #E6D9A6;
+}
+
+.tlg-group-label em {
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #B5B5B3;
 }
 
 .tlg-dur,
@@ -24689,17 +24785,18 @@ select.is-enhanced-native,
   overflow-y: auto;
 }
 
-/* The timeline keeps its dark field: the coloured banner bars need it. */
+/* The timeline sits on the site wallpaper under a smoked layer, like the
+   other boards, so the coloured bars read without a flat black field. */
 .board-section > .timeline-board {
   position: relative;
   padding: 0;
   min-height: 0;
   overflow: hidden;
-  background: #0F0F0F;
   border: 1px solid #B55829;
   border-top: none;
-  border-radius: 0;
   box-shadow: 0 0 8px rgba(181, 88, 41, 0.28), 0 0 18px rgba(181, 88, 41, 0.12);
+  background: linear-gradient(rgba(10, 9, 8, 0.55), rgba(10, 9, 8, 0.55)), url("images/background.png") center / cover no-repeat;
+  border-radius: 0 20px 0 0;
 }
 
 /* The board's direct panes sit on the wallpaper, like a modal body. */
@@ -24710,6 +24807,11 @@ select.is-enhanced-native,
 /* Statistics: the toolbar alone, the widgets below keep their own frames. */
 .stats-wrapper > .mainboard-toolbar.board-head {
   margin-bottom: 14px;
+}
+
+/* Timeline: filter and search start at the left, the counters stay right. */
+#timeline-toolbar.board-head {
+  justify-content: flex-start;
 }
 
 /* Home: an empty toolbar is not drawn. */

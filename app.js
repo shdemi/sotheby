@@ -23759,8 +23759,9 @@ function timelineCardHtml(b, addedSet) {
 }
 
 const TLG_DAY_W = 28;
-const TLG_BAR_H = 36;
-const TLG_ROW_H = 54;
+const TLG_BAR_H = 58;
+const TLG_ROW_H = 70;
+const TLG_GROUP_H = 30;
 const TLG_ROW_PAD = Math.round((TLG_ROW_H - TLG_BAR_H) / 2);
 const TLG_GROUP_GAP = 20;
 const TLG_DUR_H = 20;
@@ -23858,26 +23859,32 @@ function renderTimelineGantt(content, items, prevTrack) {
     r.x = Math.round((sMs - rangeStart) / TLG_DAY_MS) * TLG_DAY_W;
     r.w = r.days * TLG_DAY_W;
     r.title = timelineBannerTitle(r.item);
-    r.narrow = r.w < 150;
+    r.narrow = r.w < 170;
     r.reserve = r.narrow ? Math.min(320, 84 + r.title.length * 7) : 64;
   }
   const sorter = (a, b) => a.x - b.x || b.w - a.w || timelineSortBanners(a.item, b.item);
-  const bannerRows = rows.filter((r) => !r.isEvent).sort(sorter);
-  const eventRows = rows.filter((r) => r.isEvent).sort(sorter);
-  const bannerLanes = tlgPackLanes(bannerRows);
-  const eventLanes = tlgPackLanes(eventRows);
+  // Three sections, like the game's own event calendar: summon banners, the
+  // time-limited events, then everything that has no end date (permanent).
+  const bannerRows = rows.filter((r) => !r.isEvent && !r.open).sort(sorter);
+  const eventRows = rows.filter((r) => r.isEvent && !r.open).sort(sorter);
+  const permRows = rows.filter((r) => r.open).sort(sorter);
+  const groups = [
+    { key: "banners", label: t("timeline.groupBanners") || "Summon Banners", rows: bannerRows },
+    { key: "events", label: t("timeline.groupEvents") || "Events", rows: eventRows },
+    { key: "permanent", label: t("timeline.groupPermanent") || "Permanent", rows: permRows },
+  ].filter((g) => g.rows.length);
 
-  // Banners on top, one short breath, then the events. No empty lane between them.
   let cursorY = 0;
-  if (bannerLanes) {
-    for (const r of bannerRows) r.rowTop = cursorY + r.lane * TLG_ROW_H;
-    cursorY += bannerLanes * TLG_ROW_H;
-  }
-  if (bannerLanes && eventLanes) cursorY += TLG_GROUP_GAP;
-  if (eventLanes) {
-    for (const r of eventRows) r.rowTop = cursorY + r.lane * TLG_ROW_H;
-    cursorY += eventLanes * TLG_ROW_H;
-  }
+  let groupsHtml = "";
+  groups.forEach((g, gi) => {
+    if (gi > 0) cursorY += TLG_GROUP_GAP;
+    const lanes = tlgPackLanes(g.rows);
+    const groupTop = cursorY;
+    cursorY += TLG_GROUP_H;
+    for (const r of g.rows) r.rowTop = cursorY + r.lane * TLG_ROW_H;
+    cursorY += lanes * TLG_ROW_H;
+    groupsHtml += `<div class="tlg-group" data-group="${g.key}" style="top:${groupTop}px;height:${cursorY - groupTop}px"><span class="tlg-group-label">${escapeHtml(g.label)}<em>${g.rows.length}</em></span></div>`;
+  });
   const bodyH = Math.max(TLG_ROW_H, cursorY) + 16;
 
   // Header: months (sticky label) + days
@@ -23939,11 +23946,15 @@ function renderTimelineGantt(content, items, prevTrack) {
     const artHtml = art
       ? `<span class="tlg-bar-art"><img src="${escapeHtml(art)}" alt="" loading="lazy" onerror="this.parentElement.style.display='none';" /></span>`
       : "";
-    const verHtml = version && !r.narrow ? `<em class="tlg-ver">${escapeHtml(String(version).replace(/^v/i, ""))}</em>` : "";
+    const verHtml = version ? `<em class="tlg-ver">${escapeHtml(String(version).replace(/^v/i, ""))}</em>` : "";
+    const kindLabel = r.isEvent ? kind : (typeof calcKindLabel === "function" ? calcKindLabel(kind) : kind);
+    const tagsHtml = `<span class="tlg-bar-tags"><span class="tlg-tag">${escapeHtml(kindLabel)}</span>${verHtml}${isLive ? `<span class="tlg-tag is-live">${escapeHtml(t("timeline.live") || "Live")}</span>` : ""}${isPred ? `<span class="tlg-tag is-pred">${escapeHtml(t("timeline.predicted") || "Predicted")}</span>` : ""}</span>`;
+    const md = (iso) => `${Number(iso.slice(5, 7))}/${Number(iso.slice(8, 10))}`;
+    const shortDates = `${md(r.start)} - ${r.end ? md(r.end) : "∞"}`;
     const bar = `
       <div class="${cls}" data-kind="${escapeHtml(kind)}" ${idAttr} style="left:${r.x}px;top:${top}px;width:${r.w}px" title="${escapeHtml(`${r.title}\n${dateText}`)}">
         ${artHtml}
-        ${r.narrow ? "" : `<span class="tlg-bar-title">${verHtml}<span>${escapeHtml(r.title)}</span></span>`}
+        ${r.narrow ? "" : `<span class="tlg-bar-text">${tagsHtml}<span class="tlg-bar-title"><span>${escapeHtml(r.title)}</span></span><span class="tlg-bar-dates">${escapeHtml(shortDates)}</span></span>`}
       </div>`;
     const outLeft = r.x + r.w + 8;
     const durTop = top + Math.round((TLG_BAR_H - TLG_DUR_H) / 2);
@@ -23962,10 +23973,11 @@ function renderTimelineGantt(content, items, prevTrack) {
           <span class="tlg-today-pill" style="left:${todayLeft}px">${escapeHtml(nowText)}</span>
         </div>
         <div class="tlg-body" style="height:${bodyH}px;--tlg-day-w:${TLG_DAY_W}px;--tlg-bar-h:${TLG_BAR_H}px">
+          ${groupsHtml}
           ${monthLines}
           ${patchLines}
           <div class="tlg-today-line" id="timeline-today-marker" style="left:${todayLeft}px"></div>
-          ${[...bannerRows, ...eventRows].map(barHtml).join("")}
+          ${[...bannerRows, ...eventRows, ...permRows].map(barHtml).join("")}
         </div>
       </div>
     </div>`;
