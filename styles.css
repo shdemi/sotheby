@@ -13920,6 +13920,20 @@ body.sim-mode {
   background: rgba(0, 0, 0, 0.03);
 }
 
+/* Appearance and Manage are one pair: same orange edge, same cream icon in
+   every state, so one never reads as the other's highlighted twin. */
+#mainboard-toolbar #btn-appearance .mainboard-icon-img,
+#mainboard-toolbar #btn-manage-all .mainboard-icon-img {
+  filter: brightness(0) invert(93%) sepia(9%) saturate(390%) hue-rotate(337deg) brightness(97%);
+}
+
+#mainboard-toolbar #btn-appearance:focus-visible,
+#mainboard-toolbar #btn-manage-all:focus-visible {
+  outline: none;
+  background: rgba(208, 81, 38, 0.15);
+  border-color: #ED7D31;
+}
+
 #mainboard-toolbar #btn-appearance:hover,
 #mainboard-toolbar #btn-manage-all:hover {
   background: rgba(208, 81, 38, 0.15);
