@@ -24876,11 +24876,11 @@ select.is-enhanced-native,
   height: clamp(500px, calc(100vh - 190px), 860px);
   min-height: 440px;
   overflow: hidden;
-  background: url("images/background.png") center / cover no-repeat;
-  border: 1px solid #B55829;
-  border-radius: 0 20px 0 0;
-  box-shadow: 0 0 8px rgba(181, 88, 41, 0.28), 0 0 18px rgba(181, 88, 41, 0.12);
   font-family: 'gg sans', 'Noto Sans', 'Segoe UI', Arial, Helvetica, sans-serif;
+  background: #111111;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 }
 
 .board-section > .tierlist-board {
