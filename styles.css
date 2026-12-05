@@ -3046,7 +3046,7 @@ body::before {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(236, 229, 217, 0.045);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-left: 3px solid #D05126;
   padding: 8px 12px;
@@ -6492,7 +6492,7 @@ a.credit-name:hover {
   gap: 6px;
   min-height: 96px;
   border: 1px dashed rgba(181, 181, 179, 0.4);
-  background: rgba(0, 0, 0, 0.25);
+  background: rgba(236, 229, 217, 0.07);
   color: #B5B5B3;
   cursor: pointer;
   font-family: var(--mono-font);
@@ -6633,7 +6633,7 @@ body.team-resizing * {
 /* ---- Bottom strip: characters not committed to any team ---- */
 .team-unused-wrap {
   border-top: none;
-  background: rgba(0, 0, 0, 0.28);
+  background: rgba(236, 229, 217, 0.045);
   flex: 0 0 auto;
   /* Height comes from the shared split ratio, so the handle can resize it */
   height: calc(var(--team-strip-ratio, 0.32) * 100%);
@@ -8096,7 +8096,7 @@ body.guide-rail-resizing * {
   gap: 14px;
   padding: 14px 16px;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(0, 0, 0, 0.28);
+  background: rgba(236, 229, 217, 0.045);
   border-radius: 2px;
 }
 
@@ -8714,7 +8714,7 @@ body.guide-rail-resizing * {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #B5B5B3;
-  background: rgba(0, 0, 0, 0.35);
+  background: rgba(236, 229, 217, 0.07);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 2px;
   cursor: pointer;
@@ -8806,7 +8806,7 @@ body.guide-rail-resizing * {
   gap: 16px;
   align-items: flex-end;
   padding: 12px 14px;
-  background: rgba(0, 0, 0, 0.35);
+  background: rgba(236, 229, 217, 0.045);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 4px;
   overflow-x: auto;
@@ -10371,7 +10371,7 @@ body.guide-rail-resizing * {
   flex-direction: column;
   gap: 16px;
   padding: 20px;
-  background: rgba(0, 0, 0, 0.28);
+  background: rgba(236, 229, 217, 0.045);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -10497,7 +10497,7 @@ body.guide-rail-resizing * {
   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
   gap: 12px;
   padding: 12px;
-  background: rgba(0, 0, 0, 0.35);
+  background: rgba(236, 229, 217, 0.045);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
@@ -10524,7 +10524,7 @@ body.guide-rail-resizing * {
 
 .psychube-amp-desc-box {
   padding: 14px 16px;
-  background: rgba(0, 0, 0, 0.3);
+  background: rgba(236, 229, 217, 0.045);
   border-left: 3px solid #ED7D31;
   font-size: 0.84rem;
   line-height: 1.6;
@@ -10548,7 +10548,7 @@ body.guide-rail-resizing * {
   flex-direction: column;
   gap: 8px;
   padding: 12px;
-  background: rgba(0, 0, 0, 0.25);
+  background: rgba(236, 229, 217, 0.045);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
@@ -11478,7 +11478,7 @@ body.guide-rail-resizing * {
   text-transform: uppercase;
   padding: 3px 8px;
   color: #B5B5B3;
-  background: rgba(0, 0, 0, 0.28);
+  background: rgba(236, 229, 217, 0.07);
   border: 1px solid rgba(181, 181, 179, 0.35);
   cursor: pointer;
   white-space: nowrap;
@@ -11814,7 +11814,7 @@ body.guide-rail-resizing * {
 /* The plan's own headers (Team, Notes, Rounds) match the other modals' flat spine. */
 #rotations-board .rot-block > .archetype-section-header {
   border-left-color: #D05126;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(236, 229, 217, 0.045);
 }
 
 /* The tuning ability closes the team row. It carries the same surface and
@@ -14075,7 +14075,7 @@ body.sim-mode {
 
 .planner-toolbar .btn-secondary {
   border-radius: 0;
-  background: rgba(0, 0, 0, 0.25);
+  background: rgba(236, 229, 217, 0.07);
   border: 1px solid rgba(181, 181, 179, 0.55);
   color: #ECE5D9;
   transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
@@ -14278,7 +14278,7 @@ body.sim-mode {
   align-items: center;
   gap: 4px;
   padding: 8px 6px 6px;
-  background: rgba(0, 0, 0, 0.22);
+  background: rgba(236, 229, 217, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 4px;
   cursor: pointer;
@@ -14435,7 +14435,7 @@ body.sim-mode {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(236, 229, 217, 0.07);
   border: 1px solid rgba(181, 181, 179, 0.5);
   border-radius: 3px;
   font-size: 0.7rem;
@@ -14532,7 +14532,7 @@ body.sim-mode {
 .planner-owned-input {
   width: 76px;
   height: 26px;
-  background: rgba(0, 0, 0, 0.45);
+  background: rgba(236, 229, 217, 0.07);
   border: 1px solid rgba(181, 181, 179, 0.5);
   border-radius: 3px;
   padding: 0 6px;
@@ -15199,7 +15199,7 @@ span.planner-char-tile-img {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.32);
+  background: rgba(236, 229, 217, 0.07);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 3px;
   cursor: pointer;
@@ -16479,7 +16479,7 @@ span.planner-char-tile-img {
   align-items: center;
   gap: 5px;
   padding: 3px 8px;
-  background: rgba(0, 0, 0, 0.28);
+  background: rgba(236, 229, 217, 0.07);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-left: 2px solid #8f8f8d;
   border-radius: 0;
@@ -16802,7 +16802,7 @@ span.planner-char-tile-img {
 /* ---- The balance chart ---- */
 .calc-chart {
   padding: 8px 10px 4px;
-  background: rgba(0, 0, 0, 0.3);
+  background: rgba(236, 229, 217, 0.045);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 4px;
 }
@@ -18687,7 +18687,7 @@ span.planner-char-tile-img {
   width: 100%;
   border: 1px dashed rgba(224, 149, 50, 0.4);
   border-radius: 2px;
-  background: rgba(0, 0, 0, 0.28);
+  background: rgba(0, 0, 0, 0.1);
   padding: 40px 24px;
   text-align: center;
   display: flex;
@@ -19777,7 +19777,7 @@ span.planner-char-tile-img {
   align-items: center;
   gap: 10px;
   padding: 10px 14px;
-  background: rgba(0, 0, 0, 0.42);
+  background: rgba(236, 229, 217, 0.045);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -19834,7 +19834,7 @@ span.planner-char-tile-img {
   position: relative;
   width: 52px;
   padding: 0;
-  background: rgba(0, 0, 0, 0.35);
+  background: rgba(236, 229, 217, 0.07);
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-bottom: none;
   cursor: pointer;
@@ -19864,7 +19864,7 @@ span.planner-char-tile-img {
   position: relative;
   width: 100%;
   height: 52px;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(236, 229, 217, 0.07);
   display: block;
   overflow: hidden;
 }
@@ -20043,7 +20043,7 @@ span.planner-char-tile-img {
   align-items: center;
   height: 28px;
   padding: 0 10px;
-  background: rgba(0, 0, 0, 0.36);
+  background: rgba(236, 229, 217, 0.07);
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 3px;
   color: #ECE5D9;
@@ -20055,7 +20055,7 @@ span.planner-char-tile-img {
 
 .mane-source-link:hover {
   border-color: rgba(224, 149, 50, 0.75);
-  background: rgba(0, 0, 0, 0.55);
+  background: rgba(236, 229, 217, 0.07);
   color: #ffd38a;
 }
 
@@ -20088,7 +20088,7 @@ span.planner-char-tile-img {
 }
 
 .mane-rules-box {
-  background: rgba(0, 0, 0, 0.28);
+  background: rgba(236, 229, 217, 0.045);
   border: 1px solid rgba(255, 255, 255, 0.08);
   padding: 8px 12px;
   font-size: 0.78rem;
@@ -20566,7 +20566,7 @@ span.planner-char-tile-img {
   grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
   gap: 8px;
   padding: 10px 12px;
-  background: rgba(0, 0, 0, 0.25);
+  background: rgba(236, 229, 217, 0.045);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-top: none;
 }
@@ -20601,7 +20601,7 @@ span.planner-char-tile-img {
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 8px;
   padding: 10px 12px;
-  background: rgba(0, 0, 0, 0.25);
+  background: rgba(236, 229, 217, 0.045);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-top: none;
 }
@@ -20710,7 +20710,7 @@ span.planner-char-tile-img {
   font-size: 0.78rem;
   font-weight: 600;
   color: #e4ddd0;
-  background: rgba(0, 0, 0, 0.38);
+  background: rgba(236, 229, 217, 0.07);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 2px;
 }
@@ -21446,7 +21446,7 @@ body.modal-open {
 #mainboard-toolbar .mainboard-action-pill {
   height: 32px;
   padding: 0 12px;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(236, 229, 217, 0.07);
   border: 1px solid #B5B5B3;
   border-radius: 4px;
   color: #ECE5D9;
@@ -21643,11 +21643,11 @@ body.modal-open {
 }
 
 #builds-board .farmshop-card {
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(236, 229, 217, 0.045);
 }
 
 #tierlist-board .arch-table-wrap {
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(236, 229, 217, 0.045);
 }
 
 #builds-board .build-section-toggle {
@@ -21674,6 +21674,14 @@ body.modal-open {
 
 #builds-board .build-section.is-collapsed .build-section-toggle {
   transform: rotate(-90deg);
+}
+
+#builds-board .build-section.is-collapsed > :not(.build-section-title) {
+  display: none !important;
+}
+
+#builds-board .build-section-chart.is-collapsed {
+  flex: none;
 }
 
 #appearance-modal .listing-tier-card,
@@ -21714,10 +21722,10 @@ select.is-enhanced-native,
   gap: 8px;
   height: 30px;
   padding: 0 10px;
-  background: rgba(0, 0, 0, 0.4);
-  border: 1px solid #B5B5B3;
+  background: rgba(236, 229, 217, 0.07);
+  border: 1px solid #D05126;
   border-radius: 4px;
-  color: #ffffff;
+  color: #ECE5D9;
   font-family: 'gg sans', 'Noto Sans', 'Segoe UI', Arial, Helvetica, sans-serif;
   font-size: 0.78rem;
   font-weight: 600;
@@ -21727,15 +21735,17 @@ select.is-enhanced-native,
 }
 
 .discord-select-btn:hover {
-  background: #18181B;
-  border-color: #3F3F46;
+  background: rgba(208, 81, 38, 0.16);
+  border-color: #ED7D31;
+  color: #ffffff;
 }
 
 .discord-select-btn.is-open,
 .discord-select-btn:focus-visible {
-  background: #18181B;
-  border-color: rgba(237, 125, 49, 0.7);
-  box-shadow: 0 0 0 3px rgba(237, 125, 49, 0.15);
+  background: rgba(208, 81, 38, 0.26);
+  border-color: #ED7D31;
+  color: #ffffff;
+  box-shadow: 0 0 8px rgba(208, 81, 38, 0.35);
   outline: none;
 }
 
@@ -21758,11 +21768,11 @@ select.is-enhanced-native,
   min-width: 140px;
   max-height: 260px;
   overflow-y: auto;
-  padding: 4px;
-  background: rgba(0, 0, 0, 0.4);
-  border: 1px solid #B5B5B3;
-  border-radius: 4px;
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.78);
+  padding: 6px;
+  background: #1F1C1A url("images/background.png") center / cover no-repeat;
+  border: 1px solid #B55829;
+  border-radius: 0 12px 0 12px;
+  box-shadow: 0 0 8px rgba(181, 88, 41, 0.35), 0 14px 34px rgba(0, 0, 0, 0.6);
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -21803,12 +21813,13 @@ select.is-enhanced-native,
 }
 
 .discord-select-option:hover {
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(236, 229, 217, 0.1);
   color: #ffffff;
 }
 
 .discord-select-option.is-selected {
-  background: rgba(208, 81, 38, 0.22);
+  background: rgba(208, 81, 38, 0.26);
+  box-shadow: inset 2px 0 0 #ED7D31;
   color: #ffffff;
   font-weight: 600;
 }
@@ -21951,7 +21962,7 @@ select.is-enhanced-native,
 }
 
 .home-reset-btn {
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(236, 229, 217, 0.07);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 4px;
   color: #B5B5B3;
@@ -21991,7 +22002,7 @@ select.is-enhanced-native,
 .home-widget[data-widget="banners"] {
   width: 260px;
   padding: 8px 10px 10px;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(0, 0, 0, 0.24);
   border-color: rgba(255, 255, 255, 0.08);
 }
 
@@ -22295,7 +22306,7 @@ select.is-enhanced-native,
   padding: 0 9px;
   border-radius: 4px;
   border: 1px solid rgba(255, 255, 255, 0.05);
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(236, 229, 217, 0.07);
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -22583,7 +22594,7 @@ select.is-enhanced-native,
   width: fit-content;
   padding: 3px 9px;
   border-radius: 4px;
-  background: rgba(17, 18, 20, 0.78);
+  background: rgba(17, 18, 20, 0.5);
   backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.1);
   font-family: var(--primary-font);
@@ -23819,10 +23830,10 @@ select.is-enhanced-native,
 #tracker-add-modal .discord-select-btn {
   width: 100%;
   height: 36px;
-  background: rgba(0, 0, 0, 0.4);
-  border: 1px solid #B5B5B3;
+  background: rgba(236, 229, 217, 0.07);
+  border: 1px solid #D05126;
   border-radius: 4px;
-  color: #ffffff;
+  color: #ECE5D9;
   font-family: 'gg sans', 'Noto Sans', 'Segoe UI', Arial, Helvetica, sans-serif;
   box-sizing: border-box;
 }
@@ -24289,7 +24300,7 @@ select.is-enhanced-native,
    "‹ 05 SAT · 09:44 ›" pill on the today line, 34px bars packed 4px apart
    with square-ish corners, and slim section labels. */
 .tlg.is-compact .tlg-head {
-  background: rgba(14, 13, 12, 0.96);
+  background: rgba(14, 13, 12, 0.7);
 }
 
 .tlg.is-compact .tlg-months,
@@ -24516,8 +24527,8 @@ select.is-enhanced-native,
   grid-template-columns: 260px minmax(0, 1fr);
   gap: 0;
   min-height: 0;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(236, 229, 217, 0.14);
+  background: rgba(236, 229, 217, 0.04);
 }
 
 #builds-board .fsx-list {
@@ -24525,8 +24536,8 @@ select.is-enhanced-native,
   flex-direction: column;
   gap: 2px;
   padding: 8px;
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(0, 0, 0, 0.3);
+  border-right: 1px solid rgba(236, 229, 217, 0.14);
+  background: rgba(236, 229, 217, 0.06);
   align-self: stretch;
 }
 
@@ -24545,7 +24556,7 @@ select.is-enhanced-native,
   align-items: center;
   justify-content: center;
   gap: 0;
-  background: #1A1816;
+  background: rgba(236, 229, 217, 0.12);
 }
 
 #builds-board .fsx-cur-icon {
@@ -24589,7 +24600,7 @@ select.is-enhanced-native,
   align-items: center;
   gap: 14px;
   padding-bottom: 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(236, 229, 217, 0.16);
 }
 
 #builds-board .fsx-detail-cur {
@@ -24661,8 +24672,8 @@ select.is-enhanced-native,
   align-items: center;
   gap: 4px;
   padding: 10px 6px 8px;
-  background: rgba(0, 0, 0, 0.4);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--fsx-rarity, #6f6f6d) 22%, transparent), rgba(236, 229, 217, 0.07) 70%);
+  border: 1px solid rgba(236, 229, 217, 0.16);
   border-bottom: 2px solid var(--fsx-rarity, #6f6f6d);
   border-radius: 0;
   transition: border-color 0.15s ease, background 0.15s ease;
@@ -24671,11 +24682,11 @@ select.is-enhanced-native,
 #builds-board .fsx-tile:hover {
   border-color: #ED7D31;
   border-bottom-color: var(--fsx-rarity, #6f6f6d);
-  background: rgba(208, 81, 38, 0.08);
+  background: linear-gradient(180deg, rgba(208, 81, 38, 0.28), rgba(236, 229, 217, 0.1) 70%);
 }
 
 #builds-board .fsx-group.is-skip .fsx-tile {
-  opacity: 0.6;
+  opacity: 0.72;
 }
 
 #builds-board .fsx-tile-score {
@@ -24693,7 +24704,7 @@ select.is-enhanced-native,
   font-size: 0.66rem;
   line-height: 1.25;
   text-align: center;
-  color: #B5B5B3;
+  color: #D6D0C6;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   line-clamp: 2;
@@ -24760,7 +24771,7 @@ select.is-enhanced-native,
   z-index: 30;
   font-family: 'gg sans', 'Noto Sans', 'Segoe UI', Arial, Helvetica, sans-serif;
   margin-bottom: 0;
-  background: rgba(10, 9, 8, 0.35);
+  background: rgba(236, 229, 217, 0.035);
   border: 1px solid #B55829;
   border-radius: 0 20px 0 0;
   box-shadow: 0 0 8px rgba(181, 88, 41, 0.28), 0 0 18px rgba(181, 88, 41, 0.12);
@@ -24790,7 +24801,7 @@ select.is-enhanced-native,
   gap: 6px;
   height: 32px;
   padding: 0 12px;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(236, 229, 217, 0.07);
   border: 1px solid #B5B5B3;
   border-radius: 4px;
   color: #ECE5D9;
@@ -24806,7 +24817,7 @@ select.is-enhanced-native,
 .board-head .btn:not(.builds-mode-btn):not(.mainboard-icon-btn):hover,
 .board-head .rotations-back:hover,
 .board-head .board-back:hover {
-  background: rgba(181, 181, 179, 0.12);
+  background: rgba(236, 229, 217, 0.15);
   color: #ffffff;
 }
 
@@ -24871,52 +24882,49 @@ select.is-enhanced-native,
 
 /* The Timeline keeps the Suitcase surface, so its toolbar wears it too. */
 #timeline-toolbar.board-head {
-  background: #111111;
+  background: rgba(17, 17, 17, 0.62);
   border-color: rgba(255, 255, 255, 0.08);
   box-shadow: none;
   border-radius: 0;
 }
 
-/* Tabs: the Suitcase's All / Owned / Unowned chip group. */
+/* Tabs: separate pills, one per mode (owner's call 2026-12-05), same look as
+   the action pills; the open one is the orange wash. */
 .board-head .builds-mode-group {
   display: inline-flex;
-  align-items: stretch;
-  gap: 0;
-  height: 31px;
-  border: 1px solid #B5B5B3;
-  border-radius: 4px;
-  background: rgba(0, 0, 0, 0.03);
-  overflow: hidden;
-  box-sizing: border-box;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  height: auto;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
 }
 
 .board-head .builds-mode-btn {
-  height: auto;
-  padding: 0 12px;
-  background: transparent;
-  border: none;
-  border-right: 1px solid #B5B5B3;
-  border-radius: 0;
-  color: #B5B5B3;
+  height: 32px;
+  padding: 0 14px;
+  background: rgba(236, 229, 217, 0.07);
+  border: 1px solid #B5B5B3;
+  border-radius: 4px;
+  color: #ECE5D9;
   font-family: var(--primary-font);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   text-transform: none;
-}
-
-.board-head .builds-mode-btn:last-child,
-.board-head .builds-mode-btn:has(+ .builds-mode-btn[hidden]:last-child) {
-  border-right: none;
+  box-sizing: border-box;
 }
 
 .board-head .builds-mode-btn:hover {
-  background: rgba(181, 181, 179, 0.12);
+  background: rgba(236, 229, 217, 0.15);
   color: #ffffff;
 }
 
 .board-head .builds-mode-btn.is-active {
-  background: rgba(208, 81, 38, 0.22);
+  background: rgba(208, 81, 38, 0.28);
+  border-color: #D05126;
   color: #ffffff;
 }
 
@@ -24937,7 +24945,7 @@ select.is-enhanced-native,
   overflow: hidden;
   box-shadow: 0 0 8px rgba(181, 88, 41, 0.28), 0 0 18px rgba(181, 88, 41, 0.12);
   font-family: 'gg sans', 'Noto Sans', 'Segoe UI', Arial, Helvetica, sans-serif;
-  background: rgba(10, 9, 8, 0.35);
+  background: rgba(236, 229, 217, 0.035);
   border: 1px solid #B55829;
   border-top: none;
   clip-path: inset(0 -30px -30px -30px);
@@ -24955,7 +24963,7 @@ select.is-enhanced-native,
   padding: 0;
   min-height: 0;
   overflow: hidden;
-  background: #111111;
+  background: rgba(17, 17, 17, 0.62);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 0;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
@@ -25000,7 +25008,7 @@ select.is-enhanced-native,
    panel with a faint edge, the top-right corner and the soft orange glow, and
    a header with no rule under it. */
 .home-widget {
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(0, 0, 0, 0.24);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 0 20px 0 0;
   box-shadow: 0 0 8px rgba(181, 88, 41, 0.28), 0 0 18px rgba(181, 88, 41, 0.12);
@@ -25026,7 +25034,11 @@ select.is-enhanced-native,
   letter-spacing: 0.08em;
 }
 
-.tracker-dropzone .btn:hover {
+.tracker-dropzone .btn:not(.btn-primary) {
+  background: rgba(236, 229, 217, 0.07);
+}
+
+.tracker-dropzone .btn:not(.btn-primary):hover {
   background: rgba(208, 81, 38, 0.15);
   color: #ffffff;
 }
