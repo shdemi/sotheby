@@ -21733,9 +21733,9 @@ select.is-enhanced-native,
 }
 
 .home-contact-panel .home-section-head {
-  padding-bottom: 8px;
-  margin-bottom: 10px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 0;
+  margin-bottom: 8px;
+  border-bottom: none;
 }
 
 .home-contact-panel .home-section-title {
@@ -21752,9 +21752,9 @@ select.is-enhanced-native,
 }
 
 .home-credits-panel .home-section-head {
-  padding-bottom: 8px;
-  margin-bottom: 10px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 0;
+  margin-bottom: 8px;
+  border-bottom: none;
 }
 
 .home-credits-panel .home-section-title {
@@ -21822,9 +21822,9 @@ select.is-enhanced-native,
 }
 
 .home-about-panel .home-section-head {
-  padding-bottom: 8px;
-  margin-bottom: 10px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 0;
+  margin-bottom: 8px;
+  border-bottom: none;
 }
 
 .home-about-panel .home-section-title {
@@ -22311,9 +22311,9 @@ select.is-enhanced-native,
 }
 
 .home-events-panel .home-section-head {
-  padding-bottom: 8px;
-  margin-bottom: 6px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 0;
+  margin-bottom: 8px;
+  border-bottom: none;
 }
 
 .home-events-list {
@@ -24462,10 +24462,12 @@ select.is-enhanced-native,
   min-height: calc(100vh - 150px);
 }
 
-/* Home and Statistics widgets: the modal frame, one per widget. */
+/* Home and Statistics widgets all wear the Current banner card: a smoked dark
+   panel with a faint edge, the top-right corner and the soft orange glow, and
+   a header with no rule under it. */
 .home-widget {
-  background: url("images/background.png") center / cover no-repeat;
-  border: 1px solid #B55829;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 0 20px 0 0;
   box-shadow: 0 0 8px rgba(181, 88, 41, 0.28), 0 0 18px rgba(181, 88, 41, 0.12);
 }
