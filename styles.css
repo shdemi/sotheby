@@ -24582,20 +24582,16 @@ select.is-enhanced-native,
 }
 
 /* ---- The toolbar ---------------------------------------------------------
-   Every board has its own toolbar bar above it (12px gap below), made of the
-   board's material: wallpaper, 1px orange frame, top-right corner, soft glow.
-   Buttons in it are the boards' outlined caps buttons, tabs a segmented chip
-   group with an orange edge. */
+   Every board has its own toolbar bar above it, the same object as the
+   Suitcase's (`.mainboard-toolbar`: #111 bar, faint edge, 8px corners, 12px gap
+   below). Buttons in it are the Suitcase's action pills, tabs are its
+   segmented chip group, and the board itself is a separate framed card. */
 .board-section > .mainboard-toolbar.board-head {
   position: relative;
   z-index: 30;
   justify-content: space-between;
   gap: 10px;
   font-family: 'gg sans', 'Noto Sans', 'Segoe UI', Arial, Helvetica, sans-serif;
-  background: url("images/background.png") center / cover no-repeat;
-  border: 1px solid #B55829;
-  border-radius: 0 20px 0 0;
-  box-shadow: 0 0 8px rgba(181, 88, 41, 0.28), 0 0 18px rgba(181, 88, 41, 0.12);
 }
 
 .board-head > div {
@@ -24615,24 +24611,24 @@ select.is-enhanced-native,
   gap: 6px;
   height: 31px;
   padding: 0 12px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid #B5B5B3;
   border-radius: 4px;
+  color: #ECE5D9;
+  font-family: 'gg sans', 'Noto Sans', 'Segoe UI', Arial, Helvetica, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
   cursor: pointer;
   box-sizing: border-box;
-  background: rgba(0, 0, 0, 0.25);
-  border: 1px solid #D05126;
-  color: #ECE5D9;
-  font-family: var(--primary-font);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .board-head .btn:not(.builds-mode-btn):not(.mainboard-icon-btn):hover,
 .board-head .rotations-back:hover,
 .board-head .board-back:hover {
-  background: rgba(208, 81, 38, 0.15);
-  color: #FFFFFF;
+  background: rgba(181, 181, 179, 0.12);
+  color: #ffffff;
 }
 
 .board-head .btn[aria-pressed="true"]:not(.builds-mode-btn),
@@ -24652,37 +24648,17 @@ select.is-enhanced-native,
   object-fit: contain;
 }
 
-/* Search fields, chip groups and dropdown triggers in a board toolbar wear the
-   board's own material too: smoked fill, orange edge. */
-.board-head .search-input {
-  background-color: rgba(0, 0, 0, 0.35);
-  border-color: #D05126;
-}
-
-.board-head .filter-btn-group {
-  border-color: #B55829;
-  background: rgba(0, 0, 0, 0.25);
-}
-
-.board-head .filter-btn {
-  border-right-color: rgba(181, 88, 41, 0.6);
-}
-
-.board-head .timeline-count-badge {
-  color: #C9C2B8;
-}
-
 /* Tabs: the Suitcase's All / Owned / Unowned chip group. */
 .board-head .builds-mode-group {
   display: inline-flex;
   align-items: stretch;
   gap: 0;
   height: 31px;
+  border: 1px solid #B5B5B3;
   border-radius: 4px;
+  background: rgba(0, 0, 0, 0.03);
   overflow: hidden;
   box-sizing: border-box;
-  border: 1px solid #B55829;
-  background: rgba(0, 0, 0, 0.25);
 }
 
 .board-head .builds-mode-btn {
@@ -24690,14 +24666,14 @@ select.is-enhanced-native,
   padding: 0 12px;
   background: transparent;
   border: none;
+  border-right: 1px solid #B5B5B3;
   border-radius: 0;
+  color: #B5B5B3;
   font-family: var(--primary-font);
+  font-size: 0.72rem;
   font-weight: 700;
-  border-right: 1px solid rgba(181, 88, 41, 0.6);
-  color: #C9C2B8;
-  text-transform: uppercase;
-  font-size: 0.68rem;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.02em;
+  text-transform: none;
 }
 
 .board-head .builds-mode-btn:last-child,
@@ -24712,7 +24688,7 @@ select.is-enhanced-native,
 
 .board-head .builds-mode-btn.is-active {
   background: rgba(208, 81, 38, 0.22);
-  color: #FFFFFF;
+  color: #ffffff;
 }
 
 /* ---- The body ------------------------------------------------------------ */
