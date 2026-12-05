@@ -13168,7 +13168,7 @@ body.sim-mode {
   background: transparent;
   border: none;
   border-radius: 6px;
-  color: #B5B5B3;
+  color: rgba(233, 220, 205, 0.72);
   font-family: var(--primary-font);
   font-size: 0.74rem;
   font-weight: 700;
@@ -13184,18 +13184,19 @@ body.sim-mode {
 }
 
 .nav-link:hover {
-  background: #242220;
+  background: #242321;
   border-color: transparent;
-  color: #ffffff;
+  color: #E9DCCD;
 }
 
-/* The open board: a deep copper block with its label and icon in a soft copper
-   orange, so the accent reads without shouting. */
+/* Colours come from the logo's cream (#E9DCCD): labels and icons are that
+   cream, hover is a warm dark block, the open board a solid cream block with
+   dark-brown text. */
 .nav-link.active,
 .nav-link.active:hover {
-  background: #3A2418;
+  background: #E9DCCD;
   border-color: transparent;
-  color: #F0A06A;
+  color: #2A221B;
 }
 
 .nav-icon {
@@ -13205,14 +13206,18 @@ body.sim-mode {
   display: block;
 }
 
-/* The icons are grey PNGs: tint them with the label (white on hover, orange
-   when open) so icon and text always read as one colour. */
+/* The icons are grey PNGs: tint them with their label so icon and text always
+   read as one colour. */
+.nav-link img.nav-icon {
+  filter: brightness(0) invert(93%) sepia(9%) saturate(390%) hue-rotate(337deg) brightness(97%) opacity(0.72);
+}
+
 .nav-link:hover img.nav-icon {
-  filter: brightness(0) invert(1);
+  filter: brightness(0) invert(93%) sepia(9%) saturate(390%) hue-rotate(337deg) brightness(97%);
 }
 
 .nav-link.active img.nav-icon {
-  filter: brightness(0) invert(72%) sepia(41%) saturate(760%) hue-rotate(330deg) brightness(101%);
+  filter: brightness(0) invert(12%) sepia(20%) saturate(900%) hue-rotate(350deg);
 }
 
 /* Right cluster: Everything pushed far to the right */
@@ -13296,15 +13301,15 @@ body.sim-mode {
 }
 
 .lang-dropdown-btn:hover {
-  background: #242220;
+  background: #242321;
   border-color: transparent;
   color: #FFFFFF;
 }
 
 .lang-dropdown-wrap.open .lang-dropdown-btn {
   border-color: transparent;
-  background: #3A2418;
-  color: #F0A06A;
+  background: #E9DCCD;
+  color: #2A221B;
 }
 
 .dropdown-caret {
@@ -13402,13 +13407,13 @@ body.sim-mode {
 }
 
 .cn-dropdown-btn:hover {
-  background: #242220;
+  background: #242321;
   border-color: transparent;
 }
 
 .cn-dropdown-wrap.open .cn-dropdown-btn {
   border-color: transparent;
-  background: #3A2418;
+  background: #E9DCCD;
 }
 
 .cn-dropdown-icon {
@@ -13438,7 +13443,7 @@ body.sim-mode {
 }
 
 .bgm-toggle-btn:hover {
-  background: #242220;
+  background: #242321;
   border-color: transparent;
   color: #FFFFFF;
 }
@@ -13575,7 +13580,7 @@ body.sim-mode {
 }
 
 .navbar-right #btn-json:hover {
-  background: #242220;
+  background: #242321;
   border-color: transparent;
   color: #FFFFFF;
 }
@@ -13598,15 +13603,15 @@ body.sim-mode {
 }
 
 .navbar-hamburger:hover {
-  background: #242220;
+  background: #242321;
 }
 
 .navbar-menu-wrap.open .navbar-hamburger {
-  background: #3A2418;
+  background: #E9DCCD;
 }
 
 .navbar-menu-wrap.open .hamburger-bar {
-  background: #F0A06A;
+  background: #2A221B;
 }
 
 .hamburger-bar {
@@ -13671,21 +13676,21 @@ body.sim-mode {
 }
 
 .navbar-menu-item:hover {
-  background: #242220;
+  background: #242321;
   color: #FFFFFF;
 }
 
 .navbar-menu-item.active {
-  background: #3A2418;
-  color: #F0A06A;
+  background: #E9DCCD;
+  color: #2A221B;
 }
 
 .navbar-menu-item:hover img.nav-icon {
-  filter: brightness(0) invert(1);
+  filter: brightness(0) invert(93%) sepia(9%) saturate(390%) hue-rotate(337deg) brightness(97%);
 }
 
 .navbar-menu-item.active img.nav-icon {
-  filter: brightness(0) invert(72%) sepia(41%) saturate(760%) hue-rotate(330deg) brightness(101%);
+  filter: brightness(0) invert(12%) sepia(20%) saturate(900%) hue-rotate(350deg);
 }
 
 .navbar-menu-item .nav-icon {
