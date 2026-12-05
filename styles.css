@@ -125,7 +125,7 @@ input[type="number"] {
 }
 
 select option {
-  background-color: #1C1C1C;
+  background-color: rgba(70, 64, 58, 0.72);
   color: #ECE5D9;
   padding: 6px 10px;
 }
@@ -785,7 +785,7 @@ body::before {
 }
 
 .btn-primary {
-  background: #111111;
+  background: rgba(70, 64, 58, 0.72);
   color: #B5B5B3;
   border: 1px solid #B5B5B3;
   box-shadow: none;
@@ -848,7 +848,7 @@ body::before {
 
 .showcase-board {
   position: relative;
-  background: #111111;
+  background: rgba(70, 64, 58, 0.72);
   padding: 22px 22px 18px;
   border-radius: 0;
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -1884,7 +1884,7 @@ body::before {
   justify-content: center;
   height: 38px;
   padding: 3px;
-  background: #111111;
+  background: rgba(70, 64, 58, 0.72);
   border: 1px solid #676767;
   border-radius: 0;
   cursor: pointer;
@@ -2257,7 +2257,7 @@ body::before {
   height: 18px;
   border-radius: 0;
   border: 1px solid #B5B5B3;
-  background: rgba(0, 0, 0, 0.45);
+  background: rgba(236, 229, 217, 0.100);
   position: relative;
   transition: all 0.2s;
   box-sizing: border-box;
@@ -2305,7 +2305,7 @@ body::before {
   height: 64px;
   object-fit: cover;
   border: 1px solid rgba(181, 181, 179, 0.35);
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(236, 229, 217, 0.100);
   box-sizing: border-box;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
@@ -2402,7 +2402,7 @@ body::before {
   gap: 8px;
   flex-wrap: wrap;
   padding: 9px 14px;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(236, 229, 217, 0.100);
   border-left: 3px solid var(--tier-color, #D05126);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   box-sizing: border-box;
@@ -2487,7 +2487,7 @@ body::before {
   letter-spacing: 0.02em;
   padding: 5px 9px;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(0, 0, 0, 0.3);
+  background: rgba(236, 229, 217, 0.100);
   color: #FFFFFF;
   width: 110px;
   box-sizing: border-box;
@@ -2501,7 +2501,7 @@ body::before {
 .listing-tier-label-input:focus {
   outline: none;
   border-color: #D05126;
-  background: rgba(0, 0, 0, 0.45);
+  background: rgba(236, 229, 217, 0.100);
 }
 
 /* "BG" / "Border" / "BOLD" labels inside each tier header row */
@@ -2751,7 +2751,7 @@ body::before {
 
 .options-char-preview-box {
   border: 1px solid #B5B5B3;
-  background: rgba(0, 0, 0, 0.25);
+  background: rgba(236, 229, 217, 0.100);
   padding: 12px;
   display: flex;
   flex-direction: column;
@@ -2884,7 +2884,7 @@ body::before {
 /* Illustrate Live Preview Helpers */
 .customize-preview-box {
   border: 1px solid rgba(215, 177, 85, 0.3);
-  background: rgba(0, 0, 0, 0.35);
+  background: rgba(236, 229, 217, 0.100);
   padding: 8px 10px;
   display: flex;
   flex-direction: column;
@@ -2946,7 +2946,7 @@ body::before {
   display: flex;
   align-items: flex-start;
   gap: 16px;
-  background: rgba(0, 0, 0, 0.28);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.05);
   padding: 12px 14px;
   box-sizing: border-box;
@@ -3046,7 +3046,7 @@ body::before {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-left: 3px solid #D05126;
   padding: 8px 12px;
@@ -3079,7 +3079,7 @@ body::before {
   align-items: center;
   gap: 10px;
   padding: 10px 12px;
-  background: rgba(0, 0, 0, 0.25);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.14);
   cursor: pointer;
   transition: all 0.15s ease;
@@ -3110,7 +3110,7 @@ body::before {
 
 .archetype-grid-item:hover {
   border-color: rgba(208, 81, 38, 0.6);
-  background: rgba(0, 0, 0, 0.35);
+  background: rgba(236, 229, 217, 0.100);
 }
 
 /* Checked State: mimics the DPS box (deep orange border + muted orange-brown fill + highlighted diamond and text) */
@@ -3176,7 +3176,7 @@ body::before {
 
 /* Group header: same bar style as Display Options section headers */
 #customize-modal .custom-category-header {
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-left: 3px solid #D05126;
   padding: 8px 12px;
@@ -3206,7 +3206,7 @@ body::before {
 /* Section titles share the same "el" frame as group headers */
 #customize-modal .custom-style-section-title {
   display: block;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-left: 3px solid #D05126;
   padding: 6px 12px;
@@ -3229,7 +3229,7 @@ body::before {
 /* Preview boxes: white border, slightly larger inner text */
 #customize-modal .customize-preview-box {
   border: 1px solid rgba(255, 255, 255, 0.35);
-  background: rgba(0, 0, 0, 0.25);
+  background: rgba(236, 229, 217, 0.100);
 }
 
 #customize-modal .customize-preview-header {
@@ -3246,7 +3246,7 @@ body::before {
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.3px;
-  background: #111111;
+  background: rgba(70, 64, 58, 0.72);
   border: 1px solid #676767;
   color: #BFBFBF;
 }
@@ -3644,7 +3644,7 @@ body::before {
 
 :is(#listing-modal, #roster-modal, #confirm-modal, #export-json-modal, #edit-modal) :is(.search-input, .listing-tier-select) {
   font-family: 'gg sans', 'Noto Sans', 'Segoe UI', Arial, Helvetica, sans-serif;
-  background-color: rgba(0, 0, 0, 0.35);
+  background-color: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(181, 181, 179, 0.35);
   border-radius: 0;
   color: #E5E7EB;
@@ -3750,7 +3750,7 @@ body::before {
 /* Ownership toggle (shared by the Character and Psychube setting modals) */
 #edit-modal .toggle-group,
 #chube-modal .toggle-group {
-  background: #111111;
+  background: rgba(70, 64, 58, 0.72);
   border: 1px solid #676767;
 }
 
@@ -3777,7 +3777,7 @@ body::before {
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.3px;
-  background: #111111;
+  background: rgba(70, 64, 58, 0.72);
   border: 1px solid #676767;
   color: #BFBFBF;
 }
@@ -3798,7 +3798,7 @@ body::before {
 
 /* Skin quick picks */
 #edit-modal .btn-pill-skin {
-  background: #111111;
+  background: rgba(70, 64, 58, 0.72);
   border: 1px solid #676767;
 }
 
@@ -3819,7 +3819,7 @@ body::before {
 }
 
 #edit-modal .pattern-help-box {
-  background: #111111;
+  background: rgba(70, 64, 58, 0.72);
   border: 1px solid #676767;
   color: #B5B5B3;
 }
@@ -4394,7 +4394,7 @@ body::before {
   height: 30px;
   object-fit: cover;
   border: 1px solid #B5B5B3;
-  background: #111111;
+  background: rgba(70, 64, 58, 0.72);
   display: block;
 }
 
@@ -4466,7 +4466,7 @@ body::before {
 .bulk-opt {
   min-width: 34px;
   padding: 5px 9px;
-  background: #111111;
+  background: rgba(70, 64, 58, 0.72);
   border: 1px solid #676767;
   color: #BFBFBF;
   font-family: 'gg sans', 'Noto Sans', 'Segoe UI', Arial, Helvetica, sans-serif;
@@ -6571,7 +6571,7 @@ a.credit-name:hover {
 .team-export-unused {
   padding: 12px 18px 18px;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(0, 0, 0, 0.22);
+  background: rgba(236, 229, 217, 0.096);
 }
 
 .team-export-unused-head {
@@ -6633,7 +6633,7 @@ body.team-resizing * {
 /* ---- Bottom strip: characters not committed to any team ---- */
 .team-unused-wrap {
   border-top: none;
-  background: rgba(0, 0, 0, 0.28);
+  background: rgba(236, 229, 217, 0.100);
   flex: 0 0 auto;
   /* Height comes from the shared split ratio, so the handle can resize it */
   height: calc(var(--team-strip-ratio, 0.32) * 100%);
@@ -6821,7 +6821,7 @@ body.team-resizing * {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: rgba(0, 0, 0, 0.45);
+  background: rgba(236, 229, 217, 0.100);
   border-left: 3px solid #D05126;
   padding: 7px 12px;
 }
@@ -7774,7 +7774,7 @@ body.guide-rail-resizing * {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.28);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(181, 181, 179, 0.4);
   cursor: pointer;
   opacity: 0.8;
@@ -8096,7 +8096,7 @@ body.guide-rail-resizing * {
   gap: 14px;
   padding: 14px 16px;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(0, 0, 0, 0.28);
+  background: rgba(236, 229, 217, 0.100);
   border-radius: 2px;
 }
 
@@ -8116,7 +8116,7 @@ body.guide-rail-resizing * {
   flex-direction: column;
   gap: 10px;
   padding: 12px 14px;
-  background: rgba(0, 0, 0, 0.2);
+  background: rgba(236, 229, 217, 0.090);
   border: 1px solid rgba(255, 255, 255, 0.05);
   border-radius: 2px;
 }
@@ -8126,7 +8126,7 @@ body.guide-rail-resizing * {
   flex-direction: column;
   gap: 14px;
   padding: 12px 14px;
-  background: rgba(0, 0, 0, 0.2);
+  background: rgba(236, 229, 217, 0.090);
   border: 1px solid rgba(255, 255, 255, 0.05);
   border-radius: 2px;
 }
@@ -8321,7 +8321,7 @@ body.guide-rail-resizing * {
   font-weight: 700;
   letter-spacing: 0.04em;
   color: #B5B5B3;
-  background: rgba(0, 0, 0, 0.35);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 2px;
   cursor: pointer;
@@ -8612,7 +8612,7 @@ body.guide-rail-resizing * {
   flex-direction: column;
   gap: 16px;
   padding: 20px;
-  background: rgba(0, 0, 0, 0.28);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -8679,7 +8679,7 @@ body.guide-rail-resizing * {
   flex-wrap: wrap;
   gap: 12px;
   padding: 12px;
-  background: rgba(0, 0, 0, 0.22);
+  background: rgba(236, 229, 217, 0.096);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
@@ -8752,7 +8752,7 @@ body.guide-rail-resizing * {
   align-items: center;
   align-self: flex-start;
   padding: 3px;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 4px;
 }
@@ -8806,7 +8806,7 @@ body.guide-rail-resizing * {
   gap: 16px;
   align-items: flex-end;
   padding: 12px 14px;
-  background: rgba(0, 0, 0, 0.35);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 4px;
   overflow-x: auto;
@@ -9504,7 +9504,7 @@ body.guide-rail-resizing * {
   align-items: center;
   gap: 14px;
   padding: 18px 12px;
-  background: rgba(0, 0, 0, 0.35);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 4px;
   position: relative;
@@ -9615,7 +9615,7 @@ body.guide-rail-resizing * {
   justify-content: flex-start;
   gap: 6px;
   border: 1px solid rgba(255, 255, 255, 0.15);
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(236, 229, 217, 0.100);
   padding: 10px 8px;
   width: 105px;
   min-width: 105px;
@@ -9794,7 +9794,7 @@ body.guide-rail-resizing * {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
   padding: 24px 16px 20px;
-  background: rgba(0, 0, 0, 0.35);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 4px;
 }
@@ -9917,7 +9917,7 @@ body.guide-rail-resizing * {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(236, 229, 217, 0.100);
   border-radius: 50%;
   pointer-events: none;
   z-index: 4;
@@ -10371,7 +10371,7 @@ body.guide-rail-resizing * {
   flex-direction: column;
   gap: 16px;
   padding: 20px;
-  background: rgba(0, 0, 0, 0.28);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -10430,7 +10430,7 @@ body.guide-rail-resizing * {
   flex-direction: column;
   gap: 16px;
   padding: 16px;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
@@ -10470,7 +10470,7 @@ body.guide-rail-resizing * {
   font-family: var(--mono-font);
   font-size: 13px;
   font-weight: 700;
-  background: rgba(0, 0, 0, 0.45);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.2);
   color: #B5B5B3;
   cursor: pointer;
@@ -10497,7 +10497,7 @@ body.guide-rail-resizing * {
   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
   gap: 12px;
   padding: 12px;
-  background: rgba(0, 0, 0, 0.35);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
@@ -10524,7 +10524,7 @@ body.guide-rail-resizing * {
 
 .psychube-amp-desc-box {
   padding: 14px 16px;
-  background: rgba(0, 0, 0, 0.3);
+  background: rgba(236, 229, 217, 0.100);
   border-left: 3px solid #ED7D31;
   font-size: 0.84rem;
   line-height: 1.6;
@@ -10548,7 +10548,7 @@ body.guide-rail-resizing * {
   flex-direction: column;
   gap: 8px;
   padding: 12px;
-  background: rgba(0, 0, 0, 0.25);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
@@ -10611,7 +10611,7 @@ body.guide-rail-resizing * {
   flex-direction: column;
   gap: 18px;
   padding: 24px;
-  background: rgba(0, 0, 0, 0.28);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -10719,7 +10719,7 @@ body.guide-rail-resizing * {
   flex-direction: column;
   gap: 20px;
   padding: 24px;
-  background: rgba(0, 0, 0, 0.28);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -11806,7 +11806,7 @@ body.guide-rail-resizing * {
 .rot-block > .build-notes {
   margin: 0;
   padding: 12px 16px;
-  background: rgba(0, 0, 0, 0.22);
+  background: rgba(236, 229, 217, 0.096);
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 2px;
 }
@@ -11814,7 +11814,7 @@ body.guide-rail-resizing * {
 /* The plan's own headers (Team, Notes, Rounds) match the other modals' flat spine. */
 #rotations-board .rot-block > .archetype-section-header {
   border-left-color: #D05126;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(236, 229, 217, 0.100);
 }
 
 /* The tuning ability closes the team row. It carries the same surface and
@@ -11829,7 +11829,7 @@ body.guide-rail-resizing * {
   padding: 7px 14px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 2px;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(236, 229, 217, 0.100);
 }
 
 /* Sized like the member portraits, so the icon carries the tile. */
@@ -11854,13 +11854,13 @@ body.guide-rail-resizing * {
   padding: 7px 14px 7px 7px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 2px;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(236, 229, 217, 0.100);
   transition: border-color 0.15s ease, background 0.15s ease;
 }
 
 .rot-member:hover {
   border-color: rgba(237, 125, 49, 0.45);
-  background: rgba(0, 0, 0, 0.34);
+  background: rgba(236, 229, 217, 0.100);
 }
 
 .rot-member-avatar {
@@ -12021,7 +12021,7 @@ body.guide-rail-resizing * {
   position: absolute;
   transform: translateY(-50%);
   padding: 2px 10px;
-  background: #111111;
+  background: rgba(70, 64, 58, 0.72);
   border: 1.5px solid rgba(223, 223, 223, 0.5);
   border-radius: 5px;
   font-family: 'Amiri', var(--serif-font);
@@ -12043,7 +12043,7 @@ body.guide-rail-resizing * {
   min-width: 100%;
   box-sizing: border-box;
   padding: calc(12px * var(--rot-scale, 1)) calc(16px * var(--rot-scale, 1));
-  background: rgba(0, 0, 0, 0.22);
+  background: rgba(236, 229, 217, 0.096);
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 2px;
 }
@@ -12117,7 +12117,7 @@ body.guide-rail-resizing * {
   padding: 0 calc(12px * var(--rot-scale, 1)) 0 calc(10px * var(--rot-scale, 1));
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-left: calc(3px * var(--rot-scale, 1)) solid #D05126;
-  background: rgba(0, 0, 0, 0.35);
+  background: rgba(236, 229, 217, 0.100);
   border-radius: 2px;
   font-family: 'Amiri', var(--serif-font);
   font-size: calc(0.9rem * var(--rot-scale, 1));
@@ -12485,7 +12485,7 @@ body.guide-rail-resizing * {
   height: calc(81px * var(--rot-scale, 1));
   box-sizing: border-box;
   border: 1px solid rgba(237, 125, 49, 0.55);
-  background: rgba(0, 0, 0, 0.35);
+  background: rgba(236, 229, 217, 0.100);
   overflow: hidden;
 }
 .rot-slot-tuning-note {
@@ -12565,7 +12565,7 @@ body.guide-rail-resizing * {
   display: inline-block;
   max-width: calc(340px * var(--rot-scale, 1));
   padding: calc(2px * var(--rot-scale, 1)) calc(10px * var(--rot-scale, 1));
-  background: #111111;
+  background: rgba(70, 64, 58, 0.72);
   border: 1.5px solid rgba(223, 223, 223, 0.5);
   border-radius: calc(5px * var(--rot-scale, 1));
   font-family: 'Amiri', var(--serif-font);
@@ -12827,7 +12827,7 @@ body.guide-rail-resizing * {
 .char-mats-ins-btn {
   width: 32px;
   height: 32px;
-  background: rgba(0, 0, 0, 0.45);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.2);
   cursor: pointer;
   transition: all 0.15s ease;
@@ -13710,7 +13710,7 @@ body.sim-mode {
 .mainboard-toolbar {
   width: 100%;
   margin: 0 0 12px 0;
-  background: #111111;
+  background: rgba(70, 64, 58, 0.72);
   border: 1px solid rgba(255, 255, 255, 0.08);
   /* Same 4px corner as the Appearance button and the search field, but a 4px
      curve disappears on a 1232×50 bar, so the bar read square next to them.
@@ -14127,7 +14127,7 @@ body.sim-mode {
   min-width: 168px;
   max-width: 260px;
   padding: 0 26px 0 10px;
-  background-color: rgba(0, 0, 0, 0.35);
+  background-color: rgba(236, 229, 217, 0.100);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0h10L5 6z' fill='%23B5B5B3'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 9px center;
@@ -14146,7 +14146,7 @@ body.sim-mode {
 
 .planner-shop-select:hover {
   border-color: rgba(237, 125, 49, 0.75);
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: rgba(236, 229, 217, 0.100);
 }
 
 .planner-shop-select:focus-visible {
@@ -14278,7 +14278,7 @@ body.sim-mode {
   align-items: center;
   gap: 4px;
   padding: 8px 6px 6px;
-  background: rgba(0, 0, 0, 0.22);
+  background: rgba(236, 229, 217, 0.096);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 4px;
   cursor: pointer;
@@ -14286,7 +14286,7 @@ body.sim-mode {
 }
 
 .planner-card:hover {
-  background: rgba(0, 0, 0, 0.38);
+  background: rgba(236, 229, 217, 0.100);
   border-color: rgba(237, 125, 49, 0.5);
 }
 
@@ -14906,7 +14906,7 @@ body.sim-mode {
   font-family: inherit;
   text-align: left;
   --planner-rarity: #D05126;
-  background: rgba(0, 0, 0, 0.32);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-left: 3px solid var(--planner-rarity);
   border-radius: 0;
@@ -14921,7 +14921,7 @@ body.sim-mode {
 .planner-char-card[data-rarity="2"] { --planner-rarity: #7FC98D; }
 
 .planner-char-card:hover {
-  background: rgba(0, 0, 0, 0.45);
+  background: rgba(236, 229, 217, 0.100);
   border-color: rgba(237, 125, 49, 0.55);
   border-left-color: var(--planner-rarity);
 }
@@ -14987,7 +14987,7 @@ body.sim-mode {
   padding: 0;
   border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 2px;
-  background: rgba(0, 0, 0, 0.35);
+  background: rgba(236, 229, 217, 0.100);
   color: transparent;
   cursor: pointer;
   transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
@@ -15127,7 +15127,7 @@ body.sim-mode {
   aspect-ratio: 1 / 1;
   padding: 0;
   overflow: hidden;
-  background: rgba(0, 0, 0, 0.28);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid #D05126;
   border-radius: 0;
   cursor: pointer;
@@ -15302,7 +15302,7 @@ span.planner-char-tile-img {
   flex-direction: column;
   padding: 0;
   overflow: hidden;
-  background: rgba(0, 0, 0, 0.28);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 4px;
 }
@@ -15454,7 +15454,7 @@ span.planner-char-tile-img {
   align-items: center;
   gap: 8px;
   padding: 4px 6px;
-  background: rgba(0, 0, 0, 0.2);
+  background: rgba(236, 229, 217, 0.090);
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 4px;
 }
@@ -15590,7 +15590,7 @@ span.planner-char-tile-img {
 
 .planner-field-select:hover {
   border-color: rgba(237, 125, 49, 0.75);
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: rgba(236, 229, 217, 0.100);
 }
 
 .planner-field-select:focus-visible {
@@ -15683,7 +15683,7 @@ span.planner-char-tile-img {
   position: relative;
   padding: 0;
   overflow: hidden;
-  background: rgba(0, 0, 0, 0.45);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(181, 181, 179, 0.45);
   border-radius: 3px;
   cursor: pointer;
@@ -15915,7 +15915,7 @@ span.planner-char-tile-img {
   width: 96px;
   height: 32px;
   padding: 0 10px;
-  background-color: rgba(0, 0, 0, 0.35);
+  background-color: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(181, 181, 179, 0.45);
   border-radius: 3px;
   color: #ECE5D9;
@@ -15930,7 +15930,7 @@ span.planner-char-tile-img {
 
 .planner-vigor-input:hover {
   border-color: rgba(237, 125, 49, 0.75);
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: rgba(236, 229, 217, 0.100);
 }
 
 .planner-vigor-input:focus {
@@ -16065,7 +16065,7 @@ span.planner-char-tile-img {
   max-width: 64px;
   height: 22px;
   padding: 0 2px;
-  background: rgba(0, 0, 0, 0.45);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 3px;
   color: #ffffff;
@@ -16258,7 +16258,7 @@ span.planner-char-tile-img {
    with white text on the side that is chosen. */
 .planner-sheet .toggle-group {
   margin-top: 8px;
-  background: #111111;
+  background: rgba(70, 64, 58, 0.72);
   border: 1px solid #676767;
 }
 
@@ -16641,7 +16641,7 @@ span.planner-char-tile-img {
   gap: 8px;
   min-width: 0;
   padding: 6px 8px;
-  background: rgba(0, 0, 0, 0.3);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 4px;
   cursor: pointer;
@@ -16802,7 +16802,7 @@ span.planner-char-tile-img {
 /* ---- The balance chart ---- */
 .calc-chart {
   padding: 8px 10px 4px;
-  background: rgba(0, 0, 0, 0.3);
+  background: rgba(236, 229, 217, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 4px;
 }
@@ -17115,7 +17115,7 @@ span.planner-char-tile-img {
      same colour lifted enough to print as text — `#B10202` on black is invisible. */
   --calc-kind: rgba(237, 125, 49, 0.45);
   --calc-kind-ink: #ED7D31;
-  background: rgba(0, 0, 0, 0.32);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-left: 3px solid var(--calc-kind);
   border-radius: 0;
@@ -17156,7 +17156,7 @@ span.planner-char-tile-img {
 
 .calc-card:hover,
 .calc-card.is-hover {
-  background: rgba(0, 0, 0, 0.45);
+  background: rgba(236, 229, 217, 0.100);
   border-color: rgba(237, 125, 49, 0.45);
 }
 
@@ -17184,7 +17184,7 @@ span.planner-char-tile-img {
   border-radius: 50%;
   object-fit: cover;
   display: block;
-  background: rgba(0, 0, 0, 0.45);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(181, 181, 179, 0.35);
 }
 
@@ -17366,7 +17366,7 @@ span.planner-char-tile-img {
   align-items: baseline;
   gap: 4px;
   padding: 2px 6px;
-  background: rgba(0, 0, 0, 0.35);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(181, 181, 179, 0.25);
   border-radius: 3px;
   font-size: 0.64rem;
@@ -17459,7 +17459,7 @@ span.planner-char-tile-img {
   width: 84px;
   height: 28px;
   padding: 0 8px;
-  background: rgba(0, 0, 0, 0.45);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(181, 181, 179, 0.5);
   border-radius: 3px;
   color: #ffffff;
@@ -17590,7 +17590,7 @@ span.planner-char-tile-img {
   --calc-kind-ink: #ED7D31;
   font-family: inherit;
   text-align: left;
-  background: rgba(0, 0, 0, 0.3);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-left: 3px solid var(--calc-kind);
   border-radius: 4px;
@@ -17807,7 +17807,7 @@ span.planner-char-tile-img {
     "note note";
   gap: 2px 10px;
   padding: 8px 10px;
-  background: rgba(0, 0, 0, 0.3);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-left: 2px solid rgba(237, 125, 49, 0.45);
   border-radius: 4px;
@@ -17870,7 +17870,7 @@ span.planner-char-tile-img {
   flex-direction: column;
   gap: 4px;
   padding: 8px 10px;
-  background: rgba(0, 0, 0, 0.3);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 4px;
   min-width: 0;
@@ -17926,7 +17926,7 @@ span.planner-char-tile-img {
   flex-direction: column;
   gap: 2px;
   padding: 8px 10px;
-  background: rgba(0, 0, 0, 0.32);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 4px;
 }
@@ -18717,7 +18717,7 @@ span.planner-char-tile-img {
   flex-direction: column;
   gap: 10px;
   border-right: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(0, 0, 0, 0.22);
+  background: rgba(236, 229, 217, 0.096);
 }
 
 .tracker-rail-section-head {
@@ -18736,7 +18736,7 @@ span.planner-char-tile-img {
 .tracker-pool-card {
   width: 100%;
   text-align: left;
-  background: rgba(0, 0, 0, 0.28);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 2px;
   padding: 9px 12px;
@@ -18848,7 +18848,7 @@ span.planner-char-tile-img {
   flex-direction: column;
   gap: 7px;
   padding: 10px 11px;
-  background: rgba(0, 0, 0, 0.28);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 2px;
 }
@@ -19007,7 +19007,7 @@ span.planner-char-tile-img {
 }
 
 .tracker-dist-card {
-  background: rgba(0, 0, 0, 0.28);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 2px;
   padding: 10px 12px 8px;
@@ -19176,7 +19176,7 @@ span.planner-char-tile-img {
 }
 
 .tracker-kpi-card {
-  background: rgba(0, 0, 0, 0.32);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 2px;
   padding: 11px 13px;
@@ -19254,7 +19254,7 @@ span.planner-char-tile-img {
   flex-wrap: wrap;
   padding: 6px 12px;
   border-left: 3px solid #E09532;
-  background: rgba(0, 0, 0, 0.36);
+  background: rgba(236, 229, 217, 0.100);
 }
 
 .tracker-section-title {
@@ -19279,7 +19279,7 @@ span.planner-char-tile-img {
   gap: 10px;
   padding: 6px 10px;
   border-radius: 2px;
-  background: rgba(0, 0, 0, 0.28);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.06);
   font-family: var(--mono-font);
   font-variant-numeric: tabular-nums;
@@ -19399,7 +19399,7 @@ span.planner-char-tile-img {
   padding: 2px 7px;
   border-radius: 2px;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(0, 0, 0, 0.35);
+  background: rgba(236, 229, 217, 0.100);
   color: #B5B5B3;
   font-family: var(--mono-font);
   font-size: 0.65rem;
@@ -19418,7 +19418,7 @@ span.planner-char-tile-img {
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 2px;
   overflow-x: auto;
-  background: rgba(0, 0, 0, 0.28);
+  background: rgba(236, 229, 217, 0.100);
 }
 
 .tracker-history-table {
@@ -19512,7 +19512,7 @@ span.planner-char-tile-img {
 }
 
 #tracker-add-modal :is(.tracker-inline-input, .tracker-select-sm) {
-  background-color: rgba(0, 0, 0, 0.35);
+  background-color: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(181, 181, 179, 0.35);
   color: #ECE5D9;
   color-scheme: dark;
@@ -19596,7 +19596,7 @@ span.planner-char-tile-img {
   flex-wrap: wrap;
   gap: 6px;
   padding: 10px 12px;
-  background: rgba(0, 0, 0, 0.28);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 2px;
 }
@@ -19777,7 +19777,7 @@ span.planner-char-tile-img {
   align-items: center;
   gap: 10px;
   padding: 10px 14px;
-  background: rgba(0, 0, 0, 0.42);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -19812,7 +19812,7 @@ span.planner-char-tile-img {
   align-items: flex-start;
   gap: 8px;
   padding: 12px 14px;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-top: none;
   box-sizing: border-box;
@@ -19943,7 +19943,7 @@ span.planner-char-tile-img {
 .tierlist-coming-soon {
   padding: 36px 20px;
   text-align: center;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.08);
   color: #a8a299;
 }
@@ -19994,7 +19994,7 @@ span.planner-char-tile-img {
   min-width: 150px;
   height: 30px;
   padding: 0 26px 0 10px;
-  background-color: rgba(0, 0, 0, 0.42);
+  background-color: rgba(236, 229, 217, 0.100);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0h10L5 6z' fill='%23B5B5B3'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 8px center;
@@ -20077,7 +20077,7 @@ span.planner-char-tile-img {
 
 .mane-support-chip {
   padding: 2px 8px;
-  background: rgba(0, 0, 0, 0.36);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.1);
   color: #ECE5D9;
 }
@@ -20088,7 +20088,7 @@ span.planner-char-tile-img {
 }
 
 .mane-rules-box {
-  background: rgba(0, 0, 0, 0.28);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.08);
   padding: 8px 12px;
   font-size: 0.78rem;
@@ -20114,7 +20114,7 @@ span.planner-char-tile-img {
   width: 100%;
   overflow-x: auto;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(236, 229, 217, 0.100);
 }
 
 .mane-table {
@@ -20137,7 +20137,7 @@ span.planner-char-tile-img {
 }
 
 .mane-table thead tr {
-  background: rgba(0, 0, 0, 0.48);
+  background: rgba(236, 229, 217, 0.100);
 }
 
 .mane-table thead th {
@@ -20566,7 +20566,7 @@ span.planner-char-tile-img {
   grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
   gap: 8px;
   padding: 10px 12px;
-  background: rgba(0, 0, 0, 0.25);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-top: none;
 }
@@ -20601,7 +20601,7 @@ span.planner-char-tile-img {
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 8px;
   padding: 10px 12px;
-  background: rgba(0, 0, 0, 0.25);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-top: none;
 }
@@ -20739,7 +20739,7 @@ span.planner-char-tile-img {
 .farmshop-rules-list {
   margin: 0;
   padding: 10px 14px 12px 28px;
-  background: rgba(0, 0, 0, 0.25);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-top: none;
   display: flex;
@@ -20768,7 +20768,7 @@ span.planner-char-tile-img {
 .farmshop-shop-card {
   display: flex;
   flex-direction: column;
-  background: rgba(0, 0, 0, 0.3);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: 4px;
   overflow: hidden;
@@ -20781,7 +20781,7 @@ span.planner-char-tile-img {
   flex-wrap: wrap;
   gap: 8px;
   padding: 10px 12px;
-  background: rgba(0, 0, 0, 0.42);
+  background: rgba(236, 229, 217, 0.100);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -20897,7 +20897,7 @@ span.planner-char-tile-img {
   font-family: monospace;
   font-size: 0.76rem;
   color: #d6cfc3;
-  background: rgba(0, 0, 0, 0.35);
+  background: rgba(236, 229, 217, 0.100);
   padding: 1px 6px;
   border-radius: 3px;
 }
@@ -20933,7 +20933,7 @@ span.planner-char-tile-img {
   min-width: 50px;
   max-width: 78px;
   padding: 5px 5px 4px;
-  background: rgba(0, 0, 0, 0.36);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 4px;
 }
@@ -21643,11 +21643,11 @@ body.modal-open {
 }
 
 #builds-board .farmshop-card {
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(236, 229, 217, 0.100);
 }
 
 #tierlist-board .arch-table-wrap {
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(236, 229, 217, 0.100);
 }
 
 #builds-board .build-section-toggle {
@@ -21686,7 +21686,7 @@ body.modal-open {
 
 #appearance-modal .listing-tier-card,
 #appearance-modal .listing-card {
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 4px;
 }
@@ -21696,7 +21696,7 @@ body.modal-open {
 }
 
 #appearance-panel-tiers .listing-tier-name-input {
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid #B5B5B3;
   color: #ffffff;
 }
@@ -21835,7 +21835,7 @@ select.is-enhanced-native,
 #team-presets-modal .team-recommend-card,
 #team-recommend-modal .team-preset-card,
 #team-recommend-modal .team-recommend-card {
-  background: rgba(0, 0, 0, 0.4) !important;
+  background: rgba(236, 229, 217, 0.100) !important;
   background-image: none !important;
   border: 1px solid rgba(255, 255, 255, 0.07) !important;
   border-radius: 4px;
@@ -21853,7 +21853,7 @@ select.is-enhanced-native,
 #chube-bulk-modal .portray-grid-btn,
 #chube-bulk-modal .euphoria-chip,
 #chube-bulk-modal .res-pattern-btn {
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(236, 229, 217, 0.100);
   border-color: rgba(255, 255, 255, 0.1);
   border-radius: 4px;
 }
@@ -21870,7 +21870,7 @@ select.is-enhanced-native,
 #chube-bulk-modal .portray-grid-btn.active,
 #chube-bulk-modal .euphoria-chip.active,
 #chube-bulk-modal .res-pattern-btn.active {
-  background: rgba(0, 0, 0, 0.4) !important;
+  background: rgba(236, 229, 217, 0.100) !important;
   border-color: #E6D9A6 !important;
   color: #E6D9A6 !important;
 }
@@ -21884,7 +21884,7 @@ select.is-enhanced-native,
 #timeline-detail-modal .stats-card,
 #timeline-detail-modal .credit-card,
 #timeline-detail-modal .timeline-detail-section {
-  background: #161616;
+  background: rgba(70, 64, 58, 0.72);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 4px;
 }
@@ -21898,7 +21898,7 @@ select.is-enhanced-native,
 #team-recommend-modal .team-preset-card,
 #team-recommend-modal .rotation-preset-card,
 #team-recommend-modal .team-recommend-card {
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 4px;
 }
@@ -21932,13 +21932,13 @@ select.is-enhanced-native,
 
 #planner-board .calc-picker-item,
 #planner-board .calc-info-section {
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 4px;
 }
 
 #planner-board .calc-picker-item:hover {
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(236, 229, 217, 0.100);
   border-color: rgba(230, 217, 166, 0.45);
 }
 
@@ -21951,7 +21951,7 @@ select.is-enhanced-native,
 #team-recommend-modal .team-preset-card:hover,
 #team-recommend-modal .rotation-preset-card:hover,
 #team-recommend-modal .team-recommend-card:hover {
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(236, 229, 217, 0.100);
   border-color: rgba(230, 217, 166, 0.45);
 }
 
@@ -21994,7 +21994,7 @@ select.is-enhanced-native,
   box-sizing: border-box;
   border-radius: 4px;
   padding: 10px 12px 12px;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.08);
   transition: left 0.24s cubic-bezier(0.22, 1, 0.36, 1), top 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.16s ease;
 }
@@ -22002,7 +22002,7 @@ select.is-enhanced-native,
 .home-widget[data-widget="banners"] {
   width: 260px;
   padding: 8px 10px 10px;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(236, 229, 217, 0.100);
   border-color: rgba(255, 255, 255, 0.08);
 }
 
@@ -23127,7 +23127,7 @@ select.is-enhanced-native,
 .timeline-card {
   --calc-kind: rgba(237, 125, 49, 0.45);
   --calc-kind-ink: #ED7D31;
-  background: #161616;
+  background: rgba(70, 64, 58, 0.72);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 4px;
   overflow: hidden;
@@ -23803,7 +23803,7 @@ select.is-enhanced-native,
 }
 
 #tracker-board #tracker-history-search {
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid #B5B5B3;
   border-radius: 4px;
   color: #ffffff;
@@ -24141,7 +24141,7 @@ select.is-enhanced-native,
   flex: none;
   font-style: normal;
   font-weight: 700;
-  background: rgba(0, 0, 0, 0.32);
+  background: rgba(236, 229, 217, 0.100);
   border-radius: 3px;
   font-size: 0.6rem;
   padding: 1px 6px;
@@ -24300,7 +24300,7 @@ select.is-enhanced-native,
    "‹ 05 SAT · 09:44 ›" pill on the today line, 34px bars packed 4px apart
    with square-ish corners, and slim section labels. */
 .tlg.is-compact .tlg-head {
-  background: rgba(14, 13, 12, 0.85);
+  background: rgba(70, 64, 58, 0.7);
 }
 
 .tlg.is-compact .tlg-months,
@@ -24537,7 +24537,7 @@ select.is-enhanced-native,
   gap: 2px;
   padding: 8px;
   border-right: 1px solid rgba(236, 229, 217, 0.14);
-  background: rgba(0, 0, 0, 0.3);
+  background: rgba(236, 229, 217, 0.100);
   align-self: stretch;
 }
 
@@ -24882,7 +24882,7 @@ select.is-enhanced-native,
 
 /* The Timeline keeps the Suitcase surface, so its toolbar wears it too. */
 #timeline-toolbar.board-head {
-  background: rgba(17, 17, 17, 0.82);
+  background: rgba(70, 64, 58, 0.6);
   border-color: rgba(255, 255, 255, 0.08);
   box-shadow: none;
   border-radius: 0;
@@ -24945,7 +24945,7 @@ select.is-enhanced-native,
   overflow: hidden;
   box-shadow: 0 0 8px rgba(181, 88, 41, 0.28), 0 0 18px rgba(181, 88, 41, 0.12);
   font-family: 'gg sans', 'Noto Sans', 'Segoe UI', Arial, Helvetica, sans-serif;
-  background: rgba(10, 9, 8, 0.24);
+  background: rgba(236, 229, 217, 0.05);
   border: 1px solid #B55829;
   border-top: none;
   clip-path: inset(0 -30px -30px -30px);
@@ -24963,7 +24963,7 @@ select.is-enhanced-native,
   padding: 0;
   min-height: 0;
   overflow: hidden;
-  background: rgba(17, 17, 17, 0.82);
+  background: rgba(70, 64, 58, 0.6);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 0;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
@@ -25008,7 +25008,7 @@ select.is-enhanced-native,
    panel with a faint edge, the top-right corner and the soft orange glow, and
    a header with no rule under it. */
 .home-widget {
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(236, 229, 217, 0.100);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 0 20px 0 0;
   box-shadow: 0 0 8px rgba(181, 88, 41, 0.28), 0 0 18px rgba(181, 88, 41, 0.12);
