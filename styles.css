@@ -13163,15 +13163,9 @@ body.sim-mode {
 }
 
 .nav-link {
-  height: 31px;
   padding: 0 14px;
-  background: transparent;
-  border: none;
-  border-radius: 6px;
-  color: rgba(233, 220, 205, 0.72);
   font-family: var(--primary-font);
   font-size: 0.74rem;
-  font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   display: inline-flex;
@@ -13181,23 +13175,28 @@ body.sim-mode {
   transition: all 0.18s ease;
   text-decoration: none;
   box-sizing: border-box;
+  height: 31px;
+  border: 1px solid #B5B5B3;
+  border-radius: 4px;
+  background: transparent;
+  color: #B5B5B3;
+  font-weight: 700;
 }
 
 .nav-link:hover {
-  background: #242321;
-  border-color: transparent;
-  color: #E9DCCD;
+  background: transparent;
+  border-color: #ECE5D9;
+  color: #FFFFFF;
 }
 
-/* Colours come from the logo's cream (#E9DCCD) and the Home cards: labels and
-   icons are cream, hover is a warm dark block, and the open board is a card -
-   smoked fill, faint edge, the cards' soft orange glow. */
+/* The open board keeps the outlined button and only changes colour: orange
+   border, orange label and icon, no fill. */
 .nav-link.active,
 .nav-link.active:hover {
-  box-shadow: 0 0 8px rgba(181, 88, 41, 0.35), 0 0 18px rgba(181, 88, 41, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
-  background: #1C1A19;
-  border-color: transparent;
-  color: #E9DCCD;
+  background: transparent;
+  border-color: #D05126;
+  color: #ED7D31;
+  box-shadow: none;
 }
 
 .nav-icon {
@@ -13210,15 +13209,15 @@ body.sim-mode {
 /* The icons are grey PNGs: tint them with their label so icon and text always
    read as one colour. */
 .nav-link img.nav-icon {
-  filter: brightness(0) invert(93%) sepia(9%) saturate(390%) hue-rotate(337deg) brightness(97%) opacity(0.72);
+  filter: none;
 }
 
 .nav-link:hover img.nav-icon {
-  filter: brightness(0) invert(93%) sepia(9%) saturate(390%) hue-rotate(337deg) brightness(97%);
+  filter: brightness(0) invert(1);
 }
 
 .nav-link.active img.nav-icon {
-  filter: brightness(0) invert(93%) sepia(9%) saturate(390%) hue-rotate(337deg) brightness(97%);
+  filter: brightness(0) invert(58%) sepia(70%) saturate(1500%) hue-rotate(345deg) brightness(98%);
 }
 
 /* Right cluster: Everything pushed far to the right */
@@ -13285,9 +13284,6 @@ body.sim-mode {
 .lang-dropdown-btn {
   height: 31px;
   padding: 0 12px;
-  background: transparent;
-  border: none;
-  border-radius: 6px;
   color: #ECE5D9;
   font-family: var(--primary-font);
   font-size: 0.74rem;
@@ -13299,19 +13295,22 @@ body.sim-mode {
   cursor: pointer;
   transition: all 0.18s ease;
   box-sizing: border-box;
+  border: 1px solid #B5B5B3;
+  border-radius: 4px;
+  background: transparent;
 }
 
 .lang-dropdown-btn:hover {
-  background: #242321;
-  border-color: transparent;
   color: #FFFFFF;
+  background: transparent;
+  border-color: #ECE5D9;
 }
 
 .lang-dropdown-wrap.open .lang-dropdown-btn {
-  box-shadow: 0 0 8px rgba(181, 88, 41, 0.35), 0 0 18px rgba(181, 88, 41, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
-  border-color: transparent;
-  background: #1C1A19;
-  color: #E9DCCD;
+  background: transparent;
+  border-color: #D05126;
+  color: #ED7D31;
+  box-shadow: none;
 }
 
 .dropdown-caret {
@@ -13397,26 +13396,26 @@ body.sim-mode {
   min-width: 31px;
   height: 31px;
   padding: 0;
-  background: transparent;
-  border: none;
-  border-radius: 6px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   transition: all 0.18s ease;
   box-sizing: border-box;
+  border: 1px solid #FF6A00;
+  border-radius: 4px;
+  background: transparent;
 }
 
 .cn-dropdown-btn:hover {
-  background: #242321;
-  border-color: transparent;
+  background: transparent;
+  border-color: #FF8A33;
 }
 
 .cn-dropdown-wrap.open .cn-dropdown-btn {
-  box-shadow: 0 0 8px rgba(181, 88, 41, 0.35), 0 0 18px rgba(181, 88, 41, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
-  border-color: transparent;
-  background: #1C1A19;
+  background: transparent;
+  border-color: #D05126;
+  box-shadow: none;
 }
 
 .cn-dropdown-icon {
@@ -13433,9 +13432,6 @@ body.sim-mode {
   min-width: 31px;
   height: 31px;
   padding: 0;
-  background: transparent;
-  border: none;
-  border-radius: 6px;
   color: #ECE5D9;
   display: inline-flex;
   align-items: center;
@@ -13443,12 +13439,15 @@ body.sim-mode {
   cursor: pointer;
   transition: all 0.18s ease;
   box-sizing: border-box;
+  border: 1px solid #B5B5B3;
+  border-radius: 4px;
+  background: transparent;
 }
 
 .bgm-toggle-btn:hover {
-  background: #242321;
-  border-color: transparent;
   color: #FFFFFF;
+  background: transparent;
+  border-color: #ECE5D9;
 }
 
 .bgm-toggle-btn .bgm-icon-off {
@@ -13565,10 +13564,7 @@ body.sim-mode {
 .navbar-right #btn-json {
   height: 31px;
   padding: 0 14px;
-  border: none;
   color: #ECE5D9;
-  border-radius: 6px;
-  background: transparent;
   font-family: var(--primary-font);
   font-size: 0.74rem;
   font-weight: 700;
@@ -13580,19 +13576,19 @@ body.sim-mode {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  border: 1px solid #D05126;
+  border-radius: 4px;
+  background: transparent;
 }
 
 .navbar-right #btn-json:hover {
-  background: #242321;
-  border-color: transparent;
   color: #FFFFFF;
+  background: transparent;
+  border-color: #ED7D31;
 }
 
 .navbar-hamburger {
   display: none !important;
-  background: transparent;
-  border: none;
-  border-radius: 6px;
   padding: 0;
   cursor: pointer;
   flex-direction: column;
@@ -13603,19 +13599,24 @@ body.sim-mode {
   height: 31px;
   box-sizing: border-box;
   transition: background 0.15s ease, border-color 0.15s ease;
+  border: 1px solid #B5B5B3;
+  border-radius: 4px;
+  background: transparent;
 }
 
 .navbar-hamburger:hover {
-  background: #242321;
+  background: transparent;
+  border-color: #ECE5D9;
 }
 
 .navbar-menu-wrap.open .navbar-hamburger {
-  box-shadow: 0 0 8px rgba(181, 88, 41, 0.35), 0 0 18px rgba(181, 88, 41, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
-  background: #1C1A19;
+  background: transparent;
+  border-color: #D05126;
+  box-shadow: none;
 }
 
 .navbar-menu-wrap.open .hamburger-bar {
-  background: #E9DCCD;
+  background: #ED7D31;
 }
 
 .hamburger-bar {
@@ -13680,14 +13681,14 @@ body.sim-mode {
 }
 
 .navbar-menu-item:hover {
-  background: #242321;
   color: #FFFFFF;
+  background: transparent;
 }
 
 .navbar-menu-item.active {
-  box-shadow: 0 0 8px rgba(181, 88, 41, 0.35), 0 0 18px rgba(181, 88, 41, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
-  background: #1C1A19;
-  color: #E9DCCD;
+  background: transparent;
+  color: #ED7D31;
+  box-shadow: none;
 }
 
 .navbar-menu-item:hover img.nav-icon {
@@ -13695,7 +13696,7 @@ body.sim-mode {
 }
 
 .navbar-menu-item.active img.nav-icon {
-  filter: brightness(0) invert(93%) sepia(9%) saturate(390%) hue-rotate(337deg) brightness(97%);
+  filter: brightness(0) invert(58%) sepia(70%) saturate(1500%) hue-rotate(345deg) brightness(98%);
 }
 
 .navbar-menu-item .nav-icon {
@@ -13844,7 +13845,8 @@ body.sim-mode {
 /* Appearance / Manage / Export PNG are icon-only: the label would push the
    sub-toolbar onto a second row long before the chips needed it, and the
    tooltip (`title`) plus `aria-label` still say what each one does. */
-#mainboard-toolbar .mainboard-icon-btn {
+#mainboard-toolbar .mainboard-icon-btn,
+.board-head .mainboard-icon-btn {
   width: 32px;
   min-width: 32px;
   height: 32px;
@@ -13878,18 +13880,21 @@ body.sim-mode {
 }
 
 /* The export button is the accent one; only its border/hover differ. */
-#mainboard-toolbar #btn-export-image {
+#mainboard-toolbar #btn-export-image,
+#team-toolbar #btn-team-export {
   padding: 0;
 }
 
 /* Exporting has no label to say "Rendering…", so the icon pulses and the
    tooltip carries the word. */
-#mainboard-toolbar .mainboard-icon-btn:disabled {
+#mainboard-toolbar .mainboard-icon-btn,
+.board-head .mainboard-icon-btn:disabled {
   cursor: progress;
   opacity: 0.55;
 }
 
-#mainboard-toolbar .mainboard-icon-btn.is-busy .mainboard-icon-img {
+#mainboard-toolbar .mainboard-icon-btn.is-busy .mainboard-icon-img,
+.board-head .mainboard-icon-btn.is-busy .mainboard-icon-img {
   animation: mainboardIconPulse 1s ease-in-out infinite;
 }
 
@@ -13922,23 +13927,27 @@ body.sim-mode {
   color: #FFFFFF;
 }
 
-#mainboard-toolbar #btn-export-image {
+#mainboard-toolbar #btn-export-image,
+#team-toolbar #btn-team-export {
   border: 1px solid #D05126;
   color: #ECE5D9;
   background: transparent;
 }
 
-#mainboard-toolbar #btn-export-image .mainboard-icon-img {
+#mainboard-toolbar #btn-export-image .mainboard-icon-img,
+#team-toolbar #btn-team-export .mainboard-icon-img {
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-#mainboard-toolbar #btn-export-image:hover {
+#mainboard-toolbar #btn-export-image:hover,
+#team-toolbar #btn-team-export:hover {
   background: rgba(208, 81, 38, 0.15);
   border-color: #D05126;
   color: #FFFFFF;
 }
 
-#mainboard-toolbar #btn-export-image:hover .mainboard-icon-img {
+#mainboard-toolbar #btn-export-image:hover .mainboard-icon-img,
+#team-toolbar #btn-team-export:hover .mainboard-icon-img {
   transform: rotate(360deg);
 }
 
@@ -13963,6 +13972,11 @@ body.sim-mode {
   margin: 0;
   padding: 10px 20px;
   border-bottom: 1px solid rgba(208, 81, 38, 0.38);
+}
+
+/* The close button sits at the far right of the tab row, like every modal. */
+#appearance-modal #appearance-btn-close {
+  margin-left: auto;
 }
 
 /* The selected tab follows the Manage modal's own tabs exactly: orange label,
@@ -20996,6 +21010,265 @@ body.modal-open {
   width: 100%;
 }
 
+
+/* ---- Layout carried over from features built after d72f500 (team strip,
+   rotation size slider, avatar stacking, planner cards, …). Layout only: the
+   colours above stay the original ones. ---- */
+
+.char-avatar-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.btn-favourite {
+  position: relative;
+}
+
+#roster-modal .roster-toolbar {
+  padding: 12px 20px;
+}
+
+#roster-modal .roster-grid {
+  padding: 16px 20px 20px;
+  gap: 12px;
+}
+
+#roster-modal .roster-toolbar .filter-btn-group {
+  height: 32px;
+  padding: 2px;
+  gap: 2px;
+  overflow: hidden;
+}
+
+#roster-modal .roster-toolbar .filter-btn {
+  position: relative;
+}
+
+.team-modal-card {
+  max-width: var(--team-modal-max-width, 1040px);
+  height: min(88vh, 820px);
+}
+
+.team-list {
+  grid-template-columns: repeat(var(--team-columns, 2), minmax(0, 1fr));
+  grid-auto-rows: max-content;
+}
+
+.team-strip-resizer {
+  height: 14px;
+}
+
+.team-strip-resizer::after {
+  height: 3px;
+}
+
+.team-unused-wrap {
+  overflow: hidden;
+  height: calc(var(--team-strip-ratio, 0.32) * 100%);
+}
+
+.team-unused-grid {
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  padding: 0 18px 6px;
+}
+
+.team-unused-tile {
+  display: flex;
+  flex-direction: column;
+}
+
+.team-unused-tile .team-slot-portrait {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  flex: 0 0 auto;
+}
+
+.team-unused-tile .team-slot-meta {
+  padding: 2px 3px 4px;
+  gap: 3px;
+}
+
+.team-unused-tile .team-slot-insight {
+  width: 11px;
+  height: 11px;
+}
+
+.team-unused-tile > img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+}
+
+.build-psychube-blank {
+  width: 54px;
+  height: 64px;
+  object-fit: contain;
+  flex: none;
+  display: block;
+}
+
+.items-grid-container {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.rotation-filter {
+  padding: 3px 9px;
+}
+
+.rotation-card-tag {
+  padding: 1px 7px;
+}
+
+.rot-round-slots {
+  gap: calc(7px * var(--rot-scale, 1));
+}
+
+.rot-slot {
+  height: calc(132px * var(--rot-scale, 1));
+}
+
+.rot-card > .rot-tag-plate {
+  width: 100%;
+  padding: 0 calc(8px * var(--rot-scale, 1)) 0 calc(5px * var(--rot-scale, 1));
+}
+
+.rot-slot-tuning-note {
+  bottom: calc((4px + var(--tuning-reserve, 0px)) * var(--rot-scale, 1));
+}
+
+.mainboard-search-wrap .search-input {
+  height: 32px;
+}
+
+.mainboard-toolbar .filter-btn-group {
+  padding: 2px;
+  gap: 2px;
+  height: 32px;
+  flex: 0 0 auto;
+}
+
+.mainboard-toolbar .filter-btn {
+  padding: 0 11px;
+  flex: 0 0 auto;
+}
+
+#appearance-modal .appearance-tabs {
+  align-items: center;
+  gap: 8px;
+}
+
+.planner-card-name {
+  display: -webkit-box;
+}
+
+.calc-group-grid {
+  grid-auto-rows: 1fr;
+}
+
+.farmshop-item-icon {
+  width: 48px;
+  height: 48px;
+}
+
+.farmshop-item-img {
+  width: 40px;
+  height: 40px;
+}
+
+.farmshop-item-img.is-shop-custom {
+  width: 34px;
+  height: 34px;
+}
+
+.farmshop-score-tile {
+  min-width: 56px;
+  max-width: 82px;
+}
+
+@media screen and (max-width: 1260px) {
+  .tools-data-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: auto;
+    min-width: 0;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .header-actions-row .header-search-wrap {
+    min-width: 96px;
+  }
+
+  .tools-data-group {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    width: auto;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .rotations-header-tools .search-input {
+    width: 170px;
+  }
+
+  .mainboard-search-wrap {
+    max-width: none;
+  }
+
+  .mainboard-filters-group {
+    order: 1;
+  }
+
+  .mainboard-actions-group {
+    order: 2;
+    flex: 1 1 100%;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 768px) {
+  .rotations-header-tools {
+    flex: 1 1 auto;
+  }
+
+  .rotations-header-tools .search-input {
+    min-width: 120px;
+    height: 32px;
+  }
+
+  .planner-toolbar-tail {
+    gap: 8px;
+  }
+
+  .planner-picker .filter-btn {
+    min-width: 34px;
+    padding: 0 10px;
+  }
+}
+
+@media (max-width: 560px) {
+  .mainboard-actions-group {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  #planner-pane-event .planner-toolbar-tail {
+    justify-content: flex-start;
+  }
+
+  .planner-shop-select {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: none;
+  }
+}
+
 /* ==========================================================================
    Features added after d72f500 (Timeline, Home, Tierlist, Tracker board, Farm
    & Shop, …). Only rules for elements the original page did not have are kept
@@ -24280,92 +24553,29 @@ select.is-enhanced-native,
   max-width: 1800px;
 }
 
-/* ---- The header ---------------------------------------------------------- */
+/* ---- The toolbar ---------------------------------------------------------
+   Every board has its own toolbar bar above it, the same object as the
+   Suitcase's (`.mainboard-toolbar`: #111 bar, faint edge, 8px corners, 12px gap
+   below). Buttons in it are the Suitcase's action pills, tabs are its
+   segmented chip group, and the board itself is a separate framed card. */
 .board-section > .mainboard-toolbar.board-head {
   position: relative;
   z-index: 30;
-  margin: 0;
-  min-height: 64px;
-  padding: 12px 22px 12px;
-  background: #212121 !important;
-  border: 1px solid #B55829;
-  border-bottom: none;
-  border-radius: 0 20px 0 0;
-  box-shadow: 0 0 8px rgba(181, 88, 41, 0.28), 0 0 18px rgba(181, 88, 41, 0.12);
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  flex-wrap: wrap;
+  justify-content: space-between;
   gap: 10px;
   font-family: 'gg sans', 'Noto Sans', 'Segoe UI', Arial, Helvetica, sans-serif;
-  box-sizing: border-box;
 }
 
-.board-head .board-head-title {
-  font-family: Georgia, 'Times New Roman', serif !important;
-  font-size: 26px;
-  font-weight: normal;
-  line-height: 1.2;
-  letter-spacing: 0;
-  text-transform: none;
-  color: #ECE5D9;
-  margin: 0 auto 0 0;
-  white-space: nowrap;
-}
-
-/* A left group that holds the title (after its Back button) takes the free
-   room, so the title pushes the rest of the row to the right. */
-.board-head > div:has(> .board-head-title) {
-  flex: 1 1 auto;
+.board-head > div {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  flex-wrap: wrap;
   min-width: 0;
 }
 
-/* Header buttons are the original modal buttons: orange outline, 4px, caps. */
-.board-head .btn:not(.builds-mode-btn):not(.btn-primary) {
-  background: rgba(0, 0, 0, 0.03);
-  border: 1px solid #D05126;
-  border-radius: 4px;
-  color: #ECE5D9;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.board-head .btn:not(.builds-mode-btn):not(.btn-primary):hover {
-  background: rgba(208, 81, 38, 0.15);
-  color: #ffffff;
-}
-
-.board-head .btn[aria-pressed="true"]:not(.builds-mode-btn) {
-  background: rgba(208, 81, 38, 0.22);
-  color: #ffffff;
-}
-
-/* Tabs: grey outline, the open one in the orange the original modals used. */
-.board-head .builds-mode-btn {
-  background: rgba(0, 0, 0, 0.03);
-  border: 1px solid #B5B5B3;
-  border-radius: 0;
-  color: #B5B5B3;
-  font-family: var(--primary-font);
-  font-weight: 700;
-  text-transform: uppercase;
-}
-
-.board-head .builds-mode-btn:hover {
-  background: rgba(181, 181, 179, 0.12);
-  color: #ffffff;
-}
-
-.board-head .builds-mode-btn.is-active {
-  background: #2A2825;
-  border-color: #ED7D31;
-  color: #F7F7F7;
-}
-
-/* One Back button for every board: the outlined caps button with a chevron. */
+/* Action pills (Presets, Hide Warning, Upload, Import / Export, Back, ...). */
+.board-head .btn:not(.builds-mode-btn):not(.mainboard-icon-btn),
 .board-head .rotations-back,
 .board-head .board-back {
   display: inline-flex;
@@ -24373,16 +24583,31 @@ select.is-enhanced-native,
   gap: 6px;
   height: 31px;
   padding: 0 12px;
-  background: rgba(0, 0, 0, 0.03);
+  background: rgba(0, 0, 0, 0.4);
   border: 1px solid #B5B5B3;
-  border-radius: 0;
-  color: #B5B5B3;
-  font-family: var(--primary-font);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  border-radius: 4px;
+  color: #ECE5D9;
+  font-family: 'gg sans', 'Noto Sans', 'Segoe UI', Arial, Helvetica, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
   cursor: pointer;
+  box-sizing: border-box;
+}
+
+.board-head .btn:not(.builds-mode-btn):not(.mainboard-icon-btn):hover,
+.board-head .rotations-back:hover,
+.board-head .board-back:hover {
+  background: rgba(181, 181, 179, 0.12);
+  color: #ffffff;
+}
+
+.board-head .btn[aria-pressed="true"]:not(.builds-mode-btn),
+.board-head .btn.active:not(.builds-mode-btn) {
+  border-color: #D05126;
+  background: rgba(208, 81, 38, 0.22);
+  color: #ffffff;
 }
 
 .board-head .rotations-back[hidden] {
@@ -24395,9 +24620,46 @@ select.is-enhanced-native,
   object-fit: contain;
 }
 
-.board-head .rotations-back:hover,
-.board-head .board-back:hover {
+/* Tabs: the Suitcase's All / Owned / Unowned chip group. */
+.board-head .builds-mode-group {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 0;
+  height: 31px;
+  border: 1px solid #B5B5B3;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.03);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.board-head .builds-mode-btn {
+  height: auto;
+  padding: 0 12px;
+  background: transparent;
+  border: none;
+  border-right: 1px solid #B5B5B3;
+  border-radius: 0;
+  color: #B5B5B3;
+  font-family: var(--primary-font);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.board-head .builds-mode-btn:last-child,
+.board-head .builds-mode-btn:has(+ .builds-mode-btn[hidden]:last-child) {
+  border-right: none;
+}
+
+.board-head .builds-mode-btn:hover {
   background: rgba(181, 181, 179, 0.12);
+  color: #ffffff;
+}
+
+.board-head .builds-mode-btn.is-active {
+  background: rgba(208, 81, 38, 0.22);
   color: #ffffff;
 }
 
@@ -24418,8 +24680,7 @@ select.is-enhanced-native,
   overflow: hidden;
   background: url("images/background.png") center / cover no-repeat;
   border: 1px solid #B55829;
-  border-top: none;
-  border-radius: 0;
+  border-radius: 0 20px 0 0;
   box-shadow: 0 0 8px rgba(181, 88, 41, 0.28), 0 0 18px rgba(181, 88, 41, 0.12);
   font-family: 'gg sans', 'Noto Sans', 'Segoe UI', Arial, Helvetica, sans-serif;
 }
@@ -24446,10 +24707,9 @@ select.is-enhanced-native,
   background-color: transparent;
 }
 
-/* Statistics: the header bar alone, the widgets below keep their own frames. */
+/* Statistics: the toolbar alone, the widgets below keep their own frames. */
 .stats-wrapper > .mainboard-toolbar.board-head {
   margin-bottom: 14px;
-  border-bottom: 1px solid #B55829;
 }
 
 /* Home: an empty toolbar is not drawn. */
@@ -24510,9 +24770,6 @@ select.is-enhanced-native,
     gap: 8px;
   }
 
-  .board-head .board-head-title {
-    font-size: 19px;
-  }
 
   .board-section > :is(.team-board, .rotations-board, .planner-board, .tracker-board, .builds-board, .tierlist-board) {
     height: clamp(460px, calc(100dvh - 160px), 820px);
@@ -24572,27 +24829,9 @@ select.is-enhanced-native,
   box-sizing: border-box;
 }
 
-/* Phone: Back + title on the first row, the board's buttons on the next. */
-@media (max-width: 560px) {
-  .board-head > div:has(> .board-head-title) {
-    display: contents;
-  }
 
-  .board-head > div:has(> .board-head-title) > .board-head-title {
-    flex: 1 0 calc(100% - 110px) !important;
-  }
-
-  .board-head > :not(div:has(> .board-head-title)) {
-    margin-left: 0;
-  }
-}
-
-/* Timeline on a tablet or phone: the title takes its own row, then the
-   filter, the search (which grows) and Today. */
+/* Timeline on a tablet or phone: the search grows to fill its row. */
 @media (max-width: 768px) {
-  #timeline-toolbar .board-head-title {
-    flex: 1 1 100%;
-  }
 
   #timeline-toolbar .timeline-search-wrap {
     flex: 1 1 140px;
