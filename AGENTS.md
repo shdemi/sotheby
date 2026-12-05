@@ -2437,7 +2437,11 @@ The reference design is commit `d72f500`. When styling anything, compare with
 `git show d72f500:styles.css` and follow it. Do not introduce Discord-style rules or a
 new theme unless the owner asks.
 
-1. Navbar and toolbar buttons are outlined, square-cornered, with spaced capitals.
+1. Toolbar buttons are outlined, square-cornered, with spaced capitals. **The navbar is the
+   exception** (owner's call, 2026-12-05): it spans the full window width (brand flush left,
+   utilities flush right), and its buttons have no border at all; hover is a solid `#2A2825`
+   block and the open board (or an open dropdown) a solid `#D05126` block. The phone drawer and
+   the Menu button follow the same rule.
 2. Pop-ups use `images/background.png`, a 1px `#B55829` border, `0 20px 0 0` corners and
    a soft orange glow. Boards that used to be pop-ups keep the same frame.
 3. Newer features with no old version borrow these rules.
