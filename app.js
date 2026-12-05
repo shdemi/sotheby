@@ -23816,8 +23816,10 @@ function renderTimelineGantt(content, items, prevTrack) {
   // Two bar layouts: "classic" (tags over the name, 58px) and "compact" (tag,
   // divider, name + dates on one 40px line, like goyfield.moe's event chart).
   const compact = timelineBarLayout() === "compact";
-  const BAR_H = compact ? 40 : TLG_BAR_H;
-  const ROW_H = compact ? 46 : TLG_ROW_H;
+  const BAR_H = compact ? 34 : TLG_BAR_H;
+  const ROW_H = compact ? 38 : TLG_ROW_H;
+  const GROUP_H = compact ? 24 : TLG_GROUP_H;
+  const GROUP_GAP = compact ? 10 : TLG_GROUP_GAP;
   const ROW_PAD = Math.round((ROW_H - BAR_H) / 2);
   const prevLeft = prevTrack ? prevTrack.scrollLeft : null;
   const prevTop = prevTrack ? prevTrack.scrollTop : 0;
@@ -23878,7 +23880,7 @@ function renderTimelineGantt(content, items, prevTrack) {
     r.w = r.days * TLG_DAY_W;
     r.title = timelineBannerTitle(r.item);
     r.narrow = r.w < 170;
-    r.reserve = r.narrow ? Math.min(320, 84 + r.title.length * 7) : 64;
+    r.reserve = r.narrow ? Math.min(320, 84 + r.title.length * 7) : compact ? 4 : 64;
   }
   const sorter = (a, b) => a.x - b.x || b.w - a.w || timelineSortBanners(a.item, b.item);
   // Three sections, like the game's own event calendar: summon banners, the
@@ -23895,10 +23897,10 @@ function renderTimelineGantt(content, items, prevTrack) {
   let cursorY = 0;
   let groupsHtml = "";
   groups.forEach((g, gi) => {
-    if (gi > 0) cursorY += TLG_GROUP_GAP;
+    if (gi > 0) cursorY += GROUP_GAP;
     const lanes = tlgPackLanes(g.rows);
     const groupTop = cursorY;
-    cursorY += TLG_GROUP_H;
+    cursorY += GROUP_H;
     for (const r of g.rows) r.rowTop = cursorY + r.lane * ROW_H;
     cursorY += lanes * ROW_H;
     groupsHtml += `<div class="tlg-group" data-group="${g.key}" style="top:${groupTop}px;height:${cursorY - groupTop}px"><span class="tlg-group-label">${escapeHtml(g.label)}<em>${g.rows.length}</em></span></div>`;
@@ -23988,6 +23990,9 @@ function renderTimelineGantt(content, items, prevTrack) {
       </div>`;
     const outLeft = r.x + r.w + 8;
     const durTop = top + Math.round((BAR_H - TLG_DUR_H) / 2);
+    // The compact chart drops the "14d" chip beside a bar: the dates are on the
+    // bar itself and a running one counts down inside it.
+    if (compact && !r.narrow) return bar;
     const out = r.narrow
       ? `<div class="tlg-out ${isPast ? "is-past" : ""}" ${idAttr} style="left:${outLeft}px;top:${top}px"><span class="tlg-out-title">${escapeHtml(r.title)}</span><span class="tlg-dur">${escapeHtml(dur)}</span></div>`
       : `<span class="tlg-dur tlg-dur-abs ${isPast ? "is-past" : ""}" style="left:${outLeft}px;top:${durTop}px">${escapeHtml(dur)}</span>`;
@@ -24000,7 +24005,7 @@ function renderTimelineGantt(content, items, prevTrack) {
         <div class="tlg-head">
           <div class="tlg-months">${monthsHtml}</div>
           <div class="tlg-days">${daysHtml}</div>
-          <span class="tlg-today-pill" style="left:${todayLeft}px">${escapeHtml(nowText)}</span>
+          <span class="tlg-today-pill" style="left:${todayLeft}px">${compact ? `‹ ${escapeHtml(nowText)} ›` : escapeHtml(nowText)}</span>
         </div>
         <div class="tlg-body" style="height:${bodyH}px;--tlg-day-w:${TLG_DAY_W}px;--tlg-bar-h:${BAR_H}px">
           ${groupsHtml}

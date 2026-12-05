@@ -24035,8 +24035,10 @@ select.is-enhanced-native,
   border-bottom-right-radius: 0;
 }
 
+/* `clip`, not `hidden`: a hidden overflow makes the bar its own scroll box,
+   and the sticky name would then scroll off the left edge with the bar. */
 .tlg-bar.is-event {
-  overflow: hidden;
+  overflow: clip;
 }
 
 .tlg-bar.is-event.has-art {
@@ -24283,6 +24285,119 @@ select.is-enhanced-native,
   bottom: auto;
   top: 50%;
   transform: translateY(-50%);
+}
+
+/* ---- Compact chart (goyfield.moe-style) -----------------------------------
+   One dark axis band (month names over bare day numbers), a bordered
+   "‹ 05 SAT · 09:44 ›" pill on the today line, 34px bars packed 4px apart
+   with square-ish corners, and slim section labels. */
+.tlg.is-compact .tlg-head {
+  background: rgba(14, 13, 12, 0.96);
+}
+
+.tlg.is-compact .tlg-months,
+.tlg.is-compact .tlg-month {
+  height: 26px;
+}
+
+.tlg.is-compact .tlg-month span {
+  padding-top: 5px;
+  font-size: 0.8rem;
+  color: #ECE5D9;
+}
+
+.tlg.is-compact .tlg-days {
+  height: 26px;
+}
+
+.tlg.is-compact .tlg-day .tlg-wd {
+  display: none;
+}
+
+.tlg.is-compact .tlg-day .tlg-dn {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #B5B5B3;
+}
+
+.tlg.is-compact .tlg-day.is-today .tlg-dn {
+  background: transparent;
+  color: #ED7D31;
+  font-weight: 800;
+}
+
+.tlg.is-compact .tlg-today-pill {
+  top: 3px;
+  padding: 1px 9px;
+  background: #1A1816;
+  border: 1px solid #ED7D31;
+  border-radius: 999px;
+  color: #ED7D31;
+  font-size: 0.62rem;
+}
+
+.tlg.is-compact .tlg-today-line {
+  width: 2px;
+  opacity: 1;
+}
+
+.tlg.is-compact .tlg-bar {
+  border-radius: 3px;
+  box-shadow: none;
+}
+
+.tlg.is-compact .tlg-bar-text {
+  left: 6px;
+  gap: 8px;
+  padding: 0 8px;
+}
+
+.tlg.is-compact .tlg-bar-tags {
+  gap: 3px;
+  padding-right: 8px;
+}
+
+/* One tag per bar, as on goyfield: the kind (or Predicted). The patch sits in
+   the bar's tooltip and a running bar already counts down. */
+.tlg.is-compact .tlg-ver,
+.tlg.is-compact .tlg-tag.is-live {
+  display: none;
+}
+
+.tlg.is-compact .tlg-tag,
+.tlg.is-compact .tlg-ver {
+  padding: 1px 6px;
+  border: 1px solid rgba(244, 239, 233, 0.45);
+  background: rgba(0, 0, 0, 0.22);
+  font-size: 0.54rem;
+}
+
+.tlg.is-compact .tlg-bar-title {
+  font-size: 0.78rem;
+  line-height: 1.15;
+}
+
+.tlg.is-compact .tlg-bar-dates {
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(244, 239, 233, 0.8);
+}
+
+.tlg.is-compact .tlg-bar.is-banner .tlg-bar-art {
+  height: 40px;
+}
+
+.tlg.is-compact .tlg-left {
+  padding: 0 6px;
+  font-size: 0.6rem;
+}
+
+.tlg.is-compact .tlg-group-label {
+  height: 24px;
+  font-size: 0.64rem;
+  padding: 0 12px 0 10px;
 }
 
 .tlg-dur,
