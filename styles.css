@@ -13887,7 +13887,7 @@ body.sim-mode {
 
 /* Exporting has no label to say "Rendering…", so the icon pulses and the
    tooltip carries the word. */
-#mainboard-toolbar .mainboard-icon-btn,
+#mainboard-toolbar .mainboard-icon-btn:disabled,
 .board-head .mainboard-icon-btn:disabled {
   cursor: progress;
   opacity: 0.55;
