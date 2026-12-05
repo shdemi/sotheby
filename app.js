@@ -23985,8 +23985,7 @@ function renderTimelineGantt(content, items, prevTrack) {
     const bar = `
       <div class="${cls}" data-kind="${escapeHtml(kind)}" ${idAttr} style="left:${r.x}px;top:${top}px;width:${r.w}px" title="${escapeHtml(`${r.title}\n${dateText}`)}">
         ${artHtml}
-        ${r.narrow ? "" : `<span class="tlg-bar-text">${tagsHtml}<span class="tlg-bar-lines"><span class="tlg-bar-title"><span>${escapeHtml(r.title)}</span></span><span class="tlg-bar-dates">${escapeHtml(shortDates)}</span></span></span>`}
-        ${isLive && left ? `<span class="tlg-left" title="${escapeHtml(t("timeline.timeLeft") || "Time left")}">${escapeHtml(left)}</span>` : ""}
+        ${r.narrow ? "" : `<span class="tlg-bar-text">${tagsHtml}<span class="tlg-bar-lines"><span class="tlg-bar-title"><span>${escapeHtml(r.title)}</span></span><span class="tlg-bar-dates">${escapeHtml(shortDates)}${isLive && left ? `<span class="tlg-left" title="${escapeHtml(t("timeline.timeLeft") || "Time left")}">${escapeHtml(left)}</span>` : ""}</span></span></span>`}
       </div>`;
     const outLeft = r.x + r.w + 8;
     const durTop = top + Math.round((BAR_H - TLG_DUR_H) / 2);

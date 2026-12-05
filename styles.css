@@ -24236,23 +24236,25 @@ select.is-enhanced-native,
   min-width: 0;
 }
 
-/* Time left on a running bar, pinned to its right edge over the art. */
+/* Time left on a running bar, pinned to its right edge over the art. */
+/* Time left on a running bar: a small orange chip after the dates, in the
+   text column, so it never covers the bar's art. */
 .tlg-left {
-  position: absolute;
-  right: 8px;
-  bottom: 6px;
-  z-index: 4;
-  padding: 1px 7px;
-  background: rgba(17, 17, 17, 0.82);
-  border: 1px solid rgba(237, 125, 49, 0.7);
+  display: inline-block;
+  margin-left: 8px;
+  padding: 0 6px;
+  border: 1px solid rgba(237, 125, 49, 0.75);
   border-radius: 3px;
+  background: rgba(17, 17, 17, 0.6);
   font-family: var(--primary-font);
-  font-size: 0.66rem;
+  font-size: 0.58rem;
   font-weight: 700;
   letter-spacing: 0.04em;
+  line-height: 1.4;
   color: #ED7D31;
-  white-space: nowrap;
-  pointer-events: none;
+  text-transform: none;
+  vertical-align: 1px;
+  text-shadow: none;
 }
 
 /* Compact layout: tag, a hairline divider, then name + dates, one 40px line. */
@@ -24281,11 +24283,6 @@ select.is-enhanced-native,
   height: 48px;
 }
 
-.tlg.is-compact .tlg-left {
-  bottom: auto;
-  top: 50%;
-  transform: translateY(-50%);
-}
 
 /* ---- Compact chart (goyfield.moe-style) -----------------------------------
    One dark axis band (month names over bare day numbers), a bordered
@@ -24389,10 +24386,6 @@ select.is-enhanced-native,
   height: 40px;
 }
 
-.tlg.is-compact .tlg-left {
-  padding: 0 6px;
-  font-size: 0.6rem;
-}
 
 .tlg.is-compact .tlg-group-label {
   height: 24px;
