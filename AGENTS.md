@@ -2437,6 +2437,19 @@ The reference design is commit `d72f500`. When styling anything, compare with
 `git show d72f500:styles.css` and follow it. Do not introduce Discord-style rules or a
 new theme unless the owner asks.
 
+**UTTU pass (owner's call, 2026-12-05).** On top of the d72f500 base, the shared controls follow
+uttu.merui.net, in this site's colours. These win over the older items below where they differ:
+
+- Buttons: `#171717` fill, 1px `#D05126` outline, 4px corners, regular-weight (400) caps;
+  hover turns the label and outline `#DF6931`.
+- Tabs and chip groups (`.builds-mode-btn`, `.filter-btn`): a flat `#212121` bar, no boxes;
+  the open one is marked only by a 2px `#DF6931` underline.
+- Navbar: cream caps text links, no box; the open board gets the same 2px underline;
+  dropdown menus are `#1C1C1C` with a 1px `#DF6931` edge and `12px 0` corners.
+- Cards (modals, sheets, boards, Home widgets): 1px `#D05126` frame, `0 24px` corners
+  (board header `0 24px 0 0`, board body `0 0 0 24px`), no glow; board bodies and Home widgets
+  are a smoked `rgba(0, 0, 0, 0.5)` panel over the page wallpaper.
+
 1. Toolbar buttons are outlined, square-cornered, with spaced capitals. **The navbar is the
    exception** (owner's call, 2026-12-05): it spans the full window width (brand flush left,
    utilities flush right), and its buttons have no border at all; labels and icons use the logo cream `#E9DCCD`; hover is a solid `#242321`
