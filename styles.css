@@ -23941,8 +23941,10 @@ select.is-enhanced-native,
   position: absolute;
   top: 6px;
   transform: translateX(-50%);
-  padding: 2px 8px;
-  background: #ffffff;
+  padding: 2px 10px;
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+  background: #ED7D31;
   color: #111111;
   border-radius: 4px;
   font-size: 0.66rem;
@@ -23987,7 +23989,7 @@ select.is-enhanced-native,
   bottom: 0;
   width: 2px;
   margin-left: -1px;
-  background: #ffffff;
+  background: #ED7D31;
   opacity: 0.85;
   z-index: 4;
   pointer-events: none;
@@ -24223,6 +24225,64 @@ select.is-enhanced-native,
   font-weight: 400;
   letter-spacing: 0;
   color: #B5B5B3;
+}
+
+.tlg-bar-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+/* Time left on a running bar, pinned to its right edge over the art. */
+.tlg-left {
+  position: absolute;
+  right: 8px;
+  bottom: 6px;
+  z-index: 4;
+  padding: 1px 7px;
+  background: rgba(17, 17, 17, 0.82);
+  border: 1px solid rgba(237, 125, 49, 0.7);
+  border-radius: 3px;
+  font-family: var(--primary-font);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ED7D31;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Compact layout: tag, a hairline divider, then name + dates, one 40px line. */
+.tlg.is-compact .tlg-bar-text {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.tlg.is-compact .tlg-bar-tags {
+  flex: none;
+  padding-right: 10px;
+  border-right: 1px solid rgba(244, 239, 233, 0.35);
+}
+
+.tlg.is-compact .tlg-bar-title {
+  font-size: 0.82rem;
+}
+
+.tlg.is-compact .tlg-bar-dates {
+  font-size: 0.64rem;
+  letter-spacing: 0.04em;
+}
+
+.tlg.is-compact .tlg-bar.is-banner .tlg-bar-art {
+  height: 48px;
+}
+
+.tlg.is-compact .tlg-left {
+  bottom: auto;
+  top: 50%;
+  transform: translateY(-50%);
 }
 
 .tlg-dur,

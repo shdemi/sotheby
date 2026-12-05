@@ -2459,6 +2459,10 @@ new theme unless the owner asks.
    The board under it is its own card (orange frame, `0 20px 0 0` corner, wallpaper). The
    Timeline board uses the wallpaper under a smoked layer (no flat black), its bars carry
    kind/version/live tags plus a date line, grouped in Summon Banners / Events / Permanent bands.
+   Since 2026-12-05 the bars use the compact goyfield.moe-style layout (tag | divider | name +
+   dates on one 40px line, `timelineBarLayout()`; `r1999_timeline_layout_v1 = "classic"` brings
+   the 58px stacked bar back), a running bar shows its time left (`11D 19H`), and the today
+   line and its date/time pill are the site orange.
    The navbar buttons are outlined; the open board only changes border and label to orange.
 7. Section rails are `#D05126` everywhere, the Planner included (no per-tab colours).
 8. `editor/_test/ui.test.mjs` predates the boards (it expects the Suitcase as the landing

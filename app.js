@@ -23769,6 +23769,16 @@ const TLG_GROUP_GAP = 20;
 const TLG_DUR_H = 20;
 const TLG_DAY_MS = 86400000;
 
+/** Bar layout of the timeline: "compact" (the default, owner's pick 2026-12-05)
+    or "classic" when `r1999_timeline_layout_v1` asks for it. */
+function timelineBarLayout() {
+  try {
+    return localStorage.getItem("r1999_timeline_layout_v1") === "classic" ? "classic" : "compact";
+  } catch {
+    return "compact";
+  }
+}
+
 function tlgUtc(iso) {
   const [y, m, d] = String(iso).split("-").map(Number);
   return Date.UTC(y, m - 1, d);
@@ -23803,6 +23813,12 @@ function tlgPatchStarts() {
 
 /** Gantt view: every banner / event is one bar from its start to its end date. */
 function renderTimelineGantt(content, items, prevTrack) {
+  // Two bar layouts: "classic" (tags over the name, 58px) and "compact" (tag,
+  // divider, name + dates on one 40px line, like goyfield.moe's event chart).
+  const compact = timelineBarLayout() === "compact";
+  const BAR_H = compact ? 40 : TLG_BAR_H;
+  const ROW_H = compact ? 46 : TLG_ROW_H;
+  const ROW_PAD = Math.round((ROW_H - BAR_H) / 2);
   const prevLeft = prevTrack ? prevTrack.scrollLeft : null;
   const prevTop = prevTrack ? prevTrack.scrollTop : 0;
   const today = calcToday();
@@ -23883,11 +23899,11 @@ function renderTimelineGantt(content, items, prevTrack) {
     const lanes = tlgPackLanes(g.rows);
     const groupTop = cursorY;
     cursorY += TLG_GROUP_H;
-    for (const r of g.rows) r.rowTop = cursorY + r.lane * TLG_ROW_H;
-    cursorY += lanes * TLG_ROW_H;
+    for (const r of g.rows) r.rowTop = cursorY + r.lane * ROW_H;
+    cursorY += lanes * ROW_H;
     groupsHtml += `<div class="tlg-group" data-group="${g.key}" style="top:${groupTop}px;height:${cursorY - groupTop}px"><span class="tlg-group-label">${escapeHtml(g.label)}<em>${g.rows.length}</em></span></div>`;
   });
-  const bodyH = Math.max(TLG_ROW_H, cursorY) + 16;
+  const bodyH = Math.max(ROW_H, cursorY) + 16;
 
   // Header: months (sticky label) + days
   let monthsHtml = "";
@@ -23923,7 +23939,17 @@ function renderTimelineGantt(content, items, prevTrack) {
     .join("");
 
   const todayLeft = Math.round((todayMs - rangeStart) / TLG_DAY_MS) * TLG_DAY_W + TLG_DAY_W / 2;
-  const nowText = new Date().toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
+  const nowDate = new Date();
+  const nowText = `${String(nowDate.getDate()).padStart(2, "0")} ${nowDate.toLocaleDateString(locale, { weekday: "short" }).toUpperCase()} · ${nowDate.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" })}`;
+  // Time left on a running item, counted to its end date (the 05:00 handover).
+  const timeLeft = (endIso) => {
+    const [y, m, d] = endIso.split("-").map(Number);
+    const ms = new Date(y, m - 1, d, 5).getTime() - nowDate.getTime();
+    if (!(ms > 0)) return "";
+    const days = Math.floor(ms / TLG_DAY_MS);
+    const hours = Math.floor((ms % TLG_DAY_MS) / 3600000);
+    return days > 0 ? `${days}D ${hours}H` : `${hours}H`;
+  };
 
   const barHtml = (r) => {
     const item = r.item;
@@ -23933,13 +23959,14 @@ function renderTimelineGantt(content, items, prevTrack) {
     const isPred = Boolean(item.predicted) && status === "upcoming";
     const kind = r.isEvent ? item.category || "Event" : item.type || "Standard";
     const idAttr = r.isEvent ? `data-event-id="${escapeHtml(item.id)}"` : `data-banner-id="${escapeHtml(item.id)}"`;
-    const top = r.rowTop + TLG_ROW_PAD;
+    const top = r.rowTop + ROW_PAD;
     const art = r.isEvent ? item.banner || "" : timelineBannerArtSrc(item);
     const dateText = `${timelineFormatDate(r.start)} – ${r.end ? timelineFormatDate(r.end) : t("timeline.ongoing") || "Permanent"}`;
     const version = r.isEvent
       ? (item.version ? String(item.version).replace(/^v/i, "") : "")
       : (typeof calcVersionTag === "function" ? calcVersionTag(item) : "");
     const dur = r.open ? "∞" : `${r.days}d`;
+    const left = isLive && r.end ? timeLeft(r.end) : "";
     const kindCls = r.isEvent ? "is-event" : "is-banner";
     const cls = `tlg-bar ${kindCls}${r.narrow ? " is-narrow" : ""}${art ? " has-art" : ""}${r.open ? " is-open" : ""}${isPast ? " is-past" : ""}${isLive ? " is-live" : ""}${isPred ? " is-pred" : ""}`;
     // Every bar shows its key art through the same fixed window, so a 344x188
@@ -23956,10 +23983,11 @@ function renderTimelineGantt(content, items, prevTrack) {
     const bar = `
       <div class="${cls}" data-kind="${escapeHtml(kind)}" ${idAttr} style="left:${r.x}px;top:${top}px;width:${r.w}px" title="${escapeHtml(`${r.title}\n${dateText}`)}">
         ${artHtml}
-        ${r.narrow ? "" : `<span class="tlg-bar-text">${tagsHtml}<span class="tlg-bar-title"><span>${escapeHtml(r.title)}</span></span><span class="tlg-bar-dates">${escapeHtml(shortDates)}</span></span>`}
+        ${r.narrow ? "" : `<span class="tlg-bar-text">${tagsHtml}<span class="tlg-bar-lines"><span class="tlg-bar-title"><span>${escapeHtml(r.title)}</span></span><span class="tlg-bar-dates">${escapeHtml(shortDates)}</span></span></span>`}
+        ${isLive && left ? `<span class="tlg-left" title="${escapeHtml(t("timeline.timeLeft") || "Time left")}">${escapeHtml(left)}</span>` : ""}
       </div>`;
     const outLeft = r.x + r.w + 8;
-    const durTop = top + Math.round((TLG_BAR_H - TLG_DUR_H) / 2);
+    const durTop = top + Math.round((BAR_H - TLG_DUR_H) / 2);
     const out = r.narrow
       ? `<div class="tlg-out ${isPast ? "is-past" : ""}" ${idAttr} style="left:${outLeft}px;top:${top}px"><span class="tlg-out-title">${escapeHtml(r.title)}</span><span class="tlg-dur">${escapeHtml(dur)}</span></div>`
       : `<span class="tlg-dur tlg-dur-abs ${isPast ? "is-past" : ""}" style="left:${outLeft}px;top:${durTop}px">${escapeHtml(dur)}</span>`;
@@ -23968,13 +23996,13 @@ function renderTimelineGantt(content, items, prevTrack) {
 
   content.innerHTML = `
     <div class="tlg-scroller" id="timeline-track">
-      <div class="tlg" style="width:${totalW}px">
+      <div class="tlg${compact ? " is-compact" : ""}" style="width:${totalW}px">
         <div class="tlg-head">
           <div class="tlg-months">${monthsHtml}</div>
           <div class="tlg-days">${daysHtml}</div>
           <span class="tlg-today-pill" style="left:${todayLeft}px">${escapeHtml(nowText)}</span>
         </div>
-        <div class="tlg-body" style="height:${bodyH}px;--tlg-day-w:${TLG_DAY_W}px;--tlg-bar-h:${TLG_BAR_H}px">
+        <div class="tlg-body" style="height:${bodyH}px;--tlg-day-w:${TLG_DAY_W}px;--tlg-bar-h:${BAR_H}px">
           ${groupsHtml}
           ${monthLines}
           ${patchLines}
