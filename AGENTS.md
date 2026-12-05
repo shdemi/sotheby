@@ -2452,16 +2452,18 @@ new theme unless the owner asks.
    rules for elements the original page did not have (Timeline, Home, Tierlist, Farm & Shop,
    …), then the **Boards** section. Restyle an original component by editing its original
    rule, never by appending an override; no `!important` override layers.
-6. **A board is a Suitcase-style toolbar over a Suitcase-style card** (owner's pick "hướng 2",
-   2026-12-05, after Merui-style in-frame toolbars were tried and dropped). Each board `<section>`
-   carries `board-section`; its toolbar (`.mainboard-toolbar board-head`) is a separate bar exactly
-   like the Suitcase's, with **no title**: grey action pills, a segmented chip group for tabs, the
-   Team export as its orange icon button. The board under it wears the Suitcase board's surface:
-   `#111`, faint white edge, square corners, soft shadow. The Timeline bars carry kind tags plus a
-   date line, grouped in Summon Banners / Events / Permanent bands, in the compact goyfield.moe
-   layout (`timelineBarLayout()`; `r1999_timeline_layout_v1 = "classic"` brings the stacked bar
-   back) with a time-left chip and an orange today line. The navbar buttons are outlined; the open
-   board only changes border and label to orange.
+6. **A board is a Suitcase-style toolbar over a framed card** (owner's call, 2026-12-05).
+   Each board `<section>` carries `board-section`; its toolbar (`.mainboard-toolbar board-head`)
+   is a separate bar exactly like the Suitcase's, with **no title**: buttons are the Suitcase's
+   grey action pills, tabs its segmented chip group, the Team export its orange icon button.
+   The board under it is its own card (orange frame, `0 20px 0 0` corner, wallpaper). The
+   Timeline board wears the Suitcase board's surface (#111, faint white edge, square), its bars carry
+   kind/version/live tags plus a date line, grouped in Summon Banners / Events / Permanent bands.
+   Since 2026-12-05 the bars use the compact goyfield.moe-style layout (tag | divider | name +
+   dates on one 40px line, `timelineBarLayout()`; `r1999_timeline_layout_v1 = "classic"` brings
+   the 58px stacked bar back), a running bar shows its time left (`11D 19H`), and the today
+   line and its date/time pill are the site orange.
+   The navbar buttons are outlined; the open board only changes border and label to orange.
 7. Section rails are `#D05126` everywhere, the Planner included (no per-tab colours).
 8. `editor/_test/ui.test.mjs` predates the boards (it expects the Suitcase as the landing
    page) and stops at "Reset lives in the Manage tab row"; that failure is older than the
