@@ -2457,7 +2457,7 @@ new theme unless the owner asks.
    is a separate bar exactly like the Suitcase's, with **no title**: buttons are the Suitcase's
    grey action pills, tabs its segmented chip group, the Team export its orange icon button.
    The board under it is its own card (orange frame, `0 20px 0 0` corner, wallpaper). The
-   Timeline board uses the wallpaper under a smoked layer (no flat black), its bars carry
+   Timeline board wears the Suitcase board's surface (#111, faint white edge, square), its bars carry
    kind/version/live tags plus a date line, grouped in Summon Banners / Events / Permanent bands.
    Since 2026-12-05 the bars use the compact goyfield.moe-style layout (tag | divider | name +
    dates on one 40px line, `timelineBarLayout()`; `r1999_timeline_layout_v1 = "classic"` brings
