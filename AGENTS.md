@@ -2456,9 +2456,10 @@ new theme unless the owner asks.
    Each board `<section>` carries `board-section`; its toolbar (`.mainboard-toolbar board-head`)
    has **no title** and, since the owner's uttu.merui.net pick (2026-12-05), sits *inside* the
    board's frame: one orange edge and one glow around toolbar + body (`clip-path` hides the seam),
-   a smoked `rgba(10,9,8,.35)` field, and the controls gathered into dark `#212121` blocks — buttons
-   in caps, the tab strip with an orange underline on the open tab, the search box. The Team export
-   keeps its orange icon button. The
+   a smoked `rgba(10,9,8,.35)` field, and controls drawn like res1999.huijiwiki.com's tabs: no box, a faint
+   white wash rising from a 3px cream underline (`#E9DCCD`), cream label; hover and the open tab turn the wash
+   orange (`#CC5A23`, 4px underline when open) and the hover label `#FF7A06`. The Team export keeps its
+   orange icon button. The
    Timeline board wears the Suitcase board's surface (#111, faint white edge, square), its bars carry
    kind/version/live tags plus a date line, grouped in Summon Banners / Events / Permanent bands.
    Since 2026-12-05 the bars use the compact goyfield.moe-style layout (tag | divider | name +
