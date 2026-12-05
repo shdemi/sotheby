@@ -24300,7 +24300,7 @@ select.is-enhanced-native,
    "‹ 05 SAT · 09:44 ›" pill on the today line, 34px bars packed 4px apart
    with square-ish corners, and slim section labels. */
 .tlg.is-compact .tlg-head {
-  background: rgba(14, 13, 12, 0.96);
+  background: rgba(14, 13, 12, 0.85);
 }
 
 .tlg.is-compact .tlg-months,
@@ -24771,7 +24771,7 @@ select.is-enhanced-native,
   z-index: 30;
   font-family: 'gg sans', 'Noto Sans', 'Segoe UI', Arial, Helvetica, sans-serif;
   margin-bottom: 0;
-  background: rgba(10, 9, 8, 0.35);
+  background: rgba(10, 9, 8, 0.24);
   border: 1px solid #B55829;
   border-radius: 0 20px 0 0;
   box-shadow: 0 0 8px rgba(181, 88, 41, 0.28), 0 0 18px rgba(181, 88, 41, 0.12);
@@ -24882,7 +24882,7 @@ select.is-enhanced-native,
 
 /* The Timeline keeps the Suitcase surface, so its toolbar wears it too. */
 #timeline-toolbar.board-head {
-  background: #111111;
+  background: rgba(17, 17, 17, 0.82);
   border-color: rgba(255, 255, 255, 0.08);
   box-shadow: none;
   border-radius: 0;
@@ -24945,7 +24945,7 @@ select.is-enhanced-native,
   overflow: hidden;
   box-shadow: 0 0 8px rgba(181, 88, 41, 0.28), 0 0 18px rgba(181, 88, 41, 0.12);
   font-family: 'gg sans', 'Noto Sans', 'Segoe UI', Arial, Helvetica, sans-serif;
-  background: rgba(10, 9, 8, 0.35);
+  background: rgba(10, 9, 8, 0.24);
   border: 1px solid #B55829;
   border-top: none;
   clip-path: inset(0 -30px -30px -30px);
@@ -24963,7 +24963,7 @@ select.is-enhanced-native,
   padding: 0;
   min-height: 0;
   overflow: hidden;
-  background: #111111;
+  background: rgba(17, 17, 17, 0.82);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 0;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
