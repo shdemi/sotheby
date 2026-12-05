@@ -24019,11 +24019,12 @@ select.is-enhanced-native,
 }
 
 .tlg-bar.is-past {
-  opacity: 0.55;
+  opacity: 0.45;
+  filter: saturate(0.55);
 }
 
 .tlg-bar.is-pred {
-  background-image: repeating-linear-gradient(135deg, transparent 0 6px, rgba(255,255,255,0.08) 6px 12px);
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.07), rgba(0, 0, 0, 0.12));
 }
 
 .tlg-bar.is-live {
@@ -24108,7 +24109,6 @@ select.is-enhanced-native,
   flex: 0 1 auto;
   min-width: 0;
   font-weight: 700;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -24118,7 +24118,8 @@ select.is-enhanced-native,
   max-width: 100%;
   font-family: var(--primary-font);
   font-size: 0.92rem;
-  color: #F4EFE9;
+  color: #FFFFFF;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
 }
 
 .tlg-bar-title span {
@@ -24187,8 +24188,8 @@ select.is-enhanced-native,
 .tlg-bar-dates {
   font-family: var(--primary-font);
   font-size: 0.72rem;
-  color: rgba(244, 239, 233, 0.82);
   white-space: nowrap;
+  color: rgba(255, 255, 255, 0.92);
 }
 
 /* Section bands (Summon Banners / Events / Permanent), like the calendar's
@@ -24243,18 +24244,18 @@ select.is-enhanced-native,
   display: inline-block;
   margin-left: 8px;
   padding: 0 6px;
-  border: 1px solid rgba(237, 125, 49, 0.75);
   border-radius: 3px;
-  background: rgba(17, 17, 17, 0.6);
   font-family: var(--primary-font);
   font-size: 0.58rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   line-height: 1.4;
-  color: #ED7D31;
   text-transform: none;
   vertical-align: 1px;
   text-shadow: none;
+  background: rgba(0, 0, 0, 0.55);
+  border: none;
+  color: #FFFFFF;
 }
 
 /* Compact layout: tag, a hairline divider, then name + dates, one 40px line. */
@@ -24364,9 +24365,10 @@ select.is-enhanced-native,
 .tlg.is-compact .tlg-tag,
 .tlg.is-compact .tlg-ver {
   padding: 1px 6px;
-  border: 1px solid rgba(244, 239, 233, 0.45);
-  background: rgba(0, 0, 0, 0.22);
   font-size: 0.54rem;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  color: #FFFFFF;
 }
 
 .tlg.is-compact .tlg-bar-title {
@@ -24445,64 +24447,64 @@ select.is-enhanced-native,
 }
 
 .tlg-bar[data-kind="Debut"] {
-  --tlg-color: #3F7D58;
+  --tlg-color: #3B9460;
 }
 
 .tlg-bar[data-kind="Limited"] {
-  --tlg-color: #A33B3B;
+  --tlg-color: #C0392B;
 }
 
 .tlg-bar[data-kind="Collab"] {
-  --tlg-color: #A1426F;
+  --tlg-color: #B0447A;
 }
 
 .tlg-bar[data-kind="Rerun"] {
-  --tlg-color: #8F7428;
+  --tlg-color: #BF8B22;
 }
 
 .tlg-bar[data-kind="Ripples"] {
-  --tlg-color: #3E7A8C;
+  --tlg-color: #2C82A3;
 }
 
 .tlg-bar[data-kind="Event"] {
-  --tlg-color: #3B6FB0;
+  --tlg-color: #3C64B3;
 }
 
 .tlg-bar[data-kind="Yearning"] {
-  --tlg-color: #7A55A8;
+  --tlg-color: #7D55B0;
 }
 
 .tlg-bar[data-kind="Beginner"],
 .tlg-bar[data-kind="Standard"] {
-  --tlg-color: #4B4D55;
+  --tlg-color: #5F646C;
 }
 
 .tlg-bar[data-kind="Version Event"] {
-  --tlg-color: #4F5FB5;
+  --tlg-color: #585CBF;
 }
 
 .tlg-bar[data-kind="Character Story"] {
-  --tlg-color: #2F8C85;
+  --tlg-color: #279286;
 }
 
 .tlg-bar[data-kind="Side Event"] {
-  --tlg-color: #3A7CA5;
+  --tlg-color: #317FAE;
 }
 
 .tlg-bar[data-kind="Time-Limited"] {
-  --tlg-color: #9A7B2A;
+  --tlg-color: #B8731A;
 }
 
 .tlg-bar[data-kind="Warm Up"] {
-  --tlg-color: #5A6472;
+  --tlg-color: #626D79;
 }
 
 .tlg-bar[data-kind="Sign-In"] {
-  --tlg-color: #3F8F5A;
+  --tlg-color: #B09424;
 }
 
 .tlg-bar[data-kind="Event Rerun"] {
-  --tlg-color: #A06A2C;
+  --tlg-color: #A9602C;
 }
 
 /* ---- Shop efficiency ------------------------------------------------------
