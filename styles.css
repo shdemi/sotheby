@@ -3046,7 +3046,7 @@ body::before {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  background: rgba(236, 229, 217, 0.045);
+  background: rgba(0, 0, 0, 0.4);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-left: 3px solid #D05126;
   padding: 8px 12px;
@@ -6633,7 +6633,7 @@ body.team-resizing * {
 /* ---- Bottom strip: characters not committed to any team ---- */
 .team-unused-wrap {
   border-top: none;
-  background: rgba(236, 229, 217, 0.045);
+  background: rgba(0, 0, 0, 0.28);
   flex: 0 0 auto;
   /* Height comes from the shared split ratio, so the handle can resize it */
   height: calc(var(--team-strip-ratio, 0.32) * 100%);
@@ -8096,7 +8096,7 @@ body.guide-rail-resizing * {
   gap: 14px;
   padding: 14px 16px;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(236, 229, 217, 0.045);
+  background: rgba(0, 0, 0, 0.28);
   border-radius: 2px;
 }
 
@@ -8806,7 +8806,7 @@ body.guide-rail-resizing * {
   gap: 16px;
   align-items: flex-end;
   padding: 12px 14px;
-  background: rgba(236, 229, 217, 0.045);
+  background: rgba(0, 0, 0, 0.35);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 4px;
   overflow-x: auto;
@@ -10371,7 +10371,7 @@ body.guide-rail-resizing * {
   flex-direction: column;
   gap: 16px;
   padding: 20px;
-  background: rgba(236, 229, 217, 0.045);
+  background: rgba(0, 0, 0, 0.28);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -10430,7 +10430,7 @@ body.guide-rail-resizing * {
   flex-direction: column;
   gap: 16px;
   padding: 16px;
-  background: rgba(0, 0, 0, 0.24);
+  background: rgba(0, 0, 0, 0.4);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
@@ -10497,7 +10497,7 @@ body.guide-rail-resizing * {
   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
   gap: 12px;
   padding: 12px;
-  background: rgba(236, 229, 217, 0.045);
+  background: rgba(0, 0, 0, 0.35);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
@@ -10524,7 +10524,7 @@ body.guide-rail-resizing * {
 
 .psychube-amp-desc-box {
   padding: 14px 16px;
-  background: rgba(236, 229, 217, 0.045);
+  background: rgba(0, 0, 0, 0.3);
   border-left: 3px solid #ED7D31;
   font-size: 0.84rem;
   line-height: 1.6;
@@ -10548,7 +10548,7 @@ body.guide-rail-resizing * {
   flex-direction: column;
   gap: 8px;
   padding: 12px;
-  background: rgba(236, 229, 217, 0.045);
+  background: rgba(0, 0, 0, 0.25);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
@@ -11814,7 +11814,7 @@ body.guide-rail-resizing * {
 /* The plan's own headers (Team, Notes, Rounds) match the other modals' flat spine. */
 #rotations-board .rot-block > .archetype-section-header {
   border-left-color: #D05126;
-  background: rgba(236, 229, 217, 0.045);
+  background: rgba(0, 0, 0, 0.4);
 }
 
 /* The tuning ability closes the team row. It carries the same surface and
@@ -11829,7 +11829,7 @@ body.guide-rail-resizing * {
   padding: 7px 14px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 2px;
-  background: rgba(0, 0, 0, 0.24);
+  background: rgba(0, 0, 0, 0.4);
 }
 
 /* Sized like the member portraits, so the icon carries the tile. */
@@ -11854,7 +11854,7 @@ body.guide-rail-resizing * {
   padding: 7px 14px 7px 7px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 2px;
-  background: rgba(0, 0, 0, 0.24);
+  background: rgba(0, 0, 0, 0.4);
   transition: border-color 0.15s ease, background 0.15s ease;
 }
 
@@ -14278,7 +14278,7 @@ body.sim-mode {
   align-items: center;
   gap: 4px;
   padding: 8px 6px 6px;
-  background: rgba(236, 229, 217, 0.06);
+  background: rgba(0, 0, 0, 0.22);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 4px;
   cursor: pointer;
@@ -16802,7 +16802,7 @@ span.planner-char-tile-img {
 /* ---- The balance chart ---- */
 .calc-chart {
   padding: 8px 10px 4px;
-  background: rgba(236, 229, 217, 0.045);
+  background: rgba(0, 0, 0, 0.3);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 4px;
 }
@@ -19777,7 +19777,7 @@ span.planner-char-tile-img {
   align-items: center;
   gap: 10px;
   padding: 10px 14px;
-  background: rgba(236, 229, 217, 0.045);
+  background: rgba(0, 0, 0, 0.42);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -19812,7 +19812,7 @@ span.planner-char-tile-img {
   align-items: flex-start;
   gap: 8px;
   padding: 12px 14px;
-  background: rgba(0, 0, 0, 0.24);
+  background: rgba(0, 0, 0, 0.4);
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-top: none;
   box-sizing: border-box;
@@ -19943,7 +19943,7 @@ span.planner-char-tile-img {
 .tierlist-coming-soon {
   padding: 36px 20px;
   text-align: center;
-  background: rgba(0, 0, 0, 0.24);
+  background: rgba(0, 0, 0, 0.4);
   border: 1px solid rgba(255, 255, 255, 0.08);
   color: #a8a299;
 }
@@ -20088,7 +20088,7 @@ span.planner-char-tile-img {
 }
 
 .mane-rules-box {
-  background: rgba(236, 229, 217, 0.045);
+  background: rgba(0, 0, 0, 0.28);
   border: 1px solid rgba(255, 255, 255, 0.08);
   padding: 8px 12px;
   font-size: 0.78rem;
@@ -20114,7 +20114,7 @@ span.planner-char-tile-img {
   width: 100%;
   overflow-x: auto;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(0, 0, 0, 0.24);
+  background: rgba(0, 0, 0, 0.4);
 }
 
 .mane-table {
@@ -20566,7 +20566,7 @@ span.planner-char-tile-img {
   grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
   gap: 8px;
   padding: 10px 12px;
-  background: rgba(236, 229, 217, 0.045);
+  background: rgba(0, 0, 0, 0.25);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-top: none;
 }
@@ -20601,7 +20601,7 @@ span.planner-char-tile-img {
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 8px;
   padding: 10px 12px;
-  background: rgba(236, 229, 217, 0.045);
+  background: rgba(0, 0, 0, 0.25);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-top: none;
 }
@@ -21643,11 +21643,11 @@ body.modal-open {
 }
 
 #builds-board .farmshop-card {
-  background: rgba(236, 229, 217, 0.045);
+  background: rgba(0, 0, 0, 0.4);
 }
 
 #tierlist-board .arch-table-wrap {
-  background: rgba(236, 229, 217, 0.045);
+  background: rgba(0, 0, 0, 0.4);
 }
 
 #builds-board .build-section-toggle {
@@ -22002,7 +22002,7 @@ select.is-enhanced-native,
 .home-widget[data-widget="banners"] {
   width: 260px;
   padding: 8px 10px 10px;
-  background: rgba(0, 0, 0, 0.24);
+  background: rgba(0, 0, 0, 0.4);
   border-color: rgba(255, 255, 255, 0.08);
 }
 
@@ -24300,7 +24300,7 @@ select.is-enhanced-native,
    "‹ 05 SAT · 09:44 ›" pill on the today line, 34px bars packed 4px apart
    with square-ish corners, and slim section labels. */
 .tlg.is-compact .tlg-head {
-  background: rgba(14, 13, 12, 0.7);
+  background: rgba(14, 13, 12, 0.96);
 }
 
 .tlg.is-compact .tlg-months,
@@ -24537,7 +24537,7 @@ select.is-enhanced-native,
   gap: 2px;
   padding: 8px;
   border-right: 1px solid rgba(236, 229, 217, 0.14);
-  background: rgba(236, 229, 217, 0.06);
+  background: rgba(0, 0, 0, 0.3);
   align-self: stretch;
 }
 
@@ -24771,7 +24771,7 @@ select.is-enhanced-native,
   z-index: 30;
   font-family: 'gg sans', 'Noto Sans', 'Segoe UI', Arial, Helvetica, sans-serif;
   margin-bottom: 0;
-  background: rgba(236, 229, 217, 0.035);
+  background: rgba(10, 9, 8, 0.35);
   border: 1px solid #B55829;
   border-radius: 0 20px 0 0;
   box-shadow: 0 0 8px rgba(181, 88, 41, 0.28), 0 0 18px rgba(181, 88, 41, 0.12);
@@ -24882,7 +24882,7 @@ select.is-enhanced-native,
 
 /* The Timeline keeps the Suitcase surface, so its toolbar wears it too. */
 #timeline-toolbar.board-head {
-  background: rgba(17, 17, 17, 0.62);
+  background: #111111;
   border-color: rgba(255, 255, 255, 0.08);
   box-shadow: none;
   border-radius: 0;
@@ -24945,7 +24945,7 @@ select.is-enhanced-native,
   overflow: hidden;
   box-shadow: 0 0 8px rgba(181, 88, 41, 0.28), 0 0 18px rgba(181, 88, 41, 0.12);
   font-family: 'gg sans', 'Noto Sans', 'Segoe UI', Arial, Helvetica, sans-serif;
-  background: rgba(236, 229, 217, 0.035);
+  background: rgba(10, 9, 8, 0.35);
   border: 1px solid #B55829;
   border-top: none;
   clip-path: inset(0 -30px -30px -30px);
@@ -24963,7 +24963,7 @@ select.is-enhanced-native,
   padding: 0;
   min-height: 0;
   overflow: hidden;
-  background: rgba(17, 17, 17, 0.62);
+  background: #111111;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 0;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
@@ -25008,7 +25008,7 @@ select.is-enhanced-native,
    panel with a faint edge, the top-right corner and the soft orange glow, and
    a header with no rule under it. */
 .home-widget {
-  background: rgba(0, 0, 0, 0.24);
+  background: rgba(0, 0, 0, 0.4);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 0 20px 0 0;
   box-shadow: 0 0 8px rgba(181, 88, 41, 0.28), 0 0 18px rgba(181, 88, 41, 0.12);
