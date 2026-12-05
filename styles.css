@@ -24752,24 +24752,16 @@ select.is-enhanced-native,
 }
 
 /* ---- The toolbar ---------------------------------------------------------
-   uttu.merui.net-style (owner's pick 2026-12-05): the controls sit inside the
-   board's own frame - one orange edge and one glow around toolbar + body, cut
-   by clip-path so the seam casts no shadow - and are gathered into dark
-   #212121 blocks (buttons, the tab strip with an orange underline, search). */
+   Every board has its own toolbar bar above it, the same object as the
+   Suitcase's (`.mainboard-toolbar`: #111 bar, faint edge, 8px corners, 12px gap
+   below). Buttons in it are the Suitcase's action pills, tabs are its
+   segmented chip group, and the board itself is a separate framed card. */
 .board-section > .mainboard-toolbar.board-head {
   position: relative;
   z-index: 30;
   justify-content: space-between;
   gap: 10px;
   font-family: 'gg sans', 'Noto Sans', 'Segoe UI', Arial, Helvetica, sans-serif;
-  margin-bottom: 0;
-  padding: 14px 20px 6px;
-  background: rgba(10, 9, 8, 0.35);
-  border: 1px solid #B55829;
-  border-bottom: none;
-  border-radius: 0 20px 0 0;
-  box-shadow: 0 0 8px rgba(181, 88, 41, 0.28), 0 0 18px rgba(181, 88, 41, 0.12);
-  clip-path: inset(-30px -30px 0 -30px);
 }
 
 .board-head > div {
@@ -24787,27 +24779,26 @@ select.is-enhanced-native,
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  height: 31px;
   padding: 0 12px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid #B5B5B3;
+  border-radius: 4px;
   color: #ECE5D9;
+  font-family: 'gg sans', 'Noto Sans', 'Segoe UI', Arial, Helvetica, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
   cursor: pointer;
   box-sizing: border-box;
-  height: 36px;
-  background: #212121;
-  border: none;
-  border-radius: 0;
-  font-family: var(--primary-font);
-  font-size: 0.72rem;
-  font-weight: 400;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
 }
 
 .board-head .btn:not(.builds-mode-btn):not(.mainboard-icon-btn):hover,
 .board-head .rotations-back:hover,
 .board-head .board-back:hover {
-  background: #2A2825;
-  color: #FFFFFF;
+  background: rgba(181, 181, 179, 0.12);
+  color: #ffffff;
 }
 
 .board-head .btn[aria-pressed="true"]:not(.builds-mode-btn),
@@ -24827,51 +24818,32 @@ select.is-enhanced-native,
   object-fit: contain;
 }
 
-/* Search sits in a dark block like the buttons. */
-.board-head .search-input {
-  height: 36px;
-  background-color: #212121;
-  border: none;
-  border-radius: 0;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-}
-
-/* The Timeline keeps the Suitcase surface, so its toolbar wears it too. */
-#timeline-toolbar.board-head {
-  background: #111111;
-  border-color: rgba(255, 255, 255, 0.08);
-  box-shadow: none;
-  border-radius: 0;
-}
-
 /* Tabs: the Suitcase's All / Owned / Unowned chip group. */
 .board-head .builds-mode-group {
   display: inline-flex;
   align-items: stretch;
   gap: 0;
+  height: 31px;
+  border: 1px solid #B5B5B3;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.03);
   overflow: hidden;
   box-sizing: border-box;
-  height: 36px;
-  background: #212121;
-  border: none;
-  border-radius: 0;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
 }
 
 .board-head .builds-mode-btn {
   height: auto;
+  padding: 0 12px;
   background: transparent;
+  border: none;
   border-right: 1px solid #B5B5B3;
   border-radius: 0;
+  color: #B5B5B3;
   font-family: var(--primary-font);
   font-size: 0.72rem;
-  padding: 0 16px;
-  border: none;
-  border-bottom: 2px solid transparent;
-  color: #C9C2B8;
-  font-weight: 400;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: none;
 }
 
 .board-head .builds-mode-btn:last-child,
@@ -24880,14 +24852,13 @@ select.is-enhanced-native,
 }
 
 .board-head .builds-mode-btn:hover {
-  background: transparent;
-  color: #FFFFFF;
+  background: rgba(181, 181, 179, 0.12);
+  color: #ffffff;
 }
 
 .board-head .builds-mode-btn.is-active {
-  background: transparent;
-  color: #FFFFFF;
-  border-bottom-color: #ED7D31;
+  background: rgba(208, 81, 38, 0.22);
+  color: #ffffff;
 }
 
 /* ---- The body ------------------------------------------------------------ */
@@ -24905,13 +24876,11 @@ select.is-enhanced-native,
   height: clamp(500px, calc(100vh - 190px), 860px);
   min-height: 440px;
   overflow: hidden;
+  background: url("images/background.png") center / cover no-repeat;
+  border: 1px solid #B55829;
+  border-radius: 0 20px 0 0;
   box-shadow: 0 0 8px rgba(181, 88, 41, 0.28), 0 0 18px rgba(181, 88, 41, 0.12);
   font-family: 'gg sans', 'Noto Sans', 'Segoe UI', Arial, Helvetica, sans-serif;
-  background: rgba(10, 9, 8, 0.35);
-  border: 1px solid #B55829;
-  border-top: none;
-  border-radius: 0;
-  clip-path: inset(0 -30px -30px -30px);
 }
 
 .board-section > .tierlist-board {
@@ -24929,8 +24898,6 @@ select.is-enhanced-native,
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 0;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-  border-top: none;
-  clip-path: inset(0 -30px -30px -30px);
 }
 
 /* The board's direct panes sit on the wallpaper, like a modal body. */
@@ -24941,9 +24908,6 @@ select.is-enhanced-native,
 /* Statistics: the toolbar alone, the widgets below keep their own frames. */
 .stats-wrapper > .mainboard-toolbar.board-head {
   margin-bottom: 14px;
-  border-bottom: 1px solid #B55829;
-  clip-path: none;
-  padding: 12px 20px;
 }
 
 /* Timeline: filter and search start at the left, the counters stay right. */
