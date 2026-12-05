@@ -13184,15 +13184,18 @@ body.sim-mode {
 }
 
 .nav-link:hover {
-  background: #2A2825;
+  background: #1F1E1D;
   border-color: transparent;
   color: #ffffff;
 }
 
-.nav-link.active {
-  background: #D05126;
+/* The open board: the warm dark block of the original open tab (#2A2825) with
+   its label and icon in the accent orange. */
+.nav-link.active,
+.nav-link.active:hover {
+  background: #2A2825;
   border-color: transparent;
-  color: #FFFFFF;
+  color: #ED7D31;
 }
 
 .nav-icon {
@@ -13200,6 +13203,16 @@ body.sim-mode {
   height: 17px;
   object-fit: contain;
   display: block;
+}
+
+/* The icons are grey PNGs: tint them with the label (white on hover, orange
+   when open) so icon and text always read as one colour. */
+.nav-link:hover img.nav-icon {
+  filter: brightness(0) invert(1);
+}
+
+.nav-link.active img.nav-icon {
+  filter: brightness(0) invert(58%) sepia(70%) saturate(1500%) hue-rotate(345deg) brightness(98%);
 }
 
 /* Right cluster: Everything pushed far to the right */
@@ -13283,15 +13296,15 @@ body.sim-mode {
 }
 
 .lang-dropdown-btn:hover {
-  background: #2A2825;
+  background: #1F1E1D;
   border-color: transparent;
   color: #FFFFFF;
 }
 
 .lang-dropdown-wrap.open .lang-dropdown-btn {
   border-color: transparent;
-  background: #D05126;
-  color: #FFFFFF;
+  background: #2A2825;
+  color: #ED7D31;
 }
 
 .dropdown-caret {
@@ -13389,13 +13402,13 @@ body.sim-mode {
 }
 
 .cn-dropdown-btn:hover {
-  background: #2A2825;
+  background: #1F1E1D;
   border-color: transparent;
 }
 
 .cn-dropdown-wrap.open .cn-dropdown-btn {
   border-color: transparent;
-  background: #D05126;
+  background: #2A2825;
 }
 
 .cn-dropdown-icon {
@@ -13425,7 +13438,7 @@ body.sim-mode {
 }
 
 .bgm-toggle-btn:hover {
-  background: #2A2825;
+  background: #1F1E1D;
   border-color: transparent;
   color: #FFFFFF;
 }
@@ -13589,11 +13602,11 @@ body.sim-mode {
 }
 
 .navbar-menu-wrap.open .navbar-hamburger {
-  background: #D05126;
+  background: #2A2825;
 }
 
 .navbar-menu-wrap.open .hamburger-bar {
-  background: #FFFFFF;
+  background: #ED7D31;
 }
 
 .hamburger-bar {
@@ -13658,13 +13671,13 @@ body.sim-mode {
 }
 
 .navbar-menu-item:hover {
-  background: #2A2825;
+  background: #1F1E1D;
   color: #FFFFFF;
 }
 
 .navbar-menu-item.active {
-  background: #D05126;
-  color: #FFFFFF;
+  background: #2A2825;
+  color: #ED7D31;
 }
 
 .navbar-menu-item .nav-icon {
