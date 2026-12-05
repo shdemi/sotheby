@@ -2431,19 +2431,14 @@ Lucidscape help line is asserted at the same time: Drop income carries **no** `.
 
 ---
 
-## 16. UI Design Rules (Huiji wiki style)
+## 16. UI Design Rules (original design)
 
-The owner's direction (2026-12): return to the original orange-framed look, modelled on
-the Reverse: 1999 Huiji wiki. This replaces the earlier Discord-style rules; do not
-reintroduce them. Shared values live in the `HUIJI THEME` block at the end of `styles.css`.
+The reference design is commit `d72f500`. When styling anything, compare with
+`git show d72f500:styles.css` and follow it. Do not introduce Discord-style rules or a
+new theme unless the owner asks.
 
-1. **Frame:** 1px `#B55829` (`--hj-frame`) on pop-ups, Planner sheets, boards and widgets.
-2. **Corners:** only the top-right corner is curved: `0 30px 0 0` on pop-ups and boards,
-   `0 13px 0 0` on widgets, toolbars and navbar buttons. No full pills.
-3. **Colours:** text `#E9DCCD`, accent `#FF7A06` / `#FF9E34`, near-black surfaces,
-   warm brown (`#3A241A`) for selected tabs. No cool Discord greys.
-4. **Font:** the site serif (`--main-font-family`). Do not use `gg sans`.
-5. **Commit buttons** (`Apply`, `Add`, `Yes`) keep a solid orange fill.
-6. **`border-left` accent stripes keep `border-radius: 0`.**
-7. **Roster portrait tiles (`.roster-avatar-box`) stay square.**
-8. Use Huiji as a style reference only. Do not copy its icons or artwork.
+1. Navbar and toolbar buttons are outlined, square-cornered, with spaced capitals.
+2. Pop-ups use `images/background.png`, a 1px `#B55829` border, `0 20px 0 0` corners and
+   a soft orange glow. Boards that used to be pop-ups keep the same frame.
+3. Newer features with no old version borrow these rules.
+4. `border-left` accent stripes keep `border-radius: 0`; roster portrait tiles stay square.
