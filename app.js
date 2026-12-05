@@ -9570,11 +9570,11 @@ function renderBuilds() {
         .map((name) => {
           const stars = Math.max(0, Number(getCharacterRarity(name)) || 0);
           return `
-            <button type="button" class="builds-row${name === buildsSelected ? " is-active" : ""}" data-name="${escapeHtml(name)}">
+            <button type="button" class="builds-row${name === buildsSelected ? " is-active" : ""}" data-name="${escapeHtml(name)}" style="--row-rarity:${FARMSHOP_RARITY_COLORS[stars] || "#B5B5B3"}">
               <span class="builds-row-portrait"><img src="${escapeHtml(characterDb[name] || "")}" alt="" loading="lazy" /></span>
               <span class="builds-row-text">
                 <span class="builds-row-name">${escapeHtml(displayCharName(name))}</span>
-                <span class="builds-row-stars" style="color:${rarityColor(stars)}">${"✦".repeat(stars)}</span>
+                <span class="builds-row-stars">${"✦".repeat(stars)}</span>
               </span>
             </button>`;
         })
@@ -9762,11 +9762,11 @@ function renderPsychubesRail() {
           const stars = p.rarity;
           const iconUrl = p.icon;
           return `
-            <button type="button" class="builds-row${key === selectedPsychubeKey ? " is-active" : ""}" data-chube-key="${escapeHtml(key)}">
+            <button type="button" class="builds-row${key === selectedPsychubeKey ? " is-active" : ""}" data-chube-key="${escapeHtml(key)}" style="--row-rarity:${FARMSHOP_RARITY_COLORS[stars] || "#B5B5B3"}">
               <span class="builds-row-portrait"><img src="${escapeHtml(iconUrl)}" alt="" loading="lazy" /></span>
               <span class="builds-row-text">
                 <span class="builds-row-name">${escapeHtml(title)}</span>
-                <span class="builds-row-stars" style="color:${rarityColor(stars)}">${"✦".repeat(stars)}</span>
+                <span class="builds-row-stars">${"✦".repeat(stars)}</span>
               </span>
             </button>`;
         })
@@ -9891,7 +9891,7 @@ function renderPsychubeDetail() {
         </div>
         <div class="psychube-detail-info">
           <h3 class="psychube-detail-name">${escapeHtml(displayName)}</h3>
-          <span class="psychube-detail-stars" style="font-size: 0.76rem; color: ${rarityColor(p.rarity)}; font-weight: 700;">${"✦".repeat(p.rarity)}</span>
+          <span class="psychube-detail-stars" style="font-size: 0.76rem; color: ${FARMSHOP_RARITY_COLORS[p.rarity] || "#B5B5B3"}; font-weight: 700;">${"✦".repeat(p.rarity)}</span>
           <div class="psychube-detail-tags">
             ${(p.tags || []).map((t) => `<span class="flag">${escapeHtml(t)}</span>`).join(" ")}
             ${p.releasePatch ? `<span class="flag" style="opacity: 0.8;">v${escapeHtml(p.releasePatch)}</span>` : ""}
@@ -9945,7 +9945,7 @@ function renderPsychubeDetail() {
               (sp) => `
             <div class="psychube-stat-item">
               <span class="psychube-stat-name">${escapeHtml(sp.name)}</span>
-              <span class="psychube-stat-val" style="color: #ED7D31;">${escapeHtml(sp.val)}</span>
+              <span class="psychube-stat-val is-special">${escapeHtml(sp.val)}</span>
             </div>`
             )
             .join("")}
@@ -9994,7 +9994,7 @@ function renderPsychubeDetail() {
               (sp) => `
             <div class="psychube-stat-item">
               <span class="psychube-stat-name">${escapeHtml(sp.name)}</span>
-              <span class="psychube-stat-val" style="color: #ED7D31;">${escapeHtml(sp.val)}</span>
+              <span class="psychube-stat-val is-special">${escapeHtml(sp.val)}</span>
             </div>`
             )
             .join("")}
@@ -11182,86 +11182,116 @@ function renderFarmShopStagesBody(q) {
   `;
 }
 
+const FARMSHOP_RARITY_COLORS = {
+  6: "#ED7D31",
+  5: "#E5B85A",
+  4: "#A98AD8",
+  3: "#6BA8D9",
+  2: "#7FC98D",
+  1: "#9A9A9A",
+};
+let farmShopSelectedShopId = "";
+
+function farmShopShopCurrencyIds(shop) {
+  return Array.isArray(shop.currencyIds)
+    ? shop.currencyIds
+    : (shop.currencyId ? [shop.currencyId] : []);
+}
+
+function farmShopShopMatches(shop, q) {
+  if (!q) return true;
+  const nameText = `${shop.name?.en || ""} ${shop.name?.cn || ""} ${shop.name?.vi || ""}`.toLowerCase();
+  if (nameText.includes(q)) return true;
+  return (shop.groups || []).some((grp) => {
+    if (pickFarmShopText(grp.label).toLowerCase().includes(q)) return true;
+    return (grp.items || []).some((it) => {
+      const item = it.itemId ? farmShopItemById(it.itemId) : null;
+      const text = `${it.name ? pickFarmShopText(it.name) : ""} ${item ? `${item.name || ""} ${item.nameZh || ""}` : ""}`;
+      return text.toLowerCase().includes(q);
+    });
+  });
+}
+
 function renderFarmShopShopTile(entry) {
   const item = entry.itemId ? farmShopItemById(entry.itemId) : null;
   const label = entry.name ? pickFarmShopText(entry.name) : (item ? plannerItemName(item) : "");
   const iconSrc = entry.icon || item?.icon || "";
   const borderSrc = !entry.icon && item?.border ? item.border : "";
   const isShopCustomIcon = Boolean(entry.icon && entry.icon.startsWith("images/shop_efficiency/"));
+  const rarity = Number(entry.rarity || item?.rarity || 0);
+  const color = FARMSHOP_RARITY_COLORS[rarity] || "#6f6f6d";
   const titleText = label ? `${label} (${entry.score})` : String(entry.score || "");
   return `
-    <div class="farmshop-score-tile" title="${escapeHtml(titleText)}">
+    <div class="fsx-tile" style="--fsx-rarity:${color}" title="${escapeHtml(titleText)}">
       <span class="farmshop-item-icon">
         ${borderSrc ? `<img class="farmshop-item-border" src="${escapeHtml(borderSrc)}" alt="" loading="lazy" />` : ""}
         <img class="farmshop-item-img${isShopCustomIcon ? " is-shop-custom" : ""}" src="${escapeHtml(iconSrc)}" alt="${escapeHtml(label)}" loading="lazy" />
       </span>
-      <span class="farmshop-tile-score">${escapeHtml(String(entry.score || ""))}</span>
-      ${entry.name ? `<span class="farmshop-tile-sub">${escapeHtml(label)}</span>` : ""}
+      <span class="fsx-tile-score">${escapeHtml(String(entry.score || ""))}</span>
+      <span class="fsx-tile-name">${escapeHtml(label)}</span>
     </div>`;
+}
+
+function renderFarmShopCurrencyChips(shop) {
+  return farmShopShopCurrencyIds(shop)
+    .map((cid) => farmShopItemById(cid))
+    .filter(Boolean)
+    .map((cur) => {
+      const iconSrc = (!Array.isArray(shop.currencyIds) && shop.currencyIcon) ? shop.currencyIcon : (cur.icon || "");
+      return `<img class="fsx-cur-icon" src="${escapeHtml(iconSrc)}" alt="${escapeHtml(plannerItemName(cur))}" title="${escapeHtml(plannerItemName(cur))}" loading="lazy" />`;
+    })
+    .join("");
 }
 
 function renderFarmShopShopsBody(q) {
   const shops = Array.isArray(farmShopData?.shops) ? farmShopData.shops : [];
-  const filtered = shops.filter((shop) => {
-    if (!q) return true;
-    const nameText = `${shop.name?.en || ""} ${shop.name?.cn || ""} ${shop.name?.vi || ""}`.toLowerCase();
-    const groupsText = (shop.groups || [])
-      .map((grp) => {
-        const itemsText = (grp.items || []).map((it) => {
-          const item = it.itemId ? farmShopItemById(it.itemId) : null;
-          return `${it.name ? pickFarmShopText(it.name) : ""} ${item ? `${item.name || ""} ${item.nameZh || ""}` : ""} ${it.score || ""}`;
-        }).join(" ");
-        return `${pickFarmShopText(grp.label)} ${itemsText}`;
-      })
-      .join(" ")
-      .toLowerCase();
-    return nameText.includes(q) || groupsText.includes(q);
-  });
+  const filtered = shops.filter((shop) => farmShopShopMatches(shop, q));
+  if (!filtered.length) {
+    return `<div class="guide-empty">No shops found.</div>`;
+  }
+  let selected = filtered.find((s) => s.id === farmShopSelectedShopId);
+  if (!selected) {
+    selected = filtered[0];
+    farmShopSelectedShopId = selected.id;
+  }
 
-  const cardsHtml = filtered.map((shop) => {
-    const curIds = Array.isArray(shop.currencyIds)
-      ? shop.currencyIds
-      : (shop.currencyId ? [shop.currencyId] : []);
-    const curHtml = curIds
-      .map((cid) => farmShopItemById(cid))
-      .filter(Boolean)
-      .map((cur) => {
-        const iconSrc = (!Array.isArray(shop.currencyIds) && shop.currencyIcon) ? shop.currencyIcon : (cur.icon || "");
-        return `
-      <span class="farmshop-shop-currency" title="${escapeHtml(plannerItemName(cur))}">
-        <img src="${escapeHtml(iconSrc)}" alt="${escapeHtml(plannerItemName(cur))}" loading="lazy" />
-        <span>${escapeHtml(plannerItemName(cur))}</span>
-      </span>`;
-      })
-      .join("");
-
-    const groupsHtml = (shop.groups || []).map((grp) => `
-      <div class="farmshop-shop-tier is-${escapeHtml(grp.priority || "good")}">
-        <div class="farmshop-shop-tier-top">
-          <span class="farmshop-priority-pill is-${escapeHtml(grp.priority || "good")}">${escapeHtml(pickFarmShopText(grp.label))}</span>
-        </div>
-        <div class="farmshop-item-score-grid">
-          ${(grp.items || []).map(renderFarmShopShopTile).join("")}
-        </div>
-      </div>`).join("");
-
-    const shopColors = ["#d4a64a", "#5386b9", "#9a6bc7", "#5eb87d", "#d07b3c"];
-    const shopColor = shopColors[filtered.indexOf(shop) % shopColors.length];
+  const listHtml = filtered.map((shop) => {
+    const count = (shop.groups || []).reduce((n, g) => n + (g.items || []).length, 0);
     return `
-      <section class="tierlist-section farmshop-section farmshop-shop-card" style="--tier-color:${shopColor}">
-        <header class="tierlist-section-head farmshop-shop-head">
-          <div class="farmshop-shop-head-left">
-            <span class="tierlist-section-bar"></span>
-            <h3 class="tierlist-section-title farmshop-shop-title">${escapeHtml(pickFarmShopText(shop.name))}</h3>
-            ${curHtml}
-          </div>
-          ${shop.badge ? `<span class="farmshop-shop-badge">${escapeHtml(pickFarmShopText(shop.badge))}</span>` : ""}
+      <button type="button" class="fsx-shop-btn${shop.id === selected.id ? " is-active" : ""}" data-shop-id="${escapeHtml(shop.id)}">
+        <span class="fsx-shop-btn-cur">${renderFarmShopCurrencyChips(shop)}</span>
+        <span class="fsx-shop-btn-text">
+          <span class="fsx-shop-btn-name">${escapeHtml(pickFarmShopText(shop.name))}</span>
+          ${shop.badge ? `<span class="fsx-shop-btn-badge">${escapeHtml(pickFarmShopText(shop.badge))}</span>` : ""}
+        </span>
+        <span class="fsx-shop-btn-count">${count}</span>
+      </button>`;
+  }).join("");
+
+  const groupsHtml = (selected.groups || []).map((grp) => {
+    const priority = grp.priority || "good";
+    return `
+      <section class="fsx-group is-${escapeHtml(priority)}">
+        <header class="fsx-group-head">
+          <span class="fsx-group-title">${escapeHtml(pickFarmShopText(grp.label))}</span>
+          <span class="fsx-group-count">${(grp.items || []).length}</span>
         </header>
-        <div class="farmshop-shop-tiers">${groupsHtml}</div>
+        <div class="fsx-tile-grid">${(grp.items || []).map(renderFarmShopShopTile).join("")}</div>
       </section>`;
   }).join("");
 
-  return `<div class="farmshop-shop-grid">${cardsHtml}</div>`;
+  return `
+    <div class="fsx-layout">
+      <nav class="fsx-list" aria-label="Shops">${listHtml}</nav>
+      <div class="fsx-detail">
+        <header class="fsx-detail-head">
+          <span class="fsx-detail-cur">${renderFarmShopCurrencyChips(selected)}</span>
+          <h3 class="fsx-detail-title">${escapeHtml(pickFarmShopText(selected.name))}</h3>
+          ${selected.badge ? `<span class="fsx-detail-badge">${escapeHtml(pickFarmShopText(selected.badge))}</span>` : ""}
+        </header>
+        ${groupsHtml}
+      </div>
+    </div>`;
 }
 
 function renderFarmShopActiveSubTab() {
@@ -11305,6 +11335,13 @@ function renderFarmShopView() {
         <div class="farmshop-content" id="farmshop-content"></div>
       </div>
     `;
+
+    detail.querySelector("#farmshop-content").addEventListener("click", (ev) => {
+      const btn = ev.target.closest(".fsx-shop-btn");
+      if (!btn) return;
+      farmShopSelectedShopId = btn.dataset.shopId || "";
+      renderFarmShopActiveSubTab();
+    });
 
     detail.querySelectorAll(".farmshop-subtab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -23400,7 +23437,7 @@ function loadTimelineState() {
     if (typeof parsed.query === "string") timelineQuery = parsed.query;
     if (Array.isArray(parsed.bannerTypes)) timelineEnabledBannerTypes = new Set(parsed.bannerTypes);
     if (Array.isArray(parsed.eventTypes)) timelineEnabledEventTypes = new Set(parsed.eventTypes);
-    if (parsed.dir === "horizontal" || parsed.dir === "vertical") timelineDir = parsed.dir;
+    timelineDir = "horizontal";
   } catch {}
 }
 
@@ -23477,10 +23514,13 @@ const EVENT_CATEGORIES = new Set([
   "Event Rerun",
 ]);
 
+const TIMELINE_BANNER_KINDS = ["Debut", "Limited", "Rerun", "Ripples", "Event", "Yearning"];
+
 function timelineFilteredBanners() {
   const server = "global";
   const banners = ((calcHistory && calcHistory.banners) || [])
     .filter((b) => b.server === server)
+    .filter((b) => b.type !== "Standard" && b.type !== "Beginner")
     .map((b) => ({ ...b, _itemKind: "banner" }));
   const events = timelineEventsData
     .filter((e) => e.server === server)
@@ -23493,15 +23533,10 @@ function timelineFilteredBanners() {
     if (isEv) {
       if (!timelineEnabledEventTypes.has(item.category)) return false;
     } else {
-      const bType = item.type || "Standard";
       if (timelineEnabledBannerTypes.size === 0) return false;
-      if (bType === "Standard" || bType === "Beginner") {
-        if (timelineEnabledBannerTypes.size < 6) return false;
-      } else {
-        const filterKey = bType === "Collab" ? "Limited" : bType;
-        if (["Debut", "Limited", "Rerun", "Ripples", "Event", "Yearning"].includes(filterKey) && !timelineEnabledBannerTypes.has(filterKey)) {
-          return false;
-        }
+      const filterKey = item.type === "Collab" ? "Limited" : item.type;
+      if (TIMELINE_BANNER_KINDS.includes(filterKey) && !timelineEnabledBannerTypes.has(filterKey)) {
+        return false;
       }
     }
     if (!q) return true;
@@ -23723,6 +23758,230 @@ function timelineCardHtml(b, addedSet) {
     </article>`;
 }
 
+const TLG_DAY_W = 28;
+const TLG_BAR_H = 36;
+const TLG_ROW_H = 54;
+const TLG_ROW_PAD = Math.round((TLG_ROW_H - TLG_BAR_H) / 2);
+const TLG_GROUP_GAP = 20;
+const TLG_DUR_H = 20;
+const TLG_DAY_MS = 86400000;
+
+function tlgUtc(iso) {
+  const [y, m, d] = String(iso).split("-").map(Number);
+  return Date.UTC(y, m - 1, d);
+}
+
+/** Packs bars into rows so items that do not overlap share a row. */
+function tlgPackLanes(list) {
+  const laneEnds = [];
+  for (const entry of list) {
+    let lane = laneEnds.findIndex((end) => end <= entry.x);
+    if (lane === -1) {
+      lane = laneEnds.length;
+      laneEnds.push(0);
+    }
+    entry.lane = lane;
+    laneEnds[lane] = entry.x + entry.w + entry.reserve;
+  }
+  return laneEnds.length;
+}
+
+/** First start of every patch, from the global Version Event rows. */
+function tlgPatchStarts() {
+  const starts = new Map();
+  for (const ev of timelineEventsData) {
+    if (ev.server !== "global" || ev.category !== "Version Event") continue;
+    const version = String(ev.version || "").replace(/^v/i, "").trim();
+    if (!version || !ev.start) continue;
+    if (!starts.has(version) || ev.start < starts.get(version)) starts.set(version, ev.start);
+  }
+  return starts;
+}
+
+/** Gantt view: every banner / event is one bar from its start to its end date. */
+function renderTimelineGantt(content, items, prevTrack) {
+  const prevLeft = prevTrack ? prevTrack.scrollLeft : null;
+  const prevTop = prevTrack ? prevTrack.scrollTop : 0;
+  const today = calcToday();
+  const todayMs = tlgUtc(today);
+  const locale = currentLang === "cn" ? "zh-CN" : currentLang === "vi" ? "vi-VN" : "en-US";
+
+  // Undated permanent banners borrow the earliest start of their version.
+  const versionStartMap = new Map();
+  for (const row of (calcHistory && calcHistory.banners) || []) {
+    if (row.server !== "global" || !row.version || !row.start) continue;
+    const prev = versionStartMap.get(row.version);
+    if (!prev || row.start < prev) versionStartMap.set(row.version, row.start);
+  }
+
+  // Patch boundaries only draw a hairline. They do not clip anything: an event is
+  // allowed to run across two patches, which many of them do.
+  const patchStarts = tlgPatchStarts();
+  const patchOrder = [...patchStarts.entries()].sort((a, b) => (a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0));
+
+  const rows = [];
+  for (const item of items) {
+    const start = item.start || (item.version && versionStartMap.get(item.version)) || "";
+    if (!start) continue;
+    const end = item.end || "";
+    if (end && end < start) continue;
+    rows.push({ item, start, end, isEvent: item._itemKind === "event" });
+  }
+  if (!rows.length) {
+    content.innerHTML = `<div class="guide-empty"><span>${escapeHtml(t("timeline.empty") || "No banners match your filter.")}</span></div>`;
+    return;
+  }
+
+  let minMs = todayMs;
+  let maxMs = todayMs;
+  for (const r of rows) {
+    minMs = Math.min(minMs, tlgUtc(r.start));
+    maxMs = Math.max(maxMs, tlgUtc(r.start), r.end ? tlgUtc(r.end) : 0);
+  }
+  const minDate = new Date(minMs);
+  const maxDate = new Date(maxMs);
+  const rangeStart = Date.UTC(minDate.getUTCFullYear(), minDate.getUTCMonth(), 1);
+  const rangeEnd = Date.UTC(maxDate.getUTCFullYear(), maxDate.getUTCMonth() + 2, 0);
+  const totalDays = Math.round((rangeEnd - rangeStart) / TLG_DAY_MS) + 1;
+  const totalW = totalDays * TLG_DAY_W;
+
+  // Geometry of every bar
+  for (const r of rows) {
+    const sMs = tlgUtc(r.start);
+    const eMs = r.end ? tlgUtc(r.end) : rangeEnd;
+    r.open = !r.end;
+    // Both dates are handover moments (05:00), not whole days: a banner listed
+    // "12/15 – 12/17" hands over to the next one at 05:00 on the 17th, so its bar
+    // owns 12/15 and 12/16 and stops exactly on the 17th's line. Counting the end
+    // day as a whole column made every boundary handover overlap by one day.
+    r.days = Math.max(1, Math.round((eMs - sMs) / TLG_DAY_MS));
+    r.x = Math.round((sMs - rangeStart) / TLG_DAY_MS) * TLG_DAY_W;
+    r.w = r.days * TLG_DAY_W;
+    r.title = timelineBannerTitle(r.item);
+    r.narrow = r.w < 150;
+    r.reserve = r.narrow ? Math.min(320, 84 + r.title.length * 7) : 64;
+  }
+  const sorter = (a, b) => a.x - b.x || b.w - a.w || timelineSortBanners(a.item, b.item);
+  const bannerRows = rows.filter((r) => !r.isEvent).sort(sorter);
+  const eventRows = rows.filter((r) => r.isEvent).sort(sorter);
+  const bannerLanes = tlgPackLanes(bannerRows);
+  const eventLanes = tlgPackLanes(eventRows);
+
+  // Banners on top, one short breath, then the events. No empty lane between them.
+  let cursorY = 0;
+  if (bannerLanes) {
+    for (const r of bannerRows) r.rowTop = cursorY + r.lane * TLG_ROW_H;
+    cursorY += bannerLanes * TLG_ROW_H;
+  }
+  if (bannerLanes && eventLanes) cursorY += TLG_GROUP_GAP;
+  if (eventLanes) {
+    for (const r of eventRows) r.rowTop = cursorY + r.lane * TLG_ROW_H;
+    cursorY += eventLanes * TLG_ROW_H;
+  }
+  const bodyH = Math.max(TLG_ROW_H, cursorY) + 16;
+
+  // Header: months (sticky label) + days
+  let monthsHtml = "";
+  let monthLines = "";
+  let daysHtml = "";
+  let cursor = rangeStart;
+  while (cursor <= rangeEnd) {
+    const d = new Date(cursor);
+    const y = d.getUTCFullYear();
+    const m = d.getUTCMonth();
+    const dim = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    const left = Math.round((cursor - rangeStart) / TLG_DAY_MS) * TLG_DAY_W;
+    const label = d.toLocaleDateString(locale, { month: "long", year: "numeric", timeZone: "UTC" });
+    monthsHtml += `<div class="tlg-month" style="left:${left}px;width:${dim * TLG_DAY_W}px"><span>${escapeHtml(label)}</span></div>`;
+    monthLines += `<span class="tlg-month-line" style="left:${left}px"></span>`;
+    for (let day = 1; day <= dim; day++) {
+      const ms = Date.UTC(y, m, day);
+      const wd = new Date(ms).toLocaleDateString(locale, { weekday: "short", timeZone: "UTC" });
+      const wdText = locale === "en-US" ? wd.slice(0, 2) : wd;
+      const dow = new Date(ms).getUTCDay();
+      daysHtml += `<div class="tlg-day${ms === todayMs ? " is-today" : ""}${dow === 0 || dow === 6 ? " is-weekend" : ""}"><span class="tlg-wd">${escapeHtml(wdText)}</span><span class="tlg-dn">${day}</span></div>`;
+    }
+    cursor = Date.UTC(y, m + 1, 1);
+  }
+
+  // Patch boundaries: a hairline where a new version opens.
+  const patchLines = [...new Set(patchOrder.map(([, iso]) => iso))]
+    .map((iso) => {
+      const left = Math.round((tlgUtc(iso) - rangeStart) / TLG_DAY_MS) * TLG_DAY_W;
+      if (left <= 0 || left >= totalW) return "";
+      return `<span class="tlg-patch-line" style="left:${left}px"></span>`;
+    })
+    .join("");
+
+  const todayLeft = Math.round((todayMs - rangeStart) / TLG_DAY_MS) * TLG_DAY_W + TLG_DAY_W / 2;
+  const nowText = new Date().toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
+
+  const barHtml = (r) => {
+    const item = r.item;
+    const status = calcStatus(item);
+    const isLive = status === "current" && Boolean(item.end);
+    const isPast = status === "ended" || (r.end && r.end < today);
+    const isPred = Boolean(item.predicted) && status === "upcoming";
+    const kind = r.isEvent ? item.category || "Event" : item.type || "Standard";
+    const idAttr = r.isEvent ? `data-event-id="${escapeHtml(item.id)}"` : `data-banner-id="${escapeHtml(item.id)}"`;
+    const top = r.rowTop + TLG_ROW_PAD;
+    const art = r.isEvent ? item.banner || "" : timelineBannerArtSrc(item);
+    const dateText = `${timelineFormatDate(r.start)} – ${r.end ? timelineFormatDate(r.end) : t("timeline.ongoing") || "Permanent"}`;
+    const version = r.isEvent
+      ? (item.version ? String(item.version).replace(/^v/i, "") : "")
+      : (typeof calcVersionTag === "function" ? calcVersionTag(item) : "");
+    const dur = r.open ? "∞" : `${r.days}d`;
+    const kindCls = r.isEvent ? "is-event" : "is-banner";
+    const cls = `tlg-bar ${kindCls}${r.narrow ? " is-narrow" : ""}${art ? " has-art" : ""}${r.open ? " is-open" : ""}${isPast ? " is-past" : ""}${isLive ? " is-live" : ""}${isPred ? " is-pred" : ""}`;
+    // Every bar shows its key art through the same fixed window, so a 344x188
+    // banner, a 1202x210 strip and a 16:9 event visual all line up on the right
+    // edge instead of each one ending at its own height and crop.
+    const artHtml = art
+      ? `<span class="tlg-bar-art"><img src="${escapeHtml(art)}" alt="" loading="lazy" onerror="this.parentElement.style.display='none';" /></span>`
+      : "";
+    const verHtml = version && !r.narrow ? `<em class="tlg-ver">${escapeHtml(String(version).replace(/^v/i, ""))}</em>` : "";
+    const bar = `
+      <div class="${cls}" data-kind="${escapeHtml(kind)}" ${idAttr} style="left:${r.x}px;top:${top}px;width:${r.w}px" title="${escapeHtml(`${r.title}\n${dateText}`)}">
+        ${artHtml}
+        ${r.narrow ? "" : `<span class="tlg-bar-title">${verHtml}<span>${escapeHtml(r.title)}</span></span>`}
+      </div>`;
+    const outLeft = r.x + r.w + 8;
+    const durTop = top + Math.round((TLG_BAR_H - TLG_DUR_H) / 2);
+    const out = r.narrow
+      ? `<div class="tlg-out ${isPast ? "is-past" : ""}" ${idAttr} style="left:${outLeft}px;top:${top}px"><span class="tlg-out-title">${escapeHtml(r.title)}</span><span class="tlg-dur">${escapeHtml(dur)}</span></div>`
+      : `<span class="tlg-dur tlg-dur-abs ${isPast ? "is-past" : ""}" style="left:${outLeft}px;top:${durTop}px">${escapeHtml(dur)}</span>`;
+    return bar + out;
+  };
+
+  content.innerHTML = `
+    <div class="tlg-scroller" id="timeline-track">
+      <div class="tlg" style="width:${totalW}px">
+        <div class="tlg-head">
+          <div class="tlg-months">${monthsHtml}</div>
+          <div class="tlg-days">${daysHtml}</div>
+          <span class="tlg-today-pill" style="left:${todayLeft}px">${escapeHtml(nowText)}</span>
+        </div>
+        <div class="tlg-body" style="height:${bodyH}px;--tlg-day-w:${TLG_DAY_W}px;--tlg-bar-h:${TLG_BAR_H}px">
+          ${monthLines}
+          ${patchLines}
+          <div class="tlg-today-line" id="timeline-today-marker" style="left:${todayLeft}px"></div>
+          ${[...bannerRows, ...eventRows].map(barHtml).join("")}
+        </div>
+      </div>
+    </div>`;
+
+  const nextTrack = document.getElementById("timeline-track");
+  if (nextTrack) {
+    if (prevLeft !== null) {
+      nextTrack.scrollLeft = prevLeft;
+      nextTrack.scrollTop = prevTop;
+    } else {
+      requestAnimationFrame(() => scrollTimelineToToday(false));
+    }
+  }
+  setupTimelineTrackDrag();
+}
+
 function renderTimeline() {
   timelineDirty = false;
   const content = document.getElementById("timeline-content");
@@ -23740,172 +23999,7 @@ function renderTimeline() {
     return;
   }
 
-  const addedSet = new Set(typeof calcList !== "undefined" ? calcList : []);
-  const today = calcToday();
-
-  // Map each version to its earliest Global start date for undated permanent banners (e.g. v3.8 Beginner)
-  const versionStartMap = new Map();
-  for (const row of (calcHistory && calcHistory.banners) || []) {
-    if (row.server !== "global" || !row.version || !row.start) continue;
-    const prev = versionStartMap.get(row.version);
-    if (!prev || row.start < prev) versionStartMap.set(row.version, row.start);
-  }
-
-  // Group by start date (chronological)
-  const dateGroups = [];
-  const byDate = new Map();
-  for (const b of items) {
-    const key = b.start || (b.version && versionStartMap.get(b.version)) || "0000-00-00";
-    if (!byDate.has(key)) {
-      const grp = { date: key, banners: [] };
-      byDate.set(key, grp);
-      dateGroups.push(grp);
-    }
-    byDate.get(key).banners.push(b);
-  }
-  dateGroups.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
-  for (const grp of dateGroups) grp.banners.sort(timelineSortBanners);
-
-  if (timelineDir === "horizontal") {
-    let insertedToday = false;
-    const chunks = [];
-    for (let i = 0; i < dateGroups.length; i++) {
-      const grp = dateGroups[i];
-      const isTodayCol = grp.date === today;
-      if (isTodayCol) {
-        insertedToday = true;
-      } else if (!insertedToday && grp.date > today) {
-        insertedToday = true;
-        chunks.push(`
-          <div class="timeline-today-marker" id="timeline-today-marker">
-            <div class="timeline-today-head">
-              <span class="timeline-today-pill">${escapeHtml(t("timeline.today") || "Today")}</span>
-            </div>
-            <div class="timeline-today-axis">
-              <span class="timeline-today-dot"></span>
-            </div>
-            <div class="timeline-today-line"></div>
-          </div>`);
-      }
-      const patch = grp.banners.find((b) => b.version)?.version;
-      const relLabel = timelineRelativeDayLabel(today, grp.date);
-      const countLabel = timelineCountLabel(grp.banners.length);
-      const gapLabel = relLabel ? ` · ${relLabel}` : "";
-      const hasLive = grp.banners.some((b) => calcStatus(b) === "current" && Boolean(b.end));
-
-      chunks.push(`
-        <div class="timeline-col${hasLive ? " is-live-col" : ""}${isTodayCol ? " is-today-col" : ""}"${isTodayCol ? ' id="timeline-today-marker"' : ""} data-date="${escapeHtml(grp.date)}">
-          <div class="timeline-col-head">
-            <div class="timeline-col-date">${escapeHtml(timelineFormatColDate(grp.date))}</div>
-            <div class="timeline-col-sub">
-              <span>${escapeHtml(countLabel + gapLabel)}</span>
-              ${patch ? `<span class="timeline-col-patch">v${escapeHtml(patch)}</span>` : ""}
-            </div>
-          </div>
-          <div class="timeline-col-axis">
-            <span class="timeline-node-dot"></span>
-            <span class="timeline-node-stem"></span>
-          </div>
-          <div class="timeline-col-cards">
-            ${grp.banners.map((b) => timelineCardHtml(b, addedSet)).join("")}
-          </div>
-        </div>`);
-    }
-    if (!insertedToday) {
-      chunks.push(`
-        <div class="timeline-today-marker" id="timeline-today-marker">
-          <div class="timeline-today-head">
-            <span class="timeline-today-pill">${escapeHtml(t("timeline.today") || "Today")}</span>
-          </div>
-          <div class="timeline-today-axis">
-            <span class="timeline-today-dot"></span>
-          </div>
-          <div class="timeline-today-line"></div>
-        </div>`);
-    }
-    content.innerHTML = `<div class="timeline-track" id="timeline-track"><div class="timeline-track-inner">${chunks.join("")}</div></div>`;
-    const nextTrack = document.getElementById("timeline-track");
-    if (nextTrack && prevScrollLeft !== null) nextTrack.scrollLeft = prevScrollLeft;
-    setupTimelineTrackDrag();
-  } else {
-    // Vertical mode: group dateGroups by YYYY-MM
-    const months = [];
-    const byMonth = new Map();
-    for (const grp of dateGroups) {
-      const ym = grp.date.slice(0, 7);
-      if (!byMonth.has(ym)) {
-        const m = { ym, groups: [], count: 0 };
-        byMonth.set(ym, m);
-        months.push(m);
-      }
-      const m = byMonth.get(ym);
-      m.groups.push(grp);
-      m.count += grp.banners.length;
-    }
-
-    let insertedToday = false;
-    const monthHtml = months.map((m) => {
-      const rowsHtml = m.groups.map((grp) => {
-        let todayDivider = "";
-        const isTodayCol = grp.date === today;
-        if (isTodayCol) {
-          insertedToday = true;
-        } else if (!insertedToday && grp.date > today) {
-          insertedToday = true;
-          todayDivider = `
-            <div class="timeline-v-today-row" id="timeline-today-marker">
-              <div class="timeline-v-today-rail">
-                <span class="timeline-today-pill">${escapeHtml(t("timeline.today") || "Today")}</span>
-              </div>
-              <div class="timeline-v-axis timeline-v-today-axis">
-                <span class="timeline-today-dot"></span>
-              </div>
-              <div class="timeline-v-today-line-wrap">
-                <div class="timeline-v-today-line"></div>
-              </div>
-            </div>`;
-        }
-        const dayNum = grp.date === "0000-00-00" ? "—" : Number(grp.date.slice(8, 10));
-        let weekday = "";
-        if (grp.date !== "0000-00-00") {
-          const [y, mo, d] = grp.date.split("-").map(Number);
-          const locale = currentLang === "cn" ? "zh-CN" : currentLang === "vi" ? "vi-VN" : "en-US";
-          weekday = new Date(Date.UTC(y, mo - 1, d)).toLocaleDateString(locale, { weekday: "short", timeZone: "UTC" });
-        }
-        const relLabel = timelineRelativeDayLabel(today, grp.date);
-        const sub = grp.date === "0000-00-00"
-          ? ""
-          : `${timelineCountLabel(grp.banners.length)}${relLabel ? ` · ${relLabel}` : ""}`;
-        const patch = grp.banners.find((b) => b.version)?.version;
-        const hasLive = grp.banners.some((b) => calcStatus(b) === "current" && Boolean(b.end));
-        return `${todayDivider}
-          <div class="timeline-v-row${hasLive ? " is-live-col" : ""}${isTodayCol ? " is-today-col" : ""}"${isTodayCol ? ' id="timeline-today-marker"' : ""}>
-            <div class="timeline-v-rail">
-              <div class="timeline-v-day">${escapeHtml(String(dayNum))}${weekday ? ` <span class="timeline-v-weekday">${escapeHtml(weekday)}</span>` : ""}</div>
-              <div class="timeline-v-sub">${escapeHtml(sub)}</div>
-              ${patch ? `<div class="timeline-v-patch-wrap"><span class="timeline-col-patch">v${escapeHtml(patch)}</span></div>` : ""}
-            </div>
-            <div class="timeline-v-axis">
-              <span class="timeline-node-dot"></span>
-              <span class="timeline-v-stem"></span>
-            </div>
-            <div class="timeline-v-grid">
-              ${grp.banners.map((b) => timelineCardHtml(b, addedSet)).join("")}
-            </div>
-          </div>`;
-      }).join("");
-      return `
-        <section class="timeline-month-group">
-          <div class="timeline-month-header">
-            <span>${escapeHtml(timelineFormatMonth(m.ym))}</span>
-            <span class="timeline-month-count">${escapeHtml(timelineCountLabel(m.count))}</span>
-          </div>
-          ${rowsHtml}
-        </section>`;
-    }).join("");
-    content.innerHTML = `<div class="timeline-vertical" id="timeline-vertical">${monthHtml}</div>`;
-    setupTimelineTrackDrag();
-  }
+  renderTimelineGantt(content, items, prevTrack);
 }
 
 function scrollTimelineToToday(smooth = true) {
@@ -23952,7 +24046,7 @@ function setupTimelineTrackDrag() {
   scroller.addEventListener("auxclick", (e) => {
     if (e.button === 1) e.preventDefault();
   });
-  if (timelineDir === "horizontal") {
+  if (false) {
     scroller.addEventListener(
       "wheel",
       (e) => {
@@ -24874,8 +24968,9 @@ function setupTimelineListeners() {
         delete scroller.dataset.justDragged;
         return;
       }
-      const card = e.target.closest(".timeline-card[data-banner-id]");
-      if (card) openTimelineDetail(card.dataset.bannerId);
+      const hit = e.target.closest("[data-banner-id], [data-event-id]");
+      if (hit && hit.dataset.eventId) openTimelineEventDetail(hit.dataset.eventId);
+      else if (hit && hit.dataset.bannerId) openTimelineDetail(hit.dataset.bannerId);
     });
   }
 

@@ -327,7 +327,7 @@
       "predicted": false
     },
     {
-      "id": "global:cn-backfill:event:2023-07-27:summer-breeze:103",
+      "id": "global:cn-backfill:event:2023-07-27:summer-breeze:101",
       "server": "global",
       "kind": "event",
       "category": "Sign-In",
@@ -444,19 +444,6 @@
       "predicted": false
     },
     {
-      "id": "cn:event:2024-01-16:letter-from-the-attic:77",
-      "server": "cn",
-      "kind": "event",
-      "category": "Warm Up",
-      "name": "Letter from the Attic",
-      "nameZh": "阁楼的来信",
-      "version": "1.5",
-      "start": "2024-01-16",
-      "end": null,
-      "banner": "images/events/400px-Banner_阁楼的来信_KUyO.png",
-      "predicted": false
-    },
-    {
       "id": "global:event:2024-01-18:between-dusts-and-stars:35",
       "server": "global",
       "kind": "event",
@@ -470,7 +457,7 @@
       "predicted": false
     },
     {
-      "id": "global:cn-backfill:event:2023-09-07:during-d-pa-festival:104",
+      "id": "global:cn-backfill:event:2023-09-07:during-d-pa-festival:102",
       "server": "global",
       "kind": "event",
       "category": "Sign-In",
@@ -691,7 +678,7 @@
       "predicted": false
     },
     {
-      "id": "global:cn-backfill:event:2023-10-19:treasure-in-the-suitcase:105",
+      "id": "global:cn-backfill:event:2023-10-19:treasure-in-the-suitcase:103",
       "server": "global",
       "kind": "event",
       "category": "Sign-In",
@@ -821,7 +808,7 @@
       "predicted": false
     },
     {
-      "id": "global:cn-backfill:event:2023-11-30:collection-of-uluru:106",
+      "id": "global:cn-backfill:event:2023-11-30:collection-of-uluru:104",
       "server": "global",
       "kind": "event",
       "category": "Sign-In",
@@ -1028,7 +1015,7 @@
       "predicted": false
     },
     {
-      "id": "global:cn-backfill:event:2024-01-11:treasures-in-the-ancient-city:107",
+      "id": "global:cn-backfill:event:2024-01-11:treasures-in-the-ancient-city:105",
       "server": "global",
       "kind": "event",
       "category": "Sign-In",
@@ -1144,7 +1131,7 @@
       "predicted": false
     },
     {
-      "id": "global:cn-backfill:event:2024-02-09:the-theft-of-the-rimet-cup:132",
+      "id": "global:cn-backfill:event:2024-02-09:the-theft-of-the-rimet-cup:130",
       "server": "global",
       "kind": "event",
       "category": "Event Rerun",
@@ -1196,7 +1183,7 @@
       "predicted": false
     },
     {
-      "id": "global:cn-backfill:event:2024-02-22:uptain-and-dome:108",
+      "id": "global:cn-backfill:event:2024-02-22:uptain-and-dome:106",
       "server": "global",
       "kind": "event",
       "category": "Sign-In",
@@ -1235,7 +1222,7 @@
       "predicted": false
     },
     {
-      "id": "global:cn-backfill:event:2024-03-11:a-nightmare-at-green-lake:133",
+      "id": "global:cn-backfill:event:2024-03-11:a-nightmare-at-green-lake:131",
       "server": "global",
       "kind": "event",
       "category": "Event Rerun",
@@ -1365,7 +1352,7 @@
       "predicted": false
     },
     {
-      "id": "global:cn-backfill:event:2024-04-11:journey-to-the-north:109",
+      "id": "global:cn-backfill:event:2024-04-11:journey-to-the-north:107",
       "server": "global",
       "kind": "event",
       "category": "Sign-In",
@@ -1378,7 +1365,7 @@
       "predicted": false
     },
     {
-      "id": "global:cn-backfill:event:2024-04-04:go-north-my-friend:79",
+      "id": "global:cn-backfill:event:2024-04-04:go-north-my-friend:78",
       "server": "global",
       "kind": "event",
       "category": "Warm Up",
@@ -1443,7 +1430,7 @@
       "predicted": false
     },
     {
-      "id": "global:cn-backfill:event:2024-04-30:journey-to-mor-pankh:134",
+      "id": "global:cn-backfill:event:2024-04-30:journey-to-mor-pankh:132",
       "server": "global",
       "kind": "event",
       "category": "Event Rerun",
@@ -1469,7 +1456,7 @@
       "predicted": false
     },
     {
-      "id": "global:cn-backfill:event:2024-05-11:just-reports:80",
+      "id": "global:cn-backfill:event:2024-05-11:just-reports:79",
       "server": "global",
       "kind": "event",
       "category": "Warm Up",
@@ -1521,7 +1508,7 @@
       "predicted": false
     },
     {
-      "id": "global:cn-backfill:event:2024-05-16:our-umbrella:110",
+      "id": "global:cn-backfill:event:2024-05-16:our-umbrella:108",
       "server": "global",
       "kind": "event",
       "category": "Sign-In",
@@ -1649,7 +1636,7 @@
       "predicted": false
     },
     {
-      "id": "global:cn-backfill:event:2024-06-27:bayside-beats:111",
+      "id": "global:cn-backfill:event:2024-06-27:bayside-beats:109",
       "server": "global",
       "kind": "event",
       "category": "Sign-In",
@@ -1753,7 +1740,7 @@
       "predicted": false
     },
     {
-      "id": "global:cn-backfill:event:2024-07-26:revival-the-uluru-games:135",
+      "id": "global:cn-backfill:event:2024-07-26:revival-the-uluru-games:133",
       "server": "global",
       "kind": "event",
       "category": "Event Rerun",
@@ -1792,7 +1779,7 @@
       "predicted": false
     },
     {
-      "id": "global:cn-backfill:event:2024-08-08:room-service-voucher:112",
+      "id": "global:cn-backfill:event:2024-08-08:room-service-voucher:110",
       "server": "global",
       "kind": "event",
       "category": "Sign-In",
@@ -1972,7 +1959,7 @@
       "predicted": false
     },
     {
-      "id": "global:cn-backfill:event:2024-09-19:twilight-southern-hemisphere:113",
+      "id": "global:cn-backfill:event:2024-09-19:twilight-southern-hemisphere:111",
       "server": "global",
       "kind": "event",
       "category": "Sign-In",
@@ -2102,7 +2089,7 @@
       "predicted": false
     },
     {
-      "id": "global:cn-backfill:event:2024-10-31:parade-through-the-fog:114",
+      "id": "global:cn-backfill:event:2024-10-31:parade-through-the-fog:112",
       "server": "global",
       "kind": "event",
       "category": "Sign-In",
@@ -2257,7 +2244,7 @@
       "predicted": false
     },
     {
-      "id": "global:cn-backfill:event:2024-12-12:concerto-on-the-cruise:115",
+      "id": "global:cn-backfill:event:2024-12-12:concerto-on-the-cruise:113",
       "server": "global",
       "kind": "event",
       "category": "Sign-In",
@@ -2386,7 +2373,7 @@
       "predicted": false
     },
     {
-      "id": "global:cn-backfill:event:2024-12-30:farewell-rayashki:136",
+      "id": "global:cn-backfill:event:2024-12-30:farewell-rayashki:134",
       "server": "global",
       "kind": "event",
       "category": "Event Rerun",
@@ -2438,7 +2425,7 @@
       "predicted": false
     },
     {
-      "id": "global:cn-backfill:event:2025-01-16:behind-the-lens:116",
+      "id": "global:cn-backfill:event:2025-01-16:behind-the-lens:114",
       "server": "global",
       "kind": "event",
       "category": "Sign-In",
@@ -2631,7 +2618,7 @@
       "predicted": false
     },
     {
-      "id": "global:cn-backfill:event:2025-02-14:notes-on-shuori:137",
+      "id": "global:cn-backfill:event:2025-02-14:notes-on-shuori:135",
       "server": "global",
       "kind": "event",
       "category": "Event Rerun",
@@ -2656,7 +2643,7 @@
       "predicted": false
     },
     {
-      "id": "global:cn-backfill:event:2025-02-27:dialogues-behind-bars:117",
+      "id": "global:cn-backfill:event:2025-02-27:dialogues-behind-bars:115",
       "server": "global",
       "kind": "event",
       "category": "Sign-In",
@@ -2695,7 +2682,7 @@
       "predicted": false
     },
     {
-      "id": "global:cn-backfill:event:2025-02-22:from-the-end-of-the-earth:87",
+      "id": "global:cn-backfill:event:2025-02-22:from-the-end-of-the-earth:86",
       "server": "global",
       "kind": "event",
       "category": "Warm Up",
@@ -2835,7 +2822,7 @@
       "predicted": false
     },
     {
-      "id": "global:cn-backfill:event:2025-04-10:echoes-in-space:118",
+      "id": "global:cn-backfill:event:2025-04-10:echoes-in-space:116",
       "server": "global",
       "kind": "event",
       "category": "Sign-In",
@@ -2861,7 +2848,7 @@
       "predicted": false
     },
     {
-      "id": "global:cn-backfill:event:2025-04-05:lab-snapshots:88",
+      "id": "global:cn-backfill:event:2025-04-05:lab-snapshots:87",
       "server": "global",
       "kind": "event",
       "category": "Warm Up",
@@ -2938,7 +2925,7 @@
       "predicted": false
     },
     {
-      "id": "global:cn-backfill:event:2025-05-01:floor-it-to-the-golden-city:138",
+      "id": "global:cn-backfill:event:2025-05-01:floor-it-to-the-golden-city:136",
       "server": "global",
       "kind": "event",
       "category": "Event Rerun",
@@ -3185,7 +3172,7 @@
       "predicted": false
     },
     {
-      "id": "global:cn-backfill:event:2025-05-15:the-dawn-after-the-flood:119",
+      "id": "global:cn-backfill:event:2025-05-15:the-dawn-after-the-flood:117",
       "server": "global",
       "kind": "event",
       "category": "Sign-In",
@@ -3302,7 +3289,7 @@
       "predicted": false
     },
     {
-      "id": "global:cn-backfill:event:2025-06-19:a-letter-form-no-man-s-land:90",
+      "id": "global:cn-backfill:event:2025-06-19:a-letter-form-no-man-s-land:89",
       "server": "global",
       "kind": "event",
       "category": "Warm Up",
@@ -3353,7 +3340,7 @@
       "predicted": false
     },
     {
-      "id": "global:cn-backfill:event:2025-06-26:apothegm-for-peace:120",
+      "id": "global:cn-backfill:event:2025-06-26:apothegm-for-peace:118",
       "server": "global",
       "kind": "event",
       "category": "Sign-In",
@@ -3444,7 +3431,7 @@
       "predicted": false
     },
     {
-      "id": "global:cn-backfill:event:2025-07-25:route-77-the-haunted-highway:139",
+      "id": "global:cn-backfill:event:2025-07-25:route-77-the-haunted-highway:137",
       "server": "global",
       "kind": "event",
       "category": "Event Rerun",
@@ -3586,7 +3573,7 @@
       "predicted": false
     },
     {
-      "id": "global:cn-backfill:event:2025-10-17:last-evenings-on-earth:141",
+      "id": "global:cn-backfill:event:2025-10-17:last-evenings-on-earth:139",
       "server": "global",
       "kind": "event",
       "category": "Event Rerun",
@@ -3664,7 +3651,7 @@
       "predicted": false
     },
     {
-      "id": "global:cn-backfill:event:2025-10-30:as-fate-foretold:123",
+      "id": "global:cn-backfill:event:2025-10-30:as-fate-foretold:121",
       "server": "global",
       "kind": "event",
       "category": "Sign-In",
@@ -3690,7 +3677,7 @@
       "predicted": false
     },
     {
-      "id": "global:cn-backfill:event:2025-09-19:through-the-silver-lit-night:122",
+      "id": "global:cn-backfill:event:2025-09-19:through-the-silver-lit-night:120",
       "server": "global",
       "kind": "event",
       "category": "Sign-In",
@@ -3885,7 +3872,7 @@
       "predicted": false
     },
     {
-      "id": "global:cn-backfill:event:2025-12-11:the-long-day-s-end:124",
+      "id": "global:cn-backfill:event:2025-12-11:the-long-day-s-end:122",
       "server": "global",
       "kind": "event",
       "category": "Sign-In",
@@ -3963,7 +3950,7 @@
       "predicted": false
     },
     {
-      "id": "global:cn-backfill:event:2026-01-13:huanzhou-spring:95",
+      "id": "global:cn-backfill:event:2026-01-13:huanzhou-spring:94",
       "server": "global",
       "kind": "event",
       "category": "Warm Up",
@@ -4054,7 +4041,7 @@
       "predicted": false
     },
     {
-      "id": "global:cn-backfill:event:2026-01-20:spring-unending:125",
+      "id": "global:cn-backfill:event:2026-01-20:spring-unending:123",
       "server": "global",
       "kind": "event",
       "category": "Sign-In",
@@ -4158,7 +4145,7 @@
       "predicted": false
     },
     {
-      "id": "global:cn-backfill:event:2026-02-20:showdown-in-chinatown:142",
+      "id": "global:cn-backfill:event:2026-02-20:showdown-in-chinatown:140",
       "server": "global",
       "kind": "event",
       "category": "Event Rerun",
@@ -4236,7 +4223,7 @@
       "predicted": false
     },
     {
-      "id": "global:cn-backfill:event:2026-03-05:the-turquoise-serpent-club:126",
+      "id": "global:cn-backfill:event:2026-03-05:the-turquoise-serpent-club:124",
       "server": "global",
       "kind": "event",
       "category": "Sign-In",
@@ -4246,19 +4233,6 @@
       "start": "2026-05-28",
       "end": "2026-07-02",
       "banner": "images/events/400px-Banner_绿松石蛇俱乐部_签到活动_上_KUyO.png",
-      "predicted": false
-    },
-    {
-      "id": "cn:event:2026-06-04:wherefore-tarry-the-stones:99",
-      "server": "cn",
-      "kind": "event",
-      "category": "Warm Up",
-      "name": "Wherefore Tarry the Stones",
-      "nameZh": "砖石何踟蹰",
-      "version": "3.7",
-      "start": "2026-06-04",
-      "end": null,
-      "banner": "images/events/400px-Banner_砖石何踟蹰_KUyO.jpg",
       "predicted": false
     },
     {
@@ -4327,7 +4301,7 @@
       "predicted": false
     },
     {
-      "id": "global:cn-backfill:event:2026-04-02:uttu-scouting-trip:97",
+      "id": "global:cn-backfill:event:2026-04-02:uttu-scouting-trip:96",
       "server": "global",
       "kind": "event",
       "category": "Warm Up",
@@ -4379,7 +4353,7 @@
       "predicted": false
     },
     {
-      "id": "global:cn-backfill:event:2026-04-09:last-and-first-principles:127",
+      "id": "global:cn-backfill:event:2026-04-09:last-and-first-principles:125",
       "server": "global",
       "kind": "event",
       "category": "Sign-In",
@@ -4574,7 +4548,7 @@
       "predicted": false
     },
     {
-      "id": "global:cn-backfill:event:2026-04-30:on-another-s-sorrow:128",
+      "id": "global:cn-backfill:event:2026-04-30:on-another-s-sorrow:126",
       "server": "global",
       "kind": "event",
       "category": "Sign-In",
@@ -4675,19 +4649,6 @@
       "start": "2026-09-17",
       "end": "2026-09-24",
       "banner": "images/events/fandom_What_Does_a_Brick_Want_Banner.png",
-      "predicted": false
-    },
-    {
-      "id": "global:cn-backfill:event:2026-06-04:wherefore-tarry-the-stones:99",
-      "server": "global",
-      "kind": "event",
-      "category": "Warm Up",
-      "name": "Wherefore Tarry the Stones",
-      "nameZh": "砖石何踟蹰",
-      "version": "3.7",
-      "start": "2026-09-17",
-      "end": null,
-      "banner": "images/events/400px-Banner_砖石何踟蹰_KUyO.jpg",
       "predicted": false
     },
     {
@@ -4795,7 +4756,7 @@
       "predicted": false
     },
     {
-      "id": "global:cn-backfill:event:2026-06-11:the-temporal-scale:129",
+      "id": "global:cn-backfill:event:2026-06-11:the-temporal-scale:127",
       "server": "global",
       "kind": "event",
       "category": "Sign-In",
@@ -4873,7 +4834,7 @@
       "predicted": false
     },
     {
-      "id": "global:cn-backfill:event:2026-07-10:the-midnight-whistle:143",
+      "id": "global:cn-backfill:event:2026-07-10:the-midnight-whistle:141",
       "server": "global",
       "kind": "event",
       "category": "Event Rerun",
@@ -4951,7 +4912,7 @@
       "predicted": false
     },
     {
-      "id": "global:cn-backfill:event:2026-08-13:rekindled-games-of-the-summer-gold-sea:131",
+      "id": "global:cn-backfill:event:2026-08-13:rekindled-games-of-the-summer-gold-sea:129",
       "server": "global",
       "kind": "event",
       "category": "Sign-In",
@@ -5016,7 +4977,7 @@
       "predicted": false
     },
     {
-      "id": "global:cn-backfill:event:2026-09-11:a-flowing-feast:144",
+      "id": "global:cn-backfill:event:2026-09-11:a-flowing-feast:142",
       "server": "global",
       "kind": "event",
       "category": "Event Rerun",
@@ -5042,7 +5003,7 @@
       "predicted": false
     },
     {
-      "id": "global:pred:event:2026-09-24:10x-free-summons-kestrel-s-aria:148",
+      "id": "global:pred:event:2026-09-24:10x-free-summons-kestrel-s-aria:146",
       "server": "global",
       "kind": "event",
       "category": "Sign-In",
@@ -5058,7 +5019,7 @@
       "cnEnd": "2026-11-05"
     },
     {
-      "id": "global:pred:event:2026-09-24:garment-sale-selection:146",
+      "id": "global:pred:event:2026-09-24:garment-sale-selection:144",
       "server": "global",
       "kind": "event",
       "category": "Side Event",
@@ -5090,7 +5051,7 @@
       "cnEnd": "2026-11-05"
     },
     {
-      "id": "global:pred:event:2026-09-24:roar-jukebox-collector-s-master:147",
+      "id": "global:pred:event:2026-09-24:roar-jukebox-collector-s-master:145",
       "server": "global",
       "kind": "event",
       "category": "Side Event",
@@ -5106,7 +5067,7 @@
       "cnEnd": "2026-11-04"
     },
     {
-      "id": "global:pred:event:2026-09-24:suitcase-friendship-inspiration-from-a-true-frie:145",
+      "id": "global:pred:event:2026-09-24:suitcase-friendship-inspiration-from-a-true-frie:143",
       "server": "global",
       "kind": "event",
       "category": "Side Event",
@@ -5122,7 +5083,7 @@
       "cnEnd": "2026-11-05"
     },
     {
-      "id": "global:pred:event:2026-09-24:to-the-sky-once-young:154",
+      "id": "global:pred:event:2026-09-24:to-the-sky-once-young:152",
       "server": "global",
       "kind": "event",
       "category": "Character Story",
@@ -5138,7 +5099,7 @@
       "cnEnd": "2026-11-05"
     },
     {
-      "id": "global:pred:event:2026-10-10:double-analysis:149",
+      "id": "global:pred:event:2026-10-10:double-analysis:147",
       "server": "global",
       "kind": "event",
       "category": "Side Event",
@@ -5154,7 +5115,7 @@
       "cnEnd": "2026-10-20"
     },
     {
-      "id": "global:pred:event:2026-10-15:the-unsworn:155",
+      "id": "global:pred:event:2026-10-15:the-unsworn:153",
       "server": "global",
       "kind": "event",
       "category": "Character Story",
@@ -5170,7 +5131,7 @@
       "cnEnd": "2026-11-05"
     },
     {
-      "id": "global:pred:event:2026-10-19:roar-carnival-night:150",
+      "id": "global:pred:event:2026-10-19:roar-carnival-night:148",
       "server": "global",
       "kind": "event",
       "category": "Side Event",
@@ -5202,7 +5163,7 @@
       "cnEnd": "2026-12-07"
     },
     {
-      "id": "global:pred:event:2026-11-05:mane-s-bulletin:152",
+      "id": "global:pred:event:2026-11-05:mane-s-bulletin:150",
       "server": "global",
       "kind": "event",
       "category": "Side Event",
@@ -5218,7 +5179,7 @@
       "cnEnd": "2026-12-10"
     },
     {
-      "id": "global:pred:event:2026-11-07:focus-flashback:153",
+      "id": "global:pred:event:2026-11-07:focus-flashback:151",
       "server": "global",
       "kind": "event",
       "category": "Time-Limited",
@@ -5234,7 +5195,7 @@
       "cnEnd": "2026-12-10"
     },
     {
-      "id": "global:pred:event:2026-11-21:double-smelting:151",
+      "id": "global:pred:event:2026-11-21:double-smelting:149",
       "server": "global",
       "kind": "event",
       "category": "Side Event",
