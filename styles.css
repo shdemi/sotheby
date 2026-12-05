@@ -11249,7 +11249,7 @@ body.guide-rail-resizing * {
 }
 
 /* The modal pops in from slightly below, a touch deeper than the other modals. */
-#rotations-card {
+#rotations-board {
   animation: rotationsModalIn 0.32s cubic-bezier(0.16, 0.84, 0.32, 1) both;
 }
 
@@ -11282,11 +11282,11 @@ body.guide-rail-resizing * {
 }
 
 /* Opening a plan: the hero settles first, then each block slides up. */
-#rotations-card.is-detail .rot-hero {
+#rotations-board.is-detail .rot-hero {
   animation: rotationsBlockIn 0.26s ease-out both;
 }
 
-#rotations-card.is-detail .rot-block {
+#rotations-board.is-detail .rot-block {
   animation: rotationsBlockIn 0.3s ease-out both;
   animation-delay: calc(60ms + var(--block-index, 0) * 45ms);
 }
@@ -11303,17 +11303,17 @@ body.guide-rail-resizing * {
 }
 
 /* Stagger the plan's sections in reading order. */
-#rotations-card.is-detail .rot-block:nth-of-type(1) { --block-index: 0; }
-#rotations-card.is-detail .rot-block:nth-of-type(2) { --block-index: 1; }
-#rotations-card.is-detail .rot-block:nth-of-type(3) { --block-index: 2; }
-#rotations-card.is-detail .rot-block:nth-of-type(4) { --block-index: 3; }
+#rotations-board.is-detail .rot-block:nth-of-type(1) { --block-index: 0; }
+#rotations-board.is-detail .rot-block:nth-of-type(2) { --block-index: 1; }
+#rotations-board.is-detail .rot-block:nth-of-type(3) { --block-index: 2; }
+#rotations-board.is-detail .rot-block:nth-of-type(4) { --block-index: 3; }
 
 /* Respect the OS "reduce motion" preference: show everything immediately. */
 @media (prefers-reduced-motion: reduce) {
-  #rotations-card,
+  #rotations-board,
   .rotation-card,
-  #rotations-card.is-detail .rot-hero,
-  #rotations-card.is-detail .rot-block {
+  #rotations-board.is-detail .rot-hero,
+  #rotations-board.is-detail .rot-block {
     animation: none;
   }
 }
@@ -11813,7 +11813,7 @@ body.guide-rail-resizing * {
 }
 
 /* The plan's own headers (Team, Notes, Rounds) match the other modals' flat spine. */
-#rotations-card .rot-block > .archetype-section-header {
+#rotations-board .rot-block > .archetype-section-header {
   border-left-color: #D05126;
   background: rgba(0, 0, 0, 0.4);
 }
@@ -12686,8 +12686,8 @@ body.guide-rail-resizing * {
   .rotations-body.is-list-hidden .rotations-browse { display: flex; }
 
   /* Detail view: the picked plan takes the whole body. */
-  #rotations-card.is-detail .rotations-browse { display: none; }
-  #rotations-card.is-detail .rotations-detail { display: flex; flex: 1 1 auto; }
+  #rotations-board.is-detail .rotations-browse { display: none; }
+  #rotations-board.is-detail .rotations-detail { display: flex; flex: 1 1 auto; }
 
   .rotations-body .guide-rail-resizer { display: none; }
   .rotations-rail-toggle { display: none; }
@@ -13054,7 +13054,7 @@ body.sim-mode {
   flex: 1 1 auto;
 }
 
-/* The modal's orange section spine; the share page has no `#rotations-card`. */
+/* The modal's orange section spine; the share page has no `#rotations-board`. */
 .sim-rotation-card .rot-block > .archetype-section-header {
   border-left-color: #E09532;
   background:
@@ -13858,9 +13858,9 @@ body.sim-mode {
   justify-content: center;
   cursor: pointer;
   transition: all 0.18s ease;
-  width: 36px;
-  min-width: 36px;
-  height: 36px;
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
 }
 
 .mainboard-icon-img {
@@ -24138,7 +24138,7 @@ select.is-enhanced-native,
   letter-spacing: 0.04em;
   color: #F4EFE9;
 }
-
+
 
 /* A bar reads like a line of the game's event calendar: tags on top, the
    name, then the dates, all pinned to the visible left edge. */
@@ -24237,7 +24237,7 @@ select.is-enhanced-native,
   min-width: 0;
 }
 
-/* Time left on a running bar, pinned to its right edge over the art. */
+/* Time left on a running bar, pinned to its right edge over the art. */
 /* Time left on a running bar: a small orange chip after the dates, in the
    text column, so it never covers the bar's art. */
 .tlg-left {
@@ -24789,29 +24789,26 @@ select.is-enhanced-native,
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid #B5B5B3;
+  border-radius: 4px;
+  color: #ECE5D9;
+  font-family: 'gg sans', 'Noto Sans', 'Segoe UI', Arial, Helvetica, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
   cursor: pointer;
   box-sizing: border-box;
-  font-family: var(--primary-font);
-  height: 34px;
-  padding: 1px 14px 0;
-  background: linear-gradient(0deg, rgba(255, 255, 255, 0.125), rgba(0, 0, 0, 0));
-  border: none;
-  border-bottom: 3px solid #E9DCCD;
-  border-radius: 0;
-  box-shadow: none;
-  color: #E9DCCD;
-  font-size: 0.88rem;
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  text-transform: none;
 }
 
 .board-head .btn:not(.builds-mode-btn):not(.mainboard-icon-btn):hover,
 .board-head .rotations-back:hover,
 .board-head .board-back:hover {
-  background: linear-gradient(0deg, rgba(204, 90, 35, 0.32), rgba(0, 0, 0, 0));
-  border-bottom-color: #CC5A23;
-  color: #FF7A06;
+  background: rgba(181, 181, 179, 0.12);
+  color: #ffffff;
 }
 
 .board-head .btn[aria-pressed="true"]:not(.builds-mode-btn),
@@ -24856,7 +24853,7 @@ select.is-enhanced-native,
 
 .board-head .timeline-filter-btn,
 .board-head .timeline-today-btn {
-  height: 36px;
+  height: 32px;
 }
 
 #timeline-toolbar .timeline-search-wrap {
@@ -24867,15 +24864,10 @@ select.is-enhanced-native,
   width: 100%;
 }
 
-/* Search: a light wash with the same cream underline as the buttons. */
+/* Search keeps the site's own field (orange edge); only the height matches the buttons. */
 .board-head .search-input {
-  border: none;
-  border-radius: 0;
+  height: 32px;
   min-width: 220px;
-  height: 34px;
-  background-color: rgba(255, 255, 255, 0.06);
-  border-bottom: 3px solid #E9DCCD;
-  box-shadow: none;
 }
 
 /* The Timeline keeps the Suitcase surface, so its toolbar wears it too. */
@@ -24888,30 +24880,28 @@ select.is-enhanced-native,
 
 /* Tabs: the Suitcase's All / Owned / Unowned chip group. */
 .board-head .builds-mode-group {
+  display: inline-flex;
   align-items: stretch;
+  gap: 0;
+  height: 31px;
+  border: 1px solid #B5B5B3;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.03);
   overflow: hidden;
   box-sizing: border-box;
-  border: none;
-  border-radius: 0;
-  gap: 8px;
-  height: auto;
-  background: none;
-  box-shadow: none;
-  display: inline-flex;
 }
 
 .board-head .builds-mode-btn {
+  height: auto;
+  padding: 0 12px;
+  background: transparent;
+  border: none;
   border-right: 1px solid #B5B5B3;
   border-radius: 0;
+  color: #B5B5B3;
   font-family: var(--primary-font);
-  border: none;
-  height: 34px;
-  padding: 1px 14px 0;
-  background: linear-gradient(0deg, rgba(255, 255, 255, 0.125), rgba(0, 0, 0, 0));
-  border-bottom: 3px solid #E9DCCD;
-  color: #E9DCCD;
-  font-size: 0.88rem;
-  font-weight: 400;
+  font-size: 0.72rem;
+  font-weight: 700;
   letter-spacing: 0.02em;
   text-transform: none;
 }
@@ -24922,17 +24912,13 @@ select.is-enhanced-native,
 }
 
 .board-head .builds-mode-btn:hover {
-  background: linear-gradient(0deg, rgba(204, 90, 35, 0.32), rgba(0, 0, 0, 0));
-  border-bottom-color: #CC5A23;
-  color: #FF7A06;
+  background: rgba(181, 181, 179, 0.12);
+  color: #ffffff;
 }
 
 .board-head .builds-mode-btn.is-active {
-  border-bottom-color: #ED7D31;
-  background: linear-gradient(0deg, rgba(204, 90, 35, 0.32), rgba(0, 0, 0, 0));
-  border-bottom: 4px solid #CC5A23;
-  color: #E9DCCD;
-  font-weight: 700;
+  background: rgba(208, 81, 38, 0.22);
+  color: #ffffff;
 }
 
 /* ---- The body ------------------------------------------------------------ */
