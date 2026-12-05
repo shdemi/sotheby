@@ -2454,9 +2454,11 @@ new theme unless the owner asks.
    rule, never by appending an override; no `!important` override layers.
 6. **A board is a Suitcase-style toolbar over a framed card** (owner's call, 2026-12-05).
    Each board `<section>` carries `board-section`; its toolbar (`.mainboard-toolbar board-head`)
-   is a separate bar exactly like the Suitcase's, with **no title**: buttons are the Suitcase's
-   grey action pills, tabs its segmented chip group, the Team export its orange icon button.
-   The board under it is its own card (orange frame, `0 20px 0 0` corner, wallpaper). The
+   has **no title** and, since the owner's uttu.merui.net pick (2026-12-05), sits *inside* the
+   board's frame: one orange edge and one glow around toolbar + body (`clip-path` hides the seam),
+   a smoked `rgba(10,9,8,.35)` field, and the controls gathered into dark `#212121` blocks — buttons
+   in caps, the tab strip with an orange underline on the open tab, the search box. The Team export
+   keeps its orange icon button. The
    Timeline board wears the Suitcase board's surface (#111, faint white edge, square), its bars carry
    kind/version/live tags plus a date line, grouped in Summon Banners / Events / Permanent bands.
    Since 2026-12-05 the bars use the compact goyfield.moe-style layout (tag | divider | name +
