@@ -11248,11 +11248,10 @@ body.guide-rail-resizing * {
   height: min(90vh, 860px);
 }
 
-/* The modal pops in from slightly below, a touch deeper than the other modals. */
-#rotations-board {
-  animation: rotationsModalIn 0.32s cubic-bezier(0.16, 0.84, 0.32, 1) both;
-}
-
+/* No entrance animation on the board itself: the page's wrapper already eases in
+   (`.rotations-wrapper.is-entering`), and fading the board alone left the toolbar
+   on screen a beat before it on a refresh. The cards and the plan blocks below
+   keep their own staggered entrances. */
 @keyframes rotationsModalIn {
   from {
     opacity: 0;
