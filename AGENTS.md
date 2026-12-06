@@ -2470,5 +2470,7 @@ The board restyle tried on 2026-12-05 was dropped; it is kept on the branch
 9. **Filters keep the old joined look** (owner tried three redesigns on 2026-12-06 and reverted them
    all): leave `.filter-btn-group` alone unless asked. The Event stepper is one thin frame with bare
    `−` / `+`, its numbers in the item-name colour.
-10. `editor/_test/ui.test.mjs` predates the boards (it expects the Suitcase as the landing page)
+10. **Appearance > Tiers** is a list on the left and one tier on the right (stacked on a phone);
+   rows drag by their grip, conditions read as if / and / or.
+11. `editor/_test/ui.test.mjs` predates the boards (it expects the Suitcase as the landing page)
    and fails; that failure is older than this revert.

@@ -21226,483 +21226,441 @@ function setupEventListeners() {
     }
   }
 
+  // The tier being edited; the list on the left picks it.
+  let selectedListingTier = null;
+
+  const TIER_ICONS = {
+    up: '<path d="M6 15l6-6 6 6"/>',
+    down: '<path d="M6 9l6 6 6-6"/>',
+    eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    eyeOff: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/>',
+    copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/>',
+    cross: '<path d="M6 6l12 12M18 6L6 18"/>',
+    grip: '<g fill="currentColor" stroke="none"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></g>',
+  };
+  const tierIconSvg = (name) =>
+    `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TIER_ICONS[name]}</svg>`;
+
+  function tierIconButton(icon, label, onClick) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `tier-icon-btn is-${icon}`;
+    btn.title = label;
+    btn.setAttribute("aria-label", label);
+    btn.innerHTML = tierIconSvg(icon);
+    btn.addEventListener("click", onClick);
+    return btn;
+  }
+
+  function tierDisplayName(tier) {
+    return tier.label
+      || (tier.type === "unowned" ? t("label.unownedCharacters")
+        : tier.type === "other" ? t("label.remainingCharacters")
+        : t("label.tier"));
+  }
+
   function renderListingTiersEditor() {
-    listingTiersList.innerHTML = "";
-    tempListingTiers.forEach((tier, index) => {
-      const isSystemTier = tier.type === "other" || tier.type === "unowned"
-        || tier.type === "psychube_unowned" || tier.type === "psychube_other";
-      const isChubeTier = tier.type === "psychube";
-      const fieldDefs = isChubeTier ? CHUBE_FIELD_DEFINITIONS : FIELD_DEFINITIONS;
-      if (!isSystemTier) {
-        ensureTierRuleGroups(tier);
+    const scrollTop = listingTiersList.querySelector(".tier-nav")?.scrollTop || 0;
+    if (!tempListingTiers.includes(selectedListingTier)) selectedListingTier = tempListingTiers[0] || null;
+
+    const nav = document.createElement("div");
+    nav.className = "tier-nav";
+    tempListingTiers.forEach((tier) => nav.appendChild(buildTierNavRow(tier, nav)));
+
+    const pane = document.createElement("div");
+    pane.className = "tier-pane";
+    const activeRow = nav.querySelector(".is-active");
+    if (selectedListingTier) buildTierPane(pane, selectedListingTier, activeRow);
+
+    listingTiersList.replaceChildren(nav, pane);
+    nav.scrollTop = scrollTop;
+    if (activeRow) {
+      const top = activeRow.offsetTop - nav.offsetTop;
+      if (top < nav.scrollTop) nav.scrollTop = top - 8;
+      else if (top + activeRow.offsetHeight > nav.scrollTop + nav.clientHeight) {
+        nav.scrollTop = top + activeRow.offsetHeight - nav.clientHeight + 8;
       }
+    }
+  }
 
-      const itemCard = document.createElement("div");
-      itemCard.className = "listing-tier-item";
-      // The header rail follows the tier's text colour
-      itemCard.style.setProperty("--tier-color", tier.color || "#ffffff");
+  function buildTierNavRow(tier, nav) {
+    const row = document.createElement("div");
+    row.className = "tier-nav-row";
+    row.classList.toggle("is-active", tier === selectedListingTier);
+    row.classList.toggle("is-hidden", !!tier.hidden);
 
-      // Row 1: Header (Move, Label, Text color, BG, Border, Bold, Delete)
-      const headerRow = document.createElement("div");
-      headerRow.className = "listing-tier-header-row";
+    const grip = document.createElement("span");
+    grip.className = "tier-nav-grip";
+    grip.innerHTML = tierIconSvg("grip");
+    grip.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      startTierDrag(tier, row, nav);
+    });
 
-      const handleDiv = document.createElement("div");
-      handleDiv.className = "listing-tier-handle";
+    const name = document.createElement("button");
+    name.type = "button";
+    name.className = "tier-nav-name";
+    name.textContent = tierDisplayName(tier);
+    name.style.color = tier.color || "#ffffff";
+    name.setAttribute("aria-pressed", String(tier === selectedListingTier));
+    name.addEventListener("click", () => {
+      selectedListingTier = tier;
+      renderListingTiersEditor();
+    });
 
-      const btnUp = document.createElement("button");
-      btnUp.type = "button";
-      btnUp.className = "btn-tier-move";
-      btnUp.textContent = "▲";
-      btnUp.disabled = index === 0;
-      btnUp.addEventListener("click", () => {
-        const temp = tempListingTiers[index - 1];
-        tempListingTiers[index - 1] = tempListingTiers[index];
-        tempListingTiers[index] = temp;
-        renderListingTiersEditor();
-      });
+    row.append(grip, name);
+    return row;
+  }
 
-      const btnDown = document.createElement("button");
-      btnDown.type = "button";
-      btnDown.className = "btn-tier-move";
-      btnDown.textContent = "▼";
-      btnDown.disabled = index === tempListingTiers.length - 1;
-      btnDown.addEventListener("click", () => {
-        const temp = tempListingTiers[index + 1];
-        tempListingTiers[index + 1] = tempListingTiers[index];
-        tempListingTiers[index] = temp;
-        renderListingTiersEditor();
-      });
+  /** Drag a row by its grip: the list follows the pointer and the tiers follow the list. */
+  function startTierDrag(tier, row, nav) {
+    row.classList.add("is-dragging");
+    const onMove = (e) => {
+      const box = nav.getBoundingClientRect();
+      if (e.clientY < box.top + 20) nav.scrollTop -= 10;
+      else if (e.clientY > box.bottom - 20) nav.scrollTop += 10;
+      const from = tempListingTiers.indexOf(tier);
+      const rows = Array.from(nav.children);
+      let to = rows.findIndex((el) => e.clientY < el.getBoundingClientRect().bottom);
+      if (to < 0) to = rows.length - 1;
+      if (to === from) return;
+      tempListingTiers.splice(to, 0, tempListingTiers.splice(from, 1)[0]);
+      nav.insertBefore(row, to > from ? rows[to].nextSibling : rows[to]);
+    };
+    const onEnd = () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onEnd);
+      window.removeEventListener("pointercancel", onEnd);
+      selectedListingTier = tier;
+      renderListingTiersEditor();
+    };
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onEnd);
+    window.addEventListener("pointercancel", onEnd);
+  }
 
-      handleDiv.appendChild(btnUp);
-      handleDiv.appendChild(btnDown);
+  function moveListingTier(tier, step) {
+    const from = tempListingTiers.indexOf(tier);
+    const to = from + step;
+    if (to < 0 || to >= tempListingTiers.length) return;
+    tempListingTiers.splice(to, 0, tempListingTiers.splice(from, 1)[0]);
+    renderListingTiersEditor();
+  }
 
-      const labelInput = document.createElement("input");
-      labelInput.type = "text";
-      labelInput.className = "listing-tier-label-input";
-      labelInput.value = tier.label || (tier.type === "unowned" ? t("label.unownedCharacters") : (tier.type === "other" ? t("label.remainingCharacters") : t("label.tier")));
-      labelInput.placeholder = "Label...";
-      labelInput.addEventListener("input", (e) => {
-        tier.label = e.target.value;
-      });
+  function tierPaneHeading(text) {
+    const head = document.createElement("div");
+    head.className = "tier-pane-heading";
+    head.textContent = text;
+    return head;
+  }
 
-      const colorInput = document.createElement("input");
-      colorInput.type = "color";
-      colorInput.className = "listing-tier-color-input";
-      colorInput.value = tier.color || "#ffffff";
-      colorInput.title = "Text Color";
-      colorInput.addEventListener("input", (e) => {
-        tier.color = e.target.value;
-        // Keep the header rail in sync with the chosen text colour
-        itemCard.style.setProperty("--tier-color", tier.color);
-      });
+  /** A colour swatch; `key` colours other than the text can also be none. */
+  function buildTierSwatch(tier, key, label, fallback, onInput) {
+    const wrap = document.createElement("div");
+    wrap.className = "tier-swatch";
+    const field = document.createElement("label");
+    const text = document.createElement("span");
+    text.textContent = label;
+    const input = document.createElement("input");
+    input.type = "color";
+    input.value = tier[key] || fallback;
+    field.append(text, input);
+    wrap.appendChild(field);
 
-      const labelBg = document.createElement("label");
-      labelBg.style.display = "flex";
-      labelBg.style.alignItems = "center";
-      labelBg.style.gap = "4px";
-      labelBg.style.fontSize = "0.62rem";
-      labelBg.style.fontFamily = "var(--mono-font)";
-      labelBg.title = "Tier Background Color";
-      labelBg.innerHTML = `<span>${t("misc.bg")}</span>`;
+    const sync = () => wrap.classList.toggle("is-none", key !== "color" && !tier[key]);
+    input.addEventListener("input", () => {
+      tier[key] = input.value;
+      sync();
+      if (onInput) onInput();
+    });
+    if (key !== "color") {
+      wrap.appendChild(tierIconButton("cross", `${t("opt.clear")}: ${label}`, () => {
+        tier[key] = null;
+        input.value = fallback;
+        sync();
+      }));
+    }
+    sync();
+    return wrap;
+  }
 
-      const bgInput = document.createElement("input");
-      bgInput.type = "color";
-      bgInput.className = "listing-tier-color-input";
-      bgInput.value = tier.bgColor || "#000000";
-      bgInput.addEventListener("input", (e) => {
-        tier.bgColor = e.target.value;
-      });
+  function buildTierPane(pane, tier, navRow) {
+    const index = tempListingTiers.indexOf(tier);
+    const isSystemTier = tier.type === "other" || tier.type === "unowned"
+      || tier.type === "psychube_unowned" || tier.type === "psychube_other";
+    const navName = navRow.querySelector(".tier-nav-name");
 
-      const btnClearBg = document.createElement("button");
-      btnClearBg.type = "button";
-      btnClearBg.className = "custom-color-clear-btn";
-      btnClearBg.textContent = t("opt.clear");
-      btnClearBg.title = "Set transparent";
-      btnClearBg.addEventListener("click", () => {
-        tier.bgColor = null;
-        bgInput.value = "#000000";
-      });
+    // Name + tools
+    const head = document.createElement("div");
+    head.className = "tier-pane-head";
 
-      labelBg.appendChild(bgInput);
-      labelBg.appendChild(btnClearBg);
+    const labelInput = document.createElement("input");
+    labelInput.type = "text";
+    labelInput.className = "tier-name-input";
+    labelInput.value = tierDisplayName(tier);
+    labelInput.style.color = tier.color || "#ffffff";
+    labelInput.setAttribute("aria-label", t("field.name"));
+    labelInput.addEventListener("input", () => {
+      tier.label = labelInput.value;
+      navName.textContent = tierDisplayName(tier);
+    });
 
-      const labelBorder = document.createElement("label");
-      labelBorder.style.display = "flex";
-      labelBorder.style.alignItems = "center";
-      labelBorder.style.gap = "4px";
-      labelBorder.style.fontSize = "0.62rem";
-      labelBorder.style.fontFamily = "var(--mono-font)";
-      labelBorder.title = "Tier Border Color";
-      labelBorder.innerHTML = `<span>${t("misc.border")}</span>`;
+    const tools = document.createElement("div");
+    tools.className = "tier-tools";
+    const btnUp = tierIconButton("up", t("tiers.moveUp"), () => moveListingTier(tier, -1));
+    btnUp.disabled = index === 0;
+    const btnDown = tierIconButton("down", t("tiers.moveDown"), () => moveListingTier(tier, 1));
+    btnDown.disabled = index === tempListingTiers.length - 1;
 
-      const borderInput = document.createElement("input");
-      borderInput.type = "color";
-      borderInput.className = "listing-tier-color-input";
-      borderInput.value = tier.borderColor || "#222222";
-      borderInput.addEventListener("input", (e) => {
-        tier.borderColor = e.target.value;
-      });
-
-      const btnClearBorder = document.createElement("button");
-      btnClearBorder.type = "button";
-      btnClearBorder.className = "custom-color-clear-btn";
-      btnClearBorder.textContent = t("opt.clear");
-      btnClearBorder.title = "Set default / transparent";
-      btnClearBorder.addEventListener("click", () => {
-        tier.borderColor = null;
-        borderInput.value = "#222222";
-      });
-
-      labelBorder.appendChild(borderInput);
-      labelBorder.appendChild(btnClearBorder);
-
-      const labelBold = document.createElement("label");
-      labelBold.className = "check-container";
-      labelBold.style.margin = "0";
-      labelBold.title = "Bold Text";
-      labelBold.innerHTML = `
-        <input type="checkbox" ${tier.bold ? "checked" : ""} />
-        <span class="check-box"></span>
-        <span class="check-text" style="font-size: 0.62rem; font-weight: 700;">${t("misc.bold")}</span>
-      `;
-      const boldCheck = labelBold.querySelector("input");
-      boldCheck.addEventListener("change", () => {
-        tier.bold = boldCheck.checked;
-      });
-
-      headerRow.appendChild(handleDiv);
-      headerRow.appendChild(labelInput);
-      headerRow.appendChild(colorInput);
-      headerRow.appendChild(labelBg);
-      headerRow.appendChild(labelBorder);
-      headerRow.appendChild(labelBold);
-
-      // Hide toggle: turns the icon red and drops the tier from the board
-      const btnHide = document.createElement("button");
-      btnHide.type = "button";
-      btnHide.className = "btn-tier-hide" + (tier.hidden ? " is-hidden" : "");
-      btnHide.title = t("action.hideTier");
+    const btnHide = tierIconButton("eye", t("action.hideTier"), () => {
+      tier.hidden = !tier.hidden;
+      syncHide();
+    });
+    const syncHide = () => {
+      btnHide.innerHTML = tierIconSvg(tier.hidden ? "eyeOff" : "eye");
+      btnHide.classList.toggle("is-on", !!tier.hidden);
       btnHide.setAttribute("aria-pressed", String(!!tier.hidden));
-      const hideIcon = document.createElement("img");
-      hideIcon.src = "images/random_icon/hide_tier.png";
-      hideIcon.alt = t("action.hideTier");
-      btnHide.appendChild(hideIcon);
-      btnHide.addEventListener("click", () => {
-        tier.hidden = !tier.hidden;
-        btnHide.classList.toggle("is-hidden", !!tier.hidden);
-        btnHide.setAttribute("aria-pressed", String(!!tier.hidden));
-      });
-      headerRow.appendChild(btnHide);
+      navRow.classList.toggle("is-hidden", !!tier.hidden);
+    };
+    syncHide();
+    tools.append(btnUp, btnDown, btnHide);
 
-      // System tiers (Other, Unowned, Unowned Psychube) cannot be removed
-      if (!isSystemTier) {
-        const btnClone = document.createElement("button");
-        btnClone.type = "button";
-        btnClone.className = "btn-tier-clone";
-        btnClone.textContent = t("action.clone");
-        btnClone.title = "Duplicate this tier below";
-        btnClone.style.marginLeft = "auto";
-        btnClone.addEventListener("click", () => {
+    // System tiers (Other, Unowned, ...) cannot be copied or removed
+    if (!isSystemTier) {
+      tools.append(
+        tierIconButton("copy", t("action.clone"), () => {
           // Deep copy so nested rule groups are independent
           const clone = JSON.parse(JSON.stringify(tier));
           clone.id = "tier_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
           clone.label = `${tier.label || t("label.tier")} ${t("label.copySuffix")}`;
-          tempListingTiers.splice(index + 1, 0, clone);
+          tempListingTiers.splice(tempListingTiers.indexOf(tier) + 1, 0, clone);
+          selectedListingTier = clone;
           renderListingTiersEditor();
-        });
-        headerRow.appendChild(btnClone);
-
-        const btnDel = document.createElement("button");
-        btnDel.type = "button";
-        btnDel.className = "btn-tier-del";
-        btnDel.innerHTML = "&times;";
-        btnDel.title = "Delete Tier";
-        btnDel.addEventListener("click", () => {
-          tempListingTiers.splice(index, 1);
+        }),
+        tierIconButton("cross", t("tiers.delete"), () => {
+          const at = tempListingTiers.indexOf(tier);
+          tempListingTiers.splice(at, 1);
+          selectedListingTier = tempListingTiers[Math.min(at, tempListingTiers.length - 1)];
           renderListingTiersEditor();
-        });
-        headerRow.appendChild(btnDel);
-      } else {
-        const tagSpan = document.createElement("span");
-        tagSpan.style.marginLeft = "auto";
-        tagSpan.style.fontFamily = "var(--mono-font)";
-        tagSpan.style.fontSize = "0.58rem";
-        tagSpan.style.color = "#D7B155";
-        tagSpan.style.fontWeight = "700";
-        tagSpan.style.letterSpacing = "0.06em";
-        tagSpan.style.textTransform = "uppercase";
-        tagSpan.textContent = tier.type === "unowned" ? t("label.unownedCharacters")
-          : tier.type === "psychube_unowned" ? t("label.unownedPsychubes")
-          : tier.type === "psychube_other" ? t("label.otherPsychubes")
-          : t("label.remainingCharacters");
-        headerRow.appendChild(tagSpan);
-      }
+        })
+      );
+    }
+    head.append(labelInput, tools);
+    pane.appendChild(head);
 
-      itemCard.appendChild(headerRow);
-
-      // Row 2: Dynamic Rules Container (or info description for System Tiers)
-      const rulesContainer = document.createElement("div");
-      rulesContainer.className = "listing-tier-rules-container";
-
-      if (tier.type === "other") {
-        rulesContainer.innerHTML = `
-          <div style="font-family: var(--mono-font); font-size: 0.62rem; color: var(--text-muted); padding: 4px 6px;">
-            ${t("label.catOther")}
-          </div>
-        `;
-        itemCard.appendChild(rulesContainer);
-        listingTiersList.appendChild(itemCard);
-        return;
-      }
-
-      if (tier.type === "unowned") {
-        rulesContainer.innerHTML = `
-          <div style="font-family: var(--mono-font); font-size: 0.62rem; color: var(--text-muted); padding: 4px 6px;">
-            ${t("label.catUnowned")}
-          </div>
-        `;
-        itemCard.appendChild(rulesContainer);
-        listingTiersList.appendChild(itemCard);
-        return;
-      }
-
-      // Unowned Psychube: fixed container, no conditions
-      if (tier.type === "psychube_unowned") {
-        rulesContainer.innerHTML = `
-          <div style="font-family: var(--mono-font); font-size: 0.62rem; color: var(--text-muted); padding: 4px 6px;">
-            ${t("label.catUnownedPsychube")}
-          </div>
-        `;
-        itemCard.appendChild(rulesContainer);
-        listingTiersList.appendChild(itemCard);
-        return;
-      }
-
-      // Other Psychubes: fixed catch-all, no conditions
-      if (tier.type === "psychube_other") {
-        rulesContainer.innerHTML = `
-          <div style="font-family: var(--mono-font); font-size: 0.62rem; color: var(--text-muted); padding: 4px 6px;">
-            ${t("label.catOtherPsychubes")}
-          </div>
-        `;
-        itemCard.appendChild(rulesContainer);
-        listingTiersList.appendChild(itemCard);
-        return;
-      }
-      tier.ruleGroups.forEach((group, gIdx) => {
-        if (gIdx > 0) {
-          const orDivider = document.createElement("div");
-          orDivider.className = "listing-rule-or-divider";
-          orDivider.innerHTML = `<span class="listing-rule-or-badge">OR</span>`;
-          rulesContainer.appendChild(orDivider);
-        }
-
-        const groupBox = document.createElement("div");
-        groupBox.className = "listing-rule-group-box";
-
-        const groupHeader = document.createElement("div");
-        groupHeader.className = "listing-rule-group-header";
-
-        const groupTag = document.createElement("span");
-        groupTag.className = "listing-rule-group-tag";
-        groupTag.textContent = tier.ruleGroups.length > 1
-          ? t("label.conditionGroup", { n: gIdx + 1 })
-          : t("label.criteria");
-        groupHeader.appendChild(groupTag);
-
-        const groupActions = document.createElement("div");
-        groupActions.style.display = "flex";
-        groupActions.style.gap = "6px";
-        groupActions.style.alignItems = "center";
-
-        const btnAddCond = document.createElement("button");
-        btnAddCond.type = "button";
-        btnAddCond.className = "btn btn-secondary btn-sm";
-        btnAddCond.textContent = t("action.addAnd");
-        btnAddCond.style.padding = "2px 6px";
-        btnAddCond.style.fontSize = "0.58rem";
-        btnAddCond.title = "Add another condition to this group (AND)";
-        btnAddCond.addEventListener("click", () => {
-          group.push(defaultTierCondition(isChubeTier));
-          renderListingTiersEditor();
-        });
-        groupActions.appendChild(btnAddCond);
-
-        if (tier.ruleGroups.length > 1) {
-          const btnDelGroup = document.createElement("button");
-          btnDelGroup.type = "button";
-          btnDelGroup.className = "btn-tier-del";
-          btnDelGroup.innerHTML = "&times;";
-          btnDelGroup.title = "Delete this condition group (OR)";
-          btnDelGroup.style.fontSize = "0.9rem";
-          btnDelGroup.addEventListener("click", () => {
-            tier.ruleGroups.splice(gIdx, 1);
-            renderListingTiersEditor();
-          });
-          groupActions.appendChild(btnDelGroup);
-        }
-
-        groupHeader.appendChild(groupActions);
-        groupBox.appendChild(groupHeader);
-
-        // Conditions in group
-        group.forEach((cond, cIdx) => {
-          const condRow = document.createElement("div");
-          condRow.className = "listing-rule-condition-row";
-
-          // Field selector
-          const fieldSel = document.createElement("select");
-          fieldSel.className = "listing-rule-select";
-          fieldDefs.forEach((fd) => {
-            const opt = document.createElement("option");
-            opt.value = fd.value;
-            opt.textContent = fd.labelKey ? t(fd.labelKey) : fd.label;
-            if (fd.value === cond.field) opt.selected = true;
-            fieldSel.appendChild(opt);
-          });
-
-          // Operator selector
-          const opSel = document.createElement("select");
-          opSel.className = "listing-rule-select";
-          COMPARISON_OPS.forEach((opDef) => {
-            const opt = document.createElement("option");
-            opt.value = opDef.value;
-            opt.textContent = opDef.label;
-            if (opDef.value === (cond.op || "=")) opt.selected = true;
-            opSel.appendChild(opt);
-          });
-
-          // Value input container
-          const valContainer = document.createElement("div");
-          valContainer.style.display = "inline-flex";
-          valContainer.style.alignItems = "center";
-
-          function updateValueControl() {
-            valContainer.innerHTML = "";
-            const currentFieldDef = fieldDefs.find((f) => f.value === cond.field) || fieldDefs[0];
-
-            if (currentFieldDef.type === "boolean") {
-              opSel.style.display = "none";
-              cond.op = "=";
-              const boolSel = document.createElement("select");
-              boolSel.className = "listing-rule-select";
-              const optTrue = document.createElement("option");
-              optTrue.value = "true";
-              optTrue.textContent = "True";
-              const optFalse = document.createElement("option");
-              optFalse.value = "false";
-              optFalse.textContent = "False";
-              boolSel.appendChild(optTrue);
-              boolSel.appendChild(optFalse);
-              boolSel.value = String(cond.value !== false);
-              boolSel.addEventListener("change", (e) => {
-                cond.value = e.target.value === "true";
-              });
-              valContainer.appendChild(boolSel);
-              enhanceDiscordSelect(boolSel);
-            } else if (currentFieldDef.type === "text") {
-              opSel.style.display = "none";
-              cond.op = "=";
-              const txtInput = document.createElement("input");
-              txtInput.type = "text";
-              txtInput.className = "listing-rule-value-input";
-              txtInput.style.width = "125px";
-              txtInput.placeholder = isChubeTier ? t("label.psychubeName") : t("label.characterName");
-              txtInput.value = cond.value !== undefined ? cond.value : "";
-              txtInput.addEventListener("input", (e) => {
-                cond.value = e.target.value;
-              });
-              valContainer.appendChild(txtInput);
-            } else if (currentFieldDef.type === "select") {
-              const selEl = document.createElement("select");
-              selEl.className = "listing-rule-select";
-              const numeric = currentFieldDef.options.every((o) => !isNaN(Number(o.value)));
-              // Text-based selects (e.g. Afflatus) have no meaningful comparison operator
-              opSel.style.display = numeric ? "inline-block" : "none";
-              if (!numeric) cond.op = "=";
-              currentFieldDef.options.forEach((o) => {
-                const opt = document.createElement("option");
-                opt.value = o.value;
-                opt.textContent = o.labelKey ? t(o.labelKey) : o.label;
-                if (String(o.value) === String(cond.value)) opt.selected = true;
-                selEl.appendChild(opt);
-              });
-              selEl.addEventListener("change", (e) => {
-                cond.value = numeric ? Number(e.target.value) : e.target.value;
-              });
-              valContainer.appendChild(selEl);
-              enhanceDiscordSelect(selEl);
-            } else {
-              opSel.style.display = "inline-block";
-              const numInput = document.createElement("input");
-              numInput.type = "number";
-              numInput.className = "listing-rule-value-input";
-              numInput.min = currentFieldDef.min !== undefined ? currentFieldDef.min : 1;
-              numInput.max = currentFieldDef.max !== undefined ? currentFieldDef.max : 100;
-              numInput.value = cond.value !== undefined ? cond.value : currentFieldDef.defaultVal;
-              numInput.addEventListener("input", (e) => {
-                cond.value = Number(e.target.value);
-              });
-              valContainer.appendChild(numInput);
-            }
-          }
-
-          fieldSel.addEventListener("change", (e) => {
-            cond.field = e.target.value;
-            const newFDef = fieldDefs.find((f) => f.value === cond.field);
-            cond.value = newFDef ? newFDef.defaultVal : 0;
-            updateValueControl();
-          });
-
-          opSel.addEventListener("change", (e) => {
-            cond.op = e.target.value;
-          });
-
-          updateValueControl();
-
-          condRow.appendChild(fieldSel);
-          enhanceDiscordSelect(fieldSel);
-          condRow.appendChild(opSel);
-          enhanceDiscordSelect(opSel);
-          condRow.appendChild(valContainer);
-
-          if (group.length > 1) {
-            const btnDelCond = document.createElement("button");
-            btnDelCond.type = "button";
-            btnDelCond.className = "btn-tier-del";
-            btnDelCond.innerHTML = "&times;";
-            btnDelCond.title = "Delete condition";
-            btnDelCond.style.fontSize = "0.85rem";
-            btnDelCond.addEventListener("click", () => {
-              group.splice(cIdx, 1);
-              renderListingTiersEditor();
-            });
-            condRow.appendChild(btnDelCond);
-          }
-
-          groupBox.appendChild(condRow);
-        });
-
-        rulesContainer.appendChild(groupBox);
-      });
-
-      // Button to add OR Group
-      const btnAddOrGroup = document.createElement("button");
-      btnAddOrGroup.type = "button";
-      btnAddOrGroup.className = "btn btn-secondary btn-sm";
-      btnAddOrGroup.textContent = t("action.addOrGroupFull");
-      btnAddOrGroup.style.fontSize = "0.6rem";
-      btnAddOrGroup.style.marginTop = "4px";
-      btnAddOrGroup.style.alignSelf = "flex-start";
-      btnAddOrGroup.addEventListener("click", () => {
-        tier.ruleGroups.push([defaultTierCondition(isChubeTier)]);
-        renderListingTiersEditor();
-      });
-      rulesContainer.appendChild(btnAddOrGroup);
-
-      itemCard.appendChild(rulesContainer);
-      listingTiersList.appendChild(itemCard);
+    // Colours
+    const look = document.createElement("div");
+    look.className = "tier-look";
+    look.append(
+      buildTierSwatch(tier, "color", t("tiers.text"), "#ffffff", () => {
+        labelInput.style.color = tier.color;
+        navName.style.color = tier.color;
+      }),
+      buildTierSwatch(tier, "bgColor", t("tiers.background"), "#000000"),
+      buildTierSwatch(tier, "borderColor", t("tiers.border"), "#222222")
+    );
+    const btnBold = document.createElement("button");
+    btnBold.type = "button";
+    btnBold.className = "tier-bold-btn";
+    btnBold.textContent = "B";
+    btnBold.title = t("misc.bold");
+    btnBold.setAttribute("aria-label", t("misc.bold"));
+    const syncBold = () => {
+      btnBold.classList.toggle("is-on", !!tier.bold);
+      btnBold.setAttribute("aria-pressed", String(!!tier.bold));
+    };
+    btnBold.addEventListener("click", () => {
+      tier.bold = !tier.bold;
+      syncBold();
     });
+    syncBold();
+    look.appendChild(btnBold);
+    pane.append(tierPaneHeading(t("tiers.colours")), look);
+
+    // Conditions (a fixed tier only says what it catches)
+    pane.appendChild(tierPaneHeading(t("tiers.conditions")));
+    if (isSystemTier) {
+      const note = document.createElement("p");
+      note.className = "tier-note";
+      note.textContent = t({
+        other: "label.catOther",
+        unowned: "label.catUnowned",
+        psychube_unowned: "label.catUnownedPsychube",
+        psychube_other: "label.catOtherPsychubes",
+      }[tier.type]);
+      pane.appendChild(note);
+      return;
+    }
+    buildTierConditions(pane, tier);
+  }
+
+  function buildTierConditions(pane, tier) {
+    const isChubeTier = tier.type === "psychube";
+    const fieldDefs = isChubeTier ? CHUBE_FIELD_DEFINITIONS : FIELD_DEFINITIONS;
+    ensureTierRuleGroups(tier);
+    const total = tier.ruleGroups.reduce((sum, group) => sum + group.length, 0);
+
+    const textButton = (cls, label, onClick) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = cls;
+      btn.textContent = label;
+      btn.addEventListener("click", onClick);
+      return btn;
+    };
+
+    tier.ruleGroups.forEach((group, gIdx) => {
+      if (gIdx > 0) {
+        const orDivider = document.createElement("div");
+        orDivider.className = "tier-or";
+        orDivider.textContent = t("tiers.or");
+        pane.appendChild(orDivider);
+      }
+
+      group.forEach((cond, cIdx) => {
+        const condRow = document.createElement("div");
+        condRow.className = "tier-cond";
+        const word = document.createElement("span");
+        word.className = "tier-cond-word";
+        word.textContent = t(cIdx ? "tiers.and" : "tiers.if");
+        condRow.appendChild(word);
+
+        // Field selector
+        const fieldSel = document.createElement("select");
+        fieldSel.className = "listing-rule-select";
+        fieldDefs.forEach((fd) => {
+          const opt = document.createElement("option");
+          opt.value = fd.value;
+          opt.textContent = fd.labelKey ? t(fd.labelKey) : fd.label;
+          if (fd.value === cond.field) opt.selected = true;
+          fieldSel.appendChild(opt);
+        });
+
+        // Operator selector
+        const opSel = document.createElement("select");
+        opSel.className = "listing-rule-select";
+        COMPARISON_OPS.forEach((opDef) => {
+          const opt = document.createElement("option");
+          opt.value = opDef.value;
+          opt.textContent = opDef.label;
+          if (opDef.value === (cond.op || "=")) opt.selected = true;
+          opSel.appendChild(opt);
+        });
+
+        // Value input container
+        const valContainer = document.createElement("div");
+        valContainer.style.display = "inline-flex";
+        valContainer.style.alignItems = "center";
+
+        function updateValueControl() {
+          valContainer.innerHTML = "";
+          const currentFieldDef = fieldDefs.find((f) => f.value === cond.field) || fieldDefs[0];
+
+          if (currentFieldDef.type === "boolean") {
+            opSel.style.display = "none";
+            cond.op = "=";
+            const boolSel = document.createElement("select");
+            boolSel.className = "listing-rule-select";
+            const optTrue = document.createElement("option");
+            optTrue.value = "true";
+            optTrue.textContent = "True";
+            const optFalse = document.createElement("option");
+            optFalse.value = "false";
+            optFalse.textContent = "False";
+            boolSel.appendChild(optTrue);
+            boolSel.appendChild(optFalse);
+            boolSel.value = String(cond.value !== false);
+            boolSel.addEventListener("change", (e) => {
+              cond.value = e.target.value === "true";
+            });
+            valContainer.appendChild(boolSel);
+            enhanceDiscordSelect(boolSel);
+          } else if (currentFieldDef.type === "text") {
+            opSel.style.display = "none";
+            cond.op = "=";
+            const txtInput = document.createElement("input");
+            txtInput.type = "text";
+            txtInput.className = "listing-rule-value-input";
+            txtInput.style.width = "125px";
+            txtInput.placeholder = isChubeTier ? t("label.psychubeName") : t("label.characterName");
+            txtInput.value = cond.value !== undefined ? cond.value : "";
+            txtInput.addEventListener("input", (e) => {
+              cond.value = e.target.value;
+            });
+            valContainer.appendChild(txtInput);
+          } else if (currentFieldDef.type === "select") {
+            const selEl = document.createElement("select");
+            selEl.className = "listing-rule-select";
+            const numeric = currentFieldDef.options.every((o) => !isNaN(Number(o.value)));
+            // Text-based selects (e.g. Afflatus) have no meaningful comparison operator
+            opSel.style.display = numeric ? "inline-block" : "none";
+            if (!numeric) cond.op = "=";
+            currentFieldDef.options.forEach((o) => {
+              const opt = document.createElement("option");
+              opt.value = o.value;
+              opt.textContent = o.labelKey ? t(o.labelKey) : o.label;
+              if (String(o.value) === String(cond.value)) opt.selected = true;
+              selEl.appendChild(opt);
+            });
+            selEl.addEventListener("change", (e) => {
+              cond.value = numeric ? Number(e.target.value) : e.target.value;
+            });
+            valContainer.appendChild(selEl);
+            enhanceDiscordSelect(selEl);
+          } else {
+            opSel.style.display = "inline-block";
+            const numInput = document.createElement("input");
+            numInput.type = "number";
+            numInput.className = "listing-rule-value-input";
+            numInput.min = currentFieldDef.min !== undefined ? currentFieldDef.min : 1;
+            numInput.max = currentFieldDef.max !== undefined ? currentFieldDef.max : 100;
+            numInput.value = cond.value !== undefined ? cond.value : currentFieldDef.defaultVal;
+            numInput.addEventListener("input", (e) => {
+              cond.value = Number(e.target.value);
+            });
+            valContainer.appendChild(numInput);
+          }
+        }
+
+        fieldSel.addEventListener("change", (e) => {
+          cond.field = e.target.value;
+          const newFDef = fieldDefs.find((f) => f.value === cond.field);
+          cond.value = newFDef ? newFDef.defaultVal : 0;
+          updateValueControl();
+        });
+
+        opSel.addEventListener("change", (e) => {
+          cond.op = e.target.value;
+        });
+
+        updateValueControl();
+
+        condRow.appendChild(fieldSel);
+        enhanceDiscordSelect(fieldSel);
+        condRow.appendChild(opSel);
+        enhanceDiscordSelect(opSel);
+        condRow.appendChild(valContainer);
+        if (total > 1) {
+          condRow.appendChild(tierIconButton("cross", t("tiers.deleteCondition"), () => {
+            group.splice(cIdx, 1);
+            if (!group.length) tier.ruleGroups.splice(gIdx, 1);
+            renderListingTiersEditor();
+          }));
+        }
+        pane.appendChild(condRow);
+      });
+
+      pane.appendChild(textButton("tier-add-and", `+ ${t("tiers.and")}`, () => {
+        group.push(defaultTierCondition(isChubeTier));
+        renderListingTiersEditor();
+      }));
+    });
+
+    pane.appendChild(textButton("tier-add-or", `+ ${t("tiers.or")}`, () => {
+      tier.ruleGroups.push([defaultTierCondition(isChubeTier)]);
+      renderListingTiersEditor();
+    }));
   }
 
   function initListingState() {
@@ -21742,6 +21700,7 @@ function setupEventListeners() {
       color: "#e0e0e0",
       ruleGroups: [[{ field: "resonance", op: ">=", value: 10 }]],
     });
+    selectedListingTier = tempListingTiers[0];
     renderListingTiersEditor();
   });
 
@@ -21756,6 +21715,7 @@ function setupEventListeners() {
         color: "#7fb3d5",
         ruleGroups: [[{ field: "owned", op: "=", value: true }]],
       });
+      selectedListingTier = tempListingTiers[tempListingTiers.length - 1];
       renderListingTiersEditor();
     });
   }
