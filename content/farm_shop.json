@@ -28,8 +28,8 @@
       {
         "rarity": "orange",
         "label": { "en": "Orange Box", "cn": "橙箱", "vi": "Hộp Cam" },
-        "itemIds": [],
-        "note": { "en": "Any choice is fine", "cn": "都行", "vi": "Chọn cái nào cũng được" }
+        "itemIds": [111007],
+        "note": { "en": "Pick Serpent Scepter", "cn": "选双蛇权杖", "vi": "Chọn Serpent Scepter" }
       }
     ],
     "rules": [
@@ -205,7 +205,8 @@
           "en": "Farm green material stages and craft",
           "cn": "刷绿材料合成",
           "vi": "Farm ải nguyên liệu Xanh lá rồi ghép"
-        }
+        },
+        "craftIds": [110501, 110401]
       }
     ],
     "green": [

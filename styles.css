@@ -20786,6 +20786,12 @@ span.planner-char-tile-img {
   line-height: 1.35;
 }
 
+.farmshop-row-items {
+  display: flex;
+  flex-basis: 100%;
+  gap: 6px;
+}
+
 .farmshop-rules-list {
   margin: 0;
   padding: 10px 14px 12px 28px;
@@ -21253,6 +21259,11 @@ body.modal-open {
   background: rgba(0, 0, 0, 0.03);
   border-color: #ED7D31;
   color: #ED7D31;
+}
+
+/* The PNG icons are flat grey, so the filter in index.html repaints them #ED7D31. */
+:is(.nav-link, .navbar-menu-item).active img.nav-icon {
+  filter: url(#nav-icon-active);
 }
 
 .timeline-today-btn {
@@ -22370,36 +22381,45 @@ body.modal-open {
   min-width: 0;
 }
 
-/* Rarity colours the border and the number; the plate stays neutral. */
 .home-reward-pill {
-  --reward-color: #B5B5B3;
-  height: 26px;
-  padding: 0 4px 0 7px;
-  border-radius: 4px;
-  border: 1px solid color-mix(in srgb, var(--reward-color) 60%, transparent);
-  background: #161616;
+  height: 21px;
+  padding: 0 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(236, 229, 217, 0.2);
+  background: rgba(255, 255, 255, 0.04);
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  color: var(--reward-color);
+  gap: 4px;
+  font-family: var(--primary-font);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #F4EFE9;
   white-space: nowrap;
 }
 
-.home-reward-pill[data-rarity="6"] { --reward-color: #D07B3C; }
-.home-reward-pill[data-rarity="5"] { --reward-color: #D4A64A; }
-.home-reward-pill[data-rarity="4"] { --reward-color: #B08AD6; }
-.home-reward-pill[data-rarity="3"] { --reward-color: #6FA0D0; }
-.home-reward-pill[data-rarity="2"] { --reward-color: #58A572; }
+.home-reward-pill[data-rarity="6"] {
+  border-color: rgba(208, 81, 38, 0.72);
+  background: rgba(208, 81, 38, 0.14);
+}
 
-.home-reward-qty {
-  font-family: 'gg sans', 'Noto Sans', 'Segoe UI', Arial, Helvetica, sans-serif;
-  font-size: 0.72rem;
-  font-weight: 700;
+.home-reward-pill[data-rarity="5"] {
+  border-color: rgba(255, 229, 160, 0.65);
+  background: rgba(255, 229, 160, 0.1);
+}
+
+.home-reward-pill[data-rarity="4"] {
+  border-color: rgba(196, 181, 253, 0.55);
+  background: rgba(124, 58, 237, 0.14);
+}
+
+.home-reward-pill[data-rarity="3"] {
+  border-color: rgba(125, 211, 252, 0.5);
+  background: rgba(10, 83, 168, 0.16);
 }
 
 .home-reward-icon {
-  width: 22px;
-  height: 22px;
+  width: 14px;
+  height: 14px;
   object-fit: contain;
   display: block;
 }
@@ -24187,16 +24207,18 @@ select.is-enhanced-native,
   font-size: 0.56rem;
 }
 
-/* A Timeline banner tag (`.calc-pill`), in the item's rarity colour. */
+/* The score is a bare number; only a section's highest one is orange. */
 #builds-board .fsx-score {
   flex: none;
-  height: 24px;
-  padding: 0 11px;
-  border-radius: 12px;
-  border-color: var(--fsx-rarity);
-  background: rgba(255, 255, 255, 0.05);
-  color: color-mix(in srgb, var(--fsx-rarity) 70%, #ffffff);
-  font-size: 0.8rem;
+  font-family: var(--primary-font);
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #B5B5B3;
+}
+
+#builds-board .fsx-score.is-top {
+  color: #ED7D31;
 }
 
 #builds-board .fsx-best {

@@ -7295,7 +7295,6 @@ function getItemByName(name) {
     id: extra.id,
     name: extra.name,
     icon: extra.icon,
-    rarity: extra.rarity,
     // Same rarity frame the Items tab draws (`rare + 1`, so 2..6).
     border: extra.rarity ? `images/items/border/${extra.rarity}.webp` : "",
   };
@@ -11137,6 +11136,7 @@ function renderFarmShopStagesBody(q) {
           <div class="farmshop-mat-stages">
             ${stagesHtml}
             ${noteHtml}
+            ${row.craftIds?.length ? `<div class="farmshop-row-items">${row.craftIds.map(renderFarmShopItemChip).join("")}</div>` : ""}
           </div>
         </div>`;
     }).join("");
@@ -11227,8 +11227,8 @@ function farmShopEntryRarity(entry) {
   return Number(entry.rarity || item?.rarity || 0);
 }
 
-/** One item: Stage Efficiency's material card, with stars and the score as a Timeline tag. */
-function renderFarmShopShopTile(entry) {
+/** One item: Stage Efficiency's material card, with stars and the score. */
+function renderFarmShopShopTile(entry, topScore) {
   const item = entry.itemId ? farmShopItemById(entry.itemId) : null;
   const label = entry.name ? pickFarmShopText(entry.name) : (item ? plannerItemName(item) : "");
   const iconSrc = entry.icon || item?.icon || "";
@@ -11244,7 +11244,7 @@ function renderFarmShopShopTile(entry) {
         <div class="farmshop-mat-name">${escapeHtml(label)}</div>
         ${rarity ? `<span class="builds-row-stars" style="color:${rarityColor(rarity)}">${"✦".repeat(rarity)}</span>` : ""}
       </div>
-      <span class="calc-pill fsx-score" style="--fsx-rarity:${rarity ? rarityColor(rarity) : "#ECE5D9"}">${escapeHtml(String(entry.score || ""))}</span>
+      <span class="fsx-score${Number(entry.score) === topScore ? " is-top" : ""}">${escapeHtml(String(entry.score || ""))}</span>
     </div>`;
 }
 
@@ -11285,7 +11285,8 @@ function renderFarmShopShopsBody(q) {
   }).join("");
 
   const groupsHtml = (selected.groups || []).map((grp) => {
-    const items = grp.items || [];
+    const items = [...(grp.items || [])].sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0));
+    const topScore = Number(items[0]?.score) || 0;
     const isBest = grp.priority === "best";
     // A group of one rarity takes its colour; a mixed one stays neutral.
     const rarities = new Set(items.map(farmShopEntryRarity));
@@ -11298,7 +11299,7 @@ function renderFarmShopShopsBody(q) {
           ${isBest ? `<span class="farmshop-action-badge is-both fsx-best">${escapeHtml(t("farmShop.optimal") || "Best")}</span>` : ""}
           <span class="tierlist-section-count">${items.length}</span>
         </div>
-        <div class="farmshop-mat-grid fsx-grid">${items.map(renderFarmShopShopTile).join("")}</div>
+        <div class="farmshop-mat-grid fsx-grid">${items.map((it) => renderFarmShopShopTile(it, topScore)).join("")}</div>
       </section>`;
   }).join("");
 
