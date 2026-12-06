@@ -24179,9 +24179,8 @@ function renderHomeRewardPillHtml(reward) {
   const title = escapeHtml(item?.name || reward?.name || "");
   const qty = reward?.qty !== null && reward?.qty !== undefined ? formatMaterialQuantity(reward.qty) : "";
   const iconSrc = item?.icon || "";
-  const rarity = item?.rarity ? ` data-rarity="${escapeHtml(String(item.rarity))}"` : "";
   return `
-    <span class="home-reward-pill"${rarity} title="${title}">
+    <span class="home-reward-pill" title="${title}">
       ${qty ? `<span class="home-reward-qty">${escapeHtml(String(qty))}</span>` : ""}
       ${iconSrc ? `<img src="${escapeHtml(iconSrc)}" alt="${title}" class="home-reward-icon" loading="lazy" />` : `<span>${title}</span>`}
     </span>`;

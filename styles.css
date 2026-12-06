@@ -22389,53 +22389,32 @@ body.modal-open {
   color: #D4EDBC;
 }
 
+/* Rewards: bare art with its quantity beside it, on 58px columns so the rows
+   line up. No frame and no rarity colour. */
 .home-rewards-cell {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 58px);
+  row-gap: 2px;
   align-items: center;
   min-width: 0;
 }
 
 .home-reward-pill {
-  height: 21px;
-  padding: 0 7px;
-  border-radius: 999px;
-  border: 1px solid rgba(236, 229, 217, 0.2);
-  background: rgba(255, 255, 255, 0.04);
+  height: 28px;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
   font-family: var(--primary-font);
-  font-size: 0.68rem;
+  font-size: 0.74rem;
   font-weight: 700;
-  color: #F4EFE9;
+  color: rgba(244, 239, 233, 0.84);
   white-space: nowrap;
 }
 
-.home-reward-pill[data-rarity="6"] {
-  border-color: rgba(208, 81, 38, 0.72);
-  background: rgba(208, 81, 38, 0.14);
-}
-
-.home-reward-pill[data-rarity="5"] {
-  border-color: rgba(255, 229, 160, 0.65);
-  background: rgba(255, 229, 160, 0.1);
-}
-
-.home-reward-pill[data-rarity="4"] {
-  border-color: rgba(196, 181, 253, 0.55);
-  background: rgba(124, 58, 237, 0.14);
-}
-
-.home-reward-pill[data-rarity="3"] {
-  border-color: rgba(125, 211, 252, 0.5);
-  background: rgba(10, 83, 168, 0.16);
-}
-
 .home-reward-icon {
-  width: 14px;
-  height: 14px;
+  width: 28px;
+  height: 28px;
+  order: -1;
   object-fit: contain;
   display: block;
 }
