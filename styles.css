@@ -24193,54 +24193,82 @@ select.is-enhanced-native,
 
 #builds-board .fsx-tile-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
   gap: 8px;
 }
 
+/* The Planner's event card, with the item's rarity on its rule and stars. */
 #builds-board .fsx-tile {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  padding: 10px 6px 8px;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--fsx-rarity, #6f6f6d) 22%, transparent), rgba(236, 229, 217, 0.07) 70%);
-  border: 1px solid rgba(236, 229, 217, 0.16);
-  border-bottom: 2px solid var(--fsx-rarity, #6f6f6d);
-  border-radius: 0;
-  transition: border-color 0.15s ease, background 0.15s ease;
+  padding: 8px 6px 7px;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 3px solid var(--fsx-rarity);
+  border-radius: 4px;
+  transition: background 0.15s ease, border-color 0.15s ease;
 }
 
 #builds-board .fsx-tile:hover {
-  border-color: #ED7D31;
-  border-bottom-color: var(--fsx-rarity, #6f6f6d);
-  background: linear-gradient(180deg, rgba(208, 81, 38, 0.28), rgba(236, 229, 217, 0.1) 70%);
+  background: rgba(0, 0, 0, 0.38);
+  border-color: var(--fsx-rarity);
 }
 
 #builds-board .fsx-group.is-skip .fsx-tile {
   opacity: 0.72;
 }
 
-#builds-board .fsx-tile-score {
-  font-family: var(--primary-font);
-  font-size: 1rem;
-  font-weight: 700;
-  color: #ECE5D9;
+#builds-board .fsx-tile-art {
+  position: relative;
+  width: 76px;
+  height: 76px;
 }
 
-#builds-board .fsx-group.is-best .fsx-tile-score {
-  color: #F6C34A;
+#builds-board .fsx-tile-border,
+#builds-board .fsx-tile-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+#builds-board .fsx-tile-stars {
+  min-height: 12px;
+  font-size: 0.62rem;
+  line-height: 12px;
+  letter-spacing: 0.04em;
+  color: var(--fsx-rarity);
 }
 
 #builds-board .fsx-tile-name {
-  font-size: 0.66rem;
+  width: 100%;
+  min-height: 2.5em;
+  font-size: 0.72rem;
+  font-weight: 600;
   line-height: 1.25;
   text-align: center;
-  color: #D6D0C6;
+  color: #ECE5D9;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+#builds-board .fsx-tile-score {
+  font-family: var(--primary-font);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  color: #ECE5D9;
+}
+
+#builds-board .fsx-group.is-best .fsx-tile-score {
+  color: #F6C34A;
 }
 
 @media (max-width: 760px) {
@@ -24259,4 +24287,200 @@ select.is-enhanced-native,
     width: auto;
     flex: none;
   }
+}
+
+/* ---------- Teams + Statistics in the Suitcase toolbar ---------- */
+#mainboard-toolbar .mainboard-action-pill {
+  height: 32px;
+  padding: 0 12px;
+  background: rgba(0, 0, 0, 0.03);
+  border: 1px solid #B5B5B3;
+  color: #ECE5D9;
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+#mainboard-toolbar .mainboard-action-pill:hover {
+  background: rgba(208, 81, 38, 0.15);
+  border-color: #D05126;
+  color: #FFFFFF;
+}
+
+.mainboard-action-icon {
+  width: 17px;
+  height: 17px;
+  object-fit: contain;
+}
+
+@media (max-width: 560px) {
+  #mainboard-toolbar .mainboard-action-pill {
+    padding: 0 8px;
+    gap: 4px;
+  }
+
+  #mainboard-toolbar .mainboard-action-pill > span {
+    display: none;
+  }
+
+  #mainboard-toolbar .mainboard-search-wrap {
+    flex-basis: 80px;
+  }
+}
+
+/* ---------- Tier list: Rules & Mechanics button + slide-down ---------- */
+.tierlist-rules-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 3px;
+  color: #E09532;
+  font-family: var(--primary-font);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.tierlist-rules-btn:hover,
+.tierlist-rules-btn[aria-expanded="true"] {
+  border-color: #E09532;
+  color: #ffd38a;
+}
+
+.tierlist-rules-caret {
+  width: 0;
+  height: 0;
+  border: 4px solid transparent;
+  border-top-color: currentColor;
+  border-bottom: 0;
+  transition: transform 0.2s ease;
+}
+
+.tierlist-rules-btn[aria-expanded="true"] .tierlist-rules-caret {
+  transform: rotate(180deg);
+}
+
+/* The negative margin swallows the column gap while the panel is closed. */
+.tierlist-rules-drop {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-top: -10px;
+  transition: grid-template-rows 0.25s ease, margin-top 0.25s ease;
+}
+
+.tierlist-rules-drop.is-open {
+  grid-template-rows: 1fr;
+  margin-top: 0;
+}
+
+.tierlist-rules-inner {
+  min-height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transition: visibility 0.25s;
+}
+
+.tierlist-rules-drop.is-open .tierlist-rules-inner {
+  visibility: visible;
+}
+
+.tierlist-rules-drop .mane-rules-list {
+  margin-top: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tierlist-rules-drop,
+  .tierlist-rules-inner,
+  .tierlist-rules-caret {
+    transition: none;
+  }
+}
+
+/* ---------- Home / Statistics cards packed on a narrow window ---------- */
+.is-flow > .home-canvas-bar,
+.is-flow .home-widget-grip {
+  display: none;
+}
+
+.is-flow .home-widget-handle {
+  cursor: default;
+}
+
+@media (max-width: 768px) {
+  .stats-wrapper .stats-board {
+    padding-top: 14px;
+  }
+}
+
+/* ---------- Navbar: tighten, then fold into the menu, before it runs off-screen ---------- */
+@media (max-width: 1540px) {
+  .navbar-nav {
+    gap: 2px;
+  }
+
+  .nav-link {
+    padding: 0 9px;
+    gap: 6px;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 1420px) {
+  .nav-link {
+    padding: 0 5px;
+    gap: 5px;
+    font-size: 0.7rem;
+    letter-spacing: 0.01em;
+  }
+
+  .navbar-container {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 1320px) {
+  .navbar-nav {
+    display: none;
+  }
+
+  .navbar-hamburger {
+    display: flex !important;
+  }
+}
+
+.stats-toolbar {
+  justify-content: flex-start;
+}
+
+.stats-toolbar .credits-board-title {
+  margin-left: 4px;
+}
+
+@media (max-width: 560px) {
+  .mane-patch-select-wrap {
+    flex-wrap: wrap;
+  }
+
+  .mane-patch-bar .discord-select,
+  .mane-patch-select {
+    min-width: 110px;
+  }
+
+  .mane-patch-bar .tierlist-rules-btn {
+    padding: 0 8px;
+  }
+}
+
+/* Full-bleed shop art, sized down to match item art that has a margin of its own. */
+#builds-board .fsx-tile-img.is-full-bleed {
+  padding: 10px;
+  box-sizing: border-box;
 }

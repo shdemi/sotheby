@@ -2446,7 +2446,14 @@ The board restyle tried on 2026-12-05 was dropped; it is kept on the branch
    `styles.css`.
 3. **Every modal has its title** in the header (`h2.archetype-modal-title`, 26px Georgia),
    Appearance and Manage included: the close button sits in that header, not in the tab row.
-4. **Shop efficiency** (InfoBook, Farm & Shop) is the warm rail + detail layout (`.fsx-*`) with
-   rarity-coloured item tiles.
-5. `editor/_test/ui.test.mjs` predates the boards (it expects the Suitcase as the landing page)
+4. **Shop efficiency** (InfoBook, Farm & Shop) is the warm rail + detail layout (`.fsx-*`); an item
+   is the Planner Event card (76px art) plus its rarity stars and a rarity-coloured rule.
+5. **Teams and Statistics open from the Suitcase toolbar**, not the navbar; `BOARD_CONFIG.parent`
+   keeps the Suitcase link lit on both, and each has a Back button. Below 1320px the navbar folds
+   into the menu.
+6. **Home cards never overlap on a small window**: under `HOME_FREE_LAYOUT_WIDTH` (1380px of canvas)
+   `applyHomeFlowLayout()` packs them by real height and dragging is off; the saved layout is kept
+   for wide windows. Statistics does the same when its saved layout does not fit.
+7. Tier list **Rules & Mechanics** is a small button in the patch / mode bar with a slide-down panel.
+8. `editor/_test/ui.test.mjs` predates the boards (it expects the Suitcase as the landing page)
    and fails; that failure is older than this revert.

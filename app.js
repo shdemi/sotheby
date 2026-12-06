@@ -6112,6 +6112,12 @@ function setupTeamBuildingListeners() {
 
   btnTeam.addEventListener("click", () => switchBoard("team"));
 
+  // Teams and Statistics open from the Suitcase toolbar, so Back returns there.
+  ["btn-team-back", "btn-stats-back"].forEach((id) => {
+    const back = document.getElementById(id);
+    if (back) back.addEventListener("click", () => switchBoard("suitcase"));
+  });
+
   // Export PNG modal & action handlers
   const btnTeamExport = document.getElementById("btn-team-export");
   const teamExportModal = document.getElementById("team-export-modal");
@@ -6649,10 +6655,20 @@ function applyStatsCanvasLayout(canvas) {
     return;
   }
   const canvasW = canvas.clientWidth || 1000;
+  // A layout saved on a wider window does not fit here: pack the cards instead,
+  // without touching what was saved.
+  const saved = statsWidgetLayout || {};
+  const cards = Array.from(canvas.querySelectorAll(".stats-widget[data-widget]"));
+  const overflows = cards.some((el) => {
+    const pos = saved[el.dataset.widget];
+    return pos && pos.x > Math.max(0, canvasW - el.offsetWidth);
+  });
+  canvas.parentElement.classList.toggle("is-flow", overflows);
+  const layout = overflows ? getStatsDefaultLayout(canvas) : saved;
   let maxBottom = 520;
   canvas.querySelectorAll(".stats-widget[data-widget]").forEach((el) => {
     const key = el.dataset.widget;
-    const pos = statsWidgetLayout && statsWidgetLayout[key];
+    const pos = layout[key];
     if (!pos) return;
     const maxX = Math.max(0, canvasW - el.offsetWidth);
     const x = Math.min(Math.max(0, pos.x), maxX);
@@ -6671,7 +6687,7 @@ function setupStatsCanvasDrag(canvas) {
     const handle = widget.querySelector(".home-widget-handle");
     if (!handle) return;
     handle.addEventListener("pointerdown", (e) => {
-      if (window.innerWidth <= 768) return;
+      if (window.innerWidth <= 768 || canvas.parentElement.classList.contains("is-flow")) return;
       if (e.button !== 0) return;
       if (e.target.closest("button, a, input")) return;
 
@@ -10567,20 +10583,13 @@ function renderManeBulletinTable() {
             )
             .join("")}
         </select>
+        ${tierlistRulesButtonHtml(rules)}
       </div>
       ${sourcesHtml}
     </div>
   `;
 
-  const rulesHtml = rules.length
-    ? `
-      <details class="mane-rules-box">
-        <summary>${escapeHtml(t("tierlist.maneRules") || "Rules & Mechanics")}</summary>
-        <ul class="mane-rules-list">
-          ${rules.map((r) => `<li>${escapeHtml(r)}</li>`).join("")}
-        </ul>
-      </details>`
-    : "";
+  const rulesHtml = tierlistRulesPanelHtml(rules);
 
   const bossesHeaderHtml = bosses
     .map(
@@ -10675,6 +10684,34 @@ function renderManeBulletinTable() {
   wireTierlistCardClicks(container);
 }
 
+/** The small Rules & Mechanics button of a tier list bar; its panel slides down under the bar. */
+function tierlistRulesButtonHtml(rules) {
+  if (!rules.length) return "";
+  return `<button type="button" class="tierlist-rules-btn" aria-expanded="false" aria-controls="tierlist-rules-drop">${escapeHtml(t("tierlist.maneRules") || "Rules & Mechanics")}<span class="tierlist-rules-caret" aria-hidden="true"></span></button>`;
+}
+
+function tierlistRulesPanelHtml(rules) {
+  if (!rules.length) return "";
+  return `
+    <div class="tierlist-rules-drop" id="tierlist-rules-drop">
+      <div class="tierlist-rules-inner">
+        <div class="mane-rules-box">
+          <ul class="mane-rules-list">
+            ${rules.map((r) => `<li>${escapeHtml(r)}</li>`).join("")}
+          </ul>
+        </div>
+      </div>
+    </div>`;
+}
+
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest && e.target.closest(".tierlist-rules-btn");
+  if (!btn) return;
+  const drop = document.getElementById("tierlist-rules-drop");
+  if (!drop) return;
+  btn.setAttribute("aria-expanded", drop.classList.toggle("is-open") ? "true" : "false");
+});
+
 function pickArchetypeText(val) {
   if (val == null) return "";
   if (typeof val === "string") return val;
@@ -10765,6 +10802,7 @@ function renderArchetypeTierlistTable() {
           </button>`,
           )
           .join("")}
+        ${tierlistRulesButtonHtml(rules)}
       </div>
       <div class="arch-mode-right">
         <span class="arch-source-note">${escapeHtml(pickArchetypeText(mode.title))}</span>
@@ -10773,15 +10811,7 @@ function renderArchetypeTierlistTable() {
     </div>
   `;
 
-  const rulesHtml = rules.length
-    ? `
-      <details class="mane-rules-box">
-        <summary>${escapeHtml(t("tierlist.maneRules") || "Rules & Mechanics")}</summary>
-        <ul class="mane-rules-list">
-          ${rules.map((r) => `<li>${escapeHtml(r)}</li>`).join("")}
-        </ul>
-      </details>`
-    : "";
+  const rulesHtml = tierlistRulesPanelHtml(rules);
 
   const colCount = isAuto ? 7 : 7;
   const headHtml = isAuto
@@ -11196,18 +11226,18 @@ function renderFarmShopShopTile(entry) {
   const label = entry.name ? pickFarmShopText(entry.name) : (item ? plannerItemName(item) : "");
   const iconSrc = entry.icon || item?.icon || "";
   const borderSrc = !entry.icon && item?.border ? item.border : "";
-  const isShopCustomIcon = Boolean(entry.icon && entry.icon.startsWith("images/shop_efficiency/"));
   const rarity = Number(entry.rarity || item?.rarity || 0);
-  const color = FARMSHOP_RARITY_COLORS[rarity] || "#6f6f6d";
+  const color = FARMSHOP_RARITY_COLORS[rarity] || "#8a8a88";
   const titleText = label ? `${label} (${entry.score})` : String(entry.score || "");
   return `
-    <div class="fsx-tile" style="--fsx-rarity:${color}" title="${escapeHtml(titleText)}">
-      <span class="farmshop-item-icon">
-        ${borderSrc ? `<img class="farmshop-item-border" src="${escapeHtml(borderSrc)}" alt="" loading="lazy" />` : ""}
-        <img class="farmshop-item-img${isShopCustomIcon ? " is-shop-custom" : ""}" src="${escapeHtml(iconSrc)}" alt="${escapeHtml(label)}" loading="lazy" />
+    <div class="fsx-tile" data-rarity="${rarity || ""}" style="--fsx-rarity:${color}" title="${escapeHtml(titleText)}">
+      <span class="fsx-tile-art">
+        ${borderSrc ? `<img class="fsx-tile-border" src="${escapeHtml(borderSrc)}" alt="" loading="lazy" />` : ""}
+        <img class="fsx-tile-img${entry.icon ? " is-full-bleed" : ""}" src="${escapeHtml(iconSrc)}" alt="" loading="lazy" />
       </span>
-      <span class="fsx-tile-score">${escapeHtml(String(entry.score || ""))}</span>
+      <span class="fsx-tile-stars"${rarity ? ` role="img" aria-label="${rarity}✦"` : ""}>${"✦".repeat(rarity)}</span>
       <span class="fsx-tile-name">${escapeHtml(label)}</span>
+      <span class="fsx-tile-score">${escapeHtml(String(entry.score || ""))}</span>
     </div>`;
 }
 
@@ -21809,14 +21839,6 @@ function setupEventListeners() {
     });
   }
 
-  const navMenuTeam = document.getElementById("drawer-nav-team");
-  if (navMenuTeam) {
-    navMenuTeam.addEventListener("click", () => {
-      closeNavMenu();
-      switchBoard("team");
-    });
-  }
-
   const navMenuRotations = document.getElementById("drawer-nav-rotations");
   if (navMenuRotations) {
     navMenuRotations.addEventListener("click", () => {
@@ -24121,9 +24143,9 @@ function playBoardEnterAnimation(el) {
 
 const BOARD_CONFIG = {
   home: { wrapperId: "home-wrapper", btnId: "btn-home", drawerId: "drawer-nav-home" },
-  stats: { wrapperId: "stats-wrapper", btnId: "roster-stat", drawerId: "" },
+  stats: { wrapperId: "stats-wrapper", btnId: "roster-stat", drawerId: "", parent: "suitcase" },
   suitcase: { wrapperId: "showcase-wrapper", btnId: "btn-suitcase", drawerId: "drawer-nav-suitcase" },
-  team: { wrapperId: "team-wrapper", btnId: "btn-team", drawerId: "drawer-nav-team" },
+  team: { wrapperId: "team-wrapper", btnId: "btn-team", drawerId: "", parent: "suitcase" },
   timeline: { wrapperId: "timeline-wrapper", btnId: "btn-timeline", drawerId: "drawer-nav-timeline" },
   rotations: { wrapperId: "rotations-wrapper", btnId: "btn-rotations", drawerId: "drawer-nav-rotations" },
   planner: { wrapperId: "planner-wrapper", btnId: "btn-planner", drawerId: "drawer-nav-planner" },
@@ -24157,36 +24179,44 @@ const HOME_DEFAULT_LAYOUT = {
   contact: { x: 0, y: 425, z: 6 },
 };
 
-function getHomeDefaultLayout(canvasW) {
-  const w = canvasW || 1392;
-  if (w >= 1380) {
-    return {
-      banners: { x: 0, y: 0, z: 1 },
-      about: { x: 0, y: 204, z: 2 },
-      codes: { x: 280, y: 0, z: 3 },
-      events: { x: 900, y: 0, z: 4 },
-      credits: { x: 280, y: 346, z: 5 },
-      contact: { x: 0, y: 425, z: 6 },
-    };
-  }
-  if (w >= 920) {
-    return {
-      banners: { x: 0, y: 0, z: 1 },
-      about: { x: 0, y: 204, z: 2 },
-      codes: { x: 280, y: 0, z: 3 },
-      events: { x: 280, y: 346, z: 4 },
-      credits: { x: 280, y: 820, z: 5 },
-      contact: { x: 0, y: 425, z: 6 },
-    };
-  }
-  return {
-    banners: { x: 0, y: 0, z: 1 },
-    about: { x: 280, y: 0, z: 2 },
-    events: { x: 0, y: 224, z: 3 },
-    codes: { x: 0, y: 696, z: 4 },
-    credits: { x: 0, y: 1040, z: 5 },
-    contact: { x: 280, y: 224, z: 6 },
+/** The narrowest canvas the free (draggable) layout fits on without cards overlapping. */
+const HOME_FREE_LAYOUT_WIDTH = 1380;
+
+function getHomeDefaultLayout() {
+  const layout = {};
+  for (const key of Object.keys(HOME_DEFAULT_LAYOUT)) layout[key] = { ...HOME_DEFAULT_LAYOUT[key] };
+  return layout;
+}
+
+/**
+ * Below HOME_FREE_LAYOUT_WIDTH the cards are placed by their real heights, so
+ * none can overlap: a narrow column, a wide one, then Credits across the bottom.
+ * The reader's own layout is left alone and comes back on a wide window.
+ */
+function applyHomeFlowLayout(canvas) {
+  const gap = 20;
+  const canvasW = canvas.clientWidth;
+  const narrow = 260;
+  const wide = canvasW - narrow - gap;
+  const cards = {};
+  canvas.querySelectorAll(".home-widget[data-widget]").forEach((el) => {
+    cards[el.dataset.widget] = el;
+  });
+  const place = (key, x, y, width) => {
+    const el = cards[key];
+    if (!el) return y;
+    el.style.width = `${width}px`;
+    el.style.left = `${x}px`;
+    el.style.top = `${y}px`;
+    el.style.zIndex = "1";
+    return y + el.offsetHeight + gap;
   };
+  let left = 0;
+  let right = 0;
+  for (const key of ["banners", "about", "contact"]) left = place(key, 0, left, narrow);
+  for (const key of ["codes", "events"]) right = place(key, narrow + gap, right, wide);
+  const bottom = place("credits", 0, Math.max(left, right), canvasW);
+  canvas.style.minHeight = `${bottom + 4}px`;
 }
 
 function loadHomeLayout() {
@@ -24215,7 +24245,7 @@ function loadHomeLayout() {
   return null;
 }
 
-let homeWidgetLayout = loadHomeLayout() || getHomeDefaultLayout(window.innerWidth - 48);
+let homeWidgetLayout = loadHomeLayout() || getHomeDefaultLayout();
 let homeResizeBound = false;
 
 function saveHomeLayout() {
@@ -24228,11 +24258,19 @@ function applyHomeCanvasLayout(canvas) {
   if (!canvas) return;
   if (window.innerWidth <= 768) {
     canvas.style.minHeight = "";
+    canvas.parentElement.classList.remove("is-flow");
     return;
   }
   const canvasW = canvas.clientWidth || 1000;
+  const flow = canvasW < HOME_FREE_LAYOUT_WIDTH;
+  canvas.parentElement.classList.toggle("is-flow", flow);
+  if (flow) {
+    applyHomeFlowLayout(canvas);
+    return;
+  }
   let maxBottom = 520;
   canvas.querySelectorAll(".home-widget[data-widget]").forEach((el) => {
+    el.style.width = "";
     const key = el.dataset.widget;
     const pos = homeWidgetLayout[key];
     if (!pos) return;
@@ -24253,7 +24291,7 @@ function setupHomeCanvasDrag(canvas) {
     const handle = widget.querySelector(".home-widget-handle");
     if (!handle) return;
     handle.addEventListener("pointerdown", (e) => {
-      if (window.innerWidth <= 768) return;
+      if (window.innerWidth <= 768 || canvas.parentElement.classList.contains("is-flow")) return;
       if (e.button !== 0) return;
       if (e.target.closest("button, a, input, .home-banner-dots")) return;
 
@@ -24572,12 +24610,19 @@ function renderHomeBoard() {
   const canvas = host.querySelector("#home-canvas");
   applyHomeCanvasLayout(canvas);
   setupHomeCanvasDrag(canvas);
+  // Art and fonts land after the first pass and change card heights.
+  if (canvas && typeof ResizeObserver === "function") {
+    const observer = new ResizeObserver(() => {
+      if (!canvas.isConnected) observer.disconnect();
+      else if (!canvas.querySelector(".is-dragging")) applyHomeCanvasLayout(canvas);
+    });
+    canvas.querySelectorAll(".home-widget").forEach((el) => observer.observe(el));
+  }
 
   const resetBtn = host.querySelector("#home-reset-layout");
   if (resetBtn) {
     resetBtn.addEventListener("click", () => {
-      const w = canvas ? canvas.clientWidth : (window.innerWidth - 48);
-      homeWidgetLayout = getHomeDefaultLayout(w);
+      homeWidgetLayout = getHomeDefaultLayout();
       saveHomeLayout();
       applyHomeCanvasLayout(canvas);
     });
@@ -24698,11 +24743,13 @@ function switchBoard(boardName, opts = {}) {
     const btn = document.getElementById(cfg.btnId);
     const drawerBtn = document.getElementById(cfg.drawerId);
     if (wrapper) wrapper.style.display = isActive ? "" : "none";
+    // A board opened from another board's toolbar keeps that board's link lit.
+    const isCurrent = isActive || BOARD_CONFIG[activeBoard].parent === key;
     if (btn) {
-      btn.classList.toggle("active", isActive);
-      btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+      btn.classList.toggle("active", isCurrent);
+      btn.setAttribute("aria-pressed", isCurrent ? "true" : "false");
     }
-    if (drawerBtn) drawerBtn.classList.toggle("active", isActive);
+    if (drawerBtn) drawerBtn.classList.toggle("active", isCurrent);
   });
 
   const activeWrapper = document.getElementById(BOARD_CONFIG[activeBoard].wrapperId);
