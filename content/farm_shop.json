@@ -252,7 +252,6 @@
         "cn": "迷途鉴定·高频柜台",
         "vi": "Treble Counter"
       },
-      "badge": { "en": "Highest Scale", "cn": "高性价比", "vi": "Hiệu suất cao nhất" },
       "groups": [
         {
           "label": { "en": "Core & Resonance 15", "cn": "核心道具 & 共鸣15", "vi": "Vật phẩm chính & Resonance 15" },

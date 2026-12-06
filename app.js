@@ -7070,6 +7070,24 @@ const ARCHETYPE_COLORS = {
   "Focused Flashback": "#A5B9E7",
 };
 
+/** Filter chip colours: each team's plaque hue, lifted and spread so no two chips read alike. */
+const ROTATION_FILTER_COLORS = {
+  ...ARCHETYPE_COLORS,
+  Burn: "#EE6A3C",
+  "HP Sacrifice": "#E0566F",
+  Poison: "#74C365",
+  Ritual: "#3FC2A0",
+  "Rank Up": "#DCC44A",
+  "Extra Action": "#EE9A85",
+  Bloodtithe: "#BC78DA",
+  Dynamo: "#E5A53B",
+  Inspiration: "#4FBBDB",
+  "Lingering Glow": "#F3DD96",
+  Shift: "#6F9FE6",
+  Conduit: "#C99F72",
+  Pursuit: "#F58B3D",
+};
+
 /** Matte banner plaque colours per combat archetype (inspired by R1999 UI plaques). */
 const ROTATION_PLAQUE_COLORS = {
   Dynamo: "#5D421C",
@@ -11226,8 +11244,8 @@ function farmShopEntryRarity(entry) {
   return Number(entry.rarity || item?.rarity || 0);
 }
 
-/** One item: Stage Efficiency's material card, with stars and the score pill. */
-function renderFarmShopShopTile(entry, isBest) {
+/** One item: Stage Efficiency's material card, with stars and the score as a Timeline tag. */
+function renderFarmShopShopTile(entry) {
   const item = entry.itemId ? farmShopItemById(entry.itemId) : null;
   const label = entry.name ? pickFarmShopText(entry.name) : (item ? plannerItemName(item) : "");
   const iconSrc = entry.icon || item?.icon || "";
@@ -11243,7 +11261,7 @@ function renderFarmShopShopTile(entry, isBest) {
         <div class="farmshop-mat-name">${escapeHtml(label)}</div>
         ${rarity ? `<span class="builds-row-stars" style="color:${rarityColor(rarity)}">${"✦".repeat(rarity)}</span>` : ""}
       </div>
-      <span class="farmshop-stage-pill fsx-score${isBest ? " is-optimal" : ""}">${escapeHtml(String(entry.score || ""))}</span>
+      <span class="calc-pill fsx-score" style="--fsx-rarity:${rarity ? rarityColor(rarity) : "#ECE5D9"}">${escapeHtml(String(entry.score || ""))}</span>
     </div>`;
 }
 
@@ -11272,13 +11290,13 @@ function renderFarmShopShopsBody(q) {
 
   const listHtml = filtered.map((shop) => {
     const count = (shop.groups || []).reduce((n, g) => n + (g.items || []).length, 0);
-    const sub = shop.badge ? pickFarmShopText(shop.badge) : `${count} ${t("farmShop.items") || "items"}`;
+    const sub = `${count} ${t("farmShop.items") || "items"}`;
     return `
       <button type="button" class="builds-row fsx-shop-btn${shop.id === selected.id ? " is-active" : ""}" data-shop-id="${escapeHtml(shop.id)}">
         <span class="builds-row-portrait">${renderFarmShopCurrencyChips(shop)}</span>
         <span class="builds-row-text">
           <span class="builds-row-name">${escapeHtml(pickFarmShopText(shop.name))}</span>
-          <span class="fsx-shop-btn-sub${shop.badge ? " is-badge" : ""}">${escapeHtml(sub)}</span>
+          <span class="fsx-shop-btn-sub">${escapeHtml(sub)}</span>
         </span>
       </button>`;
   }).join("");
@@ -11297,7 +11315,7 @@ function renderFarmShopShopsBody(q) {
           ${isBest ? `<span class="farmshop-action-badge is-both fsx-best">${escapeHtml(t("farmShop.optimal") || "Best")}</span>` : ""}
           <span class="tierlist-section-count">${items.length}</span>
         </div>
-        <div class="farmshop-mat-grid fsx-grid">${items.map((entry) => renderFarmShopShopTile(entry, isBest)).join("")}</div>
+        <div class="farmshop-mat-grid fsx-grid">${items.map(renderFarmShopShopTile).join("")}</div>
       </section>`;
   }).join("");
 
@@ -11310,7 +11328,6 @@ function renderFarmShopShopsBody(q) {
           <div class="builds-hero-text">
             <div class="builds-hero-head">
               <h3 class="builds-hero-name">${escapeHtml(pickFarmShopText(selected.name))}</h3>
-              ${selected.badge ? `<span class="farmshop-action-badge is-farm">${escapeHtml(pickFarmShopText(selected.badge))}</span>` : ""}
             </div>
             <p class="fsx-note">${escapeHtml(t("farmShop.shopNote"))}</p>
           </div>
@@ -11856,6 +11873,9 @@ function renderBuildsDetail() {
   wireBuildsSectionToggles(host);
 }
 
+/** Sections that are always open: no toggle, and an old saved collapse is ignored. */
+const BUILDS_FIXED_SECTIONS = new Set(["portrait", "psychubes", "resonance"]);
+
 function wireBuildsSectionToggles(host) {
   if (!host) return;
   const sections = host.matches?.(".build-section") ? [host] : host.querySelectorAll(".build-section");
@@ -11864,6 +11884,7 @@ function wireBuildsSectionToggles(host) {
     if (!title) return;
     const key = section.dataset.sectionKey || section.id || `section-${index}`;
     section.dataset.sectionKey = key;
+    if (BUILDS_FIXED_SECTIONS.has(key)) return;
 
     const isCollapsed = buildsCollapsedSections.has(key);
     section.classList.toggle("is-collapsed", isCollapsed);
@@ -11997,7 +12018,7 @@ function renderRotationFilterGroups(host, activeSet, onChange) {
   const chipHtml = (tag) =>
     `<button type="button" class="rotation-filter${activeSet.has(tag) ? " is-active" : ""}" data-tag="${escapeHtml(
       tag
-    )}">${escapeHtml(tag)}</button>`;
+    )}" style="--filter-color:${ROTATION_FILTER_COLORS[tag] || "#B5B5B3"}" aria-pressed="${activeSet.has(tag)}">${escapeHtml(tag)}</button>`;
 
   host.innerHTML =
     `<div class="rotations-filter-group is-lead">${lead.map(chipHtml).join("")}</div>` +

@@ -11504,12 +11504,24 @@ body.guide-rail-resizing * {
   transition: color 0.12s ease, border-color 0.12s ease, background 0.12s ease;
 }
 
-.rotation-filter:hover { color: #fff; border-color: #EBE3D7; }
+/* Each chip wears its team's colour: an outline at rest, filled once picked. */
+.rotation-filter {
+  color: var(--filter-color, #B5B5B3);
+  border-color: color-mix(in srgb, var(--filter-color, #B5B5B3) 60%, transparent);
+  background: color-mix(in srgb, var(--filter-color, #B5B5B3) 10%, transparent);
+}
 
-.rotation-filter.is-active {
-  background: rgba(0, 0, 0, 0.03);
-  border-color: #E6D9A6;
-  color: #E6D9A6;
+.rotation-filter:hover {
+  border-color: var(--filter-color, #EBE3D7);
+  background: color-mix(in srgb, var(--filter-color, #B5B5B3) 24%, transparent);
+}
+
+.rotation-filter.is-active,
+#rotation-presets-modal .rotation-filter.is-active {
+  background: var(--filter-color, #E6D9A6);
+  border-color: var(--filter-color, #E6D9A6);
+  color: #161616;
+  font-weight: 700;
 }
 
 /* Rotation cards sit in the left rail, so they are a single column that fits
@@ -21583,6 +21595,10 @@ body.modal-open {
   user-select: none;
 }
 
+#builds-board :is([data-section-key="portrait"], [data-section-key="psychubes"], [data-section-key="resonance"]) > .build-section-title {
+  cursor: default;
+}
+
 #builds-board .build-section-toggle {
   margin-left: auto;
   background: transparent;
@@ -21642,6 +21658,11 @@ body.modal-open {
   border-color: #E6D9A6;
   color: #E6D9A6;
   box-shadow: none;
+}
+
+#tierlist-board .arch-mode-group .builds-mode-btn.is-active[data-arch-mode="auto"] {
+  border-color: #7FB0D8;
+  color: #7FB0D8;
 }
 
 #builds-board .farmshop-subtab-btn.is-active {
@@ -24028,7 +24049,6 @@ select.is-enhanced-native,
 }
 
 #rotation-presets-modal .rotation-filter {
-  background: rgba(236, 229, 217, 0.07);
   border-radius: 0;
 }
 
@@ -24077,10 +24097,6 @@ select.is-enhanced-native,
 #builds-board .fsx-shop-btn-sub {
   font-size: 0.6rem;
   color: #8f8a83;
-}
-
-#builds-board .fsx-shop-btn-sub.is-badge {
-  color: #ED7D31;
 }
 
 #builds-board .fsx-detail {
@@ -24148,11 +24164,16 @@ select.is-enhanced-native,
   font-size: 0.56rem;
 }
 
+/* A Timeline banner tag (`.calc-pill`), in the item's rarity colour. */
 #builds-board .fsx-score {
   flex: none;
-  font-size: 0.86rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
+  height: 24px;
+  padding: 0 11px;
+  border-radius: 12px;
+  border-color: var(--fsx-rarity);
+  background: color-mix(in srgb, var(--fsx-rarity) 14%, transparent);
+  color: color-mix(in srgb, var(--fsx-rarity) 70%, #ffffff);
+  font-size: 0.8rem;
 }
 
 #builds-board .fsx-best {
