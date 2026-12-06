@@ -11496,32 +11496,24 @@ body.guide-rail-resizing * {
   text-transform: uppercase;
   padding: 3px 9px;
   border-radius: 999px;
-  color: #B5B5B3;
+  color: color-mix(in srgb, var(--filter-color, #B5B5B3) 78%, #141414);
   background: rgba(0, 0, 0, 0.28);
-  border: 1px solid rgba(181, 181, 179, 0.35);
+  border: 1px solid color-mix(in srgb, var(--filter-color, #B5B5B3) 42%, transparent);
   cursor: pointer;
   white-space: nowrap;
-  transition: color 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+  transition: color 0.12s ease, border-color 0.12s ease;
 }
 
-/* Each chip wears its team's colour: an outline at rest, filled once picked. */
-.rotation-filter {
-  color: var(--filter-color, #B5B5B3);
-  border-color: color-mix(in srgb, var(--filter-color, #B5B5B3) 60%, transparent);
-  background: color-mix(in srgb, var(--filter-color, #B5B5B3) 10%, transparent);
-}
-
+/* A picked chip takes its team's colour on the border and the text only: the
+   background never changes (owner's rule). */
 .rotation-filter:hover {
-  border-color: var(--filter-color, #EBE3D7);
-  background: color-mix(in srgb, var(--filter-color, #B5B5B3) 24%, transparent);
+  color: var(--filter-color, #fff);
 }
 
 .rotation-filter.is-active,
 #rotation-presets-modal .rotation-filter.is-active {
-  background: var(--filter-color, #E6D9A6);
   border-color: var(--filter-color, #E6D9A6);
-  color: #161616;
-  font-weight: 700;
+  color: var(--filter-color, #E6D9A6);
 }
 
 /* Rotation cards sit in the left rail, so they are a single column that fits
@@ -24049,6 +24041,7 @@ select.is-enhanced-native,
 }
 
 #rotation-presets-modal .rotation-filter {
+  background: rgba(236, 229, 217, 0.07);
   border-radius: 0;
 }
 
@@ -24171,12 +24164,13 @@ select.is-enhanced-native,
   padding: 0 11px;
   border-radius: 12px;
   border-color: var(--fsx-rarity);
-  background: color-mix(in srgb, var(--fsx-rarity) 14%, transparent);
+  background: rgba(255, 255, 255, 0.05);
   color: color-mix(in srgb, var(--fsx-rarity) 70%, #ffffff);
   font-size: 0.8rem;
 }
 
 #builds-board .fsx-best {
+  background: transparent;
   align-self: center;
 }
 
@@ -24223,7 +24217,7 @@ select.is-enhanced-native,
 }
 
 #mainboard-toolbar .mainboard-action-pill:hover {
-  background: rgba(208, 81, 38, 0.15);
+  background: rgba(0, 0, 0, 0.03);
   border-color: #D05126;
   color: #FFFFFF;
 }
