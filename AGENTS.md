@@ -2462,7 +2462,7 @@ The board restyle tried on 2026-12-05 was dropped; it is kept on the branch
 7. Tier list **Rules & Mechanics** is a small button in the patch / mode bar with a slide-down panel.
 8. **Colour goes on the border and the text, never the background** (owner's rule): a tag, chip,
    tab or mode button that is picked, hovered or colour-coded keeps its neutral background.
-   The selected colour is `#ED7D31` (navbar, Rotations filters, Pull Tracker pools). The InfoBook, Tierlist
+   The selected colour is `#ED7D31` (Rotations filters, Pull Tracker pools). The navbar selects in `#DFDBD5`; the InfoBook, Tierlist
    and Planner tabs select in `#B5B5B3`. Rotations
    filters are square-cornered and carry no team colour.
 9. **Filters keep the old joined look** (owner tried three redesigns on 2026-12-06 and reverted them

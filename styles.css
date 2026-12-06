@@ -21273,8 +21273,8 @@ body.modal-open {
 #drawer-nav-builds.active,
 #drawer-nav-tierlist.active {
   background: rgba(0, 0, 0, 0.03);
-  border-color: #ED7D31;
-  color: #ED7D31;
+  border-color: #DFDBD5;
+  color: #DFDBD5;
 }
 
 /* The PNG icons are flat grey, so the filter in index.html repaints them #ED7D31. */
