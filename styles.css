@@ -17596,8 +17596,12 @@ span.planner-char-tile-img {
    chips are gone, so the list is one flat set of every banner still to run and
    the field takes the whole row. */
 .calc-picker .roster-toolbar {
-  padding: 0 0 8px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 16px 20px 0;
+  border-bottom: none;
+}
+
+.calc-picker .calc-picker-body {
+  padding-top: 0;
 }
 
 .calc-picker .roster-toolbar-left {
@@ -17605,8 +17609,15 @@ span.planner-char-tile-img {
 }
 
 .calc-picker .roster-toolbar-left .search-input {
-  height: 30px;
+  height: 34px;
   max-width: none;
+  background-color: rgba(0, 0, 0, 0.3);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.calc-picker .roster-toolbar-left .search-input:focus {
+  border-color: #ED7D31;
+  outline: none;
 }
 
 .calc-picker-list {
@@ -24573,5 +24584,11 @@ select.is-enhanced-native,
 @media (max-width: 768px) {
   .modal-card .rotation-filter-wrap .nav-dropdown-body {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .calc-picker .roster-toolbar {
+    padding: 14px 14px 0;
   }
 }
