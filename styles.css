@@ -11412,13 +11412,6 @@ body.guide-rail-resizing * {
   gap: 12px;
 }
 
-.rotations-browse-separator {
-  flex: none;
-  height: 1px;
-  margin: 6px 0;
-  background: rgba(255, 255, 255, 0.12);
-}
-
 .rotations-browse-count {
   font-family: 'gg sans', 'Noto Sans', 'Segoe UI', Arial, Helvetica, sans-serif;
   font-size: 0.56rem;
@@ -11471,56 +11464,35 @@ body.guide-rail-resizing * {
 
 .rotations-clear:hover { color: #fff; border-color: #EBE3D7; }
 
-/* Bare words on a grid, no frames: the picked one turns orange with an orange
-   bar on its left. Columns follow the rail's (or the presets modal's) width. */
-.rotations-filters {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+.rotations-clear:disabled { opacity: 0.4; pointer-events: none; }
+
+/* The archetype filter: the Timeline's dropdown, with the team types in two columns. */
+.rotation-filter-wrap .timeline-filter-menu {
+  background-color: #111111;
 }
 
-.rotations-filter-group {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(82px, 1fr));
+.rotation-filter-wrap .timeline-filter-cols {
+  grid-template-columns: auto auto;
 }
 
-.rotations-filter-group.is-lead {
-  grid-template-columns: repeat(2, max-content);
-  column-gap: 18px;
-  padding-bottom: 6px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.rotation-filter {
+.rotation-filter-wrap .timeline-filter-col {
   min-width: 0;
-  padding: 4px 0 4px 7px;
-  border: none;
-  border-left: 2px solid transparent;
-  border-radius: 0;
-  background: none;
-  color: rgba(244, 239, 233, 0.84);
-  font-family: var(--primary-font);
-  font-size: 0.68rem;
-  font-weight: 700;
-  line-height: 1.3;
-  text-align: left;
+}
+
+.rotation-filter-wrap .is-team .nav-dropdown-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.rotation-filter-wrap .archetype-item-text {
   white-space: nowrap;
-  cursor: pointer;
-  transition: color 0.12s ease, border-color 0.12s ease;
 }
 
-.rotation-filter:hover {
-  color: #FFFFFF;
-}
-
-.rotation-filter.is-active {
-  color: #ED7D31;
-  border-left-color: #ED7D31;
-}
-
-.rotation-filter:focus-visible {
-  outline: 1px solid #ED7D31;
-  outline-offset: -1px;
+.rotation-filter-wrap .rotations-clear {
+  display: block;
+  margin: 0 10px 10px auto;
+  padding: 4px 10px;
+  border-radius: 4px;
 }
 
 /* Rotation cards sit in the left rail, so they are a single column that fits
@@ -11695,14 +11667,6 @@ body.guide-rail-resizing * {
 }
 
 /* The presets modal's own archetype filter, above the hint and the grid. */
-.rotations-presets-filters {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding-bottom: 4px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
 .rotation-presets-list .rotation-card {
   cursor: default;
 }
@@ -12795,10 +12759,14 @@ body.guide-rail-resizing * {
     font-size: 0.56rem;
   }
   .rotations-browse-head { gap: 8px; }
-  .rotations-filters { gap: 6px; }
-  .rotations-filter-group.is-lead { padding-bottom: 6px; }
-  .rotations-filter-group.is-archetypes { grid-template-columns: repeat(3, 1fr); }
-  .rotation-filter { padding-block: 6px; }
+  .rotation-filter-wrap .timeline-filter-menu { width: min(340px, calc(100vw - 48px)); }
+  #rotation-presets-filters { order: 0; }
+  /* The menu hangs off the whole toolbar, so it cannot run past the screen. */
+  #rotations-filters { position: static; }
+  #rotations-filters .timeline-filter-menu { top: 46px; left: 12px; right: 12px; width: auto; min-width: 0; }
+  .rotation-filter-wrap .timeline-filter-cols { grid-template-columns: 1fr; }
+  .rotation-filter-wrap .timeline-filter-col + .timeline-filter-col { border-left: none; }
+  .rotation-filter-wrap .nav-dropdown-body { display: grid; grid-template-columns: 1fr 1fr; }
 
   /* A 280px minimum card would overflow a 360px phone. */
   .rotations-list { grid-template-columns: minmax(0, 1fr); gap: 8px; }
@@ -24092,8 +24060,8 @@ select.is-enhanced-native,
   border-left-color: #D05126;
 }
 
-#rotation-presets-modal .rotations-filter-group.is-archetypes {
-  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+#rotation-presets-modal .rotation-presets-toolbar-row .builds-muted {
+  flex: 1 1 auto;
 }
 
 /* A sheet over a Planner board covers the screen on a phone. */
@@ -24465,4 +24433,40 @@ select.is-enhanced-native,
 
 .board-back-btn:hover svg {
   transform: translateX(-2px);
+}
+
+/* ---------- Inside a modal: the 4px corners of the buttons outside it ----------
+   Portraits and other game art stay square. `!important` because the old
+   per-modal rules square these off by id. */
+:is(.modal-card, .planner-sheet-card, .calc-drawer-panel)
+  :is(
+    .btn,
+    .manage-tab,
+    .search-input,
+    .custom-number-input,
+    .listing-tier-name-input,
+    .archetype-section-header,
+    .archetype-grid-item:not(.cn-dropdown-item),
+    .filter-btn-group,
+    .toggle-group,
+    .btn-toggle,
+    .btn-pill-p,
+    .planner-slider-input,
+    .export-help-tip,
+    .export-preview-container,
+    .preset-row,
+    .preset-add-btn,
+    .rotation-preset,
+    .rotation-preset-add,
+    .cn-dropdown-menu
+  ) {
+  border-radius: 4px !important;
+}
+
+:is(.modal-card, .planner-sheet-card) :is(.filter-btn-group, .toggle-group) {
+  overflow: hidden;
+}
+
+.modal-card .preset-head {
+  border-radius: 3px 3px 0 0;
 }

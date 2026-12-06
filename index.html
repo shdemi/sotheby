@@ -491,6 +491,7 @@
         <button type="button" class="btn btn-secondary btn-sm rotations-presets-btn" id="rotations-presets-btn">
           <span data-i18n="rotations.presets">Presets</span>
         </button>
+        <div class="timeline-filter-wrap rotation-filter-wrap" id="rotations-filters"></div>
       </div>
       <div class="rotations-header-tools">
         <input type="text" id="rotations-search" class="search-input" data-i18n-placeholder="rotations.search" placeholder="Search Rotations" />
@@ -500,14 +501,6 @@
     <div id="rotations-board" class="rotations-board">
       <div class="rotations-body">
         <aside class="rotations-browse" id="rotations-browse">
-          <div class="rotations-browse-head">
-            <span class="archetype-section-title"><span data-i18n="rotations.filters">Filters</span></span>
-            <button type="button" class="rotations-clear" id="rotations-clear-filters"><span data-i18n="rotations.clear">Clear</span></button>
-          </div>
-          <div class="rotations-filters" id="rotations-filters" role="group" aria-label="Archetype"></div>
-
-          <div class="rotations-browse-separator"></div>
-
           <div class="rotations-browse-head">
             <span class="archetype-section-title"><span data-i18n="rotations.list">Rotations</span></span>
             <span class="rotations-browse-count" id="rotations-count"></span>
@@ -2292,14 +2285,8 @@
         <button class="modal-close" id="rotation-presets-btn-close"><img src="images/random_icon/cross.png" alt="Close" class="modal-close-img" /></button>
       </div>
       <div class="modal-body archetype-modal-body rotation-presets-body">
-        <div class="rotations-presets-filters">
-          <div class="rotations-browse-head">
-            <span class="archetype-section-title"><span data-i18n="rotations.filters">Filters</span></span>
-            <button type="button" class="rotations-clear" id="rotation-presets-clear-filters"><span data-i18n="rotations.clear">Clear</span></button>
-          </div>
-          <div class="rotations-filters" id="rotation-presets-filters" role="group" aria-label="Archetype"></div>
-        </div>
         <div class="rotation-presets-toolbar-row">
+          <div class="timeline-filter-wrap rotation-filter-wrap" id="rotation-presets-filters"></div>
           <p class="builds-muted" data-i18n="rotations.presetsHint">Add a preset to your rotation list.</p>
           <input type="text" id="rotation-presets-search" class="search-input" data-i18n-placeholder="rotations.search" placeholder="Search Rotations" />
         </div>

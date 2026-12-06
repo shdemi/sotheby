@@ -2443,7 +2443,8 @@ The board restyle tried on 2026-12-05 was dropped; it is kept on the branch
    1px `#B55829` border, `0 20px 0 0` corners, a soft orange glow, `#212121` header over the
    orange line. The dark modal layer of `1d89914` was deleted, not overridden; what the modals
    need on top of the original rules is the "Modals and Planner sheets" section at the end of
-   `styles.css`.
+   `styles.css`. Controls inside a modal have the **4px corners** of the buttons outside it (one block
+   at the end of `styles.css`); portraits stay square.
 3. **Every modal has its title** in the header (`h2.archetype-modal-title`, 26px Georgia),
    Appearance and Manage included: the close button sits in that header, not in the tab row.
 4. **Shop efficiency** (InfoBook, Farm & Shop) has **no palette of its own** (owner's call,
@@ -2464,7 +2465,7 @@ The board restyle tried on 2026-12-05 was dropped; it is kept on the branch
    tab or mode button that is picked, hovered or colour-coded keeps its neutral background.
    The selected colour is `#ED7D31` (Rotations filters, Pull Tracker pools). The navbar selects in `#DFDBD5`; the InfoBook, Tierlist
    and Planner tabs select in `#B5B5B3`. Rotations
-   filters are bare words on a grid (no frame, no team colour): picked = `#ED7D31` text and left bar.
+   filters are one toolbar dropdown, the Timeline's menu (`renderRotationFilterGroups()`), also in Presets.
 9. **Filters keep the old joined look** (owner tried three redesigns on 2026-12-06 and reverted them
    all): leave `.filter-btn-group` alone unless asked. The Event stepper is one thin frame with bare
    `−` / `+`, its numbers in the item-name colour.

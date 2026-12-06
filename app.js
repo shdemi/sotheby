@@ -11995,27 +11995,70 @@ function rotationsVisible() {
   });
 }
 
+/**
+ * The archetype filter as a toolbar dropdown, the same menu the Timeline uses.
+ * The markup is built once per host, so ticking a box never closes the menu;
+ * later calls only sync the ticks, the count and the language.
+ */
 function renderRotationFilterGroups(host, activeSet, onChange) {
   if (!host) return;
-  const lead = ROTATION_ARCHETYPES.filter((tag) => EXCLUSIVE_ARCHETYPES.includes(tag));
-  const rest = ROTATION_ARCHETYPES.filter((tag) => !EXCLUSIVE_ARCHETYPES.includes(tag));
-  const chipHtml = (tag) =>
-    `<button type="button" class="rotation-filter${activeSet.has(tag) ? " is-active" : ""}" data-tag="${escapeHtml(
-      tag
-    )}" aria-pressed="${activeSet.has(tag)}">${escapeHtml(tag)}</button>`;
+  if (!host.firstElementChild) {
+    const itemHtml = (tag) => `
+      <label class="archetype-grid-item cn-dropdown-item">
+        <input type="checkbox" value="${escapeHtml(tag)}" />
+        <span class="archetype-diamond"></span>
+        <span class="archetype-item-text">${escapeHtml(tag)}</span>
+      </label>`;
+    const colHtml = (key, tags, cls) => `
+      <div class="timeline-filter-col ${cls}">
+        <div class="cn-dropdown-title nav-dropdown-head" data-label="${key}"></div>
+        <div class="nav-dropdown-body">${tags.map(itemHtml).join("")}</div>
+      </div>`;
+    host.innerHTML = `
+      <button type="button" class="btn btn-secondary timeline-filter-btn" aria-haspopup="true" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+        </svg>
+        <span class="rotation-filter-label"></span>
+        <span class="dropdown-caret" aria-hidden="true">▾</span>
+      </button>
+      <div class="cn-dropdown-menu timeline-filter-menu">
+        <div class="timeline-filter-cols">
+          ${colHtml("rotations.filterMode", EXCLUSIVE_ARCHETYPES, "is-mode")}
+          ${colHtml("rotations.filterTeam", ROTATION_ARCHETYPES.filter((tag) => !EXCLUSIVE_ARCHETYPES.includes(tag)), "is-team")}
+        </div>
+        <button type="button" class="rotations-clear" data-label="rotations.clear"></button>
+      </div>`;
 
-  host.innerHTML =
-    `<div class="rotations-filter-group is-lead">${lead.map(chipHtml).join("")}</div>` +
-    `<div class="rotations-filter-group is-archetypes">${rest.map(chipHtml).join("")}</div>`;
-
-  host.querySelectorAll(".rotation-filter").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const tag = btn.dataset.tag;
-      if (activeSet.has(tag)) activeSet.delete(tag);
-      else activeSet.add(tag);
+    const btn = host.querySelector(".timeline-filter-btn");
+    const setOpen = (open) => {
+      host.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", String(open));
+    };
+    btn.addEventListener("click", () => setOpen(!host.classList.contains("open")));
+    document.addEventListener("click", (e) => {
+      if (!host.contains(e.target)) setOpen(false);
+    });
+    host.addEventListener("change", (e) => {
+      if (e.target.checked) activeSet.add(e.target.value);
+      else activeSet.delete(e.target.value);
       onChange();
     });
+    host.querySelector(".rotations-clear").addEventListener("click", () => {
+      activeSet.clear();
+      onChange();
+    });
+  }
+
+  host.querySelectorAll("input").forEach((box) => {
+    box.checked = activeSet.has(box.value);
   });
+  host.querySelectorAll("[data-label]").forEach((el) => {
+    el.textContent = t(el.dataset.label);
+  });
+  host.querySelector(".rotations-clear").disabled = activeSet.size === 0;
+  host.querySelector(".rotation-filter-label").textContent =
+    t("rotations.filters") + (activeSet.size ? ` (${activeSet.size})` : "");
 }
 
 function renderRotationFilters() {
@@ -12090,7 +12133,7 @@ function closeRotationsModal() {
 
 /* ---- Rotation presets: the bundled rotations, copied into the user's list ---- */
 
-/** Draws the archetype filter rows inside the presets modal. */
+/** Draws the archetype filter dropdown inside the presets modal. */
 function renderRotationPresetFilters() {
   renderRotationFilterGroups(
     document.getElementById("rotation-presets-filters"),
@@ -19326,25 +19369,8 @@ function setupGuideListeners() {
       railToggle.addEventListener("click", () => setRotationsListVisible(!rotationsListVisible));
     }
 
-    const clear = document.getElementById("rotations-clear-filters");
-    if (clear) {
-      clear.addEventListener("click", () => {
-        rotationArchetypeFilter.clear();
-        renderRotations();
-      });
-    }
-
     const presetsBtn = document.getElementById("rotations-presets-btn");
     if (presetsBtn) presetsBtn.addEventListener("click", openRotationPresetsModal);
-
-    const presetsClear = document.getElementById("rotation-presets-clear-filters");
-    if (presetsClear) {
-      presetsClear.addEventListener("click", () => {
-        rotationPresetArchetypeFilter.clear();
-        renderRotationPresetFilters();
-        renderRotationPresets();
-      });
-    }
 
     const presetsModal = document.getElementById("rotation-presets-modal");
     const presetsClose = document.getElementById("rotation-presets-btn-close");
