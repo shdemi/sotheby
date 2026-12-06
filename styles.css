@@ -13511,10 +13511,6 @@ body.sim-mode {
   color: #FFFFFF;
 }
 
-.bgm-toggle-btn .bgm-icon-off {
-  display: none;
-}
-
 .bgm-toggle-btn.is-muted {
   color: #8A8985;
   border-color: transparent;
@@ -13526,12 +13522,39 @@ body.sim-mode {
   border-color: #B5B5B3;
 }
 
-.bgm-toggle-btn.is-muted .bgm-icon-on {
-  display: none;
+.bgm-toggle-btn .bgm-cd-icon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  display: block;
+  border-radius: 50%;
+  pointer-events: none;
+  transform-origin: center center;
+  animation: bgm-cd-spin 3.6s linear infinite;
+  animation-play-state: running;
+  filter: drop-shadow(0 0 3px rgba(236, 229, 217, 0.3));
+  transition: opacity 0.2s ease, filter 0.2s ease;
 }
 
-.bgm-toggle-btn.is-muted .bgm-icon-off {
-  display: block;
+.bgm-toggle-btn.is-muted .bgm-cd-icon {
+  animation-play-state: paused;
+  opacity: 0.48;
+  filter: grayscale(0.6);
+}
+
+.bgm-toggle-btn.is-muted:hover .bgm-cd-icon,
+.bgm-toggle-btn.is-muted:focus-visible .bgm-cd-icon {
+  opacity: 0.8;
+  filter: grayscale(0.3);
+}
+
+@keyframes bgm-cd-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .bgm-yt-host {
