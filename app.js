@@ -7070,24 +7070,6 @@ const ARCHETYPE_COLORS = {
   "Focused Flashback": "#A5B9E7",
 };
 
-/** Filter chip colours: each team's plaque hue, lifted and spread so no two chips read alike. */
-const ROTATION_FILTER_COLORS = {
-  ...ARCHETYPE_COLORS,
-  Burn: "#EE6A3C",
-  "HP Sacrifice": "#E0566F",
-  Poison: "#74C365",
-  Ritual: "#3FC2A0",
-  "Rank Up": "#DCC44A",
-  "Extra Action": "#EE9A85",
-  Bloodtithe: "#BC78DA",
-  Dynamo: "#E5A53B",
-  Inspiration: "#4FBBDB",
-  "Lingering Glow": "#F3DD96",
-  Shift: "#6F9FE6",
-  Conduit: "#C99F72",
-  Pursuit: "#F58B3D",
-};
-
 /** Matte banner plaque colours per combat archetype (inspired by R1999 UI plaques). */
 const ROTATION_PLAQUE_COLORS = {
   Dynamo: "#5D421C",
@@ -7313,6 +7295,7 @@ function getItemByName(name) {
     id: extra.id,
     name: extra.name,
     icon: extra.icon,
+    rarity: extra.rarity,
     // Same rarity frame the Items tab draws (`rare + 1`, so 2..6).
     border: extra.rarity ? `images/items/border/${extra.rarity}.webp` : "",
   };
@@ -12018,7 +12001,7 @@ function renderRotationFilterGroups(host, activeSet, onChange) {
   const chipHtml = (tag) =>
     `<button type="button" class="rotation-filter${activeSet.has(tag) ? " is-active" : ""}" data-tag="${escapeHtml(
       tag
-    )}" style="--filter-color:${ROTATION_FILTER_COLORS[tag] || "#B5B5B3"}" aria-pressed="${activeSet.has(tag)}">${escapeHtml(tag)}</button>`;
+    )}" aria-pressed="${activeSet.has(tag)}">${escapeHtml(tag)}</button>`;
 
   host.innerHTML =
     `<div class="rotations-filter-group is-lead">${lead.map(chipHtml).join("")}</div>` +
@@ -24468,7 +24451,7 @@ function renderHomeBoard() {
                     </button>
                   </div>
                   <div class="home-rewards-cell">${rewardsHtml}</div>
-                  <div class="home-duration-cell${badge.kind === "soon" ? " is-soon" : ""}">${escapeHtml(badge.label)}</div>
+                  <div class="home-duration-cell${badge.kind === "soon" ? " is-soon" : ""}" title="${escapeHtml(badge.label)}">${escapeHtml(badge.kind === "unknown" ? t("codes.expiresUncertain") : badge.label)}</div>
                 </div>`;
             })
             .join("")}

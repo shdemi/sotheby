@@ -729,6 +729,49 @@
     if (newRail) newRail.scrollTop = prevRailScroll;
   }
 
+  function poolCardBox(card) {
+    if (!card) return null;
+    return { top: card.offsetTop, left: card.offsetLeft, width: card.offsetWidth, height: card.offsetHeight };
+  }
+
+  // Switching pools: a frame glides from the old card to the new one, and the
+  // detail pane slides in from the side the reader moved towards.
+  function animatePoolSwitch(from, to) {
+    const detail = document.querySelector("#tracker-content .tracker-detail");
+    if (detail) detail.scrollTop = 0;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ease = "cubic-bezier(0.22, 1, 0.36, 1)";
+
+    if (detail) {
+      const shift = from && to && to.top < from.top ? -22 : 22;
+      [...detail.children].forEach((el, i) => {
+        el.animate(
+          [{ opacity: 0, transform: `translateY(${shift}px)` }, { opacity: 1, transform: "none" }],
+          { duration: 320, delay: Math.min(i, 5) * 45, easing: ease, fill: "backwards" }
+        );
+      });
+      detail.querySelectorAll(".tracker-dist-bar").forEach((bar) => {
+        bar.animate([{ transform: "scaleY(0)" }, { transform: "none" }], { duration: 480, delay: 160, easing: ease, fill: "backwards" });
+      });
+    }
+
+    const card = document.querySelector("#tracker-content .tracker-pool-card.is-active");
+    const end = poolCardBox(card);
+    if (!card || !from || !end || !end.width || from.top === end.top) return;
+    const frame = document.createElement("span");
+    frame.className = "tracker-pool-frame";
+    card.parentElement.appendChild(frame);
+    card.classList.add("is-arriving");
+    const px = (b) => ({ top: `${b.top}px`, left: `${b.left}px`, width: `${b.width}px`, height: `${b.height}px` });
+    const done = () => {
+      frame.remove();
+      card.classList.remove("is-arriving");
+    };
+    const glide = frame.animate([px(from), px(end)], { duration: 300, easing: ease, fill: "both" });
+    glide.onfinish = done;
+    glide.oncancel = done;
+  }
+
   function renderEmptyState() {
     return `
       <div class="tracker-empty-wrap">
@@ -1365,11 +1408,16 @@
   function bindSplitEvents(data, anomalies) {
     document.querySelectorAll("[data-select-pool]").forEach((btn) => {
       btn.addEventListener("click", () => {
+        const rail = btn.closest(".tracker-rail");
+        const from = poolCardBox(rail?.querySelector(".tracker-pool-card.is-active"));
+        const to = poolCardBox(btn);
+        const changed = selectedPool !== btn.dataset.selectPool || !!selectedBanner;
         selectedPool = btn.dataset.selectPool;
         selectedBanner = null;
         historyPage = 1;
         trackerMobileView = "detail";
         renderTracker();
+        if (changed) animatePoolSwitch(from, to);
       });
     });
 
