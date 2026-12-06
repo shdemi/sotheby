@@ -2446,8 +2446,12 @@ The board restyle tried on 2026-12-05 was dropped; it is kept on the branch
    `styles.css`.
 3. **Every modal has its title** in the header (`h2.archetype-modal-title`, 26px Georgia),
    Appearance and Manage included: the close button sits in that header, not in the tab row.
-4. **Shop efficiency** (InfoBook, Farm & Shop) is the warm rail + detail layout (`.fsx-*`); an item
-   is the Planner Event card (76px art) plus its rarity stars and a rarity-coloured rule.
+4. **Shop efficiency** (InfoBook, Farm & Shop) has **no palette of its own** (owner's call,
+   2026-12-06). Rail = Characters rail (`.builds-row`, 1px `#ED7D31` when active); head = Characters
+   hero; groups and cards = Stage Efficiency (`.tierlist-section`, `.farmshop-mat-card`). Colours:
+   pane `#0F0F0F`, card / section head `#161616`, hairlines `rgba(255,255,255,.08)`, stars
+   `rarityColor()`, a section title takes the item rarity's Stage Efficiency colour (6 `#d07b3c`,
+   5 `#d4a64a`, 4 `#9a6bc7`, 3 `#5386b9`, 2 `#58a572`; mixed `#ECE5D9`). `.fsx-*` is placement only.
 5. **Teams and Statistics open from the Suitcase toolbar**, not the navbar; `BOARD_CONFIG.parent`
    keeps the Suitcase link lit on both, and each has a Back button. Below 1320px the navbar folds
    into the menu.

@@ -11191,13 +11191,13 @@ function renderFarmShopStagesBody(q) {
   `;
 }
 
+// The section colours Stage Efficiency uses, by item rarity.
 const FARMSHOP_RARITY_COLORS = {
-  6: "#ED7D31",
-  5: "#E5B85A",
-  4: "#A98AD8",
-  3: "#6BA8D9",
-  2: "#7FC98D",
-  1: "#9A9A9A",
+  6: "#d07b3c",
+  5: "#d4a64a",
+  4: "#9a6bc7",
+  3: "#5386b9",
+  2: "#58a572",
 };
 let farmShopSelectedShopId = "";
 
@@ -11221,23 +11221,29 @@ function farmShopShopMatches(shop, q) {
   });
 }
 
-function renderFarmShopShopTile(entry) {
+function farmShopEntryRarity(entry) {
+  const item = entry.itemId ? farmShopItemById(entry.itemId) : null;
+  return Number(entry.rarity || item?.rarity || 0);
+}
+
+/** One item: Stage Efficiency's material card, with stars and the score pill. */
+function renderFarmShopShopTile(entry, isBest) {
   const item = entry.itemId ? farmShopItemById(entry.itemId) : null;
   const label = entry.name ? pickFarmShopText(entry.name) : (item ? plannerItemName(item) : "");
   const iconSrc = entry.icon || item?.icon || "";
   const borderSrc = !entry.icon && item?.border ? item.border : "";
-  const rarity = Number(entry.rarity || item?.rarity || 0);
-  const color = FARMSHOP_RARITY_COLORS[rarity] || "#8a8a88";
-  const titleText = label ? `${label} (${entry.score})` : String(entry.score || "");
+  const rarity = farmShopEntryRarity(entry);
   return `
-    <div class="fsx-tile" data-rarity="${rarity || ""}" style="--fsx-rarity:${color}" title="${escapeHtml(titleText)}">
-      <span class="fsx-tile-art">
-        ${borderSrc ? `<img class="fsx-tile-border" src="${escapeHtml(borderSrc)}" alt="" loading="lazy" />` : ""}
-        <img class="fsx-tile-img${entry.icon ? " is-full-bleed" : ""}" src="${escapeHtml(iconSrc)}" alt="" loading="lazy" />
+    <div class="farmshop-mat-card fsx-card" title="${escapeHtml(label)}">
+      <span class="farmshop-item-icon">
+        ${borderSrc ? `<img class="farmshop-item-border" src="${escapeHtml(borderSrc)}" alt="" loading="lazy" />` : ""}
+        <img class="farmshop-item-img${entry.icon ? " is-shop-custom" : ""}" src="${escapeHtml(iconSrc)}" alt="" loading="lazy" />
       </span>
-      <span class="fsx-tile-stars"${rarity ? ` role="img" aria-label="${rarity}✦"` : ""}>${"✦".repeat(rarity)}</span>
-      <span class="fsx-tile-name">${escapeHtml(label)}</span>
-      <span class="fsx-tile-score">${escapeHtml(String(entry.score || ""))}</span>
+      <div class="farmshop-mat-info">
+        <div class="farmshop-mat-name">${escapeHtml(label)}</div>
+        ${rarity ? `<span class="builds-row-stars" style="color:${rarityColor(rarity)}">${"✦".repeat(rarity)}</span>` : ""}
+      </div>
+      <span class="farmshop-stage-pill fsx-score${isBest ? " is-optimal" : ""}">${escapeHtml(String(entry.score || ""))}</span>
     </div>`;
 }
 
@@ -11266,28 +11272,32 @@ function renderFarmShopShopsBody(q) {
 
   const listHtml = filtered.map((shop) => {
     const count = (shop.groups || []).reduce((n, g) => n + (g.items || []).length, 0);
-    // Same row as the Character / Psychube rails: icon box, name, a small
-    // line under it, and the item count at the end.
+    const sub = shop.badge ? pickFarmShopText(shop.badge) : `${count} ${t("farmShop.items") || "items"}`;
     return `
       <button type="button" class="builds-row fsx-shop-btn${shop.id === selected.id ? " is-active" : ""}" data-shop-id="${escapeHtml(shop.id)}">
-        <span class="builds-row-portrait fsx-shop-btn-cur">${renderFarmShopCurrencyChips(shop)}</span>
+        <span class="builds-row-portrait">${renderFarmShopCurrencyChips(shop)}</span>
         <span class="builds-row-text">
           <span class="builds-row-name">${escapeHtml(pickFarmShopText(shop.name))}</span>
-          <span class="fsx-shop-btn-sub">${shop.badge ? `<span class="fsx-shop-btn-badge">${escapeHtml(pickFarmShopText(shop.badge))}</span>` : `${count} ${escapeHtml(t("farmShop.items") || "items")}`}</span>
+          <span class="fsx-shop-btn-sub${shop.badge ? " is-badge" : ""}">${escapeHtml(sub)}</span>
         </span>
-        <span class="fsx-shop-btn-count">${count}</span>
       </button>`;
   }).join("");
 
   const groupsHtml = (selected.groups || []).map((grp) => {
-    const priority = grp.priority || "good";
+    const items = grp.items || [];
+    const isBest = grp.priority === "best";
+    // A group of one rarity takes its colour; a mixed one stays neutral.
+    const rarities = new Set(items.map(farmShopEntryRarity));
+    const color = (rarities.size === 1 && FARMSHOP_RARITY_COLORS[[...rarities][0]]) || "#ECE5D9";
     return `
-      <section class="fsx-group is-${escapeHtml(priority)}">
-        <header class="archetype-section-header fsx-group-head">
-          <span class="archetype-section-title fsx-group-title">${escapeHtml(pickFarmShopText(grp.label))}</span>
-          <span class="fsx-group-count">${(grp.items || []).length}</span>
-        </header>
-        <div class="fsx-tile-grid">${(grp.items || []).map(renderFarmShopShopTile).join("")}</div>
+      <section class="tierlist-section farmshop-section" style="--tier-color:${color}">
+        <div class="tierlist-section-head">
+          <span class="tierlist-section-bar"></span>
+          <h3 class="tierlist-section-title">${escapeHtml(pickFarmShopText(grp.label))}</h3>
+          ${isBest ? `<span class="farmshop-action-badge is-both fsx-best">${escapeHtml(t("farmShop.optimal") || "Best")}</span>` : ""}
+          <span class="tierlist-section-count">${items.length}</span>
+        </div>
+        <div class="farmshop-mat-grid fsx-grid">${items.map((entry) => renderFarmShopShopTile(entry, isBest)).join("")}</div>
       </section>`;
   }).join("");
 
@@ -11295,10 +11305,15 @@ function renderFarmShopShopsBody(q) {
     <div class="fsx-layout">
       <nav class="fsx-list" aria-label="Shops">${listHtml}</nav>
       <div class="fsx-detail">
-        <header class="fsx-detail-head">
-          <span class="fsx-detail-cur">${renderFarmShopCurrencyChips(selected)}</span>
-          <h3 class="fsx-detail-title">${escapeHtml(pickFarmShopText(selected.name))}</h3>
-          ${selected.badge ? `<span class="fsx-detail-badge">${escapeHtml(pickFarmShopText(selected.badge))}</span>` : ""}
+        <header class="builds-hero">
+          <span class="builds-hero-portrait fsx-hero-portrait">${renderFarmShopCurrencyChips(selected)}</span>
+          <div class="builds-hero-text">
+            <div class="builds-hero-head">
+              <h3 class="builds-hero-name">${escapeHtml(pickFarmShopText(selected.name))}</h3>
+              ${selected.badge ? `<span class="farmshop-action-badge is-farm">${escapeHtml(pickFarmShopText(selected.badge))}</span>` : ""}
+            </div>
+            <p class="fsx-note">${escapeHtml(t("farmShop.shopNote"))}</p>
+          </div>
         </header>
         ${groupsHtml}
       </div>

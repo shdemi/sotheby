@@ -24044,78 +24044,43 @@ select.is-enhanced-native,
 }
 
 /* ---- Shop efficiency ------------------------------------------------------
-   The same two panes as the Character and Psychube tabs: a rail of
-   `.builds-row`s on the left (currency icon, name, a small line, the count) and
-   a detail pane whose groups are the site's orange-railed section bars over a
-   grid of item cards with a rarity rule under each one. */
+   No look of its own: the rail is the Characters rail (`.builds-row`), the head
+   is the Characters hero, and the groups and item cards are Stage Efficiency's
+   sections and material cards. Only the two-pane placement lives here. */
 #builds-board .fsx-layout {
   display: grid;
-  grid-template-columns: 260px minmax(0, 1fr);
-  gap: 0;
-  min-height: 0;
-  border: 1px solid rgba(236, 229, 217, 0.14);
-  background: #1E1A18;
+  grid-template-columns: 246px minmax(0, 1fr);
+  margin-top: -12px;
 }
 
 #builds-board .fsx-list {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 8px;
-  border-right: 1px solid rgba(236, 229, 217, 0.14);
-  background: rgba(0, 0, 0, 0.18);
-  align-self: stretch;
-}
-
-#builds-board .farmshop-subtab-btn.is-active[data-subtab="shops"] {
-  border-color: #ED7D31;
-  color: #ED7D31;
-}
-
-#builds-board .fsx-shop-btn {
-  padding: 6px 8px;
+  position: sticky;
+  top: -14px;
+  align-self: start;
+  padding: 10px 10px 10px 0;
 }
 
 #builds-board .fsx-shop-btn .builds-row-name {
-  font-size: 0.78rem;
-  font-weight: 600;
   white-space: normal;
 }
 
-#builds-board .fsx-shop-btn-cur {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0;
-  background: rgba(236, 229, 217, 0.12);
-}
-
-#builds-board .fsx-cur-icon {
-  width: 24px;
-  height: 24px;
+#builds-board .fsx-shop-btn .builds-row-portrait img {
   object-fit: contain;
+  padding: 3px;
+  box-sizing: border-box;
 }
 
-#builds-board .fsx-shop-btn-cur .fsx-cur-icon + .fsx-cur-icon {
+#builds-board .fsx-shop-btn .builds-row-portrait img + img {
   display: none;
 }
 
 #builds-board .fsx-shop-btn-sub {
-  font-size: 0.62rem;
-  color: #B5B5B3;
+  font-size: 0.6rem;
+  color: #8f8a83;
 }
 
-#builds-board .fsx-shop-btn-badge {
+#builds-board .fsx-shop-btn-sub.is-badge {
   color: #ED7D31;
-}
-
-#builds-board .fsx-shop-btn-count {
-  flex: none;
-  min-width: 22px;
-  font-size: 0.66rem;
-  font-weight: 700;
-  color: #B5B5B3;
-  text-align: right;
 }
 
 #builds-board .fsx-detail {
@@ -24123,169 +24088,103 @@ select.is-enhanced-native,
   flex-direction: column;
   gap: 14px;
   min-width: 0;
-  padding: 16px 18px 20px;
+  padding: 20px 0 8px 20px;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-#builds-board .fsx-detail-head {
-  display: flex;
+#builds-board .fsx-hero-portrait img {
+  object-fit: contain;
+  padding: 8px;
+  box-sizing: border-box;
+}
+
+#builds-board .fsx-hero-portrait img + img {
+  display: none;
+}
+
+#builds-board .fsx-note {
+  margin: 0;
+  font-size: 0.76rem;
+  color: #B5B5B3;
+}
+
+#builds-board .fsx-grid {
+  grid-template-columns: repeat(auto-fill, minmax(206px, 1fr));
+}
+
+#builds-board .fsx-card {
+  flex-direction: row;
   align-items: center;
-  gap: 14px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid rgba(236, 229, 217, 0.16);
+  gap: 10px;
+  padding: 8px 10px;
 }
 
-#builds-board .fsx-detail-cur {
-  display: flex;
-  align-items: center;
-  gap: 4px;
+#builds-board .fsx-card .farmshop-item-icon {
+  width: 60px;
+  height: 60px;
+  margin: -4px -2px -4px -4px;
 }
 
-#builds-board .fsx-detail-head .fsx-cur-icon {
+#builds-board .fsx-card .farmshop-item-img {
+  width: 60px;
+  height: 60px;
+}
+
+#builds-board .fsx-card .farmshop-item-img.is-shop-custom {
   width: 44px;
   height: 44px;
 }
 
-#builds-board .fsx-detail-title {
-  margin: 0;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 26px;
-  font-weight: normal;
-  color: #ECE5D9;
+#builds-board .fsx-card .farmshop-mat-info {
+  flex: 1;
+  gap: 5px;
 }
 
-#builds-board .fsx-detail-badge {
-  margin-left: auto;
-  padding: 3px 10px;
-  border: 1px solid #D05126;
-  border-radius: 999px;
-  font-size: 0.68rem;
+#builds-board .fsx-card .farmshop-mat-name {
+  font-size: 0.8rem;
+}
+
+#builds-board .fsx-card .builds-row-stars {
+  font-size: 0.56rem;
+}
+
+#builds-board .fsx-score {
+  flex: none;
+  font-size: 0.86rem;
   font-weight: 700;
-  color: #ED7D31;
-}
-
-#builds-board .fsx-group {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-#builds-board .fsx-group-head {
-  margin-bottom: 0;
-}
-
-#builds-board .fsx-group.is-best .fsx-group-head {
-  border-left-color: #F6C34A;
-}
-
-#builds-board .fsx-group.is-situational .fsx-group-head {
-  border-left-color: #6A4972;
-}
-
-#builds-board .fsx-group.is-skip .fsx-group-head {
-  border-left-color: #6f6f6d;
-}
-
-#builds-board .fsx-group-count {
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: #B5B5B3;
-}
-
-#builds-board .fsx-tile-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
-  gap: 8px;
-}
-
-/* The Planner's event card, with the item's rarity on its rule and stars. */
-#builds-board .fsx-tile {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  padding: 8px 6px 7px;
-  background: rgba(0, 0, 0, 0.22);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-bottom: 3px solid var(--fsx-rarity);
-  border-radius: 4px;
-  transition: background 0.15s ease, border-color 0.15s ease;
-}
-
-#builds-board .fsx-tile:hover {
-  background: rgba(0, 0, 0, 0.38);
-  border-color: var(--fsx-rarity);
-}
-
-#builds-board .fsx-group.is-skip .fsx-tile {
-  opacity: 0.72;
-}
-
-#builds-board .fsx-tile-art {
-  position: relative;
-  width: 76px;
-  height: 76px;
-}
-
-#builds-board .fsx-tile-border,
-#builds-board .fsx-tile-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-#builds-board .fsx-tile-stars {
-  min-height: 12px;
-  font-size: 0.62rem;
-  line-height: 12px;
-  letter-spacing: 0.04em;
-  color: var(--fsx-rarity);
-}
-
-#builds-board .fsx-tile-name {
-  width: 100%;
-  min-height: 2.5em;
-  font-size: 0.72rem;
-  font-weight: 600;
-  line-height: 1.25;
-  text-align: center;
-  color: #ECE5D9;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-#builds-board .fsx-tile-score {
-  font-family: var(--primary-font);
-  font-size: 1.05rem;
-  font-weight: 700;
-  line-height: 1.2;
   font-variant-numeric: tabular-nums;
-  color: #ECE5D9;
 }
 
-#builds-board .fsx-group.is-best .fsx-tile-score {
-  color: #F6C34A;
+#builds-board .fsx-best {
+  align-self: center;
 }
 
 @media (max-width: 760px) {
   #builds-board .fsx-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   #builds-board .fsx-list {
-    flex-direction: row;
+    position: static;
+    display: flex;
+    gap: 4px;
+    padding: 8px 0;
     overflow-x: auto;
-    border-right: none;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
 
   #builds-board .fsx-shop-btn {
     width: auto;
     flex: none;
+  }
+
+  #builds-board .fsx-shop-btn .builds-row-name {
+    white-space: nowrap;
+  }
+
+  #builds-board .fsx-detail {
+    padding: 14px 0 8px;
+    border-left: none;
   }
 }
 
@@ -24477,10 +24376,4 @@ select.is-enhanced-native,
   .mane-patch-bar .tierlist-rules-btn {
     padding: 0 8px;
   }
-}
-
-/* Full-bleed shop art, sized down to match item art that has a margin of its own. */
-#builds-board .fsx-tile-img.is-full-bleed {
-  padding: 10px;
-  box-sizing: border-box;
 }
