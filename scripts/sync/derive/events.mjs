@@ -45,10 +45,6 @@ export function eventsData() {
   }
 
   const normalize = (row, server, idx) => {
-    // A window whose end precedes its start is corrupt source data. Treating it as
-    // open-ended would draw a bar that runs to the end of the board, so drop the row
-    // entirely instead of inventing a date.
-    if (row.start && row.end && row.end < row.start) return null;
     const end = row.end && row.start && row.end >= row.start ? row.end : null;
     const act = byZh.get(String(row.nameZh || "").trim()) || byEn.get(normName(row.name));
     const zhKey = String(row.nameZh || row.name || "").trim();
@@ -73,8 +69,8 @@ export function eventsData() {
     };
   };
 
-  const globalRows = (snap.global || []).map((r, i) => normalize(r, "global", i)).filter(Boolean);
-  const cnRows = (snap.cn || []).map((r, i) => normalize(r, "cn", i)).filter(Boolean);
+  const globalRows = (snap.global || []).map((r, i) => normalize(r, "global", i));
+  const cnRows = (snap.cn || []).map((r, i) => normalize(r, "cn", i));
 
   const globalVerStart = new Map();
   const cnVerStart = new Map();

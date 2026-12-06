@@ -739,7 +739,7 @@
           <div class="tracker-dropzone-actions">
             <button type="button" class="btn btn-secondary btn-sm tracker-btn-accent" id="tracker-empty-upload">${escapeHtml(tr("tracker.uploadScreens", "Upload Screenshots"))}</button>
             <button type="button" class="btn btn-secondary btn-sm" id="tracker-empty-korn">${escapeHtml(tr("tracker.importKornblume", "Import from Kornblume"))}</button>
-            <button type="button" class="btn btn-secondary btn-sm" id="tracker-empty-add">${escapeHtml(tr("tracker.addPull", "Add Pull").replace(/^\+\s*/, ""))}</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="tracker-empty-add">${escapeHtml(tr("tracker.addPull", "+ Add Pull"))}</button>
           </div>
         </div>
       </div>
@@ -1182,7 +1182,7 @@
           <div class="tracker-section-head">
             <h4 class="tracker-section-title">${escapeHtml(tr("tracker.historyEditor", "Summon Log"))} <span id="tracker-history-count">(${historyData.filteredCount})</span></h4>
             <div class="tracker-filter-bar">
-              <button type="button" class="btn btn-secondary btn-sm" id="tracker-add-pull-btn">${escapeHtml(tr("tracker.addPull", "Add Pull").replace(/^\+\s*/, ""))}</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="tracker-add-pull-btn">${escapeHtml(tr("tracker.addPull", "+ Add Pull"))}</button>
               <input type="text" id="tracker-history-search" class="search-input" style="max-width:210px;height:28px;" placeholder="${escapeHtml(tr("tracker.search", "Search arcanist or banner..."))}" value="${escapeHtml(historySearch)}" />
               <div class="filter-btn-group">
                 ${[6, 5, 4, 3, 2]
@@ -1403,18 +1403,11 @@
       renderTracker();
     });
 
-    const dushuoSel = document.getElementById("tracker-dushuo-select");
-    if (dushuoSel) {
-      dushuoSel.addEventListener("change", (e) => {
-        dushuoRateUp = e.target.value;
-        localStorage.setItem(DUSHUO_RATEUP_KEY, dushuoRateUp);
-        renderTracker();
-      });
-      if (typeof window.enhanceDiscordSelect === "function") {
-        window.enhanceDiscordSelect(dushuoSel);
-        if (dushuoSel._discordSync) dushuoSel._discordSync();
-      }
-    }
+    document.getElementById("tracker-dushuo-select")?.addEventListener("change", (e) => {
+      dushuoRateUp = e.target.value;
+      localStorage.setItem(DUSHUO_RATEUP_KEY, dushuoRateUp);
+      renderTracker();
+    });
 
     // Chess-piece-style hover tooltip for Pity Distribution bars
     let distTip = document.getElementById("tracker-dist-tooltip");

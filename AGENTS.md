@@ -2431,42 +2431,22 @@ Lucidscape help line is asserted at the same time: Drop income carries **no** `.
 
 ---
 
-## 16. UI Design Rules (original design)
+## 16. UI Design Rules
 
-The reference design is commit `d72f500`. When styling anything, compare with
-`git show d72f500:styles.css` and follow it. Do not introduce Discord-style rules or a
-new theme unless the owner asks.
+Owner's call, 2026-12-06: **the site is the last pushed design (`1d89914`) with three exceptions.**
+The board restyle tried on 2026-12-05 was dropped; it is kept on the branch
+`backup/restore-old-style-2026-12-06`. Do not bring pieces of it back unless asked.
 
-1. Toolbar buttons are outlined, square-cornered, with spaced capitals. **The navbar is the
-   exception** (owner's call, 2026-12-05): it spans the full window width (brand flush left,
-   utilities flush right), and its buttons have no border at all; labels and icons use the logo cream `#E9DCCD`; hover is a solid `#242321`
-   block and the open board (or an open dropdown) a `#1C1A19` block with the Home cards' faint edge and soft orange glow, cream label and icon; all of them have a 6px corner. The phone drawer and
-   the Menu button follow the same rule.
-2. Pop-ups use `images/background.png`, a 1px `#B55829` border, `0 20px 0 0` corners and
-   a soft orange glow. Boards that used to be pop-ups keep the same frame.
-3. Newer features with no old version borrow these rules.
-4. `border-left` accent stripes keep `border-radius: 0`; roster portrait tiles stay square.
-5. **`styles.css` is the d72f500 file plus an appended tail.** The top ~20,960 lines are
-   `d72f500:styles.css` verbatim (old `#planner-modal`-style scopes are widened to
-   `:is(#planner-modal, #planner-wrapper)` so they reach the boards). Below it come only the
-   rules for elements the original page did not have (Timeline, Home, Tierlist, Farm & Shop,
-   …), then the **Boards** section. Restyle an original component by editing its original
-   rule, never by appending an override; no `!important` override layers.
-6. **A board is a Suitcase-style toolbar over a framed card** (owner's call, 2026-12-05).
-   Each board `<section>` carries `board-section`; its toolbar (`.mainboard-toolbar board-head`)
-   has **no title** and, since the owner's uttu.merui.net pick (2026-12-05), sits *inside* the
-   board's frame: one orange edge and one glow around toolbar + body (`clip-path` hides the seam),
-   a smoked `rgba(10,9,8,.35)` field, and the **plain Suitcase-toolbar controls**: grey outlined 32px pills, a segmented chip
-   group for tabs, the site's orange-edged search box (owner's call 2026-12-05, after dark blocks and
-   Huiji-style tabs were tried and dropped). The Team export keeps its orange icon button. The
-   Timeline board wears the Suitcase board's surface (#111, faint white edge, square), its bars carry
-   kind/version/live tags plus a date line, grouped in Summon Banners / Events / Permanent bands.
-   Since 2026-12-05 the bars use the compact goyfield.moe-style layout (tag | divider | name +
-   dates on one 40px line, `timelineBarLayout()`; `r1999_timeline_layout_v1 = "classic"` brings
-   the 58px stacked bar back), a running bar shows its time left (`11D 19H`), and the today
-   line and its date/time pill are the site orange.
-   The navbar buttons are outlined; the open board only changes border and label to orange.
-7. Section rails are `#D05126` everywhere, the Planner included (no per-tab colours).
-8. `editor/_test/ui.test.mjs` predates the boards (it expects the Suitcase as the landing
-   page) and stops at "Reset lives in the Manage tab row"; that failure is older than the
-   board restyle. Visual checks for board work are screenshots against d72f500.
+1. **Boards, navbar, Home and Timeline** (card track with Horizontal / Vertical) are exactly
+   `1d89914`. Style changes there need an explicit ask.
+2. **Modals and Planner sheets** use the original `d72f500` frame: `images/background.png`, a
+   1px `#B55829` border, `0 20px 0 0` corners, a soft orange glow, `#212121` header over the
+   orange line. The dark modal layer of `1d89914` was deleted, not overridden; what the modals
+   need on top of the original rules is the "Modals and Planner sheets" section at the end of
+   `styles.css`.
+3. **Every modal has its title** in the header (`h2.archetype-modal-title`, 26px Georgia),
+   Appearance and Manage included: the close button sits in that header, not in the tab row.
+4. **Shop efficiency** (InfoBook, Farm & Shop) is the warm rail + detail layout (`.fsx-*`) with
+   rarity-coloured item tiles.
+5. `editor/_test/ui.test.mjs` predates the boards (it expects the Suitcase as the landing page)
+   and fails; that failure is older than this revert.
