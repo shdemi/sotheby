@@ -21556,8 +21556,8 @@ body.modal-open {
 .builds-board-toolbar .builds-mode-btn.is-active,
 .tierlist-board-toolbar .builds-mode-btn.is-active {
   background: rgba(0, 0, 0, 0.03);
-  border-color: #ECE5D9;
-  color: #ECE5D9;
+  border-color: #B5B5B3;
+  color: #B5B5B3;
 }
 
 .builds-board-toolbar .builds-mode-btn[hidden] {
