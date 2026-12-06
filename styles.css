@@ -24470,3 +24470,108 @@ select.is-enhanced-native,
 .modal-card .preset-head {
   border-radius: 3px 3px 0 0;
 }
+
+/* The Filters dropdown inside a modal wears the modal's own pieces: its frame,
+   the section bars and the option boxes of Appearance. */
+.modal-card .rotation-filter-wrap.open .timeline-filter-btn {
+  border-color: #ED7D31;
+  color: #ED7D31;
+}
+
+.modal-card .rotation-filter-wrap .timeline-filter-menu {
+  width: min(500px, calc(100vw - 48px));
+  min-width: 0;
+  max-height: min(60vh, 520px);
+  overflow-y: auto;
+  padding: 12px;
+  box-sizing: border-box;
+  background: #1c1a19 url("images/background.png") center / cover;
+  border: 1px solid #B55829;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+}
+
+.modal-card .rotation-filter-wrap .timeline-filter-cols {
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.modal-card .rotation-filter-wrap .timeline-filter-col {
+  border: none;
+}
+
+.modal-card .rotation-filter-wrap .nav-dropdown-head {
+  margin: 0 0 6px;
+  padding: 7px 12px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 3px solid #D05126;
+  border-radius: 4px;
+  font-family: 'gg sans', 'Noto Sans', 'Segoe UI', Arial, Helvetica, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ECE5D9;
+}
+
+.modal-card .rotation-filter-wrap .nav-dropdown-body {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 0;
+}
+
+.modal-card .rotation-filter-wrap .cn-dropdown-item {
+  min-height: 36px;
+  margin: 0;
+  padding: 6px 10px;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+.modal-card .rotation-filter-wrap .cn-dropdown-item .archetype-item-text {
+  font-size: 0.78rem;
+  font-weight: 400;
+  line-height: 1.2;
+  white-space: normal;
+  color: #E7D9CB;
+}
+
+.modal-card .rotation-filter-wrap .cn-dropdown-item:hover {
+  background: rgba(0, 0, 0, 0.25);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.modal-card .rotation-filter-wrap .cn-dropdown-item:has(input:checked) {
+  background: rgba(0, 0, 0, 0.25);
+  border-color: #ED7D31;
+}
+
+.modal-card .rotation-filter-wrap .cn-dropdown-item:has(input:checked) .archetype-item-text {
+  color: #ED7D31;
+}
+
+.modal-card .rotation-filter-wrap .cn-dropdown-item input:checked ~ .archetype-diamond {
+  border-color: #ED7D31;
+}
+
+.modal-card .rotation-filter-wrap .cn-dropdown-item input:checked ~ .archetype-diamond::after {
+  background: #ED7D31;
+}
+
+.modal-card .rotation-filter-wrap .rotations-clear {
+  margin: 12px 0 0 auto;
+  padding: 6px 14px;
+  font-size: 0.68rem;
+  color: #ED7D31;
+  border-color: #ED7D31;
+}
+
+@media (max-width: 768px) {
+  .modal-card .rotation-filter-wrap .nav-dropdown-body {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
