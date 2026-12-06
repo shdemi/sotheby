@@ -2465,5 +2465,9 @@ The board restyle tried on 2026-12-05 was dropped; it is kept on the branch
    The selected colour is `#ED7D31` (navbar, Rotations filters, Pull Tracker pools). The InfoBook, Tierlist
    and Planner tabs select in `#B5B5B3`. Rotations
    filters are square-cornered and carry no team colour.
-9. `editor/_test/ui.test.mjs` predates the boards (it expects the Suitcase as the landing page)
+9. **Filters have one design** (`.filter-btn-group` in `styles.css`, no per-board colours): a group is
+   **one joined strip** in the toolbar's own outline (32px, `#B5B5B3` border, 4px corners at the two
+   ends, the font of Teams / Crew); the picked button has an `#ED7D31` border and text. No underline,
+   no separate buttons (owner rejected both). The Event stepper is one frame with bare `−` / `+`.
+10. `editor/_test/ui.test.mjs` predates the boards (it expects the Suitcase as the landing page)
    and fails; that failure is older than this revert.

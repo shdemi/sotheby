@@ -1229,7 +1229,7 @@
               <input type="text" id="tracker-history-search" class="search-input" style="max-width:210px;height:28px;" placeholder="${escapeHtml(tr("tracker.search", "Search arcanist or banner..."))}" value="${escapeHtml(historySearch)}" />
               <div class="filter-btn-group">
                 ${[6, 5, 4, 3, 2]
-                  .map((r) => `<button type="button" class="filter-btn ${historyRarities.has(r) ? "active" : ""}" data-history-rarity="${r}">${r}✦</button>`)
+                  .map((r) => `<button type="button" class="filter-btn ${historyRarities.has(r) ? "active" : ""}" data-history-rarity="${r}">✦${r}</button>`)
                   .join("")}
               </div>
             </div>
