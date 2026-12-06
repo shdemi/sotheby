@@ -11471,49 +11471,56 @@ body.guide-rail-resizing * {
 
 .rotations-clear:hover { color: #fff; border-color: #EBE3D7; }
 
+/* Bare words on a grid, no frames: the picked one turns orange with an orange
+   bar on its left. Columns follow the rail's (or the presets modal's) width. */
 .rotations-filters {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .rotations-filter-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(82px, 1fr));
 }
 
 .rotations-filter-group.is-lead {
-  padding-bottom: 8px;
+  grid-template-columns: repeat(2, max-content);
+  column-gap: 18px;
+  padding-bottom: 6px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .rotation-filter {
-  font: inherit;
-  font-family: 'gg sans', 'Noto Sans', 'Segoe UI', Arial, Helvetica, sans-serif;
-  font-size: 0.56rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 3px 9px;
+  min-width: 0;
+  padding: 4px 0 4px 7px;
+  border: none;
+  border-left: 2px solid transparent;
   border-radius: 0;
-  color: #B5B5B3;
-  background: rgba(0, 0, 0, 0.28);
-  border: 1px solid rgba(181, 181, 179, 0.35);
-  cursor: pointer;
+  background: none;
+  color: rgba(244, 239, 233, 0.84);
+  font-family: var(--primary-font);
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: left;
   white-space: nowrap;
+  cursor: pointer;
   transition: color 0.12s ease, border-color 0.12s ease;
 }
 
-/* Picked: border and text only, the background never changes. */
 .rotation-filter:hover {
   color: #FFFFFF;
-  border-color: #EBE3D7;
 }
 
-.rotation-filter.is-active,
-#rotation-presets-modal .rotation-filter.is-active {
-  border-color: #ED7D31;
+.rotation-filter.is-active {
   color: #ED7D31;
+  border-left-color: #ED7D31;
+}
+
+.rotation-filter:focus-visible {
+  outline: 1px solid #ED7D31;
+  outline-offset: -1px;
 }
 
 /* Rotation cards sit in the left rail, so they are a single column that fits
@@ -12789,9 +12796,9 @@ body.guide-rail-resizing * {
   }
   .rotations-browse-head { gap: 8px; }
   .rotations-filters { gap: 6px; }
-  .rotations-filter-group { gap: 4px; }
   .rotations-filter-group.is-lead { padding-bottom: 6px; }
-  .rotation-filter { padding: 3px 7px; font-size: 0.54rem; }
+  .rotations-filter-group.is-archetypes { grid-template-columns: repeat(3, 1fr); }
+  .rotation-filter { padding-block: 6px; }
 
   /* A 280px minimum card would overflow a 360px phone. */
   .rotations-list { grid-template-columns: minmax(0, 1fr); gap: 8px; }
@@ -24085,9 +24092,8 @@ select.is-enhanced-native,
   border-left-color: #D05126;
 }
 
-#rotation-presets-modal .rotation-filter {
-  background: rgba(236, 229, 217, 0.07);
-  border-radius: 0;
+#rotation-presets-modal .rotations-filter-group.is-archetypes {
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
 }
 
 /* A sheet over a Planner board covers the screen on a phone. */

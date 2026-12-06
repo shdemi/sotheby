@@ -12204,7 +12204,7 @@ function renderRotationPresets() {
               </div>`;
           })
           .join("")
-      : guideEmptyState("rotations.noData");
+      : guideEmptyState("rotations.empty");
 
   host.querySelectorAll(".rotation-preset-add").forEach((btn) => {
     btn.addEventListener("click", () => {
