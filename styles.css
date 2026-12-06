@@ -24357,10 +24357,13 @@ select.is-enhanced-native,
   cursor: default;
 }
 
-@media (max-width: 768px) {
-  .stats-wrapper .stats-board {
-    padding-top: 14px;
-  }
+/* The cards keep off the Back bar at every width, also when packed. */
+.stats-wrapper .stats-board {
+  padding-top: 16px;
+}
+
+.stats-wrapper .stats-toolbar {
+  border-radius: 10px;
 }
 
 /* ---------- Navbar: tighten, then fold into the menu, before it runs off-screen ---------- */
