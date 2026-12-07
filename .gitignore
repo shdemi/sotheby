@@ -33,6 +33,10 @@ editor/_test/*.png
 .tmp-og/
 pull_tracker_calculations.pdf
 
+# Local secrets (API keys)
+.env
+.env.*
+
 # Saved third-party pages kept for reference, and local Claude workspace files
 data/huiji_holder/
 images/media_fetch/

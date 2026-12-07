@@ -33,6 +33,7 @@ function parseArgs(argv) {
     out: null,
     prefix: null,
     sliceHeight: 2500,
+    overlap: 800,
     keepOriginal: false,
     sliceDir: null,
     includeQuote: false,
@@ -50,6 +51,8 @@ function parseArgs(argv) {
       opts.prefix = argv[++i];
     } else if (arg === "--slice") {
       opts.sliceHeight = Math.max(0, Number(argv[++i]) || 0);
+    } else if (arg === "--overlap") {
+      opts.overlap = Math.max(0, Number(argv[++i]) || 0);
     } else if (arg === "--no-slice") {
       opts.sliceHeight = 0;
     } else if (arg === "--keep-original") {
@@ -92,6 +95,7 @@ Options:
   --out, -o <dir>     Custom output directory (overrides --patch)
   --prefix <name>     Custom filename prefix (default: <platform>_<postId>)
   --slice <px>        Auto-slice tall images into chunks of <px> height (default: 2500; 0 = off)
+  --overlap <px>      Vertical overlap between consecutive slices (default: 800; prevents cutting banners in half)
   --no-slice          Disable automatic slicing of tall images
   --keep-original     Keep the original tall image alongside its slices
   --slice-dir <dir>   Slice existing tall images in <dir> without fetching URLs
@@ -238,13 +242,14 @@ function formatBytes(n) {
  * Vertical image slicer (Windows .NET System.Drawing, 1:1 pixel copy)
  * ------------------------------------------------------------------ */
 
-function sliceTallImage(filePath, sliceHeight, { keepOriginal = false } = {}) {
+function sliceTallImage(filePath, sliceHeight, { overlap = 800, keepOriginal = false } = {}) {
   const dir = path.dirname(filePath);
   const ext = path.extname(filePath).toLowerCase();
   const base = path.basename(filePath, ext);
   const outExt = ext === ".png" ? ".png" : ".jpg";
   const sliceDir = path.join(dir, base);
   fs.mkdirSync(sliceDir, { recursive: true });
+  const safeOverlap = Math.min(overlap, Math.floor(sliceHeight * 0.6));
 
   const psScript = `
 $ProgressPreference = 'SilentlyContinue'
@@ -252,6 +257,7 @@ $SrcPath = $env:SLICE_SRC
 $OutDir = $env:SLICE_DIR
 $OutExt = $env:SLICE_EXT
 $SliceH = [int]$env:SLICE_H
+$StepH = [Math]::Max(1, $SliceH - [int]$env:SLICE_OVERLAP)
 Add-Type -AssemblyName System.Drawing
 $img = [System.Drawing.Image]::FromFile($SrcPath)
 try {
@@ -297,7 +303,8 @@ try {
     }
     $size = (Get-Item $destPath).Length
     Write-Output "$partName|$w|$ch|$size"
-    $y += $SliceH
+    if ($y + $ch -ge $h) { break }
+    $y += $StepH
     $part++
   }
 } finally {
@@ -318,6 +325,7 @@ try {
         SLICE_DIR: sliceDir,
         SLICE_EXT: outExt,
         SLICE_H: String(sliceHeight),
+        SLICE_OVERLAP: String(safeOverlap),
       },
     }
   );
@@ -667,7 +675,10 @@ async function runSliceDir(opts) {
       continue;
     }
     console.log(`Slicing ${name} (${dims.w}x${dims.h}) into <= ${opts.sliceHeight}px chunks...`);
-    const parts = sliceTallImage(fullPath, opts.sliceHeight, { keepOriginal: opts.keepOriginal });
+    const parts = sliceTallImage(fullPath, opts.sliceHeight, {
+      overlap: opts.overlap,
+      keepOriginal: opts.keepOriginal,
+    });
     slicedCount++;
     totalParts += parts.length;
     for (const p of parts) {
@@ -740,7 +751,10 @@ async function main() {
       );
 
       if (opts.sliceHeight > 0 && dims && dims.h > opts.sliceHeight && (ext === "jpg" || ext === "png")) {
-        const parts = sliceTallImage(destPath, opts.sliceHeight, { keepOriginal: opts.keepOriginal });
+        const parts = sliceTallImage(destPath, opts.sliceHeight, {
+          overlap: opts.overlap,
+          keepOriginal: opts.keepOriginal,
+        });
         totalSaved += parts.length + (opts.keepOriginal ? 1 : 0);
         for (const p of parts) {
           console.log(`      -> ${p.fileName}  (${p.w}x${p.h}, ${formatBytes(p.size)})`);

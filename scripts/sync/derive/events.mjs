@@ -207,71 +207,137 @@ function mergePatchOverviews(allEvents) {
   for (const file of files) {
     const doc = readJson(path.join(OVERVIEWS_DIR, file));
     const version = String((doc && !Array.isArray(doc) && doc.version) || path.basename(file, ".json")).trim();
+    const docServer = String((doc && !Array.isArray(doc) && doc.server) || "global").toLowerCase();
+    const isCnOverview = docServer === "cn";
     const entries = extractOverviewEntries(doc);
     if (!entries.length) continue;
 
     const patchGlobalEvents = allEvents.filter((e) => e.server === "global" && e.version === version);
+    const patchCnEvents = allEvents.filter((e) => e.server === "cn" && e.version === version);
+    const targetEvents = isCnOverview ? patchCnEvents : patchGlobalEvents;
+
     const fallbackStart =
-      patchGlobalEvents.find((e) => e.category === "Version Event" && e.start)?.start ||
-      patchGlobalEvents.find((e) => e.start)?.start ||
+      targetEvents.find((e) => e.category === "Version Event" && e.start)?.start ||
+      targetEvents.find((e) => e.start)?.start ||
       "";
 
     let seq = 0;
     const usedIds = new Set();
+    const usedPredIds = new Set();
+
     for (const { raw, explicitCategory } of entries) {
       seq += 1;
       const keys = overviewMatchKeys(raw);
+      if (raw.nameZh) keys.add(normName(raw.nameZh));
       const rawCat = explicitCategory || classifyOverviewEvent(raw);
-      const match = patchGlobalEvents.find((e) => {
-        if (usedIds.has(e.id)) return false;
-        if (!keys.has(normName(e.name))) return false;
-        if (rawCat === "Sign-In" && e.category === "Version Event") return false;
-        return true;
-      });
       const payload = buildOverviewPayload(raw, rawCat);
       const { start, end } = parseOverviewDates(raw, fallbackStart);
 
       const artKey = normName(raw.title);
-      const overrideBanner =
-        OVERVIEW_ART_BY_TITLE[artKey] && fs.existsSync(path.join(ROOT, OVERVIEW_ART_BY_TITLE[artKey]))
-          ? OVERVIEW_ART_BY_TITLE[artKey]
-          : "";
+      const existingFile = (p) => (p && fs.existsSync(path.join(ROOT, p)) ? p : "");
+      const globalExplicit = existingFile(raw.banner);
+      const cnExplicit = existingFile(raw.bannerCn);
+      const fallbackArt = existingFile(OVERVIEW_ART_BY_TITLE[artKey]);
+      const overrideBanner = isCnOverview
+        ? cnExplicit || globalExplicit || fallbackArt
+        : globalExplicit || cnExplicit || fallbackArt;
+      const globalPredBanner = globalExplicit || cnExplicit || fallbackArt;
+
+      const displayName =
+        raw.subtitle && /^(sign-in event|roar jukebox)$/i.test(String(raw.title || "").trim())
+          ? `${raw.title}: ${raw.subtitle}`
+          : raw.title || raw.subtitle || `Patch ${version} Event ${seq}`;
+
+      const match = targetEvents.find((e) => {
+        if (usedIds.has(e.id)) return false;
+        if (!keys.has(normName(e.name)) && !(e.nameZh && keys.has(normName(e.nameZh)))) return false;
+        if (rawCat === "Sign-In" && e.category === "Version Event") return false;
+        return true;
+      });
+
+      let resolvedBanner = overrideBanner;
 
       if (match) {
         usedIds.add(match.id);
         const isGenericTitle = /^(log in to |sign-in event|free |selectable )/i.test(raw.title || "");
         if (raw.subtitle && isGenericTitle && !explicitCategory) match.name = raw.subtitle;
         else if (raw.title) match.name = raw.title;
+        if (raw.nameZh && !match.nameZh) match.nameZh = raw.nameZh;
         if (explicitCategory) match.category = explicitCategory;
         if (start) match.start = start;
         if (end !== undefined) match.end = end;
         if (overrideBanner) match.banner = overrideBanner;
+        resolvedBanner = match.banner || overrideBanner;
         match.predicted = false;
         delete match.lagDays;
         Object.assign(match, payload);
-        continue;
+      } else {
+        added.push({
+          id: `${docServer}:overview:${version}:${start || "perm"}:${slug(displayName)}:${seq}`,
+          server: docServer,
+          kind: "event",
+          category: rawCat,
+          name: displayName,
+          nameZh: raw.nameZh || "",
+          version,
+          start: start || fallbackStart,
+          end,
+          ...(resolvedBanner ? { banner: resolvedBanner } : {}),
+          predicted: false,
+          ...payload,
+        });
       }
 
-      const displayName =
-        raw.subtitle && /^(sign-in event|roar jukebox)$/i.test(String(raw.title || "").trim())
-          ? `${raw.title}: ${raw.subtitle}`
-          : raw.title || raw.subtitle || `Patch ${version} Event ${seq}`;
-      const banner = overrideBanner;
+      // Future CN patch overview -> also project predicted Global event (+LAG_DAYS)
+      if (isCnOverview) {
+        const cnStart = start || fallbackStart;
+        const cnEnd = end || null;
+        if (!cnStart) continue;
+        const predStart = addDays(cnStart, LAG_DAYS);
+        const predEnd = cnEnd ? addDays(cnEnd, LAG_DAYS) : null;
 
-      added.push({
-        id: `global:overview:${version}:${start || "perm"}:${slug(displayName)}:${seq}`,
-        server: "global",
-        kind: "event",
-        category: rawCat,
-        name: displayName,
-        nameZh: "",
-        version,
-        start: start || fallbackStart,
-        end,
-        ...(banner ? { banner } : {}),
-        predicted: false,
-        ...payload,
-      });
+        const gMatch = patchGlobalEvents.find((e) => {
+          if (usedPredIds.has(e.id)) return false;
+          if (!keys.has(normName(e.name)) && !(e.nameZh && keys.has(normName(e.nameZh)))) return false;
+          if (rawCat === "Sign-In" && e.category === "Version Event") return false;
+          return true;
+        });
+
+        if (gMatch) {
+          usedPredIds.add(gMatch.id);
+          if (gMatch.predicted) {
+            if (raw.title) gMatch.name = displayName;
+            if (raw.nameZh && !gMatch.nameZh) gMatch.nameZh = raw.nameZh;
+            if (explicitCategory) gMatch.category = explicitCategory;
+            gMatch.start = predStart;
+            gMatch.end = predEnd;
+            gMatch.lagDays = LAG_DAYS;
+            gMatch.cnStart = cnStart;
+            gMatch.cnEnd = cnEnd;
+            if (globalPredBanner || resolvedBanner) gMatch.banner = globalPredBanner || resolvedBanner;
+            Object.assign(gMatch, payload);
+          }
+        } else {
+          const predBanner = globalPredBanner || resolvedBanner;
+          added.push({
+            id: `global:pred:overview:${version}:${cnStart}:${slug(displayName)}:${seq}`,
+            server: "global",
+            kind: "event",
+            category: rawCat,
+            name: displayName,
+            nameZh: raw.nameZh || "",
+            version,
+            start: predStart,
+            end: predEnd,
+            ...(predBanner ? { banner: predBanner } : {}),
+            predicted: true,
+            lagDays: LAG_DAYS,
+            cnStart,
+            cnEnd,
+            ...payload,
+          });
+        }
+      }
     }
   }
   return [...allEvents, ...added];
