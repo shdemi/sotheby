@@ -865,13 +865,13 @@ try {
     });
     check("the navbar carries the data group", toolbar.hasGroup);
     check(
-      "the navbar carries Home → Suitcase → Timeline → Rotations → Planner → Pull Tracker → InfoBook → Tierlist",
-      toolbar.order.join(",") === "btn-home,btn-suitcase,btn-timeline,btn-rotations,btn-planner,btn-tracker,btn-builds,btn-tierlist",
+      "the navbar carries Home → Suitcase → Timeline → Rotations → Planner → Pull Tracker → InfoBook → Tierlist → DMG Calc",
+      toolbar.order.join(",") === "btn-home,btn-suitcase,btn-timeline,btn-rotations,btn-planner,btn-tracker,btn-builds,btn-tierlist,btn-dmgcalc",
       JSON.stringify(toolbar.order)
     );
     check(
       "the navbar links are labelled",
-      toolbar.labels.join(",") === "Home,Suitcase,Timeline,Rotations,Planner,Pull Tracker,InfoBook,Tierlist",
+      toolbar.labels.join(",") === "Home,Suitcase,Timeline,Rotations,Planner,Pull Tracker,InfoBook,Tierlist,DMG Calc",
       JSON.stringify(toolbar.labels)
     );
     check("the old Guide button and modal are gone", toolbar.guideGone);

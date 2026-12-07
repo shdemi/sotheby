@@ -132,8 +132,8 @@ function dmcEnsureData() {
       .then((r) => (r.ok ? r.json() : fallback))
       .catch(() => fallback);
   dmcLoading = Promise.all([
-    get("data/character_stats.json?v=20261207i", { characters: {}, patterns: {}, resonance: { pieces: {}, boards: {} } }),
-    get("data/dmg_calc_teams.json?v=20261207i", { teams: [], nameZh: {} }),
+    get("data/character_stats.json?v=20261207j", { characters: {}, patterns: {}, resonance: { pieces: {}, boards: {} } }),
+    get("data/dmg_calc_teams.json?v=20261207j", { teams: [], nameZh: {} }),
   ]).then(([stats, teams]) => {
     dmcStats = stats;
     dmcTeams = teams;
@@ -542,7 +542,7 @@ function dmcCubeArt(id) {
   return `images/resonance/${Number(id) > 600 ? "mk_" : ""}${icon}.webp`;
 }
 
-/** Art for a list or board item: the main piece shows its pattern icon (Placidity until R10). */
+/** Art for a list or board item: the main piece shows its pattern art (Placidity until R10). */
 function dmcItemArt(key, name, build) {
   if (key !== "main") return dmcCubeArt(dmcItemCube(key, name, build));
   const shape = dmcShapeOf(name);
@@ -1411,12 +1411,30 @@ function dmcDefaultPieces(shape, reso) {
   return out;
 }
 
+/**
+ * Insight or level changed: a typed (or sheet) Base ATK / Technic was set for the old level, so
+ * it moves with the game's growth instead of pinning the stat. Keeps the ratio to the game value.
+ */
+function dmcRescaleOverrides(name, b, prevIns, prevLv) {
+  // Always scale from where the value was typed, so stepping through levels does not drift.
+  const a = b.ovAnchor || { ins: prevIns, lv: prevLv, baseAtk: b.baseAtk, technic: b.technic };
+  b.ovAnchor = a;
+  const before = dmcBaseStats(name, a.ins, a.lv);
+  const after = dmcBaseStats(name, b.insight, b.level);
+  for (const f of ["baseAtk", "technic"]) {
+    if (b[f] == null || b[f] === "" || a[f] == null) continue;
+    const k = f === "baseAtk" ? "atk" : "technic";
+    b[f] = before[k] > 0 ? Math.round((dmcNum(a[f]) * after[k]) / before[k]) : null;
+  }
+}
+
 /** Fills a build from a CN sheet member (their exact numbers). */
 function dmcApplySheetPreset(b, m) {
   b.insight = 3;
   b.level = 60;
   b.baseAtk = m.baseAtk;
   b.technic = m.technic;
+  b.ovAnchor = null;
   b.reso = m.resonance || 15;
   b.pattern = m.pattern;
   const p = m.pieces || {};
@@ -1861,17 +1879,30 @@ function dmcBindLab(host, name) {
     if (el.tagName === "BUTTON") {
       el.addEventListener("click", () => {
         const raw = el.dataset.val;
+        const prev = [b.insight, b.level];
         if (field === "pattern") b.pattern = raw;
         else b[field] = dmcNum(raw);
         if (field === "reso") dmcTrimBoard(b, dmcShapeOf(name));
+        if (field === "insight") {
+          // Going up or down an Insight keeps the level inside the new band.
+          b.level = Math.min(dmcNum(b.level, 1), dmcBaseStats(name, b.insight, 999).maxLv);
+          dmcRescaleOverrides(name, b, ...prev);
+        }
         rerender();
       });
       return;
     }
     el.addEventListener("input", () => {
       if (field === "extra") b.extra[sub] = dmcNum(el.value);
-      else if (field === "baseAtk" || field === "technic") b[field] = el.value === "" ? null : dmcNum(el.value);
-      else if (field === "level") b.level = dmcNum(el.value, 1);
+      else if (field === "baseAtk" || field === "technic") {
+        b[field] = el.value === "" ? null : dmcNum(el.value);
+        b.ovAnchor = null; // a typed value is the new reference for later level changes
+      }
+      else if (field === "level") {
+        const prev = [b.insight, b.level];
+        b.level = dmcNum(el.value, 1);
+        if (el.value !== "") dmcRescaleOverrides(name, b, ...prev);
+      }
       dmcRefreshLab(host, name);
     });
     if (field === "level") el.addEventListener("change", rerender);
