@@ -17614,12 +17614,12 @@
       ],
       "fiveStar": [
         {
-          "id": 3064,
-          "name": "Diggers"
+          "id": 3061,
+          "name": "Horropedia"
         },
         {
-          "id": 3103,
-          "name": "Mr. Duncan"
+          "id": 3118,
+          "name": "Name Day"
         }
       ],
       "rule": {
@@ -17847,12 +17847,12 @@
       ],
       "fiveStar": [
         {
-          "id": 3011,
-          "name": "Sweetheart"
+          "id": 3106,
+          "name": "Brimley"
         },
         {
-          "id": 3017,
-          "name": "Charlie"
+          "id": 3024,
+          "name": "Balloon Party"
         }
       ],
       "rule": {
@@ -17889,8 +17889,12 @@
       ],
       "fiveStar": [
         {
-          "id": 3106,
-          "name": "Brimley"
+          "id": 3037,
+          "name": "Necrologist"
+        },
+        {
+          "id": 3038,
+          "name": "Satsuki"
         }
       ],
       "rule": {
@@ -17959,8 +17963,6 @@
         "guarantee": true
       },
       "ambiguous": false,
-      "predicted": true,
-      "lagDays": 84,
       "cnId": "cn:23161:2026-09-24",
       "cnStart": "2026-09-24",
       "cnEnd": "2026-11-05"
@@ -18010,8 +18012,6 @@
         }
       },
       "ambiguous": false,
-      "predicted": true,
-      "lagDays": 84,
       "cnId": "cn:40161:2026-09-24",
       "cnStart": "2026-09-24",
       "cnEnd": "2026-11-05"
@@ -18036,12 +18036,12 @@
       ],
       "fiveStar": [
         {
-          "id": 3060,
-          "name": "Blonney"
+          "id": 3061,
+          "name": "Horropedia"
         },
         {
-          "id": 3112,
-          "name": "Loggerhead"
+          "id": 3071,
+          "name": "Kanjira"
         }
       ],
       "rule": {
@@ -18057,8 +18057,6 @@
         "guarantee": true
       },
       "ambiguous": false,
-      "predicted": true,
-      "lagDays": 84,
       "cnId": "cn:32161:2026-09-25",
       "cnStart": "2026-09-25",
       "cnEnd": "2026-10-15"
@@ -18071,8 +18069,8 @@
       "version": "4.0",
       "type": "Event",
       "note": "",
-      "start": "2027-01-07",
-      "end": "2027-01-28",
+      "start": "2027-01-01",
+      "end": "2027-01-22",
       "poolId": 34171,
       "banner": "v3a4_huxinzhuishu",
       "targets": [
@@ -18111,8 +18109,6 @@
         "guarantee": true
       },
       "ambiguous": false,
-      "predicted": true,
-      "lagDays": 84,
       "cnId": "cn:34171:2026-10-15",
       "cnStart": "2026-10-15",
       "cnEnd": "2026-11-05"
@@ -18158,8 +18154,6 @@
         "guarantee": true
       },
       "ambiguous": false,
-      "predicted": true,
-      "lagDays": 84,
       "cnId": "cn:40171:2026-10-15",
       "cnStart": "2026-10-15",
       "cnEnd": "2026-11-05"

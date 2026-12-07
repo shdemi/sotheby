@@ -453,6 +453,39 @@ function sheetPatchDays() {
   }
 }
 
+/**
+ * The summon banners of every patch whose official Bluepoch preview has been synced
+ * (`npm run events:bluepoch`). Their dates and rate-ups are announced, not estimated.
+ */
+function announcedBanners() {
+  const dir = path.join(ROOT, "content", "patch_overviews");
+  if (!fs.existsSync(dir)) return [];
+  const out = [];
+  for (const file of fs.readdirSync(dir).filter((f) => f.endsWith(".json"))) {
+    const doc = readJson(path.join(dir, file));
+    if (!doc?.meta?.bluepoch_post || String(doc.server || "global").toLowerCase() !== "global") continue;
+    for (const r of doc.reruns || []) out.push({ rerun: true, start: r.start, six: r.rate_up_6, five: r.rate_up_5 });
+    for (const b of doc.banners || []) {
+      if (!b.start || !b.end) continue;
+      out.push({
+        name: b.title,
+        start: b.start.slice(0, 10),
+        end: b.end.slice(0, 10),
+        six: b.rate_up_6 || b.designated_group || [],
+        five: b.rate_up_5 || [],
+      });
+    }
+  }
+  return out;
+}
+
+/** The announced banner that is this run: the same name, the nearest start. */
+function announcedFor(announced, name, start) {
+  return announced
+    .filter((b) => !b.rerun && normName(b.name) === normName(name) && Math.abs(dayGap(b.start, start)) <= MATCH_TOLERANCE_DAYS)
+    .sort((a, b) => Math.abs(dayGap(a.start, start)) - Math.abs(dayGap(b.start, start)))[0];
+}
+
 export function bannerData({ config, arcanists, transfer } = {}) {
   const gachaConfig = config || readJson(path.join(MAPS, "gacha.json"));
   const raw = readJson(HISTORY_FILE);
@@ -599,11 +632,12 @@ export function bannerData({ config, arcanists, transfer } = {}) {
   const horizon = rows
     .filter((row) => row.server === "global" && row.start)
     .reduce((latest, row) => (row.start > latest ? row.start : latest), "");
+  const announced = announcedBanners();
   const predicted = [];
   for (const row of unmatchedCnRuns(rows, lag)) {
     if (!PREDICTED_TYPES.has(row.type)) continue;
     const start = addDays(row.start, lag);
-    if (start < horizon) continue;
+    if (start < horizon && !announcedFor(announced, row.name, start)) continue;
     predicted.push({
       id: `global:pred:${row.poolId}:${row.start}`,
       server: "global",
@@ -628,6 +662,34 @@ export function bannerData({ config, arcanists, transfer } = {}) {
     });
   }
   rows.push(...predicted);
+
+  // A run the official preview announces is not a prediction any more: it takes the
+  // page's dates and rate-ups. The id stays, because the reader's plan is keyed by it.
+  const heroes = (names) => {
+    const found = names.map((name) => hero.byName(name) || hero.byName(name.replace(/\s*\([^)]*\)$/, "")));
+    return found.length && found.every(Boolean) ? found.map(({ id, name }) => ({ id, name })) : null;
+  };
+  const ids = (list) => list.map((h) => h.id).sort().join();
+  const used = new Set();
+  for (const row of rows) {
+    if (row.server !== "global" || !row.start) continue;
+    const found =
+      announcedFor(announced, row.name, row.start) ||
+      announced.find((b) => b.rerun && b.start === row.start && row.targets.some((h) => normName(h.name) === normName(b.six[0])));
+    if (!found || used.has(found)) continue;
+    used.add(found);
+    row.start = found.start;
+    if (found.end) row.end = found.end;
+    const six = heroes(found.six);
+    const five = heroes(found.five);
+    if (six && ids(six) !== ids(row.targets)) row.targets = six;
+    if (five && ids(five) !== ids(row.fiveStar)) row.fiveStar = five;
+    delete row.predicted;
+    delete row.lagDays;
+  }
+  for (const b of announced) {
+    if (!used.has(b)) console.log(`banners: the preview's "${b.name || b.six[0]}" (${b.start}) matches no banner`);
+  }
   rows.sort((a, b) => {
     const sa = a.start || "9999";
     const sb = b.start || "9999";
@@ -644,9 +706,10 @@ export function bannerData({ config, arcanists, transfer } = {}) {
     console.log(`banners: ${unresolvedHeroes.length} rate-up names matched no hero`);
     for (const line of [...new Set(unresolvedHeroes)]) console.log(`   ${line}`);
   }
-  if (predicted.length) {
-    console.log(`banners: ${predicted.length} CN-only banners predicted for Global (+${lag} days)`);
-    for (const row of predicted) console.log(`   ${row.start}  ${row.type}  ${row.name}`);
+  const open = predicted.filter((row) => row.predicted);
+  if (open.length) {
+    console.log(`banners: ${open.length} CN-only banners predicted for Global (+${lag} days)`);
+    for (const row of open) console.log(`   ${row.start}  ${row.type}  ${row.name}`);
   }
 
   return {

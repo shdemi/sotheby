@@ -18,6 +18,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { writeWebp } from "../images/webp.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const EVENTS_IMG_DIR = path.join(ROOT, "images", "events");
@@ -536,15 +537,15 @@ async function main() {
     const ext = detectImageFormat(buf, res.headers.get("content-type") || "", imgUrl);
     const dims = readImageDimensions(buf, ext);
     fs.mkdirSync(EVENTS_IMG_DIR, { recursive: true });
-    const fileName = `v${version.replace(/\./g, "_")}_${serverTag}_${fileSlug}.${ext}`;
+    const fileName = `v${version.replace(/\./g, "_")}_${serverTag}_${fileSlug}.webp`;
     const destPath = path.join(EVENTS_IMG_DIR, fileName);
-    fs.writeFileSync(destPath, buf);
+    writeWebp(buf, destPath);
     relBanner = `images/events/${fileName}`;
     console.log(
       `\nSaved HD banner: ${relBanner} (${dims ? `${dims.w}x${dims.h}` : "?"}, ${(buf.length / 1024).toFixed(1)} KB)`
     );
   } else {
-    relBanner = `images/events/v${version.replace(/\./g, "_")}_${serverTag}_${fileSlug}.jpg`;
+    relBanner = `images/events/v${version.replace(/\./g, "_")}_${serverTag}_${fileSlug}.webp`;
     console.log(`\n[Dry run] Would save HD banner: ${relBanner}`);
   }
 

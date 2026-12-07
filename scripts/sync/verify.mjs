@@ -563,8 +563,9 @@ const gacha = read("gacha_rules.json");
 const banners = bannerFile.banners || [];
 // A CN-only banner of a scheduled kind is copied into the list with shifted dates
 // and `predicted: true` (§15); everything below that is about the *sheet* join
-// reads the sheet rows alone.
-const sheetRows = banners.filter((b) => !b.predicted);
+// reads the sheet rows alone. A prediction the official preview confirmed loses
+// `predicted` but keeps its `cnId`.
+const sheetRows = banners.filter((b) => !b.predicted && !b.cnId);
 const predictedRows = banners.filter((b) => b.predicted);
 
 ok("banner_history points at the spreadsheet", /^https:\/\/docs\.google\.com\/spreadsheets\//.test(history.source || ""), history.source);
@@ -609,7 +610,7 @@ ok(
 // Every unpaired CN run must still be one of those banners, or the pairing and the
 // projection would disagree about what Global is waiting for.
 const missed = [...unpaired].filter(
-  (id) => !predictedRows.some((b) => b.cnId === id),
+  (id) => !banners.some((b) => b.cnId === id),
 );
 ok(
   "every unpaired CN run is either predicted or already in the past",

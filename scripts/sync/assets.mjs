@@ -32,6 +32,7 @@
  * `--check` only reports (see `npm run sync:verify`). Everything under
  * `images/` is committed; this script is how it got there.
  */
+import { toWebp } from "../images/webp.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { CONTENT, OUT, ROOT, SRC } from "./config.mjs";
@@ -206,7 +207,7 @@ function eventShopAssets() {
   }));
 }
 
-/** Banner art referenced by `data/banners.json` -> `images/banners/<key>.png`. */
+/** Banner art referenced by `data/banners.json` -> `images/banners/pool/<key>.webp`. */
 function bannerAssets() {
   const data = (() => {
     try {
@@ -221,7 +222,7 @@ function bannerAssets() {
   }
   return [...keys].map((key) => ({
     id: key,
-    dest: path.join("images", "banners", `${key}.png`),
+    dest: path.join("images", "banners", "pool", `${key}.webp`),
     source: pick(DIRS.banner, [key, `${key}_0`, `${key}_1`]),
   }));
 }
@@ -263,7 +264,8 @@ for (const [name, assets] of groups) {
     }
     if (!check) {
       fs.mkdirSync(path.dirname(target), { recursive: true });
-      fs.copyFileSync(asset.source, target);
+      if (target.endsWith(".webp") && !asset.source.endsWith(".webp")) toWebp([[asset.source, target]]);
+      else fs.copyFileSync(asset.source, target);
     }
     copied++;
     absent.push(asset.id);

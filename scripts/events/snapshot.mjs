@@ -8,6 +8,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { toWebp, webpPath } from "../images/webp.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const HUIJI_FILE = path.join(ROOT, "data", "huiji_holder", "a.htm");
@@ -123,7 +124,7 @@ async function resolveAndDownloadFandomFiles(fileNames) {
     const safe = `fandom_${fname.replace(/[^A-Za-z0-9._-]+/g, "_")}`;
     const destRel = path.posix.join("images", "events", safe);
     const destAbs = path.join(ROOT, destRel);
-    if (fs.existsSync(destAbs)) {
+    if (fs.existsSync(destAbs) || fs.existsSync(webpPath(destAbs))) {
       result.set(fname, destRel);
     } else {
       toResolve.push({ fname, safe, destRel, destAbs });
@@ -329,7 +330,7 @@ function extractHuijiBanner(rawHtml) {
   const base = path.basename(decoded).replace(/[^A-Za-z0-9._\-\u4e00-\u9fff]+/g, "_");
   const destRel = path.posix.join("images", "events", base);
   const destAbs = path.join(ROOT, destRel);
-  if (!fs.existsSync(destAbs)) {
+  if (!fs.existsSync(destAbs) && !fs.existsSync(webpPath(destAbs))) {
     fs.mkdirSync(path.dirname(destAbs), { recursive: true });
     fs.copyFileSync(srcPath, destAbs);
   }
@@ -546,6 +547,17 @@ const cnPatchEvents = [
   ...parseHuijiPatchFile(path.join(ROOT, "data", "huiji_holder", "4.1.htm"), "4.1"),
 ].filter((e) => !cnSeen.has(`${e.start}|${e.nameZh}`));
 const cnEvents = enrichFromMerui40([...cnBaseEvents, ...cnPatchEvents]);
+
+// The site shows the WebP copy of each picture.
+const pairs = new Map();
+for (const ev of [...globalEvents, ...cnEvents]) {
+  if (!ev.banner) continue;
+  const src = path.join(ROOT, ev.banner);
+  const dest = webpPath(src);
+  if (dest !== src && !fs.existsSync(dest)) pairs.set(src, dest);
+  ev.banner = webpPath(ev.banner);
+}
+toWebp([...pairs]);
 
 const snapshot = {
   fetchedAt: new Date().toISOString(),

@@ -23964,16 +23964,8 @@ const TIMELINE_STATE_STORAGE_KEY = "r1999_timeline_state_v1";
 let activeBoard = "home";
 let timelineOpen = false;
 let timelineEnabledBannerTypes = new Set(["Debut", "Limited", "Rerun", "Ripples", "Event", "Yearning"]);
-let timelineEnabledEventTypes = new Set([
-  "Version Event",
-  "Character Story",
-  "Anecdote",
-  "Side Event",
-  "Time-Limited",
-  "Warm Up",
-  "Sign-In",
-  "Event Rerun",
-]);
+// The event tags (scripts/events/tags.mjs).
+let timelineEnabledEventTypes = new Set(["Event Story", "Character Story", "Anecdote", "Warm Up", "Freebies", "Mini-Game", "Content", "Bonus", "Shop", "Event Rerun"]);
 let timelineQuery = "";
 let timelineDir = "horizontal";
 let timelineInitialized = false;
@@ -23997,7 +23989,7 @@ function saveTimelineState() {
       JSON.stringify({
         bannerTypes: [...timelineEnabledBannerTypes],
         eventTypes: [...timelineEnabledEventTypes],
-        v2Anecdote: true,
+        tags: 3,
         dir: timelineOnPhone() ? timelineWideDir : timelineDir,
         phoneDir: timelineOnPhone() ? timelineDir : timelinePhoneDir,
       })
@@ -24010,12 +24002,8 @@ function loadTimelineState() {
     const raw = localStorage.getItem(TIMELINE_STATE_STORAGE_KEY);
     const parsed = JSON.parse(raw || "{}");
     if (Array.isArray(parsed.bannerTypes)) timelineEnabledBannerTypes = new Set(parsed.bannerTypes);
-    if (Array.isArray(parsed.eventTypes)) {
-      timelineEnabledEventTypes = new Set(parsed.eventTypes);
-      if (!parsed.v2Anecdote && timelineEnabledEventTypes.has("Character Story")) {
-        timelineEnabledEventTypes.add("Anecdote");
-      }
-    }
+    // A choice saved before the tags names categories that are gone.
+    if (parsed.tags === 3 && Array.isArray(parsed.eventTypes)) timelineEnabledEventTypes = new Set(parsed.eventTypes);
     if (parsed.dir === "vertical") timelineWideDir = "vertical";
     if (parsed.phoneDir === "horizontal") timelinePhoneDir = "horizontal";
   } catch {}
@@ -24085,17 +24073,6 @@ function timelineFormatMonth(ym) {
   return date.toLocaleDateString(locale, { month: "long", year: "numeric", timeZone: "UTC" });
 }
 
-const EVENT_CATEGORIES = new Set([
-  "Version Event",
-  "Character Story",
-  "Anecdote",
-  "Side Event",
-  "Time-Limited",
-  "Warm Up",
-  "Sign-In",
-  "Event Rerun",
-]);
-
 function timelineFilteredBanners() {
   const server = "global";
   const banners = ((calcHistory && calcHistory.banners) || [])
@@ -24110,7 +24087,7 @@ function timelineFilteredBanners() {
   const filtered = all.filter((item) => {
     const isEv = item._itemKind === "event";
     if (isEv) {
-      if (!timelineEnabledEventTypes.has(item.category)) return false;
+      if (!timelineEnabledEventTypes.has(item.tag)) return false;
       if (typeof timelineHideShops !== "undefined" && timelineHideShops && item.isShopPass) return false;
       if (!timelineShowDone && timelineIsDone(item)) return false;
     } else {
@@ -24129,8 +24106,9 @@ function timelineFilteredBanners() {
     if (String(item.name || "").toLowerCase().includes(q)) return true;
     if (String(item.nameZh || "").toLowerCase().includes(q)) return true;
     if (String(item.version || "").toLowerCase().includes(q)) return true;
-    const tag = isEv ? item.category : item.type;
+    const tag = isEv ? `${item.tag} ${timelineKindLabel(item)}` : item.type;
     if (String(tag || "").toLowerCase().includes(q)) return true;
+    if (isEv && (item.subEvents || []).concat(item.packs || []).some((s) => String(s.name || "").toLowerCase().includes(q))) return true;
     if (!isEv) {
       const chars = [...(item.targets || []), ...(item.fiveStar || [])];
       return chars.some((c) => {
@@ -24159,22 +24137,25 @@ const TIMELINE_TYPE_ORDER = {
   Collab: 7,
   Beginner: 8,
   Standard: 9,
-  "Version Event": 20,
-  "Character Story": 21,
-  Anecdote: 22,
-  "Side Event": 23,
-  "Time-Limited": 24,
-  "Warm Up": 25,
-  "Sign-In": 26,
-  "Event Rerun": 27,
+  "Event Story": 20,
+  Freebies: 21,
+  "Character Story": 22,
+  Anecdote: 22.5,
+  "Warm Up": 22.7,
+  "Mini-Game": 23,
+  Content: 24,
+  Bonus: 25,
+  "Event Rerun": 26,
+  Shop: 27,
 };
 
 function timelineSortBanners(a, b) {
-  const ka = a._itemKind === "event" ? a.category : a.type;
-  const kb = b._itemKind === "event" ? b.category : b.type;
+  const ka = a._itemKind === "event" ? a.tag : a.type;
+  const kb = b._itemKind === "event" ? b.tag : b.type;
   const oa = TIMELINE_TYPE_ORDER[ka] || 99;
   const ob = TIMELINE_TYPE_ORDER[kb] || 99;
   if (oa !== ob) return oa - ob;
+  if (ka === "Shop" && timelineShopRank(a) !== timelineShopRank(b)) return timelineShopRank(a) - timelineShopRank(b);
   return String(a.name || "").localeCompare(String(b.name || ""));
 }
 
@@ -24188,15 +24169,15 @@ function timelineEventCardHtml(ev) {
     : (t("timeline.ongoing") || "Permanent");
   const versionTag = ev.version ? String(ev.version).replace(/^v/i, "") : "";
   const pills = [
-    `<span class="calc-pill is-type">${escapeHtml(ev.category || "Event")}</span>`,
+    `<span class="calc-pill is-type">${timelineKindIconSvg(ev)}${escapeHtml(timelineKindLabel(ev))}</span>`,
     ...(versionTag ? [`<span class="calc-pill is-version">${escapeHtml(versionTag)}</span>`] : []),
     ...(isLive ? [`<span class="calc-pill is-perk">${escapeHtml(t("timeline.live") || "Live")}</span>`] : []),
     ...(isPred ? [`<span class="calc-pill is-predicted">${escapeHtml(t("timeline.predicted") || "Predicted")}</span>`] : []),
   ];
 
   return `
-    <article class="timeline-card is-event-card${timelineIsDone(ev) ? " is-done" : ""}${isLive ? " is-live" : ""}${isPred ? " is-predicted" : ""}" data-event-id="${escapeHtml(ev.id)}" data-kind="${escapeHtml(ev.category || "Event")}">
-      ${ev.banner ? `<div class="timeline-card-art"><img class="timeline-banner-img" src="${escapeHtml(ev.banner)}" alt="${escapeHtml(title)}" loading="lazy" onerror="this.parentElement.style.display='none';" /></div>` : ""}
+    <article class="timeline-card is-event-card${timelineIsDone(ev) ? " is-done" : ""}${isLive ? " is-live" : ""}${isPred ? " is-predicted" : ""}" data-event-id="${escapeHtml(ev.id)}" data-kind="${escapeHtml(timelineKind(ev))}">
+      ${ev.banner ? `<div class="timeline-card-art"><img class="timeline-banner-img" src="${escapeHtml(ev.banner)}" alt="${escapeHtml(title)}" loading="lazy" onload="timelineMarkStrip(this)" onerror="this.parentElement.style.display='none';" /></div>` : ""}
       <div class="timeline-card-body">
         <div class="calc-card-pills timeline-card-pills">${pills.join("")}</div>
         <h3 class="timeline-card-title" title="${escapeHtml(title)}">${escapeHtml(title)}</h3>
@@ -24210,6 +24191,7 @@ function timelineEventCardHtml(ev) {
           <span>${escapeHtml(dateText)}</span>
           ${timelineDoneTickHtml(ev)}
         </div>
+        ${(ev.subEvents || []).length ? `<div class="timeline-card-parts">${ev.subEvents.map((s) => `<span>${escapeHtml(s.name)}</span>`).join("")}</div>` : ""}
       </div>
     </article>`;
 }
@@ -24262,15 +24244,15 @@ const TIMELINE_BANNER_ART_OVERRIDES = {
   "global:15161:2026-10-01": "images/banners/v3a8_lake.webp",
   "global:23161:2026-11-05": "images/banners/v3a9_selfselectsix.webp",
   "global:22161:2026-12-01": "images/banners/v3a9_selfselectnine.webp",
-  "global:pred:23161:2026-09-24": "images/banners/v4a0_selfselectsix.png",
+  "global:pred:23161:2026-09-24": "images/banners/pool/v4a0_selfselectsix.webp",
   "global:pred:34171:2026-10-15": "images/banners/v3a4_huxinzhuishu.webp",
-  "global:pred:23161:2026-11-05": "images/banners/v4a1_selfselectsix.png",
+  "global:pred:23161:2026-11-05": "images/banners/pool/v4a1_selfselectsix.webp",
 };
 
 function timelineBannerArtSrc(b) {
   if (!b) return "";
   if (b.id && TIMELINE_BANNER_ART_OVERRIDES[b.id]) return TIMELINE_BANNER_ART_OVERRIDES[b.id];
-  return b.banner ? `images/banners/${b.banner}.png` : "";
+  return b.banner ? `images/banners/pool/${b.banner}.webp` : "";
 }
 
 function timelineCardHtml(b, addedSet) {
@@ -24746,7 +24728,7 @@ function timelineRewardText(r) {
   if (!r || typeof r !== "object") return "";
   const label = String(r.item || r.name || "").trim();
   const cnt = r.count ?? r.qty;
-  return cnt !== null && cnt !== undefined && cnt !== "" ? `${label} x${cnt}` : label;
+  return Number(cnt) > 1 ? `${label} x${cnt}` : label;
 }
 
 function timelineExtractEventVisuals(ev) {
@@ -24791,7 +24773,10 @@ function timelineExtractEventVisuals(ev) {
 
   if (Array.isArray(ev.rewards)) {
     for (const r of ev.rewards) {
-      if (r && typeof r === "object") {
+      if (r && typeof r === "object" && r.icon) {
+        const obj = { id: "", name: r.item || "", icon: r.icon, border: r.rarity ? `images/items/border/${r.rarity}.webp` : "" };
+        record({ kind: "item", key: r.icon, obj }, Number(r.count) || null);
+      } else if (r && typeof r === "object") {
         const cnt = Number(r.count ?? r.qty);
         scanText(r.item || r.name || "", Number.isFinite(cnt) && cnt > 0 ? cnt : null);
       } else {
@@ -24807,6 +24792,10 @@ function timelineExtractEventVisuals(ev) {
   ].filter(Boolean);
   if (extraTexts.length) scanText(extraTexts.join("\n"), null);
 
+  // A ticket of one banner is shown with its own picture, not again as a plain ticket.
+  for (const kind of ["unitone", "decatone"]) {
+    if ([...foundItems.values()].some((v) => new RegExp(`^${kind} ·`, "i").test(v.item.name))) foundItems.delete(`generic:${kind}`);
+  }
   return { items: [...foundItems.values()], psychubes: [...foundChubes.values()], skins: [...foundSkins.values()] };
 }
 
@@ -24814,6 +24803,23 @@ function timelineCharChipByName(name) {
   const src = timelineCharIcon({ name });
   const label = timelineCharDisplay({ name });
   return `<span class="timeline-detail-char-chip">${src ? `<img src="${escapeHtml(src)}" alt="" />` : ""}<span>${escapeHtml(label)}</span></span>`;
+}
+
+/** What an event gives: named Psychube cards (Gluttony, then Greed, come last), then the item tiles. */
+function timelineStickersHtml(visuals) {
+  const rank = { 1000: 1, 1001: 2 }; // Gluttony, Greed
+  const chubes = visuals.psychubes
+    .map(({ chube }) => chube)
+    .sort((a, b) => (rank[a.id] || 0) - (rank[b.id] || 0) || (Number(b.rarity) || 0) - (Number(a.rarity) || 0));
+  const chubeHtml = chubes
+    .map((chube) => {
+      const name = (currentLang === "cn" && chube.nameCN) || chube.name || "";
+      const src = chube.id ? `images/equip_defaulticon/${chube.id}.png` : chube.icon || "";
+      return `<div class="tl-ov-skin-card is-chube" title="${escapeHtml(name)}"><img src="${escapeHtml(src)}" alt="" loading="lazy" onerror="this.remove()" /><span class="tl-ov-chube-name">${escapeHtml(name)}</span></div>`;
+    })
+    .join("");
+  const itemHtml = visuals.items.map((v) => renderItemStickerHtml(v.item, v.qty > 1 ? v.qty : null)).join("");
+  return `${chubeHtml ? `<div class="tl-ov-skins is-chubes">${chubeHtml}</div>` : ""}${itemHtml ? `<div class="tl-ov-stickers">${itemHtml}</div>` : ""}`;
 }
 
 function openTimelineEventDetail(eventId) {
@@ -24830,23 +24836,10 @@ function openTimelineEventDetail(eventId) {
     : "";
 
   const visuals = timelineExtractEventVisuals(ev);
-  const stickerItems = [
-    ...visuals.items.map((v) => renderItemStickerHtml(v.item, v.qty)),
-    ...visuals.psychubes.map(({ chube, qty }) =>
-      renderItemStickerHtml(
-        {
-          id: chube.id,
-          name: chube.name || "",
-          icon: chube.id ? `images/equip_defaulticon/${chube.id}.png` : chube.icon || "",
-          border: "",
-        },
-        qty
-      )
-    ),
-  ];
-  const visualItemsHtml = stickerItems.length
-    ? `<div class="tl-ov-stickers">${stickerItems.join("")}</div>`
-    : "";
+  // A garment on sale is already in the price list.
+  const onSale = new Set(timelineAllPacks(ev).map((p) => p.name));
+  visuals.skins = visuals.skins.filter((s) => !onSale.has(s.name));
+  const visualItemsHtml = timelineStickersHtml(visuals);
   const visualSkinsHtml = visuals.skins.length
     ? `<div class="tl-ov-chube-section">
         <div class="timeline-detail-section-title">Garments</div>
@@ -24868,7 +24861,8 @@ function openTimelineEventDetail(eventId) {
   }
   if (ev.durationText || ev.eventShopDuration || ev.eligibility) {
     const metaRows = [];
-    if (ev.durationText) metaRows.push(`<div><strong>Duration:</strong> ${escapeHtml(ev.durationText)}</div>`);
+    if ((ev.times || []).length > 1) metaRows.push(...ev.times.map((x) => `<div><strong>${escapeHtml(x.label)}:</strong> ${escapeHtml(x.text)}</div>`));
+    else if (ev.durationText) metaRows.push(`<div><strong>Duration:</strong> ${escapeHtml(ev.durationText)}</div>`);
     if (ev.eventShopDuration) metaRows.push(`<div><strong>Event Shop:</strong> ${escapeHtml(ev.eventShopDuration)}</div>`);
     if (ev.eligibility) metaRows.push(`<div><strong>Eligibility:</strong> ${escapeHtml(ev.eligibility)}</div>`);
     sections.push(`<div class="tl-ov-meta">${metaRows.join("")}</div>`);
@@ -24883,20 +24877,7 @@ function openTimelineEventDetail(eventId) {
   if (ev.details) {
     sections.push(`<p class="tl-ov-text">${escapeHtml(ev.details)}</p>`);
   }
-  if (Array.isArray(ev.subEvents) && ev.subEvents.length) {
-    sections.push(`
-      <div>
-        <div class="timeline-detail-section-title">Sub-Events</div>
-        <div class="tl-ov-sublist">
-          ${ev.subEvents.map((s) => `
-            <div class="tl-ov-sub">
-              <div class="tl-ov-sub-name">${escapeHtml(s.name || "")}</div>
-              ${s.duration ? `<div class="tl-ov-sub-date">${escapeHtml(s.duration)}</div>` : ""}
-              ${s.details ? `<div class="tl-ov-sub-desc">${escapeHtml(s.details)}</div>` : ""}
-            </div>`).join("")}
-        </div>
-      </div>`);
-  }
+  sections.push(timelinePartsHtml(ev), timelinePacksHtml(ev));
   if (ev.targets) {
     const targetList = Array.isArray(ev.targets) ? ev.targets : [ev.targets];
     sections.push(`
@@ -25406,7 +25387,7 @@ function renderHomeBoard() {
                     <span class="home-live-dot"></span>
                     <span>${escapeHtml(remaining)}</span>
                   </div>
-                  ${ev.category ? `<span class="home-event-cat">${escapeHtml(t(`timeline.cat.${ev.category.replace(/[ -]/g, "")}`))}</span>` : ""}
+                  ${ev.tag ? `<span class="home-event-cat">${escapeHtml(timelineKindLabel(ev))}</span>` : ""}
                 </div>
               </div>
             </div>`;

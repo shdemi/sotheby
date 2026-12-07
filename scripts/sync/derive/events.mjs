@@ -8,6 +8,7 @@ import path from "node:path";
 import { MAPS, ROOT } from "../config.mjs";
 import { table } from "../sources.mjs";
 import { readJson } from "../util.mjs";
+import { eventTag } from "../../events/tags.mjs";
 import { addDays, normName } from "./banners.mjs";
 
 const HISTORY_FILE = path.join(ROOT, "data", "event_history.json");
@@ -17,7 +18,7 @@ const LAG_DAYS = 84;
 
 const OVERVIEW_ALIAS_PAIRS = [
   ["sonata of a falcon", "10x free summons kestrel s aria"],
-  ["version 4 0 log in events pa gur yv y porthaur sonata of a falcon", "10x free summons kestrel s aria"],
+  ["version 4 0 log in events", "10x free summons kestrel s aria"],
   ["friendship in suitcase kindred spirit", "suitcase friendship inspiration from a true friend"],
   ["night of endless melodies mystery box carnival hub", "suitcase friendship inspiration from a true friend"],
   ["roar jukebox master tape", "roar jukebox collector s master"],
@@ -28,12 +29,12 @@ const OVERVIEW_ALIAS_PAIRS = [
 
 const OVERVIEW_ART_BY_TITLE = {
   "pa gur yv y porthaur": "images/events/merui40_cover_V-AT.webp",
-  "free regulus theme garment": "images/events/merui40_greatest_chord.jpg",
-  "free regulus theme garment the greatest chord": "images/events/merui40_greatest_chord.jpg",
-  "log in to claim 37 s exclusive cocoon of myths": "images/events/merui40_days_by_shore.jpg",
-  "days by the shore cut to fit garment": "images/events/merui40_days_by_shore.jpg",
-  "luxurious gifts": "images/events/merui40_luxurious_gifts.jpg",
-  "night of endless melodies mystery box carnival hub": "images/events/merui40_luxurious_gifts.jpg",
+  "free regulus theme garment": "images/events/merui40_greatest_chord.webp",
+  "free regulus theme garment the greatest chord": "images/events/merui40_greatest_chord.webp",
+  "log in to claim 37 s exclusive cocoon of myths": "images/events/merui40_days_by_shore.webp",
+  "days by the shore cut to fit garment": "images/events/merui40_days_by_shore.webp",
+  "luxurious gifts": "images/events/merui40_luxurious_gifts.webp",
+  "night of endless melodies mystery box carnival hub": "images/events/merui40_luxurious_gifts.webp",
   "sign in event": "images/events/merui40_login2_V-AT.webp",
   "sign in event pa gur yv y porthaur": "images/events/merui40_login2_V-AT.webp",
   "version 4 0 log in events pa gur yv y porthaur sonata of a falcon": "images/events/merui40_login2_V-AT.webp",
@@ -50,7 +51,7 @@ const OVERVIEW_ART_BY_TITLE = {
   "utopia aglow card 0 to 21 garment shop": "images/events/merui40_wilderness_V-AT.webp",
   "version 4 0 garment shop reruns wilderness pack": "images/events/merui40_wilderness_V-AT.webp",
   "past garments back in store": "images/events/merui40_garmentrerun_V-AT.webp",
-  "greetings from the suitcase": "images/events/greetings_from_the_suitcase.jpg",
+  "greetings from the suitcase": "images/events/greetings_from_the_suitcase.webp",
 };
 
 const KNOWN_EVENT_CATEGORIES = new Set([
@@ -144,6 +145,10 @@ function buildOverviewPayload(ev, category) {
   if (Array.isArray(ev.rerun_series) && ev.rerun_series.length) out.rerunSeries = ev.rerun_series;
   if (Array.isArray(ev.characters_available) && ev.characters_available.length) out.charactersAvailable = ev.characters_available;
   if (Array.isArray(ev.new_photomancy_character) && ev.new_photomancy_character.length) out.newPhotomancy = ev.new_photomancy_character;
+  if (ev.tag) out.tag = ev.tag;
+  if (ev.group) out.group = ev.group;
+  if (Array.isArray(ev.packs) && ev.packs.length) out.packs = ev.packs;
+  if (Array.isArray(ev.times) && ev.times.length) out.times = ev.times;
   out.priority = inferEventPriority(ev, category);
   if (isShopOrPassEvent(ev)) out.isShopPass = true;
   return out;
@@ -204,6 +209,7 @@ function mergePatchOverviews(allEvents) {
   if (!files.length) return allEvents;
 
   const added = [];
+  const dropped = new Set();
   for (const file of files) {
     const doc = readJson(path.join(OVERVIEWS_DIR, file));
     const version = String((doc && !Array.isArray(doc) && doc.version) || path.basename(file, ".json")).trim();
@@ -220,6 +226,9 @@ function mergePatchOverviews(allEvents) {
       targetEvents.find((e) => e.category === "Version Event" && e.start)?.start ||
       targetEvents.find((e) => e.start)?.start ||
       "";
+
+    // A patch synced from Bluepoch's preview lists every event there is: anything else does not exist.
+    const isComplete = !isCnOverview && Boolean(doc.meta?.bluepoch_post);
 
     let seq = 0;
     const usedIds = new Set();
@@ -339,8 +348,9 @@ function mergePatchOverviews(allEvents) {
         }
       }
     }
+    if (isComplete) for (const e of patchGlobalEvents) if (!usedIds.has(e.id)) dropped.add(e);
   }
-  return [...allEvents, ...added];
+  return [...allEvents.filter((e) => !dropped.has(e)), ...added];
 }
 
 function slug(s) {
@@ -349,6 +359,37 @@ function slug(s) {
     .replace(/[^a-z0-9\u4e00-\u9fff]+/g, "-")
     .replace(/^-+|-+$/g, "")
     .slice(0, 48);
+}
+
+/** An event whose `group` names another event of its patch becomes a part of that event. */
+function foldGroups(events) {
+  const key = (e, name) => `${e.server}|${e.version}|${normName(name)}`;
+  const parents = new Map(events.filter((e) => !e.group).map((e) => [key(e, e.name), e]));
+  const out = [];
+  for (const e of events) {
+    const { group, ...ev } = e;
+    const parent = group && parents.get(key(e, group));
+    if (!parent) out.push({ ...ev, tag: ev.tag || eventTag(ev) });
+  }
+  const byId = new Map(out.map((e) => [e.id, e]));
+  for (const e of events) {
+    const parent = e.group && parents.get(key(e, e.group));
+    if (!parent) continue;
+    const target = byId.get(parent.id);
+    target.subEvents = [
+      ...(target.subEvents || []),
+      {
+        name: e.name,
+        start: e.start,
+        end: e.end,
+        ...(e.banner && e.banner !== target.banner ? { banner: e.banner } : {}),
+        ...(e.details ? { details: e.details } : {}),
+        ...(e.rewards ? { rewards: e.rewards } : {}),
+        ...(e.packs ? { packs: e.packs } : {}),
+      },
+    ];
+  }
+  return out;
 }
 
 export function eventsData() {
@@ -479,7 +520,7 @@ export function eventsData() {
     });
   }
 
-  const events = mergePatchOverviews([...globalRows, ...cnRows, ...predicted]).sort((a, b) => {
+  const events = foldGroups(mergePatchOverviews([...globalRows, ...cnRows, ...predicted])).sort((a, b) => {
     if (a.start !== b.start) return a.start < b.start ? -1 : 1;
     if (a.server !== b.server) return a.server < b.server ? -1 : 1;
     return a.name.localeCompare(b.name);

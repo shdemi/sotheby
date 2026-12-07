@@ -39,6 +39,11 @@ pull_tracker_calculations.pdf
 
 # Saved third-party pages kept for reference, and local Claude workspace files
 data/huiji_holder/
+data/bluepoch/
 images/media_fetch/
 .claude/
 Claude outputs/
+
+# Originals of the event pictures: the site uses the WebP copies
+images/events/*_bp_*.png
+images/events/*_bp_*.jpg

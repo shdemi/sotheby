@@ -2500,3 +2500,67 @@ The board restyle tried on 2026-12-05 was dropped; it is kept on the branch
      (an event `id` moves with a sync); they are hidden unless Filters > Show done events is on.
    - Events / Banners History is the default style. A bar takes its colour from its own art (`timelineTint()`),
      not from its kind, and avoids the hues of the bars around it.
+
+---
+
+## 17. Event info and pictures come from Bluepoch
+
+Owner's rule, 2026-12-07: **event info and event pictures come only from the official Bluepoch
+preview post of the patch. An event that is not in the preview does not exist.** This is one more
+allowed source next to the list in §1.3. **Summon banners are the exception**: the preview only
+checks their names, dates and characters; they keep our own pictures and data.
+
+- API: `POST https://re1999.bluepoch.com/activity/official/websites/information/query`, JSON body
+  `{"gameId":60001,"id":"","informationType":"","current":1,"pageSize":50,"isTop":""}` (60001 English,
+  70001 Japanese). A browser on another site gets 403, so only a script can call it.
+- `npm run events:bluepoch -- --patch 4.0 --dry-run` shows the changes; without `--dry-run` it writes
+  `content/patch_overviews/<patch>.json` and `images/events/v<patch>_bp_*`. Then run `npm run sync`.
+  It adds missing events, **removes events the post does not have** (`--keep-extra` keeps them),
+  and replaces dates and pictures. `--list` prints all posts; `--post <id>` picks one.
+- An entry that stands for several sections of the post, or has another title, names them in its
+  `bluepoch` list. The first one with a picture gives the banner.
+- `meta.bluepoch_post` marks a patch as synced: `derive/events.mjs` then drops the Global events of
+  that patch that the file does not list.
+- Every event has one of **ten tags** (`scripts/events/tags.mjs`: Event Story, Character Story, Anecdote, Warm Up, Freebies,
+  Mini-Game, Content, Bonus, Shop, Event Rerun). A `tag` in the patch file wins over the guess; `category` stays for the done ticks.
+- `group: "<title>"` in the patch file makes an event a part of another one (`foldGroups()` in `derive/events.mjs`);
+  delete it to split them again.
+- The script reads **prices, limits and contents** of packs and garments into `packs`; the pop-up lists them. Do not
+  summarise them away.
+- A summon banner in the post is **confirmed**: the script writes its dates and characters to `banners` in the patch file, and
+  `derive/banners.mjs` puts them in `data/banners.json` and drops `predicted`. Banner pictures stay ours.
+  The post's "`<date>` Update: A, B, C" lines become `reruns` (the 5-star characters of a rerun banner).
+- **Reward pictures come from the local Myssal checkout** (`scripts/events/icons.mjs`): portraits, buildings, blocks and the
+  tickets of one banner (`Unitone · X`, `Decatone · X`), which must never show the plain Unilog icon. The checkout holds every
+  file of those folders, and the script copies only what an event shows. It writes `icon` and `rarity` on the reward row
+  and prints "Rewards without a picture". A name the global client does not have yet goes in `scripts/sync/maps/event-rewards.json`.
+- A garment that is free through another event belongs to that event, not to the shop. A garment on sale is listed once, in Prices.
+- **Timeline pictures are WebP** (`scripts/images/webp.mjs`, quality 86, same size in pixels; needs Python with Pillow). The scripts
+  that download them write WebP. Pool banner art is `images/banners/pool/<key>.webp`. The old PNG / JPG files are unused and not deployed (`.assetsignore`).
+- The pictures are 1202x210 strips. `timelineMarkStrip()` shows them whole, title below.
+
+**A new patch, step by step:** `npm run events:bluepoch -- --patch <ver> --dry-run`, read the list, run it without `--dry-run`,
+check `tag` and `group` in the patch file, `npm run sync`, `npm run sync:verify`, then look at the pop-ups in three themes and on a phone.
+
+**Tags** (colours: `[data-kind="..."]` in `styles.css`): Event Story = main event; Character Story; Anecdote = a "New Anecdote" section;
+Warm Up = the short event before the next patch (A Glimpse of the Legend, Silhouettes Along the Thames); Freebies = log-in and free
+gifts; Mini-Game; Content = combat modes (Mane's Bulletin, Focused Flashback, A Series of Dusks); Bonus = double drops, extra Decibels;
+Shop (shown as Shop & Pass) = packs, garments, Roar Jukebox; Event Rerun.
+
+**Summon banner rows**, from the top: Debut / Limited / Collab; Rerun; Ripples; then Event and Yearning together. Banners of one block
+that do not overlap share a row. The last block is packed into as few rows as possible, newest on top, and also takes the ended
+banners that find no free row above.
+
+**Event row order on the Timeline** (same in every patch; `EVENT_GROUP_ORDER` and `timelineShopRank()` in `timeline.js`): Event Story; Freebies;
+Character Story, Anecdote and Warm Up together; Mini-Game; Content; Bonus; Event Rerun; Shop. **Inside Shop: garments first, New Packs
+second, Roar Jukebox third**, each in its own rows. Inside the other groups: start date, then `priority`, then the longer run, then the title.
+Ended events with no free row in their group go to the bottom.
+
+**Groups:** sections under one picture, the Jukebox with Roaring Revelry, everything the shop sells except New Packs, and small log-in
+gifts under the sign-in.
+
+**The pop-up** (owner's choices):
+- It stays 480px wide with the old list of contents. A bigger one was rejected.
+- Header "B", for events and summon banners: tags and title over the blurred picture, the picture itself below them. Not an edge-to-edge strip.
+- Psychubes are small cards with a name **above** the item tiles: regular, then Gluttony, then Greed. No quantity on them.
+- An item tile shows its quantity only when it is more than 1.

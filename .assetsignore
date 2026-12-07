@@ -47,3 +47,13 @@ serve.py
 AGENTS.md
 .gitignore
 .assetsignore
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+.npmrc
+.vercel
+.vercel/**
+images/events/*.png
+images/events/*.jpg
+images/banners/*.png

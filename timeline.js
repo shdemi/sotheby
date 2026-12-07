@@ -42,14 +42,14 @@ function timelineSpan(ms) {
 }
 
 function timelineKind(item) {
-  return item._itemKind === "event" || item.kind === "event" ? item.category || "Event" : item.type || "";
+  return item._itemKind === "event" || item.kind === "event" ? item.tag || "Event" : item.type || "";
 }
 
 function timelineKindLabel(item) {
   if (item._itemKind !== "event" && item.kind !== "event") return calcKindLabel(item.type);
-  const key = `timeline.cat.${String(item.category || "").replace(/[^A-Za-z]/g, "")}`;
+  const key = `timeline.cat.${String(item.tag || "").replace(/[^A-Za-z]/g, "")}`;
   const label = t(key);
-  return label === key ? item.category || "" : label;
+  return label === key ? item.tag || "" : label;
 }
 
 const timelineArt = (item) => (item.kind === "event" ? item.banner || "" : timelineBannerArtSrc(item));
@@ -154,15 +154,16 @@ const TIMELINE_CATEGORY_PALETTE = {
   Rerun: [34, 64, 41],
   Yearning: [36, 54, 38],
   Ripples: [192, 56, 37],
-  "Version Event": [6, 64, 41],
-  "Sign-In": [150, 56, 35],
+  "Event Story": [6, 64, 41],
+  Freebies: [150, 56, 35],
   "Character Story": [206, 62, 41],
   Anecdote: [326, 46, 43],
-  "Side Event": [26, 68, 41],
-  "Time-Limited": [258, 46, 44],
-  "Shop & Pass": [220, 18, 33],
+  "Warm Up": [82, 42, 32],
+  "Mini-Game": [26, 68, 41],
+  Content: [258, 46, 44],
+  Bonus: [186, 56, 31],
+  Shop: [220, 18, 33],
   "Event Rerun": [38, 54, 37],
-  "Warm Up": [215, 28, 39],
 };
 
 function timelineKindIconSvg(item) {
@@ -171,21 +172,24 @@ function timelineKindIconSvg(item) {
   if (item.kind !== "event") {
     return icon('<path d="M8 1.8l1.8 3.9 4.2.5-3.1 2.9.8 4.2L8 11.2l-3.7 2.1.8-4.2L2 6.2l4.2-.5z"/>');
   }
-  if (item.isShopPass) {
+  if (item.tag === "Shop") {
     return icon('<path d="M3 5.5h10l-.8 8H3.8z"/><path d="M5.5 5.5V4a2.5 2.5 0 0 1 5 0v1.5"/>');
   }
-  switch (item.category) {
-    case "Version Event":
+  switch (item.tag) {
+    case "Event Story":
       return icon('<path d="M2.5 12.5V3.5l5.5 2 5.5-2v9l-5.5 2z"/>');
-    case "Sign-In":
-      return icon('<rect x="2.2" y="3" width="11.6" height="10.8" rx="2"/><path d="M5.2 1.8v2.4M10.8 1.8v2.4M5.4 8.6l1.8 1.8 3.4-3.6"/>');
+    case "Freebies":
+      return icon('<path d="M2.5 7h11v6.5h-11zM1.8 4.5h12.4V7H1.8zM8 4.5v9M8 4.5C5 4.5 4.5 1.8 6 1.8S8 4.5 8 4.5 8.5 1.8 10 1.8 11 4.5 8 4.5"/>');
     case "Character Story":
     case "Anecdote":
+    case "Warm Up":
       return icon('<path d="M3 2.5h7.5a2 2 0 0 1 2 2v9H5a2 2 0 0 0-2 2z"/><path d="M3 13.5a2 2 0 0 1 2-2h7.5"/>');
-    case "Side Event":
+    case "Bonus":
       return icon('<path d="M8 2l1.2 3.3L12.5 6.5 9.2 7.7 8 11 6.8 7.7 3.5 6.5l3.3-1.2z"/>');
-    case "Time-Limited":
-      return icon('<circle cx="8" cy="8" r="5.8"/><path d="M8 4.8v3.4l2.3 1.4"/>');
+    case "Mini-Game":
+      return icon('<rect x="1.8" y="4.5" width="12.4" height="7.5" rx="3.5"/><path d="M5.2 7v2.6M3.9 8.3h2.6M10.8 8.3h.01"/>');
+    case "Content":
+      return icon('<path d="M2.5 2.5l8 8M13.5 2.5l-8 8M2.5 10.5l3 3M13.5 10.5l-3 3"/>');
     default:
       return icon('<circle cx="8" cy="8" r="5.2"/>');
   }
@@ -198,7 +202,7 @@ async function timelineTint(root) {
     .map((el) => ({ el, y: parseFloat(el.style.top) || 0, l: parseFloat(el.style.left) || 0 }))
     .sort((a, b) => a.y - b.y || a.l - b.l)
     .forEach(({ el }) => {
-      const key = el.dataset.shopPass === "1" ? "Shop & Pass" : el.dataset.kind;
+      const key = el.dataset.kind;
       const base = TIMELINE_CATEGORY_PALETTE[key];
       if (!base) return;
       const idx = countsByKey.get(key) || 0;
@@ -289,6 +293,12 @@ function timelineSeatArt(img) {
   img.style.top = `${-timelineArtTops.get(img.src) * img.offsetHeight}px`;
 }
 
+// Shop rows are in the same order in every patch: garments, New Packs, Roar Jukebox.
+function timelineShopRank(item) {
+  const name = String(item.name || "");
+  return /^new packs/i.test(name) ? 1 : /jukebox/i.test(name) ? 2 : 0;
+}
+
 function renderTimelineEvents(content, items) {
   const now = Date.now();
   const first = new Date(now - TIMELINE_EVENTS_PAST_DAYS * TIMELINE_DAY_MS);
@@ -334,64 +344,57 @@ function renderTimelineEvents(content, items) {
   };
   const byEnd = rows.filter((r) => r.end <= now).sort((a, b) => b.end - a.end || a.start - b.start);
   const EVENT_GROUP_ORDER = {
-    "Version Event": 5,
-    "Sign-In": 6,
+    "Event Story": 5,
+    Freebies: 6,
     "Character Story": 7,
     Anecdote: 7,
-    "Side Event": 9,
-    "Time-Limited": 10,
+    "Warm Up": 7,
+    "Mini-Game": 8,
+    Content: 9,
+    Bonus: 10,
     "Event Rerun": 11,
-    "Warm Up": 11,
   };
   const groupOf = (r) =>
     r.item.kind === "event"
-      ? (r.item.isShopPass ? 12 : (EVENT_GROUP_ORDER[r.item.category] ?? 11))
+      ? r.item.tag === "Shop"
+        ? 12 + timelineShopRank(r.item)
+        : (EVENT_GROUP_ORDER[r.item.tag] ?? 11)
       : ["Debut", "Limited", "Collab"].includes(r.item.type)
         ? 0
-        : r.item.type === "Event"
-          ? 1
-          : r.item.type === "Yearning"
+        : ["Event", "Yearning"].includes(r.item.type)
+          ? 3
+          : r.item.type === "Ripples"
             ? 2
-            : r.item.type === "Ripples"
-              ? 4
-              : 3;
+            : 1;
   const bannerLaneStarts = [];
-  const fill = (group, base, spareOut, keepEndedInGroup = false) => {
+  const fill = (group, base, spareOut) => {
     const is = (r) => groupOf(r) === group;
     const near = rows.filter((r) => r.end > now && is(r));
-    let top = place(near, base);
+    const top = place(near, base);
     const starts = new Array(top - base).fill(Infinity);
     for (const r of near) starts[r.lane - base] = Math.min(starts[r.lane - base], r.start);
     for (const r of byEnd.filter(is)) {
       if (endedInto(starts, r, base)) continue;
-      if (keepEndedInGroup) {
-        starts.push(Infinity);
-        endedInto(starts, r, base);
-        top = base + starts.length;
-      } else {
-        spareOut.push(r);
-      }
+      spareOut.push(r);
     }
-    if (group <= 4) bannerLaneStarts.push(...starts);
+    if (group <= 2) bannerLaneStarts.push(...starts);
     return top;
   };
   let base = 0;
-  base = fill(0, base, bannerSpare);
-  base = fill(1, base, bannerSpare);
-  base = fill(2, base, bannerSpare, true); // Yearning sits above Rerun even when ended
-  base = fill(3, base, bannerSpare);
-  base = fill(4, base, bannerSpare);
-  // Fit any other ended banners into open banner lanes, or right at the end of the banner block.
-  const extraBannerStarts = [];
-  for (const r of bannerSpare.sort((a, b) => b.end - a.end)) {
-    if (endedInto(bannerLaneStarts, r, 0)) continue;
-    if (endedInto(extraBannerStarts, r, base)) continue;
-    extraBannerStarts.push(Infinity);
-    endedInto(extraBannerStarts, r, base);
+  for (let g = 0; g <= 2; g++) base = fill(g, base, bannerSpare);
+  // Under Ripples: Event and Yearning banners, with the ended ones no row above has room for.
+  // Placed from the last to end back to the first, so they take as few rows as they can.
+  const isSide = (r) => groupOf(r) === 3;
+  const sideStarts = [];
+  for (const r of [...bannerSpare, ...rows.filter(isSide)].sort((a, b) => b.end - a.end || a.start - b.start)) {
+    if (!isSide(r) && endedInto(bannerLaneStarts, r, 0)) continue;
+    if (endedInto(sideStarts, r, base)) continue;
+    sideStarts.push(Infinity);
+    endedInto(sideStarts, r, base);
   }
-  base += extraBannerStarts.length;
+  base += sideStarts.length;
 
-  for (let g = 5; g <= 12; g++) base = fill(g, base, eventSpare);
+  for (let g = 5; g <= 14; g++) base = fill(g, base, eventSpare);
   const spareStarts = [];
   for (const r of eventSpare.sort((a, b) => b.end - a.end)) {
     if (endedInto(spareStarts, r, base)) continue;
@@ -421,20 +424,21 @@ function renderTimelineEvents(content, items) {
     // Events keep the Goyfield flush-right strip with color fade; character banners show
     // the full uncropped banner art in 3D pop-out style cleanly to the left of the timer.
     const isEvent = item.kind === "event";
-    const artW = Math.min(Math.round(w), 250);
+    // Bluepoch's event strip is 1202x210: at this width the bar shows its full height.
+    const artW = Math.min(Math.round(w), Math.round((TIMELINE_BAR_H * 1202) / 210));
     const artHtml = art && w >= 120
       ? isEvent
         ? `<span class="tl-bar-art is-strip" style="width:${artW}px"><img src="${escapeHtml(art)}" alt="" loading="lazy" draggable="false" onerror="this.parentElement.remove()" /><span class="tl-bar-art-fade" aria-hidden="true"></span></span>`
         : `<span class="tl-bar-art is-banner-3d"><img src="${escapeHtml(art)}" alt="" loading="lazy" draggable="false" onerror="this.parentElement.remove()" /></span>`
       : "";
-    return `<button type="button" class="tl-bar is-${status}${item.kind === "event" && timelineIsDone(item) ? " is-done" : ""}${item.isShopPass ? " is-shop-pass" : ""}${w < 150 ? " is-short" : ""}" ${attr}="${escapeHtml(item.id)}" data-kind="${escapeHtml(timelineKind(item))}"${item.isShopPass ? ' data-shop-pass="1"' : ""} data-tint-id="${escapeHtml(item.id)}"${art ? ` data-tint="${escapeHtml(art)}"` : ""} aria-label="${escapeHtml(title)}"
+    return `<button type="button" class="tl-bar is-${status}${item.kind === "event" && timelineIsDone(item) ? " is-done" : ""}${w < 150 ? " is-short" : ""}" ${attr}="${escapeHtml(item.id)}" data-kind="${escapeHtml(timelineKind(item))}" data-tint-id="${escapeHtml(item.id)}"${art ? ` data-tint="${escapeHtml(art)}"` : ""} aria-label="${escapeHtml(title)}"
       style="left:${x(start)}px;width:${w}px;top:${lane * (TIMELINE_BAR_H + TIMELINE_BAR_GAP)}px;height:${TIMELINE_BAR_H}px">
       ${artHtml}
       <span class="tl-bar-label">
         ${item.kind === "event" ? timelineDoneTickHtml(item) : ""}
         <span class="tl-bar-kind">${timelineKindIconSvg(item)}<span>${escapeHtml(timelineKindLabel(item))}</span></span>
         <span class="tl-bar-sep" aria-hidden="true"></span>
-        <span class="tl-bar-text"><b>${escapeHtml(title)}</b><small>${escapeHtml(`${fmt(start)} – ${fmt(end)}`)}${item.predicted ? ` · ${escapeHtml(t("timeline.predicted"))}` : ""}</small></span>
+        <span class="tl-bar-text"><b>${escapeHtml(title)}</b><small>${escapeHtml(`${fmt(start)} – ${fmt(end)}`)}${(item.subEvents || []).length ? ` · ${escapeHtml(t("timeline.parts", { n: item.subEvents.length }))}` : ""}${item.predicted ? ` · ${escapeHtml(t("timeline.predicted"))}` : ""}</small></span>
       </span>
       ${left ? `<span class="tl-bar-left">${escapeHtml(left)}</span>` : ""}
     </button>`;
@@ -786,28 +790,101 @@ function setupTimelineHoverTooltip(content) {
 
 /* ---------------- Pop-up ---------------- */
 
-/** The top of the pop-up: art, kind, name, status, the two times and the countdown. */
-function timelineDetailTopHtml(item, title) {
-  const now = Date.now();
-  const { start, end, status } = timelineRun(item, now);
-  const art = timelineArt(item);
+/** Start, end and the countdown. */
+function timelineTimesHtml(start, end, status, now) {
   const when = (ms) => (ms === null ? t("timeline.ongoing") : new Date(ms).toLocaleString(timelineLocale(), { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }));
   const box = status === "ended"
     ? [t("timeline.ended"), t("timeline.daysAgo", { n: Math.floor((now - end) / TIMELINE_DAY_MS) })]
     : status === "upcoming" ? [t("timeline.startsIn"), timelineSpan(start - now)]
     : end === null ? null : [t("timeline.timeLeft"), timelineSpan(end - now)];
   return `
-    <div class="tl-hero${art ? "" : " no-art"}${item.kind === "event" ? "" : " is-banner"}" data-kind="${escapeHtml(timelineKind(item))}">
-      ${art && item.kind === "event" ? `<img class="tl-hero-back" src="${escapeHtml(art)}" alt="" onerror="this.remove()" />` : ""}${art ? `<img class="tl-hero-art" src="${escapeHtml(art)}" alt="" onerror="this.parentElement.classList.add('no-art');this.remove()" />` : ""}
-      <span class="tl-hero-kind">${escapeHtml(timelineKindLabel(item))}</span>
-      <div class="tl-hero-foot">
-        <div class="tl-hero-title">${escapeHtml(title)}</div>
-        <div class="tl-hero-tags"><span class="tl-status is-${status}">${escapeHtml(t(`timeline.${status}`))}</span>${item.version ? `<span class="tl-status">${escapeHtml(String(item.version).replace(/^v/i, ""))}</span>` : ""}${item.predicted ? `<span class="tl-status is-predicted">${escapeHtml(t("timeline.predicted"))}</span>` : ""}</div>
-      </div>
-    </div>
     <div class="tl-times">
       <div><span>${escapeHtml(t("timeline.start"))}</span><b>${escapeHtml(when(start))}</b></div>
       <div><span>${escapeHtml(t("timeline.end"))}</span><b>${escapeHtml(when(end))}</b></div>
     </div>
     ${box ? `<div class="tl-count is-${status}"><span>${escapeHtml(box[0])}</span><b>${escapeHtml(box[1])}</b></div>` : ""}`;
+}
+
+/** The top of the pop-up: tags and name over the blurred picture, the picture itself, then the times. */
+function timelineDetailTopHtml(ev, title) {
+  const now = Date.now();
+  const { start, end, status } = timelineRun(ev, now);
+  const art = escapeHtml(timelineArt(ev) || "");
+  return `
+    <div class="tl-ev${ev.kind === "event" ? "" : " is-banner"}" data-kind="${escapeHtml(timelineKind(ev))}">
+      ${art ? `<img class="tl-ev-back" src="${art}" alt="" onerror="this.remove()" />` : ""}
+      <div class="tl-ev-tags">
+        <span class="tl-ev-tag is-kind">${timelineKindIconSvg(ev)}${escapeHtml(timelineKindLabel(ev))}</span>
+        <span class="tl-ev-tag is-${status}">${escapeHtml(t(`timeline.${status}`))}</span>
+        ${ev.version ? `<span class="tl-ev-tag">${escapeHtml(String(ev.version).replace(/^v/i, ""))}</span>` : ""}
+        ${ev.predicted ? `<span class="tl-ev-tag">${escapeHtml(t("timeline.predicted"))}</span>` : ""}
+      </div>
+      <div class="tl-ev-title">${escapeHtml(title)}</div>
+      ${art ? `<div class="tl-ev-art"><img src="${art}" alt="" onerror="this.parentElement.remove()" /></div>` : ""}
+    </div>
+    ${timelineTimesHtml(start, end, status, now)}`;
+}
+
+/** Item tiles and one line of text: what a part or a pack holds. */
+function timelineContentsHtml(rewards, label) {
+  if (!Array.isArray(rewards) || !rewards.length) return "";
+  return `<div class="tl-ov-sub-desc">${label ? `<strong>${escapeHtml(label)}:</strong> ` : ""}${escapeHtml(rewards.map(timelineRewardText).join(", "))}</div>${timelineStickersHtml(timelineExtractEventVisuals({ rewards }))}`;
+}
+
+function timelineShortDates(item) {
+  const cut = (s) => (s ? String(s).slice(0, 10) : s);
+  const { start, end } = timelineRun({ ...item, start: cut(item.start), end: cut(item.end) }, Date.now());
+  const fmt = (ms) => new Date(ms).toLocaleDateString(timelineLocale(), { day: "numeric", month: "short" });
+  return start === null ? "" : `${fmt(start)} – ${end === null ? t("timeline.ongoing") : fmt(end)}`;
+}
+
+/** The events that were grouped into this one. */
+function timelinePartsHtml(ev) {
+  if (!Array.isArray(ev.subEvents) || !ev.subEvents.length) return "";
+  const rows = [...ev.subEvents].sort((a, b) => String(a.start || "").localeCompare(String(b.start || "")));
+  return `
+    <div>
+      <div class="timeline-detail-section-title">${escapeHtml(t("timeline.inside"))}</div>
+      <div class="tl-ov-sublist">${rows.map((s) => `
+        <div class="tl-ov-sub">
+          <div class="tl-ov-sub-top"><span class="tl-ov-sub-name">${escapeHtml(s.name || "")}</span><span class="tl-ov-sub-date">${escapeHtml(s.duration || timelineShortDates(s))}</span></div>
+          ${s.details ? `<div class="tl-ov-sub-desc">${escapeHtml(s.details)}</div>` : ""}
+          ${timelineContentsHtml(s.rewards, t("timeline.rewards"))}
+        </div>`).join("")}</div>
+    </div>`;
+}
+
+/** The packs and garments of the event and of the events grouped into it. */
+function timelineAllPacks(ev) {
+  return [ev, ...(ev.subEvents || [])].flatMap((e) => e.packs || []);
+}
+
+/** What the event sells: one row per pack or garment, with its price. */
+function timelinePacksHtml(ev) {
+  const packs = timelineAllPacks(ev);
+  if (!packs.length) return "";
+  return `
+    <div>
+      <div class="timeline-detail-section-title">${escapeHtml(t("timeline.prices"))}</div>
+      <div class="tl-ov-sublist">${packs.map((p) => {
+        const skin = p.character ? timelineExtractEventVisuals({ rewards: [{ item: `${p.character} Garment: ${p.name}`, count: 1 }] }).skins[0]?.iconUrl : "";
+        const meta = [p.character, p.limit && t("timeline.limit", { n: p.limit }), timelineShortDates(p)].filter(Boolean).join(" · ");
+        return `
+        <div class="tl-ov-sub${skin ? " has-icon" : ""}">
+          ${skin ? `<img src="${escapeHtml(skin)}" alt="" loading="lazy" onerror="this.remove()" />` : ""}
+          <div>
+            <div class="tl-ov-sub-top"><span class="tl-ov-sub-name">${escapeHtml(p.name)}</span><span class="tl-ov-garment-price">${escapeHtml(p.price)}</span></div>
+            <div class="tl-ov-sub-date">${escapeHtml(meta)}</div>
+            ${timelineContentsHtml(p.items)}
+            ${timelineContentsHtml(p.free, t("timeline.freeWith"))}
+            ${p.note ? `<div class="tl-ov-sub-desc">${escapeHtml(p.note)}</div>` : ""}
+          </div>
+        </div>`;
+      }).join("")}</div>
+    </div>`;
+}
+
+/** A picture as wide as Bluepoch's 1202x210 strips is shown whole, with the title below it. */
+function timelineMarkStrip(img) {
+  if (img.naturalWidth > img.naturalHeight * 4) img.parentElement.classList.add("is-strip");
 }

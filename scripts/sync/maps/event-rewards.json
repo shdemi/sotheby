@@ -1,0 +1,15 @@
+{
+  "_comment": "Event rewards whose English name is not in the global client yet -> \"<table>:<game id>\". scripts/events/icons.mjs uses it for the picture; a reward matches when its text contains the name.",
+  "Patchwork Stargazer": "item:174001",
+  "Lost in Camelot": "item:174006",
+  "37 of the Past": "item:883066",
+  "Semmelweis of the Past": "item:883088",
+  "Cocoon of Myths · 37": "item:644001",
+  "Immaterial Photoscope": "item:793901",
+  "Wondrous Invitation": "item:401001",
+  "Friendship in Suitcase · Kindred Spirit": "item:520011",
+  "Album of Wanderings": "item:520012",
+  "Pick-Your-Own Garment Chest": "item:491013",
+  "'Utopia Aglow' Garment Voucher": "item:622212",
+  "Moon Rabbit Shrine": "room_building:14012"
+}

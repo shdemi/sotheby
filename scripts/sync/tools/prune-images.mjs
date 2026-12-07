@@ -218,7 +218,7 @@ function bannerNeeded() {
     return need;
   }
   for (const row of data.banners || []) {
-    if (row && row.banner) need.add(`images/banners/${String(row.banner).trim()}.png`);
+    if (row && row.banner) need.add(`images/banners/pool/${String(row.banner).trim()}.webp`);
   }
   return need;
 }

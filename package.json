@@ -11,6 +11,7 @@
     "sync:verify": "node scripts/sync/verify.mjs",
     "sync:assets": "node scripts/sync/assets.mjs",
     "sync:prune": "node scripts/sync/tools/prune-images.mjs",
+    "events:bluepoch": "node scripts/events/sync-bluepoch.mjs",
     "sync:banners": "node scripts/banners/snapshot.mjs",
     "theme": "node scripts/theme/build.mjs",
     "codes:snapshot": "node scripts/codes/snapshot.mjs"
