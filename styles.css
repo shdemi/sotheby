@@ -13745,13 +13745,6 @@ body.sim-mode {
   max-height: 90vh !important;
 }
 
-/* Options and Styling keep the compact width their old stand-alone modals had
-   (440px); only the Tiers panel uses the wide sheet. */
-#appearance-modal[data-appearance-tab="options"] .appearance-modal-card,
-#appearance-modal[data-appearance-tab="styling"] .appearance-modal-card {
-  max-width: 440px !important;
-}
-
 #appearance-modal .appearance-tabs {
   margin: 0;
   padding: 10px 20px;
@@ -23320,14 +23313,12 @@ body.modal-open {
     left: auto !important;
     top: auto !important;
   }
-  .home-widget[data-widget="banners"] {
-    display: none;
-  }
-  .home-widget[data-widget="about"] { order: 1; }
-  .home-widget[data-widget="events"] { order: 2; }
-  .home-widget[data-widget="codes"] { order: 3; }
-  .home-widget[data-widget="credits"] { order: 4; }
-  .home-widget[data-widget="contact"] { order: 5; }
+  .home-widget[data-widget="codes"] { order: 1; }
+  .home-widget[data-widget="banners"] { order: 2; }
+  .home-widget[data-widget="events"] { order: 3; }
+  .home-widget[data-widget="about"] { order: 4; }
+  .home-widget[data-widget="credits"] { order: 5; }
+  .home-widget[data-widget="contact"] { order: 6; }
   .home-credits-list {
     grid-template-columns: 1fr;
     max-height: none;
@@ -24720,4 +24711,104 @@ button.build-psychube:hover .build-psychube-name { color: #ED7D31; }
   .arch-table .arch-cell-num:nth-of-type(5) { grid-column: 1 / 3; }
   .arch-table [data-label]::before { content: attr(data-label); display: block; font-size: 0.68rem; color: #8f8a83; }
   .arch-table .arch-cell-notes:has(.arch-note-empty) { display: none; }
+}
+
+/* ---- Picked controls: border and text only, never a fill (AGENTS.md 16.8) ---- */
+.filter-btn.active,
+.mainboard-toolbar .filter-btn.active,
+#roster-modal .roster-toolbar .filter-btn.active,
+:is(#tracker-board, #builds-board, #planner-board) .filter-btn.active,
+:is(#edit-modal, #chube-modal, .planner-sheet) .btn-toggle.active,
+.btn-toggle.active,
+#btn-status-unowned.active,
+#btn-roster-select-mode.active {
+  background: transparent;
+  color: #ED7D31;
+  box-shadow: inset 0 0 0 1px #ED7D31;
+}
+#roster-modal .roster-toolbar .filter-btn:hover { background: transparent; }
+:is(#edit-modal, #chube-modal) :is(.btn-pill-i, .btn-pill-p).active,
+.char-mats-ins-btn.is-active,
+.psychube-amp-btn.is-active,
+.uttu-stance-btn.is-active,
+.builds-afflatus-btn.is-active {
+  background: transparent;
+  border-color: #ED7D31;
+  color: #ED7D31;
+  box-shadow: none;
+}
+.psychube-amp-btn { border-radius: 4px; }
+.uttu-skill-card-item.is-selected .uttu-skill-card-badge { background: rgba(0, 0, 0, 0.4); }
+.archetype-grid-item:has(input:checked),
+.calc-check:has(input:checked) { background: transparent; border-color: #ED7D31; }
+.calc-max-value.is-deficit { background: transparent; }
+.calc-from-tracker { align-self: flex-start; }
+#planner-board .calc-span-btn.is-active { border-bottom-color: #ED7D31; }
+#tierlist-board .arch-mode-group .builds-mode-btn.is-active,
+#tierlist-board .arch-mode-group .builds-mode-btn.is-active[data-arch-mode="auto"] { border-color: #B5B5B3; color: #B5B5B3; }
+.farmshop-subtab-btn.builds-mode-btn.is-active,
+#builds-board .farmshop-subtab-btn.is-active { border-color: #B5B5B3; color: #B5B5B3; background: transparent; }
+
+/* ---- Small windows stay small on a tablet ---- */
+@media (min-width: 561px) and (max-width: 768px) {
+  #confirm-modal .modal-card,
+  #export-json-modal .modal-card,
+  #edit-modal .modal-card,
+  #chube-modal .modal-card,
+  #chube-bulk-modal .modal-card,
+  #bulk-apply-modal .modal-card { max-width: 440px !important; margin: auto; }
+}
+
+.team-unused-empty { grid-column: 1 / -1; line-height: 2.4; }
+
+/* ---- Appearance > Options, Styling: index on the left, one section on the right ---- */
+.appear-split {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  height: min(56vh, 500px);
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+}
+#appearance-modal :is(#appearance-panel-options, #appearance-panel-styling) .modal-body { overflow: hidden; }
+.appear-nav-btn {
+  padding: 0 12px;
+  background: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #B5B5B3;
+  cursor: pointer;
+}
+.appear-nav-btn.is-active { color: #ED7D31; }
+.appear-nav-head {
+  flex: none;
+  padding: 8px 12px 2px;
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8f8a83;
+}
+.appear-preview { flex: 1; min-height: 150px; }
+.appear-pane .is-off { display: none !important; }
+.appear-pane [data-appear] { margin-bottom: 18px; border-top: 0; padding-top: 0; }
+.appear-pane .archetype-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.appear-footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.appear-footer .btn-primary { min-width: 160px; }
+
+@media (max-width: 640px) {
+  .appear-split { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); height: 58vh; }
+  /* The index becomes one row that scrolls sideways; the preview card stays on top. */
+  .appear-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    max-height: none;
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .appear-nav-btn { height: 32px; padding: 0 9px; font-size: 0.74rem; border-color: rgba(255, 255, 255, 0.14); }
+  .appear-nav-head { display: none; }
+  .appear-preview { flex: 1 0 100%; min-height: 0; padding: 4px 0 0; }
+  .appear-pane { overflow-y: auto; }
+  .appear-pane .archetype-item-text { white-space: normal; overflow: visible; line-height: 1.25; }
 }

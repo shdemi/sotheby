@@ -2528,11 +2528,19 @@
       });
     }
 
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeTrackerModal();
-    });
   }
 
+  /** The counters the Planner's calculator can copy, or null without pulls. */
+  window.getTrackerPity = async () => {
+    await ensureMetadataLoaded();
+    if (!pulls.length) return null;
+    const { getTrack } = computeAnalytics();
+    const rateUp = getTrack("char_shared");
+    return {
+      rateUp: { pity: rateUp.pity6, guaranteed: rateUp.guaranteed6 },
+      ripples: { pity: getTrack("ripples:Ripples on the Water").pity6 },
+    };
+  };
   window.renderTrackerModal = renderTracker;
   window.openTrackerModal = openTrackerModal;
   window.closeTrackerModal = closeTrackerModal;

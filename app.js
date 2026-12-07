@@ -3141,7 +3141,7 @@ function renderTierRowSection(label, color, cards, customBg, customBorder, isBol
 
   const labelEl = document.createElement("div");
   labelEl.className = "tier-label";
-  labelEl.textContent = label;
+  labelEl.textContent = tierDisplayLabel({ label });
   labelEl.style.color = color;
   labelEl.style.fontSize = `${tierSize}rem`;
   labelEl.style.fontFamily = getBoardFontFamily(app.boardFont);
@@ -5592,7 +5592,17 @@ function renderTeamModal() {
     if (names.length === 0) {
       const empty = document.createElement("div");
       empty.className = "team-unused-empty";
-      empty.textContent = t("team.noUnused");
+      const filtered = teamModalRarityFilters.size > 0 || (teamModalSearch && teamModalSearch.value.trim());
+      const ownsAny = teamsAllowUnowned || Object.values(userRoster).some((char) => char && char.owned);
+      empty.textContent = t(!ownsAny ? "team.noOwned" : filtered ? "builds.notFound" : "team.noUnused");
+      if (!ownsAny) {
+        const manage = document.createElement("button");
+        manage.type = "button";
+        manage.className = "btn btn-secondary btn-sm";
+        manage.textContent = t("toolbar.manage");
+        manage.addEventListener("click", openRosterModal);
+        empty.append(document.createElement("br"), manage);
+      }
       grid.appendChild(empty);
     }
     names.forEach((name) => {
@@ -6607,8 +6617,10 @@ function setupStatsChessTooltip() {
   document.addEventListener("scroll", hide, true);
 }
 
-const STATS_LAYOUT_STORAGE_KEY = "r1999_stats_layout_v1";
+const STATS_LAYOUT_STORAGE_KEY = "r1999_stats_layout_v2";
 let statsWidgetLayout = loadStatsLayout();
+// Until a card is dragged the layout follows the window and is never saved.
+let statsLayoutIsCustom = !!statsWidgetLayout;
 let statsResizeBound = false;
 
 function loadStatsLayout() {
@@ -6633,7 +6645,15 @@ function loadStatsLayout() {
   return null;
 }
 
+/** A tier's label; the default system names follow the language. */
+function tierDisplayLabel(tier) {
+  if (tier.label === "Unowned Characters") return t("label.unownedCharacters");
+  if (tier.label === "Remaining Characters") return t("label.remainingCharacters");
+  return tier.label;
+}
+
 function saveStatsLayout() {
+  statsLayoutIsCustom = true;
   try {
     if (statsWidgetLayout) {
       localStorage.setItem(STATS_LAYOUT_STORAGE_KEY, JSON.stringify(statsWidgetLayout));
@@ -6671,6 +6691,7 @@ function applyStatsCanvasLayout(canvas) {
   const canvasW = canvas.clientWidth || 1000;
   // A layout saved on a wider window does not fit here: pack the cards instead,
   // without touching what was saved.
+  if (!statsLayoutIsCustom) statsWidgetLayout = getStatsDefaultLayout(canvas);
   const saved = statsWidgetLayout || {};
   const cards = Array.from(canvas.querySelectorAll(".stats-widget[data-widget]"));
   const overflows = cards.some((el) => {
@@ -6875,18 +6896,15 @@ function renderStatsModal() {
 
   const canvas = host.querySelector("#stats-canvas");
   const missingAny = widgets.some((w) => !statsWidgetLayout || !statsWidgetLayout[w.key]);
-  if (missingAny) {
-    statsWidgetLayout = getStatsDefaultLayout(canvas);
-    saveStatsLayout();
-  }
+  if (missingAny) statsWidgetLayout = getStatsDefaultLayout(canvas);
   applyStatsCanvasLayout(canvas);
   setupStatsCanvasDrag(canvas);
 
   const resetBtn = host.querySelector("#stats-reset-layout");
   if (resetBtn) {
     resetBtn.addEventListener("click", () => {
-      statsWidgetLayout = getStatsDefaultLayout(canvas);
-      saveStatsLayout();
+      statsLayoutIsCustom = false;
+      localStorage.removeItem(STATS_LAYOUT_STORAGE_KEY);
       applyStatsCanvasLayout(canvas);
     });
   }
@@ -12247,6 +12265,9 @@ function syncRotationsToggleLabel() {
 function openRotationDetail(id) {
   rotationsSelected = id || null;
   setRotationsView(rotationsSelected ? "detail" : "browse");
+  document.querySelectorAll("#rotations-board .rotation-card[data-uid]").forEach((el) => {
+    el.classList.toggle("is-active", el.dataset.uid === rotationsSelected);
+  });
   renderRotationsDetail();
   const detail = document.getElementById("rotations-detail");
   if (detail) detail.scrollTop = 0;
@@ -15006,8 +15027,37 @@ function calcOddsOf(banner, pulls) {
   const rule = calcRuleOf(banner);
   if (rule.kind !== "rateUp") return calcDistribution(rule, pulls, 0, false);
   const state = calcPityOf(banner);
-  return calcDistribution(rule, pulls, state.pity, state.guaranteed || !!rule.selectFirstSix);
+  return calcDistribution(rule, pulls, state.pity, state.guaranteed || !!rule.selectFirstSix, calcChainBefore(banner));
 }
+
+/**
+ * Where the counter stands once the plan's earlier banners of the same track have
+ * been pulled on: `{ key, dist }`, or null when this banner is the first. Without it
+ * every Rate Up banner would spend the same pity and the same banked guarantee.
+ */
+function calcChainBefore(banner) {
+  const track = calcTrackOf(banner);
+  if (track === "solo") return null;
+  let chain = null;
+  for (const earlier of calcListBanners()) {
+    if (earlier.id === banner.id) break;
+    if (calcSortByStart(earlier, banner) > 0) break;
+    const rule = calcRuleOf(earlier);
+    const pulls = calcPulls(earlier.id);
+    if (!pulls || rule.kind !== "rateUp" || calcTrackOf(earlier) !== track) continue;
+    const state = calcPityOf(earlier);
+    const odds = calcDistribution(rule, pulls, state.pity, state.guaranteed || !!rule.selectFirstSix, chain);
+    chain = { key: odds.chainKey, dist: odds.end };
+  }
+  if (chain && calcRuleOf(banner).selectFirstSix) {
+    // The first 6✦ of this run is picked by the reader, whatever came before.
+    const dist = new Float64Array(chain.dist.length);
+    for (let i = 0; i < dist.length; i += 2) dist[i + 1] = chain.dist[i] + chain.dist[i + 1];
+    chain = { key: `${chain.key}+select`, dist };
+  }
+  return chain;
+}
+
 
 
 /**
@@ -15020,7 +15070,7 @@ function calcOddsOf(banner, pulls) {
  *
  * Returns `[P0…P5]`, where `Pk = P(owning at least k+1 copies)`.
  */
-function calcDistribution(rule, pulls, pity, guaranteed) {
+function calcDistribution(rule, pulls, pity, guaranteed, chain = null) {
   const rates = (calcRules && calcRules.rates) || {};
   const curve = (calcRules && calcRules.pity) || {};
   const hard = Number(curve.hard) || 70;
@@ -15043,12 +15093,16 @@ function calcDistribution(rule, pulls, pity, guaranteed) {
 
   const memo = `${base}|${softRate}|${soft}|${hard}|${share}|${guarantee ? 1 : 0}|${cap}|${runs}|${
     guaranteed ? 1 : 0
-  }|${Math.max(0, Math.min(span - 1, Math.floor(Number(pity) || 0)))}|${calcExchangeKey(rule)}`;
+  }|${Math.max(0, Math.min(span - 1, Math.floor(Number(pity) || 0)))}|${calcExchangeKey(rule)}${chain ? `<${chain.key}>` : ""}`;
   if (calcDistCache.has(memo)) return calcDistCache.get(memo);
 
   let cur = new Float64Array(slots);
   const startPity = Math.max(0, Math.min(span - 1, Math.floor(Number(pity) || 0)));
-  cur[at(startPity, guaranteed ? 1 : 0, 0)] = 1;
+  if (chain) {
+    for (let i = 0; i < chain.dist.length; i += 1) cur[i * (cap + 1)] = chain.dist[i];
+  } else {
+    cur[at(startPity, guaranteed ? 1 : 0, 0)] = 1;
+  }
 
   for (let n = 0; n < runs; n += 1) {
     const next = new Float64Array(slots);
@@ -15076,10 +15130,12 @@ function calcDistribution(rule, pulls, pity, guaranteed) {
   }
 
   const odds = new Array(cap + 1).fill(0);
+  const end = new Float64Array(span * 2); // the counter this run leaves behind
   for (let p = 0; p < span; p += 1) {
     for (let lost = 0; lost < 2; lost += 1) {
       for (let count = 0; count <= cap; count += 1) {
         odds[count] += cur[at(p, lost, count)];
+        end[p * 2 + lost] += cur[at(p, lost, count)];
       }
     }
   }
@@ -15107,6 +15163,7 @@ function calcDistribution(rule, pulls, pity, guaranteed) {
   }
   // One entry per (rule, plan, pity) combination; the tab repaints on every
   // keystroke, and an unchanged banner must not re-walk its chain.
+  Object.defineProperties(out, { end: { value: end }, chainKey: { value: memo } });
   if (calcDistCache.size > 800) calcDistCache.clear();
   calcDistCache.set(memo, out);
   return out;
@@ -16083,6 +16140,7 @@ function calcSkeleton() {
             ${field("calc-clear", "clear", label(1, "Clear Drop"), { icon: icon(1), inputmode: "numeric" })}
             ${field("calc-unilog", "unilog", label(2, "Unilog"), { icon: icon(2), inputmode: "numeric" })}
           </div>
+          <button type="button" class="btn btn-secondary btn-sm calc-from-tracker" id="calc-from-tracker">${escapeHtml(t("planner.calcFromTracker"))}</button>
           <!-- One pity track per row: its counter and the guarantee box it sets. -->
           <div class="calc-pair-row">
             ${field("calc-pityRateUp", "pityRateUp", t("planner.calcPityRateUp"), {
@@ -16215,6 +16273,25 @@ function calcSkeleton() {
           </div>
         </aside>
       </div>`;
+}
+
+/** Copy the pity and the 50/50 from the Pull Tracker's saved pulls. */
+async function calcPityFromTracker() {
+  const pity = window.getTrackerPity ? await window.getTrackerPity() : null;
+  if (!pity) {
+    showToast(t("planner.calcFromTrackerEmpty"));
+    return;
+  }
+  const cap = ((calcRules && calcRules.pity && calcRules.pity.hard) || 70) - 1;
+  calcPityRateUp = Math.min(cap, pity.rateUp.pity);
+  calcGuaranteedRateUp = pity.rateUp.guaranteed;
+  calcPityRipples = Math.min(cap, pity.ripples.pity);
+  calcSaveState();
+  calcFillFields();
+  const box = document.querySelector('[data-calc-field="guaranteedRateUp"]');
+  if (box) box.checked = calcGuaranteedRateUp;
+  calcRefresh();
+  showToast(t("planner.calcFromTrackerDone", { rateUp: calcPityRateUp, ripples: calcPityRipples }));
 }
 
 /** Paints the saved numbers back into the fields after a (re)mount. */
@@ -16575,8 +16652,8 @@ function setupPlannerCalculator() {
       // Repaint everything except the list, so the field keeps its focus, then fix
       // up the card the reader is in.
       calcRefresh({ list: false });
-      const card = pullsField.closest(".calc-card");
-      if (card) calcRefreshCard(card);
+      // Every card: a later banner starts from the pity this one leaves behind.
+      host.querySelectorAll(".calc-card").forEach(calcRefreshCard);
       return;
     }
     const field = event.target.closest("[data-calc-field]");
@@ -16618,6 +16695,10 @@ function setupPlannerCalculator() {
   host.addEventListener("click", (event) => {
     if (event.target.closest("#calc-drawer-backdrop") || event.target.closest("#calc-drawer-close")) {
       closeCalcDrawer();
+      return;
+    }
+    if (event.target.closest("#calc-from-tracker")) {
+      calcPityFromTracker();
       return;
     }
     if (event.target.closest("#calc-help-open")) {
@@ -18002,6 +18083,8 @@ async function plannerFarmSolve(bill, sig) {
   for (const [id, inputs] of Object.entries(itemFormulasData || {})) {
     const out = itemById.get(String(id));
     if (!out || !Array.isArray(inputs) || !inputs.length) continue;
+    // Shop materials are listed to buy, so crafting them too would count them twice.
+    if (PLANNER_SHOP_FAMILIES[out.category]) continue;
     const coefs = new Map([[out.name, 1]]);
     let sharpo = 0;
     for (const row of inputs) {
@@ -19777,6 +19860,37 @@ function setupEventListeners() {
     }
   }
 
+  // Options and Styling: an index on the left, the picked section on the right.
+  const STYLING_PANES = "bg title rows width spacing chess size insight reso reso accents unowned psychube".split(" ");
+  [...document.getElementById("styling-sections").children].forEach((el, i) => {
+    el.dataset.appear = STYLING_PANES[i];
+  });
+  function showAppearancePane(panel, pane) {
+    panel.querySelectorAll(".appear-nav-btn").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.pane === pane);
+    });
+    panel.querySelectorAll("[data-appear]").forEach((el) => {
+      el.classList.toggle("is-off", el.dataset.appear !== pane);
+    });
+    panel.querySelector(".appear-pane").scrollTop = 0;
+  }
+  [panelOptions, panelStyling].forEach((panel) => {
+    panel.querySelectorAll(".appear-nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => showAppearancePane(panel, btn.dataset.pane));
+    });
+    showAppearancePane(panel, panel.querySelector(".appear-nav-btn").dataset.pane);
+  });
+
+  // Only the form goes back to the defaults; Apply is still what saves it.
+  document.getElementById("btn-reset-options").addEventListener("click", () => {
+    showConfirmModal(t("confirm.resetDefaultsTitle"), t("confirm.resetDefaultsMsg"), () => {
+      const saved = displayOptions;
+      displayOptions = { appearance: DEFAULT_THEME_APPEARANCE };
+      initOptionsState();
+      displayOptions = saved;
+    });
+  });
+
   let currentAppearanceTab = loadAppearanceTab();
   const appearanceDrafts = new Map(); // tab -> its form as it was when filled
 
@@ -19800,7 +19914,6 @@ function setupEventListeners() {
     if (panelStyling) panelStyling.style.display = tabName === "styling" ? "block" : "none";
     if (panelTiers) panelTiers.style.display = tabName === "tiers" ? "block" : "none";
 
-    // Options and Styling keep the old 440px modal width; Tiers stays the wide sheet.
     if (appearanceModal) appearanceModal.dataset.appearanceTab = tabName;
 
     // A tab is filled from the saved settings once per opening, so switching tabs
@@ -21467,7 +21580,7 @@ function setupEventListeners() {
   }
 
   function tierDisplayName(tier) {
-    return tier.label
+    return tierDisplayLabel(tier)
       || (tier.type === "unowned" ? t("label.unownedCharacters")
         : tier.type === "other" ? t("label.remainingCharacters")
         : t("label.tier"));
@@ -22167,6 +22280,31 @@ function setupEventListeners() {
     // The menu closes on any outside click, like the language dropdown.
     if (navbarMenuWrap && !navbarMenuWrap.contains(e.target)) closeNavMenu();
   });
+
+  // Esc closes the window on top, through its own close button. Capture, so an
+  // Esc that closed a window does nothing else.
+  document.addEventListener(
+    "keydown",
+    (e) => {
+      if (e.key !== "Escape" || document.querySelector(".discord-select-menu, .modal-card .open > .cn-dropdown-menu")) return;
+      const windows = [
+        ...document.querySelectorAll(
+          ".modal-backdrop, .planner-sheet, #calc-picker, #calc-info, #calc-help, #calc-drawer.is-open, #planner-slider-modal",
+        ),
+      ].filter((el) => el.getClientRects().length && getComputedStyle(el).visibility !== "hidden");
+      if (!windows.length) return;
+      const z = (el) => Number(getComputedStyle(el).zIndex) || 0;
+      const top = windows.reduce((best, el) => (z(el) >= z(best) ? el : best));
+      const close = top.id === "confirm-modal"
+        ? document.getElementById("confirm-modal-btn-cancel") || top.querySelector(".modal-close")
+        : top.querySelector(".modal-close, [data-sheet], [id$='-close'], [id$='-cancel']");
+      if (!close) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      close.click();
+    },
+    true,
+  );
 
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
@@ -23659,7 +23797,6 @@ function saveTimelineState() {
     localStorage.setItem(
       TIMELINE_STATE_STORAGE_KEY,
       JSON.stringify({
-        query: timelineQuery,
         bannerTypes: [...timelineEnabledBannerTypes],
         eventTypes: [...timelineEnabledEventTypes],
         dir: timelineDir,
@@ -23673,7 +23810,6 @@ function loadTimelineState() {
     const raw = localStorage.getItem(TIMELINE_STATE_STORAGE_KEY);
     if (!raw) return;
     const parsed = JSON.parse(raw);
-    if (typeof parsed.query === "string") timelineQuery = parsed.query;
     if (Array.isArray(parsed.bannerTypes)) timelineEnabledBannerTypes = new Set(parsed.bannerTypes);
     if (Array.isArray(parsed.eventTypes)) timelineEnabledEventTypes = new Set(parsed.eventTypes);
     if (parsed.dir === "horizontal" || parsed.dir === "vertical") timelineDir = parsed.dir;
@@ -24155,7 +24291,7 @@ function renderTimeline() {
         const patch = grp.banners.find((b) => b.version)?.version;
         const hasLive = grp.banners.some((b) => calcStatus(b) === "current" && Boolean(b.end));
         return `${todayDivider}
-          <div class="timeline-v-row${hasLive ? " is-live-col" : ""}${isTodayCol ? " is-today-col" : ""}"${isTodayCol ? ' id="timeline-today-marker"' : ""}>
+          <div class="timeline-v-row${hasLive ? " is-live-col" : ""}${isTodayCol ? " is-today-col" : ""}"${isTodayCol ? ' id="timeline-today-marker"' : ""} data-date="${escapeHtml(grp.date)}">
             <div class="timeline-v-rail">
               <div class="timeline-v-day">${escapeHtml(String(dayNum))}${weekday ? ` <span class="timeline-v-weekday">${escapeHtml(weekday)}</span>` : ""}</div>
               <div class="timeline-v-sub">${escapeHtml(sub)}</div>
@@ -24182,6 +24318,30 @@ function renderTimeline() {
     content.innerHTML = `<div class="timeline-vertical" id="timeline-vertical">${monthHtml}</div>`;
     setupTimelineTrackDrag();
   }
+}
+
+/** Draw the timeline again without losing the date in the middle of the screen. */
+function renderTimelineInPlace() {
+  const horizontal = timelineDir === "horizontal";
+  const scroller = () => document.getElementById(horizontal ? "timeline-track" : "timeline-vertical");
+  const dated = () => [...document.querySelectorAll("#timeline-content [data-date]")];
+  const middle = (el) => {
+    const r = el.getBoundingClientRect();
+    return horizontal ? r.left + r.width / 2 : r.top + r.height / 2;
+  };
+  const nearest = (score) => dated().reduce((best, el) => (!best || score(el) < score(best) ? el : best), null);
+
+  const before = scroller();
+  const anchor = before && nearest((el) => Math.abs(middle(el) - middle(before)));
+  const date = anchor && anchor.dataset.date;
+  renderTimeline();
+  const after = scroller();
+  if (!date || !after) return;
+  const target = nearest((el) => Math.abs(timelineDayGap(date, el.dataset.date) ?? Infinity));
+  if (!target) return;
+  const delta = middle(target) - middle(after);
+  if (horizontal) after.scrollLeft += delta;
+  else after.scrollTop += delta;
 }
 
 function scrollTimelineToToday(smooth = true) {
@@ -24616,7 +24776,7 @@ function homeBannerDayLabel(endIso) {
   const diff = timelineDayGap(today, endIso);
   if (diff === null || Number.isNaN(diff)) return timelineFormatDate(endIso);
   if (diff <= 0) return t("timeline.today") || "Today";
-  return `${diff}day`;
+  return t("home.daysLeft", { n: diff });
 }
 
 function renderHomeBoard() {
@@ -24743,7 +24903,7 @@ function renderHomeBoard() {
                     <span class="home-live-dot"></span>
                     <span>${escapeHtml(remaining)}</span>
                   </div>
-                  ${ev.category ? `<span class="home-event-cat">${escapeHtml(ev.category)}</span>` : ""}
+                  ${ev.category ? `<span class="home-event-cat">${escapeHtml(t(`timeline.cat.${ev.category.replace(/[ -]/g, "")}`))}</span>` : ""}
                 </div>
               </div>
             </div>`;
@@ -25095,7 +25255,7 @@ function setupTimelineListeners() {
       if (isChecked) checked++;
     });
     if (filterLabel) {
-      filterLabel.textContent = checked === total ? "Filters" : `Filters (${checked}/${total})`;
+      filterLabel.textContent = t("timeline.filters") + (checked === total ? "" : ` (${checked}/${total})`);
     }
   };
   syncFilterCheckboxes();
@@ -25122,7 +25282,7 @@ function setupTimelineListeners() {
       else set.delete(cb.value);
       saveTimelineState();
       syncFilterCheckboxes();
-      renderTimeline();
+      renderTimelineInPlace();
     });
   }
 
@@ -25147,8 +25307,8 @@ function setupTimelineListeners() {
     if (timelineQuery) searchInput.value = timelineQuery;
     searchInput.addEventListener("input", () => {
       timelineQuery = searchInput.value;
-      saveTimelineState();
       renderTimeline();
+      requestAnimationFrame(() => scrollTimelineToToday(false));
     });
   }
 
