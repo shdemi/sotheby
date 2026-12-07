@@ -165,6 +165,7 @@ function resonanceBoard(cubeAttrs) {
       .map((line) => line.split(",").map(Number));
     pieces[key] = { id, cells, size: cells.flat().filter(Boolean).length, levels };
   }
+  const { mains, layouts } = resonanceLayouts(shapes);
   const boards = {};
   for (const row of mergedTable("talent_mould", (r) => `${r.talentMould}:${r.talentId}`)) {
     const shape = MOULD_TO_SHAPE[Number(row.talentMould)];
@@ -176,7 +177,35 @@ function resonanceBoard(cubeAttrs) {
       if (count) give[key] = { count, level };
     }
     if (!boards[shape]) boards[shape] = {};
-    boards[shape][Number(row.talentId)] = { cells: w * h, pieces: give };
+    boards[shape][Number(row.talentId)] = { cells: w * h, w, h, pieces: give, layout: layouts.get(`${row.talentMould}:${row.talentId}`) || [] };
   }
-  return { pieces, boards };
+  return { pieces, boards, mains };
+}
+
+/**
+ * The game's own suggested layout per board (talent_scheme `talenScheme`): "cubeId,rot,x,y" joined by "#".
+ * Checked against all 120 rows: rot = quarter turns clockwise of the talent_cube_shape matrix, x = column,
+ * y = row, (x, y) = top-left of the turned piece; every row then fits its board with no overlap.
+ * The main piece is stored as "main" (its id changes with the pattern, its cells do not).
+ */
+function resonanceLayouts(shapes) {
+  const mains = {};
+  const layouts = new Map();
+  const pieceKey = new Map(PIECES);
+  for (const row of mergedTable("talent_scheme", (r) => `${r.talentMould}:${r.talentId}:${r.starMould}`)) {
+    const shape = MOULD_TO_SHAPE[Number(row.talentMould)];
+    if (!shape || Number(row.starMould) < 60) continue; // 4x rows repeat the 6x rows with another main id
+    const star = Number(row.starMould);
+    mains[shape] = String(shapes.get(star) || "1").split("#").map((line) => line.split(",").map(Number));
+    const placed = String(row.talenScheme || "")
+      .split("#")
+      .filter(Boolean)
+      .map((part) => {
+        const [id, rot, x, y] = part.split(",").map(Number);
+        return [id === star ? "main" : pieceKey.get(id), rot, x, y];
+      })
+      .filter((p) => p[0]);
+    layouts.set(`${row.talentMould}:${row.talentId}`, placed);
+  }
+  return { mains, layouts };
 }
