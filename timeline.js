@@ -427,7 +427,7 @@ function renderTimelineEvents(content, items) {
         ? `<span class="tl-bar-art is-strip" style="width:${artW}px"><img src="${escapeHtml(art)}" alt="" loading="lazy" draggable="false" onerror="this.parentElement.remove()" /><span class="tl-bar-art-fade" aria-hidden="true"></span></span>`
         : `<span class="tl-bar-art is-banner-3d"><img src="${escapeHtml(art)}" alt="" loading="lazy" draggable="false" onerror="this.parentElement.remove()" /></span>`
       : "";
-    return `<button type="button" class="tl-bar is-${status}${item.kind === "event" && timelineIsDone(item) ? " is-done" : ""}${item.isShopPass ? " is-shop-pass" : ""}${w < 150 ? " is-short" : ""}" ${attr}="${escapeHtml(item.id)}" data-kind="${escapeHtml(timelineKind(item))}"${item.isShopPass ? ' data-shop-pass="1"' : ""} data-tint-id="${escapeHtml(item.id)}"${art ? ` data-tint="${escapeHtml(art)}"` : ""} title="${escapeHtml(title)}"
+    return `<button type="button" class="tl-bar is-${status}${item.kind === "event" && timelineIsDone(item) ? " is-done" : ""}${item.isShopPass ? " is-shop-pass" : ""}${w < 150 ? " is-short" : ""}" ${attr}="${escapeHtml(item.id)}" data-kind="${escapeHtml(timelineKind(item))}"${item.isShopPass ? ' data-shop-pass="1"' : ""} data-tint-id="${escapeHtml(item.id)}"${art ? ` data-tint="${escapeHtml(art)}"` : ""} aria-label="${escapeHtml(title)}"
       style="left:${x(start)}px;width:${w}px;top:${lane * (TIMELINE_BAR_H + TIMELINE_BAR_GAP)}px;height:${TIMELINE_BAR_H}px">
       ${artHtml}
       <span class="tl-bar-label">
@@ -676,21 +676,9 @@ function setupTimelineStyle() {
 /* ---------------- Smart Hover Tooltip (Rewards only) ---------------- */
 
 function timelineTooltipHtml(bar) {
-  const isEvent = Boolean(bar.dataset.eventId);
-  const item = isEvent
-    ? timelineEventsData.find((r) => r.id === bar.dataset.eventId)
-    : ((calcHistory && calcHistory.banners) || []).find((r) => r.id === bar.dataset.bannerId);
+  if (!bar.dataset.eventId) return "";
+  const item = timelineEventsData.find((r) => r.id === bar.dataset.eventId);
   if (!item) return "";
-
-  if (!isEvent) {
-    const chars = [...(item.targets || []), ...(item.fiveStar || [])].slice(0, 6);
-    if (!chars.length) return "";
-    const chips = chars.map((c) => {
-      const src = timelineCharIcon(c);
-      return `<span class="tl-tip-chip">${src ? `<img src="${escapeHtml(src)}" alt="" />` : ""}<span>${escapeHtml(timelineCharDisplay(c))}</span></span>`;
-    }).join("");
-    return `<div class="tl-tip-chips">${chips}</div>`;
-  }
 
   const visuals = typeof timelineExtractEventVisuals === "function" ? timelineExtractEventVisuals(item) : { items: [], psychubes: [], skins: [] };
   const iconPills = [];
