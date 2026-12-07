@@ -24903,6 +24903,22 @@ html[lang="vi"] .credits-board-title { font-family: var(--georgia); }
   .planner-stepper { height: 40px; }
   .planner-step { width: 34px; flex-basis: 34px; }
 }
-@media (max-width: 375px) { #roster-stat .roster-stat-icon { display: none; } }
+@media (max-width: 400px) { #roster-stat .roster-stat-icon { display: none; } }
 
-.amplify-mat-icon { height: 28px; width: auto; margin: -4px 0 -4px 2px; flex: none; }
+.amplify-mat-icon { height: 38px; width: auto; margin: -9px -8px -9px -12px; flex: none; }
+
+/* ---- Phone: every modal and sheet is as wide as the board behind it (8px each side) ---- */
+@media (max-width: 768px) {
+  .modal-backdrop { padding-left: 8px !important; padding-right: 8px !important; }
+  .planner-sheet, .calc-picker, .calc-info, .calc-help, .planner-slider-modal {
+    position: fixed;
+    inset: 0;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+  :is(.modal-backdrop, #edit-modal#edit-modal) > .modal-card,
+  :is(.planner-sheet, .calc-picker, .calc-info, .calc-help, .planner-slider-modal) > :is(.modal-card, .planner-sheet-card) {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
