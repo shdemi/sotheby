@@ -22459,11 +22459,6 @@ function setupEventListeners() {
     const tip = card.querySelector(".char-tooltip");
     if (!tip) return;
     tip.style.setProperty("--tooltip-shift", "0px");
-    // Flip below the card when the tooltip would slide under the sticky navbar.
-    tip.classList.remove("tip-below");
-    const navEl = document.getElementById("top-controls");
-    const navBottom = navEl ? navEl.getBoundingClientRect().bottom : 0;
-    if (tip.getBoundingClientRect().top < navBottom + 6) tip.classList.add("tip-below");
     const board = document.getElementById("showcase-board");
     if (!board) return;
     const bounds = board.getBoundingClientRect();

@@ -419,12 +419,13 @@ function renderTimelineHistory(content, items) {
   const rows = timelineHistoryRows(items, now);
   const tools = `
     <div class="tl-history-tools">
-      <div class="filter-btn-group">${[6, 5].map((n) => `<button type="button" class="filter-btn${timelineHistoryStar === n ? " active" : ""}" data-tl-star="${n}">${n}✦</button>`).join("")}</div>
+      <div class="filter-btn-group" id="tl-star-group">${[6, 5].map((n) => `<button type="button" class="filter-btn${timelineHistoryStar === n ? " active" : ""}" data-tl-star="${n}">${n}✦</button>`).join("")}</div>
       <select class="planner-shop-select tl-history-sort" id="tl-history-sort">${["recent", "wait", "name"].map((k) => `<option value="${k}"${timelineHistorySort === k ? " selected" : ""}>${escapeHtml(t(`timeline.sort.${k}`))}</option>`).join("")}</select>
       <div class="filter-btn-group tl-zoom"><button type="button" class="filter-btn" data-tl-zoom="-1" aria-label="−">−</button><button type="button" class="filter-btn" data-tl-zoom="1" aria-label="+">+</button></div>
     </div>`;
   if (!rows.length) {
     content.innerHTML = `${tools}<div class="guide-empty"><span>${escapeHtml(t("timeline.empty"))}</span></div>`;
+    buildFilterDropdown({ group: "tl-star-group", title: "field.rarity" });
     return;
   }
 
@@ -468,7 +469,7 @@ function renderTimelineHistory(content, items) {
       : escapeHtml(t("timeline.daysAgo", { n: Math.floor((now - r.last.end) / TIMELINE_DAY_MS) }));
     const barX = r.past.length ? x(r.past[0].start) + 18 : endX;
     return `<div class="tl-hrow" data-tint-id="char:${escapeHtml(r.char.name)}"${src ? ` data-tint="${escapeHtml(src)}"` : ""} data-row="${n}">
-      <span class="tl-hbar" style="left:${barX}px;width:${Math.max(0, nowX + 10 - barX)}px"></span>
+      ${r.past.length ? `<span class="tl-hbar" style="left:${barX}px;width:${Math.max(0, nowX + 10 - barX)}px"></span>` : ""}
       ${gaps}${chips}
       <button type="button" class="tl-chip is-end${r.active ? " is-active" : ""}" data-banner-id="${escapeHtml((r.next && !r.active ? r.next : endRun).banner.id)}" title="${escapeHtml(name)}" style="left:${endX}px">${face}<span class="tl-chip-lines"><strong>${escapeHtml(name)}</strong><span>${line1}</span><span>${line2}</span></span></button>
     </div>`;
@@ -481,6 +482,7 @@ function renderTimelineHistory(content, items) {
         <div class="tl-hrows">${marks.map(([, s]) => `<span class="tl-hline" style="left:${x(s)}px"></span>`).join("")}${rowHtml}</div>
       </div>
     </div>`;
+  buildFilterDropdown({ group: "tl-star-group", title: "field.rarity" });
   timelineTint(content);
 }
 

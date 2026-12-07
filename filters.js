@@ -34,6 +34,7 @@ function buildFilterDropdown({ group: id, title, multi, none, phone }) {
       <div class="nav-dropdown-head" data-i18n="${title}">${escapeHtml(t(title))}</div>
       <div class="nav-dropdown-body"></div>
     </div>`;
+  const watch = new MutationObserver(() => wrap.isConnected && sync());
   const trigger = wrap.querySelector(".lang-dropdown-btn");
   const label = wrap.querySelector(".filter-dropdown-label");
   const menu = wrap.querySelector(".filter-dropdown-menu");
@@ -95,6 +96,13 @@ function buildFilterDropdown({ group: id, title, multi, none, phone }) {
   });
   // The popover is in the top layer, so it is placed by hand under its button.
   const place = () => {
+    // A group that is re-rendered leaves its old dropdown behind: drop its listeners.
+    if (!wrap.isConnected) {
+      window.removeEventListener("resize", place);
+      window.removeEventListener("scroll", place, true);
+      watch.disconnect();
+      return;
+    }
     if (!menu.matches(":popover-open")) return;
     const at = trigger.getBoundingClientRect();
     menu.style.top = `${at.bottom + 6}px`;
@@ -106,7 +114,6 @@ function buildFilterDropdown({ group: id, title, multi, none, phone }) {
 
   group.before(wrap);
   group.classList.add(phone ? "is-dropdown" : "is-dropdown-wide");
-  const watch = new MutationObserver(sync);
   watch.observe(group, { subtree: true, childList: true, attributes: true, attributeFilter: ["class", "style", "hidden"] });
   watch.observe(head, { childList: true }); // rewritten when the language changes
   sync();

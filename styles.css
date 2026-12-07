@@ -1092,10 +1092,8 @@ body::before {
   filter: drop-shadow(0 0 3px rgba(237, 125, 49, 0.5));
 }
 
-.char-tooltip.tip-below {
-  bottom: auto;
-  top: calc(100% + 8px);
-}
+/* The hovered card (and its tooltip) rises above the sticky navbar (z-index 1000). */
+#showcase-board .char-card:hover { z-index: 1100; }
 
 @media (min-width: 1025px) {
   #mainboard-toolbar { cursor: grab; touch-action: none; }
@@ -25138,6 +25136,11 @@ html[lang="vi"] .credits-board-title { font-family: var(--georgia); }
 /* History */
 .tl-history-tools { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
 .tl-history-tools .tl-zoom { margin-left: auto; }
+.tl-history-tools .filter-btn-group { display: inline-flex; align-items: stretch; border: 1px solid #B5B5B3; background: rgba(0, 0, 0, calc(0.03 * var(--ink-a))); border-radius: 4px; overflow: hidden; height: 31px; box-sizing: border-box; flex: 0 0 auto; }
+.tl-history-tools .filter-btn { background: transparent; border: none; border-right: 1px solid #B5B5B3; border-radius: 0; color: #B5B5B3; font-family: var(--primary-font); font-size: 0.72rem; font-weight: 700; padding: 0 12px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: all 0.15s ease; line-height: 1; box-sizing: border-box; white-space: nowrap; }
+.tl-history-tools .filter-btn:last-child { border-right: none; }
+.tl-history-tools .filter-btn:hover { background: rgba(181, 181, 179, 0.12); color: #ffffff; }
+.tl-history-tools .filter-btn.active { background: rgba(208, 81, 38, 0.22); color: #FFFFFF; }
 .tl-hhead { height: 28px; }
 .tl-hver { position: absolute; transform: translateX(-50%); color: rgb(var(--t-8f8a83)); font-size: 0.72rem; font-weight: 700; line-height: 28px; }
 .tl-hrows { position: relative; padding: 8px 0; }
