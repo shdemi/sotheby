@@ -324,6 +324,7 @@ before sanitising state, and merges duplicate targets with `mergePsychubeState()
   index.html                 the app shell (header/footer + all 23 modals)
   app.js                     the whole client app (~13,960 lines)
   styles.css                 all styling (~283 KB, one file)
+  themes.css                 GENERATED theme colours (`npm run theme`, scripts/theme/build.mjs, §16.12)
   rotation-export.js         rotation export helper
   serve.py                   dev server (HTTP, not file://)
   AGENTS.md                  this file
@@ -484,6 +485,7 @@ npm run sync          # writes every generated file under data/
 npm run sync:verify   # asserts the invariants (rarity, psychubes, future sight, items)
 npm run sync:assets   # fills the images/ cache from Myssal (items, psychubes, heads, skills)
 npm run sync:prune    # reports unreachable art under images/ (--delete to remove)
+npm run theme           # recolours styles.css for the themes, writes themes.css (§16.12)
 npm run codes:snapshot  # refreshes data/promo_codes.json from the Fandom wiki
 npm run sync:banners    # refreshes data/banner_history.json from the community sheet (§15)
 
@@ -2475,3 +2477,15 @@ The board restyle tried on 2026-12-05 was dropped; it is kept on the branch
    rows drag by their grip, conditions read as if / and / or.
 11. `editor/_test/ui.test.mjs` predates the boards (it expects the Suitcase as the landing page)
    and fails; that failure is older than this revert.
+12. **Themes: Dark (default), Gray, Blue** (owner's rule, 2026-12-07: **every new function, board or
+   modal must be themed too**). White was tried and rejected. `themes.css` is generated; never edit it.
+   - Write plain colours in `styles.css`, then run `npm run theme`: it turns the dark surfaces and
+     muted text into variables and fills in Gray and Blue. Dark keeps the exact colour written.
+   - Inline colours in `app.js` / `tracker.js` / `index.html` templates are not converted: use a class,
+     or `rgb(var(--t-8f8a83))`.
+   - A modal frame uses `rgb(var(--frame))`, its header line `rgb(var(--frame-line))`, its glow
+     `rgba(var(--glow), a)`, its wallpaper `linear-gradient(var(--wall-modal), var(--wall-modal))` first.
+     Only Dark has the orange frame; orange buttons stay orange everywhere.
+   - Look at the new part in all three themes, desktop and phone, before committing.
+   - Exported PNGs are always Dark: every html2canvas call removes `data-theme` in `onclone`.
+   - The choice is in `localStorage["r1999_theme_v1"]`; the button is left of the language button.

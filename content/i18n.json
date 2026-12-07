@@ -1,5 +1,9 @@
 {
   "cn": {
+    "theme.title": "主题",
+    "theme.dark": "深色",
+    "theme.gray": "灰色",
+    "theme.blue": "蓝色",
     "tierlist.searchPsychube": "搜索心相",
     "tierlist.searchMane": "按角色搜索队伍",
     "tierlist.searchArchetype": "搜索体系或角色",
@@ -1033,6 +1037,10 @@
     "planner.wildernessOutput": "每日产出"
   },
   "en": {
+    "theme.title": "Theme",
+    "theme.dark": "Dark",
+    "theme.gray": "Gray",
+    "theme.blue": "Blue",
     "tierlist.searchPsychube": "Search psychube",
     "tierlist.searchMane": "Search team by character",
     "tierlist.searchArchetype": "Search archetype or character",
@@ -2066,6 +2074,10 @@
     "planner.wildernessOutput": "Daily output"
   },
   "vi": {
+    "theme.title": "Giao diện",
+    "theme.dark": "Đen",
+    "theme.gray": "Xám",
+    "theme.blue": "Xanh",
     "tierlist.searchPsychube": "Tìm psychube",
     "tierlist.searchMane": "Tìm đội theo nhân vật",
     "tierlist.searchArchetype": "Tìm archetype, nhân vật",

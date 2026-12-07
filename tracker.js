@@ -1165,7 +1165,7 @@
         <div class="tracker-dist-card">
           <div class="tracker-dist-title">
             <span>Pity Distribution 6✦</span>
-            <span style="font-family:var(--mono-font);font-size:0.65rem;color:#8f8a83;">${sixesDesc.length}</span>
+            <span style="font-family:var(--mono-font);font-size:0.65rem;color:rgb(var(--t-8f8a83));">${sixesDesc.length}</span>
           </div>
           <div class="tracker-dist-bars">${dist6Html}</div>
           <div class="tracker-dist-axis"><span>1</span><span style="left:${((20 - 0.5) / 70 * 100).toFixed(2)}%">20</span><span style="left:${((40 - 0.5) / 70 * 100).toFixed(2)}%">40</span><span style="left:${((60 - 0.5) / 70 * 100).toFixed(2)}%">60</span><span>70</span></div>
@@ -1173,7 +1173,7 @@
         <div class="tracker-dist-card">
           <div class="tracker-dist-title">
             <span>Pity Distribution 5✦</span>
-            <span style="font-family:var(--mono-font);font-size:0.65rem;color:#8f8a83;">${activeSummary.fiveCount}</span>
+            <span style="font-family:var(--mono-font);font-size:0.65rem;color:rgb(var(--t-8f8a83));">${activeSummary.fiveCount}</span>
           </div>
           <div class="tracker-dist-bars">${dist5Html}</div>
           <div class="tracker-dist-axis"><span>1</span><span style="left:${((5 - 0.5) / 20 * 100).toFixed(2)}%">5</span><span style="left:${((10 - 0.5) / 20 * 100).toFixed(2)}%">10</span><span style="left:${((15 - 0.5) / 20 * 100).toFixed(2)}%">15</span><span>20</span></div>
@@ -1306,7 +1306,7 @@
             </tr>
           `;
         }
-        const pityCell = p.rarity === 6 ? `<span style="color:#DD9925;font-weight:700;">${p.pity6}</span>` : p.rarity === 5 ? `<span style="color:#C7AF6C;font-weight:700;">${p.pity5}</span>` : "—";
+        const pityCell = p.rarity === 6 ? `<span style="color:rgb(var(--t-dd9925));font-weight:700;">${p.pity6}</span>` : p.rarity === 5 ? `<span style="color:rgb(var(--t-c7af6c));font-weight:700;">${p.pity5}</span>` : "—";
         const starTag = p.rarity >= 5 ? ` (${p.rarity}✦)` : "";
         return `
           <tr class="${rowClass}">
@@ -1319,7 +1319,7 @@
             </td>
             <td>${escapeHtml(p.banner)}</td>
             <td>${pityCell}</td>
-            <td style="font-family:var(--mono-font);font-size:0.72rem;color:#B5B5B3;">${formatGameTimestamp(p.timestamp)}</td>
+            <td style="font-family:var(--mono-font);font-size:0.72rem;color:rgb(var(--t-b5b5b3));">${formatGameTimestamp(p.timestamp)}</td>
             <td style="white-space:nowrap;">
               <div class="tracker-row-actions">
                 <button type="button" class="btn btn-secondary btn-icon-tool tracker-row-icon-btn" data-edit-idx="${p._idx}" title="Edit" aria-label="Edit">

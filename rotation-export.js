@@ -1331,6 +1331,7 @@
         height,
         windowWidth: Math.max(width, window.innerWidth),
         windowHeight: Math.max(height, window.innerHeight),
+        onclone: (clonedDoc) => clonedDoc.documentElement.removeAttribute("data-theme"), // pictures are always Dark
       });
     } finally {
       host.remove();

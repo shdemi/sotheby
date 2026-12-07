@@ -22,6 +22,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@500;600;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- The saved theme, before the first paint. -->
+  <script>
+    try {
+      const theme = localStorage.getItem("r1999_theme_v1");
+      if (["gray", "blue"].includes(theme)) document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="themes.css" />
   <link rel="stylesheet" href="styles.css" />
   <!-- html2canvas for exporting high quality screenshot -->
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
@@ -156,6 +164,21 @@
         <button type="button" class="btn btn-secondary btn-icon-tool" id="btn-json" title="Import or export JSON" data-i18n-title="toolbar.json">
           <span data-i18n="toolbar.json">JSON</span>
         </button>
+
+        <!-- Theme Dropdown -->
+        <div class="lang-dropdown-wrap" id="theme-dropdown-wrap">
+          <button type="button" class="btn btn-secondary lang-dropdown-btn" id="theme-dropdown-btn" aria-haspopup="true" aria-expanded="false" title="Theme" aria-label="Theme" data-i18n-title="theme.title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-.6-1.4-.6-2.3c0-1 .8-1.7 1.8-1.7H18a3 3 0 0 0 3-3c0-5-4-9-9-9z" /><circle cx="7.5" cy="11.5" r=".9" /><circle cx="10.5" cy="7.5" r=".9" /><circle cx="15" cy="7.8" r=".9" /></svg>
+          </button>
+          <div class="lang-dropdown-menu" id="theme-dropdown-menu" role="menu">
+            <div class="nav-dropdown-head" data-i18n="theme.title">Theme</div>
+            <div class="nav-dropdown-body">
+              <button type="button" class="lang-dropdown-item theme-item" data-theme-pick="dark" role="menuitemradio"><span class="theme-swatch" data-swatch="dark"></span><span data-i18n="theme.dark">Dark</span></button>
+              <button type="button" class="lang-dropdown-item theme-item" data-theme-pick="gray" role="menuitemradio"><span class="theme-swatch" data-swatch="gray"></span><span data-i18n="theme.gray">Gray</span></button>
+              <button type="button" class="lang-dropdown-item theme-item" data-theme-pick="blue" role="menuitemradio"><span class="theme-swatch" data-swatch="blue"></span><span data-i18n="theme.blue">Blue</span></button>
+            </div>
+          </div>
+        </div>
 
         <!-- Language Dropdown -->
         <div class="lang-dropdown-wrap" id="lang-dropdown-wrap">
@@ -1349,7 +1372,7 @@
             </div>
             <div id="char-decor-collapse-content" class="options-flat-content">
               <div style="display: flex; flex-direction: column; gap: 6px;">
-                <span style="font-family: var(--primary-font); font-size: 0.68rem; font-weight: 700; color: #E7D9CB; text-transform: uppercase; letter-spacing: 0.08em;" data-i18n="detail.background">Background</span>
+                <span style="font-family: var(--primary-font); font-size: 0.68rem; font-weight: 700; color: rgb(var(--t-e7d9cb)); text-transform: uppercase; letter-spacing: 0.08em;" data-i18n="detail.background">Background</span>
                 <div class="archetype-grid">
                   <label class="archetype-grid-item">
                     <input type="checkbox" id="check-show-none-pattern-bg" />
@@ -1366,7 +1389,7 @@
               </div>
 
               <div style="display: flex; flex-direction: column; gap: 6px; padding-top: 6px; border-top: 1px dashed rgba(255, 255, 255, 0.08);">
-                <span style="font-family: var(--primary-font); font-size: 0.68rem; font-weight: 700; color: #E7D9CB; text-transform: uppercase; letter-spacing: 0.08em;" data-i18n="detail.border">Border</span>
+                <span style="font-family: var(--primary-font); font-size: 0.68rem; font-weight: 700; color: rgb(var(--t-e7d9cb)); text-transform: uppercase; letter-spacing: 0.08em;" data-i18n="detail.border">Border</span>
                 <div class="archetype-grid">
                   <label class="archetype-grid-item">
                     <input type="checkbox" id="check-show-none-pattern-border" />

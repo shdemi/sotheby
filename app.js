@@ -1082,6 +1082,33 @@ function hexToRgba(color, alpha) {
   return color;
 }
 
+/** A colour the person picked in Styling, or the theme's own while it is still the default. */
+function themedColor(value, defaults, themeValue) {
+  return !value || defaults.includes(String(value).toLowerCase()) ? themeValue : value;
+}
+
+/* ---------------- Site theme ---------------- */
+
+const THEME_STORAGE_KEY = "r1999_theme_v1";
+
+function setSiteTheme(theme) {
+  if (theme === "dark") delete document.documentElement.dataset.theme;
+  else document.documentElement.dataset.theme = theme;
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, theme);
+  } catch {}
+  syncThemeMenu();
+}
+
+function syncThemeMenu() {
+  const current = document.documentElement.dataset.theme || "dark";
+  document.querySelectorAll("[data-theme-pick]").forEach((btn) => {
+    const on = btn.dataset.themePick === current;
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-checked", String(on));
+  });
+}
+
 function applyCustomAppearance() {
   const app = displayOptions.appearance || DEFAULT_THEME_APPEARANCE;
   const showcaseBoard = document.getElementById("showcase-board");
@@ -1103,14 +1130,15 @@ function applyCustomAppearance() {
       showcaseBoard.style.backgroundRepeat = "no-repeat";
     } else {
       showcaseBoard.style.backgroundImage = "none";
-      showcaseBoard.style.backgroundColor = app.boardBg || "#111111";
+      // A colour nobody changed follows the theme.
+      showcaseBoard.style.backgroundColor = themedColor(app.boardBg, ["#111111"], "");
     }
     showcaseBoard.style.setProperty("--board-font", fontValue);
     showcaseBoard.style.fontFamily = fontValue;
   }
 
   if (boardTitleLabel) {
-    boardTitleLabel.style.color = app.boardTitleColor || "rgba(244, 239, 233, 0.84)";
+    boardTitleLabel.style.color = themedColor(app.boardTitleColor, ["#f4efe9"], "rgba(var(--t-f4efe9), 0.84)");
     const size = app.boardTitleSize !== undefined ? app.boardTitleSize : 0.74;
     boardTitleLabel.style.fontSize = `${size}rem`;
     boardTitleLabel.style.fontFamily = fontValue;
@@ -1122,7 +1150,7 @@ function applyCustomAppearance() {
   const rawBhBg = app.boardHeaderBg || "transparent";
   const boardHeaderBgFinal = (rawBhBg === "transparent") ? "transparent" : hexToRgba(rawBhBg, bhOpacity);
   document.documentElement.style.setProperty("--board-header-bg", boardHeaderBgFinal);
-  document.documentElement.style.setProperty("--board-header-border-color", app.boardHeaderBorderColor || "rgba(255, 255, 255, 0.1)");
+  document.documentElement.style.setProperty("--board-header-border-color", themedColor(app.boardHeaderBorderColor, ["rgba(255, 255, 255, 0.1)"], "rgba(255, 255, 255, 0.1)"));
   document.documentElement.style.setProperty("--board-header-border-width", `${app.boardHeaderBorderWidth !== undefined ? app.boardHeaderBorderWidth : 1}px`);
   document.documentElement.style.setProperty("--board-header-spacing", `${app.spacingHeaderToTiers !== undefined ? app.spacingHeaderToTiers : 20}px`);
 
@@ -1159,7 +1187,7 @@ function applyCustomAppearance() {
   document.documentElement.style.setProperty("--unowned-char-opacity", app.unownedOpacity !== undefined ? app.unownedOpacity : 0.35);
 
   // Character Name Color
-  document.documentElement.style.setProperty("--char-name-color", app.charNameColor || "rgba(244, 239, 233, 0.8)");
+  document.documentElement.style.setProperty("--char-name-color", themedColor(app.charNameColor, ["#ffffff"], "rgba(var(--t-f4efe9), 0.8)"));
 
   // Chess Pieces Variables
   document.documentElement.style.setProperty("--chess-piece-size", `${app.chessPiecesSize !== undefined ? app.chessPiecesSize : 20}px`);
@@ -4962,6 +4990,7 @@ async function exportTeamsPng(includeUnused = false) {
       scrollX: 0,
       scrollY: 0,
       onclone: (clonedDoc) => {
+        clonedDoc.documentElement.removeAttribute("data-theme"); // pictures are always Dark
         clonedDoc.querySelectorAll(".team-export-sheet img").forEach((img) => img.removeAttribute("loading"));
       },
     });
@@ -7395,7 +7424,7 @@ function renderItemStickerHtml(itemOrName, qty = null, extraClass = "") {
   if (!item) {
     const fallbackTitle = typeof itemOrName === "string" ? escapeHtml(itemOrName) : "";
     const qtyHtml = qty !== null && qty !== undefined ? `<span class="item-sticker-qty">${formatMaterialQuantity(qty)}</span>` : "";
-    return `<div class="item-sticker ${extraClass}" title="${fallbackTitle}"><div style="padding:4px;font-size:9px;color:#8f8a83;text-align:center;word-break:break-all;">${fallbackTitle}</div>${qtyHtml}</div>`;
+    return `<div class="item-sticker ${extraClass}" title="${fallbackTitle}"><div style="padding:4px;font-size:9px;color: rgb(var(--t-8f8a83));text-align:center;word-break:break-all;">${fallbackTitle}</div>${qtyHtml}</div>`;
   }
   const qtyHtml = qty !== null && qty !== undefined ? `<span class="item-sticker-qty">${formatMaterialQuantity(qty)}</span>` : "";
   const title = escapeHtml(item.name || "");
@@ -9829,7 +9858,7 @@ function renderItemDetail() {
         </div>
         <div class="material-detail-info">
           <h3 class="material-detail-name">${escapeHtml(displayName)}</h3>
-          <span class="material-detail-stars" style="font-size: 0.72rem; color: #ED7D31; font-weight: 700;">${"✦".repeat(item.rarity || 1)}</span>
+          <span class="material-detail-stars" style="font-size: 0.72rem; color: rgb(var(--t-ed7d31)); font-weight: 700;">${"✦".repeat(item.rarity || 1)}</span>
           ${displayCategory ? `<span class="flag" style="width: max-content;">${escapeHtml(displayCategory)}</span>` : ""}
           ${displayDesc ? `<p class="material-detail-desc">${escapeHtml(displayDesc)}</p>` : ""}
           ${displayUsage ? `<p class="material-detail-usage"><strong>${isVi ? "Công dụng:" : (isCn ? "用途:" : "Usage:")}</strong> ${escapeHtml(displayUsage)}</p>` : ""}
@@ -10080,7 +10109,7 @@ function renderPsychubeDetail() {
               (sp) => `
             <div class="psychube-stat-item">
               <span class="psychube-stat-name">${escapeHtml(sp.name)}</span>
-              <span class="psychube-stat-val" style="color: #ED7D31;">${escapeHtml(sp.val)}</span>
+              <span class="psychube-stat-val" style="color: rgb(var(--t-ed7d31));">${escapeHtml(sp.val)}</span>
             </div>`
             )
             .join("")}
@@ -10129,7 +10158,7 @@ function renderPsychubeDetail() {
               (sp) => `
             <div class="psychube-stat-item">
               <span class="psychube-stat-name">${escapeHtml(sp.name)}</span>
-              <span class="psychube-stat-val" style="color: #ED7D31;">${escapeHtml(sp.val)}</span>
+              <span class="psychube-stat-val" style="color: rgb(var(--t-ed7d31));">${escapeHtml(sp.val)}</span>
             </div>`
             )
             .join("")}
@@ -10254,8 +10283,8 @@ function renderGlossaryDetail() {
       <div class="glossary-detail-head">
         <div>
           <h3 class="glossary-detail-title">${escapeHtml(title)}</h3>
-          ${!isCn && term.nameZh ? `<span style="font-size: 0.82rem; color: #8f8a83; margin-top: 4px; display: block;">${escapeHtml(term.nameZh)}</span>` : ""}
-          ${isCn && term.nameEn ? `<span style="font-size: 0.82rem; color: #8f8a83; margin-top: 4px; display: block;">${escapeHtml(term.nameEn)}</span>` : ""}
+          ${!isCn && term.nameZh ? `<span style="font-size: 0.82rem; color: rgb(var(--t-8f8a83)); margin-top: 4px; display: block;">${escapeHtml(term.nameZh)}</span>` : ""}
+          ${isCn && term.nameEn ? `<span style="font-size: 0.82rem; color: rgb(var(--t-8f8a83)); margin-top: 4px; display: block;">${escapeHtml(term.nameEn)}</span>` : ""}
         </div>
         ${tag ? `<span class="glossary-detail-tag">${escapeHtml(tag)}</span>` : ""}
       </div>
@@ -11955,7 +11984,7 @@ function renderBuildsDetail() {
     profileMetaHtml = `
       <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px;">
         ${afflatusHtml}
-        <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.7rem; color: #ECE5D9;">
+        <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.7rem; color: rgb(var(--t-ece5d9));">
           <img src="${escapeHtml(dmgIcon)}" alt="${escapeHtml(dmgLabel)}" style="width: 14px; height: 14px; object-fit: contain;" />
           ${escapeHtml(dmgLabel)}
         </span>
@@ -22265,6 +22294,24 @@ function setupEventListeners() {
   const langDropdownBtn = document.getElementById("lang-dropdown-btn");
   const cnDropdownWrap = document.getElementById("cn-dropdown-wrap");
   const cnDropdownBtn = document.getElementById("cn-dropdown-btn");
+  const themeDropdownWrap = document.getElementById("theme-dropdown-wrap");
+  const themeDropdownBtn = document.getElementById("theme-dropdown-btn");
+  const closeThemeDropdown = () => {
+    themeDropdownWrap.classList.remove("open");
+    themeDropdownBtn.setAttribute("aria-expanded", "false");
+  };
+  themeDropdownBtn.addEventListener("click", () => {
+    themeDropdownBtn.setAttribute("aria-expanded", String(themeDropdownWrap.classList.toggle("open")));
+  });
+  themeDropdownWrap.querySelectorAll("[data-theme-pick]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      setSiteTheme(btn.dataset.themePick);
+      closeThemeDropdown();
+    });
+  });
+  // Capture: the other dropdown buttons stop their clicks from bubbling.
+  document.addEventListener("click", (e) => { if (!themeDropdownWrap.contains(e.target)) closeThemeDropdown(); }, true);
+  syncThemeMenu();
   const closeCnDropdown = () => {
     if (cnDropdownWrap) cnDropdownWrap.classList.remove("open");
     if (cnDropdownBtn) cnDropdownBtn.setAttribute("aria-expanded", "false");
@@ -22388,6 +22435,7 @@ function setupEventListeners() {
     if (e.key !== "Escape") return;
     closeNavMenu();
     closeCnDropdown();
+    closeThemeDropdown();
     if (langDropdownWrap) langDropdownWrap.classList.remove("open");
     if (langDropdownBtn) langDropdownBtn.setAttribute("aria-expanded", "false");
   });
@@ -22673,6 +22721,7 @@ function setupEventListeners() {
         windowWidth: Math.max(window.innerWidth, EXPORT_FRAME_WIDTH),
         windowHeight: 900,
         onclone: (clonedDoc, clonedBoard) => {
+          clonedDoc.documentElement.removeAttribute("data-theme"); // pictures are always Dark
           // iOS cannot draw a canvas past 4096px a side; html2canvas reads the scale after this.
           options.scale = Math.min(2, Math.floor((4096 / Math.max(clonedBoard.offsetWidth, clonedBoard.offsetHeight)) * 100) / 100);
           const clonedImgs = clonedDoc.querySelectorAll("#showcase-board img");
