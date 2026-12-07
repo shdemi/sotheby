@@ -5029,36 +5029,247 @@
       "predicted": false
     },
     {
-      "id": "global:pred:event:2026-09-24:10x-free-summons-kestrel-s-aria:148",
+      "id": "global:overview:4.0:2026-12-17:critters-fry-day:10",
       "server": "global",
       "kind": "event",
-      "category": "Sign-In",
-      "name": "10x Free Summons: Kestrel's Aria",
-      "nameZh": "登录送十连·红隼奏鸣",
+      "category": "Side Event",
+      "name": "Critters Fry-Day",
+      "nameZh": "",
       "version": "4.0",
       "start": "2026-12-17",
       "end": "2027-01-28",
-      "banner": "images/events/merui40_login1_V-AT.webp",
-      "predicted": true,
-      "lagDays": 84,
-      "cnStart": "2026-09-24",
-      "cnEnd": "2026-11-05"
+      "banner": "images/events/merui40_critterfryday_V-AT.webp",
+      "predicted": false,
+      "subtitle": "Match-3 Mini-Game",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "durationText": "After the version update on 2026-12-17 ▸ 2027-01-28 04:59 (UTC-5)",
+      "details": "Clear match-three stages in [Regular Hours] and [Midnight Madness] modes to earn Lorelei's free garment and upgrade materials.",
+      "rewards": [
+        {
+          "item": "Lorelei Theme Garment: Song of the Skeletal Reefs",
+          "count": 1
+        },
+        {
+          "item": "Gluttony",
+          "count": null
+        },
+        {
+          "item": "Sonorous Knell",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "priority": 65
     },
     {
       "id": "global:pred:event:2026-09-24:garment-sale-selection:146",
       "server": "global",
       "kind": "event",
       "category": "Side Event",
-      "name": "Garment Sale Selection",
+      "name": "Days by the Shore & Cut-to-fit Garment",
       "nameZh": "成衣订购惠选",
       "version": "4.0",
       "start": "2026-12-17",
       "end": "2027-01-28",
-      "banner": "images/events/merui40_garment_discount_V-AT.webp",
-      "predicted": true,
-      "lagDays": 84,
+      "banner": "images/events/merui40_days_by_shore.jpg",
+      "predicted": false,
       "cnStart": "2026-09-24",
-      "cnEnd": "2026-11-05"
+      "cnEnd": "2026-11-05",
+      "subtitle": "37's Free Euphoria & Garment Voucher Login Gifts",
+      "eligibility": "Complete the main story 1ST-01 [Wretched Brats].",
+      "durationText": "After the version update on 2026-12-17 ▸ 2027-01-28 04:59 (UTC-5)",
+      "details": "Log in during the event to claim [Cocoon of Myths · 37] (instantly unlocks & maxes 37's Euphoria), 37's new 6★ Psychube [Flows in All Things Alike], and a 390 Crystal Drops discount voucher for 'Utopia Aglow' Series Garments.",
+      "rewards": [
+        {
+          "item": "Cocoon of Myths · 37",
+          "count": 1
+        },
+        {
+          "item": "6-Star Psychube: Flows in All Things Alike",
+          "count": 1
+        },
+        {
+          "item": "'Utopia Aglow' Garment Voucher (390 Crystal Drops)",
+          "count": 1
+        }
+      ],
+      "priority": 85
+    },
+    {
+      "id": "global:overview:4.0:2026-12-17:euphoria-and-lucidity:12",
+      "server": "global",
+      "kind": "event",
+      "category": "Side Event",
+      "name": "Euphoria and Lucidity",
+      "nameZh": "",
+      "version": "4.0",
+      "start": "2026-12-17",
+      "end": "2027-01-28",
+      "predicted": false,
+      "subtitle": "Euphoria Trial & Material Event",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "durationText": "After the version update on 2026-12-17 ▸ 2027-01-28 04:59 (UTC-5)",
+      "details": "Experience newly unlocked Euphoria enhancements and claim stamina/growth rewards.",
+      "rewards": [
+        {
+          "item": "Jar of Picrasma Candy",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "priority": 45
+    },
+    {
+      "id": "global:overview:4.0:2026-12-17:greetings-from-the-suitcase:13",
+      "server": "global",
+      "kind": "event",
+      "category": "Side Event",
+      "name": "Greetings from the Suitcase",
+      "nameZh": "",
+      "version": "4.0",
+      "start": "2026-12-17",
+      "end": "2027-01-28",
+      "banner": "images/events/greetings_from_the_suitcase.jpg",
+      "predicted": false,
+      "subtitle": "Returnee Invitation Event",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "durationText": "After the version update on 2026-12-17 ▸ 2027-01-28 04:59 (UTC-5)",
+      "details": "Invite eligible returning players to complete tasks and earn Clear Drops.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        }
+      ],
+      "priority": 30
+    },
+    {
+      "id": "global:overview:4.0:2026-12-17:mane-s-bulletin:17",
+      "server": "global",
+      "kind": "event",
+      "category": "Time-Limited",
+      "name": "Mane's Bulletin",
+      "nameZh": "",
+      "version": "4.0",
+      "start": "2026-12-17",
+      "end": "2027-01-28",
+      "banner": "images/events/merui40_manes_V-AT.webp",
+      "predicted": false,
+      "subtitle": "Featured Raid Observations",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "durationText": "After the version update on 2026-12-17 ▸ 2027-01-28 04:59 (UTC-5)",
+      "details": "Targets: [The Bullet-Torn Winter] (Mineral), [The Sun's Thrall] (Mineral), [Distortion of Faith Type II] (Weakness: Beast, Intellect).",
+      "rewards": [
+        {
+          "item": "Gluttony",
+          "count": null
+        },
+        {
+          "item": "Crystal Casket",
+          "count": null
+        },
+        {
+          "item": "Sonorous Knell",
+          "count": null
+        },
+        {
+          "item": "Greed",
+          "count": null
+        },
+        {
+          "item": "Polarization",
+          "count": null
+        },
+        {
+          "item": "Resonance Materials",
+          "count": null
+        },
+        {
+          "item": "Insight Materials",
+          "count": null
+        }
+      ],
+      "priority": 75
+    },
+    {
+      "id": "global:pred:event:2026-09-24:suitcase-friendship-inspiration-from-a-true-frie:145",
+      "server": "global",
+      "kind": "event",
+      "category": "Side Event",
+      "name": "Night of Endless Melodies (Mystery Box Carnival Hub)",
+      "nameZh": "箱装友谊·益友的启发",
+      "version": "4.0",
+      "start": "2026-12-17",
+      "end": "2027-01-28",
+      "banner": "images/events/merui40_luxurious_gifts.jpg",
+      "predicted": false,
+      "cnStart": "2026-09-24",
+      "cnEnd": "2026-11-05",
+      "subtitle": "Free Unowned 6★ & Selectable Euphoria 6★ Event Hub",
+      "eligibility": "Complete the main story 1ST-01 [Wretched Brats].",
+      "durationText": "After the version update on 2026-12-17 ▸ 2027-01-28 04:59 (UTC-5) | Sub-events from 2026-12-24 05:00 (UTC-5)",
+      "details": "Claim [Starlit Plectrum] x5 on first login and 1 daily (up to 16 total) to unlock all curtain rewards including [Wondrous Invitation] (random unowned 6★) and [Friendship in Suitcase · Kindred Spirit] (selectable Euphoria 6★). Also includes [Art of Illumination] (Dec 24 – Jan 28) and [To Compose a Life] (Dec 24 – Jan 07).",
+      "rewards": [
+        {
+          "item": "Wondrous Invitation (Random Unowned 6★)",
+          "count": 1
+        },
+        {
+          "item": "Friendship in Suitcase · Kindred Spirit (Selectable Euphoria 6★)",
+          "count": 1
+        },
+        {
+          "item": "Album of Wanderings (Selectable 5★)",
+          "count": 1
+        },
+        {
+          "item": "Unitone · The Unswerving Navigator",
+          "count": 5
+        },
+        {
+          "item": "Unitone · To Be and to Burn",
+          "count": 5
+        },
+        {
+          "item": "Cocoon of Myths",
+          "count": 1
+        },
+        {
+          "item": "Gluttony",
+          "count": 1
+        },
+        {
+          "item": "Crystal Casket",
+          "count": 1
+        },
+        {
+          "item": "Clear Drop",
+          "count": 500
+        },
+        {
+          "item": "Collectible: 'The Glittering Night' Kaleidoscope",
+          "count": 1
+        },
+        {
+          "item": "Limited Building: Moon Rabbit Shrine",
+          "count": 1
+        },
+        {
+          "item": "Dynamic Portrait: Lost in Camelot",
+          "count": 1
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "priority": 85
     },
     {
       "id": "global:pred:event:2026-09-24:pa-gur-yv-y-porthaur:1",
@@ -5069,76 +5280,452 @@
       "nameZh": "应门者",
       "version": "4.0",
       "start": "2026-12-17",
-      "end": "2027-01-28",
-      "banner": "images/events/400px-Banner_应门者_KUyO.png",
-      "predicted": true,
-      "lagDays": 84,
+      "end": "2027-01-25",
+      "banner": "images/events/merui40_cover_V-AT.webp",
+      "predicted": false,
       "cnStart": "2026-09-24",
-      "cnEnd": "2026-11-05"
+      "cnEnd": "2026-11-05",
+      "subtitle": "Main Event & New Main Story Chapter 14",
+      "eligibility": "Complete main story 1ST-16 [Heaven Apostles] (Event) / [On Another's Sorrow] (Chapter 14 & Special Chapter: Ship of State).",
+      "durationText": "After the version update on 2026-12-17 ▸ 2027-01-25 04:59 (UTC-5)",
+      "details": "Play the new Main Story Chapter 14 [Pa gur yv y porthaur?], Special Chapter [Ship of State], and event stages to earn [Jubilee Ticket] and [Picrasma Musical Candy].",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Jubilee Ticket",
+          "count": null
+        },
+        {
+          "item": "Picrasma Musical Candy",
+          "count": null
+        }
+      ],
+      "priority": 100
+    },
+    {
+      "id": "global:overview:4.0:2026-12-17:portrait-of-the-past:15",
+      "server": "global",
+      "kind": "event",
+      "category": "Side Event",
+      "name": "Portrait of the Past",
+      "nameZh": "",
+      "version": "4.0",
+      "start": "2026-12-17",
+      "end": null,
+      "predicted": false,
+      "subtitle": "Recreations of the Past",
+      "eligibility": "Complete the main story 1ST-01 [Wretched Brats].",
+      "durationText": "After the version update on 2026-12-17 (UTC-5) ▸ Permanent",
+      "details": "Claim [37 of the Past] and [Semmelweis of the Past] for free to change the appearance of your Home Character.",
+      "rewards": [
+        {
+          "item": "Portrait of the Past: 37 of the Past",
+          "count": 1
+        },
+        {
+          "item": "Portrait of the Past: Semmelweis of the Past",
+          "count": 1
+        }
+      ],
+      "priority": 45
     },
     {
       "id": "global:pred:event:2026-09-24:roar-jukebox-collector-s-master:147",
       "server": "global",
       "kind": "event",
       "category": "Side Event",
-      "name": "Roar Jukebox: Collector's Master",
+      "name": "Roar Jukebox: Master Tape",
       "nameZh": "吼吼点唱机·典藏母盘",
       "version": "4.0",
       "start": "2026-12-17",
       "end": "2027-01-27",
-      "banner": "images/events/merui40_roar1_V-AT.webp",
-      "predicted": true,
-      "lagDays": 84,
+      "banner": "images/events/merui40_roar3_V-AT.webp",
+      "predicted": false,
       "cnStart": "2026-09-24",
-      "cnEnd": "2026-11-04"
+      "cnEnd": "2026-11-04",
+      "subtitle": "Free Festival-Version Roar Jukebox",
+      "eligibility": "Complete the main story 1ST-01 [Wretched Brats].",
+      "durationText": "After the version update on 2026-12-17 ▸ 2027-01-27 04:59 (UTC-5)",
+      "details": "Unlock [Collector's Edition] of [Roar Jukebox: Master Tape] for free. Reach Decibel Lv. 10 to claim [Pick-Your-Own Garment Chest] (Satsuki, Baby Blue, Desert Flannel, or a Bespoke Garment worth 880 Crystal Drops).",
+      "rewards": [
+        {
+          "item": "Pick-Your-Own Garment Chest (or 880 Crystal Drop Bespoke Voucher)",
+          "count": 1
+        }
+      ],
+      "priority": 65
     },
     {
-      "id": "global:pred:event:2026-09-24:suitcase-friendship-inspiration-from-a-true-frie:145",
+      "id": "global:overview:4.0:2026-12-17:roar-jukebox-the-empty-seat:22",
       "server": "global",
       "kind": "event",
-      "category": "Side Event",
-      "name": "Suitcase Friendship: Inspiration from a True Friend",
-      "nameZh": "箱装友谊·益友的启发",
+      "category": "Time-Limited",
+      "name": "Roar Jukebox: The Empty Seat",
+      "nameZh": "",
+      "version": "4.0",
+      "start": "2026-12-17",
+      "end": "2027-01-27",
+      "banner": "images/events/merui40_roar1_V-AT.webp",
+      "predicted": false,
+      "subtitle": "Version 4.0 Battle Pass",
+      "eligibility": "Complete the main story 1ST-01 [Wretched Brats].",
+      "durationText": "After the version update on 2026-12-17 ▸ 2027-01-27 04:59 (UTC-5)",
+      "details": "Collector's Edition unlocks Kiperina's limited garment [Star Shepherdess] at Decibel Lv. 10. Deluxe Edition grants +10 Decibel Levels and bonus materials.",
+      "rewards": [
+        {
+          "item": "Kiperina Limited Garment: Star Shepherdess",
+          "count": 1
+        },
+        {
+          "item": "Crystal Casket",
+          "count": null
+        },
+        {
+          "item": "Unilog",
+          "count": null
+        },
+        {
+          "item": "Lakeside Ripple",
+          "count": null
+        },
+        {
+          "item": "Exclusive Dynamic Portrait (Deluxe)",
+          "count": 1
+        },
+        {
+          "item": "Immaterial Battery (Deluxe)",
+          "count": 1
+        },
+        {
+          "item": "Sonorous Knell (Deluxe)",
+          "count": 5
+        },
+        {
+          "item": "Jar of Picrasma Candy (Deluxe)",
+          "count": 3
+        }
+      ],
+      "priority": 10,
+      "isShopPass": true
+    },
+    {
+      "id": "global:overview:4.0:2026-12-17:the-silver-jubilee-book-of-deeds:16",
+      "server": "global",
+      "kind": "event",
+      "category": "Time-Limited",
+      "name": "The Silver Jubilee & Book of Deeds",
+      "nameZh": "",
       "version": "4.0",
       "start": "2026-12-17",
       "end": "2027-01-28",
-      "banner": "images/events/merui40_greetings_V-AT.webp",
-      "predicted": true,
-      "lagDays": 84,
-      "cnStart": "2026-09-24",
-      "cnEnd": "2026-11-05"
+      "predicted": false,
+      "subtitle": "Main Event Shop & Task Progression",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "durationText": "Book of Deeds: 2026-12-17 ▸ 2027-01-25 04:59 | Event Shop: 2026-12-17 ▸ 2027-01-28 04:59 (UTC-5)",
+      "details": "Complete [Book of Deeds] tasks and farm stages for [Jubilee Ticket] to exchange in [The Silver Jubilee] event shop.",
+      "rewards": [
+        {
+          "item": "New 6-Star Psychube: Atop the Tempest",
+          "count": 1
+        },
+        {
+          "item": "Immaterial Photoscope",
+          "count": null
+        },
+        {
+          "item": "Gluttony",
+          "count": null
+        },
+        {
+          "item": "Crystal Casket",
+          "count": null
+        },
+        {
+          "item": "Unilog",
+          "count": null
+        },
+        {
+          "item": "[For Grace and Glory] Theme Islands & Buildings",
+          "count": null
+        },
+        {
+          "item": "Vision Blocks",
+          "count": null
+        },
+        {
+          "item": "Delicate Insight & Resonance Materials",
+          "count": null
+        },
+        {
+          "item": "Old Tickets, Dusts, Sharpodonties",
+          "count": null
+        }
+      ],
+      "priority": 85
     },
     {
       "id": "global:pred:event:2026-09-24:to-the-sky-once-young:154",
       "server": "global",
       "kind": "event",
       "category": "Character Story",
-      "name": "To The Sky Once Young",
+      "name": "To the Sky Once Young",
       "nameZh": "致曾年轻的天空",
       "version": "4.0",
       "start": "2026-12-17",
       "end": "2027-01-28",
       "banner": "images/events/merui40_story3_V-AT.webp",
-      "predicted": true,
-      "lagDays": 84,
+      "predicted": false,
       "cnStart": "2026-09-24",
-      "cnEnd": "2026-11-05"
+      "cnEnd": "2026-11-05",
+      "subtitle": "Huntsworn Lilya's Character Story",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "durationText": "After the version update on 2026-12-17 ▸ 2027-01-28 04:59 (UTC-5)",
+      "details": "Adjust Lilya's firing angle and boost her damage to strike enemies at the point of impact.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "priority": 70
+    },
+    {
+      "id": "global:overview:4.0:2026-12-17:version-4-0-garment-shop-reruns-wilderness-pack:23",
+      "server": "global",
+      "kind": "event",
+      "category": "Time-Limited",
+      "name": "Version 4.0 Garment Shop, Reruns & Wilderness Pack",
+      "nameZh": "",
+      "version": "4.0",
+      "start": "2026-12-17",
+      "end": "2027-01-28",
+      "banner": "images/events/merui40_wilderness_V-AT.webp",
+      "predicted": false,
+      "subtitle": "Utopia Aglow, Card #0 to #21 & Past Garments",
+      "durationText": "After the version update on 2026-12-17 ▸ 2027-01-28 04:59 (UTC-5)",
+      "details": "New garments: Beryl [Plucking the Strings of Fate] ($14.99 / 1,680 Crystal Drops), Voyager [With the Surge of the Cosmic Tide] ($9.99 / 1,080 Crystal Drops), Huntsworn Lilya [Rainbow-Colored Crown] ($14.99 / 1,680 Crystal Drops), 10 returning garment series, and [For Grace and Glory] Wilderness theme pack.",
+      "rewards": [
+        {
+          "item": "Beryl Garment: Plucking the Strings of Fate",
+          "count": 1
+        },
+        {
+          "item": "Voyager Garment: With the Surge of the Cosmic Tide",
+          "count": 1
+        },
+        {
+          "item": "Huntsworn Lilya Garment: Rainbow-Colored Crown",
+          "count": 1
+        },
+        {
+          "item": "Wilderness Theme Pack: For Grace and Glory",
+          "count": 1
+        }
+      ],
+      "priority": 10,
+      "isShopPass": true
+    },
+    {
+      "id": "global:pred:event:2026-09-24:10x-free-summons-kestrel-s-aria:148",
+      "server": "global",
+      "kind": "event",
+      "category": "Sign-In",
+      "name": "Version 4.0 Log-In Events: Pa gur yv y porthaur? & Sonata of a Falcon",
+      "nameZh": "登录送十连·红隼奏鸣",
+      "version": "4.0",
+      "start": "2026-12-17",
+      "end": "2027-01-28",
+      "banner": "images/events/merui40_login2_V-AT.webp",
+      "predicted": false,
+      "cnStart": "2026-09-24",
+      "cnEnd": "2026-11-05",
+      "subtitle": "30 Free Summons in Total",
+      "eligibility": "Complete the main story 1ST-01 [Wretched Brats].",
+      "durationText": "Part I: 2026-12-17 ▸ 2027-01-07 04:59 | Part II: 2027-01-07 05:00 ▸ 2027-01-28 04:59 (UTC-5)",
+      "details": "Sign in 10 days in each part to claim Unilog x10 per part (Unilog x20 total), plus log in during the version to get a free [Decatone · The Unswerving Navigator] (10x summon).",
+      "rewards": [
+        {
+          "item": "Unilog",
+          "count": 20
+        },
+        {
+          "item": "Decatone · The Unswerving Navigator",
+          "count": 1
+        }
+      ],
+      "priority": 90
+    },
+    {
+      "id": "global:overview:4.0:2026-12-18:focused-flashback:18",
+      "server": "global",
+      "kind": "event",
+      "category": "Time-Limited",
+      "name": "Focused Flashback",
+      "nameZh": "",
+      "version": "4.0",
+      "start": "2026-12-18",
+      "end": "2027-01-28",
+      "banner": "images/events/merui40_flashback_V-AT.webp",
+      "predicted": false,
+      "subtitle": "New Regularly Updated Mode",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "durationText": "2026-12-18 05:00 ▸ 2027-01-28 04:59 (UTC-5)",
+      "details": "Deploy multiple teams to challenge stages within round limits, earn stars, and exchange [Primordial Pattern] in [Brainwave Shop].",
+      "rewards": [
+        {
+          "item": "Primordial Pattern",
+          "count": null
+        },
+        {
+          "item": "Unilog · Ripples on the Water",
+          "count": null
+        },
+        {
+          "item": "Banner of Wonder",
+          "count": null
+        }
+      ],
+      "priority": 75
+    },
+    {
+      "id": "global:overview:4.0:2026-12-24:a-snowflake-like-no-other:14",
+      "server": "global",
+      "kind": "event",
+      "category": "Side Event",
+      "name": "A Snowflake Like No Other",
+      "nameZh": "",
+      "version": "4.0",
+      "start": "2026-12-24",
+      "end": "2027-01-12",
+      "predicted": false,
+      "subtitle": "Festival Side Event",
+      "eligibility": "Complete the main story 1ST-01 [Wretched Brats].",
+      "durationText": "2026-12-24 05:00 ▸ 2027-01-12 04:59 (UTC-5)",
+      "details": "Participate in the event to earn various rewards.",
+      "rewards": [
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "priority": 55
+    },
+    {
+      "id": "global:overview:4.0:2026-12-24:auguries-of-innocence:5",
+      "server": "global",
+      "kind": "event",
+      "category": "Anecdote",
+      "name": "Auguries of Innocence",
+      "nameZh": "",
+      "version": "4.0",
+      "start": "2026-12-24",
+      "end": "2027-01-07",
+      "banner": "images/events/merui40_anecdote_V-AT.webp",
+      "predicted": false,
+      "subtitle": "Beryl's Anecdote",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "durationText": "2026-12-24 05:00 ▸ 2027-01-07 04:59 (UTC-5)",
+      "details": "Explore Beryl's darkroom memories to earn her exclusive 5-Star Psychube and Greed.",
+      "rewards": [
+        {
+          "item": "5-Star Psychube",
+          "count": 1
+        },
+        {
+          "item": "Greed",
+          "count": null
+        }
+      ],
+      "priority": 70
+    },
+    {
+      "id": "global:overview:4.0:2026-12-24:free-regulus-theme-garment-the-greatest-chord:8",
+      "server": "global",
+      "kind": "event",
+      "category": "Side Event",
+      "name": "Free Regulus Theme Garment: The Greatest Chord",
+      "nameZh": "",
+      "version": "4.0",
+      "start": "2026-12-24",
+      "end": "2027-01-28",
+      "banner": "images/events/merui40_greatest_chord.jpg",
+      "predicted": false,
+      "subtitle": "[Everlasting Euphony] Special Gift",
+      "eligibility": "Complete the main story 1ST-01 [Wretched Brats].",
+      "durationText": "2026-12-24 05:00 ▸ 2027-01-28 04:59 (UTC-5)",
+      "details": "Log in during the event to claim Regulus's theme garment [The Greatest Chord] and the Limited Animated Building [Stage of Stars and Songs] for free.",
+      "rewards": [
+        {
+          "item": "Regulus Theme Garment: The Greatest Chord",
+          "count": 1
+        },
+        {
+          "item": "Limited Building: Stage of Stars and Songs",
+          "count": 1
+        }
+      ],
+      "priority": 65
     },
     {
       "id": "global:pred:event:2026-10-10:double-analysis:149",
       "server": "global",
       "kind": "event",
-      "category": "Side Event",
+      "category": "Time-Limited",
       "name": "Double Analysis",
       "nameZh": "双重解析",
       "version": "4.0",
       "start": "2027-01-02",
       "end": "2027-01-12",
       "banner": "images/events/merui40_double_V-AT.webp",
-      "predicted": true,
-      "lagDays": 84,
+      "predicted": false,
       "cnStart": "2026-10-10",
-      "cnEnd": "2026-10-20"
+      "cnEnd": "2026-10-20",
+      "subtitle": "2x Pneuma Analysis Drops",
+      "eligibility": "Complete the main story 2ND-10 [The Chew-Chew Potion].",
+      "durationText": "2027-01-02 05:00 ▸ 2027-01-12 04:59 (UTC-5)",
+      "details": "Double rewards from [Pneuma Analysis] stages (up to 4 times per day; 20 times total).",
+      "rewards": [
+        {
+          "item": "2x Pneuma Analysis Rewards",
+          "count": 20
+        }
+      ],
+      "priority": 75
+    },
+    {
+      "id": "global:overview:4.0:2027-01-07:critter-crash:11",
+      "server": "global",
+      "kind": "event",
+      "category": "Side Event",
+      "name": "Critter Crash",
+      "nameZh": "",
+      "version": "4.0",
+      "start": "2027-01-07",
+      "end": "2027-01-28",
+      "banner": "images/events/merui40_crittercrash_V-AT.webp",
+      "predicted": false,
+      "subtitle": "Roaming in Mor Pankh",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "durationText": "2027-01-07 05:00 ▸ 2027-01-28 04:59 (UTC-5)",
+      "details": "Auto-chess critter battler featuring new start-of-match [Boon] effects and [Let the Stars Guide] strategy.",
+      "rewards": [
+        {
+          "item": "Limited Portrait: Patchwork Stargazer",
+          "count": 1
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "priority": 55
     },
     {
       "id": "global:pred:event:2026-10-15:the-unsworn:155",
@@ -5151,26 +5738,81 @@
       "start": "2027-01-07",
       "end": "2027-01-28",
       "banner": "images/events/merui40_story4_V-AT.webp",
-      "predicted": true,
-      "lagDays": 84,
+      "predicted": false,
       "cnStart": "2026-10-15",
-      "cnEnd": "2026-11-05"
+      "cnEnd": "2026-11-05",
+      "subtitle": "Drake's Character Story",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "durationText": "2027-01-07 05:00 ▸ 2027-01-28 04:59 (UTC-5)",
+      "details": "Guide Drake to find the way out or track down his objective using his abilities to clear a path.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "priority": 70
     },
     {
       "id": "global:pred:event:2026-10-19:roar-carnival-night:150",
       "server": "global",
       "kind": "event",
-      "category": "Side Event",
-      "name": "Roar Carnival Night",
+      "category": "Time-Limited",
+      "name": "Roaring Revelry",
       "nameZh": "吼吼狂欢夜",
       "version": "4.0",
       "start": "2027-01-11",
       "end": "2027-01-27",
       "banner": "images/events/merui40_roar2_V-AT.webp",
-      "predicted": true,
-      "lagDays": 84,
+      "predicted": false,
       "cnStart": "2026-10-19",
-      "cnEnd": "2026-11-04"
+      "cnEnd": "2026-11-04",
+      "subtitle": "Bonus Roar Decibel Tasks",
+      "eligibility": "Complete the main story 1ST-01 [Wretched Brats].",
+      "durationText": "2027-01-11 05:00 ▸ 2027-01-27 04:59 (UTC-5)",
+      "details": "Complete tasks to earn extra Roar Decibels that do not count toward the weekly cap (refreshes Monday 05:00 UTC-5).",
+      "rewards": [
+        {
+          "item": "Roar Decibels",
+          "count": null
+        }
+      ],
+      "priority": 25
+    },
+    {
+      "id": "global:overview:4.0:2027-01-21:silhouettes-along-the-thames:21",
+      "server": "global",
+      "kind": "event",
+      "category": "Warm Up",
+      "name": "Silhouettes Along the Thames",
+      "nameZh": "",
+      "version": "4.0",
+      "start": "2027-01-21",
+      "end": "2027-01-28",
+      "predicted": false,
+      "subtitle": "UTTU Scouting Trip",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "durationText": "2027-01-21 05:00 ▸ 2027-01-28 04:59 (UTC-5)",
+      "details": "Stories flow from lamp-lit shores.",
+      "rewards": [
+        {
+          "item": "Clear Drop",
+          "count": 400
+        },
+        {
+          "item": "Picrasma Candy",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "priority": 75
     },
     {
       "id": "global:pred:event:2026-11-05:a-death-at-romenel-manor:0",

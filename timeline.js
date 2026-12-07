@@ -8,8 +8,8 @@ const TIMELINE_RESET_UTC_HOUR = 10;
 const TIMELINE_STYLE_STORAGE_KEY = "r1999_timeline_style_v2";
 const TIMELINE_DAY_MS = 86400000;
 const TIMELINE_EVENTS_PAST_DAYS = 365;
-const TIMELINE_BAR_H = 36;
-const TIMELINE_BAR_GAP = 10;
+const TIMELINE_BAR_H = 38;
+const TIMELINE_BAR_GAP = 7;
 const TIMELINE_HISTORY_TYPES = new Set(["Debut", "Limited", "Rerun", "Collab"]);
 
 let timelineStyle = "events";
@@ -61,12 +61,15 @@ const timelineArt = (item) => (item.kind === "event" ? item.banner || "" : timel
 // Keyed by name, kind and patch: an event id holds its place in the list, which moves with a sync.
 const TIMELINE_DONE_STORAGE_KEY = "r1999_timeline_done_v1";
 const TIMELINE_SHOW_DONE_STORAGE_KEY = "r1999_timeline_show_done_v1";
+const TIMELINE_HIDE_SHOPS_STORAGE_KEY = "r1999_timeline_hide_shops_v1";
 let timelineDone = new Set();
 let timelineShowDone = false;
+let timelineHideShops = false;
 try {
   const saved = JSON.parse(localStorage.getItem(TIMELINE_DONE_STORAGE_KEY) || "[]");
   if (Array.isArray(saved)) timelineDone = new Set(saved);
   timelineShowDone = localStorage.getItem(TIMELINE_SHOW_DONE_STORAGE_KEY) === "true";
+  timelineHideShops = localStorage.getItem(TIMELINE_HIDE_SHOPS_STORAGE_KEY) === "true";
 } catch {}
 
 function timelineDoneKey(ev) {
@@ -116,13 +119,23 @@ function setupTimelineDone() {
     if (e.target.matches("input[data-done-id]")) timelineSetDone(e.target.dataset.doneId, e.target.checked);
   });
   const show = document.getElementById("timeline-show-done");
-  if (!show) return;
-  show.checked = timelineShowDone;
-  show.addEventListener("change", () => {
-    timelineShowDone = show.checked;
-    try { localStorage.setItem(TIMELINE_SHOW_DONE_STORAGE_KEY, String(timelineShowDone)); } catch {}
-    renderTimelineInPlace();
-  });
+  if (show) {
+    show.checked = timelineShowDone;
+    show.addEventListener("change", () => {
+      timelineShowDone = show.checked;
+      try { localStorage.setItem(TIMELINE_SHOW_DONE_STORAGE_KEY, String(timelineShowDone)); } catch {}
+      renderTimelineInPlace();
+    });
+  }
+  const hideShops = document.getElementById("timeline-hide-shops");
+  if (hideShops) {
+    hideShops.checked = timelineHideShops;
+    hideShops.addEventListener("change", () => {
+      timelineHideShops = hideShops.checked;
+      try { localStorage.setItem(TIMELINE_HIDE_SHOPS_STORAGE_KEY, String(timelineHideShops)); } catch {}
+      renderTimelineInPlace();
+    });
+  }
 }
 
 const timelineMeasure = document.createElement("canvas").getContext("2d");
@@ -131,56 +144,69 @@ function timelineTextWidth(text, font) {
   return timelineMeasure.measureText(text).width * 1.06;
 }
 
-// Every bar takes its colour from its own art: a strong hue in it, at a lightness white text can sit on.
-// Where the bars around it already have that hue, it takes the next one its art offers.
-const timelineHues = new Map(); // art -> { score: 24 hue bins 0..1, light: 0..1 }
-const timelineColors = new Map(); // bar -> colour, so a filter does not recolour the board
-const TIMELINE_KIND_HUES = { Debut: 140, Limited: 352, Collab: 325, Rerun: 45, Ripples: 195, Event: 218, "Version Event": 265, "Character Story": 174, "Side Event": 205, "Time-Limited": 18, "Warm Up": 235, "Sign-In": 150, "Event Rerun": 300 };
-const timelineHueGap = (a, b) => Math.min((a - b + 24) % 24, (b - a + 24) % 24);
+// Locked, refined category palette (inspired by goyfield.moe): one cohesive hue per category
+// with subtle lightness alternation between adjacent lanes so bars stay visually distinct.
+const TIMELINE_CATEGORY_PALETTE = {
+  Debut: [152, 54, 37],
+  Limited: [354, 64, 41],
+  Collab: [328, 56, 43],
+  Event: [214, 62, 43],
+  Rerun: [34, 64, 41],
+  Yearning: [36, 54, 38],
+  Ripples: [192, 56, 37],
+  "Version Event": [6, 64, 41],
+  "Sign-In": [150, 56, 35],
+  "Character Story": [206, 62, 41],
+  Anecdote: [326, 46, 43],
+  "Side Event": [26, 68, 41],
+  "Time-Limited": [258, 46, 44],
+  "Shop & Pass": [220, 18, 33],
+  "Event Rerun": [38, 54, 37],
+  "Warm Up": [215, 28, 39],
+};
 
-function timelineReadArt(src) {
-  if (timelineHues.has(src)) return timelineHues.get(src);
-  const job = new Promise((done) => {
-    const img = new Image();
-    img.onload = () => done(timelineArtHues(img));
-    img.onerror = () => done(null);
-    img.src = src;
-  });
-  timelineHues.set(src, job);
-  return job;
+function timelineKindIconSvg(item) {
+  const icon = (d) =>
+    `<svg class="tl-kind-ico" viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  if (item.kind !== "event") {
+    return icon('<path d="M8 1.8l1.8 3.9 4.2.5-3.1 2.9.8 4.2L8 11.2l-3.7 2.1.8-4.2L2 6.2l4.2-.5z"/>');
+  }
+  if (item.isShopPass) {
+    return icon('<path d="M3 5.5h10l-.8 8H3.8z"/><path d="M5.5 5.5V4a2.5 2.5 0 0 1 5 0v1.5"/>');
+  }
+  switch (item.category) {
+    case "Version Event":
+      return icon('<path d="M2.5 12.5V3.5l5.5 2 5.5-2v9l-5.5 2z"/>');
+    case "Sign-In":
+      return icon('<rect x="2.2" y="3" width="11.6" height="10.8" rx="2"/><path d="M5.2 1.8v2.4M10.8 1.8v2.4M5.4 8.6l1.8 1.8 3.4-3.6"/>');
+    case "Character Story":
+    case "Anecdote":
+      return icon('<path d="M3 2.5h7.5a2 2 0 0 1 2 2v9H5a2 2 0 0 0-2 2z"/><path d="M3 13.5a2 2 0 0 1 2-2h7.5"/>');
+    case "Side Event":
+      return icon('<path d="M8 2l1.2 3.3L12.5 6.5 9.2 7.7 8 11 6.8 7.7 3.5 6.5l3.3-1.2z"/>');
+    case "Time-Limited":
+      return icon('<circle cx="8" cy="8" r="5.8"/><path d="M8 4.8v3.4l2.3 1.4"/>');
+    default:
+      return icon('<circle cx="8" cy="8" r="5.2"/>');
+  }
 }
 
 async function timelineTint(root) {
   const els = [...root.querySelectorAll("[data-tint-id]")];
-  for (const el of els) {
-    const color = timelineColors.get(el.dataset.tintId);
-    if (color) el.style.setProperty("--tl-kind", color.css);
-  }
-  const art = await Promise.all(els.map((el) => (el.dataset.tint ? timelineReadArt(el.dataset.tint) : null)));
-  const spot = (el) => ({ y: el.dataset.row ? Number(el.dataset.row) * (TIMELINE_BAR_H + TIMELINE_BAR_GAP) : parseFloat(el.style.top) || 0, l: parseFloat(el.style.left) || 0, r: (parseFloat(el.style.left) || 0) + (parseFloat(el.style.width) || 0) });
-  const placed = [];
-  els.map((el, i) => ({ el, art: art[i], ...spot(el) })).sort((a, b) => a.y - b.y || a.l - b.l).forEach((bar) => {
-    const id = bar.el.dataset.tintId;
-    if (!timelineColors.has(id)) {
-      const score = bar.art ? [...bar.art.score] : new Array(24).fill(0);
-      for (const olive of [4, 5]) score[olive] -= 0.5;
-      const own = TIMELINE_KIND_HUES[bar.el.dataset.kind];
-      if (own !== undefined) score[Math.floor(own / 15)] += bar.art ? 0.2 : 1;
-      for (const other of placed) {
-        const lanes = Math.abs(other.y - bar.y) / (TIMELINE_BAR_H + TIMELINE_BAR_GAP);
-        if (lanes > 3.5 || other.r < bar.l - 60 || other.l > bar.r + 60) continue;
-        for (let i = 0; i < 24; i++) {
-          const gap = timelineHueGap(i, other.hue);
-          if (gap < 3) score[i] -= (lanes > 2 ? 0.3 : 0.6) * (1 - gap / 4);
-        }
-      }
-      const hue = score.indexOf(Math.max(...score));
-      timelineColors.set(id, { hue, css: timelineHueColor(hue * 15 + 7, bar.art ? bar.art.light : 0.5) });
-    }
-    bar.hue = timelineColors.get(id).hue;
-    placed.push(bar);
-    bar.el.style.setProperty("--tl-kind", timelineColors.get(id).css);
-  });
+  const countsByKey = new Map();
+  els
+    .map((el) => ({ el, y: parseFloat(el.style.top) || 0, l: parseFloat(el.style.left) || 0 }))
+    .sort((a, b) => a.y - b.y || a.l - b.l)
+    .forEach(({ el }) => {
+      const key = el.dataset.shopPass === "1" ? "Shop & Pass" : el.dataset.kind;
+      const base = TIMELINE_CATEGORY_PALETTE[key];
+      if (!base) return;
+      const idx = countsByKey.get(key) || 0;
+      countsByKey.set(key, idx + 1);
+      const [h, s, l] = base;
+      const shift = idx % 2 === 0 ? 0 : -4;
+      el.style.setProperty("--tl-kind", `hsl(${h} ${s}% ${l + shift}%)`);
+    });
 }
 
 function timelineArtHues(img) {
@@ -277,8 +303,14 @@ function renderTimelineEvents(content, items) {
   const days = Math.ceil((last - origin) / TIMELINE_DAY_MS);
   const x = (ms) => ((ms - origin) / TIMELINE_DAY_MS) * dayW;
 
-  // Debut/Limited/Collab, Event banners, Rerun, Ripples, then events; a row takes the first lane that is free.
-  rows.sort((a, b) => a.start - b.start || b.end - a.end);
+  // Sort within each group by: start ASC -> priority DESC -> duration DESC -> name ASC.
+  rows.sort(
+    (a, b) =>
+      a.start - b.start ||
+      (Number(b.item.priority) || 50) - (Number(a.item.priority) || 50) ||
+      (b.end - b.start) - (a.end - a.start) ||
+      String(a.item.name || "").localeCompare(String(b.item.name || ""))
+  );
   const place = (list, base) => {
     const lanes = [];
     for (const r of list) {
@@ -289,9 +321,10 @@ function renderTimelineEvents(content, items) {
     }
     return base + lanes.length;
   };
-  // Lanes are made by what is on or coming. An ended run goes left of them where it fits,
-  // else into spare lanes at the bottom, so there is no hole at today.
-  const spare = [];
+  // Lanes are made by what is on or coming. An ended run goes left of them where it fits;
+  // overflow ended banners stay at the bottom of the banner section (above events), not stranded at the bottom.
+  const bannerSpare = [];
+  const eventSpare = [];
   const endedInto = (starts, r, base) => {
     const lane = starts.findIndex((s) => s >= r.end);
     if (lane < 0) return false;
@@ -300,33 +333,72 @@ function renderTimelineEvents(content, items) {
     return true;
   };
   const byEnd = rows.filter((r) => r.end <= now).sort((a, b) => b.end - a.end || a.start - b.start);
+  const EVENT_GROUP_ORDER = {
+    "Version Event": 5,
+    "Sign-In": 6,
+    "Character Story": 7,
+    Anecdote: 7,
+    "Side Event": 9,
+    "Time-Limited": 10,
+    "Event Rerun": 11,
+    "Warm Up": 11,
+  };
   const groupOf = (r) =>
     r.item.kind === "event"
-      ? 4
+      ? (r.item.isShopPass ? 12 : (EVENT_GROUP_ORDER[r.item.category] ?? 11))
       : ["Debut", "Limited", "Collab"].includes(r.item.type)
         ? 0
         : r.item.type === "Event"
           ? 1
-          : r.item.type === "Ripples"
-            ? 3
-            : 2;
-  const fill = (group, base) => {
+          : r.item.type === "Yearning"
+            ? 2
+            : r.item.type === "Ripples"
+              ? 4
+              : 3;
+  const bannerLaneStarts = [];
+  const fill = (group, base, spareOut, keepEndedInGroup = false) => {
     const is = (r) => groupOf(r) === group;
     const near = rows.filter((r) => r.end > now && is(r));
-    const top = place(near, base);
+    let top = place(near, base);
     const starts = new Array(top - base).fill(Infinity);
     for (const r of near) starts[r.lane - base] = Math.min(starts[r.lane - base], r.start);
-    for (const r of byEnd.filter(is)) if (!endedInto(starts, r, base)) spare.push(r);
+    for (const r of byEnd.filter(is)) {
+      if (endedInto(starts, r, base)) continue;
+      if (keepEndedInGroup) {
+        starts.push(Infinity);
+        endedInto(starts, r, base);
+        top = base + starts.length;
+      } else {
+        spareOut.push(r);
+      }
+    }
+    if (group <= 4) bannerLaneStarts.push(...starts);
     return top;
   };
-  const spareBase = fill(4, fill(3, fill(2, fill(1, fill(0, 0)))));
-  const spareStarts = [];
-  for (const r of spare.sort((a, b) => b.end - a.end)) {
-    if (endedInto(spareStarts, r, spareBase)) continue;
-    spareStarts.push(Infinity);
-    endedInto(spareStarts, r, spareBase);
+  let base = 0;
+  base = fill(0, base, bannerSpare);
+  base = fill(1, base, bannerSpare);
+  base = fill(2, base, bannerSpare, true); // Yearning sits above Rerun even when ended
+  base = fill(3, base, bannerSpare);
+  base = fill(4, base, bannerSpare);
+  // Fit any other ended banners into open banner lanes, or right at the end of the banner block.
+  const extraBannerStarts = [];
+  for (const r of bannerSpare.sort((a, b) => b.end - a.end)) {
+    if (endedInto(bannerLaneStarts, r, 0)) continue;
+    if (endedInto(extraBannerStarts, r, base)) continue;
+    extraBannerStarts.push(Infinity);
+    endedInto(extraBannerStarts, r, base);
   }
-  const laneCount = spareBase + spareStarts.length;
+  base += extraBannerStarts.length;
+
+  for (let g = 5; g <= 12; g++) base = fill(g, base, eventSpare);
+  const spareStarts = [];
+  for (const r of eventSpare.sort((a, b) => b.end - a.end)) {
+    if (endedInto(spareStarts, r, base)) continue;
+    spareStarts.push(Infinity);
+    endedInto(spareStarts, r, base);
+  }
+  const laneCount = base + spareStarts.length;
 
   const months = [];
   const dayCells = [];
@@ -346,18 +418,22 @@ function renderTimelineEvents(content, items) {
     const left = status === "ended" ? "" : timelineSpan((status === "active" ? end : start) - now);
     const attr = item.kind === "event" ? "data-event-id" : "data-banner-id";
     const w = Math.max(x(end) - x(start) - 2, 24);
-    // The art takes the room between the text and the time left; with too little room there is none.
-    const textW = timelineTextWidth(timelineKindLabel(item), "700 9px") * 1.1 + timelineTextWidth(title, "700 12px") + (item.kind === "event" ? 68 : 44);
-    const room = Math.min(w - textW - (left ? 62 : 0), item.kind === "event" ? 220 : 140);
-    const artHtml = art && room >= 100
-      ? `<span class="tl-bar-art${item.kind === "event" ? " is-strip" : ""}" style="width:${Math.round(room)}px"><img src="${escapeHtml(art)}" alt="" loading="lazy" draggable="false"${item.kind === "event" ? "" : ' onload="timelineSeatArt(this)"'} onerror="this.remove()" /></span>`
+    // Events keep the Goyfield flush-right strip with color fade; character banners show
+    // the full uncropped banner art in 3D pop-out style cleanly to the left of the timer.
+    const isEvent = item.kind === "event";
+    const artW = Math.min(Math.round(w), 250);
+    const artHtml = art && w >= 120
+      ? isEvent
+        ? `<span class="tl-bar-art is-strip" style="width:${artW}px"><img src="${escapeHtml(art)}" alt="" loading="lazy" draggable="false" onerror="this.parentElement.remove()" /><span class="tl-bar-art-fade" aria-hidden="true"></span></span>`
+        : `<span class="tl-bar-art is-banner-3d"><img src="${escapeHtml(art)}" alt="" loading="lazy" draggable="false" onerror="this.parentElement.remove()" /></span>`
       : "";
-    return `<button type="button" class="tl-bar is-${status}${item.kind === "event" && timelineIsDone(item) ? " is-done" : ""}${w < 150 ? " is-short" : ""}" ${attr}="${escapeHtml(item.id)}" data-kind="${escapeHtml(timelineKind(item))}" data-tint-id="${escapeHtml(item.id)}"${art ? ` data-tint="${escapeHtml(art)}"` : ""} title="${escapeHtml(title)}"
+    return `<button type="button" class="tl-bar is-${status}${item.kind === "event" && timelineIsDone(item) ? " is-done" : ""}${item.isShopPass ? " is-shop-pass" : ""}${w < 150 ? " is-short" : ""}" ${attr}="${escapeHtml(item.id)}" data-kind="${escapeHtml(timelineKind(item))}"${item.isShopPass ? ' data-shop-pass="1"' : ""} data-tint-id="${escapeHtml(item.id)}"${art ? ` data-tint="${escapeHtml(art)}"` : ""} title="${escapeHtml(title)}"
       style="left:${x(start)}px;width:${w}px;top:${lane * (TIMELINE_BAR_H + TIMELINE_BAR_GAP)}px;height:${TIMELINE_BAR_H}px">
       ${artHtml}
       <span class="tl-bar-label">
         ${item.kind === "event" ? timelineDoneTickHtml(item) : ""}
-        <span class="tl-bar-kind">${escapeHtml(timelineKindLabel(item))}</span>
+        <span class="tl-bar-kind">${timelineKindIconSvg(item)}<span>${escapeHtml(timelineKindLabel(item))}</span></span>
+        <span class="tl-bar-sep" aria-hidden="true"></span>
         <span class="tl-bar-text"><b>${escapeHtml(title)}</b><small>${escapeHtml(`${fmt(start)} – ${fmt(end)}`)}${item.predicted ? ` · ${escapeHtml(t("timeline.predicted"))}` : ""}</small></span>
       </span>
       ${left ? `<span class="tl-bar-left">${escapeHtml(left)}</span>` : ""}
@@ -594,6 +670,130 @@ function setupTimelineStyle() {
     timelineHistorySort = e.target.value;
     renderTimeline();
   });
+  setupTimelineHoverTooltip(content);
+}
+
+/* ---------------- Smart Hover Tooltip (Rewards only) ---------------- */
+
+function timelineTooltipHtml(bar) {
+  const isEvent = Boolean(bar.dataset.eventId);
+  const item = isEvent
+    ? timelineEventsData.find((r) => r.id === bar.dataset.eventId)
+    : ((calcHistory && calcHistory.banners) || []).find((r) => r.id === bar.dataset.bannerId);
+  if (!item) return "";
+
+  if (!isEvent) {
+    const chars = [...(item.targets || []), ...(item.fiveStar || [])].slice(0, 6);
+    if (!chars.length) return "";
+    const chips = chars.map((c) => {
+      const src = timelineCharIcon(c);
+      return `<span class="tl-tip-chip">${src ? `<img src="${escapeHtml(src)}" alt="" />` : ""}<span>${escapeHtml(timelineCharDisplay(c))}</span></span>`;
+    }).join("");
+    return `<div class="tl-tip-chips">${chips}</div>`;
+  }
+
+  const visuals = typeof timelineExtractEventVisuals === "function" ? timelineExtractEventVisuals(item) : { items: [], psychubes: [], skins: [] };
+  const iconPills = [];
+  for (const v of visuals.items || []) {
+    if (v.item?.icon) {
+      iconPills.push(`<span class="tl-tip-ico" title="${escapeHtml(v.item.name || "")}"><img src="${escapeHtml(v.item.icon)}" alt="" />${v.qty ? `<b>${escapeHtml(formatMaterialQuantity(v.qty))}</b>` : ""}</span>`);
+    }
+  }
+  for (const p of visuals.psychubes || []) {
+    const chubeSrc = p.chube?.id ? `images/equip_defaulticon/${p.chube.id}.png` : p.chube?.icon;
+    if (chubeSrc) {
+      iconPills.push(`<span class="tl-tip-ico is-chube" title="${escapeHtml(p.chube.name || "")}"><img src="${escapeHtml(chubeSrc)}" alt="" />${p.qty ? `<b>${escapeHtml(formatMaterialQuantity(p.qty))}</b>` : ""}</span>`);
+    }
+  }
+  for (const s of visuals.skins || []) {
+    if (s.iconUrl) {
+      iconPills.push(`<span class="tl-tip-ico is-skin" title="${escapeHtml(`${s.character} — ${s.name}`)}"><img src="${escapeHtml(s.iconUrl)}" alt="" /></span>`);
+    }
+  }
+
+  const rawRewards = Array.isArray(item.rewards)
+    ? item.rewards.map((r) => (typeof timelineRewardText === "function" ? timelineRewardText(r) : String(r))).filter(Boolean)
+    : item.mainRewards ? [item.mainRewards] : [];
+  if (!iconPills.length && !rawRewards.length) return "";
+
+  const shownRewards = rawRewards.slice(0, 5);
+  const moreRewards = rawRewards.length - shownRewards.length;
+  return `
+    ${iconPills.length ? `<div class="tl-tip-icons">${iconPills.slice(0, 8).join("")}</div>` : ""}
+    ${shownRewards.length ? `
+      <ul class="tl-tip-rewards">
+        ${shownRewards.map((r) => `<li>${escapeHtml(r)}</li>`).join("")}
+        ${moreRewards > 0 ? `<li class="is-more">+${moreRewards} more…</li>` : ""}
+      </ul>` : ""}`;
+}
+
+function setupTimelineHoverTooltip(content) {
+  let tip = document.getElementById("tl-hover-tooltip");
+  if (!tip) {
+    tip = document.createElement("div");
+    tip.id = "tl-hover-tooltip";
+    tip.className = "tl-tooltip";
+    tip.setAttribute("role", "tooltip");
+    document.body.appendChild(tip);
+  }
+  let timer = null;
+  let activeBar = null;
+  let lastX = 0;
+
+  const hide = () => {
+    clearTimeout(timer);
+    timer = null;
+    activeBar = null;
+    tip.classList.remove("is-open");
+  };
+
+  const position = (bar, clientX) => {
+    const rect = bar.getBoundingClientRect();
+    const pad = 12;
+    const tipW = tip.offsetWidth || 300;
+    const tipH = tip.offsetHeight || 120;
+    let left = Math.min(Math.max(pad, clientX - tipW / 2), window.innerWidth - tipW - pad);
+    let top = rect.top - tipH - 10;
+    if (top < pad) top = rect.bottom + 10;
+    if (top + tipH > window.innerHeight - pad) top = Math.max(pad, window.innerHeight - tipH - pad);
+    tip.style.left = `${Math.round(left)}px`;
+    tip.style.top = `${Math.round(top)}px`;
+  };
+
+  const show = (bar, clientX) => {
+    if (!bar || !document.body.contains(bar)) return;
+    const html = timelineTooltipHtml(bar);
+    if (!html) return;
+    tip.innerHTML = html;
+    tip.classList.add("is-open");
+    position(bar, clientX);
+  };
+
+  content.addEventListener("pointerover", (e) => {
+    if (e.pointerType !== "mouse") return;
+    const bar = e.target.closest(".tl-bar");
+    if (!bar || bar === activeBar) return;
+    hide();
+    activeBar = bar;
+    lastX = e.clientX;
+    timer = setTimeout(() => show(bar, lastX), 180);
+  });
+
+  content.addEventListener("pointermove", (e) => {
+    if (!activeBar || e.pointerType !== "mouse") return;
+    lastX = e.clientX;
+    if (tip.classList.contains("is-open")) position(activeBar, lastX);
+  });
+
+  content.addEventListener("pointerout", (e) => {
+    if (!activeBar) return;
+    const next = e.relatedTarget?.closest?.(".tl-bar");
+    if (next !== activeBar) hide();
+  });
+
+  content.addEventListener("pointerdown", hide, true);
+  content.addEventListener("wheel", hide, { passive: true });
+  content.addEventListener("scroll", hide, true);
 }
 
 /* ---------------- Pop-up ---------------- */

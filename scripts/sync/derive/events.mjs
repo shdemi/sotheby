@@ -12,7 +12,270 @@ import { addDays, normName } from "./banners.mjs";
 
 const HISTORY_FILE = path.join(ROOT, "data", "event_history.json");
 const NAMES_MAP_FILE = path.join(MAPS, "event-names.json");
+const OVERVIEWS_DIR = path.join(ROOT, "content", "patch_overviews");
 const LAG_DAYS = 84;
+
+const OVERVIEW_ALIAS_PAIRS = [
+  ["sonata of a falcon", "10x free summons kestrel s aria"],
+  ["version 4 0 log in events pa gur yv y porthaur sonata of a falcon", "10x free summons kestrel s aria"],
+  ["friendship in suitcase kindred spirit", "suitcase friendship inspiration from a true friend"],
+  ["night of endless melodies mystery box carnival hub", "suitcase friendship inspiration from a true friend"],
+  ["roar jukebox master tape", "roar jukebox collector s master"],
+  ["log in to claim cut to fit garment", "garment sale selection"],
+  ["days by the shore cut to fit garment", "garment sale selection"],
+  ["roaring revelry", "roar carnival night"],
+];
+
+const OVERVIEW_ART_BY_TITLE = {
+  "pa gur yv y porthaur": "images/events/merui40_cover_V-AT.webp",
+  "free regulus theme garment": "images/events/merui40_greatest_chord.jpg",
+  "free regulus theme garment the greatest chord": "images/events/merui40_greatest_chord.jpg",
+  "log in to claim 37 s exclusive cocoon of myths": "images/events/merui40_days_by_shore.jpg",
+  "days by the shore cut to fit garment": "images/events/merui40_days_by_shore.jpg",
+  "luxurious gifts": "images/events/merui40_luxurious_gifts.jpg",
+  "night of endless melodies mystery box carnival hub": "images/events/merui40_luxurious_gifts.jpg",
+  "sign in event": "images/events/merui40_login2_V-AT.webp",
+  "sign in event pa gur yv y porthaur": "images/events/merui40_login2_V-AT.webp",
+  "version 4 0 log in events pa gur yv y porthaur sonata of a falcon": "images/events/merui40_login2_V-AT.webp",
+  "log in to get an unowned 6 star character": "images/events/merui40_free_V-AT.webp",
+  "critters fry day": "images/events/merui40_critterfryday_V-AT.webp",
+  "auguries of innocence": "images/events/merui40_anecdote_V-AT.webp",
+  "critter crash": "images/events/merui40_crittercrash_V-AT.webp",
+  "mane s bulletin": "images/events/merui40_manes_V-AT.webp",
+  "focused flashback": "images/events/merui40_flashback_V-AT.webp",
+  "roar jukebox": "images/events/merui40_roar1_V-AT.webp",
+  "roar jukebox the empty seat": "images/events/merui40_roar1_V-AT.webp",
+  "roar jukebox master tape": "images/events/merui40_roar3_V-AT.webp",
+  "for grace and glory": "images/events/merui40_wilderness_V-AT.webp",
+  "utopia aglow card 0 to 21 garment shop": "images/events/merui40_wilderness_V-AT.webp",
+  "version 4 0 garment shop reruns wilderness pack": "images/events/merui40_wilderness_V-AT.webp",
+  "past garments back in store": "images/events/merui40_garmentrerun_V-AT.webp",
+  "greetings from the suitcase": "images/events/greetings_from_the_suitcase.jpg",
+};
+
+const KNOWN_EVENT_CATEGORIES = new Set([
+  "Version Event",
+  "Character Story",
+  "Anecdote",
+  "Side Event",
+  "Time-Limited",
+  "Warm Up",
+  "Sign-In",
+  "Event Rerun",
+]);
+
+function parseOverviewDates(ev, fallbackStart) {
+  if (ev.start && /^\d{4}-\d{2}-\d{2}/.test(String(ev.start))) {
+    const start = String(ev.start).slice(0, 10);
+    const end = ev.end && /^\d{4}-\d{2}-\d{2}/.test(String(ev.end)) ? String(ev.end).slice(0, 10) : null;
+    return { start, end };
+  }
+  const texts = [ev.duration, ev.duration_text, ev.event_shop_duration, ...(ev.sub_events || []).map((s) => s.duration)].filter(Boolean);
+  const dates = [];
+  for (const txt of texts) {
+    const matches = String(txt).match(/\d{4}-\d{2}-\d{2}/g);
+    if (matches) dates.push(...matches);
+  }
+  dates.sort();
+  const isPermanent = /\bpermanent\b/i.test(String(ev.duration || ev.duration_text || ""));
+  if (!dates.length) return { start: fallbackStart || "", end: null };
+  const start = dates[0];
+  const end = isPermanent || dates.length === 1 ? null : dates[dates.length - 1];
+  return { start, end };
+}
+
+function classifyOverviewEvent(ev) {
+  const t = `${ev.title || ""} ${ev.subtitle || ""}`.toLowerCase();
+  if (/\bmain event\b|\bnew main story\b/.test(t)) return "Version Event";
+  if (/\banecdote\b/.test(t)) return "Anecdote";
+  if (/\bcharacter story\b/.test(t)) return "Character Story";
+  if (/\bsign-in\b|\bsign in\b|\blog in to get 10 summons\b/.test(t)) return "Sign-In";
+  if (/\bwarm[- ]?up\b/.test(t)) return "Warm Up";
+  if (/\bevent rerun\b/.test(t)) return "Event Rerun";
+  if (/\bmini-game\b|\bmane's bulletin\b|\bcritter crash\b|\bfocused flashback\b|\buttu\b|\bevent shop\b|\bgarments?\b|\broar jukebox\b|\bwilderness\b|\bbook of deeds\b/.test(t)) {
+    return "Time-Limited";
+  }
+  return "Side Event";
+}
+
+function isShopOrPassEvent(ev) {
+  if (typeof ev.isShopPass === "boolean") return ev.isShopPass;
+  const t = `${ev.title || ev.name || ""} ${ev.subtitle || ""}`.toLowerCase();
+  // Free festival Jukebox ("Master Tape" / "Free Festival") stays as a freebie event;
+  // paid Battle Pass & paid Garment/Wilderness shops are flagged as Shop & Pass.
+  if (/\bfree\b/.test(t) && /\broar jukebox\b/.test(t)) return false;
+  if (/\broar jukebox\b|\bbattle pass\b|\bgarment shop\b|\bpast garments\b|\bwilderness\b|\bgarment sale\b|\bseries garments\b/.test(t)) {
+    return true;
+  }
+  return false;
+}
+
+function inferEventPriority(ev, category) {
+  if (Number.isFinite(Number(ev.priority))) return Number(ev.priority);
+  if (isShopOrPassEvent(ev)) return 10;
+  const t = `${ev.title || ev.name || ""} ${ev.subtitle || ""} ${ev.description || ev.details || ""}`.toLowerCase();
+  if (category === "Version Event") return 100;
+  if (category === "Sign-In") return 90;
+  if (/\bhub\b|mystery box carnival|unowned 6|selectable.*6|free.*6|wondrous invitation|main event shop|silver jubilee|book of deeds/.test(t)) return 85;
+  if (/\bfocused flashback\b|\bmane's bulletin\b|\buttu\b|\bdouble analysis\b|cocoon of myths/.test(t)) return 75;
+  if (category === "Character Story" || category === "Anecdote") return 70;
+  if (/\bfree\b.*\bgarment\b|\bfree\b.*\broar jukebox\b|master tape|days by the shore/.test(t)) return 65;
+  if (/\bmini-game\b|\bcritter|\bsnowflake\b/.test(t)) return 55;
+  if (/\bportrait of the past\b|\beuphoria and lucidity\b/.test(t)) return 45;
+  if (/\bgreetings from the suitcase\b|\breturnee\b/.test(t)) return 30;
+  if (/\broaring revelry\b|\broar carnival\b/.test(t)) return 25;
+  return 50;
+}
+
+function buildOverviewPayload(ev, category) {
+  const out = {};
+  if (ev.subtitle) out.subtitle = ev.subtitle;
+  if (ev.eligibility && String(ev.eligibility).trim().toLowerCase() !== "none") out.eligibility = ev.eligibility;
+  if (ev.duration_text || ev.duration) out.durationText = ev.duration_text || ev.duration;
+  if (ev.event_shop_duration) out.eventShopDuration = ev.event_shop_duration;
+  if (ev.description || ev.details) out.details = ev.description || ev.details;
+  if (Array.isArray(ev.rewards) && ev.rewards.length) out.rewards = ev.rewards;
+  if (ev.main_rewards) out.mainRewards = ev.main_rewards;
+  if (ev.targets) out.targets = ev.targets;
+  if (ev.notes) out.notes = ev.notes;
+  if (Array.isArray(ev.chapters) && ev.chapters.length) out.chapters = ev.chapters;
+  if (Array.isArray(ev.sub_events) && ev.sub_events.length) out.subEvents = ev.sub_events;
+  if (Array.isArray(ev.garments) && ev.garments.length) out.garments = ev.garments;
+  if (Array.isArray(ev.rerun_series) && ev.rerun_series.length) out.rerunSeries = ev.rerun_series;
+  if (Array.isArray(ev.characters_available) && ev.characters_available.length) out.charactersAvailable = ev.characters_available;
+  if (Array.isArray(ev.new_photomancy_character) && ev.new_photomancy_character.length) out.newPhotomancy = ev.new_photomancy_character;
+  out.priority = inferEventPriority(ev, category);
+  if (isShopOrPassEvent(ev)) out.isShopPass = true;
+  return out;
+}
+
+function overviewMatchKeys(ev) {
+  const keys = new Set();
+  for (const s of [ev.title, ev.subtitle]) {
+    const k = normName(s);
+    if (!k) continue;
+    keys.add(k);
+    for (const [a, b] of OVERVIEW_ALIAS_PAIRS) {
+      if (k === a) keys.add(b);
+      if (k === b) keys.add(a);
+    }
+  }
+  return keys;
+}
+
+function extractOverviewEntries(doc) {
+  // Format A (standard): { version, title, events: [{ category, ... }], systems: [...], banners: [...] }
+  // `systems` and `banners` are intentionally kept separate so they do not dilute the Timeline's `events`.
+  if (doc && typeof doc === "object" && !Array.isArray(doc) && Array.isArray(doc.events)) {
+    const out = [];
+    for (const raw of doc.events) {
+      const cat = raw.category && KNOWN_EVENT_CATEGORIES.has(raw.category) ? raw.category : classifyOverviewEvent(raw);
+      out.push({ raw, explicitCategory: cat });
+    }
+    return out;
+  }
+  // Format B (categorized): { version, title, categories: { "Version Event": [...], ... } }
+  if (doc && typeof doc === "object" && !Array.isArray(doc) && doc.categories && typeof doc.categories === "object") {
+    const out = [];
+    for (const [catName, list] of Object.entries(doc.categories)) {
+      if (!Array.isArray(list)) continue;
+      if (/^banners?$/i.test(catName.trim())) continue;
+      const mappedCat = KNOWN_EVENT_CATEGORIES.has(catName) ? catName : "Side Event";
+      for (const raw of list) out.push({ raw, explicitCategory: mappedCat });
+    }
+    return out;
+  }
+  // Format C (legacy): [ { page, events: [...] }, ... ]
+  if (Array.isArray(doc)) {
+    const out = [];
+    for (const page of doc) {
+      for (const raw of Array.isArray(page.events) ? page.events : []) {
+        out.push({ raw, explicitCategory: null });
+      }
+    }
+    return out;
+  }
+  return [];
+}
+
+function mergePatchOverviews(allEvents) {
+  if (!fs.existsSync(OVERVIEWS_DIR)) return allEvents;
+  const files = fs.readdirSync(OVERVIEWS_DIR).filter((f) => f.endsWith(".json")).sort();
+  if (!files.length) return allEvents;
+
+  const added = [];
+  for (const file of files) {
+    const doc = readJson(path.join(OVERVIEWS_DIR, file));
+    const version = String((doc && !Array.isArray(doc) && doc.version) || path.basename(file, ".json")).trim();
+    const entries = extractOverviewEntries(doc);
+    if (!entries.length) continue;
+
+    const patchGlobalEvents = allEvents.filter((e) => e.server === "global" && e.version === version);
+    const fallbackStart =
+      patchGlobalEvents.find((e) => e.category === "Version Event" && e.start)?.start ||
+      patchGlobalEvents.find((e) => e.start)?.start ||
+      "";
+
+    let seq = 0;
+    const usedIds = new Set();
+    for (const { raw, explicitCategory } of entries) {
+      seq += 1;
+      const keys = overviewMatchKeys(raw);
+      const rawCat = explicitCategory || classifyOverviewEvent(raw);
+      const match = patchGlobalEvents.find((e) => {
+        if (usedIds.has(e.id)) return false;
+        if (!keys.has(normName(e.name))) return false;
+        if (rawCat === "Sign-In" && e.category === "Version Event") return false;
+        return true;
+      });
+      const payload = buildOverviewPayload(raw, rawCat);
+      const { start, end } = parseOverviewDates(raw, fallbackStart);
+
+      const artKey = normName(raw.title);
+      const overrideBanner =
+        OVERVIEW_ART_BY_TITLE[artKey] && fs.existsSync(path.join(ROOT, OVERVIEW_ART_BY_TITLE[artKey]))
+          ? OVERVIEW_ART_BY_TITLE[artKey]
+          : "";
+
+      if (match) {
+        usedIds.add(match.id);
+        const isGenericTitle = /^(log in to |sign-in event|free |selectable )/i.test(raw.title || "");
+        if (raw.subtitle && isGenericTitle && !explicitCategory) match.name = raw.subtitle;
+        else if (raw.title) match.name = raw.title;
+        if (explicitCategory) match.category = explicitCategory;
+        if (start) match.start = start;
+        if (end !== undefined) match.end = end;
+        if (overrideBanner) match.banner = overrideBanner;
+        match.predicted = false;
+        delete match.lagDays;
+        Object.assign(match, payload);
+        continue;
+      }
+
+      const displayName =
+        raw.subtitle && /^(sign-in event|roar jukebox)$/i.test(String(raw.title || "").trim())
+          ? `${raw.title}: ${raw.subtitle}`
+          : raw.title || raw.subtitle || `Patch ${version} Event ${seq}`;
+      const banner = overrideBanner;
+
+      added.push({
+        id: `global:overview:${version}:${start || "perm"}:${slug(displayName)}:${seq}`,
+        server: "global",
+        kind: "event",
+        category: rawCat,
+        name: displayName,
+        nameZh: "",
+        version,
+        start: start || fallbackStart,
+        end,
+        ...(banner ? { banner } : {}),
+        predicted: false,
+        ...payload,
+      });
+    }
+  }
+  return [...allEvents, ...added];
+}
 
 function slug(s) {
   return String(s || "")
@@ -150,7 +413,7 @@ export function eventsData() {
     });
   }
 
-  const events = [...globalRows, ...cnRows, ...predicted].sort((a, b) => {
+  const events = mergePatchOverviews([...globalRows, ...cnRows, ...predicted]).sort((a, b) => {
     if (a.start !== b.start) return a.start < b.start ? -1 : 1;
     if (a.server !== b.server) return a.server < b.server ? -1 : 1;
     return a.name.localeCompare(b.name);

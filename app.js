@@ -23967,6 +23967,7 @@ let timelineEnabledBannerTypes = new Set(["Debut", "Limited", "Rerun", "Ripples"
 let timelineEnabledEventTypes = new Set([
   "Version Event",
   "Character Story",
+  "Anecdote",
   "Side Event",
   "Time-Limited",
   "Warm Up",
@@ -23996,6 +23997,7 @@ function saveTimelineState() {
       JSON.stringify({
         bannerTypes: [...timelineEnabledBannerTypes],
         eventTypes: [...timelineEnabledEventTypes],
+        v2Anecdote: true,
         dir: timelineOnPhone() ? timelineWideDir : timelineDir,
         phoneDir: timelineOnPhone() ? timelineDir : timelinePhoneDir,
       })
@@ -24008,7 +24010,12 @@ function loadTimelineState() {
     const raw = localStorage.getItem(TIMELINE_STATE_STORAGE_KEY);
     const parsed = JSON.parse(raw || "{}");
     if (Array.isArray(parsed.bannerTypes)) timelineEnabledBannerTypes = new Set(parsed.bannerTypes);
-    if (Array.isArray(parsed.eventTypes)) timelineEnabledEventTypes = new Set(parsed.eventTypes);
+    if (Array.isArray(parsed.eventTypes)) {
+      timelineEnabledEventTypes = new Set(parsed.eventTypes);
+      if (!parsed.v2Anecdote && timelineEnabledEventTypes.has("Character Story")) {
+        timelineEnabledEventTypes.add("Anecdote");
+      }
+    }
     if (parsed.dir === "vertical") timelineWideDir = "vertical";
     if (parsed.phoneDir === "horizontal") timelinePhoneDir = "horizontal";
   } catch {}
@@ -24081,6 +24088,7 @@ function timelineFormatMonth(ym) {
 const EVENT_CATEGORIES = new Set([
   "Version Event",
   "Character Story",
+  "Anecdote",
   "Side Event",
   "Time-Limited",
   "Warm Up",
@@ -24103,6 +24111,7 @@ function timelineFilteredBanners() {
     const isEv = item._itemKind === "event";
     if (isEv) {
       if (!timelineEnabledEventTypes.has(item.category)) return false;
+      if (typeof timelineHideShops !== "undefined" && timelineHideShops && item.isShopPass) return false;
       if (!timelineShowDone && timelineIsDone(item)) return false;
     } else {
       const bType = item.type || "Standard";
@@ -24152,11 +24161,12 @@ const TIMELINE_TYPE_ORDER = {
   Standard: 9,
   "Version Event": 20,
   "Character Story": 21,
-  "Side Event": 22,
-  "Time-Limited": 23,
-  "Warm Up": 24,
-  "Sign-In": 25,
-  "Event Rerun": 26,
+  Anecdote: 22,
+  "Side Event": 23,
+  "Time-Limited": 24,
+  "Warm Up": 25,
+  "Sign-In": 26,
+  "Event Rerun": 27,
 };
 
 function timelineSortBanners(a, b) {
@@ -24648,6 +24658,164 @@ function setupTimelineTrackDrag() {
   }
 }
 
+let timelineVisualCatalogCache = null;
+
+function timelineVisualCatalog() {
+  const skinCount = Object.keys(characterSkinsMap || {}).length;
+  if (
+    timelineVisualCatalogCache &&
+    timelineVisualCatalogCache.itemsCount === itemsData.length &&
+    timelineVisualCatalogCache.chubeCount === Object.keys(psychubesDetailedData || {}).length &&
+    timelineVisualCatalogCache.skinCount === skinCount
+  ) {
+    return timelineVisualCatalogCache.entries;
+  }
+  const entries = [];
+  const seen = new Set();
+  const SKIP_GENERIC_ITEM_NAMES = new Set(["pack", "ticket", "key", "note", "card", "box"]);
+  const addEntry = (kind, key, name, icon, obj) => {
+    if (!name || !icon) return;
+    const norm = String(name).trim().toLowerCase();
+    if (norm.length < 4 || SKIP_GENERIC_ITEM_NAMES.has(norm)) return;
+    const uid = `${kind}:${norm}`;
+    if (seen.has(uid)) return;
+    seen.add(uid);
+    entries.push({ kind, key, name: String(name).trim(), norm, icon, obj });
+  };
+  for (const it of itemsData || []) {
+    if (!it || !it.icon || !it.name) continue;
+    addEntry("item", String(it.id), it.name, it.icon, it);
+  }
+  for (const extra of Object.values(codeRewardIndex || {})) {
+    if (!extra || !extra.icon || !extra.name) continue;
+    addEntry("item", `code:${extra.id || extra.name}`, extra.name, extra.icon, {
+      id: extra.id,
+      name: extra.name,
+      icon: extra.icon,
+      border: extra.rarity ? `images/items/border/${extra.rarity}.webp` : "",
+    });
+  }
+  for (const [k, p] of Object.entries(psychubesDetailedData || {})) {
+    if (!p || !p.icon || !p.name) continue;
+    addEntry("psychube", k, p.name, p.icon, p);
+  }
+  for (const [charName, skins] of Object.entries(characterSkinsMap || {})) {
+    for (const s of skins || []) {
+      if (!s || s.isDefault || !s.iconUrl || !s.name) continue;
+      addEntry("skin", String(s.id), s.name, s.iconUrl, {
+        id: s.id,
+        character: charName,
+        name: s.name,
+        nameCn: s.nameCn || "",
+        iconUrl: s.iconUrl,
+      });
+    }
+  }
+  // Common plural and generic ticket aliases used in official patch overviews.
+  const pluralAliases = [
+    ["Clear Drops", "Clear Drop"],
+    ["Crystal Drops", "Crystal Drop"],
+    ["Unilogs", "Unilog"],
+    ["Dusts", "Dust"],
+    ["Sharpodonties", "Sharpodonty"],
+  ];
+  for (const [plural, singular] of pluralAliases) {
+    const base = entries.find((e) => e.kind === "item" && e.norm === singular.toLowerCase());
+    if (base) addEntry("item", base.key, plural, base.icon, base.obj);
+  }
+  // Allow seasonal Picrasma Candy variants (e.g. "Picrasma Musical Candy") to reuse the Picrasma Candy icon.
+  const picrasmaBase = entries.find((e) => e.kind === "item" && e.norm === "picrasma candy");
+  if (picrasmaBase) addEntry("item", picrasmaBase.key, "Picrasma Musical Candy", picrasmaBase.icon, { ...picrasmaBase.obj, name: "Picrasma Musical Candy" });
+  // Allow bracket-less Decatone/Unitone names and CN-only Decatone/Unitone fallback icons.
+  const decatoneBase = [...(itemsData || [])].reverse().find((it) => it && it.icon && /^decatone\b/i.test(it.name || ""));
+  const unitoneBase = [...(itemsData || [])].reverse().find((it) => it && it.icon && /^unitone\b/i.test(it.name || ""));
+  if (decatoneBase) addEntry("item", `generic:decatone`, "Decatone", decatoneBase.icon, { ...decatoneBase, name: "Decatone" });
+  if (unitoneBase) addEntry("item", `generic:unitone`, "Unitone", unitoneBase.icon, { ...unitoneBase, name: "Unitone" });
+  entries.sort((a, b) => b.norm.length - a.norm.length);
+  timelineVisualCatalogCache = {
+    itemsCount: (itemsData || []).length,
+    chubeCount: Object.keys(psychubesDetailedData || {}).length,
+    skinCount,
+    entries,
+  };
+  return entries;
+}
+
+function timelineRewardText(r) {
+  if (typeof r === "string") return r;
+  if (!r || typeof r !== "object") return "";
+  const label = String(r.item || r.name || "").trim();
+  const cnt = r.count ?? r.qty;
+  return cnt !== null && cnt !== undefined && cnt !== "" ? `${label} x${cnt}` : label;
+}
+
+function timelineExtractEventVisuals(ev) {
+  const catalog = timelineVisualCatalog();
+  const foundItems = new Map();
+  const foundChubes = new Map();
+  const foundSkins = new Map();
+  const record = (entry, qty) => {
+    if (entry.kind === "item") {
+      const prev = foundItems.get(entry.key);
+      if (!prev || (qty && (!prev.qty || qty > prev.qty))) {
+        foundItems.set(entry.key, { item: entry.obj, qty });
+      }
+    } else if (entry.kind === "skin") {
+      if (!foundSkins.has(entry.key)) {
+        foundSkins.set(entry.key, entry.obj);
+      }
+    } else {
+      const prev = foundChubes.get(entry.key);
+      if (!prev || (qty && (!prev.qty || qty > prev.qty))) {
+        foundChubes.set(entry.key, { key: entry.key, chube: entry.obj, qty });
+      }
+    }
+  };
+  const scanText = (text, fallbackQty = null) => {
+    if (!text) return;
+    const masked = String(text).split("");
+    for (const entry of catalog) {
+      const esc = entry.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const re = new RegExp(`(?<![A-Za-z0-9])${esc}(?![A-Za-z0-9])(?:\\s*[x×]\\s*([\\d,]+))?`, "gi");
+      const hay = masked.join("");
+      let m;
+      while ((m = re.exec(hay)) !== null) {
+        const start = m.index;
+        const end = start + m[0].length;
+        for (let i = start; i < end; i++) masked[i] = " ";
+        const qty = m[1] ? Number(String(m[1]).replace(/,/g, "")) : fallbackQty;
+        record(entry, qty);
+      }
+    }
+  };
+
+  if (Array.isArray(ev.rewards)) {
+    for (const r of ev.rewards) {
+      if (r && typeof r === "object") {
+        const cnt = Number(r.count ?? r.qty);
+        scanText(r.item || r.name || "", Number.isFinite(cnt) && cnt > 0 ? cnt : null);
+      } else {
+        scanText(r, null);
+      }
+    }
+  }
+  const extraTexts = [
+    ev.mainRewards,
+    ev.details,
+    ev.notes,
+    ...((ev.subEvents || []).map((s) => s.details)),
+  ].filter(Boolean);
+  if (extraTexts.length) scanText(extraTexts.join("\n"), null);
+
+  return { items: [...foundItems.values()], psychubes: [...foundChubes.values()], skins: [...foundSkins.values()] };
+}
+
+function timelineCharChipByName(name) {
+  const src = timelineCharIcon({ name });
+  const label = timelineCharDisplay({ name });
+  return `<span class="timeline-detail-char-chip">${src ? `<img src="${escapeHtml(src)}" alt="" />` : ""}<span>${escapeHtml(label)}</span></span>`;
+}
+
 function openTimelineEventDetail(eventId) {
   const ev = timelineEventsData.find((row) => row.id === eventId);
   const modal = document.getElementById("timeline-detail-modal");
@@ -24661,10 +24829,146 @@ function openTimelineEventDetail(eventId) {
     ? `<p class="calc-note">${escapeHtml(t("planner.calcPredictedNote", { date: ev.cnStart, n: ev.lagDays }))}</p>`
     : "";
 
+  const visuals = timelineExtractEventVisuals(ev);
+  const stickerItems = [
+    ...visuals.items.map((v) => renderItemStickerHtml(v.item, v.qty)),
+    ...visuals.psychubes.map(({ chube, qty }) =>
+      renderItemStickerHtml(
+        {
+          id: chube.id,
+          name: chube.name || "",
+          icon: chube.id ? `images/equip_defaulticon/${chube.id}.png` : chube.icon || "",
+          border: "",
+        },
+        qty
+      )
+    ),
+  ];
+  const visualItemsHtml = stickerItems.length
+    ? `<div class="tl-ov-stickers">${stickerItems.join("")}</div>`
+    : "";
+  const visualSkinsHtml = visuals.skins.length
+    ? `<div class="tl-ov-chube-section">
+        <div class="timeline-detail-section-title">Garments</div>
+        <div class="tl-ov-skins">${visuals.skins.map((s) => `
+          <div class="tl-ov-skin-card" title="${escapeHtml(`${s.character} — ${s.name}`)}">
+            <img src="${escapeHtml(s.iconUrl)}" alt="${escapeHtml(s.name)}" loading="lazy" />
+            <div class="tl-ov-chube-caption">
+              <span class="tl-ov-chube-name">${escapeHtml(s.name)}</span>
+              <span class="tl-ov-skin-char">${escapeHtml(timelineCharDisplay({ name: s.character }))}</span>
+            </div>
+          </div>`).join("")}</div>
+      </div>`
+    : "";
+  const visualChubesHtml = "";
+
+  const sections = [];
+  if (ev.subtitle && ev.subtitle !== title) {
+    sections.push(`<p class="tl-ov-subtitle">${escapeHtml(ev.subtitle)}</p>`);
+  }
+  if (ev.durationText || ev.eventShopDuration || ev.eligibility) {
+    const metaRows = [];
+    if (ev.durationText) metaRows.push(`<div><strong>Duration:</strong> ${escapeHtml(ev.durationText)}</div>`);
+    if (ev.eventShopDuration) metaRows.push(`<div><strong>Event Shop:</strong> ${escapeHtml(ev.eventShopDuration)}</div>`);
+    if (ev.eligibility) metaRows.push(`<div><strong>Eligibility:</strong> ${escapeHtml(ev.eligibility)}</div>`);
+    sections.push(`<div class="tl-ov-meta">${metaRows.join("")}</div>`);
+  }
+  if (Array.isArray(ev.chapters) && ev.chapters.length) {
+    sections.push(`
+      <div>
+        <div class="timeline-detail-section-title">Chapters</div>
+        <ul class="calc-info-notes">${ev.chapters.map((c) => `<li class="calc-info-note">${escapeHtml(c)}</li>`).join("")}</ul>
+      </div>`);
+  }
+  if (ev.details) {
+    sections.push(`<p class="tl-ov-text">${escapeHtml(ev.details)}</p>`);
+  }
+  if (Array.isArray(ev.subEvents) && ev.subEvents.length) {
+    sections.push(`
+      <div>
+        <div class="timeline-detail-section-title">Sub-Events</div>
+        <div class="tl-ov-sublist">
+          ${ev.subEvents.map((s) => `
+            <div class="tl-ov-sub">
+              <div class="tl-ov-sub-name">${escapeHtml(s.name || "")}</div>
+              ${s.duration ? `<div class="tl-ov-sub-date">${escapeHtml(s.duration)}</div>` : ""}
+              ${s.details ? `<div class="tl-ov-sub-desc">${escapeHtml(s.details)}</div>` : ""}
+            </div>`).join("")}
+        </div>
+      </div>`);
+  }
+  if (ev.targets) {
+    const targetList = Array.isArray(ev.targets) ? ev.targets : [ev.targets];
+    sections.push(`
+      <div>
+        <div class="timeline-detail-section-title">Targets</div>
+        ${targetList.length > 1
+          ? `<ul class="calc-info-notes">${targetList.map((tg) => `<li class="calc-info-note">${escapeHtml(tg)}</li>`).join("")}</ul>`
+          : `<p class="tl-ov-text">${escapeHtml(targetList[0])}</p>`}
+      </div>`);
+  }
+  if (Array.isArray(ev.charactersAvailable) && ev.charactersAvailable.length) {
+    sections.push(`
+      <div>
+        <div class="timeline-detail-section-title">Characters Available</div>
+        <div class="timeline-detail-chars">${ev.charactersAvailable.map(timelineCharChipByName).join("")}</div>
+      </div>`);
+  }
+  if (Array.isArray(ev.newPhotomancy) && ev.newPhotomancy.length) {
+    sections.push(`
+      <div>
+        <div class="timeline-detail-section-title">New Photomancy</div>
+        <div class="timeline-detail-chars">${ev.newPhotomancy.map(timelineCharChipByName).join("")}</div>
+      </div>`);
+  }
+  if (Array.isArray(ev.garments) && ev.garments.length) {
+    sections.push(`
+      <div>
+        <div class="timeline-detail-section-title">Garments</div>
+        <div class="tl-ov-garments">
+          ${ev.garments.map((g) => {
+            const src = timelineCharIcon({ name: g.character });
+            return `
+              <div class="tl-ov-garment-row">
+                ${src ? `<img class="tl-ov-garment-avatar" src="${escapeHtml(src)}" alt="" loading="lazy" />` : ""}
+                <div class="tl-ov-garment-info">
+                  <div class="tl-ov-garment-name">${escapeHtml(g.character || "")} — ${escapeHtml(g.name || "")}</div>
+                  ${g.price ? `<div class="tl-ov-garment-price">${escapeHtml(g.price)}</div>` : ""}
+                </div>
+              </div>`;
+          }).join("")}
+        </div>
+      </div>`);
+  }
+  if (Array.isArray(ev.rerunSeries) && ev.rerunSeries.length) {
+    sections.push(`
+      <div>
+        <div class="timeline-detail-section-title">Rerun Series</div>
+        <div class="tl-ov-tags">${ev.rerunSeries.map((s) => `<span class="tl-ov-tag">${escapeHtml(s)}</span>`).join("")}</div>
+      </div>`);
+  }
+  if (visualItemsHtml || visualChubesHtml || visualSkinsHtml || ev.mainRewards || (Array.isArray(ev.rewards) && ev.rewards.length)) {
+    const rewardListHtml = Array.isArray(ev.rewards) && ev.rewards.length
+      ? `<ul class="calc-info-notes">${ev.rewards.map((r) => `<li class="calc-info-note">${escapeHtml(timelineRewardText(r))}</li>`).join("")}</ul>`
+      : "";
+    sections.push(`
+      <div>
+        <div class="timeline-detail-section-title">Rewards & Items</div>
+        ${visualItemsHtml}
+        ${rewardListHtml}
+        ${ev.mainRewards ? `<p class="tl-ov-text">${escapeHtml(ev.mainRewards)}</p>` : ""}
+        ${visualChubesHtml}
+        ${visualSkinsHtml}
+      </div>`);
+  }
+  if (ev.notes) {
+    sections.push(`<p class="calc-note">${escapeHtml(ev.notes)}</p>`);
+  }
+
   bodyEl.innerHTML = `
     ${timelineDetailTopHtml(ev, title)}
     ${timelineDoneCheckHtml(ev)}
-    ${ev.nameZh && !/^language_/.test(ev.nameZh) && currentLang !== "cn" && ev.nameZh !== ev.name ? `<p class="calc-info-rule">${escapeHtml(ev.nameZh)}</p>` : ""}
+    ${sections.join("")}
     ${prediction}
   `;
   modal.style.display = "flex";
@@ -25444,23 +25748,64 @@ function setupTimelineListeners() {
   const filterBtn = document.getElementById("timeline-filter-btn");
   const filterLabel = document.getElementById("timeline-filter-label");
   const typeGroup = document.getElementById("timeline-type-group");
+  const toggleBannersBtn = document.getElementById("timeline-toggle-banners");
+  const toggleEventsBtn = document.getElementById("timeline-toggle-events");
   const syncFilterCheckboxes = () => {
     if (!typeGroup) return;
     let total = 0;
     let checked = 0;
+    let bannerChecked = 0;
+    let eventChecked = 0;
     typeGroup.querySelectorAll('input[type="checkbox"][data-filter-kind]').forEach((cb) => {
       total++;
-      const isChecked = cb.dataset.filterKind === "banner"
+      const isBanner = cb.dataset.filterKind === "banner";
+      const isChecked = isBanner
         ? timelineEnabledBannerTypes.has(cb.value)
         : timelineEnabledEventTypes.has(cb.value);
       cb.checked = isChecked;
-      if (isChecked) checked++;
+      if (isChecked) {
+        checked++;
+        if (isBanner) bannerChecked++;
+        else eventChecked++;
+      }
     });
+    if (toggleBannersBtn) {
+      toggleBannersBtn.textContent = bannerChecked > 0 ? (t("timeline.none") || "None") : (t("timeline.all") || "All");
+    }
+    if (toggleEventsBtn) {
+      toggleEventsBtn.textContent = eventChecked > 0 ? (t("timeline.none") || "None") : (t("timeline.all") || "All");
+    }
     if (filterLabel) {
       filterLabel.textContent = t("timeline.filters") + (checked === total ? "" : ` (${checked}/${total})`);
     }
   };
   syncFilterCheckboxes();
+
+  const filterMenu = document.getElementById("timeline-filter-menu");
+  if (filterMenu && typeGroup) {
+    filterMenu.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-filter-action]");
+      if (!btn) return;
+      e.stopPropagation();
+      const action = btn.dataset.filterAction;
+      const allBannerVals = [...typeGroup.querySelectorAll('input[data-filter-kind="banner"]')].map((c) => c.value);
+      const allEventVals = [...typeGroup.querySelectorAll('input[data-filter-kind="event"]')].map((c) => c.value);
+      if (action === "all-on") {
+        timelineEnabledBannerTypes = new Set(allBannerVals);
+        timelineEnabledEventTypes = new Set(allEventVals);
+      } else if (action === "all-off") {
+        timelineEnabledBannerTypes = new Set();
+        timelineEnabledEventTypes = new Set();
+      } else if (action === "toggle-banners") {
+        timelineEnabledBannerTypes = timelineEnabledBannerTypes.size > 0 ? new Set() : new Set(allBannerVals);
+      } else if (action === "toggle-events") {
+        timelineEnabledEventTypes = timelineEnabledEventTypes.size > 0 ? new Set() : new Set(allEventVals);
+      }
+      saveTimelineState();
+      syncFilterCheckboxes();
+      renderTimelineInPlace();
+    });
+  }
 
   if (filterBtn && filterWrap) {
     filterBtn.addEventListener("click", (e) => {
