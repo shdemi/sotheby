@@ -24937,7 +24937,8 @@ html[lang="vi"] .credits-board-title { font-family: var(--georgia); }
 .filter-dropdown-menu .lang-dropdown-item { flex: none; gap: 9px; }
 .filter-dropdown-menu .lang-dropdown-item[hidden] { display: none; }
 .filter-dropdown-menu .is-multi.active { box-shadow: none; }
-.filter-dropdown-menu .is-multi.active .archetype-diamond { background: #ED7D31; border-color: #ED7D31; }
+.filter-dropdown-mark { flex: none; width: 8px; height: 8px; margin: 0 3px; border: 1px solid #8f8a83; transform: rotate(45deg); }
+.active > .filter-dropdown-mark { background: #ED7D31; border-color: #ED7D31; }
 .filter-dropdown-menu .lang-dropdown-item img { width: 18px; height: 18px; object-fit: contain; }
 .filter-dropdown-clear { margin-top: 4px; border-top: 1px solid rgba(255, 255, 255, 0.1); color: #ED7D31; }
 .filter-dropdown-clear:disabled { opacity: 0.4; cursor: default; }

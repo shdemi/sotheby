@@ -1,5 +1,7 @@
 {
   "cn": {
+    "filter.ownership": "拥有",
+    "filter.afflatus": "灵感",
     "timeline.styleBoard": "活动、卡池历史",
     "timeline.styleEvents": "活动",
     "timeline.styleHistory": "卡池历史",
@@ -1058,6 +1060,8 @@
     "planner.wildernessOutput": "每日产出"
   },
   "en": {
+    "filter.ownership": "Ownership",
+    "filter.afflatus": "Afflatus",
     "timeline.styleBoard": "Events, Banners History",
     "timeline.styleEvents": "Events",
     "timeline.styleHistory": "Banners History",
@@ -2116,6 +2120,8 @@
     "planner.wildernessOutput": "Daily output"
   },
   "vi": {
+    "filter.ownership": "Sở hữu",
+    "filter.afflatus": "Afflatus",
     "timeline.styleBoard": "Sự kiện, Lịch sử banner",
     "timeline.styleEvents": "Sự kiện",
     "timeline.styleHistory": "Lịch sử banner",
