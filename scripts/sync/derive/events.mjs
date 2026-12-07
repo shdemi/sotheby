@@ -45,7 +45,9 @@ export function eventsData() {
   }
 
   const normalize = (row, server, idx) => {
-    const end = row.end && row.start && row.end >= row.start ? row.end : null;
+    let end = row.end && row.start && row.end >= row.start ? row.end : null;
+    // The wiki mistypes a few warm-ups' dates; a warm-up is the week before its patch.
+    if (!end && row.start && row.category === "Warm Up") end = addDays(row.start, 7);
     const act = byZh.get(String(row.nameZh || "").trim()) || byEn.get(normName(row.name));
     const zhKey = String(row.nameZh || row.name || "").trim();
     const enFromMap = nameOverrides[zhKey] || "";

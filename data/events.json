@@ -452,7 +452,7 @@
       "nameZh": "阁楼的来信",
       "version": "1.5",
       "start": "2024-01-16",
-      "end": null,
+      "end": "2024-01-23",
       "banner": "images/events/400px-Banner_阁楼的来信_KUyO.png",
       "predicted": false
     },
@@ -4249,15 +4249,15 @@
       "predicted": false
     },
     {
-      "id": "cn:event:2026-06-04:wherefore-tarry-the-stones:99",
+      "id": "cn:event:2026-06-04:what-does-a-brick-want:99",
       "server": "cn",
       "kind": "event",
       "category": "Warm Up",
-      "name": "Wherefore Tarry the Stones",
+      "name": "What Does a Brick Want",
       "nameZh": "砖石何踟蹰",
       "version": "3.7",
       "start": "2026-06-04",
-      "end": null,
+      "end": "2026-06-11",
       "banner": "images/events/400px-Banner_砖石何踟蹰_KUyO.jpg",
       "predicted": false
     },
@@ -4675,19 +4675,6 @@
       "start": "2026-09-17",
       "end": "2026-09-24",
       "banner": "images/events/fandom_What_Does_a_Brick_Want_Banner.png",
-      "predicted": false
-    },
-    {
-      "id": "global:cn-backfill:event:2026-06-04:wherefore-tarry-the-stones:99",
-      "server": "global",
-      "kind": "event",
-      "category": "Warm Up",
-      "name": "Wherefore Tarry the Stones",
-      "nameZh": "砖石何踟蹰",
-      "version": "3.7",
-      "start": "2026-09-17",
-      "end": null,
-      "banner": "images/events/400px-Banner_砖石何踟蹰_KUyO.jpg",
       "predicted": false
     },
     {
