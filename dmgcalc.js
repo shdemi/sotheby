@@ -2484,6 +2484,129 @@ function dmcTeamDetailHtml(team, cur, sheetP) {
 
 const DMC_FORMULA_SECTIONS = ["dmg", "atk", "crit", "bonus", "might", "aff", "gen", "algo"];
 
+// Semantic token coloring for Formula equations & term labels (EN / VI / CN).
+const DMC_FORMULA_TOKENS = [
+  // Multi-word terms first (longest match wins)
+  ["dmc-tok-def", [
+    "DMG Taken Reduction", "enemy Crit Resist", "enemy Crit DEF", "Crit Resist", "Crit DEF", "DEF down",
+    "Giảm ST nhận của địch", "Giảm ST nhận", "Kháng bạo của địch", "Kháng bạo", "Phòng bạo của địch", "Phòng bạo", "Giảm DEF",
+    "敌方暴伤防御", "暴伤防御", "敌方抗暴", "抗暴", "敌方减伤", "降防", "本源减伤", "Genesis reduction", "Giảm NT",
+  ]],
+  ["dmc-tok-heal", [
+    "Healing done", "Healing taken", "Heal",
+    "Hồi máu", "Tăng hồi", "Hệ số nhận hồi",
+    "治疗加成", "受疗系数", "治疗",
+  ]],
+  ["dmc-tok-shield", [
+    "Shield", "Khiên", "护盾",
+  ]],
+  ["dmc-tok-gen", [
+    "Genesis DMG", "Genesis bonus",
+    "ST Nguyên thủy", "Tăng NT",
+    "本源伤害", "本源增伤",
+  ]],
+  ["dmc-tok-might", [
+    "Incantation Might", "Ultimate Might", "Might",
+    "Uy lực thuật pháp", "Uy lực tối thượng", "Uy lực",
+    "术法威力", "仪式威力", "威力项", "威力",
+  ]],
+  ["dmc-tok-crit", [
+    "Crit Rate", "Crit DMG", "Technic", "Crit",
+    "Tỉ lệ bạo", "ST bạo", "Bạo kích", "Kỹ xảo",
+    "暴击伤害", "暴击技巧", "暴击率", "暴击项", "暴伤",
+  ]],
+  ["dmc-tok-pen", [
+    "Penetration", "Pen", "Xuyên", "穿透",
+  ]],
+  ["dmc-tok-bonus", [
+    "DMG Bonus", "DMG bonus", "Bonus",
+    "Tăng ST",
+    "增伤项", "增伤",
+  ]],
+  ["dmc-tok-skill", [
+    "Skill%", "Hệ số chiêu", "技能倍率",
+  ]],
+  ["dmc-tok-atk", [
+    "Pre-battle ATK", "Pre-battle", "Psychube ATK", "Psychube%", "Pattern%", "Reso%", "flat ATK", "ATK%", "Attack", "ATK", "DMG", "Base",
+    "ATK trước trận", "Trước trận", "ATK tâm tướng", "Tâm tướng%", "Cộng hưởng%", "Điều tần%", "ATK cộng thẳng", "Sát thương", "Công", "Gốc",
+    "战前攻击", "心相攻击", "心相%", "共鸣%", "调频%", "固定攻击", "攻击项", "攻击%", "攻击", "伤害", "基础",
+  ]],
+  ["dmc-tok-def", [
+    "DEF", "防御",
+  ]],
+  ["dmc-tok-aff-beast", ["Beast", "Thú", "兽"]],
+  ["dmc-tok-aff-plant", ["Plant", "Mộc", "木"]],
+  ["dmc-tok-aff-star", ["Star", "Tinh", "星"]],
+  ["dmc-tok-aff-mineral", ["Mineral", "Khoáng", "岩"]],
+  ["dmc-tok-aff-spirit", ["Spirit", "Linh", "灵"]],
+  ["dmc-tok-aff-intellect", ["Intellect", "Trí", "智"]],
+  ["dmc-tok-aff", [
+    "Afflatus", "Khắc hệ", "克制项", "克制",
+  ]],
+  ["dmc-tok-final", [
+    "Expected", "Final", "DPR",
+    "Kỳ vọng", "Hệ số cuối",
+    "最终项", "期望",
+  ]],
+];
+
+const DMC_FORMULA_TOKEN_REGEX = (() => {
+  const flat = [];
+  for (const [cls, words] of DMC_FORMULA_TOKENS) {
+    for (const w of words) flat.push({ cls, w });
+  }
+  flat.sort((a, b) => b.w.length - a.w.length);
+  const map = new Map();
+  const alts = [];
+  for (const { cls, w } of flat) {
+    const key = w.toLowerCase();
+    if (map.has(key)) continue;
+    map.set(key, cls);
+    const esc = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const isAsciiStart = /^[A-Za-z0-9]/.test(w);
+    const isAsciiEnd = /[A-Za-z0-9]$/.test(w);
+    alts.push(`${isAsciiStart ? "(?<![A-Za-z0-9])" : ""}${esc}${isAsciiEnd ? "(?![A-Za-z0-9])" : ""}`);
+  }
+  return {
+    map,
+    re: new RegExp(`(${alts.join("|")})|([=×÷+−→↔]|\\bmax\\b|[⌊⌋])|(\\b\\d+(?:\\.\\d+)?%?)`, "g"),
+  };
+})();
+
+function dmcHighlightFormula(raw) {
+  const text = String(raw || "");
+  let out = "";
+  let last = 0;
+  const { map, re } = DMC_FORMULA_TOKEN_REGEX;
+  re.lastIndex = 0;
+  let m;
+  while ((m = re.exec(text)) !== null) {
+    if (m.index > last) out += escapeHtml(text.slice(last, m.index));
+    if (m[1]) {
+      const cls = map.get(m[1].toLowerCase()) || "dmc-tok-final";
+      out += `<span class="${cls}">${escapeHtml(m[1])}</span>`;
+    } else if (m[2]) {
+      out += `<span class="dmc-tok-op">${escapeHtml(m[2])}</span>`;
+    } else if (m[3]) {
+      out += `<span class="dmc-tok-num">${escapeHtml(m[3])}</span>`;
+    }
+    last = re.lastIndex;
+  }
+  if (last < text.length) out += escapeHtml(text.slice(last));
+  return out;
+}
+
+function dmcLinkFormulaRefs(raw) {
+  const esc = escapeHtml(raw || "");
+  return esc.replace(/(section\s+(\d+)|mục\s+(\d+)|第\s*(\d+)\s*节)/gi, (full, _m, n1, n2, n3) => {
+    const idx = Number(n1 || n2 || n3) - 1;
+    const secId = DMC_FORMULA_SECTIONS[idx];
+    if (!secId) return full;
+    const label = escapeHtml(dmcT(`f.${secId}.t`) || full);
+    return `<a class="dmc-f-ref" href="#dmc-f-${secId}" data-dmc-f="${secId}">${label}</a>`;
+  });
+}
+
 function dmcRenderFormula(host) {
   const lines = (k) => dmcT(k).split("\n").filter(Boolean);
   const sec = (id, n) => {
@@ -2492,9 +2615,9 @@ function dmcRenderFormula(host) {
     return `
       <section class="dmc-panel dmc-f-sec" id="dmc-f-${id}">
         <header class="dmc-f-head"><span class="dmc-f-num">${String(n).padStart(2, "0")}</span><h3>${escapeHtml(dmcT(`f.${id}.t`))}</h3></header>
-        <pre class="dmc-code dmc-f-eq">${escapeHtml(dmcT(`f.${id}.eq`))}</pre>
-        ${terms.length ? `<dl class="dmc-f-terms">${terms.map(([a, b]) => `<dt>${escapeHtml(a)}</dt><dd>${escapeHtml(b || "")}</dd>`).join("")}</dl>` : ""}
-        ${rules.length ? `<ul class="dmc-list dmc-f-rules">${rules.map((r) => `<li>${escapeHtml(r)}</li>`).join("")}</ul>` : ""}
+        <pre class="dmc-code dmc-f-eq">${dmcHighlightFormula(dmcT(`f.${id}.eq`))}</pre>
+        ${terms.length ? `<dl class="dmc-f-terms">${terms.map(([a, b]) => `<dt>${dmcHighlightFormula(a)}</dt><dd>${dmcLinkFormulaRefs(b || "")}</dd>`).join("")}</dl>` : ""}
+        ${rules.length ? `<ul class="dmc-list dmc-f-rules">${rules.map((r) => `<li>${dmcLinkFormulaRefs(r)}</li>`).join("")}</ul>` : ""}
       </section>`;
   };
   host.innerHTML = `
@@ -2508,7 +2631,15 @@ function dmcRenderFormula(host) {
   host.querySelectorAll("[data-dmc-f]").forEach((a) =>
     a.addEventListener("click", (e) => {
       e.preventDefault();
-      document.getElementById(`dmc-f-${a.dataset.dmcF}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      const target = document.getElementById(`dmc-f-${a.dataset.dmcF}`);
+      if (!target) return;
+      const nav = document.querySelector(".global-navbar");
+      const navH = nav ? nav.getBoundingClientRect().height : 0;
+      const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - navH - 16);
+      window.scrollTo({ top, behavior: "smooth" });
+      target.classList.remove("is-flash");
+      void target.offsetWidth;
+      target.classList.add("is-flash");
     })
   );
 }

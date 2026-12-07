@@ -36,15 +36,15 @@ OUT = os.path.join(ROOT, "data", "dmg_calc_teams.json")
 # itself calls the setup; names are filled from data/name_map.json.
 TEAMS = [
     {"file": "【4.1】位移计算表.xlsx", "id": "evelyn-displacement", "patch": "4.1", "focus": "伊芙琳",
-     "title": {"en": "Evelyn Displacement", "cn": "伊芙琳 位移队", "vi": "Evelyn Dịch chuyển"}},
+     "title": {"en": "Evelyn Shift", "cn": "伊芙琳 位移队", "vi": "Evelyn Shift"}},
     {"file": "【3.9】伊戈尔计算表.xlsx", "id": "igor-burn", "patch": "3.9", "focus": "伊戈尔",
-     "title": {"en": "Igor Burn", "cn": "伊戈尔 燃烧队", "vi": "Igor Thiêu đốt"}},
+     "title": {"en": "Igor Ultimate", "cn": "伊戈尔 仪式队", "vi": "Igor Ultimate"}},
     {"file": "3.9珐琅眼术具计算表.xlsx", "id": "coppelia-tools", "patch": "3.9", "focus": "珐琅眼",
-     "title": {"en": "Coppélia Incant Tools", "cn": "珐琅眼 术具队", "vi": "Coppélia Thuật cụ"}},
+     "title": {"en": "Coppélia Conduit", "cn": "珐琅眼 术具队", "vi": "Coppélia Conduit"}},
     # The blue-crystal sheet (余辉计算表-蓝水晶.xlsx) is the same team with another
-    # crystal; the owner asked to show only one Beryl Afterglow team.
+    # crystal; the owner asked to show only one Beryl Lingering Glow team.
     {"file": "余辉计算表-紫水晶.xlsx", "id": "beryl-afterglow", "patch": "", "focus": "贝丽尔",
-     "title": {"en": "Beryl Afterglow", "cn": "贝丽尔 余辉队", "vi": "Beryl Dư huy"}},
+     "title": {"en": "Beryl Lingering Glow", "cn": "贝丽尔 余辉队", "vi": "Beryl Lingering Glow"}},
 ]
 
 PIECE_KEYS = {
