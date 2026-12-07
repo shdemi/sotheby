@@ -285,6 +285,7 @@
 
       <!-- Mainboard Actions -->
       <div class="mainboard-actions-group">
+        <button type="button" class="btn btn-secondary timeline-filter-btn phone-filter-btn" data-filter-host="mainboard-toolbar" aria-expanded="false"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg><span data-i18n="timeline.filters">Filters</span><span class="phone-filter-count"></span><span class="dropdown-caret" aria-hidden="true">▾</span></button>
         <button type="button" class="btn btn-secondary mainboard-action-pill" id="btn-team" title="Team Building" data-i18n-title="toolbar.team">
           <span data-i18n="toolbar.teams">Teams</span>
         </button>
@@ -996,7 +997,8 @@
     <div id="builds-board" class="builds-board">
       <div class="builds-body">
         <aside class="builds-rail">
-          <div class="builds-rail-tools">
+          <div class="builds-rail-tools" id="builds-rail-tools">
+            <button type="button" class="btn btn-secondary timeline-filter-btn phone-filter-btn" data-filter-host="builds-rail-tools" aria-expanded="false"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg><span data-i18n="timeline.filters">Filters</span><span class="phone-filter-count"></span><span class="dropdown-caret" aria-hidden="true">▾</span></button>
             <input type="text" id="builds-search" class="search-input" data-i18n-placeholder="toolbar.search" placeholder="Search Characters" />
             <div class="filter-btn-group builds-rarity-group" id="builds-owned-group" role="group" aria-label="Owned">
               <button type="button" class="filter-btn" data-owned="owned" data-i18n="filter.owned">Owned</button>
@@ -1224,6 +1226,7 @@
               <button type="button" class="tier-nav-row appear-nav-btn" data-pane="rules" data-i18n="appear.rules">Auto-hide rules</button>
             <div class="appear-preview options-char-top-illustration">
               <div id="options-char-preview-card" class="char-card" style="cursor: default; pointer-events: none;"></div>
+              <div id="options-chube-preview-card" class="char-card chube-card" style="cursor: default; pointer-events: none;"></div>
             </div>
           </nav>
           <div class="tier-pane appear-pane">

@@ -15417,15 +15417,35 @@ function calcNiceStep(raw) {
 function calcChartHtml() {
   const schedule = calcScheduleMemo();
   const { points, dots, per } = schedule;
-  const W = 760;
-  const H = 270;
-  const padL = 44;
+  // A phone gets its own narrow drawing: the wide one shrank its labels to nothing.
+  const narrow = window.matchMedia("(max-width: 768px)").matches;
+  const W = narrow ? Math.max(300, Math.min(window.innerWidth - 24, 740)) : 760;
+  const padL = narrow ? 36 : 44;
   const padR = 16;
   // Top milestone lane holds the banner date (y=11) and portrait (y=16..46),
   // connected by a vertical stem down to the post-drop dot so icons never cover the curve.
-  const padT = 62;
   const padB = 26;
   const innerW = W - padL - padR;
+  const dotX = (dot) => padL + (dot.index / Math.max(1, points.length - 1)) * innerW + (narrow ? 0 : (dot.slot - (dot.slots - 1) / 2) * 38);
+  // On a phone the heads stand in a row over the chart, each with its date and cost,
+  // and a line runs down to the point: at their own dates they would pile up.
+  const headX = new Map();
+  if (narrow) {
+    const row = [...dots].sort((p, q) => dotX(p) - dotX(q));
+    const gap = Math.min(40, (W - 36) / Math.max(1, row.length - 1));
+    let next = 18;
+    row.forEach((dot) => {
+      headX.set(dot, Math.max(next, dotX(dot)));
+      next = headX.get(dot) + gap;
+    });
+    let limit = W - 18;
+    [...row].reverse().forEach((dot) => {
+      headX.set(dot, Math.min(limit, headX.get(dot)));
+      limit = headX.get(dot) - gap;
+    });
+  }
+  const padT = narrow && dots.length ? 86 : narrow ? 16 : 62;
+  const H = narrow ? 290 : 270;
   const innerH = H - padT - padB;
   const values = points.map((point) => point.balance / per);
   const low = Math.min(0, ...values);
@@ -15491,23 +15511,24 @@ function calcChartHtml() {
 
   const clips = [];
   const headSize = 30;
-  const headTop = 16;
-  const headCenterY = headTop + headSize / 2;
   const markers = dots
     .map((dot, order) => {
       const banner = calcBanner(dot.id);
       const name = escapeHtml(calcBannerName(banner));
       const kind = banner?.type || "";
-      const cx = x(dot.index) + (dot.slot - (dot.slots - 1) / 2) * 38;
+      const cx = dotX(dot);
+      const hcx = narrow ? headX.get(dot) : cx;
+      const headTop = 16;
+      const headCenterY = headTop + headSize / 2;
       const cy = y(dot.balance / per);
       const heads = ((banner && banner.targets) || [])
         .map((target) => calcTargetIcon(target))
         .filter(Boolean)
-        .slice(0, dot.slots > 1 ? 1 : 3);
+        .slice(0, narrow || dot.slots > 1 ? 1 : 3);
       const draw = heads
         .map((src, slot) => {
           const span = heads.length * headSize + (heads.length - 1) * 3;
-          const left = cx - span / 2 + slot * (headSize + 3);
+          const left = hcx - span / 2 + slot * (headSize + 3);
           const hx = left + headSize / 2;
           const clip = `calc-dot-clip-${order}-${slot}`;
           clips.push(
@@ -15527,13 +15548,13 @@ function calcChartHtml() {
         })
         .join("");
       const date = calcShortDate((banner && banner.start) || dot.iso);
-      const stamp = `<text class="calc-dot-date" x="${cx.toFixed(1)}" y="11" text-anchor="middle">${escapeHtml(
+      const stamp = `<text class="calc-dot-date" x="${hcx.toFixed(1)}" y="11" text-anchor="middle">${escapeHtml(
         date
       )}</text>`;
-      const stemTop = heads.length ? headTop + headSize + 3 : 16;
+      const stemTop = narrow ? 68 : heads.length ? headTop + headSize + 3 : headTop;
       const stem =
         cy - 6 > stemTop
-          ? `<line class="calc-dot-stem" x1="${cx.toFixed(1)}" y1="${stemTop.toFixed(1)}" x2="${cx.toFixed(
+          ? `<line class="calc-dot-stem" x1="${hcx.toFixed(1)}" y1="${stemTop.toFixed(1)}" x2="${cx.toFixed(
               1
             )}" y2="${(cy - 6).toFixed(1)}" />`
           : "";
@@ -15541,12 +15562,12 @@ function calcChartHtml() {
       const pillW = Math.max(32, costText.length * 7.4 + 12);
       const pillH = 17;
       const placeAbove = cy + 26 > H - padB;
-      const pillCenterY = placeAbove ? cy - 16 : cy + 17;
+      const pillCenterY = narrow ? 58 : placeAbove ? cy - 16 : cy + 17;
       const badge =
-        `<rect class="calc-dot-pill" x="${(cx - pillW / 2).toFixed(1)}" y="${(pillCenterY - pillH / 2).toFixed(
+        `<rect class="calc-dot-pill" x="${(hcx - pillW / 2).toFixed(1)}" y="${(pillCenterY - pillH / 2).toFixed(
           1
         )}" width="${pillW.toFixed(1)}" height="${pillH}" rx="8.5" />` +
-        `<text class="calc-dot-label" x="${cx.toFixed(1)}" y="${(pillCenterY + 3.8).toFixed(
+        `<text class="calc-dot-label" x="${hcx.toFixed(1)}" y="${(pillCenterY + 3.8).toFixed(
           1
         )}" text-anchor="middle">${costText}</text>`;
       const title =
@@ -19877,6 +19898,12 @@ function setupEventListeners() {
       el.classList.toggle("is-off", el.dataset.appear !== pane);
     });
     panel.querySelector(".appear-pane").scrollTop = 0;
+    if (panel === panelOptions) {
+      // The sample card follows the section: character, psychube, or none.
+      panel.querySelector(".appear-preview").style.display = pane === "card" || pane === "psychube" ? "" : "none";
+      document.getElementById("options-char-preview-card").style.display = pane === "card" ? "" : "none";
+      document.getElementById("options-chube-preview-card").style.display = pane === "psychube" ? "" : "none";
+    }
   }
   [panelOptions, panelStyling].forEach((panel) => {
     panel.querySelectorAll(".appear-nav-btn").forEach((btn) => {
@@ -20058,7 +20085,22 @@ function setupEventListeners() {
   const btnAddCustomLevelHide = document.getElementById("btn-add-custom-level-hide");
   let tempCustomLevelHideRules = [];
 
+  function renderOptionsChubePreview() {
+    const key = Object.keys(psychubeDb).find((k) => !isSpecialPsychube(k));
+    const chube = key && psychubeDb[key];
+    if (!chube) return;
+    document.getElementById("options-chube-preview-card").innerHTML = `
+      <div class="char-avatar-box">
+        <img src="${escapeHtml(chube.iconUrl)}" alt="" class="char-avatar-img chube-avatar-img" />
+        ${checkHideAmplification.checked ? "" : `<span class="chube-amp-badge is-max">${fmtAmp(PSYCHUBE_MAX_AMP)}</span>`}
+        ${checkHideChubeLevel.checked ? "" : `<span class="chube-level-badge">Lv.${PSYCHUBE_MAX_LEVEL}</span>`}
+      </div>
+      ${checkHideOwnedNames.checked ? "" : `<div class="char-name-below">${escapeHtml(psychubeName(key))}</div>`}
+    `;
+  }
+
   function renderOptionsPreviewCard() {
+    renderOptionsChubePreview();
     if (!optionsCharPreviewCard) return;
 
     const hideInsightLevel = checkHideInsight ? checkHideInsight.checked : false;
@@ -20226,8 +20268,6 @@ function setupEventListeners() {
     const checkHidePsychubeTier = document.getElementById("check-hide-psychube-tier");
     if (checkHidePsychubeTier) checkHidePsychubeTier.checked = !!displayOptions.hidePsychubeTier;
 
-    renderOptionsPreviewCard();
-
     tempCustomHideRules = JSON.parse(JSON.stringify(displayOptions.customHideRules || []));
     renderCustomHideRulesUI();
 
@@ -20242,6 +20282,7 @@ function setupEventListeners() {
     if (checkHideA5) checkHideA5.checked = !!displayOptions.hideA5;
     if (checkHideLv1) checkHideLv1.checked = !!displayOptions.hideLv1;
     if (checkHideLv60) checkHideLv60.checked = !!displayOptions.hideLv60;
+    renderOptionsPreviewCard();
 
     tempCustomAmpHideRules = JSON.parse(JSON.stringify(displayOptions.customAmpHideRules || []));
     renderCustomAmpHideRulesUI();
@@ -20587,6 +20628,8 @@ function setupEventListeners() {
     checkHideSkin,
     checkShowPatternBg,
     checkShowPatternBorder,
+    checkHideAmplification,
+    checkHideChubeLevel,
   ].forEach((chk) => {
     if (chk) {
       chk.addEventListener("change", () => {
@@ -22285,6 +22328,25 @@ function setupEventListeners() {
     if (navbarMenuWrap && !navbarMenuWrap.contains(e.target)) closeNavMenu();
   });
 
+  // Phones: the filter groups fold under one button, which counts what is on.
+  document.querySelectorAll(".phone-filter-btn").forEach((btn) => {
+    const host = document.getElementById(btn.dataset.filterHost);
+    if (!host) return;
+    const count = btn.querySelector(".phone-filter-count");
+    const sync = () => {
+      const on = [...host.querySelectorAll(".filter-btn.active, .builds-afflatus-btn.is-active")].filter(
+        (el) => el.dataset.ownership !== "all" && !el.closest("[hidden], [style*='display: none']"),
+      ).length;
+      const text = on ? ` (${on})` : "";
+      if (count.textContent !== text) count.textContent = text;
+    };
+    btn.addEventListener("click", () => {
+      btn.setAttribute("aria-expanded", String(host.classList.toggle("filters-open")));
+    });
+    new MutationObserver(sync).observe(host, { subtree: true, attributes: true, attributeFilter: ["class", "style", "hidden"] });
+    sync();
+  });
+
   // Esc closes the window on top, through its own close button. Capture, so an
   // Esc that closed a window does nothing else.
   document.addEventListener(
@@ -23793,6 +23855,11 @@ function buildTimelineEvents(data) {
   timelineDirty = true;
 }
 
+// A phone opens on Vertical and remembers its own choice.
+let timelineWideDir = "horizontal";
+let timelinePhoneDir = "vertical";
+const timelineOnPhone = () => window.matchMedia("(max-width: 768px)").matches;
+
 function saveTimelineState() {
   try {
     localStorage.setItem(
@@ -23800,7 +23867,8 @@ function saveTimelineState() {
       JSON.stringify({
         bannerTypes: [...timelineEnabledBannerTypes],
         eventTypes: [...timelineEnabledEventTypes],
-        dir: timelineDir,
+        dir: timelineOnPhone() ? timelineWideDir : timelineDir,
+        phoneDir: timelineOnPhone() ? timelineDir : timelinePhoneDir,
       })
     );
   } catch {}
@@ -23809,12 +23877,13 @@ function saveTimelineState() {
 function loadTimelineState() {
   try {
     const raw = localStorage.getItem(TIMELINE_STATE_STORAGE_KEY);
-    if (!raw) return;
-    const parsed = JSON.parse(raw);
+    const parsed = JSON.parse(raw || "{}");
     if (Array.isArray(parsed.bannerTypes)) timelineEnabledBannerTypes = new Set(parsed.bannerTypes);
     if (Array.isArray(parsed.eventTypes)) timelineEnabledEventTypes = new Set(parsed.eventTypes);
-    if (parsed.dir === "horizontal" || parsed.dir === "vertical") timelineDir = parsed.dir;
+    if (parsed.dir === "vertical") timelineWideDir = "vertical";
+    if (parsed.phoneDir === "horizontal") timelinePhoneDir = "horizontal";
   } catch {}
+  timelineDir = timelineOnPhone() ? timelinePhoneDir : timelineWideDir;
 }
 
 function timelineCharIcon(charObj) {

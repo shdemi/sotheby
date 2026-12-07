@@ -2461,8 +2461,9 @@ The board restyle tried on 2026-12-05 was dropped; it is kept on the branch
    `applyHomeFlowLayout()` packs them by real height and dragging is off; the saved layout is kept
    for wide windows. Statistics does the same when its saved layout does not fit.
 7. Tier list **Rules & Mechanics** is a small button in the patch / mode bar with a slide-down panel.
-8. **Colour goes on the border and the text, never the background** (owner's rule): a tag, chip,
-   tab or mode button that is picked, hovered or colour-coded keeps its neutral background.
+8. **Tags and chips: colour goes on the border and the text, never the background** (owner's rule):
+   a colour-coded tag keeps its neutral background. The rule stops there: switches (Owned / Unowned,
+   On / Off), Insight and Portrait pills and filter groups keep their filled selected state.
    The selected colour is `#ED7D31` (Rotations filters, Pull Tracker pools). The navbar selects in `#DFDBD5`; the InfoBook, Tierlist
    and Planner tabs select in `#B5B5B3`. Rotations
    filters are one toolbar dropdown, the Timeline's menu (`renderRotationFilterGroups()`), also in Presets,

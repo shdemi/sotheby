@@ -18,6 +18,7 @@
 :root {
   --primary-font: 'Regular', 'Noto Serif TC', 'Noto Serif', Georgia, 'Times New Roman', serif;
   --mono-font: monospace;
+  --georgia: Georgia, 'Times New Roman', serif;
   --serif-font: 'Regular', 'Noto Serif TC', 'Noto Serif', Georgia, 'Times New Roman', serif;
   --cjk-fallback: "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif;
   /* Vietnamese-capable families come before the generic fallbacks */
@@ -1459,7 +1460,7 @@ body::before {
 }
 
 .modal-header h2 {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--georgia);
   font-size: 20px;
   font-weight: normal;
   letter-spacing: 0;
@@ -2478,7 +2479,8 @@ body::before {
 
 /* Options live preview: fixed scale, independent of the board's card-size slider.
    Preview is enlarged (1.6x) and pinned so it always renders identically. */
-#options-char-preview-card.char-card {
+#options-char-preview-card.char-card,
+#options-chube-preview-card.char-card {
   --char-card-scale: 1.6;
   --char-card-width: 96px;
   --char-avatar-size: 96px;
@@ -2528,7 +2530,7 @@ body::before {
 }
 
 .options-collapse-btn {
-  font-family: Georgia, 'Times New Roman', serif !important;
+  font-family: var(--georgia) !important;
   font-size: 0.88rem !important;
   font-weight: 700 !important;
   color: #ECE5D9 !important;
@@ -2541,7 +2543,7 @@ body::before {
   background: transparent !important;
   border: 1px solid rgba(255, 255, 255, 0.15) !important;
   color: #ECE5D9 !important;
-  font-family: Georgia, 'Times New Roman', serif !important;
+  font-family: var(--georgia) !important;
   font-size: 0.72rem !important;
   font-weight: 700 !important;
   padding: 2px 8px !important;
@@ -2586,7 +2588,7 @@ body::before {
   background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.15);
   color: #ECE5D9;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--georgia);
   font-size: 0.72rem;
   font-weight: 700;
   padding: 2px 8px;
@@ -2671,7 +2673,7 @@ body::before {
 }
 
 .archetype-num {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--georgia);
   font-size: 1.6rem;
   font-weight: 700;
   line-height: 1;
@@ -2740,7 +2742,7 @@ body::before {
 }
 
 .archetype-modal-title {
-  font-family: Georgia, 'Times New Roman', serif !important;
+  font-family: var(--georgia) !important;
   font-size: 26px;
   font-weight: normal;
   letter-spacing: 0;
@@ -2872,7 +2874,7 @@ body::before {
 }
 
 #customize-modal .archetype-modal-title {
-  font-family: Georgia, 'Times New Roman', serif !important;
+  font-family: var(--georgia) !important;
 }
 
 #customize-modal .archetype-modal-body {
@@ -3301,7 +3303,7 @@ body::before {
    in Appearance and Manage while Teams and Rotations read Georgia. */
 :is(#listing-modal, #roster-modal, #confirm-modal, #export-json-modal, #edit-modal, #appearance-modal) .archetype-modal-title,
 :is(#listing-modal, #roster-modal, #confirm-modal, #export-json-modal, #edit-modal, #appearance-modal) .archetype-modal-title * {
-  font-family: Georgia, 'Times New Roman', serif !important;
+  font-family: var(--georgia) !important;
 }
 
 :is(#listing-modal, #roster-modal, #confirm-modal, #export-json-modal, #edit-modal, #appearance-modal) .archetype-modal-header {
@@ -3326,7 +3328,7 @@ body::before {
 }
 
 :is(#listing-modal, #roster-modal, #confirm-modal, #export-json-modal, #edit-modal, #appearance-modal) .archetype-modal-title {
-  font-family: Georgia, 'Times New Roman', serif !important;
+  font-family: var(--georgia) !important;
   font-size: 26px;
   font-weight: normal;
   letter-spacing: 0;
@@ -3424,7 +3426,7 @@ body::before {
 }
 
 #edit-modal .modal-char-title {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--georgia);
   font-size: 26px;
   font-weight: normal;
   letter-spacing: 0;
@@ -3610,7 +3612,7 @@ body::before {
   background: rgba(13, 15, 18, 0.42);
   border: 1px solid rgba(231, 217, 203, 0.42);
   color: #E7D9CB;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--georgia);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -5375,7 +5377,7 @@ a.credit-name:hover {
 
   /* Character Card scaling for small screens */
   .char-card {
-    width: calc(44px * var(--char-card-scale, 1));
+    width: calc(56px * var(--char-card-scale, 1));
   }
 
   /* Phone tooltips: keep them readable and inside the viewport instead of
@@ -5406,7 +5408,7 @@ a.credit-name:hover {
   }
 
   .char-top-info {
-    width: calc(44px * var(--char-card-scale, 1));
+    width: calc(56px * var(--char-card-scale, 1));
     min-height: calc(12px * var(--char-card-scale, 1));
   }
 
@@ -5429,13 +5431,13 @@ a.credit-name:hover {
   }
 
   .char-avatar-box {
-    width: calc(44px * var(--char-card-scale, 1));
-    height: calc(44px * var(--char-card-scale, 1));
+    width: calc(56px * var(--char-card-scale, 1));
+    height: calc(56px * var(--char-card-scale, 1));
   }
 
   /* Chube art keeps its own (taller) aspect ratio on phones */
   .chube-card .char-avatar-box {
-    width: calc(44px * var(--char-card-scale, 1));
+    width: calc(56px * var(--char-card-scale, 1));
     height: auto;
     aspect-ratio: 180 / 214;
   }
@@ -5458,7 +5460,7 @@ a.credit-name:hover {
   }
 
   .char-bottom-euphoria {
-    width: calc(44px * var(--char-card-scale, 1));
+    width: calc(56px * var(--char-card-scale, 1));
   }
 
   .badge-euphoria-bottom {
@@ -7786,7 +7788,7 @@ body.guide-rail-resizing * {
 
 .builds-hero-name {
   margin: 0;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--georgia);
   font-size: 26px;
   font-weight: normal;
   color: #ECE5D9;
@@ -8398,7 +8400,7 @@ body.guide-rail-resizing * {
 }
 
 .material-detail-name {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--georgia);
   font-size: 24px;
   color: #ECE5D9;
   margin: 0;
@@ -8769,7 +8771,7 @@ body.guide-rail-resizing * {
 }
 
 .uttu-skill-title {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--georgia);
   font-size: 1.25rem;
   color: #24201c;
   font-weight: 700;
@@ -8802,7 +8804,7 @@ body.guide-rail-resizing * {
 }
 
 .uttu-skill-flavor {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--georgia);
   font-style: italic;
   font-size: 0.82rem;
   line-height: 1.5;
@@ -9001,7 +9003,7 @@ body.guide-rail-resizing * {
   padding: 4px 14px;
   border-radius: 2px;
   background: #313B33;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--georgia);
   font-size: 0.95rem;
   font-weight: 500;
   letter-spacing: 0.02em;
@@ -9080,7 +9082,7 @@ body.guide-rail-resizing * {
 .uttu-insight-tag {
   align-self: flex-start;
   margin-top: calc((var(--uttu-insight-icon) - 1.2em) / 2);
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--georgia);
   font-size: 0.92rem;
   font-weight: 600;
   line-height: 1.2;
@@ -9089,7 +9091,7 @@ body.guide-rail-resizing * {
 }
 
 .uttu-insight-desc {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--georgia);
   font-size: 0.88rem;
   line-height: 1.55;
   color: #272525;
@@ -9133,7 +9135,7 @@ body.guide-rail-resizing * {
 }
 
 .uttu-portray-lvl {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--georgia);
   font-size: 0.9rem;
   color: #5f574f;
   flex: none;
@@ -9180,7 +9182,7 @@ body.guide-rail-resizing * {
   background: #313B33;
   color: #ECE5D9;
   border: 1.2px solid transparent;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--georgia);
   font-size: 0.92rem;
   font-weight: 700;
   cursor: pointer;
@@ -9208,7 +9210,7 @@ body.guide-rail-resizing * {
 }
 
 .uttu-weapon-title {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--georgia);
   font-size: 1.25rem;
   font-weight: 700;
   color: #24201c;
@@ -9238,7 +9240,7 @@ body.guide-rail-resizing * {
 }
 
 .uttu-weapon-combo-name {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--georgia);
   font-size: 1.05rem;
   font-weight: 700;
   color: #3b352f;
@@ -9344,7 +9346,7 @@ body.guide-rail-resizing * {
 }
 
 .ezio-weapon-label {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--georgia);
   font-size: 0.76rem;
   font-weight: 700;
   color: #ECE5D9;
@@ -9403,7 +9405,7 @@ body.guide-rail-resizing * {
 }
 
 .ezio-center-name {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--georgia);
   font-size: 0.7rem;
   font-weight: 700;
   color: #ECE5D9;
@@ -9449,7 +9451,7 @@ body.guide-rail-resizing * {
   padding: 3px 10px;
   background: #313B33;
   color: #ECE5D9;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--georgia);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -9739,11 +9741,11 @@ body.guide-rail-resizing * {
   font-size: 16px;
   letter-spacing: 0.04em;
   transition: all 0.2s ease;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--georgia);
 }
 
 .tree-label-text {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--georgia);
   font-size: 16px;
   color: inherit;
 }
@@ -9778,7 +9780,7 @@ body.guide-rail-resizing * {
 }
 
 .kassandra-effect-title {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--georgia);
   font-size: 0.95rem;
   font-weight: 700;
   color: #313B33;
@@ -9827,7 +9829,7 @@ body.guide-rail-resizing * {
 }
 
 .uttu-euphoria-tree-title {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--georgia);
   font-size: 1.45rem;
   color: #FFFFFF;
   font-weight: 700;
@@ -9909,7 +9911,7 @@ body.guide-rail-resizing * {
 }
 
 .uttu-euphoria-rank-title {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--georgia);
   font-size: 1.05rem;
   font-weight: 700;
   color: #ECE5D9;
@@ -10165,7 +10167,7 @@ body.guide-rail-resizing * {
 }
 
 .psychube-detail-name {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--georgia);
   font-size: 24px;
   color: #ECE5D9;
   margin: 0;
@@ -10385,7 +10387,7 @@ body.guide-rail-resizing * {
 }
 
 .glossary-detail-title {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--georgia);
   font-size: 26px;
   color: #ECE5D9;
   margin: 0;
@@ -15261,7 +15263,7 @@ span.planner-char-tile-img {
 }
 
 .planner-editor-header .modal-char-title {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--georgia);
   font-size: 26px;
   font-weight: normal;
   letter-spacing: 0;
@@ -15952,7 +15954,7 @@ span.planner-char-tile-img {
 }
 
 .planner-sheet-head .archetype-section-title {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--georgia);
   font-size: 26px;
   font-weight: normal;
   letter-spacing: 0;
@@ -21814,7 +21816,7 @@ body.modal-open {
 
 .credits-board-title {
   margin: 0;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--georgia);
   font-size: 1.05rem;
   font-weight: 400;
   color: #ECE5D9;
@@ -23314,7 +23316,7 @@ body.modal-open {
     top: auto !important;
   }
   .home-widget[data-widget="codes"] { order: 1; }
-  .home-widget[data-widget="banners"] { order: 2; }
+  .home-widget[data-widget="banners"] { display: none; }
   .home-widget[data-widget="events"] { order: 3; }
   .home-widget[data-widget="about"] { order: 4; }
   .home-widget[data-widget="credits"] { order: 5; }
@@ -24668,7 +24670,20 @@ select.is-enhanced-native,
 .is-boss-compact .mane-boss-name { min-height: 0; }
 .is-boss-compact thead th.mane-col-boss { vertical-align: bottom; }
 .mane-cell-label { display: none; }
-button.build-psychube { font: inherit; color: inherit; text-align: inherit; cursor: pointer; }
+button.build-psychube {
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  font-size: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+button.build-psychube + button.build-psychube {
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
 button.build-psychube:hover .build-psychube-name { color: #ED7D31; }
 .farmshop-updated { font-size: 0.75rem; color: #8f8a83; margin-right: 12px; }
 .farmshop-source-wrap { display: flex; flex-wrap: wrap; align-items: center; }
@@ -24713,41 +24728,7 @@ button.build-psychube:hover .build-psychube-name { color: #ED7D31; }
   .arch-table .arch-cell-notes:has(.arch-note-empty) { display: none; }
 }
 
-/* ---- Picked controls: border and text only, never a fill (AGENTS.md 16.8) ---- */
-.filter-btn.active,
-.mainboard-toolbar .filter-btn.active,
-#roster-modal .roster-toolbar .filter-btn.active,
-:is(#tracker-board, #builds-board, #planner-board) .filter-btn.active,
-:is(#edit-modal, #chube-modal, .planner-sheet) .btn-toggle.active,
-.btn-toggle.active,
-#btn-status-unowned.active,
-#btn-roster-select-mode.active {
-  background: transparent;
-  color: #ED7D31;
-  box-shadow: inset 0 0 0 1px #ED7D31;
-}
-#roster-modal .roster-toolbar .filter-btn:hover { background: transparent; }
-:is(#edit-modal, #chube-modal) :is(.btn-pill-i, .btn-pill-p).active,
-.char-mats-ins-btn.is-active,
-.psychube-amp-btn.is-active,
-.uttu-stance-btn.is-active,
-.builds-afflatus-btn.is-active {
-  background: transparent;
-  border-color: #ED7D31;
-  color: #ED7D31;
-  box-shadow: none;
-}
-.psychube-amp-btn { border-radius: 4px; }
-.uttu-skill-card-item.is-selected .uttu-skill-card-badge { background: rgba(0, 0, 0, 0.4); }
-.archetype-grid-item:has(input:checked),
-.calc-check:has(input:checked) { background: transparent; border-color: #ED7D31; }
-.calc-max-value.is-deficit { background: transparent; }
 .calc-from-tracker { align-self: flex-start; }
-#planner-board .calc-span-btn.is-active { border-bottom-color: #ED7D31; }
-#tierlist-board .arch-mode-group .builds-mode-btn.is-active,
-#tierlist-board .arch-mode-group .builds-mode-btn.is-active[data-arch-mode="auto"] { border-color: #B5B5B3; color: #B5B5B3; }
-.farmshop-subtab-btn.builds-mode-btn.is-active,
-#builds-board .farmshop-subtab-btn.is-active { border-color: #B5B5B3; color: #B5B5B3; background: transparent; }
 
 /* ---- Small windows stay small on a tablet ---- */
 @media (min-width: 561px) and (max-width: 768px) {
@@ -24852,22 +24833,17 @@ button.build-psychube:hover .build-psychube-name { color: #ED7D31; }
   .navbar-menu-item:hover { background: none; }
   .navbar-menu-item.active { border-color: #ED7D31; }
 
-  /* ---- Boards run edge to edge, right under the header ---- */
-  .showcase-wrapper { margin: 0; padding: 0; }
-  .showcase-wrapper > *,
-  .showcase-wrapper > [class$="-toolbar"],
-  .home-widget,
-  .stats-canvas > * {
+  /* ---- Boards run edge to edge, right under the header; Home and Statistics do not ---- */
+  .showcase-wrapper:not(.home-wrapper) { margin: 0; padding: 0; }
+  .showcase-wrapper:not(.home-wrapper) > * {
     border-radius: 0 !important;
     border-left-width: 0 !important;
     border-right-width: 0 !important;
     box-shadow: none;
   }
-  .showcase-wrapper > * { border-top-width: 0 !important; }
+  .showcase-wrapper:not(.home-wrapper) > * { border-top-width: 0 !important; }
   .showcase-board { border-bottom: 0; }
   .showcase-board::before, .showcase-board::after { display: none; }
-  .home-canvas, .stats-canvas { gap: 0 !important; }
-  .stats-wrapper .stats-board { padding-top: 0; }
   .timeline-board { padding: 8px 8px 12px; }
   #team-wrapper, #rotations-wrapper, #planner-wrapper, #tracker-wrapper, #builds-wrapper, #tierlist-wrapper {
     height: calc(100dvh - 51px);
@@ -24887,11 +24863,50 @@ button.build-psychube:hover .build-psychube-name { color: #ED7D31; }
 }
 
 /* Georgia draws Vietnamese double accents apart from their letter. */
-html[lang="vi"] .credits-board-title,
-html[lang="vi"] .archetype-modal-title,
-html[lang="vi"] .archetype-modal-title * { font-family: 'Noto Serif', Georgia, serif !important; }
+html[lang="vi"] { --georgia: 'Noto Serif', Georgia, serif; }
+html[lang="vi"] .credits-board-title { font-family: var(--georgia); }
 
 @media (max-width: 768px) {
   body { padding-bottom: 0; }
   #tierlist-wrapper .tierlist-board-toolbar .builds-mode-group { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
 }
+
+/* ---- Phone: Suitcase, InfoBook, tap areas ---- */
+@media (min-width: 769px) { .phone-filter-btn { display: none !important; } }
+@media (max-width: 768px) {
+  /* The tier's name sits above its cards, which use the whole width. */
+  .tier-row { grid-template-columns: minmax(0, 1fr); padding: 8px 6px; min-height: 0; }
+  .tier-label { text-align: left; }
+
+  .btn.phone-filter-btn.timeline-filter-btn { height: 32px; min-width: 0; padding: 0 8px !important; letter-spacing: 0; gap: 5px; white-space: nowrap; }
+  .phone-filter-btn[aria-expanded="true"] .dropdown-caret { transform: rotate(180deg); }
+  .mainboard-toolbar .mainboard-filters-group { display: none; flex-wrap: wrap; gap: 8px; }
+  .mainboard-toolbar.filters-open .mainboard-filters-group { display: flex; }
+  .mainboard-search-wrap { max-width: none; }
+  .mainboard-actions-group { flex: 1 1 100%; margin-left: 0; }
+  .mainboard-actions-group .mainboard-action-pill { flex: 1 1 auto; min-width: 0; padding: 0 6px; white-space: nowrap; }
+  .mainboard-actions-group .timeline-filter-btn { min-width: 0; }
+
+  .builds-rail-tools { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  .builds-rail-tools > * { grid-column: 1 / -1; }
+  .builds-rail-tools > .search-input { grid-column: 1; grid-row: 1; }
+  .builds-rail-tools > .phone-filter-btn { grid-column: 2; grid-row: 1; }
+  .builds-rail-tools:not(.filters-open) > :not(.search-input, .phone-filter-btn) { display: none !important; }
+
+  /* Back and the tabs share one row. */
+  .builds-toolbar-left { flex-wrap: nowrap; width: 100%; }
+  .builds-back span { display: none; }
+  .builds-back { flex: none; width: 40px; height: 32px; justify-content: center; padding: 0; }
+  .builds-board-toolbar .builds-mode-group { flex: 1 1 0; min-width: 0; flex-wrap: nowrap; }
+  .builds-board-toolbar .builds-mode-btn { flex: 1 1 auto; min-width: 0; padding-left: 4px; padding-right: 4px; white-space: nowrap; }
+
+  .calc-chart-svg { max-height: none; }
+
+  /* Small buttons answer to a 40px touch. */
+  .modal-close, .timeline-plan-btn, .tier-icon-btn { position: relative; }
+  .archetype-modal-header > .modal-close { min-width: 40px; min-height: 40px; }
+  .timeline-plan-btn::after { content: ""; position: absolute; inset: -10px -4px; }
+  .planner-stepper { height: 40px; }
+  .planner-step { width: 34px; flex-basis: 34px; }
+}
+@media (max-width: 375px) { #roster-stat .roster-stat-icon { display: none; } }
