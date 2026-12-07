@@ -29,8 +29,8 @@
       if (["gray", "blue"].includes(theme)) document.documentElement.dataset.theme = theme;
     } catch {}
   </script>
-  <link rel="stylesheet" href="themes.css?v=20261206b" />
-  <link rel="stylesheet" href="styles.css?v=20261207c" />
+  <link rel="stylesheet" href="themes.css?v=20261207e" />
+  <link rel="stylesheet" href="styles.css?v=20261207e" />
   <!-- html2canvas for exporting high quality screenshot -->
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <!-- Vercel Web Analytics. This page is plain HTML with no Next.js build step, so it
@@ -1121,8 +1121,9 @@
   <section class="showcase-wrapper dmgcalc-wrapper" id="dmgcalc-wrapper" style="display: none;">
     <div class="mainboard-toolbar dmgcalc-board-toolbar" id="dmgcalc-board-toolbar">
       <div class="builds-mode-group dmgcalc-subtabs" role="tablist" aria-label="DMG Calc">
-        <button type="button" class="btn btn-secondary btn-sm builds-mode-btn dmgcalc-subtab-btn is-active" data-dmgcalc-tab="compare">Build Compare</button>
-        <button type="button" class="btn btn-secondary btn-sm builds-mode-btn dmgcalc-subtab-btn" data-dmgcalc-tab="team">Team DPR</button>
+        <button type="button" class="btn btn-secondary btn-sm builds-mode-btn dmgcalc-subtab-btn is-active" role="tab" data-dmgcalc-tab="lab" data-i18n="dmg.tab.lab">Build Lab</button>
+        <button type="button" class="btn btn-secondary btn-sm builds-mode-btn dmgcalc-subtab-btn" role="tab" data-dmgcalc-tab="team" data-i18n="dmg.tab.team">Team DPR</button>
+        <button type="button" class="btn btn-secondary btn-sm builds-mode-btn dmgcalc-subtab-btn" role="tab" data-dmgcalc-tab="formula" data-i18n="dmg.tab.formula">Formula</button>
       </div>
     </div>
     <div id="dmgcalc-board" class="dmgcalc-board"></div>
@@ -2772,9 +2773,10 @@
 
   <div id="bgm-yt-host" class="bgm-yt-host" aria-hidden="true"></div>
 
-  <script src="app.js?v=20261207d"></script>
+  <script src="app.js?v=20261207e"></script>
   <script src="timeline.js?v=20261206c"></script>
   <script src="filters.js?v=20261206b"></script>
   <script src="tracker.js?v=20261206b"></script>
+  <script src="dmgcalc.js?v=20261207e"></script>
 </body>
 </html>
