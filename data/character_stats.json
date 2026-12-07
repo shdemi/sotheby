@@ -1,0 +1,7888 @@
+{
+  "characters": {
+    "6": {
+      "id": 3079,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1611,
+          "atk": 251,
+          "def": 132,
+          "mdef": 140,
+          "technic": 300,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2446,
+          "atk": 381,
+          "def": 200,
+          "mdef": 213,
+          "technic": 300,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3885,
+          "atk": 606,
+          "def": 318,
+          "mdef": 339,
+          "technic": 300,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5683,
+          "atk": 886,
+          "def": 465,
+          "mdef": 495,
+          "technic": 300,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 6547,
+          "atk": 1021,
+          "def": 536,
+          "mdef": 571,
+          "technic": 300,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "37": {
+      "id": 3066,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1242,
+          "atk": 269,
+          "def": 113,
+          "mdef": 131,
+          "technic": 313,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 1885,
+          "atk": 408,
+          "def": 172,
+          "mdef": 198,
+          "technic": 313,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 2994,
+          "atk": 647,
+          "def": 273,
+          "mdef": 315,
+          "technic": 313,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4380,
+          "atk": 947,
+          "def": 400,
+          "mdef": 461,
+          "technic": 313,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5045,
+          "atk": 1091,
+          "def": 460,
+          "mdef": 531,
+          "technic": 313,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Glyndŵr": {
+      "id": 3163,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1197,
+          "atk": 242,
+          "def": 110,
+          "mdef": 110,
+          "technic": 301,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 1816,
+          "atk": 368,
+          "def": 167,
+          "mdef": 167,
+          "technic": 301,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 2885,
+          "atk": 584,
+          "def": 266,
+          "mdef": 266,
+          "technic": 301,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4220,
+          "atk": 855,
+          "def": 388,
+          "mdef": 388,
+          "technic": 301,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Evelyn": {
+      "id": 3160,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1331,
+          "atk": 271,
+          "def": 111,
+          "mdef": 111,
+          "technic": 382,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2020,
+          "atk": 411,
+          "def": 168,
+          "mdef": 168,
+          "technic": 382,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3208,
+          "atk": 653,
+          "def": 267,
+          "mdef": 267,
+          "technic": 382,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4693,
+          "atk": 956,
+          "def": 391,
+          "mdef": 391,
+          "technic": 382,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5405,
+          "atk": 1101,
+          "def": 450,
+          "mdef": 450,
+          "technic": 382,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Perchta": {
+      "id": 3159,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1493,
+          "atk": 222,
+          "def": 117,
+          "mdef": 117,
+          "technic": 267,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2266,
+          "atk": 337,
+          "def": 178,
+          "mdef": 178,
+          "technic": 267,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3600,
+          "atk": 535,
+          "def": 282,
+          "mdef": 282,
+          "technic": 267,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5266,
+          "atk": 782,
+          "def": 413,
+          "mdef": 413,
+          "technic": 267,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 6066,
+          "atk": 901,
+          "def": 475,
+          "mdef": 475,
+          "technic": 267,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Drake": {
+      "id": 3158,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1552,
+          "atk": 271,
+          "def": 123,
+          "mdef": 123,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2356,
+          "atk": 411,
+          "def": 187,
+          "mdef": 187,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3742,
+          "atk": 653,
+          "def": 297,
+          "mdef": 297,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5475,
+          "atk": 956,
+          "def": 435,
+          "mdef": 435,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 6306,
+          "atk": 1101,
+          "def": 501,
+          "mdef": 501,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Narcissus": {
+      "id": 3157,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1567,
+          "atk": 259,
+          "def": 120,
+          "mdef": 120,
+          "technic": 300,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2379,
+          "atk": 393,
+          "def": 181,
+          "mdef": 181,
+          "technic": 300,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3778,
+          "atk": 624,
+          "def": 288,
+          "mdef": 288,
+          "technic": 300,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5527,
+          "atk": 912,
+          "def": 421,
+          "mdef": 421,
+          "technic": 300,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 6366,
+          "atk": 1051,
+          "def": 485,
+          "mdef": 485,
+          "technic": 300,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Hedone": {
+      "id": 3156,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1478,
+          "atk": 271,
+          "def": 111,
+          "mdef": 111,
+          "technic": 341,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2244,
+          "atk": 411,
+          "def": 168,
+          "mdef": 168,
+          "technic": 341,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3564,
+          "atk": 653,
+          "def": 267,
+          "mdef": 267,
+          "technic": 341,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5214,
+          "atk": 956,
+          "def": 391,
+          "mdef": 391,
+          "technic": 341,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 6006,
+          "atk": 1101,
+          "def": 450,
+          "mdef": 450,
+          "technic": 341,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Huntsworn Lilya": {
+      "id": 3155,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1331,
+          "atk": 296,
+          "def": 111,
+          "mdef": 111,
+          "technic": 409,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2020,
+          "atk": 449,
+          "def": 168,
+          "mdef": 168,
+          "technic": 409,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3208,
+          "atk": 713,
+          "def": 267,
+          "mdef": 267,
+          "technic": 409,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4693,
+          "atk": 1043,
+          "def": 391,
+          "mdef": 391,
+          "technic": 409,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5405,
+          "atk": 1201,
+          "def": 450,
+          "mdef": 450,
+          "technic": 409,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Silverwing Eagle": {
+      "id": 3154,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1243,
+          "atk": 276,
+          "def": 103,
+          "mdef": 103,
+          "technic": 229,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 1887,
+          "atk": 419,
+          "def": 157,
+          "mdef": 157,
+          "technic": 229,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 2997,
+          "atk": 665,
+          "def": 249,
+          "mdef": 249,
+          "technic": 229,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4385,
+          "atk": 973,
+          "def": 365,
+          "mdef": 365,
+          "technic": 229,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5051,
+          "atk": 1121,
+          "def": 420,
+          "mdef": 420,
+          "technic": 229,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "NORA": {
+      "id": 3151,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1197,
+          "atk": 242,
+          "def": 105,
+          "mdef": 105,
+          "technic": 276,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 1816,
+          "atk": 368,
+          "def": 159,
+          "mdef": 159,
+          "technic": 276,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 2885,
+          "atk": 584,
+          "def": 252,
+          "mdef": 252,
+          "technic": 276,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4220,
+          "atk": 855,
+          "def": 369,
+          "mdef": 369,
+          "technic": 276,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "The Twins": {
+      "id": 3149,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1478,
+          "atk": 296,
+          "def": 123,
+          "mdef": 123,
+          "technic": 300,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2244,
+          "atk": 449,
+          "def": 187,
+          "mdef": 187,
+          "technic": 300,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3564,
+          "atk": 713,
+          "def": 297,
+          "mdef": 297,
+          "technic": 300,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5214,
+          "atk": 1043,
+          "def": 435,
+          "mdef": 435,
+          "technic": 300,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 6006,
+          "atk": 1201,
+          "def": 501,
+          "mdef": 501,
+          "technic": 300,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Ms. Stranger": {
+      "id": 3147,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1434,
+          "atk": 283,
+          "def": 118,
+          "mdef": 121,
+          "technic": 368,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2177,
+          "atk": 430,
+          "def": 180,
+          "mdef": 183,
+          "technic": 368,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3457,
+          "atk": 683,
+          "def": 285,
+          "mdef": 291,
+          "technic": 368,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5058,
+          "atk": 999,
+          "def": 417,
+          "mdef": 426,
+          "technic": 368,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5826,
+          "atk": 1151,
+          "def": 480,
+          "mdef": 490,
+          "technic": 368,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Rhiannon": {
+      "id": 3146,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1478,
+          "atk": 296,
+          "def": 111,
+          "mdef": 111,
+          "technic": 300,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2244,
+          "atk": 449,
+          "def": 168,
+          "mdef": 168,
+          "technic": 300,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3564,
+          "atk": 713,
+          "def": 267,
+          "mdef": 267,
+          "technic": 300,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5214,
+          "atk": 1043,
+          "def": 391,
+          "mdef": 391,
+          "technic": 300,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 6006,
+          "atk": 1201,
+          "def": 450,
+          "mdef": 450,
+          "technic": 300,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Everecho": {
+      "id": 3145,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1552,
+          "atk": 271,
+          "def": 118,
+          "mdef": 118,
+          "technic": 341,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2356,
+          "atk": 411,
+          "def": 180,
+          "mdef": 180,
+          "technic": 341,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3742,
+          "atk": 653,
+          "def": 285,
+          "mdef": 285,
+          "technic": 341,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5475,
+          "atk": 956,
+          "def": 417,
+          "mdef": 417,
+          "technic": 341,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 6306,
+          "atk": 1101,
+          "def": 480,
+          "mdef": 480,
+          "technic": 341,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Coppélia": {
+      "id": 3144,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1404,
+          "atk": 271,
+          "def": 111,
+          "mdef": 111,
+          "technic": 409,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2132,
+          "atk": 411,
+          "def": 168,
+          "mdef": 168,
+          "technic": 409,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3386,
+          "atk": 653,
+          "def": 267,
+          "mdef": 267,
+          "technic": 409,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4953,
+          "atk": 956,
+          "def": 391,
+          "mdef": 391,
+          "technic": 409,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5706,
+          "atk": 1101,
+          "def": 450,
+          "mdef": 450,
+          "technic": 409,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Enigma": {
+      "id": 3143,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1404,
+          "atk": 271,
+          "def": 131,
+          "mdef": 131,
+          "technic": 300,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2132,
+          "atk": 411,
+          "def": 198,
+          "mdef": 198,
+          "technic": 300,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3386,
+          "atk": 653,
+          "def": 315,
+          "mdef": 315,
+          "technic": 300,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4953,
+          "atk": 956,
+          "def": 461,
+          "mdef": 461,
+          "technic": 300,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5706,
+          "atk": 1101,
+          "def": 531,
+          "mdef": 531,
+          "technic": 300,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Ramona": {
+      "id": 3142,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1449,
+          "atk": 271,
+          "def": 120,
+          "mdef": 120,
+          "technic": 382,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2199,
+          "atk": 411,
+          "def": 181,
+          "mdef": 181,
+          "technic": 382,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3493,
+          "atk": 653,
+          "def": 288,
+          "mdef": 288,
+          "technic": 382,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5110,
+          "atk": 956,
+          "def": 421,
+          "mdef": 421,
+          "technic": 382,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5886,
+          "atk": 1101,
+          "def": 485,
+          "mdef": 485,
+          "technic": 382,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Paper Heron": {
+      "id": 3141,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1419,
+          "atk": 261,
+          "def": 129,
+          "mdef": 127,
+          "technic": 360,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2154,
+          "atk": 396,
+          "def": 196,
+          "mdef": 193,
+          "technic": 360,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3421,
+          "atk": 630,
+          "def": 312,
+          "mdef": 306,
+          "technic": 360,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5005,
+          "atk": 921,
+          "def": 456,
+          "mdef": 448,
+          "technic": 360,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5766,
+          "atk": 1061,
+          "def": 526,
+          "mdef": 516,
+          "technic": 360,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Cornerstone": {
+      "id": 3140,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1493,
+          "atk": 291,
+          "def": 127,
+          "mdef": 127,
+          "technic": 382,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2266,
+          "atk": 441,
+          "def": 193,
+          "mdef": 193,
+          "technic": 382,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3600,
+          "atk": 701,
+          "def": 306,
+          "mdef": 306,
+          "technic": 382,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5266,
+          "atk": 1025,
+          "def": 448,
+          "mdef": 448,
+          "technic": 382,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 6066,
+          "atk": 1181,
+          "def": 516,
+          "mdef": 516,
+          "technic": 382,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Lorentz Butterfly": {
+      "id": 3139,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1360,
+          "atk": 251,
+          "def": 111,
+          "mdef": 111,
+          "technic": 436,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2064,
+          "atk": 381,
+          "def": 168,
+          "mdef": 168,
+          "technic": 436,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3279,
+          "atk": 606,
+          "def": 267,
+          "mdef": 267,
+          "technic": 436,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4797,
+          "atk": 886,
+          "def": 391,
+          "mdef": 391,
+          "technic": 436,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5526,
+          "atk": 1021,
+          "def": 450,
+          "mdef": 450,
+          "technic": 436,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Reed": {
+      "id": 3138,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1463,
+          "atk": 198,
+          "def": 121,
+          "mdef": 121,
+          "technic": 225,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2220,
+          "atk": 301,
+          "def": 184,
+          "mdef": 184,
+          "technic": 225,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3526,
+          "atk": 478,
+          "def": 292,
+          "mdef": 292,
+          "technic": 225,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5158,
+          "atk": 699,
+          "def": 427,
+          "mdef": 427,
+          "technic": 225,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Cheng Heguang": {
+      "id": 3137,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1449,
+          "atk": 266,
+          "def": 124,
+          "mdef": 124,
+          "technic": 409,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2199,
+          "atk": 404,
+          "def": 189,
+          "mdef": 189,
+          "technic": 409,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3493,
+          "atk": 642,
+          "def": 300,
+          "mdef": 300,
+          "technic": 409,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5110,
+          "atk": 939,
+          "def": 439,
+          "mdef": 439,
+          "technic": 409,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5886,
+          "atk": 1081,
+          "def": 506,
+          "mdef": 506,
+          "technic": 409,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Lady by the Lake": {
+      "id": 3136,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1290,
+          "atk": 286,
+          "def": 99,
+          "mdef": 99,
+          "technic": 250,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 1958,
+          "atk": 435,
+          "def": 150,
+          "mdef": 150,
+          "technic": 250,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3109,
+          "atk": 690,
+          "def": 239,
+          "mdef": 239,
+          "technic": 250,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4549,
+          "atk": 1010,
+          "def": 350,
+          "mdef": 350,
+          "technic": 250,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Brume": {
+      "id": 3135,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1404,
+          "atk": 259,
+          "def": 117,
+          "mdef": 123,
+          "technic": 354,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2132,
+          "atk": 393,
+          "def": 178,
+          "mdef": 187,
+          "technic": 354,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3386,
+          "atk": 624,
+          "def": 282,
+          "mdef": 297,
+          "technic": 354,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4953,
+          "atk": 912,
+          "def": 413,
+          "mdef": 435,
+          "technic": 354,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5706,
+          "atk": 1051,
+          "def": 475,
+          "mdef": 501,
+          "technic": 354,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Beryl": {
+      "id": 3134,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1212,
+          "atk": 261,
+          "def": 111,
+          "mdef": 111,
+          "technic": 464,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 1840,
+          "atk": 396,
+          "def": 168,
+          "mdef": 168,
+          "technic": 464,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 2922,
+          "atk": 630,
+          "def": 267,
+          "mdef": 267,
+          "technic": 464,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4275,
+          "atk": 921,
+          "def": 391,
+          "mdef": 391,
+          "technic": 464,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 4925,
+          "atk": 1061,
+          "def": 450,
+          "mdef": 450,
+          "technic": 464,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Corvus": {
+      "id": 3132,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1419,
+          "atk": 261,
+          "def": 111,
+          "mdef": 111,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2154,
+          "atk": 396,
+          "def": 168,
+          "mdef": 168,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3421,
+          "atk": 630,
+          "def": 267,
+          "mdef": 267,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5005,
+          "atk": 921,
+          "def": 391,
+          "mdef": 391,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5766,
+          "atk": 1061,
+          "def": 450,
+          "mdef": 450,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Charon": {
+      "id": 3128,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1331,
+          "atk": 251,
+          "def": 111,
+          "mdef": 111,
+          "technic": 491,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2020,
+          "atk": 381,
+          "def": 168,
+          "mdef": 168,
+          "technic": 491,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3208,
+          "atk": 606,
+          "def": 267,
+          "mdef": 267,
+          "technic": 491,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4693,
+          "atk": 886,
+          "def": 391,
+          "mdef": 391,
+          "technic": 491,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5405,
+          "atk": 1021,
+          "def": 450,
+          "mdef": 450,
+          "technic": 491,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Marsha": {
+      "id": 3127,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1419,
+          "atk": 261,
+          "def": 129,
+          "mdef": 127,
+          "technic": 360,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2154,
+          "atk": 396,
+          "def": 196,
+          "mdef": 193,
+          "technic": 360,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3421,
+          "atk": 630,
+          "def": 312,
+          "mdef": 306,
+          "technic": 360,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5005,
+          "atk": 921,
+          "def": 456,
+          "mdef": 448,
+          "technic": 360,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5766,
+          "atk": 1061,
+          "def": 526,
+          "mdef": 516,
+          "technic": 360,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Sentinel": {
+      "id": 3126,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1700,
+          "atk": 246,
+          "def": 99,
+          "mdef": 99,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2581,
+          "atk": 374,
+          "def": 150,
+          "mdef": 150,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 4099,
+          "atk": 594,
+          "def": 238,
+          "mdef": 238,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5996,
+          "atk": 869,
+          "def": 348,
+          "mdef": 348,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 6907,
+          "atk": 1001,
+          "def": 400,
+          "mdef": 400,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Rubuska": {
+      "id": 3125,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1774,
+          "atk": 241,
+          "def": 86,
+          "mdef": 86,
+          "technic": 273,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2693,
+          "atk": 367,
+          "def": 131,
+          "mdef": 131,
+          "technic": 273,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 4277,
+          "atk": 582,
+          "def": 208,
+          "mdef": 208,
+          "technic": 273,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 6257,
+          "atk": 852,
+          "def": 304,
+          "mdef": 304,
+          "technic": 273,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 7207,
+          "atk": 981,
+          "def": 350,
+          "mdef": 350,
+          "technic": 273,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Kassandra": {
+      "id": 3124,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1552,
+          "atk": 249,
+          "def": 117,
+          "mdef": 117,
+          "technic": 764,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2356,
+          "atk": 378,
+          "def": 178,
+          "mdef": 178,
+          "technic": 764,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3742,
+          "atk": 600,
+          "def": 282,
+          "mdef": 282,
+          "technic": 764,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5475,
+          "atk": 878,
+          "def": 413,
+          "mdef": 413,
+          "technic": 764,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 6306,
+          "atk": 1011,
+          "def": 475,
+          "mdef": 475,
+          "technic": 764,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Ezio Auditore": {
+      "id": 3123,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1464,
+          "atk": 256,
+          "def": 112,
+          "mdef": 111,
+          "technic": 791,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2222,
+          "atk": 389,
+          "def": 170,
+          "mdef": 168,
+          "technic": 791,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3528,
+          "atk": 618,
+          "def": 270,
+          "mdef": 267,
+          "technic": 791,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5162,
+          "atk": 904,
+          "def": 395,
+          "mdef": 391,
+          "technic": 791,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5946,
+          "atk": 1041,
+          "def": 455,
+          "mdef": 450,
+          "technic": 791,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Alexios": {
+      "id": 3122,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1381,
+          "atk": 241,
+          "def": 92,
+          "mdef": 92,
+          "technic": 637,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2097,
+          "atk": 367,
+          "def": 140,
+          "mdef": 140,
+          "technic": 637,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3330,
+          "atk": 582,
+          "def": 222,
+          "mdef": 222,
+          "technic": 637,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4872,
+          "atk": 852,
+          "def": 324,
+          "mdef": 324,
+          "technic": 637,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5612,
+          "atk": 981,
+          "def": 374,
+          "mdef": 374,
+          "technic": 637,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Moldir": {
+      "id": 3121,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1404,
+          "atk": 259,
+          "def": 121,
+          "mdef": 118,
+          "technic": 300,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2132,
+          "atk": 393,
+          "def": 183,
+          "mdef": 180,
+          "technic": 300,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3386,
+          "atk": 624,
+          "def": 291,
+          "mdef": 285,
+          "technic": 300,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4953,
+          "atk": 912,
+          "def": 426,
+          "mdef": 417,
+          "technic": 300,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5706,
+          "atk": 1051,
+          "def": 490,
+          "mdef": 480,
+          "technic": 300,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Nautika": {
+      "id": 3120,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 2292,
+          "atk": 266,
+          "def": 81,
+          "mdef": 81,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 3478,
+          "atk": 404,
+          "def": 123,
+          "mdef": 123,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 5524,
+          "atk": 642,
+          "def": 196,
+          "mdef": 196,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 8082,
+          "atk": 939,
+          "def": 287,
+          "mdef": 287,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 9309,
+          "atk": 1081,
+          "def": 330,
+          "mdef": 330,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Name Day": {
+      "id": 3118,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1419,
+          "atk": 256,
+          "def": 120,
+          "mdef": 118,
+          "technic": 319,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2154,
+          "atk": 389,
+          "def": 181,
+          "mdef": 180,
+          "technic": 319,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3421,
+          "atk": 618,
+          "def": 288,
+          "mdef": 285,
+          "technic": 319,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5005,
+          "atk": 904,
+          "def": 421,
+          "mdef": 417,
+          "technic": 319,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5766,
+          "atk": 1041,
+          "def": 485,
+          "mdef": 480,
+          "technic": 319,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Kiperina": {
+      "id": 3117,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1360,
+          "atk": 256,
+          "def": 123,
+          "mdef": 123,
+          "technic": 319,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2064,
+          "atk": 389,
+          "def": 187,
+          "mdef": 187,
+          "technic": 319,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3279,
+          "atk": 618,
+          "def": 297,
+          "mdef": 297,
+          "technic": 319,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4797,
+          "atk": 904,
+          "def": 435,
+          "mdef": 435,
+          "technic": 319,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5526,
+          "atk": 1041,
+          "def": 501,
+          "mdef": 501,
+          "technic": 319,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Hissabeth": {
+      "id": 3116,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1404,
+          "atk": 261,
+          "def": 116,
+          "mdef": 116,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2132,
+          "atk": 396,
+          "def": 176,
+          "mdef": 176,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3386,
+          "atk": 630,
+          "def": 279,
+          "mdef": 279,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4953,
+          "atk": 921,
+          "def": 408,
+          "mdef": 408,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5706,
+          "atk": 1061,
+          "def": 470,
+          "mdef": 470,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Buddy Fairchild": {
+      "id": 3115,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1552,
+          "atk": 246,
+          "def": 123,
+          "mdef": 116,
+          "technic": 300,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2356,
+          "atk": 374,
+          "def": 187,
+          "mdef": 176,
+          "technic": 300,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3742,
+          "atk": 594,
+          "def": 297,
+          "mdef": 279,
+          "technic": 300,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5475,
+          "atk": 869,
+          "def": 435,
+          "mdef": 408,
+          "technic": 300,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 6306,
+          "atk": 1001,
+          "def": 501,
+          "mdef": 470,
+          "technic": 300,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Recoleta": {
+      "id": 3114,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1404,
+          "atk": 259,
+          "def": 116,
+          "mdef": 118,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2132,
+          "atk": 393,
+          "def": 176,
+          "mdef": 180,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3386,
+          "atk": 624,
+          "def": 279,
+          "mdef": 285,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4953,
+          "atk": 912,
+          "def": 408,
+          "mdef": 417,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5706,
+          "atk": 1051,
+          "def": 470,
+          "mdef": 480,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Aleph": {
+      "id": 3113,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1478,
+          "atk": 259,
+          "def": 123,
+          "mdef": 160,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2244,
+          "atk": 393,
+          "def": 187,
+          "mdef": 243,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3564,
+          "atk": 624,
+          "def": 297,
+          "mdef": 386,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5214,
+          "atk": 912,
+          "def": 435,
+          "mdef": 565,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 6006,
+          "atk": 1051,
+          "def": 501,
+          "mdef": 651,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Loggerhead": {
+      "id": 3112,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1381,
+          "atk": 230,
+          "def": 115,
+          "mdef": 115,
+          "technic": 254,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2097,
+          "atk": 349,
+          "def": 175,
+          "mdef": 175,
+          "technic": 254,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3330,
+          "atk": 554,
+          "def": 277,
+          "mdef": 277,
+          "technic": 254,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4872,
+          "atk": 811,
+          "def": 406,
+          "mdef": 406,
+          "technic": 254,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5612,
+          "atk": 934,
+          "def": 467,
+          "mdef": 467,
+          "technic": 254,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Noire": {
+      "id": 3111,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1478,
+          "atk": 259,
+          "def": 113,
+          "mdef": 116,
+          "technic": 300,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2244,
+          "atk": 393,
+          "def": 172,
+          "mdef": 176,
+          "technic": 300,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3564,
+          "atk": 624,
+          "def": 273,
+          "mdef": 279,
+          "technic": 300,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5214,
+          "atk": 912,
+          "def": 400,
+          "mdef": 408,
+          "technic": 300,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 6006,
+          "atk": 1051,
+          "def": 460,
+          "mdef": 470,
+          "technic": 300,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Liang Yue": {
+      "id": 3110,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1478,
+          "atk": 259,
+          "def": 111,
+          "mdef": 111,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2244,
+          "atk": 393,
+          "def": 168,
+          "mdef": 168,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3564,
+          "atk": 624,
+          "def": 267,
+          "mdef": 267,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5214,
+          "atk": 912,
+          "def": 391,
+          "mdef": 391,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 6006,
+          "atk": 1051,
+          "def": 450,
+          "mdef": 450,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Fatutu": {
+      "id": 3109,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1478,
+          "atk": 246,
+          "def": 123,
+          "mdef": 123,
+          "technic": 273,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2244,
+          "atk": 374,
+          "def": 187,
+          "mdef": 187,
+          "technic": 273,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3564,
+          "atk": 594,
+          "def": 297,
+          "mdef": 297,
+          "technic": 273,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5214,
+          "atk": 869,
+          "def": 435,
+          "mdef": 435,
+          "technic": 273,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 6006,
+          "atk": 1001,
+          "def": 501,
+          "mdef": 501,
+          "technic": 273,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Barcarola": {
+      "id": 3108,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1404,
+          "atk": 259,
+          "def": 117,
+          "mdef": 121,
+          "technic": 286,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2132,
+          "atk": 393,
+          "def": 178,
+          "mdef": 183,
+          "technic": 286,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3386,
+          "atk": 624,
+          "def": 282,
+          "mdef": 291,
+          "technic": 286,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4953,
+          "atk": 912,
+          "def": 413,
+          "mdef": 426,
+          "technic": 286,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5706,
+          "atk": 1051,
+          "def": 475,
+          "mdef": 490,
+          "technic": 286,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Ulrich": {
+      "id": 3107,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1478,
+          "atk": 251,
+          "def": 123,
+          "mdef": 123,
+          "technic": 546,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2244,
+          "atk": 381,
+          "def": 187,
+          "mdef": 187,
+          "technic": 546,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3564,
+          "atk": 606,
+          "def": 297,
+          "mdef": 297,
+          "technic": 546,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5214,
+          "atk": 886,
+          "def": 435,
+          "mdef": 435,
+          "technic": 546,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 6006,
+          "atk": 1021,
+          "def": 501,
+          "mdef": 501,
+          "technic": 546,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Brimley": {
+      "id": 3106,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1520,
+          "atk": 214,
+          "def": 121,
+          "mdef": 121,
+          "technic": 203,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2307,
+          "atk": 325,
+          "def": 183,
+          "mdef": 183,
+          "technic": 203,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3663,
+          "atk": 516,
+          "def": 291,
+          "mdef": 291,
+          "technic": 203,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5359,
+          "atk": 754,
+          "def": 426,
+          "mdef": 426,
+          "technic": 203,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 6174,
+          "atk": 869,
+          "def": 490,
+          "mdef": 490,
+          "technic": 203,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Flutterpage": {
+      "id": 3105,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1242,
+          "atk": 251,
+          "def": 111,
+          "mdef": 111,
+          "technic": 409,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 1885,
+          "atk": 381,
+          "def": 168,
+          "mdef": 168,
+          "technic": 409,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 2994,
+          "atk": 606,
+          "def": 267,
+          "mdef": 267,
+          "technic": 409,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4380,
+          "atk": 886,
+          "def": 391,
+          "mdef": 391,
+          "technic": 409,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5045,
+          "atk": 1021,
+          "def": 450,
+          "mdef": 450,
+          "technic": 409,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Willow": {
+      "id": 3104,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1700,
+          "atk": 222,
+          "def": 136,
+          "mdef": 136,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2581,
+          "atk": 337,
+          "def": 206,
+          "mdef": 206,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 4099,
+          "atk": 535,
+          "def": 327,
+          "mdef": 327,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5996,
+          "atk": 782,
+          "def": 478,
+          "mdef": 478,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 6907,
+          "atk": 901,
+          "def": 551,
+          "mdef": 551,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Mr. Duncan": {
+      "id": 3103,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1326,
+          "atk": 235,
+          "def": 138,
+          "mdef": 102,
+          "technic": 305,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2013,
+          "atk": 356,
+          "def": 209,
+          "mdef": 155,
+          "technic": 305,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3197,
+          "atk": 565,
+          "def": 333,
+          "mdef": 247,
+          "technic": 305,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4677,
+          "atk": 827,
+          "def": 487,
+          "mdef": 361,
+          "technic": 305,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5388,
+          "atk": 953,
+          "def": 561,
+          "mdef": 416,
+          "technic": 305,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Lopera": {
+      "id": 3102,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1419,
+          "atk": 222,
+          "def": 111,
+          "mdef": 111,
+          "technic": 409,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2154,
+          "atk": 337,
+          "def": 168,
+          "mdef": 168,
+          "technic": 409,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3421,
+          "atk": 535,
+          "def": 267,
+          "mdef": 267,
+          "technic": 409,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5005,
+          "atk": 782,
+          "def": 391,
+          "mdef": 391,
+          "technic": 409,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5766,
+          "atk": 901,
+          "def": 450,
+          "mdef": 450,
+          "technic": 409,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "White Rum": {
+      "id": 3101,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1330,
+          "atk": 209,
+          "def": 128,
+          "mdef": 121,
+          "technic": 200,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2018,
+          "atk": 318,
+          "def": 194,
+          "mdef": 184,
+          "technic": 200,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3205,
+          "atk": 505,
+          "def": 308,
+          "mdef": 292,
+          "technic": 200,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4689,
+          "atk": 738,
+          "def": 451,
+          "mdef": 427,
+          "technic": 200,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Anjo Nala": {
+      "id": 3100,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1552,
+          "atk": 256,
+          "def": 108,
+          "mdef": 113,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2356,
+          "atk": 389,
+          "def": 165,
+          "mdef": 172,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3742,
+          "atk": 618,
+          "def": 261,
+          "mdef": 273,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5475,
+          "atk": 904,
+          "def": 382,
+          "mdef": 400,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 6306,
+          "atk": 1041,
+          "def": 440,
+          "mdef": 460,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Barbara": {
+      "id": 3099,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1326,
+          "atk": 230,
+          "def": 114,
+          "mdef": 138,
+          "technic": 203,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2013,
+          "atk": 349,
+          "def": 173,
+          "mdef": 209,
+          "technic": 203,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3197,
+          "atk": 554,
+          "def": 274,
+          "mdef": 333,
+          "technic": 203,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4677,
+          "atk": 811,
+          "def": 401,
+          "mdef": 487,
+          "technic": 203,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5388,
+          "atk": 934,
+          "def": 462,
+          "mdef": 561,
+          "technic": 203,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Tuesday": {
+      "id": 3098,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1597,
+          "atk": 229,
+          "def": 118,
+          "mdef": 154,
+          "technic": 218,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2424,
+          "atk": 348,
+          "def": 180,
+          "mdef": 234,
+          "technic": 218,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3849,
+          "atk": 552,
+          "def": 285,
+          "mdef": 371,
+          "technic": 218,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5631,
+          "atk": 808,
+          "def": 417,
+          "mdef": 543,
+          "technic": 218,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 6486,
+          "atk": 931,
+          "def": 480,
+          "mdef": 626,
+          "technic": 218,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Argus": {
+      "id": 3097,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1508,
+          "atk": 241,
+          "def": 121,
+          "mdef": 117,
+          "technic": 368,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2289,
+          "atk": 367,
+          "def": 183,
+          "mdef": 178,
+          "technic": 368,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3635,
+          "atk": 582,
+          "def": 291,
+          "mdef": 282,
+          "technic": 368,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5318,
+          "atk": 852,
+          "def": 426,
+          "mdef": 413,
+          "technic": 368,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 6126,
+          "atk": 981,
+          "def": 490,
+          "mdef": 475,
+          "technic": 368,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Pioneer": {
+      "id": 3096,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1596,
+          "atk": 209,
+          "def": 116,
+          "mdef": 116,
+          "technic": 200,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2422,
+          "atk": 318,
+          "def": 176,
+          "mdef": 176,
+          "technic": 200,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3846,
+          "atk": 505,
+          "def": 279,
+          "mdef": 279,
+          "technic": 200,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5627,
+          "atk": 738,
+          "def": 408,
+          "mdef": 408,
+          "technic": 200,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Mercuria": {
+      "id": 3095,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1419,
+          "atk": 256,
+          "def": 115,
+          "mdef": 120,
+          "technic": 409,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2154,
+          "atk": 389,
+          "def": 174,
+          "mdef": 181,
+          "technic": 409,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3421,
+          "atk": 618,
+          "def": 276,
+          "mdef": 288,
+          "technic": 409,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5005,
+          "atk": 904,
+          "def": 404,
+          "mdef": 421,
+          "technic": 409,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5766,
+          "atk": 1041,
+          "def": 465,
+          "mdef": 485,
+          "technic": 409,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "J": {
+      "id": 3094,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1449,
+          "atk": 241,
+          "def": 129,
+          "mdef": 129,
+          "technic": 368,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2199,
+          "atk": 367,
+          "def": 196,
+          "mdef": 196,
+          "technic": 368,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3493,
+          "atk": 582,
+          "def": 312,
+          "mdef": 312,
+          "technic": 368,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5110,
+          "atk": 852,
+          "def": 456,
+          "mdef": 456,
+          "technic": 368,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5886,
+          "atk": 981,
+          "def": 526,
+          "mdef": 526,
+          "technic": 368,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Igor": {
+      "id": 3092,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1404,
+          "atk": 259,
+          "def": 117,
+          "mdef": 117,
+          "technic": 409,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2132,
+          "atk": 393,
+          "def": 178,
+          "mdef": 178,
+          "technic": 409,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3386,
+          "atk": 624,
+          "def": 282,
+          "mdef": 282,
+          "technic": 409,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4953,
+          "atk": 912,
+          "def": 413,
+          "mdef": 413,
+          "technic": 409,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5706,
+          "atk": 1051,
+          "def": 475,
+          "mdef": 475,
+          "technic": 409,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Lorelei": {
+      "id": 3091,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1312,
+          "atk": 230,
+          "def": 108,
+          "mdef": 108,
+          "technic": 425,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 1992,
+          "atk": 349,
+          "def": 164,
+          "mdef": 164,
+          "technic": 425,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3164,
+          "atk": 554,
+          "def": 261,
+          "mdef": 261,
+          "technic": 425,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4629,
+          "atk": 811,
+          "def": 381,
+          "mdef": 381,
+          "technic": 425,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5332,
+          "atk": 934,
+          "def": 439,
+          "mdef": 439,
+          "technic": 425,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Semmelweis": {
+      "id": 3088,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1360,
+          "atk": 254,
+          "def": 128,
+          "mdef": 128,
+          "technic": 273,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2064,
+          "atk": 385,
+          "def": 194,
+          "mdef": 194,
+          "technic": 273,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3279,
+          "atk": 612,
+          "def": 309,
+          "mdef": 309,
+          "technic": 273,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4797,
+          "atk": 895,
+          "def": 452,
+          "mdef": 452,
+          "technic": 273,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5526,
+          "atk": 1031,
+          "def": 521,
+          "mdef": 521,
+          "technic": 273,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Vila": {
+      "id": 3087,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1404,
+          "atk": 254,
+          "def": 111,
+          "mdef": 111,
+          "technic": 273,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2132,
+          "atk": 385,
+          "def": 168,
+          "mdef": 168,
+          "technic": 273,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3386,
+          "atk": 612,
+          "def": 267,
+          "mdef": 267,
+          "technic": 273,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4953,
+          "atk": 895,
+          "def": 391,
+          "mdef": 391,
+          "technic": 273,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5706,
+          "atk": 1031,
+          "def": 450,
+          "mdef": 450,
+          "technic": 273,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Lucy": {
+      "id": 3086,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1493,
+          "atk": 234,
+          "def": 113,
+          "mdef": 113,
+          "technic": 630,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2266,
+          "atk": 355,
+          "def": 172,
+          "mdef": 172,
+          "technic": 630,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3600,
+          "atk": 564,
+          "def": 273,
+          "mdef": 273,
+          "technic": 630,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5266,
+          "atk": 826,
+          "def": 400,
+          "mdef": 400,
+          "technic": 630,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 6066,
+          "atk": 951,
+          "def": 460,
+          "mdef": 460,
+          "technic": 630,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Getian": {
+      "id": 3084,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1538,
+          "atk": 246,
+          "def": 124,
+          "mdef": 124,
+          "technic": 218,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2334,
+          "atk": 374,
+          "def": 189,
+          "mdef": 189,
+          "technic": 218,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3707,
+          "atk": 594,
+          "def": 300,
+          "mdef": 300,
+          "technic": 218,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5423,
+          "atk": 869,
+          "def": 439,
+          "mdef": 439,
+          "technic": 218,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 6246,
+          "atk": 1001,
+          "def": 506,
+          "mdef": 506,
+          "technic": 218,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Jiu Niangzi": {
+      "id": 3083,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1493,
+          "atk": 259,
+          "def": 113,
+          "mdef": 106,
+          "technic": 382,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2266,
+          "atk": 393,
+          "def": 172,
+          "mdef": 161,
+          "technic": 382,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3600,
+          "atk": 624,
+          "def": 273,
+          "mdef": 255,
+          "technic": 382,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5266,
+          "atk": 912,
+          "def": 400,
+          "mdef": 374,
+          "technic": 382,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 6066,
+          "atk": 1051,
+          "def": 460,
+          "mdef": 430,
+          "technic": 382,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Yenisei": {
+      "id": 3082,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1575,
+          "atk": 207,
+          "def": 120,
+          "mdef": 120,
+          "technic": 275,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2390,
+          "atk": 314,
+          "def": 182,
+          "mdef": 182,
+          "technic": 275,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3797,
+          "atk": 499,
+          "def": 288,
+          "mdef": 288,
+          "technic": 275,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5554,
+          "atk": 730,
+          "def": 422,
+          "mdef": 422,
+          "technic": 275,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 6398,
+          "atk": 841,
+          "def": 486,
+          "mdef": 486,
+          "technic": 275,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Isolde": {
+      "id": 3081,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1552,
+          "atk": 251,
+          "def": 126,
+          "mdef": 117,
+          "technic": 273,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2356,
+          "atk": 381,
+          "def": 191,
+          "mdef": 178,
+          "technic": 273,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3742,
+          "atk": 606,
+          "def": 303,
+          "mdef": 282,
+          "technic": 273,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5475,
+          "atk": 886,
+          "def": 443,
+          "mdef": 413,
+          "technic": 273,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 6306,
+          "atk": 1021,
+          "def": 511,
+          "mdef": 475,
+          "technic": 273,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Kakania": {
+      "id": 3080,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1922,
+          "atk": 227,
+          "def": 129,
+          "mdef": 129,
+          "technic": 218,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2917,
+          "atk": 344,
+          "def": 196,
+          "mdef": 196,
+          "technic": 218,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 4633,
+          "atk": 546,
+          "def": 312,
+          "mdef": 312,
+          "technic": 218,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 6778,
+          "atk": 799,
+          "def": 456,
+          "mdef": 456,
+          "technic": 218,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 7808,
+          "atk": 921,
+          "def": 526,
+          "mdef": 526,
+          "technic": 218,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Avgust": {
+      "id": 3078,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1312,
+          "atk": 225,
+          "def": 109,
+          "mdef": 121,
+          "technic": 254,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 1992,
+          "atk": 342,
+          "def": 166,
+          "mdef": 183,
+          "technic": 254,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3164,
+          "atk": 543,
+          "def": 263,
+          "mdef": 291,
+          "technic": 254,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4629,
+          "atk": 795,
+          "def": 385,
+          "mdef": 426,
+          "technic": 254,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5332,
+          "atk": 916,
+          "def": 444,
+          "mdef": 490,
+          "technic": 254,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Windsong": {
+      "id": 3077,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1404,
+          "atk": 256,
+          "def": 111,
+          "mdef": 111,
+          "technic": 382,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2132,
+          "atk": 389,
+          "def": 168,
+          "mdef": 168,
+          "technic": 382,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3386,
+          "atk": 618,
+          "def": 267,
+          "mdef": 267,
+          "technic": 382,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4953,
+          "atk": 904,
+          "def": 391,
+          "mdef": 391,
+          "technic": 382,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5706,
+          "atk": 1041,
+          "def": 450,
+          "mdef": 450,
+          "technic": 382,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Ulu": {
+      "id": 3076,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1538,
+          "atk": 241,
+          "def": 129,
+          "mdef": 128,
+          "technic": 248,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2334,
+          "atk": 367,
+          "def": 196,
+          "mdef": 194,
+          "technic": 248,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3707,
+          "atk": 582,
+          "def": 312,
+          "mdef": 309,
+          "technic": 248,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5423,
+          "atk": 852,
+          "def": 456,
+          "mdef": 452,
+          "technic": 248,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 6246,
+          "atk": 981,
+          "def": 526,
+          "mdef": 521,
+          "technic": 248,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Desert Flannel": {
+      "id": 3075,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1381,
+          "atk": 230,
+          "def": 122,
+          "mdef": 120,
+          "technic": 231,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2097,
+          "atk": 349,
+          "def": 185,
+          "mdef": 182,
+          "technic": 231,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3330,
+          "atk": 554,
+          "def": 294,
+          "mdef": 288,
+          "technic": 231,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4872,
+          "atk": 811,
+          "def": 430,
+          "mdef": 422,
+          "technic": 231,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5612,
+          "atk": 934,
+          "def": 495,
+          "mdef": 486,
+          "technic": 231,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Ezra": {
+      "id": 3074,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1848,
+          "atk": 212,
+          "def": 128,
+          "mdef": 128,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2805,
+          "atk": 322,
+          "def": 194,
+          "mdef": 194,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 4455,
+          "atk": 511,
+          "def": 309,
+          "mdef": 309,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 6518,
+          "atk": 747,
+          "def": 452,
+          "mdef": 452,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 7508,
+          "atk": 861,
+          "def": 521,
+          "mdef": 521,
+          "technic": 327,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Spathodea": {
+      "id": 3073,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1478,
+          "atk": 266,
+          "def": 121,
+          "mdef": 111,
+          "technic": 218,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2244,
+          "atk": 404,
+          "def": 183,
+          "mdef": 168,
+          "technic": 218,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3564,
+          "atk": 642,
+          "def": 291,
+          "mdef": 267,
+          "technic": 218,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5214,
+          "atk": 939,
+          "def": 426,
+          "mdef": 391,
+          "technic": 218,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 6006,
+          "atk": 1081,
+          "def": 490,
+          "mdef": 450,
+          "technic": 218,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Shamane": {
+      "id": 3072,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1626,
+          "atk": 249,
+          "def": 117,
+          "mdef": 113,
+          "technic": 191,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2468,
+          "atk": 378,
+          "def": 178,
+          "mdef": 172,
+          "technic": 191,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3920,
+          "atk": 600,
+          "def": 282,
+          "mdef": 273,
+          "technic": 191,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5735,
+          "atk": 878,
+          "def": 413,
+          "mdef": 400,
+          "technic": 191,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 6607,
+          "atk": 1011,
+          "def": 475,
+          "mdef": 460,
+          "technic": 191,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Kanjira": {
+      "id": 3071,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1312,
+          "atk": 237,
+          "def": 112,
+          "mdef": 120,
+          "technic": 196,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 1992,
+          "atk": 360,
+          "def": 169,
+          "mdef": 182,
+          "technic": 196,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3164,
+          "atk": 571,
+          "def": 269,
+          "mdef": 288,
+          "technic": 196,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4629,
+          "atk": 835,
+          "def": 393,
+          "mdef": 422,
+          "technic": 196,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5332,
+          "atk": 962,
+          "def": 453,
+          "mdef": 486,
+          "technic": 196,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Kaalaa Baunaa": {
+      "id": 3070,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1316,
+          "atk": 261,
+          "def": 123,
+          "mdef": 111,
+          "technic": 354,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 1997,
+          "atk": 396,
+          "def": 187,
+          "mdef": 168,
+          "technic": 354,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3172,
+          "atk": 630,
+          "def": 297,
+          "mdef": 267,
+          "technic": 354,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4640,
+          "atk": 921,
+          "def": 435,
+          "mdef": 391,
+          "technic": 354,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5345,
+          "atk": 1061,
+          "def": 501,
+          "mdef": 450,
+          "technic": 354,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Marcus": {
+      "id": 3065,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1419,
+          "atk": 261,
+          "def": 116,
+          "mdef": 116,
+          "technic": 218,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2154,
+          "atk": 396,
+          "def": 176,
+          "mdef": 176,
+          "technic": 218,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3421,
+          "atk": 630,
+          "def": 279,
+          "mdef": 279,
+          "technic": 218,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5005,
+          "atk": 921,
+          "def": 408,
+          "mdef": 408,
+          "technic": 218,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5766,
+          "atk": 1061,
+          "def": 470,
+          "mdef": 470,
+          "technic": 218,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Diggers": {
+      "id": 3064,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1381,
+          "atk": 235,
+          "def": 110,
+          "mdef": 122,
+          "technic": 203,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2097,
+          "atk": 356,
+          "def": 168,
+          "mdef": 185,
+          "technic": 203,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3330,
+          "atk": 565,
+          "def": 266,
+          "mdef": 294,
+          "technic": 203,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4872,
+          "atk": 827,
+          "def": 389,
+          "mdef": 430,
+          "technic": 203,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5612,
+          "atk": 953,
+          "def": 448,
+          "mdef": 495,
+          "technic": 203,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Pickles": {
+      "id": 3063,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1449,
+          "atk": 251,
+          "def": 118,
+          "mdef": 133,
+          "technic": 218,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2199,
+          "atk": 381,
+          "def": 180,
+          "mdef": 202,
+          "technic": 218,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3493,
+          "atk": 606,
+          "def": 285,
+          "mdef": 321,
+          "technic": 218,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5110,
+          "atk": 886,
+          "def": 417,
+          "mdef": 469,
+          "technic": 218,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5886,
+          "atk": 1021,
+          "def": 480,
+          "mdef": 541,
+          "technic": 218,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Melania": {
+      "id": 3062,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1390,
+          "atk": 254,
+          "def": 128,
+          "mdef": 128,
+          "technic": 245,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2109,
+          "atk": 385,
+          "def": 194,
+          "mdef": 194,
+          "technic": 245,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3350,
+          "atk": 612,
+          "def": 309,
+          "mdef": 309,
+          "technic": 245,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4901,
+          "atk": 895,
+          "def": 452,
+          "mdef": 452,
+          "technic": 245,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5646,
+          "atk": 1031,
+          "def": 521,
+          "mdef": 521,
+          "technic": 245,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Horropedia": {
+      "id": 3061,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1451,
+          "atk": 230,
+          "def": 103,
+          "mdef": 115,
+          "technic": 229,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2202,
+          "atk": 349,
+          "def": 157,
+          "mdef": 175,
+          "technic": 229,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3497,
+          "atk": 554,
+          "def": 249,
+          "mdef": 277,
+          "technic": 229,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5116,
+          "atk": 811,
+          "def": 365,
+          "mdef": 406,
+          "technic": 229,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5893,
+          "atk": 934,
+          "def": 420,
+          "mdef": 467,
+          "technic": 229,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Blonney": {
+      "id": 3060,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1354,
+          "atk": 235,
+          "def": 109,
+          "mdef": 103,
+          "technic": 331,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2055,
+          "atk": 356,
+          "def": 166,
+          "mdef": 157,
+          "technic": 331,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3264,
+          "atk": 565,
+          "def": 263,
+          "mdef": 249,
+          "technic": 331,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4775,
+          "atk": 827,
+          "def": 385,
+          "mdef": 365,
+          "technic": 331,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5500,
+          "atk": 953,
+          "def": 444,
+          "mdef": 420,
+          "technic": 331,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Door": {
+      "id": 3059,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1270,
+          "atk": 211,
+          "def": 110,
+          "mdef": 110,
+          "technic": 178,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 1927,
+          "atk": 320,
+          "def": 166,
+          "mdef": 166,
+          "technic": 178,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3061,
+          "atk": 508,
+          "def": 264,
+          "mdef": 264,
+          "technic": 178,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4478,
+          "atk": 743,
+          "def": 386,
+          "mdef": 386,
+          "technic": 178,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Erick": {
+      "id": 3058,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1263,
+          "atk": 242,
+          "def": 116,
+          "mdef": 99,
+          "technic": 200,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 1917,
+          "atk": 368,
+          "def": 176,
+          "mdef": 150,
+          "technic": 200,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3045,
+          "atk": 584,
+          "def": 279,
+          "mdef": 239,
+          "technic": 200,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4455,
+          "atk": 855,
+          "def": 408,
+          "mdef": 350,
+          "technic": 200,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Mesmer Jr.": {
+      "id": 3057,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1197,
+          "atk": 245,
+          "def": 110,
+          "mdef": 132,
+          "technic": 276,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 1816,
+          "atk": 371,
+          "def": 167,
+          "mdef": 201,
+          "technic": 276,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 2885,
+          "atk": 590,
+          "def": 266,
+          "mdef": 319,
+          "technic": 276,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4220,
+          "atk": 862,
+          "def": 388,
+          "mdef": 466,
+          "technic": 276,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Jessica": {
+      "id": 3056,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1567,
+          "atk": 256,
+          "def": 121,
+          "mdef": 121,
+          "technic": 204,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2379,
+          "atk": 389,
+          "def": 183,
+          "mdef": 183,
+          "technic": 204,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3778,
+          "atk": 618,
+          "def": 291,
+          "mdef": 291,
+          "technic": 204,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5527,
+          "atk": 904,
+          "def": 426,
+          "mdef": 426,
+          "technic": 204,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 6366,
+          "atk": 1041,
+          "def": 490,
+          "mdef": 490,
+          "technic": 204,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Sputnik": {
+      "id": 3055,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1473,
+          "atk": 200,
+          "def": 100,
+          "mdef": 130,
+          "technic": 162,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2236,
+          "atk": 304,
+          "def": 152,
+          "mdef": 198,
+          "technic": 162,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3551,
+          "atk": 482,
+          "def": 242,
+          "mdef": 314,
+          "technic": 162,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5194,
+          "atk": 706,
+          "def": 353,
+          "mdef": 460,
+          "technic": 162,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "ONiON": {
+      "id": 3054,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1219,
+          "atk": 236,
+          "def": 99,
+          "mdef": 83,
+          "technic": 213,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 1850,
+          "atk": 358,
+          "def": 150,
+          "mdef": 127,
+          "technic": 213,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 2938,
+          "atk": 569,
+          "def": 239,
+          "mdef": 201,
+          "technic": 213,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4299,
+          "atk": 832,
+          "def": 350,
+          "mdef": 294,
+          "technic": 213,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Tooth Fairy": {
+      "id": 3053,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1375,
+          "atk": 251,
+          "def": 116,
+          "mdef": 131,
+          "technic": 313,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2087,
+          "atk": 381,
+          "def": 176,
+          "mdef": 198,
+          "technic": 313,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3315,
+          "atk": 606,
+          "def": 279,
+          "mdef": 315,
+          "technic": 313,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4849,
+          "atk": 886,
+          "def": 408,
+          "mdef": 461,
+          "technic": 313,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5586,
+          "atk": 1021,
+          "def": 470,
+          "mdef": 531,
+          "technic": 313,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Ms. NewBabel": {
+      "id": 3052,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1700,
+          "atk": 232,
+          "def": 136,
+          "mdef": 111,
+          "technic": 218,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2581,
+          "atk": 352,
+          "def": 206,
+          "mdef": 168,
+          "technic": 218,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 4099,
+          "atk": 558,
+          "def": 327,
+          "mdef": 267,
+          "technic": 218,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5996,
+          "atk": 817,
+          "def": 478,
+          "mdef": 391,
+          "technic": 218,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 6907,
+          "atk": 941,
+          "def": 551,
+          "mdef": 450,
+          "technic": 218,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Eternity": {
+      "id": 3051,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1538,
+          "atk": 251,
+          "def": 136,
+          "mdef": 111,
+          "technic": 182,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2334,
+          "atk": 381,
+          "def": 206,
+          "mdef": 168,
+          "technic": 182,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3707,
+          "atk": 606,
+          "def": 327,
+          "mdef": 267,
+          "technic": 182,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5423,
+          "atk": 886,
+          "def": 478,
+          "mdef": 391,
+          "technic": 182,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 6246,
+          "atk": 1021,
+          "def": 551,
+          "mdef": 450,
+          "technic": 182,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Darley Clatter": {
+      "id": 3050,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1105,
+          "atk": 221,
+          "def": 123,
+          "mdef": 123,
+          "technic": 139,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 1677,
+          "atk": 336,
+          "def": 187,
+          "mdef": 187,
+          "technic": 139,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 2663,
+          "atk": 533,
+          "def": 297,
+          "mdef": 297,
+          "technic": 139,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 3896,
+          "atk": 780,
+          "def": 434,
+          "mdef": 434,
+          "technic": 139,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Click": {
+      "id": 3049,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1520,
+          "atk": 248,
+          "def": 126,
+          "mdef": 101,
+          "technic": 203,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2307,
+          "atk": 377,
+          "def": 192,
+          "mdef": 154,
+          "technic": 203,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3663,
+          "atk": 599,
+          "def": 305,
+          "mdef": 244,
+          "technic": 203,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5359,
+          "atk": 876,
+          "def": 446,
+          "mdef": 357,
+          "technic": 203,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 6174,
+          "atk": 1009,
+          "def": 514,
+          "mdef": 411,
+          "technic": 203,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Voyager": {
+      "id": 3048,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1508,
+          "atk": 251,
+          "def": 116,
+          "mdef": 123,
+          "technic": 234,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2289,
+          "atk": 381,
+          "def": 176,
+          "mdef": 187,
+          "technic": 234,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3635,
+          "atk": 606,
+          "def": 279,
+          "mdef": 297,
+          "technic": 234,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5318,
+          "atk": 886,
+          "def": 408,
+          "mdef": 435,
+          "technic": 234,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 6126,
+          "atk": 1021,
+          "def": 470,
+          "mdef": 501,
+          "technic": 234,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Medicine Pocket": {
+      "id": 3047,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1508,
+          "atk": 241,
+          "def": 126,
+          "mdef": 126,
+          "technic": 273,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2289,
+          "atk": 367,
+          "def": 191,
+          "mdef": 191,
+          "technic": 273,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3635,
+          "atk": 582,
+          "def": 303,
+          "mdef": 303,
+          "technic": 273,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5318,
+          "atk": 852,
+          "def": 443,
+          "mdef": 443,
+          "technic": 273,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 6126,
+          "atk": 981,
+          "def": 511,
+          "mdef": 511,
+          "technic": 273,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Poltergeist": {
+      "id": 3046,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1197,
+          "atk": 245,
+          "def": 143,
+          "mdef": 110,
+          "technic": 175,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 1816,
+          "atk": 371,
+          "def": 217,
+          "mdef": 167,
+          "technic": 175,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 2885,
+          "atk": 590,
+          "def": 345,
+          "mdef": 266,
+          "technic": 175,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4220,
+          "atk": 862,
+          "def": 505,
+          "mdef": 388,
+          "technic": 175,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Bette": {
+      "id": 3045,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1244,
+          "atk": 211,
+          "def": 130,
+          "mdef": 99,
+          "technic": 185,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 1889,
+          "atk": 320,
+          "def": 198,
+          "mdef": 150,
+          "technic": 185,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3000,
+          "atk": 508,
+          "def": 314,
+          "mdef": 239,
+          "technic": 185,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4388,
+          "atk": 743,
+          "def": 460,
+          "mdef": 350,
+          "technic": 185,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Ms. Moissan": {
+      "id": 3044,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1316,
+          "atk": 231,
+          "def": 110,
+          "mdef": 121,
+          "technic": 125,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 1998,
+          "atk": 351,
+          "def": 167,
+          "mdef": 184,
+          "technic": 125,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3173,
+          "atk": 558,
+          "def": 266,
+          "mdef": 292,
+          "technic": 125,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4642,
+          "atk": 816,
+          "def": 388,
+          "mdef": 427,
+          "technic": 125,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Tennant": {
+      "id": 3043,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1257,
+          "atk": 244,
+          "def": 135,
+          "mdef": 92,
+          "technic": 242,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 1908,
+          "atk": 370,
+          "def": 204,
+          "mdef": 140,
+          "technic": 242,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3031,
+          "atk": 588,
+          "def": 324,
+          "mdef": 222,
+          "technic": 242,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4434,
+          "atk": 860,
+          "def": 474,
+          "mdef": 324,
+          "technic": 242,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5107,
+          "atk": 990,
+          "def": 547,
+          "mdef": 374,
+          "technic": 242,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Rabies": {
+      "id": 3042,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1529,
+          "atk": 220,
+          "def": 99,
+          "mdef": 99,
+          "technic": 200,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2321,
+          "atk": 334,
+          "def": 150,
+          "mdef": 150,
+          "technic": 200,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3686,
+          "atk": 531,
+          "def": 239,
+          "mdef": 239,
+          "technic": 200,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5393,
+          "atk": 777,
+          "def": 350,
+          "mdef": 350,
+          "technic": 200,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Matilda": {
+      "id": 3041,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1340,
+          "atk": 235,
+          "def": 108,
+          "mdef": 121,
+          "technic": 254,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2034,
+          "atk": 356,
+          "def": 164,
+          "mdef": 183,
+          "technic": 254,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3230,
+          "atk": 565,
+          "def": 261,
+          "mdef": 291,
+          "technic": 254,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4726,
+          "atk": 827,
+          "def": 381,
+          "mdef": 426,
+          "technic": 254,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5444,
+          "atk": 953,
+          "def": 439,
+          "mdef": 490,
+          "technic": 254,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Twins Sleep": {
+      "id": 3040,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1397,
+          "atk": 211,
+          "def": 115,
+          "mdef": 130,
+          "technic": 139,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2120,
+          "atk": 320,
+          "def": 174,
+          "mdef": 198,
+          "technic": 139,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3367,
+          "atk": 508,
+          "def": 277,
+          "mdef": 314,
+          "technic": 139,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4926,
+          "atk": 743,
+          "def": 405,
+          "mdef": 460,
+          "technic": 139,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "An-an Lee": {
+      "id": 3039,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1257,
+          "atk": 261,
+          "def": 128,
+          "mdef": 128,
+          "technic": 273,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 1907,
+          "atk": 396,
+          "def": 194,
+          "mdef": 194,
+          "technic": 273,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3029,
+          "atk": 630,
+          "def": 309,
+          "mdef": 309,
+          "technic": 273,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4432,
+          "atk": 921,
+          "def": 452,
+          "mdef": 452,
+          "technic": 273,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5105,
+          "atk": 1061,
+          "def": 521,
+          "mdef": 521,
+          "technic": 273,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Satsuki": {
+      "id": 3038,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1381,
+          "atk": 244,
+          "def": 115,
+          "mdef": 92,
+          "technic": 254,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2097,
+          "atk": 370,
+          "def": 175,
+          "mdef": 140,
+          "technic": 254,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3330,
+          "atk": 588,
+          "def": 277,
+          "mdef": 222,
+          "technic": 254,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4872,
+          "atk": 860,
+          "def": 406,
+          "mdef": 324,
+          "technic": 254,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5612,
+          "atk": 990,
+          "def": 467,
+          "mdef": 374,
+          "technic": 254,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Necrologist": {
+      "id": 3037,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1326,
+          "atk": 244,
+          "def": 92,
+          "mdef": 129,
+          "technic": 254,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2013,
+          "atk": 370,
+          "def": 140,
+          "mdef": 195,
+          "technic": 254,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3197,
+          "atk": 588,
+          "def": 222,
+          "mdef": 310,
+          "technic": 254,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4677,
+          "atk": 860,
+          "def": 324,
+          "mdef": 454,
+          "technic": 254,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5388,
+          "atk": 990,
+          "def": 374,
+          "mdef": 523,
+          "technic": 254,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "John Titor": {
+      "id": 3036,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1257,
+          "atk": 232,
+          "def": 99,
+          "mdef": 115,
+          "technic": 185,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 1908,
+          "atk": 352,
+          "def": 150,
+          "mdef": 174,
+          "technic": 185,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3030,
+          "atk": 559,
+          "def": 239,
+          "mdef": 277,
+          "technic": 185,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4433,
+          "atk": 817,
+          "def": 350,
+          "mdef": 405,
+          "technic": 185,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Leilani": {
+      "id": 3035,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1105,
+          "atk": 234,
+          "def": 110,
+          "mdef": 99,
+          "technic": 176,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 1677,
+          "atk": 355,
+          "def": 166,
+          "mdef": 150,
+          "technic": 176,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 2663,
+          "atk": 564,
+          "def": 264,
+          "mdef": 239,
+          "technic": 176,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 3896,
+          "atk": 825,
+          "def": 386,
+          "mdef": 350,
+          "technic": 176,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "AliEn T": {
+      "id": 3034,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1562,
+          "atk": 190,
+          "def": 125,
+          "mdef": 94,
+          "technic": 174,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2370,
+          "atk": 288,
+          "def": 190,
+          "mdef": 143,
+          "technic": 174,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3765,
+          "atk": 457,
+          "def": 302,
+          "mdef": 226,
+          "technic": 174,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5508,
+          "atk": 669,
+          "def": 442,
+          "mdef": 331,
+          "technic": 174,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "TTT": {
+      "id": 3033,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1330,
+          "atk": 220,
+          "def": 110,
+          "mdef": 121,
+          "technic": 200,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2018,
+          "atk": 334,
+          "def": 167,
+          "mdef": 184,
+          "technic": 200,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3205,
+          "atk": 531,
+          "def": 266,
+          "mdef": 292,
+          "technic": 200,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4689,
+          "atk": 777,
+          "def": 388,
+          "mdef": 427,
+          "technic": 200,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Centurion": {
+      "id": 3032,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1331,
+          "atk": 259,
+          "def": 123,
+          "mdef": 99,
+          "technic": 409,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2020,
+          "atk": 393,
+          "def": 187,
+          "mdef": 150,
+          "technic": 409,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3208,
+          "atk": 624,
+          "def": 297,
+          "mdef": 238,
+          "technic": 409,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4693,
+          "atk": 912,
+          "def": 435,
+          "mdef": 348,
+          "technic": 409,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5405,
+          "atk": 1051,
+          "def": 501,
+          "mdef": 400,
+          "technic": 409,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Cristallo": {
+      "id": 3031,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1662,
+          "atk": 231,
+          "def": 77,
+          "mdef": 77,
+          "technic": 150,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2523,
+          "atk": 351,
+          "def": 117,
+          "mdef": 117,
+          "technic": 150,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 4007,
+          "atk": 558,
+          "def": 186,
+          "mdef": 186,
+          "technic": 150,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5861,
+          "atk": 816,
+          "def": 272,
+          "mdef": 272,
+          "technic": 150,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "La Source": {
+      "id": 3030,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1206,
+          "atk": 232,
+          "def": 99,
+          "mdef": 104,
+          "technic": 139,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 1831,
+          "atk": 352,
+          "def": 150,
+          "mdef": 158,
+          "technic": 139,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 2908,
+          "atk": 559,
+          "def": 239,
+          "mdef": 252,
+          "technic": 139,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4254,
+          "atk": 817,
+          "def": 350,
+          "mdef": 368,
+          "technic": 139,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Schneider": {
+      "id": 3029,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1257,
+          "atk": 241,
+          "def": 103,
+          "mdef": 103,
+          "technic": 356,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 1908,
+          "atk": 367,
+          "def": 157,
+          "mdef": 157,
+          "technic": 356,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3031,
+          "atk": 582,
+          "def": 249,
+          "mdef": 249,
+          "technic": 356,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4434,
+          "atk": 852,
+          "def": 365,
+          "mdef": 365,
+          "technic": 356,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5107,
+          "atk": 981,
+          "def": 420,
+          "mdef": 420,
+          "technic": 356,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "APPLe": {
+      "id": 3028,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1250,
+          "atk": 231,
+          "def": 95,
+          "mdef": 126,
+          "technic": 200,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 1897,
+          "atk": 351,
+          "def": 144,
+          "mdef": 191,
+          "technic": 200,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3013,
+          "atk": 558,
+          "def": 228,
+          "mdef": 303,
+          "technic": 200,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4408,
+          "atk": 816,
+          "def": 334,
+          "mdef": 443,
+          "technic": 200,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Ms. Radio": {
+      "id": 3027,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1333,
+          "atk": 217,
+          "def": 104,
+          "mdef": 104,
+          "technic": 223,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2024,
+          "atk": 329,
+          "def": 158,
+          "mdef": 158,
+          "technic": 223,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3214,
+          "atk": 523,
+          "def": 252,
+          "mdef": 252,
+          "technic": 223,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4702,
+          "atk": 765,
+          "def": 368,
+          "mdef": 368,
+          "technic": 223,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Mondlicht": {
+      "id": 3026,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1237,
+          "atk": 242,
+          "def": 99,
+          "mdef": 121,
+          "technic": 150,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 1877,
+          "atk": 368,
+          "def": 150,
+          "mdef": 184,
+          "technic": 150,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 2981,
+          "atk": 584,
+          "def": 239,
+          "mdef": 292,
+          "technic": 150,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4361,
+          "atk": 855,
+          "def": 350,
+          "mdef": 427,
+          "technic": 150,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Regulus": {
+      "id": 3025,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1257,
+          "atk": 266,
+          "def": 101,
+          "mdef": 136,
+          "technic": 368,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 1907,
+          "atk": 404,
+          "def": 153,
+          "mdef": 206,
+          "technic": 368,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3029,
+          "atk": 642,
+          "def": 244,
+          "mdef": 327,
+          "technic": 368,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4432,
+          "atk": 939,
+          "def": 356,
+          "mdef": 478,
+          "technic": 368,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5105,
+          "atk": 1081,
+          "def": 410,
+          "mdef": 551,
+          "technic": 368,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Balloon Party": {
+      "id": 3024,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1520,
+          "atk": 218,
+          "def": 144,
+          "mdef": 106,
+          "technic": 170,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2307,
+          "atk": 332,
+          "def": 218,
+          "mdef": 161,
+          "technic": 170,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3663,
+          "atk": 527,
+          "def": 347,
+          "mdef": 255,
+          "technic": 170,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5359,
+          "atk": 771,
+          "def": 507,
+          "mdef": 373,
+          "technic": 170,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 6174,
+          "atk": 888,
+          "def": 584,
+          "mdef": 430,
+          "technic": 170,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Sonetto": {
+      "id": 3023,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1520,
+          "atk": 218,
+          "def": 130,
+          "mdef": 115,
+          "technic": 178,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2307,
+          "atk": 332,
+          "def": 197,
+          "mdef": 175,
+          "technic": 178,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3663,
+          "atk": 527,
+          "def": 313,
+          "mdef": 277,
+          "technic": 178,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5359,
+          "atk": 771,
+          "def": 458,
+          "mdef": 406,
+          "technic": 178,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 6174,
+          "atk": 888,
+          "def": 528,
+          "mdef": 467,
+          "technic": 178,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Dikke": {
+      "id": 3022,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1381,
+          "atk": 235,
+          "def": 106,
+          "mdef": 124,
+          "technic": 216,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2097,
+          "atk": 356,
+          "def": 161,
+          "mdef": 188,
+          "technic": 216,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3330,
+          "atk": 565,
+          "def": 255,
+          "mdef": 299,
+          "technic": 216,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4872,
+          "atk": 827,
+          "def": 373,
+          "mdef": 438,
+          "technic": 216,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5612,
+          "atk": 953,
+          "def": 430,
+          "mdef": 505,
+          "technic": 216,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Bkornblume": {
+      "id": 3020,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1326,
+          "atk": 255,
+          "def": 100,
+          "mdef": 115,
+          "technic": 140,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2013,
+          "atk": 387,
+          "def": 152,
+          "mdef": 175,
+          "technic": 140,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3197,
+          "atk": 615,
+          "def": 241,
+          "mdef": 277,
+          "technic": 140,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4677,
+          "atk": 900,
+          "def": 353,
+          "mdef": 406,
+          "technic": 140,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5388,
+          "atk": 1037,
+          "def": 406,
+          "mdef": 467,
+          "technic": 140,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Oliver Fog": {
+      "id": 3018,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1197,
+          "atk": 242,
+          "def": 132,
+          "mdef": 88,
+          "technic": 150,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 1816,
+          "atk": 368,
+          "def": 201,
+          "mdef": 134,
+          "technic": 150,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 2885,
+          "atk": 584,
+          "def": 319,
+          "mdef": 212,
+          "technic": 150,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4220,
+          "atk": 855,
+          "def": 466,
+          "mdef": 311,
+          "technic": 150,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Charlie": {
+      "id": 3017,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1312,
+          "atk": 264,
+          "def": 109,
+          "mdef": 92,
+          "technic": 129,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 1992,
+          "atk": 401,
+          "def": 166,
+          "mdef": 140,
+          "technic": 129,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3164,
+          "atk": 638,
+          "def": 263,
+          "mdef": 222,
+          "technic": 129,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4629,
+          "atk": 933,
+          "def": 385,
+          "mdef": 324,
+          "technic": 129,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5332,
+          "atk": 1074,
+          "def": 444,
+          "mdef": 374,
+          "technic": 129,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Baby Blue": {
+      "id": 3016,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1603,
+          "atk": 214,
+          "def": 112,
+          "mdef": 138,
+          "technic": 127,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2432,
+          "atk": 325,
+          "def": 169,
+          "mdef": 209,
+          "technic": 127,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3863,
+          "atk": 516,
+          "def": 269,
+          "mdef": 333,
+          "technic": 127,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5652,
+          "atk": 754,
+          "def": 393,
+          "mdef": 487,
+          "technic": 127,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 6510,
+          "atk": 869,
+          "def": 453,
+          "mdef": 561,
+          "technic": 127,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Pavia": {
+      "id": 3015,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1064,
+          "atk": 264,
+          "def": 99,
+          "mdef": 83,
+          "technic": 250,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 1615,
+          "atk": 401,
+          "def": 150,
+          "mdef": 125,
+          "technic": 250,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 2564,
+          "atk": 637,
+          "def": 239,
+          "mdef": 199,
+          "technic": 250,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 3751,
+          "atk": 932,
+          "def": 350,
+          "mdef": 291,
+          "technic": 250,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Bunny Bunny": {
+      "id": 3014,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1303,
+          "atk": 236,
+          "def": 109,
+          "mdef": 91,
+          "technic": 250,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 1978,
+          "atk": 358,
+          "def": 166,
+          "mdef": 139,
+          "technic": 250,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3141,
+          "atk": 568,
+          "def": 263,
+          "mdef": 220,
+          "technic": 250,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4595,
+          "atk": 831,
+          "def": 385,
+          "mdef": 322,
+          "technic": 250,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Зима": {
+      "id": 3013,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1263,
+          "atk": 242,
+          "def": 106,
+          "mdef": 106,
+          "technic": 175,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 1917,
+          "atk": 368,
+          "def": 161,
+          "mdef": 161,
+          "technic": 175,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3045,
+          "atk": 584,
+          "def": 255,
+          "mdef": 255,
+          "technic": 175,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4455,
+          "atk": 855,
+          "def": 373,
+          "mdef": 373,
+          "technic": 175,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "The Fool": {
+      "id": 3012,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1460,
+          "atk": 198,
+          "def": 112,
+          "mdef": 125,
+          "technic": 151,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2216,
+          "atk": 301,
+          "def": 169,
+          "mdef": 190,
+          "technic": 151,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3520,
+          "atk": 477,
+          "def": 269,
+          "mdef": 302,
+          "technic": 151,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5150,
+          "atk": 698,
+          "def": 394,
+          "mdef": 442,
+          "technic": 151,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Sweetheart": {
+      "id": 3011,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1312,
+          "atk": 241,
+          "def": 115,
+          "mdef": 92,
+          "technic": 356,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 1992,
+          "atk": 367,
+          "def": 175,
+          "mdef": 140,
+          "technic": 356,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3164,
+          "atk": 582,
+          "def": 277,
+          "mdef": 222,
+          "technic": 356,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4629,
+          "atk": 852,
+          "def": 406,
+          "mdef": 324,
+          "technic": 356,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5332,
+          "atk": 981,
+          "def": 467,
+          "mdef": 374,
+          "technic": 356,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "X": {
+      "id": 3010,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1520,
+          "atk": 241,
+          "def": 121,
+          "mdef": 121,
+          "technic": 203,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2307,
+          "atk": 367,
+          "def": 183,
+          "mdef": 183,
+          "technic": 203,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3663,
+          "atk": 582,
+          "def": 291,
+          "mdef": 291,
+          "technic": 203,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5359,
+          "atk": 852,
+          "def": 426,
+          "mdef": 426,
+          "technic": 203,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 6174,
+          "atk": 981,
+          "def": 490,
+          "mdef": 490,
+          "technic": 203,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Sotheby": {
+      "id": 3009,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1656,
+          "atk": 246,
+          "def": 116,
+          "mdef": 116,
+          "technic": 204,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2513,
+          "atk": 374,
+          "def": 176,
+          "mdef": 176,
+          "technic": 204,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3992,
+          "atk": 594,
+          "def": 279,
+          "mdef": 279,
+          "technic": 204,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5840,
+          "atk": 869,
+          "def": 408,
+          "mdef": 408,
+          "technic": 204,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 6727,
+          "atk": 1001,
+          "def": 470,
+          "mdef": 470,
+          "technic": 204,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "A Knight": {
+      "id": 3007,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1626,
+          "atk": 264,
+          "def": 126,
+          "mdef": 126,
+          "technic": 273,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2468,
+          "atk": 400,
+          "def": 191,
+          "mdef": 191,
+          "technic": 273,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3920,
+          "atk": 636,
+          "def": 303,
+          "mdef": 303,
+          "technic": 273,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5735,
+          "atk": 930,
+          "def": 443,
+          "mdef": 443,
+          "technic": 273,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 6607,
+          "atk": 1071,
+          "def": 511,
+          "mdef": 511,
+          "technic": 273,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Eagle": {
+      "id": 3006,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1197,
+          "atk": 242,
+          "def": 110,
+          "mdef": 77,
+          "technic": 351,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 1816,
+          "atk": 368,
+          "def": 167,
+          "mdef": 117,
+          "technic": 351,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 2885,
+          "atk": 584,
+          "def": 266,
+          "mdef": 186,
+          "technic": 351,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4220,
+          "atk": 855,
+          "def": 388,
+          "mdef": 272,
+          "technic": 351,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Nick Bottom": {
+      "id": 3005,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1596,
+          "atk": 200,
+          "def": 132,
+          "mdef": 99,
+          "technic": 175,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2422,
+          "atk": 304,
+          "def": 201,
+          "mdef": 150,
+          "technic": 175,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3846,
+          "atk": 483,
+          "def": 319,
+          "mdef": 239,
+          "technic": 175,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5627,
+          "atk": 707,
+          "def": 466,
+          "mdef": 350,
+          "technic": 175,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Lilya": {
+      "id": 3004,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1345,
+          "atk": 249,
+          "def": 123,
+          "mdef": 99,
+          "technic": 368,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2042,
+          "atk": 378,
+          "def": 187,
+          "mdef": 150,
+          "technic": 368,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3243,
+          "atk": 600,
+          "def": 297,
+          "mdef": 238,
+          "technic": 368,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 4745,
+          "atk": 878,
+          "def": 435,
+          "mdef": 348,
+          "technic": 368,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5465,
+          "atk": 1011,
+          "def": 501,
+          "mdef": 400,
+          "technic": 368,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    },
+    "Druvis III": {
+      "id": 3003,
+      "stats": [
+        {
+          "level": 1,
+          "hp": 1419,
+          "atk": 254,
+          "def": 116,
+          "mdef": 136,
+          "technic": 218,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 30,
+          "hp": 2154,
+          "atk": 385,
+          "def": 176,
+          "mdef": 206,
+          "technic": 218,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 70,
+          "hp": 3421,
+          "atk": 612,
+          "def": 279,
+          "mdef": 327,
+          "technic": 218,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 120,
+          "hp": 5005,
+          "atk": 895,
+          "def": 408,
+          "mdef": 478,
+          "technic": 218,
+          "cri": 0,
+          "criDmg": 1300
+        },
+        {
+          "level": 180,
+          "hp": 5766,
+          "atk": 1031,
+          "def": 470,
+          "mdef": 551,
+          "technic": 218,
+          "cri": 0,
+          "criDmg": 1300
+        }
+      ]
+    }
+  },
+  "patterns": {
+    "Z shape": {
+      "Placidity": {
+        "nameZh": "平和",
+        "r10": {
+          "atkPct": 0.12,
+          "dmgBonus": 0.02,
+          "critRate": 0,
+          "critDmg": 0.06,
+          "incantMight": 0,
+          "ultMight": 0,
+          "pen": 0
+        },
+        "r15": {
+          "atkPct": 0.23,
+          "dmgBonus": 0.04,
+          "critRate": 0,
+          "critDmg": 0.18,
+          "incantMight": 0,
+          "ultMight": 0,
+          "pen": 0
+        }
+      },
+      "Elucidation": {
+        "nameZh": "洞彻",
+        "r10": {
+          "atkPct": 0.12,
+          "dmgBonus": 0.06,
+          "critRate": 0,
+          "critDmg": 0.06,
+          "incantMight": 0,
+          "ultMight": 0.1,
+          "pen": 0
+        },
+        "r15": {
+          "atkPct": 0.23,
+          "dmgBonus": 0.12,
+          "critRate": 0,
+          "critDmg": 0.18,
+          "incantMight": 0,
+          "ultMight": 0.2,
+          "pen": 0
+        }
+      },
+      "Genuinity": {
+        "nameZh": "赤诚",
+        "r10": {
+          "atkPct": 0.12,
+          "dmgBonus": 0.06,
+          "critRate": 0,
+          "critDmg": 0.06,
+          "incantMight": 0.08,
+          "ultMight": 0,
+          "pen": 0
+        },
+        "r15": {
+          "atkPct": 0.23,
+          "dmgBonus": 0.12,
+          "critRate": 0,
+          "critDmg": 0.18,
+          "incantMight": 0.16,
+          "ultMight": 0,
+          "pen": 0
+        }
+      },
+      "Mercy": {
+        "nameZh": "怜悯",
+        "r10": {
+          "atkPct": 0.083,
+          "dmgBonus": 0,
+          "critRate": 0,
+          "critDmg": 0,
+          "incantMight": 0,
+          "ultMight": 0,
+          "pen": 0
+        },
+        "r15": {
+          "atkPct": 0.16,
+          "dmgBonus": 0,
+          "critRate": 0,
+          "critDmg": 0,
+          "incantMight": 0,
+          "ultMight": 0,
+          "pen": 0
+        }
+      },
+      "Equanimity": {
+        "nameZh": "安恬泰然",
+        "r10": {
+          "atkPct": 0,
+          "dmgBonus": 0.07,
+          "critRate": 0,
+          "critDmg": 0.06,
+          "incantMight": 0,
+          "ultMight": 0,
+          "pen": 0
+        },
+        "r15": {
+          "atkPct": 0,
+          "dmgBonus": 0.14,
+          "critRate": 0,
+          "critDmg": 0.18,
+          "incantMight": 0,
+          "ultMight": 0,
+          "pen": 0
+        }
+      },
+      "Equibalance": {
+        "nameZh": "循序平衡",
+        "r10": {
+          "atkPct": 0.151,
+          "dmgBonus": 0.04,
+          "critRate": 0,
+          "critDmg": 0.06,
+          "incantMight": 0,
+          "ultMight": 0,
+          "pen": 0
+        },
+        "r15": {
+          "atkPct": 0.29,
+          "dmgBonus": 0.08,
+          "critRate": 0,
+          "critDmg": 0.18,
+          "incantMight": 0,
+          "ultMight": 0,
+          "pen": 0
+        }
+      }
+    },
+    "Plus shape": {
+      "Placidity": {
+        "nameZh": "平和",
+        "r10": {
+          "atkPct": 0.12,
+          "dmgBonus": 0,
+          "critRate": 0.06,
+          "critDmg": 0.08,
+          "incantMight": 0,
+          "ultMight": 0,
+          "pen": 0
+        },
+        "r15": {
+          "atkPct": 0.23,
+          "dmgBonus": 0,
+          "critRate": 0.08,
+          "critDmg": 0.15,
+          "incantMight": 0,
+          "ultMight": 0,
+          "pen": 0
+        }
+      },
+      "Elucidation": {
+        "nameZh": "洞彻",
+        "r10": {
+          "atkPct": 0.146,
+          "dmgBonus": 0,
+          "critRate": 0.12,
+          "critDmg": 0.08,
+          "incantMight": 0,
+          "ultMight": 0.1,
+          "pen": 0
+        },
+        "r15": {
+          "atkPct": 0.28,
+          "dmgBonus": 0,
+          "critRate": 0.16,
+          "critDmg": 0.15,
+          "incantMight": 0,
+          "ultMight": 0.2,
+          "pen": 0
+        }
+      },
+      "Genuinity": {
+        "nameZh": "赤诚",
+        "r10": {
+          "atkPct": 0.146,
+          "dmgBonus": 0,
+          "critRate": 0.12,
+          "critDmg": 0.08,
+          "incantMight": 0.08,
+          "ultMight": 0,
+          "pen": 0
+        },
+        "r15": {
+          "atkPct": 0.28,
+          "dmgBonus": 0,
+          "critRate": 0.16,
+          "critDmg": 0.15,
+          "incantMight": 0.16,
+          "ultMight": 0,
+          "pen": 0
+        }
+      },
+      "Stupefaction": {
+        "nameZh": "恍然惊诧",
+        "r10": {
+          "atkPct": 0.192,
+          "dmgBonus": 0,
+          "critRate": 0.12,
+          "critDmg": 0,
+          "incantMight": 0,
+          "ultMight": 0,
+          "pen": 0
+        },
+        "r15": {
+          "atkPct": 0.37,
+          "dmgBonus": 0,
+          "critRate": 0.23,
+          "critDmg": 0,
+          "incantMight": 0,
+          "ultMight": 0,
+          "pen": 0
+        }
+      },
+      "Aspirational": {
+        "nameZh": "希冀",
+        "r10": {
+          "atkPct": 0.146,
+          "dmgBonus": 0,
+          "critRate": 0.12,
+          "critDmg": 0.18,
+          "incantMight": 0,
+          "ultMight": 0,
+          "pen": 0
+        },
+        "r15": {
+          "atkPct": 0.28,
+          "dmgBonus": 0,
+          "critRate": 0.16,
+          "critDmg": 0.36,
+          "incantMight": 0,
+          "ultMight": 0,
+          "pen": 0
+        }
+      },
+      "Hyperphrenia": {
+        "nameZh": "瞬息迷狂",
+        "r10": {
+          "atkPct": 0.146,
+          "dmgBonus": 0,
+          "critRate": 0.08,
+          "critDmg": 0.12,
+          "incantMight": 0,
+          "ultMight": 0,
+          "pen": 0
+        },
+        "r15": {
+          "atkPct": 0.28,
+          "dmgBonus": 0,
+          "critRate": 0.1,
+          "critDmg": 0.2,
+          "incantMight": 0,
+          "ultMight": 0,
+          "pen": 0
+        }
+      }
+    },
+    "T shape": {
+      "Placidity": {
+        "nameZh": "平和",
+        "r10": {
+          "atkPct": 0.12,
+          "dmgBonus": 0.06,
+          "critRate": 0,
+          "critDmg": 0,
+          "incantMight": 0,
+          "ultMight": 0,
+          "pen": 0
+        },
+        "r15": {
+          "atkPct": 0.23,
+          "dmgBonus": 0.1,
+          "critRate": 0,
+          "critDmg": 0.06,
+          "incantMight": 0,
+          "ultMight": 0,
+          "pen": 0
+        }
+      },
+      "Elucidation": {
+        "nameZh": "洞彻",
+        "r10": {
+          "atkPct": 0.12,
+          "dmgBonus": 0.06,
+          "critRate": 0,
+          "critDmg": 0,
+          "incantMight": 0,
+          "ultMight": 0.1,
+          "pen": 0.06
+        },
+        "r15": {
+          "atkPct": 0.23,
+          "dmgBonus": 0.1,
+          "critRate": 0,
+          "critDmg": 0.06,
+          "incantMight": 0,
+          "ultMight": 0.2,
+          "pen": 0.12
+        }
+      },
+      "Genuinity": {
+        "nameZh": "赤诚",
+        "r10": {
+          "atkPct": 0.12,
+          "dmgBonus": 0.06,
+          "critRate": 0,
+          "critDmg": 0,
+          "incantMight": 0.08,
+          "ultMight": 0,
+          "pen": 0.06
+        },
+        "r15": {
+          "atkPct": 0.23,
+          "dmgBonus": 0.1,
+          "critRate": 0,
+          "critDmg": 0.06,
+          "incantMight": 0.16,
+          "ultMight": 0,
+          "pen": 0.12
+        }
+      },
+      "Hyper": {
+        "nameZh": "亢奋",
+        "r10": {
+          "atkPct": 0.218,
+          "dmgBonus": 0.06,
+          "critRate": 0,
+          "critDmg": 0,
+          "incantMight": 0,
+          "ultMight": 0,
+          "pen": 0
+        },
+        "r15": {
+          "atkPct": 0.42,
+          "dmgBonus": 0.1,
+          "critRate": 0,
+          "critDmg": 0.06,
+          "incantMight": 0,
+          "ultMight": 0,
+          "pen": 0
+        }
+      },
+      "Inspire": {
+        "nameZh": "鼓舞",
+        "r10": {
+          "atkPct": 0.12,
+          "dmgBonus": 0.16,
+          "critRate": 0,
+          "critDmg": 0,
+          "incantMight": 0,
+          "ultMight": 0,
+          "pen": 0
+        },
+        "r15": {
+          "atkPct": 0.23,
+          "dmgBonus": 0.32,
+          "critRate": 0,
+          "critDmg": 0.06,
+          "incantMight": 0,
+          "ultMight": 0,
+          "pen": 0
+        }
+      },
+      "Delirament": {
+        "nameZh": "纵情狂想",
+        "r10": {
+          "atkPct": 0.151,
+          "dmgBonus": 0.08,
+          "critRate": 0,
+          "critDmg": 0,
+          "incantMight": 0,
+          "ultMight": 0,
+          "pen": 0
+        },
+        "r15": {
+          "atkPct": 0.29,
+          "dmgBonus": 0.16,
+          "critRate": 0,
+          "critDmg": 0,
+          "incantMight": 0,
+          "ultMight": 0,
+          "pen": 0
+        }
+      }
+    },
+    "U shape": {
+      "Placidity": {
+        "nameZh": "平和",
+        "r10": {
+          "atkPct": 0.12,
+          "dmgBonus": 0.02,
+          "critRate": 0.03,
+          "critDmg": 0,
+          "incantMight": 0,
+          "ultMight": 0,
+          "pen": 0
+        },
+        "r15": {
+          "atkPct": 0.23,
+          "dmgBonus": 0.04,
+          "critRate": 0.06,
+          "critDmg": 0,
+          "incantMight": 0,
+          "ultMight": 0,
+          "pen": 0
+        }
+      },
+      "Hyper": {
+        "nameZh": "亢奋",
+        "r10": {
+          "atkPct": 0.218,
+          "dmgBonus": 0,
+          "critRate": 0,
+          "critDmg": 0,
+          "incantMight": 0,
+          "ultMight": 0,
+          "pen": 0
+        },
+        "r15": {
+          "atkPct": 0.42,
+          "dmgBonus": 0,
+          "critRate": 0,
+          "critDmg": 0,
+          "incantMight": 0,
+          "ultMight": 0,
+          "pen": 0
+        }
+      },
+      "Overindulgence": {
+        "nameZh": "餍足",
+        "r10": {
+          "atkPct": 0.12,
+          "dmgBonus": 0,
+          "critRate": 0,
+          "critDmg": 0,
+          "incantMight": 0,
+          "ultMight": 0,
+          "pen": 0
+        },
+        "r15": {
+          "atkPct": 0.23,
+          "dmgBonus": 0,
+          "critRate": 0,
+          "critDmg": 0,
+          "incantMight": 0,
+          "ultMight": 0,
+          "pen": 0
+        }
+      },
+      "Quiescence": {
+        "nameZh": "沉静",
+        "r10": {
+          "atkPct": 0.12,
+          "dmgBonus": 0,
+          "critRate": 0,
+          "critDmg": 0,
+          "incantMight": 0,
+          "ultMight": 0,
+          "pen": 0
+        },
+        "r15": {
+          "atkPct": 0.23,
+          "dmgBonus": 0,
+          "critRate": 0,
+          "critDmg": 0,
+          "incantMight": 0,
+          "ultMight": 0,
+          "pen": 0
+        }
+      },
+      "Prudentiality": {
+        "nameZh": "节制",
+        "r10": {
+          "atkPct": 0.12,
+          "dmgBonus": 0,
+          "critRate": 0,
+          "critDmg": 0,
+          "incantMight": 0,
+          "ultMight": 0,
+          "pen": 0
+        },
+        "r15": {
+          "atkPct": 0.23,
+          "dmgBonus": 0,
+          "critRate": 0,
+          "critDmg": 0,
+          "incantMight": 0,
+          "ultMight": 0,
+          "pen": 0
+        }
+      },
+      "Equanimity": {
+        "nameZh": "安恬泰然",
+        "r10": {
+          "atkPct": 0.166,
+          "dmgBonus": 0,
+          "critRate": 0,
+          "critDmg": 0,
+          "incantMight": 0,
+          "ultMight": 0,
+          "pen": 0
+        },
+        "r15": {
+          "atkPct": 0.32,
+          "dmgBonus": 0,
+          "critRate": 0,
+          "critDmg": 0,
+          "incantMight": 0,
+          "ultMight": 0,
+          "pen": 0
+        }
+      }
+    }
+  }
+}

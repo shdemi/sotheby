@@ -30,7 +30,7 @@
     } catch {}
   </script>
   <link rel="stylesheet" href="themes.css?v=20261206b" />
-  <link rel="stylesheet" href="styles.css?v=20261206b" />
+  <link rel="stylesheet" href="styles.css?v=20261207c" />
   <!-- html2canvas for exporting high quality screenshot -->
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <!-- Vercel Web Analytics. This page is plain HTML with no Next.js build step, so it
@@ -107,6 +107,18 @@
           <button type="button" class="nav-link" id="btn-tierlist" title="Tierlist" data-i18n-title="builds.tabTierlist" aria-pressed="false">
             <img src="images/random_icon/tiers.png" alt="" class="nav-icon" />
             <span data-i18n="builds.tabTierlist">Tierlist</span>
+          </button>
+          <button type="button" class="nav-link" id="btn-dmgcalc" title="DMG Calc" data-i18n-title="toolbar.dmgcalc" aria-pressed="false">
+            <svg class="nav-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+              <line x1="8" y1="6" x2="16" y2="6"></line>
+              <line x1="8" y1="11" x2="10" y2="11"></line>
+              <line x1="14" y1="11" x2="16" y2="11"></line>
+              <line x1="8" y1="15" x2="10" y2="15"></line>
+              <line x1="14" y1="15" x2="16" y2="15"></line>
+              <line x1="8" y1="19" x2="16" y2="19"></line>
+            </svg>
+            <span data-i18n="toolbar.dmgcalc">DMG Calc</span>
           </button>
         </nav>
       </div>
@@ -243,6 +255,18 @@
               <button type="button" class="navbar-menu-item" id="drawer-nav-tierlist" role="menuitem">
                 <img src="images/random_icon/tiers.png" alt="" class="nav-icon" />
                 <span data-i18n="builds.tabTierlist">Tierlist</span>
+              </button>
+              <button type="button" class="navbar-menu-item" id="drawer-nav-dmgcalc" role="menuitem">
+                <svg class="nav-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+                  <line x1="8" y1="6" x2="16" y2="6"></line>
+                  <line x1="8" y1="11" x2="10" y2="11"></line>
+                  <line x1="14" y1="11" x2="16" y2="11"></line>
+                  <line x1="8" y1="15" x2="10" y2="15"></line>
+                  <line x1="14" y1="15" x2="16" y2="15"></line>
+                  <line x1="8" y1="19" x2="16" y2="19"></line>
+                </svg>
+                <span data-i18n="toolbar.dmgcalc">DMG Calc</span>
               </button>
             </div>
           </div>
@@ -1091,6 +1115,17 @@
         <div class="tierlist-card-tooltip" id="tierlist-card-tooltip"></div>
       </div>
     </div>
+  </section>
+
+  <!-- DMG Calc Board & Sub-toolbar -->
+  <section class="showcase-wrapper dmgcalc-wrapper" id="dmgcalc-wrapper" style="display: none;">
+    <div class="mainboard-toolbar dmgcalc-board-toolbar" id="dmgcalc-board-toolbar">
+      <div class="builds-mode-group dmgcalc-subtabs" role="tablist" aria-label="DMG Calc">
+        <button type="button" class="btn btn-secondary btn-sm builds-mode-btn dmgcalc-subtab-btn is-active" data-dmgcalc-tab="compare">Build Compare</button>
+        <button type="button" class="btn btn-secondary btn-sm builds-mode-btn dmgcalc-subtab-btn" data-dmgcalc-tab="team">Team DPR</button>
+      </div>
+    </div>
+    <div id="dmgcalc-board" class="dmgcalc-board"></div>
   </section>
 
   <!-- Timeline Banner Detail Modal -->
@@ -2737,7 +2772,7 @@
 
   <div id="bgm-yt-host" class="bgm-yt-host" aria-hidden="true"></div>
 
-  <script src="app.js?v=20261206b"></script>
+  <script src="app.js?v=20261207d"></script>
   <script src="timeline.js?v=20261206c"></script>
   <script src="filters.js?v=20261206b"></script>
   <script src="tracker.js?v=20261206b"></script>

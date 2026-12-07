@@ -25229,3 +25229,562 @@ html[lang="vi"] .credits-board-title { font-family: var(--georgia); }
   #timeline-toolbar .timeline-count-badge { order: 6; }
   #timeline-wrapper:not([data-style="cards"]) .timeline-count-badge { display: none; }
 }
+
+
+/* ==========================================================================
+   DMG Calc Board (Build Compare + Team DPR)
+   ========================================================================== */
+
+.dmgcalc-board {
+  padding: 16px 20px 28px;
+  max-width: 1280px;
+  margin: 0 auto;
+  color: rgb(var(--t-ece5d9, 236 229 217));
+}
+
+.dmgcalc-loading {
+  text-align: center;
+  padding: 48px 16px;
+  color: rgba(236, 229, 217, 0.65);
+  font-size: 0.9rem;
+}
+
+.dmgcalc-compare-wrap,
+.dmgcalc-team-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dmgcalc-top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+  padding: 14px 16px;
+  background: rgba(20, 18, 16, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+}
+
+.dmgcalc-char-pick {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dmgcalc-char-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid rgba(216, 167, 96, 0.5);
+}
+
+.dmgcalc-skill-cfg {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.dmgcalc-top-bar label,
+.dmgcalc-form-grid label,
+.dmgcalc-inline-inputs label,
+.dmgcalc-member-edit-row label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.72rem;
+  color: rgba(236, 229, 217, 0.7);
+}
+
+.dmgcalc-top-bar select,
+.dmgcalc-top-bar input[type="number"],
+.dmgcalc-form-grid select,
+.dmgcalc-form-grid input,
+.dmgcalc-inline-inputs select,
+.dmgcalc-inline-inputs input,
+.dmgcalc-member-edit-row input {
+  background: rgba(0, 0, 0, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 4px;
+  color: rgb(var(--t-ece5d9, 236 229 217));
+  padding: 6px 8px;
+  font-size: 0.82rem;
+  min-width: 0;
+}
+
+.dmgcalc-check-label {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 6px !important;
+  padding-bottom: 6px;
+  cursor: pointer;
+}
+
+.dmgcalc-diff-banner {
+  margin-left: auto;
+  padding: 8px 16px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.dmgcalc-diff-banner.is-pos {
+  background: rgba(82, 196, 122, 0.14);
+  border-color: rgba(82, 196, 122, 0.45);
+}
+
+.dmgcalc-diff-banner.is-neg {
+  background: rgba(224, 96, 82, 0.14);
+  border-color: rgba(224, 96, 82, 0.45);
+}
+
+.dmgcalc-diff-label {
+  font-size: 0.68rem;
+  color: rgba(236, 229, 217, 0.72);
+}
+
+.dmgcalc-diff-val {
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.dmgcalc-diff-banner.is-pos .dmgcalc-diff-val { color: #7ce2a0; }
+.dmgcalc-diff-banner.is-neg .dmgcalc-diff-val { color: #f08a7e; }
+
+.dmgcalc-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.dmgcalc-card,
+.dmgcalc-panel-box,
+.dmgcalc-shared-panel {
+  background: rgba(20, 18, 16, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+.dmgcalc-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dmgcalc-card-head h4,
+.dmgcalc-panel-box h5,
+.dmgcalc-shared-col h5 {
+  margin: 0;
+  font-size: 0.86rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #e6c07b;
+}
+
+.dmgcalc-card-dmg {
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+
+.dmgcalc-stat-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.dmgcalc-stat-pills span {
+  font-size: 0.72rem;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(236, 229, 217, 0.76);
+}
+
+.dmgcalc-stat-pills strong {
+  color: #fff;
+}
+
+.dmgcalc-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.dmgcalc-form-grid .span-2 {
+  grid-column: span 2;
+}
+
+.dmgcalc-chube-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dmgcalc-chube-row select {
+  flex: 1;
+}
+
+.dmgcalc-mini-icon {
+  width: 28px;
+  height: 32px;
+  object-fit: contain;
+  flex: none;
+}
+
+.dmgcalc-hit-foot {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.78rem;
+  color: rgba(236, 229, 217, 0.74);
+}
+
+.dmgcalc-shared-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: 18px;
+}
+
+.dmgcalc-shared-col h5 {
+  margin-bottom: 10px;
+}
+
+.dmgcalc-inline-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.dmgcalc-inline-inputs label {
+  min-width: 82px;
+  flex: 1 1 82px;
+}
+
+/* --- Team DPR Tab --- */
+
+.dmgcalc-team-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dmgcalc-team-pills,
+.dmgcalc-p-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.dmgcalc-team-pill,
+.dmgcalc-p-btn {
+  padding: 6px 12px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(236, 229, 217, 0.82);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.dmgcalc-team-pill.is-active,
+.dmgcalc-p-btn.is-active {
+  background: #d8a760;
+  border-color: #d8a760;
+  color: #161412;
+  font-weight: 700;
+}
+
+.dmgcalc-p-label {
+  font-size: 0.78rem;
+  color: rgba(236, 229, 217, 0.72);
+  margin-right: 4px;
+}
+
+.dmgcalc-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.dmgcalc-kpi-card {
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: rgba(20, 18, 16, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dmgcalc-kpi-card.is-primary {
+  border-color: rgba(216, 167, 96, 0.55);
+  background: rgba(216, 167, 96, 0.09);
+}
+
+.dmgcalc-kpi-card span {
+  font-size: 0.72rem;
+  color: rgba(236, 229, 217, 0.68);
+}
+
+.dmgcalc-kpi-card strong {
+  font-size: 1.3rem;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+
+.dmgcalc-share-bar {
+  display: flex;
+  height: 14px;
+  border-radius: 7px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.06);
+  margin-bottom: 12px;
+}
+
+.dmgcalc-share-seg {
+  height: 100%;
+  transition: width 0.2s ease;
+}
+
+.dmgcalc-share-legend {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.dmgcalc-member-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 6px;
+}
+
+.dmgcalc-member-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.dmgcalc-mini-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
+  object-fit: cover;
+  flex: none;
+}
+
+.dmgcalc-member-chip-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 0.74rem;
+}
+
+.dmgcalc-member-chip-text span {
+  color: rgba(236, 229, 217, 0.66);
+  font-variant-numeric: tabular-nums;
+}
+
+.dmgcalc-team-two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+.dmgcalc-box-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.dmgcalc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  margin-top: 8px;
+}
+
+.dmgcalc-table th,
+.dmgcalc-table td {
+  padding: 7px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  text-align: left;
+}
+
+.dmgcalc-table th {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: rgba(236, 229, 217, 0.6);
+}
+
+.dmgcalc-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.dmgcalc-p-table tbody tr {
+  cursor: pointer;
+}
+
+.dmgcalc-p-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.dmgcalc-p-table tbody tr.is-active {
+  background: rgba(216, 167, 96, 0.16);
+}
+
+.dmgcalc-p-table .bar-cell {
+  width: 90px;
+}
+
+.dmgcalc-pbar {
+  height: 7px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.dmgcalc-pbar span {
+  display: block;
+  height: 100%;
+  background: #d8a760;
+}
+
+.dmgcalc-team-note {
+  margin: 12px 0 8px;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: rgba(236, 229, 217, 0.84);
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border-left: 3px solid #d8a760;
+}
+
+.dmgcalc-buff-list {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: rgba(236, 229, 217, 0.76);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dmgcalc-details {
+  background: rgba(20, 18, 16, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+
+.dmgcalc-details summary {
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #e6c07b;
+}
+
+.dmgcalc-member-edit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.dmgcalc-member-edit-row {
+  display: grid;
+  grid-template-columns: 180px repeat(4, minmax(0, 1fr));
+  align-items: end;
+  gap: 10px;
+}
+
+.dmgcalc-member-edit-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding-bottom: 6px;
+}
+
+.dmgcalc-member-edit-name small {
+  color: rgba(236, 229, 217, 0.55);
+  font-weight: 400;
+}
+
+.dmgcalc-table-scroll {
+  overflow-x: auto;
+  margin-top: 8px;
+}
+
+.dmgcalc-table tr.is-copy-row {
+  background: rgba(201, 123, 224, 0.12);
+}
+
+@media (max-width: 900px) {
+  .dmgcalc-compare-grid,
+  .dmgcalc-shared-panel,
+  .dmgcalc-team-two-col {
+    grid-template-columns: 1fr;
+  }
+  .dmgcalc-kpi-grid,
+  .dmgcalc-share-legend {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dmgcalc-member-edit-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dmgcalc-member-edit-name {
+    grid-column: span 2;
+  }
+}
+
+/* Keep 9-button navbar crisp without wrapping or clipping .navbar-right */
+.nav-link {
+  white-space: nowrap;
+}
+
+@media (max-width: 1680px) {
+  .navbar-container {
+    padding: 8px 14px;
+    gap: 10px;
+  }
+  .navbar-left {
+    gap: 10px;
+  }
+  .navbar-nav {
+    gap: 3px;
+  }
+  .nav-link {
+    padding: 0 9px;
+    gap: 5px;
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+  }
+  .navbar-right {
+    gap: 6px;
+  }
+}

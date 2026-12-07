@@ -14,6 +14,7 @@ import { readJson, writeJson } from "./util.mjs";
 import { nameMap, globalNameTransfer } from "./derive/names.mjs";
 import { charactersByRarity, charactersByAfflatus } from "./derive/characters.mjs";
 import { characterProfiles } from "./derive/profiles.mjs";
+import { characterStats } from "./derive/characterStats.mjs";
 import { psychubeId, psychubeKeyMap } from "./derive/psychubes.mjs";
 import { psychubesData } from "./derive/psychubesData.mjs";
 import { characterResoShape, shapePatterns } from "./derive/resonance.mjs";
@@ -79,6 +80,7 @@ const files = {
   "characters_by_rarity.json": rarityBuckets,
   "characters_by_afflatus.json": afflatusBuckets,
   "character_profiles.json": profiles,
+  "character_stats.json": characterStats(),
   "character_reso_shape.json": resoShape,
   "shape_patterns.json": shapePatterns(),
   "character_euphorias.json": characterEuphorias(),

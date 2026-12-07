@@ -1,0 +1,370 @@
+{
+  "teams": [
+    {
+      "id": "evelyn-displacement",
+      "name": {
+        "en": "Evelyn Displacement",
+        "vi": "Evelyn Dịch chuyển",
+        "cn": "伊芙琳位移队"
+      },
+      "focusCharacter": "Evelyn",
+      "boss": {
+        "def": 1100,
+        "dmgRed": 0.5,
+        "critDef": 0.3,
+        "afflatus": 1
+      },
+      "notes": {
+        "en": "No fixed rotation, but once ramped the team maintains 2 Ultimates every 3 turns (3T2U), with each Evelyn Ultimate triggering 8 AP-free Skill 1 casts.",
+        "vi": "Không có trục cố định, nhưng sau khi khởi động đội duy trì nhịp 3 lượt 2 Ult (3T2大), mỗi Ult của Evelyn kích đủ 8 lần S1 không tốn AP.",
+        "cn": "位移队没有固定行动轴，但启动后可保持 3T2 大节奏，且每个大招都能打满 8 次不占行动点技能1。"
+      },
+      "buffs": [
+        { "member": "Evelyn", "effect": "Ultimate +80% / +120% DMG Bonus & Crit DMG; Deduction +80%–100% Incant Might, +100%–120% Ult Might" },
+        { "member": "Shamane", "effect": "Psychube + Euphoria team buffs; +20% DMG, +20% Crit, +20% Crit DMG, +30% Incant/Ult Might" },
+        { "member": "Centurion", "effect": "Euphoria sub-DPS; Insight I +18%–36% DMG Bonus; excess Crit converts to Crit DMG" },
+        { "member": "J", "effect": "Burn counter sub-DPS; Ultimate grants team +87.5% DMG Bonus; Insight III +35% Counter DMG" }
+      ],
+      "members": [
+        {
+          "name": "Evelyn",
+          "role": "Carry",
+          "color": "#e07b53",
+          "pattern": "Aspirational",
+          "atk": 2347,
+          "critRate": 0.598333333333333,
+          "critDmg": 2.327,
+          "dmgBonus": 0.32,
+          "incantMight": 0,
+          "ultMight": 0
+        },
+        {
+          "name": "Shamane",
+          "role": "Support",
+          "color": "#6cc48c",
+          "pattern": "Elucidation",
+          "atk": 2033,
+          "critRate": 0.398666666666667,
+          "critDmg": 1.733,
+          "dmgBonus": 0.29,
+          "incantMight": 0.18,
+          "ultMight": 0.4
+        },
+        {
+          "name": "Centurion",
+          "role": "Sub-DPS",
+          "color": "#e8b44c",
+          "pattern": "Elucidation",
+          "atk": 2257,
+          "critRate": 0.790333333333333,
+          "critDmg": 1.895,
+          "dmgBonus": 0.06,
+          "incantMight": 0,
+          "ultMight": 0.4
+        },
+        {
+          "name": "J",
+          "role": "Sub-DPS",
+          "color": "#7b9ee0",
+          "pattern": "Equibalance",
+          "atk": 2890,
+          "critRate": 0.386666666666667,
+          "critDmg": 2.097,
+          "dmgBonus": 0.325,
+          "incantMight": 0,
+          "ultMight": 0
+        }
+      ],
+      "portrays": {
+        "0": {
+          "turns": 3,
+          "actions": [
+            { "member": "Evelyn", "label": "S1 ×8", "type": "incant", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.155, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 1.26, "mult": 199, "hits": 2 },
+            { "member": "Evelyn", "label": "S2", "type": "incant", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.155, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 1.26, "mult": 2, "hits": 1 },
+            { "member": "Evelyn", "label": "Full Ultimate", "type": "ult", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.955, "extraCrit": 0.4, "extraCritDmg": 1.288, "extraMight": 1.3, "mult": 84, "hits": 2 },
+            { "member": "Shamane", "label": "S1", "type": "incant", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.215, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 0.46, "mult": 4, "hits": 3 },
+            { "member": "Shamane", "label": "Ultimate", "type": "ult", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.215, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 0.3, "mult": 88, "hits": 2 },
+            { "member": "Centurion", "label": "S2 (Rank 2)", "type": "incant", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.155, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 0.46, "excessCritToCd": true, "mult": 3, "hits": 1 },
+            { "member": "Centurion", "label": "Ultimate", "type": "ult", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.335, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 0.3, "excessCritToCd": true, "mult": 75, "hits": 2 },
+            { "member": "J", "label": "Ultimate", "type": "ult", "defShred": 0.15, "pen": 0.1, "extraDmg": 1.1, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 0.3, "mult": 21, "hits": 1 },
+            { "member": "J", "label": "Counter", "type": "incant", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.325, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 0.46, "mult": 4.75, "hits": 12 }
+          ]
+        },
+        "1": {
+          "turns": 6,
+          "actions": [
+            { "member": "Evelyn", "label": "S1 ×6", "type": "incant", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.155, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 1.26, "mult": 186, "hits": 1 },
+            { "member": "Evelyn", "label": "S1 ×8", "type": "incant", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.155, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 1.26, "mult": 310, "hits": 4 },
+            { "member": "Evelyn", "label": "S2", "type": "incant", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.155, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 1.26, "mult": 2, "hits": 1 },
+            { "member": "Evelyn", "label": "Mini Ultimate", "type": "ult", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.955, "extraCrit": 0.4, "extraCritDmg": 1.288, "extraMight": 1.3, "mult": 68, "hits": 1 },
+            { "member": "Evelyn", "label": "Full Ultimate", "type": "ult", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.955, "extraCrit": 0.4, "extraCritDmg": 1.288, "extraMight": 1.3, "mult": 84, "hits": 4 },
+            { "member": "Shamane", "label": "S1", "type": "incant", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.215, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 0.46, "mult": 4, "hits": 6 },
+            { "member": "Shamane", "label": "Ultimate", "type": "ult", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.215, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 0.3, "mult": 88, "hits": 4 },
+            { "member": "Centurion", "label": "S2 (Rank 2)", "type": "incant", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.155, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 0.46, "excessCritToCd": true, "mult": 3, "hits": 2 },
+            { "member": "Centurion", "label": "Ultimate", "type": "ult", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.335, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 0.3, "excessCritToCd": true, "mult": 75, "hits": 4 },
+            { "member": "J", "label": "Ultimate", "type": "ult", "defShred": 0.15, "pen": 0.1, "extraDmg": 1.1, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 0.3, "mult": 21, "hits": 2 },
+            { "member": "J", "label": "Counter", "type": "incant", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.325, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 0.46, "mult": 4.75, "hits": 24 }
+          ]
+        },
+        "2": {
+          "turns": 6,
+          "actions": [
+            { "member": "Evelyn", "label": "S1 ×6", "type": "incant", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.155, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 1.26, "mult": 186, "hits": 1 },
+            { "member": "Evelyn", "label": "S1 ×8", "type": "incant", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.155, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 1.26, "mult": 310, "hits": 4 },
+            { "member": "Evelyn", "label": "S2", "type": "incant", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.155, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 1.26, "mult": 2, "hits": 1 },
+            { "member": "Evelyn", "label": "Mini Ultimate", "type": "ult", "defShred": 0.15, "pen": 0.1, "extraDmg": 3.355, "extraCrit": 0.4, "extraCritDmg": 1.688, "extraMight": 1.3, "mult": 80, "hits": 1 },
+            { "member": "Evelyn", "label": "Full Ultimate", "type": "ult", "defShred": 0.15, "pen": 0.1, "extraDmg": 3.355, "extraCrit": 0.4, "extraCritDmg": 1.688, "extraMight": 1.3, "mult": 100, "hits": 4 },
+            { "member": "Shamane", "label": "S1", "type": "incant", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.215, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 0.46, "mult": 4, "hits": 6 },
+            { "member": "Shamane", "label": "Ultimate", "type": "ult", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.215, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 0.3, "mult": 88, "hits": 4 },
+            { "member": "Centurion", "label": "S2 (Rank 2)", "type": "incant", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.155, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 0.46, "excessCritToCd": true, "mult": 3, "hits": 2 },
+            { "member": "Centurion", "label": "Ultimate", "type": "ult", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.335, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 0.3, "excessCritToCd": true, "mult": 75, "hits": 4 },
+            { "member": "J", "label": "Ultimate", "type": "ult", "defShred": 0.15, "pen": 0.1, "extraDmg": 1.1, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 0.3, "mult": 21, "hits": 2 },
+            { "member": "J", "label": "Counter", "type": "incant", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.325, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 0.46, "mult": 4.75, "hits": 24 }
+          ]
+        },
+        "3": {
+          "turns": 6,
+          "actions": [
+            { "member": "Evelyn", "label": "S1 ×6", "type": "incant", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.155, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 1.46, "mult": 189.6, "hits": 1 },
+            { "member": "Evelyn", "label": "S1 ×8", "type": "incant", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.155, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 1.46, "mult": 314.4, "hits": 4 },
+            { "member": "Evelyn", "label": "S2", "type": "incant", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.155, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 1.46, "mult": 2, "hits": 1 },
+            { "member": "Evelyn", "label": "Mini Ultimate", "type": "ult", "defShred": 0.15, "pen": 0.1, "extraDmg": 3.355, "extraCrit": 0.4, "extraCritDmg": 1.688, "extraMight": 1.3, "mult": 80, "hits": 1 },
+            { "member": "Evelyn", "label": "Full Ultimate", "type": "ult", "defShred": 0.15, "pen": 0.1, "extraDmg": 3.355, "extraCrit": 0.4, "extraCritDmg": 1.688, "extraMight": 1.3, "mult": 100, "hits": 4 },
+            { "member": "Shamane", "label": "S1", "type": "incant", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.215, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 0.46, "mult": 4, "hits": 6 },
+            { "member": "Shamane", "label": "Ultimate", "type": "ult", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.215, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 0.3, "mult": 88, "hits": 4 },
+            { "member": "Centurion", "label": "S2 (Rank 2)", "type": "incant", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.155, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 0.46, "excessCritToCd": true, "mult": 3, "hits": 2 },
+            { "member": "Centurion", "label": "Ultimate", "type": "ult", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.335, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 0.3, "excessCritToCd": true, "mult": 75, "hits": 4 },
+            { "member": "J", "label": "Ultimate", "type": "ult", "defShred": 0.15, "pen": 0.1, "extraDmg": 1.1, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 0.3, "mult": 21, "hits": 2 },
+            { "member": "J", "label": "Counter", "type": "incant", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.325, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 0.46, "mult": 4.75, "hits": 24 }
+          ]
+        },
+        "4": {
+          "turns": 6,
+          "actions": [
+            { "member": "Evelyn", "label": "S1 ×6", "type": "incant", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.155, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 1.46, "mult": 189.6, "hits": 1 },
+            { "member": "Evelyn", "label": "S1 ×8", "type": "incant", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.155, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 1.46, "mult": 314.4, "hits": 4 },
+            { "member": "Evelyn", "label": "S2", "type": "incant", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.155, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 1.46, "mult": 2, "hits": 1 },
+            { "member": "Evelyn", "label": "Mini Ultimate", "type": "ult", "defShred": 0.15, "pen": 0.1, "extraDmg": 3.355, "extraCrit": 0.4, "extraCritDmg": 1.688, "extraMight": 1.5, "mult": 90, "hits": 1 },
+            { "member": "Evelyn", "label": "Full Ultimate", "type": "ult", "defShred": 0.15, "pen": 0.1, "extraDmg": 3.355, "extraCrit": 0.4, "extraCritDmg": 1.688, "extraMight": 1.5, "mult": 110, "hits": 4 },
+            { "member": "Shamane", "label": "S1", "type": "incant", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.215, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 0.46, "mult": 4, "hits": 6 },
+            { "member": "Shamane", "label": "Ultimate", "type": "ult", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.215, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 0.3, "mult": 88, "hits": 4 },
+            { "member": "Centurion", "label": "S2 (Rank 2)", "type": "incant", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.155, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 0.46, "excessCritToCd": true, "mult": 3, "hits": 2 },
+            { "member": "Centurion", "label": "Ultimate", "type": "ult", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.335, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 0.3, "excessCritToCd": true, "mult": 75, "hits": 4 },
+            { "member": "J", "label": "Ultimate", "type": "ult", "defShred": 0.15, "pen": 0.1, "extraDmg": 1.1, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 0.3, "mult": 21, "hits": 2 },
+            { "member": "J", "label": "Counter", "type": "incant", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.325, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 0.46, "mult": 4.75, "hits": 24 }
+          ]
+        },
+        "5": {
+          "turns": 6,
+          "actions": [
+            { "member": "Evelyn", "label": "S1 ×6", "type": "incant", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.155, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 1.46, "mult": 256.2, "hits": 1 },
+            { "member": "Evelyn", "label": "S1 ×8", "type": "incant", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.155, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 1.46, "mult": 426, "hits": 5 },
+            { "member": "Evelyn", "label": "S2", "type": "incant", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.155, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 1.46, "mult": 2, "hits": 1 },
+            { "member": "Evelyn", "label": "Mini Ultimate", "type": "ult", "defShred": 0.15, "pen": 0.1, "extraDmg": 3.355, "extraCrit": 0.4, "extraCritDmg": 1.688, "extraMight": 1.5, "mult": 90, "hits": 1 },
+            { "member": "Evelyn", "label": "Full Ultimate", "type": "ult", "defShred": 0.15, "pen": 0.1, "extraDmg": 3.355, "extraCrit": 0.4, "extraCritDmg": 1.688, "extraMight": 1.5, "mult": 110, "hits": 5 },
+            { "member": "Shamane", "label": "S1", "type": "incant", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.215, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 0.46, "mult": 4, "hits": 6 },
+            { "member": "Shamane", "label": "Ultimate", "type": "ult", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.215, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 0.3, "mult": 88, "hits": 4 },
+            { "member": "Centurion", "label": "S2 (Rank 2)", "type": "incant", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.155, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 0.46, "excessCritToCd": true, "mult": 3, "hits": 2 },
+            { "member": "Centurion", "label": "Ultimate", "type": "ult", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.335, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 0.3, "excessCritToCd": true, "mult": 75, "hits": 4 },
+            { "member": "J", "label": "Ultimate", "type": "ult", "defShred": 0.15, "pen": 0.1, "extraDmg": 1.1, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 0.3, "mult": 21, "hits": 2 },
+            { "member": "J", "label": "Counter", "type": "incant", "defShred": 0.15, "pen": 0.1, "extraDmg": 2.325, "extraCrit": 0.4, "extraCritDmg": 0.488, "extraMight": 0.46, "mult": 4.75, "hits": 24 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "hedone-twins-conduit",
+      "name": {
+        "en": "Hedone · Twins Conduit",
+        "vi": "Hedone · Song sinh",
+        "cn": "赫多涅·双生舞伶队"
+      },
+      "focusCharacter": "Hedone",
+      "boss": {
+        "def": 1100,
+        "dmgRed": 0.5,
+        "critDef": 0.3,
+        "afflatus": 1
+      },
+      "notes": {
+        "en": "3T standard 18-card thinned deck (11+11+12 energy pacing). At P0–P4 Hedone copies 20% of total team damage; at P5 copy damage surges to 36%.",
+        "vi": "Bộ bài rút gọn chuẩn 18 lá / 3 lượt (nhịp năng lượng 11+11+12). Từ P0–P4 Hedone nhân bản 20% tổng sát thương đội; ở P5 tăng vọt lên 36%.",
+        "cn": "3T18 牌标准压缩牌库（11+11+12 节奏）。0–4 塑赫多涅复制全队 20% 伤害，5 塑提升至 36%。"
+      },
+      "buffs": [
+        { "member": "The Twins", "effect": "Self +20% Crit, +40% Crit DMG, +30% Special Incant Might; Ult 70% Pen & excess Crit→CD" },
+        { "member": "Coppélia", "effect": "Team +40% Crit, +48% Crit DMG (20% of Everecho CD), +56% Incant/Ult Might" },
+        { "member": "Everecho", "effect": "Enemy -10% DEF & -10% Crit DEF; Team +30.7% DMG Bonus & +54% Crit DMG" },
+        { "member": "Hedone", "effect": "Team +89%–107% DMG Bonus, +10%–20% Incant/Ult Might + Copy DMG (20% at P0–P4, 36% at P5)" }
+      ],
+      "members": [
+        {
+          "name": "The Twins",
+          "role": "Carry",
+          "color": "#e07b53",
+          "pattern": "Aspirational",
+          "atk": 2723,
+          "critRate": 0.98,
+          "critDmg": 2.59,
+          "dmgBonus": 0.34,
+          "incantMight": 0.16,
+          "ultMight": 0.16
+        },
+        {
+          "name": "Hedone",
+          "role": "Sub-DPS / Buffer",
+          "color": "#c97be0",
+          "pattern": "Genuinity",
+          "atk": 2040,
+          "critRate": 0.418666666666667,
+          "critDmg": 1.798,
+          "dmgBonus": 0.29,
+          "incantMight": 0.16,
+          "ultMight": 0
+        },
+        {
+          "name": "Coppélia",
+          "role": "Sub-DPS / Buffer",
+          "color": "#e8b44c",
+          "pattern": "Genuinity",
+          "atk": 2180,
+          "critRate": 0.600333333333333,
+          "critDmg": 2.2055,
+          "dmgBonus": 0.26,
+          "incantMight": 0.16,
+          "ultMight": 0.3
+        },
+        {
+          "name": "Everecho",
+          "role": "Support",
+          "color": "#6cc48c",
+          "pattern": "Hyper",
+          "atk": 2630.25,
+          "critRate": 0.373666666666667,
+          "critDmg": 1.658,
+          "dmgBonus": 0.005,
+          "incantMight": 0,
+          "ultMight": 0
+        }
+      ],
+      "portrays": {
+        "0": {
+          "turns": 3,
+          "copyDmg": { "member": "Hedone", "ratio": 0.2, "label": "Copy DMG (20%)" },
+          "actions": [
+            { "member": "The Twins", "label": "3T Ultimate", "type": "ult", "defShred": 0.1, "pen": 0.7, "extraDmg": 1.197, "extraCrit": 1.4, "extraCritDmg": 1.12, "extraMight": 0.66, "excessCritToCd": true, "mult": 96.2, "hits": 1 },
+            { "member": "The Twins", "label": "2T Mineral 5A", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.197, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.96, "mult": 119.7, "hits": 1 },
+            { "member": "The Twins", "label": "1T Mineral 5A", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.197, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.96, "mult": 141.3, "hits": 1 },
+            { "member": "Coppélia", "label": "1T Ultimate", "type": "ult", "defShred": 0.1, "pen": 0, "extraDmg": 1.197, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.66, "mult": 28.8, "hits": 1 },
+            { "member": "Coppélia", "label": "1T Mineral 4A", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.197, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.66, "mult": 93.6, "hits": 1 },
+            { "member": "Everecho", "label": "1T Ultimate", "type": "ult", "defShred": 0.1, "pen": 0, "extraDmg": 1.197, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.66, "mult": 5, "hits": 1.25 },
+            { "member": "Everecho", "label": "1–3T S1", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.197, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.66, "mult": 2, "hits": 10 },
+            { "member": "Hedone", "label": "1–2T S1", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.197, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.66, "mult": 10, "hits": 2 },
+            { "member": "Hedone", "label": "3T Ultimate", "type": "ult", "defShred": 0.1, "pen": 0, "extraDmg": 1.197, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.66, "mult": 8, "hits": 1 },
+            { "member": "Hedone", "label": "3T S2", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.197, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.66, "mult": 3.5, "hits": 1 }
+          ]
+        },
+        "1": {
+          "turns": 6,
+          "copyDmg": { "member": "Hedone", "ratio": 0.2, "label": "Copy DMG (20%)" },
+          "actions": [
+            { "member": "The Twins", "label": "3T Ultimate", "type": "ult", "defShred": 0.1, "pen": 0.7, "extraDmg": 1.197, "extraCrit": 1.4, "extraCritDmg": 1.12, "extraMight": 0.66, "excessCritToCd": true, "mult": 106.6, "hits": 1 },
+            { "member": "The Twins", "label": "6T Ultimate", "type": "ult", "defShred": 0.1, "pen": 0.7, "extraDmg": 1.197, "extraCrit": 1.4, "extraCritDmg": 1.12, "extraMight": 0.66, "excessCritToCd": true, "mult": 96.2, "hits": 1 },
+            { "member": "The Twins", "label": "1T Mineral 6A", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.197, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.96, "mult": 197.1, "hits": 1 },
+            { "member": "The Twins", "label": "2T Mineral 5A", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.197, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.96, "mult": 105.3, "hits": 1 },
+            { "member": "The Twins", "label": "4T Mineral 5A", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.197, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.96, "mult": 141.3, "hits": 1 },
+            { "member": "The Twins", "label": "5T Mineral 6A", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.197, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.96, "mult": 119.7, "hits": 1 },
+            { "member": "Coppélia", "label": "1T/4T Ultimate", "type": "ult", "defShred": 0.1, "pen": 0, "extraDmg": 1.197, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.66, "mult": 28.8, "hits": 2 },
+            { "member": "Coppélia", "label": "1T Mineral 4A", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.197, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.66, "mult": 106.8, "hits": 1 },
+            { "member": "Coppélia", "label": "4T Mineral 4A", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.197, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.66, "mult": 93.6, "hits": 1 },
+            { "member": "Everecho", "label": "1T/4T Ultimate", "type": "ult", "defShred": 0.1, "pen": 0, "extraDmg": 1.197, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.66, "mult": 5, "hits": 2.5 },
+            { "member": "Everecho", "label": "1–6T S1", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.197, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.66, "mult": 2, "hits": 20 },
+            { "member": "Hedone", "label": "2/4/6T S1", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.197, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.66, "mult": 10, "hits": 3 },
+            { "member": "Hedone", "label": "1/3/5T Ultimate", "type": "ult", "defShred": 0.1, "pen": 0, "extraDmg": 1.197, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.66, "mult": 8, "hits": 3 },
+            { "member": "Hedone", "label": "1/3/5T S2", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.197, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.66, "mult": 3.5, "hits": 3 }
+          ]
+        },
+        "2": {
+          "turns": 6,
+          "copyDmg": { "member": "Hedone", "ratio": 0.2, "label": "Copy DMG (20%)" },
+          "actions": [
+            { "member": "The Twins", "label": "3T Ultimate", "type": "ult", "defShred": 0.1, "pen": 0.7, "extraDmg": 1.297, "extraCrit": 1.4, "extraCritDmg": 1.12, "extraMight": 0.76, "excessCritToCd": true, "mult": 111.8, "hits": 1 },
+            { "member": "The Twins", "label": "6T Ultimate", "type": "ult", "defShred": 0.1, "pen": 0.7, "extraDmg": 1.297, "extraCrit": 1.4, "extraCritDmg": 1.12, "extraMight": 0.76, "excessCritToCd": true, "mult": 101.4, "hits": 1 },
+            { "member": "The Twins", "label": "1T Mineral 6A", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.297, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 1.06, "mult": 197.1, "hits": 1 },
+            { "member": "The Twins", "label": "2T Mineral 5A", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.297, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 1.06, "mult": 105.3, "hits": 1 },
+            { "member": "The Twins", "label": "4T Mineral 5A", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.297, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 1.06, "mult": 141.3, "hits": 1 },
+            { "member": "The Twins", "label": "5T Mineral 6A", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.297, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 1.06, "mult": 119.7, "hits": 1 },
+            { "member": "Coppélia", "label": "1T/4T Ultimate", "type": "ult", "defShred": 0.1, "pen": 0, "extraDmg": 1.297, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.76, "mult": 28.8, "hits": 2 },
+            { "member": "Coppélia", "label": "1T Mineral 4A", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.297, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.76, "mult": 106.8, "hits": 1 },
+            { "member": "Coppélia", "label": "4T Mineral 4A", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.297, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.76, "mult": 93.6, "hits": 1 },
+            { "member": "Everecho", "label": "1T/4T Ultimate", "type": "ult", "defShred": 0.1, "pen": 0, "extraDmg": 1.297, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.76, "mult": 5, "hits": 2.5 },
+            { "member": "Everecho", "label": "1–6T S1", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.297, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.76, "mult": 2, "hits": 20 },
+            { "member": "Hedone", "label": "2/4/6T S1", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.297, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.76, "mult": 10, "hits": 3 },
+            { "member": "Hedone", "label": "1/3/5T Ultimate", "type": "ult", "defShred": 0.1, "pen": 0, "extraDmg": 1.297, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.76, "mult": 8, "hits": 3 },
+            { "member": "Hedone", "label": "1/3/5T S2", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.297, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.76, "mult": 3.5, "hits": 3 }
+          ]
+        },
+        "3": {
+          "turns": 6,
+          "copyDmg": { "member": "Hedone", "ratio": 0.2, "label": "Copy DMG (20%)" },
+          "actions": [
+            { "member": "The Twins", "label": "3T Ultimate", "type": "ult", "defShred": 0.1, "pen": 0.7, "extraDmg": 1.297, "extraCrit": 1.4, "extraCritDmg": 1.12, "extraMight": 0.76, "excessCritToCd": true, "mult": 111.8, "hits": 1 },
+            { "member": "The Twins", "label": "6T Ultimate", "type": "ult", "defShred": 0.1, "pen": 0.7, "extraDmg": 1.297, "extraCrit": 1.4, "extraCritDmg": 1.12, "extraMight": 0.76, "excessCritToCd": true, "mult": 104, "hits": 1 },
+            { "member": "The Twins", "label": "1T Mineral 6A", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.297, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 1.06, "mult": 197.1, "hits": 1 },
+            { "member": "The Twins", "label": "2T Mineral 5A", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.297, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 1.06, "mult": 105.3, "hits": 1 },
+            { "member": "The Twins", "label": "4T Mineral 5A", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.297, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 1.06, "mult": 141.3, "hits": 1 },
+            { "member": "The Twins", "label": "5T Mineral 6A", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.297, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 1.06, "mult": 119.7, "hits": 1 },
+            { "member": "Coppélia", "label": "1T/4T Ultimate", "type": "ult", "defShred": 0.1, "pen": 0, "extraDmg": 1.297, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.76, "mult": 28.8, "hits": 2 },
+            { "member": "Coppélia", "label": "1T Mineral 4A", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.297, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.76, "mult": 106.8, "hits": 1 },
+            { "member": "Coppélia", "label": "4T Mineral 4A", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.297, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.76, "mult": 93.6, "hits": 1 },
+            { "member": "Everecho", "label": "1T/4T Ultimate", "type": "ult", "defShred": 0.1, "pen": 0, "extraDmg": 1.297, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.76, "mult": 5, "hits": 2.5 },
+            { "member": "Everecho", "label": "1–6T S1", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.297, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.76, "mult": 2, "hits": 20 },
+            { "member": "Hedone", "label": "2/4/6T S1", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.297, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.76, "mult": 13, "hits": 3 },
+            { "member": "Hedone", "label": "1/3/5T Ultimate", "type": "ult", "defShred": 0.1, "pen": 0, "extraDmg": 1.297, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.76, "mult": 8, "hits": 3 },
+            { "member": "Hedone", "label": "1/3/5T S2", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.297, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.76, "mult": 3.5, "hits": 3 }
+          ]
+        },
+        "4": {
+          "turns": 6,
+          "copyDmg": { "member": "Hedone", "ratio": 0.2, "label": "Copy DMG (20%)" },
+          "actions": [
+            { "member": "The Twins", "label": "3T Ultimate", "type": "ult", "defShred": 0.1, "pen": 0.7, "extraDmg": 1.377, "extraCrit": 1.4, "extraCritDmg": 1.12, "extraMight": 0.76, "excessCritToCd": true, "mult": 111.8, "hits": 1 },
+            { "member": "The Twins", "label": "6T Ultimate", "type": "ult", "defShred": 0.1, "pen": 0.7, "extraDmg": 1.377, "extraCrit": 1.4, "extraCritDmg": 1.12, "extraMight": 0.76, "excessCritToCd": true, "mult": 104, "hits": 1 },
+            { "member": "The Twins", "label": "1T Mineral 6A", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.377, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 1.06, "mult": 197.1, "hits": 1 },
+            { "member": "The Twins", "label": "2T Mineral 5A", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.377, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 1.06, "mult": 105.3, "hits": 1 },
+            { "member": "The Twins", "label": "4T Mineral 5A", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.377, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 1.06, "mult": 141.3, "hits": 1 },
+            { "member": "The Twins", "label": "5T Mineral 6A", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.377, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 1.06, "mult": 119.7, "hits": 1 },
+            { "member": "Coppélia", "label": "1T/4T Ultimate", "type": "ult", "defShred": 0.1, "pen": 0, "extraDmg": 1.377, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.76, "mult": 28.8, "hits": 2 },
+            { "member": "Coppélia", "label": "1T Mineral 4A", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.377, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.76, "mult": 106.8, "hits": 1 },
+            { "member": "Coppélia", "label": "4T Mineral 4A", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.377, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.76, "mult": 93.6, "hits": 1 },
+            { "member": "Everecho", "label": "1T/4T Ultimate", "type": "ult", "defShred": 0.1, "pen": 0, "extraDmg": 1.377, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.76, "mult": 5, "hits": 2.5 },
+            { "member": "Everecho", "label": "1–6T S1", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.377, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.76, "mult": 2, "hits": 20 },
+            { "member": "Hedone", "label": "2/4/6T S1", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.377, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.76, "mult": 13, "hits": 3 },
+            { "member": "Hedone", "label": "1/3/5T Ultimate", "type": "ult", "defShred": 0.1, "pen": 0, "extraDmg": 1.377, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.76, "mult": 12, "hits": 3 },
+            { "member": "Hedone", "label": "1/3/5T S2", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.377, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.76, "mult": 3.5, "hits": 3 }
+          ]
+        },
+        "5": {
+          "turns": 6,
+          "copyDmg": { "member": "Hedone", "ratio": 0.36, "label": "Copy DMG (36%)" },
+          "actions": [
+            { "member": "The Twins", "label": "3T Ultimate", "type": "ult", "defShred": 0.1, "pen": 0.7, "extraDmg": 1.377, "extraCrit": 1.4, "extraCritDmg": 1.12, "extraMight": 0.76, "excessCritToCd": true, "mult": 117, "hits": 1 },
+            { "member": "The Twins", "label": "6T Ultimate", "type": "ult", "defShred": 0.1, "pen": 0.7, "extraDmg": 1.377, "extraCrit": 1.4, "extraCritDmg": 1.12, "extraMight": 0.76, "excessCritToCd": true, "mult": 101.4, "hits": 1 },
+            { "member": "The Twins", "label": "1T Mineral 6A", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.377, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 1.06, "mult": 215.1, "hits": 1 },
+            { "member": "The Twins", "label": "2T Mineral 5A", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.377, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 1.06, "mult": 105.3, "hits": 1 },
+            { "member": "The Twins", "label": "4T Mineral 5A", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.377, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 1.06, "mult": 141.3, "hits": 1 },
+            { "member": "The Twins", "label": "5T Mineral 6A", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.377, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 1.06, "mult": 207.9, "hits": 1 },
+            { "member": "Coppélia", "label": "1T/4T Ultimate", "type": "ult", "defShred": 0.1, "pen": 0, "extraDmg": 1.377, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.76, "mult": 28.8, "hits": 2 },
+            { "member": "Coppélia", "label": "1T Mineral 4A", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.377, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.76, "mult": 157.2, "hits": 1 },
+            { "member": "Coppélia", "label": "4T Mineral 4A", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.377, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.76, "mult": 122.4, "hits": 1 },
+            { "member": "Everecho", "label": "1T/4T Ultimate", "type": "ult", "defShred": 0.1, "pen": 0, "extraDmg": 1.377, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.76, "mult": 5, "hits": 2.5 },
+            { "member": "Everecho", "label": "1–6T S1", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.377, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.76, "mult": 2, "hits": 20 },
+            { "member": "Hedone", "label": "2/4/6T S1", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.377, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.76, "mult": 13, "hits": 3 },
+            { "member": "Hedone", "label": "1/3/5T Ultimate", "type": "ult", "defShred": 0.1, "pen": 0, "extraDmg": 1.377, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.76, "mult": 12, "hits": 3 },
+            { "member": "Hedone", "label": "1/3/5T S2", "type": "incant", "defShred": 0.1, "pen": 0, "extraDmg": 1.377, "extraCrit": 0.4, "extraCritDmg": 1.12, "extraMight": 0.76, "mult": 3.5, "hits": 3 }
+          ]
+        }
+      }
+    }
+  ]
+}
