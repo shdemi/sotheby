@@ -1444,7 +1444,7 @@ async function initApp() {
       fetch("data/characters_by_afflatus.json").catch(() => null),
       fetch("data/character_reso_shape.json").catch(() => null),
       fetch("data/shape_patterns.json").catch(() => null),
-      fetch("content/i18n.json?v=20261207o").catch(() => null),
+      fetch("content/i18n.json?v=20261207p").catch(() => null),
       fetch("data/name_map.json").catch(() => null),
       fetch("data/psychube_id.json").catch(() => null),
       fetch("data/collab_character.json").catch(() => null),
@@ -25102,7 +25102,7 @@ function applyHomeFlowLayout(canvas) {
   let left = 0;
   let right = 0;
   for (const key of ["banners", "about", "contact"]) left = place(key, 0, left, narrow);
-  for (const key of ["codes", "events"]) right = place(key, narrow + gap, right, wide);
+  for (const key of ["events", "codes"]) right = place(key, narrow + gap, right, wide);
   const bottom = place("credits", 0, Math.max(left, right), canvasW);
   canvas.style.minHeight = `${bottom + 4}px`;
 }

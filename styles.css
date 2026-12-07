@@ -23244,9 +23244,9 @@ body.modal-open {
     left: auto !important;
     top: auto !important;
   }
-  .home-widget[data-widget="codes"] { order: 1; }
+  .home-widget[data-widget="events"] { order: 1; }
   .home-widget[data-widget="banners"] { display: none; }
-  .home-widget[data-widget="events"] { order: 3; }
+  .home-widget[data-widget="codes"] { order: 3; }
   .home-widget[data-widget="about"] { order: 4; }
   .home-widget[data-widget="credits"] { order: 5; }
   .home-widget[data-widget="contact"] { order: 6; }

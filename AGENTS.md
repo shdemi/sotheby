@@ -2462,7 +2462,7 @@ The board restyle tried on 2026-12-05 was dropped; it is kept on the branch
    into the menu.
 6. **Home cards never overlap on a small window**: under `HOME_FREE_LAYOUT_WIDTH` (1380px of canvas)
    `applyHomeFlowLayout()` packs them by real height and dragging is off; the saved layout is kept
-   for wide windows. Statistics does the same when its saved layout does not fit.
+   for wide windows. In this fixed layout (and on a phone) Timeline is above Codes. Statistics does the same when its saved layout does not fit.
 7. Tier list **Rules & Mechanics** is a small button in the patch / mode bar with a slide-down panel.
 8. **Tags and chips: colour goes on the border and the text, never the background** (owner's rule):
    a colour-coded tag keeps its neutral background. The rule stops there: switches (Owned / Unowned,
