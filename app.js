@@ -24152,6 +24152,8 @@ const TIMELINE_TYPE_ORDER = {
 function timelineSortBanners(a, b) {
   const ka = a._itemKind === "event" ? a.tag : a.type;
   const kb = b._itemKind === "event" ? b.tag : b.type;
+  // Events first, then summon banners.
+  if (a._itemKind !== b._itemKind && (a._itemKind === "event" || b._itemKind === "event")) return a._itemKind === "event" ? -1 : 1;
   const oa = TIMELINE_TYPE_ORDER[ka] || 99;
   const ob = TIMELINE_TYPE_ORDER[kb] || 99;
   if (oa !== ob) return oa - ob;

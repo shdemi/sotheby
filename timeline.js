@@ -331,8 +331,8 @@ function renderTimelineEvents(content, items) {
     }
     return base + lanes.length;
   };
-  // Lanes are made by what is on or coming. An ended run goes left of them where it fits;
-  // overflow ended banners stay at the bottom of the banner section (above events), not stranded at the bottom.
+  // Lanes are made by what is on or coming. An ended run goes left of them where it fits; ended banners
+  // with no room stay in the banner section, and ended events with no room go to the bottom of the board.
   const bannerSpare = [];
   const eventSpare = [];
   const endedInto = (starts, r, base) => {
@@ -381,20 +381,22 @@ function renderTimelineEvents(content, items) {
     return top;
   };
   let base = 0;
+  // Events on top, summon banners under them.
+  for (let g = 5; g <= 14; g++) base = fill(g, base, eventSpare);
+  const bannerBase = base;
   for (let g = 0; g <= 2; g++) base = fill(g, base, bannerSpare);
   // Under Ripples: Event and Yearning banners, with the ended ones no row above has room for.
   // Placed from the last to end back to the first, so they take as few rows as they can.
   const isSide = (r) => groupOf(r) === 3;
   const sideStarts = [];
   for (const r of [...bannerSpare, ...rows.filter(isSide)].sort((a, b) => b.end - a.end || a.start - b.start)) {
-    if (!isSide(r) && endedInto(bannerLaneStarts, r, 0)) continue;
+    if (!isSide(r) && endedInto(bannerLaneStarts, r, bannerBase)) continue;
     if (endedInto(sideStarts, r, base)) continue;
     sideStarts.push(Infinity);
     endedInto(sideStarts, r, base);
   }
   base += sideStarts.length;
 
-  for (let g = 5; g <= 14; g++) base = fill(g, base, eventSpare);
   const spareStarts = [];
   for (const r of eventSpare.sort((a, b) => b.end - a.end)) {
     if (endedInto(spareStarts, r, base)) continue;

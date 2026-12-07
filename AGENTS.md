@@ -2547,6 +2547,8 @@ Warm Up = the short event before the next patch (A Glimpse of the Legend, Silhou
 gifts; Mini-Game; Content = combat modes (Mane's Bulletin, Focused Flashback, A Series of Dusks); Bonus = double drops, extra Decibels;
 Shop (shown as Shop & Pass) = packs, garments, Roar Jukebox; Event Rerun.
 
+**The Timeline shows all events on top and all summon banners under them** (bars and cards).
+
 **Summon banner rows**, from the top: Debut / Limited / Collab; Rerun; Ripples; then Event and Yearning together. Banners of one block
 that do not overlap share a row. The last block is packed into as few rows as possible, newest on top, and also takes the ended
 banners that find no free row above.
