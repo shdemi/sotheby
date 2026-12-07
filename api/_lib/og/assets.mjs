@@ -20,6 +20,10 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", ".
 
 let index = null;
 
+export function setOgIndex(data) {
+  index = data;
+}
+
 export function ogIndex() {
   if (!index) {
     index = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "og_index.json"), "utf8"));

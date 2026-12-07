@@ -40,6 +40,10 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", ".
 
 let rotations = null;
 
+export function setRotations(data) {
+  rotations = Array.isArray(data?.rotations) ? data.rotations : [];
+}
+
 function rotationPresets() {
   if (!rotations) {
     try {

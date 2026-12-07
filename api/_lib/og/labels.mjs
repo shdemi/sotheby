@@ -25,6 +25,10 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", ".
 
 let dictionary = null;
 
+export function setDictionary(data) {
+  dictionary = data || {};
+}
+
 function dict() {
   if (dictionary) return dictionary;
   try {
