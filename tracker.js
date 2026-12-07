@@ -2533,6 +2533,7 @@
   /** The counters the Planner's calculator can copy, or null without pulls. */
   window.getTrackerPity = async () => {
     await ensureMetadataLoaded();
+    if (!pulls.length) pulls = loadPullsFromStorage();
     if (!pulls.length) return null;
     const { getTrack } = computeAnalytics();
     const rateUp = getTrack("char_shared");

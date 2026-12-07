@@ -4878,6 +4878,9 @@ function waitForExportImages(root) {
  * Resolves to false when there is nothing to export; throws when the capture
  * itself fails.
  */
+/** The window width every exported picture is laid out in, whatever the device. */
+const EXPORT_FRAME_WIDTH = 1440;
+
 async function exportTeamsPng(includeUnused = false) {
   const teams = exportableTeams();
   if (teams.length === 0) return false;
@@ -4953,6 +4956,7 @@ async function exportTeamsPng(includeUnused = false) {
     const canvas = await html2canvas(sheet, {
       backgroundColor: "#1b1613",
       scale,
+      windowWidth: Math.max(window.innerWidth, EXPORT_FRAME_WIDTH),
       useCORS: true,
       logging: false,
       scrollX: 0,
@@ -22580,27 +22584,23 @@ function setupEventListeners() {
         })
       );
 
-      // 2. Safe scale calculation (iOS WebKit max single canvas dimension is 4096px)
-      const boardW = board.scrollWidth || board.offsetWidth;
-      const boardH = board.scrollHeight || board.offsetHeight;
-      const maxDim = Math.max(boardW, boardH);
-      const maxCanvasDim = 4096;
-      let scale = 2; // high-quality default
-      if (maxDim * scale > maxCanvasDim) {
-        scale = Math.max(1, Math.floor((maxCanvasDim / maxDim) * 100) / 100);
-      }
-
       const app = displayOptions.appearance || DEFAULT_THEME_APPEARANCE;
       const unOp = app.unownedOpacity !== undefined ? app.unownedOpacity : 0.35;
 
-      const canvas = await html2canvas(board, {
+      const options = {
         backgroundColor: customBoardBgImageUrl ? null : (app.boardBg || "#111111"),
-        scale: scale,
+        scale: 2,
         useCORS: true,
         logging: false,
         scrollX: 0,
         scrollY: 0,
-        onclone: (clonedDoc) => {
+        // The copy is laid out in a desktop-wide frame, so a phone exports the same
+        // picture a computer does instead of one long column.
+        windowWidth: Math.max(window.innerWidth, EXPORT_FRAME_WIDTH),
+        windowHeight: 900,
+        onclone: (clonedDoc, clonedBoard) => {
+          // iOS cannot draw a canvas past 4096px a side; html2canvas reads the scale after this.
+          options.scale = Math.min(2, Math.floor((4096 / Math.max(clonedBoard.offsetWidth, clonedBoard.offsetHeight)) * 100) / 100);
           const clonedImgs = clonedDoc.querySelectorAll("#showcase-board img");
           clonedImgs.forEach((img) => img.removeAttribute("loading"));
           clonedDoc.querySelectorAll(".char-tooltip").forEach((el) => el.remove());
@@ -22613,7 +22613,8 @@ function setupEventListeners() {
             }
           });
         },
-      });
+      };
+      const canvas = await html2canvas(board, options);
 
       // 3. Convert canvas to Blob
       let blob = await new Promise((resolve) => {

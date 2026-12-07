@@ -23344,10 +23344,10 @@ body.modal-open {
   }
   .timeline-track,
   .timeline-v-list {
-    max-height: calc(100vh - 230px);
+    max-height: calc(100dvh - 155px);
   }
   .timeline-today-marker {
-    min-height: calc(100vh - 260px);
+    min-height: calc(100dvh - 185px);
   }
   .timeline-v-row {
     grid-template-columns: 1fr;
@@ -24811,4 +24811,87 @@ button.build-psychube:hover .build-psychube-name { color: #ED7D31; }
   .appear-preview { flex: 1 0 100%; min-height: 0; padding: 4px 0 0; }
   .appear-pane { overflow-y: auto; }
   .appear-pane .archetype-item-text { white-space: normal; overflow: visible; line-height: 1.25; }
+}
+
+/* ---- The folded menu: big rows; on a phone a sheet across the screen ---- */
+.navbar-menu { border-radius: 4px; }
+.navbar-menu-item { height: 42px; padding: 0 14px; gap: 12px; font-size: 14px; }
+.navbar-menu-item .nav-icon { width: 18px; height: 18px; }
+.navbar-menu-item.active { color: #ED7D31; background: none; }
+.navbar-menu-wrap.open .navbar-hamburger { background: none; }
+
+@media (max-width: 768px) {
+  .navbar-menu-wrap { position: static; }
+  .navbar-menu {
+    top: 100%;
+    left: 0;
+    right: 0;
+    border: 0;
+    border-top: 1px solid #B55829;
+    border-radius: 0;
+    background: #111111;
+    overflow: visible;
+    /* The page below is dimmed; the header above is not. */
+    box-shadow: 0 0 0 200vmax rgba(0, 0, 0, 0.6);
+    clip-path: inset(0 0 -200vh 0);
+  }
+  .navbar-menu .nav-dropdown-head { display: none; }
+  .navbar-menu .nav-dropdown-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 12px;
+    max-height: none;
+  }
+  .navbar-menu-item {
+    height: 52px;
+    padding: 0 14px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 4px;
+  }
+  .navbar-menu-item:hover { background: none; }
+  .navbar-menu-item.active { border-color: #ED7D31; }
+
+  /* ---- Boards run edge to edge, right under the header ---- */
+  .showcase-wrapper { margin: 0; padding: 0; }
+  .showcase-wrapper > *,
+  .showcase-wrapper > [class$="-toolbar"],
+  .home-widget,
+  .stats-canvas > * {
+    border-radius: 0 !important;
+    border-left-width: 0 !important;
+    border-right-width: 0 !important;
+    box-shadow: none;
+  }
+  .showcase-wrapper > * { border-top-width: 0 !important; }
+  .showcase-board { border-bottom: 0; }
+  .showcase-board::before, .showcase-board::after { display: none; }
+  .home-canvas, .stats-canvas { gap: 0 !important; }
+  .stats-wrapper .stats-board { padding-top: 0; }
+  .timeline-board { padding: 8px 8px 12px; }
+  #team-wrapper, #rotations-wrapper, #planner-wrapper, #tracker-wrapper, #builds-wrapper, #tierlist-wrapper {
+    height: calc(100dvh - 51px);
+    overflow: hidden;
+  }
+  :is(#team-wrapper, #rotations-wrapper, #planner-wrapper, #tracker-wrapper, #builds-wrapper, #tierlist-wrapper):not([style*="none"]) {
+    display: flex !important;
+    flex-direction: column;
+  }
+  :is(#team-board, #rotations-board, #planner-board, #tracker-board, #builds-board, #tierlist-board) {
+    flex: 1 1 0;
+    height: auto;
+    min-height: 0;
+    width: 100%;
+  }
+  #tierlist-view-root { padding-left: 12px; padding-right: 12px; }
+}
+
+/* Georgia draws Vietnamese double accents apart from their letter. */
+html[lang="vi"] .credits-board-title,
+html[lang="vi"] .archetype-modal-title,
+html[lang="vi"] .archetype-modal-title * { font-family: 'Noto Serif', Georgia, serif !important; }
+
+@media (max-width: 768px) {
+  body { padding-bottom: 0; }
+  #tierlist-wrapper .tierlist-board-toolbar .builds-mode-group { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
 }
