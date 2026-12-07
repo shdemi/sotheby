@@ -277,7 +277,7 @@ function renderTimelineEvents(content, items) {
   const days = Math.ceil((last - origin) / TIMELINE_DAY_MS);
   const x = (ms) => ((ms - origin) / TIMELINE_DAY_MS) * dayW;
 
-  // Debut and Limited on top, Rerun/Ripples banners, Event banners, then events; a row takes the first lane that is free.
+  // Debut/Limited/Collab, Event banners, Rerun, Ripples, then events; a row takes the first lane that is free.
   rows.sort((a, b) => a.start - b.start || b.end - a.end);
   const place = (list, base) => {
     const lanes = [];
@@ -302,12 +302,14 @@ function renderTimelineEvents(content, items) {
   const byEnd = rows.filter((r) => r.end <= now).sort((a, b) => b.end - a.end || a.start - b.start);
   const groupOf = (r) =>
     r.item.kind === "event"
-      ? 3
+      ? 4
       : ["Debut", "Limited", "Collab"].includes(r.item.type)
         ? 0
         : r.item.type === "Event"
-          ? 2
-          : 1;
+          ? 1
+          : r.item.type === "Ripples"
+            ? 3
+            : 2;
   const fill = (group, base) => {
     const is = (r) => groupOf(r) === group;
     const near = rows.filter((r) => r.end > now && is(r));
@@ -317,7 +319,7 @@ function renderTimelineEvents(content, items) {
     for (const r of byEnd.filter(is)) if (!endedInto(starts, r, base)) spare.push(r);
     return top;
   };
-  const spareBase = fill(3, fill(2, fill(1, fill(0, 0))));
+  const spareBase = fill(4, fill(3, fill(2, fill(1, fill(0, 0)))));
   const spareStarts = [];
   for (const r of spare.sort((a, b) => b.end - a.end)) {
     if (endedInto(spareStarts, r, spareBase)) continue;
