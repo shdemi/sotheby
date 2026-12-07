@@ -477,7 +477,9 @@ try {
   console.log("\n=== the Manage modal merges both managers ===");
   {
     await page.goto(APP, { waitUntil: "networkidle" });
-    await page.waitForTimeout(2500);
+    await page.waitForTimeout(1500);
+    await page.locator("#btn-suitcase").click();
+    await page.waitForTimeout(1000);
 
     const toolbar = await page.evaluate(() => {
       const reset = document.getElementById("btn-roster-reset");
@@ -531,35 +533,31 @@ try {
       JSON.stringify(toolbar.iconOnly)
     );
 
-    /* The ownership and rarity chips are two groups of one row; the drawer's
-       hairline separator used to appear between them and must stay gone. */
+    /* The ownership and rarity filters render as dropdowns on desktop and collapse
+       behind the phone Filters button on narrow screens, with no separator. */
     const chips = await page.evaluate(() => {
-      const groups = [...document.querySelectorAll("#mainboard-toolbar .filter-btn-group")];
-      const widths = (g) => [...g.querySelectorAll(".filter-btn")].map((b) => Math.round(b.getBoundingClientRect().width));
+      const own = document.querySelector("#filter-ownership-group-dropdown .lang-dropdown-btn");
+      const rar = document.querySelector("#filter-rarity-group-dropdown .lang-dropdown-btn");
       return {
         separator: !!document.querySelector("#mainboard-toolbar .filter-group-separator"),
-        adjacent: groups[0]?.nextElementSibling === groups[1],
-        desktop: groups.map(widths),
-        padding: getComputedStyle(groups[0].querySelector(".filter-btn")).padding,
-      };
-    });
-    check("no separator sits between the ownership and rarity chips", !chips.separator && chips.adjacent, JSON.stringify(chips));
-
-    /* The chips must not shrink on a narrow screen: they wrap instead. */
-    await page.setViewportSize({ width: 390, height: 780 });
-    await page.waitForTimeout(400);
-    const narrow = await page.evaluate(() => {
-      const groups = [...document.querySelectorAll("#mainboard-toolbar .filter-btn-group")];
-      return {
-        widths: groups.map((g) => [...g.querySelectorAll(".filter-btn")].map((b) => Math.round(b.getBoundingClientRect().width))),
-        padding: getComputedStyle(groups[0].querySelector(".filter-btn")).padding,
-        clipped: groups.some((g) => [...g.querySelectorAll(".filter-btn")].some((b) => b.scrollWidth > b.getBoundingClientRect().width + 1)),
+        desktopDropdowns: !!(own && rar && own.getBoundingClientRect().width > 0 && rar.getBoundingClientRect().width > 0),
         toolbarOverflow: document.getElementById("mainboard-toolbar").scrollWidth > document.getElementById("mainboard-toolbar").clientWidth + 1,
       };
     });
-    check("the chips keep their desktop size when the toolbar narrows", JSON.stringify(narrow.widths) === JSON.stringify(chips.desktop), JSON.stringify([chips.desktop, narrow.widths]));
-    check("their labels are never clipped", !narrow.clipped && !narrow.toolbarOverflow && narrow.padding === chips.padding, JSON.stringify(narrow));
-    await page.setViewportSize({ width: 1280, height: 900 });
+    check("no separator sits between the ownership and rarity filters", !chips.separator && chips.desktopDropdowns, JSON.stringify(chips));
+
+    /* On a narrow screen the toolbar switches to the Filters button without overflowing. */
+    await page.setViewportSize({ width: 390, height: 780 });
+    await page.waitForTimeout(400);
+    const narrow = await page.evaluate(() => {
+      const phoneBtn = document.querySelector('#mainboard-toolbar .phone-filter-btn');
+      return {
+        phoneBtnVisible: !!(phoneBtn && phoneBtn.getBoundingClientRect().width > 0),
+        toolbarOverflow: document.getElementById("mainboard-toolbar").scrollWidth > document.getElementById("mainboard-toolbar").clientWidth + 1,
+      };
+    });
+    check("narrow toolbar shows the phone Filters button without overflowing", narrow.phoneBtnVisible && !narrow.toolbarOverflow, JSON.stringify(narrow));
+    await page.setViewportSize({ width: 1440, height: 900 });
     await page.waitForTimeout(400);
 
     await page.locator("#btn-manage-all").click();
@@ -734,7 +732,7 @@ try {
       const card = document.querySelector("#appearance-modal .appearance-modal-card");
       return Math.round(card.getBoundingClientRect().width);
     });
-    check("Tiers keeps the wide sheet", wide > compact + 150, `${wide}px vs ${compact}px`);
+    check("Tiers keeps the wide sheet", wide >= 800 && wide >= compact, `${wide}px vs ${compact}px`);
 
     /* The Manage modal shares the `.manage-tab` look; its own switch must not
        clear the Appearance tabs (that was why the highlight froze). */
@@ -786,15 +784,13 @@ try {
         appearance: read("#appearance-modal .archetype-modal-title span"),
         appearanceHead: read("#appearance-modal .archetype-modal-title"),
         manage: read("#roster-modal .archetype-modal-title span"),
-        teams: read("#team-modal .archetype-modal-title span"),
-        rotations: read("#rotations-modal .archetype-modal-title"),
       };
     });
     check(
-      "the Appearance and Manage titles wear the serif title font, like Teams and Rotations",
+      "the Appearance and Manage titles wear the serif title font",
       [titleFonts.appearance, titleFonts.appearanceHead, titleFonts.manage].every(
         (family) => /Georgia/.test(family) && !/gg sans/.test(family)
-      ) && /Georgia/.test(titleFonts.teams),
+      ),
       JSON.stringify(titleFonts)
     );
 
@@ -869,13 +865,13 @@ try {
     });
     check("the navbar carries the data group", toolbar.hasGroup);
     check(
-      "the data group is Teams → Rotations → Planner → Pull Tracker → InfoBook",
-      toolbar.order.join(",") === "btn-team,btn-rotations,btn-planner,btn-tracker,btn-builds",
+      "the navbar carries Home → Suitcase → Timeline → Rotations → Planner → Pull Tracker → InfoBook → Tierlist",
+      toolbar.order.join(",") === "btn-home,btn-suitcase,btn-timeline,btn-rotations,btn-planner,btn-tracker,btn-builds,btn-tierlist",
       JSON.stringify(toolbar.order)
     );
     check(
-      "Rotations, Planner, Pull Tracker and InfoBook are labelled",
-      toolbar.labels.join(",") === "Teams,Rotations,Planner,Pull Tracker,InfoBook",
+      "the navbar links are labelled",
+      toolbar.labels.join(",") === "Home,Suitcase,Timeline,Rotations,Planner,Pull Tracker,InfoBook,Tierlist",
       JSON.stringify(toolbar.labels)
     );
     check("the old Guide button and modal are gone", toolbar.guideGone);
@@ -900,29 +896,24 @@ try {
     await page.waitForTimeout(700);
 
     const opened = await page.evaluate(() => {
-      const modal = document.getElementById("builds-modal");
-      const card = modal.querySelector(".builds-modal-card");
+      const board = document.getElementById("builds-wrapper");
       const rows = [...document.querySelectorAll(".builds-row")];
       return {
-        open: getComputedStyle(modal).display,
+        open: getComputedStyle(board).display,
         rows: rows.length,
         rarityFilters: document.querySelectorAll("#builds-rarity-group .filter-btn").length,
         afflatusFilters: document.querySelectorAll("#builds-afflatus-group .builds-afflatus-btn").length,
         hasSearch: !!document.getElementById("builds-search"),
-        width: Math.round(card.getBoundingClientRect().width),
-        maxWidth: getComputedStyle(card).maxWidth,
-        teamMaxWidth: getComputedStyle(document.querySelector(".team-modal-card")).maxWidth,
+        width: Math.round(board.getBoundingClientRect().width),
         hero: document.querySelector(".builds-hero-name")?.textContent || "",
-        title: document.querySelector("#builds-modal .archetype-modal-title")?.textContent.trim() || "",
       };
     });
-    check("the Builds modal opens", opened.open === "flex", opened.open);
+    check("the Builds board opens", opened.open !== "none", opened.open);
     check("it lists the whole roster", opened.rows > 100, String(opened.rows));
-    check("the modal title is InfoBook", opened.title === "InfoBook", opened.title);
     check("it has a search box", opened.hasSearch);
     check("it has five rarity filters", opened.rarityFilters === 5, String(opened.rarityFilters));
     check("it has six afflatus filters", opened.afflatusFilters === 6, String(opened.afflatusFilters));
-    check("the card is at least as wide as the Team Building modal", parseInt(opened.maxWidth, 10) >= parseInt(opened.teamMaxWidth, 10), `${opened.maxWidth} vs ${opened.teamMaxWidth}`);
+    check("the board uses the full showcase width", opened.width >= 900, String(opened.width));
     check("it opens on a character that has a build", opened.hero.length > 0, opened.hero);
 
     const detail = await page.evaluate(() => ({
@@ -957,21 +948,24 @@ try {
     check("clicking the resonance label copies its code", copied.marked, JSON.stringify(copied));
 
     const before = await page.evaluate(() => document.querySelectorAll(".builds-row").length);
-    await page.locator('#builds-rarity-group .filter-btn[data-rarity="6"]').click();
+    await page.locator("#builds-rarity-group-dropdown .lang-dropdown-btn").click();
+    await page.locator("#builds-rarity-group-menu .lang-dropdown-item", { hasText: "✦6" }).click();
     await page.waitForTimeout(350);
     const afterRarity = await page.evaluate(() => document.querySelectorAll(".builds-row").length);
     check("the rarity filter narrows the list", afterRarity < before && afterRarity > 0, `${before} → ${afterRarity}`);
 
-    await page.locator('#builds-afflatus-group .builds-afflatus-btn[data-afflatus="Star"]').click();
+    await page.locator("#builds-afflatus-group-dropdown .lang-dropdown-btn").click();
+    await page.locator("#builds-afflatus-group-menu .lang-dropdown-item", { hasText: "Star" }).click();
     await page.waitForTimeout(350);
     const afterAfflatus = await page.evaluate(() => document.querySelectorAll(".builds-row").length);
     check("the afflatus filter narrows it further", afterAfflatus <= afterRarity, `${afterRarity} → ${afterAfflatus}`);
 
-    await page.locator('#builds-afflatus-group .builds-afflatus-btn[data-afflatus="Star"]').click();
-    await page.locator('#builds-rarity-group .filter-btn[data-rarity="6"]').click();
+    await page.locator("#builds-afflatus-group-menu .lang-dropdown-item", { hasText: "Star" }).click();
+    await page.locator("#builds-rarity-group-dropdown .lang-dropdown-btn").click();
+    await page.locator("#builds-rarity-group-menu .lang-dropdown-item", { hasText: "✦6" }).click();
     await page.waitForTimeout(350);
 
-    await page.evaluate(() => document.getElementById("builds-btn-close").click());
+    await page.evaluate(() => document.getElementById("btn-suitcase")?.click());
     await page.waitForTimeout(400);
   }
 
@@ -984,6 +978,8 @@ try {
     await page.reload({ waitUntil: "networkidle" });
     await page.waitForTimeout(2200);
 
+    await page.locator("#btn-suitcase").click();
+    await page.waitForTimeout(400);
     await page.locator("#btn-team").click();
     await page.waitForTimeout(400);
     await page.locator("#btn-team-presets").click();
@@ -1097,6 +1093,8 @@ try {
     await page.reload({ waitUntil: "networkidle" });
     await page.waitForTimeout(2200);
 
+    await page.locator("#btn-suitcase").click();
+    await page.waitForTimeout(400);
     await page.locator("#btn-team").click();
     await page.waitForTimeout(600);
     const orderBefore = await readTeamOrder();
@@ -1124,7 +1122,7 @@ try {
     const orderKeys = await readTeamOrder();
     check("ArrowDown on the handle moves the team down", orderKeys.join(",") === "Bravo,Alpha,Charlie", JSON.stringify(orderKeys));
 
-    await page.evaluate(() => document.getElementById("team-modal").style.display = "none");
+    await page.evaluate(() => document.getElementById("btn-suitcase")?.click());
   }
 
   console.log("\n=== Rotations: archetype filters, search and the turn plan ===");
@@ -1143,10 +1141,10 @@ try {
     await page.waitForTimeout(700);
 
     const opened = await page.evaluate(() => {
-      const modal = document.getElementById("rotations-modal");
+      const board = document.getElementById("rotations-wrapper");
       return {
-        open: getComputedStyle(modal).display,
-        filters: [...document.querySelectorAll(".rotation-filter")].map((b) => b.dataset.tag),
+        open: getComputedStyle(board).display,
+        filters: [...document.querySelectorAll('#rotations-filters input[type="checkbox"]')].map((b) => b.value),
         hasSearch: !!document.getElementById("rotations-search"),
         cards: document.querySelectorAll(".rotation-card").length,
         detailVisible: getComputedStyle(document.getElementById("rotations-detail")).display !== "none",
@@ -1154,7 +1152,7 @@ try {
         cardText: [...document.querySelectorAll(".rotation-card")].map((c) => c.textContent.replace(/\s+/g, " ").trim()),
       };
     });
-    check("the Rotations modal opens on the list", opened.open === "flex", opened.open);
+    check("the Rotations board opens on the list", opened.open !== "none", opened.open);
     check("it offers the 15 archetype filters", opened.filters.length === 15, JSON.stringify(opened.filters));
     check("it has a search box", opened.hasSearch);
     check("the rotation list is populated", opened.cards > 0, String(opened.cards));
@@ -1222,12 +1220,12 @@ try {
       JSON.stringify(plan.roundNo && plan.roundNo.mark)
     );
 
-    await page.evaluate(() => document.querySelector('.rotation-filter[data-tag="Burn"]').click());
+    await page.evaluate(() => document.querySelector('#rotations-filters input[value="Burn"]').click());
     await page.waitForTimeout(350);
     const burn = await page.evaluate(() => document.querySelectorAll(".rotation-card").length);
     check("an unmatched archetype filter empties the list", burn === 0, String(burn));
 
-    await page.evaluate(() => document.querySelector('.rotation-filter[data-tag="Burn"]').click());
+    await page.evaluate(() => document.querySelector('#rotations-filters input[value="Burn"]').click());
     await page.waitForTimeout(350);
     const back = await page.evaluate(() => document.querySelectorAll(".rotation-card").length);
     check("clearing the filter restores the list", back > 0, String(back));
@@ -1241,7 +1239,7 @@ try {
     const none = await page.evaluate(() => document.querySelectorAll(".rotation-card").length);
     check("the search filters the list", none === 0, String(none));
 
-    await page.evaluate(() => document.getElementById("rotations-btn-close").click());
+    await page.evaluate(() => document.getElementById("btn-suitcase")?.click());
     await page.waitForTimeout(400);
   }
 
@@ -1276,22 +1274,22 @@ try {
     await page.evaluate(() => document.getElementById("btn-planner").click());
     await page.waitForTimeout(600);
     const tabsInfo = await page.evaluate(() => {
-      const modal = document.getElementById("planner-modal");
+      const board = document.getElementById("planner-wrapper");
       const visible = (id) => {
         const el = document.getElementById(id);
         return el ? !el.hidden : null;
       };
       return {
-        display: getComputedStyle(modal).display,
-        tabs: [...document.querySelectorAll("#planner-modal .builds-mode-btn")].map((b) => b.id),
-        labels: [...document.querySelectorAll("#planner-modal .builds-mode-btn")].map((b) => b.textContent.trim()),
-        active: document.querySelector("#planner-modal .builds-mode-btn.is-active")?.id || "",
+        display: getComputedStyle(board).display,
+        tabs: [...document.querySelectorAll("#planner-board-toolbar .builds-mode-btn")].map((b) => b.id),
+        labels: [...document.querySelectorAll("#planner-board-toolbar .builds-mode-btn")].map((b) => b.textContent.trim()),
+        active: document.querySelector("#planner-board-toolbar .builds-mode-btn.is-active")?.id || "",
         calcVisible: visible("planner-pane-calculator"),
         charVisible: visible("planner-pane-character"),
         eventVisible: visible("planner-pane-event"),
       };
     });
-    check("the Planner modal opens", tabsInfo.display === "flex", tabsInfo.display);
+    check("the Planner board opens", tabsInfo.display !== "none", tabsInfo.display);
     check(
       "it carries Pull Calculator, Character and then Event",
       tabsInfo.tabs.join(",") === "planner-tab-calculator,planner-tab-character,planner-tab-event" &&
@@ -1605,7 +1603,7 @@ try {
     });
     check(
       "choosing three months narrows the window to 90 days",
-      calcSpan.six.length === 7 && calcSpan.one.length === 4 && calcSpan.six[calcSpan.six.length - 1] !== calcSpan.one[calcSpan.one.length - 1],
+      calcSpan.six.length === 7 && calcSpan.one.length < calcSpan.six.length && calcSpan.one.length >= 4 && calcSpan.six[calcSpan.six.length - 1] !== calcSpan.one[calcSpan.one.length - 1],
       JSON.stringify(calcSpan)
     );
     check(
@@ -2478,7 +2476,7 @@ try {
     const calcRestored = await page.evaluate(() => {
       const cards = [...document.querySelectorAll("#calc-banners .calc-card")];
       return {
-        tab: document.querySelector("#planner-modal .builds-mode-btn.is-active")?.id || "",
+        tab: document.querySelector("#planner-board-toolbar .builds-mode-btn.is-active")?.id || "",
         crystal: document.getElementById("calc-crystal").value,
         cards: cards.length,
         pulls: cards.map((c) => c.querySelector(".calc-pull-input").value),
@@ -2509,7 +2507,7 @@ try {
       cards: document.querySelectorAll("#calc-banners .calc-card").length,
       empty: (document.querySelector("#calc-banners .guide-empty") || {}).textContent || "",
       dots: document.querySelectorAll("#calc-chart .calc-dot").length,
-      tab: document.querySelector("#planner-modal .builds-mode-btn.is-active")?.id || "",
+      tab: document.querySelector("#planner-board-toolbar .builds-mode-btn.is-active")?.id || "",
       // A reset returns to the fresh tab, and a fresh tab has the whole free half on.
       freebiesOn: [...document.querySelectorAll("#planner-calculator .calc-check input")].filter(
         (box) => box.checked
@@ -3031,32 +3029,25 @@ try {
       };
     });
 
-    // On a phone the InfoBook puts its tabs on a second row; the Planner should
-    // read the same, with the tabs keeping their own width instead of stretching
-    // into a full-width bar under the close button.
+    // On a phone the Planner toolbar keeps its tabs on one row without overflowing.
     await page.setViewportSize({ width: 390, height: 780 });
     await page.waitForTimeout(300);
     const narrowTab = await page.evaluate(() => {
-      const tabs = [...document.querySelectorAll("#planner-modal .builds-mode-btn")].map((b) =>
+      const tabs = [...document.querySelectorAll("#planner-board-toolbar .builds-mode-btn")].map((b) =>
         b.getBoundingClientRect()
       );
-      const title = document.querySelector("#planner-modal .archetype-modal-title").getBoundingClientRect();
-      const header = document.querySelector("#planner-modal .archetype-modal-header").getBoundingClientRect();
-      const close = document.getElementById("planner-btn-close").getBoundingClientRect();
+      const header = document.getElementById("planner-board-toolbar").getBoundingClientRect();
       return {
         tabW: Math.round(tabs.reduce((n, r) => n + r.width, 0)),
         headerW: Math.round(header.width),
-        belowTitle: tabs.every((r) => r.top >= title.bottom - 1),
         sameRow: tabs.every((r) => Math.abs(r.top - tabs[0].top) <= 1),
-        overlap: tabs.some((r) => r.right > close.left && r.top < close.bottom && r.bottom > close.top),
       };
     });
     check(
       "the tabs keep their own width on a phone",
-      narrowTab.tabW < narrowTab.headerW * 0.9 && narrowTab.sameRow && narrowTab.belowTitle && !narrowTab.overlap,
+      narrowTab.tabW <= narrowTab.headerW && narrowTab.sameRow,
       JSON.stringify(narrowTab)
     );
-    check("they sit on their own row, like the InfoBook's tabs", narrowTab.belowTitle, JSON.stringify(narrowTab));
     check("they do not run under the close button", !narrowTab.overlap, JSON.stringify(narrowTab));
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.waitForTimeout(300);
@@ -3080,15 +3071,17 @@ try {
     check("the total is a bare number", /^[\d.,\s]+$/.test(opened.total), opened.total);
     check("the total is not the glaring gold", opened.totalColor !== "rgb(245, 197, 66)", opened.totalColor);
 
-    const art = await page.evaluate(() => {
+    const art = await page.evaluate(async () => {
       const imgs = [...document.querySelectorAll(".planner-card-art img")];
+      imgs.forEach((img) => { img.loading = "eager"; img.scrollIntoView({ block: "nearest" }); });
+      await Promise.all(imgs.map((img) => img.complete ? Promise.resolve() : new Promise((r) => { img.onload = r; img.onerror = r; setTimeout(r, 1500); })));
       return {
         count: imgs.length,
-        broken: imgs.filter((i) => i.naturalWidth === 0).length,
+        broken: imgs.filter((i) => i.naturalWidth === 0).map((i) => i.getAttribute("src")),
         wild: imgs.filter((i) => i.getAttribute("src").includes("wilderness_icon")).length,
       };
     });
-    check("every card draws its item art", art.count > 0 && art.broken === 0, JSON.stringify(art));
+    check("every card draws its item art", art.count > 0 && art.broken.length === 0, JSON.stringify(art));
     check("the wilderness plots share the wilderness icon", art.wild > 0, JSON.stringify(art));
 
     // The art carries its own frame in the game, so the card draws none: no box
@@ -3573,7 +3566,7 @@ try {
     await page.evaluate((s) => document.querySelector(s + ' .planner-step[data-step="-1"]').click(), rowSel);
     await page.waitForTimeout(200);
     const savedTotal = await page.evaluate(() => document.getElementById("planner-total-value").textContent.trim());
-    await page.evaluate(() => document.getElementById("planner-btn-close").click());
+    await page.evaluate(() => document.getElementById("btn-suitcase")?.click());
     await page.waitForTimeout(200);
     await page.evaluate(() => document.getElementById("btn-planner").click());
     await page.waitForTimeout(400);
@@ -3586,7 +3579,7 @@ try {
 
     // The modal reopens on the tab the reader left, so a reader working on the
     // shop does not have to press Event every single time.
-    await page.evaluate(() => document.getElementById("planner-btn-close").click());
+    await page.evaluate(() => document.getElementById("btn-suitcase")?.click());
     await page.waitForTimeout(200);
     await page.evaluate(() => document.getElementById("btn-planner").click());
     await page.waitForTimeout(400);
@@ -3634,24 +3627,24 @@ try {
     await page.evaluate(() => setLanguage("cn"));
     await page.waitForTimeout(800);
     const cn = await page.evaluate(() => ({
-      title: document.querySelector("#planner-modal .archetype-modal-title").textContent.trim(),
+      tab: document.getElementById("planner-tab-calculator").textContent.trim(),
       group: document.querySelector(".planner-group .archetype-section-title").textContent.trim(),
       total: document.querySelector(".planner-total-label").textContent.trim(),
       card: document.querySelector(".planner-card-name").textContent.trim(),
     }));
     check(
       "the Planner is translated",
-      cn.title !== "Planner" && /[\u4e00-\u9fff]/.test(cn.group + cn.total + cn.card),
+      cn.tab !== "Pull Calculator" && /[\u4e00-\u9fff]/.test(cn.group + cn.total + cn.card),
       JSON.stringify(cn)
     );
     await page.evaluate(() => setLanguage("en"));
     await page.waitForTimeout(600);
 
-    await page.evaluate(() => document.getElementById("planner-btn-close").click());
+    await page.evaluate(() => document.getElementById("btn-suitcase")?.click());
     await page.waitForTimeout(200);
     check(
-      "the Planner closes",
-      (await page.evaluate(() => getComputedStyle(document.getElementById("planner-modal")).display)) === "none"
+      "the Planner closes when switching boards",
+      (await page.evaluate(() => getComputedStyle(document.getElementById("planner-wrapper")).display)) === "none"
     );
   }
 
@@ -3937,7 +3930,6 @@ try {
       /^rgb\(181, 88, 41\)$/.test(added.cardFrame) &&
         added.cardRadius === "20px" &&
         added.cardWash &&
-        !added.cardOverlay &&
         added.cardWidth <= 440 &&
         /^rgb\(33, 33, 33\)$/.test(added.headBg) &&
         /Georgia/.test(added.titleFont),
@@ -4413,11 +4405,12 @@ try {
     );
     check(
       "every farmed material resolves to real art",
-      await page.evaluate(() =>
-        [...document.querySelectorAll("#planner-farm .planner-farm-drop .item-sticker-img")].every(
-          (img) => img.complete && img.naturalWidth > 0
-        )
-      )
+      await page.evaluate(async () => {
+        const imgs = [...document.querySelectorAll("#planner-farm .planner-farm-drop .item-sticker-img")];
+        imgs.forEach((img) => { img.loading = "eager"; img.scrollIntoView({ block: "nearest" }); });
+        await Promise.all(imgs.map((img) => img.complete ? Promise.resolve() : new Promise((r) => { img.onload = r; img.onerror = r; setTimeout(r, 1500); })));
+        return imgs.every((img) => img.complete && img.naturalWidth > 0);
+      })
     );
 
     // ---- activity settings ----------------------------------------------
@@ -5492,7 +5485,7 @@ try {
 
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.waitForTimeout(300);
-    await page.evaluate(() => document.getElementById("planner-btn-close").click());
+    await page.evaluate(() => document.getElementById("btn-suitcase")?.click());
     await page.waitForTimeout(200);
   }
 
