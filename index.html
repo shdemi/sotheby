@@ -29,8 +29,8 @@
       if (["gray", "blue"].includes(theme)) document.documentElement.dataset.theme = theme;
     } catch {}
   </script>
-  <link rel="stylesheet" href="themes.css?v=20261207e" />
-  <link rel="stylesheet" href="styles.css?v=20261207e" />
+  <link rel="stylesheet" href="themes.css?v=20261207f" />
+  <link rel="stylesheet" href="styles.css?v=20261207f" />
   <!-- html2canvas for exporting high quality screenshot -->
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <!-- Vercel Web Analytics. This page is plain HTML with no Next.js build step, so it
@@ -80,12 +80,7 @@
             <span data-i18n="toolbar.suitcase">Suitcase</span>
           </button>
           <button type="button" class="nav-link" id="btn-timeline" title="Timeline" data-i18n-title="toolbar.timeline" aria-pressed="false">
-            <svg class="nav-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-              <line x1="16" y1="2" x2="16" y2="6"></line>
-              <line x1="8" y1="2" x2="8" y2="6"></line>
-              <line x1="3" y1="10" x2="21" y2="10"></line>
-            </svg>
+            <img src="images/random_icon/timeline_icon.png" alt="" class="nav-icon" />
             <span data-i18n="toolbar.timeline">Timeline</span>
           </button>
           <button type="button" class="nav-link" id="btn-rotations" title="Skill Rotations" data-i18n-title="rotations.title" aria-pressed="false">
@@ -109,15 +104,7 @@
             <span data-i18n="builds.tabTierlist">Tierlist</span>
           </button>
           <button type="button" class="nav-link" id="btn-dmgcalc" title="DMG Calc" data-i18n-title="toolbar.dmgcalc" aria-pressed="false">
-            <svg class="nav-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="4" y="2" width="16" height="20" rx="2"></rect>
-              <line x1="8" y1="6" x2="16" y2="6"></line>
-              <line x1="8" y1="11" x2="10" y2="11"></line>
-              <line x1="14" y1="11" x2="16" y2="11"></line>
-              <line x1="8" y1="15" x2="10" y2="15"></line>
-              <line x1="14" y1="15" x2="16" y2="15"></line>
-              <line x1="8" y1="19" x2="16" y2="19"></line>
-            </svg>
+            <img src="images/random_icon/dmg_calc_icon.png" alt="" class="nav-icon" />
             <span data-i18n="toolbar.dmgcalc">DMG Calc</span>
           </button>
         </nav>
@@ -228,12 +215,7 @@
                 <span data-i18n="toolbar.suitcase">Suitcase</span>
               </button>
               <button type="button" class="navbar-menu-item" id="drawer-nav-timeline" role="menuitem">
-                <svg class="nav-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                  <line x1="16" y1="2" x2="16" y2="6"></line>
-                  <line x1="8" y1="2" x2="8" y2="6"></line>
-                  <line x1="3" y1="10" x2="21" y2="10"></line>
-                </svg>
+                <img src="images/random_icon/timeline_icon.png" alt="" class="nav-icon" />
                 <span data-i18n="toolbar.timeline">Timeline</span>
               </button>
               <button type="button" class="navbar-menu-item" id="drawer-nav-rotations" role="menuitem">
@@ -257,15 +239,7 @@
                 <span data-i18n="builds.tabTierlist">Tierlist</span>
               </button>
               <button type="button" class="navbar-menu-item" id="drawer-nav-dmgcalc" role="menuitem">
-                <svg class="nav-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="4" y="2" width="16" height="20" rx="2"></rect>
-                  <line x1="8" y1="6" x2="16" y2="6"></line>
-                  <line x1="8" y1="11" x2="10" y2="11"></line>
-                  <line x1="14" y1="11" x2="16" y2="11"></line>
-                  <line x1="8" y1="15" x2="10" y2="15"></line>
-                  <line x1="14" y1="15" x2="16" y2="15"></line>
-                  <line x1="8" y1="19" x2="16" y2="19"></line>
-                </svg>
+                <img src="images/random_icon/dmg_calc_icon.png" alt="" class="nav-icon" />
                 <span data-i18n="toolbar.dmgcalc">DMG Calc</span>
               </button>
             </div>
@@ -2773,10 +2747,10 @@
 
   <div id="bgm-yt-host" class="bgm-yt-host" aria-hidden="true"></div>
 
-  <script src="app.js?v=20261207e"></script>
+  <script src="app.js?v=20261207f"></script>
   <script src="timeline.js?v=20261206c"></script>
   <script src="filters.js?v=20261206b"></script>
   <script src="tracker.js?v=20261206b"></script>
-  <script src="dmgcalc.js?v=20261207e"></script>
+  <script src="dmgcalc.js?v=20261207f"></script>
 </body>
 </html>
