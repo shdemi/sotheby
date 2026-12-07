@@ -459,7 +459,7 @@ function renderTimelineHistory(content, items) {
       return d > 0 && to - from > 46 ? `<span class="tl-gap" style="left:${(from + to) / 2}px">${escapeHtml(t("timeline.dShort", { n: d }))}</span>` : "";
     }).join("");
     const endRun = r.active ? r.last : r.next && !r.last ? r.next : r.last;
-    const endX = r.active ? Math.max(x(r.last.start), nowX - 60) : nowX;
+    const endX = r.active ? Math.min(x(r.last.start), nowX) : nowX;
     const line1 = r.active
       ? `${escapeHtml(vOf(r.last))} • <em>${escapeHtml(t("timeline.active"))}</em>`
       : r.last ? `${escapeHtml(vOf(r.last))} • ${escapeHtml(t("timeline.versionsAgo", { n: versionsSince(r.last) }))}` : escapeHtml(vOf(r.next));
@@ -471,7 +471,7 @@ function renderTimelineHistory(content, items) {
     return `<div class="tl-hrow" data-tint-id="char:${escapeHtml(r.char.name)}"${src ? ` data-tint="${escapeHtml(src)}"` : ""} data-row="${n}">
       ${r.past.length ? `<span class="tl-hbar" style="left:${barX}px;width:${Math.max(0, nowX + 10 - barX)}px"></span>` : ""}
       ${gaps}${chips}
-      <button type="button" class="tl-chip is-end${r.active ? " is-active" : ""}" data-banner-id="${escapeHtml((r.next && !r.active ? r.next : endRun).banner.id)}" title="${escapeHtml(name)}" style="left:${endX}px">${face}<span class="tl-chip-lines"><strong>${escapeHtml(name)}</strong><span>${line1}</span><span>${line2}</span></span></button>
+      <button type="button" class="tl-chip is-end${r.active ? " is-active" : ""}" data-banner-id="${escapeHtml((r.next && !r.active ? r.next : endRun).banner.id)}" title="${escapeHtml(name)}" style="left:${endX}px${r.active ? `;min-width:${nowX - endX + 165}px` : ""}">${face}<span class="tl-chip-lines"><strong>${escapeHtml(name)}</strong><span>${line1}</span><span>${line2}</span></span></button>
     </div>`;
   }).join("");
 
