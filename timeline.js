@@ -5,15 +5,15 @@
  * A date in the data means that day's reset: a run starts and ends at RESET_UTC_HOUR.
  */
 const TIMELINE_RESET_UTC_HOUR = 10;
-const TIMELINE_STYLE_STORAGE_KEY = "r1999_timeline_style_v1";
+const TIMELINE_STYLE_STORAGE_KEY = "r1999_timeline_style_v2";
 const TIMELINE_VIEW_STORAGE_KEY = "r1999_timeline_view_v1";
 const TIMELINE_DAY_MS = 86400000;
 const TIMELINE_EVENTS_PAST_DAYS = 90;
-const TIMELINE_BAR_H = 50;
-const TIMELINE_BAR_GAP = 12;
+const TIMELINE_BAR_H = 36;
+const TIMELINE_BAR_GAP = 10;
 const TIMELINE_HISTORY_TYPES = new Set(["Debut", "Limited", "Rerun", "Collab"]);
 
-let timelineStyle = "cards";
+let timelineStyle = "events";
 let timelineView = "events"; // what "Events, Banners History" opens on
 let timelineHistoryStar = 6;
 let timelineHistorySort = "recent";
@@ -134,6 +134,110 @@ function timelineTextWidth(text, font) {
   return timelineMeasure.measureText(text).width * 1.06;
 }
 
+// Every bar takes its colour from its own art: a strong hue in it, at a lightness white text can sit on.
+// Where the bars around it already have that hue, it takes the next one its art offers.
+const timelineHues = new Map(); // art -> { score: 24 hue bins 0..1, light: 0..1 }
+const timelineColors = new Map(); // bar -> colour, so a filter does not recolour the board
+const TIMELINE_KIND_HUES = { Debut: 140, Limited: 352, Collab: 325, Rerun: 45, Ripples: 195, Event: 218, "Version Event": 265, "Character Story": 174, "Side Event": 205, "Time-Limited": 18, "Warm Up": 235, "Sign-In": 150, "Event Rerun": 300 };
+const timelineHueGap = (a, b) => Math.min((a - b + 24) % 24, (b - a + 24) % 24);
+
+function timelineReadArt(src) {
+  if (timelineHues.has(src)) return timelineHues.get(src);
+  const job = new Promise((done) => {
+    const img = new Image();
+    img.onload = () => done(timelineArtHues(img));
+    img.onerror = () => done(null);
+    img.src = src;
+  });
+  timelineHues.set(src, job);
+  return job;
+}
+
+async function timelineTint(root) {
+  const els = [...root.querySelectorAll("[data-tint-id]")];
+  for (const el of els) {
+    const color = timelineColors.get(el.dataset.tintId);
+    if (color) el.style.setProperty("--tl-kind", color.css);
+  }
+  const art = await Promise.all(els.map((el) => (el.dataset.tint ? timelineReadArt(el.dataset.tint) : null)));
+  const spot = (el) => ({ y: el.dataset.row ? Number(el.dataset.row) * (TIMELINE_BAR_H + TIMELINE_BAR_GAP) : parseFloat(el.style.top) || 0, l: parseFloat(el.style.left) || 0, r: (parseFloat(el.style.left) || 0) + (parseFloat(el.style.width) || 0) });
+  const placed = [];
+  els.map((el, i) => ({ el, art: art[i], ...spot(el) })).sort((a, b) => a.y - b.y || a.l - b.l).forEach((bar) => {
+    const id = bar.el.dataset.tintId;
+    if (!timelineColors.has(id)) {
+      const score = bar.art ? [...bar.art.score] : new Array(24).fill(0);
+      for (const olive of [4, 5]) score[olive] -= 0.5;
+      const own = TIMELINE_KIND_HUES[bar.el.dataset.kind];
+      if (own !== undefined) score[Math.floor(own / 15)] += bar.art ? 0.2 : 1;
+      for (const other of placed) {
+        const lanes = Math.abs(other.y - bar.y) / (TIMELINE_BAR_H + TIMELINE_BAR_GAP);
+        if (lanes > 3.5 || other.r < bar.l - 60 || other.l > bar.r + 60) continue;
+        for (let i = 0; i < 24; i++) {
+          const gap = timelineHueGap(i, other.hue);
+          if (gap < 3) score[i] -= (lanes > 2 ? 0.3 : 0.6) * (1 - gap / 4);
+        }
+      }
+      const hue = score.indexOf(Math.max(...score));
+      timelineColors.set(id, { hue, css: timelineHueColor(hue * 15 + 7, bar.art ? bar.art.light : 0.5) });
+    }
+    bar.hue = timelineColors.get(id).hue;
+    placed.push(bar);
+    bar.el.style.setProperty("--tl-kind", timelineColors.get(id).css);
+  });
+}
+
+function timelineArtHues(img) {
+  const W = 48;
+  const H = Math.max(1, Math.round((W * img.naturalHeight) / img.naturalWidth));
+  const c = document.createElement("canvas");
+  c.width = W;
+  c.height = H;
+  const ctx = c.getContext("2d", { willReadFrequently: true });
+  let px;
+  try {
+    ctx.drawImage(img, 0, 0, W, H);
+    px = ctx.getImageData(0, 0, W, H).data;
+  } catch { return null; }
+  const bins = new Array(24).fill(0);
+  let seen = 0;
+  let sum = 0;
+  for (let i = 0; i < px.length; i += 4) {
+    if (px[i + 3] < 200) continue;
+    const [r, g, b] = [px[i] / 255, px[i + 1] / 255, px[i + 2] / 255];
+    const max = Math.max(r, g, b);
+    const d = max - Math.min(r, g, b);
+    const l = max - d / 2;
+    seen++;
+    sum += l;
+    if (d < 0.08 || l < 0.1 || l > 0.9) continue;
+    const h = (max === r ? ((g - b) / d + 6) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60;
+    // Skin, paper and wood are everywhere, so a soft orange counts for less.
+    bins[Math.floor(h / 15) % 24] += d * d * (h > 8 && h < 55 && d < 0.6 ? 0.2 : 1);
+  }
+  const smooth = bins.map((n, i) => n + 0.4 * (bins[(i + 1) % 24] + bins[(i + 23) % 24]));
+  const top = Math.max(...smooth);
+  if (!seen || top < seen * 0.001) return null;
+  return { score: smooth.map((n) => Math.sqrt(n / top)), light: sum / seen };
+}
+
+/** A hue at the brightness of its art: dark art a deep colour, light art a bright one. */
+function timelineHueColor(hue, light) {
+  const S = 0.78;
+  const lum = (l) => {
+    const f = (n) => {
+      const k = (n + hue / 30) % 12;
+      const v = l - S * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1));
+      return v <= 0.04 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+    };
+    return 0.2126 * f(0) + 0.7152 * f(8) + 0.0722 * f(4);
+  };
+  // Gold and yellow turn brown and olive when dark.
+  const aim = (hue > 35 && hue < 70 ? 0.16 : 0) + 0.13 + 0.1 * Math.min(1, Math.max(0, (light - 0.25) / 0.4));
+  let l = 0.2;
+  while (l < 0.6 && lum(l) < aim) l += 0.01;
+  return `hsl(${hue} ${S * 100}% ${Math.round(l * 100)}%)`;
+}
+
 // A banner's art is a picture with the head standing out above it, on a clear background. Find where
 // the picture starts, so the bar can hold the picture and let the head out over its top edge.
 const timelineArtTops = new Map();
@@ -171,7 +275,7 @@ function renderTimelineEvents(content, items) {
     .filter((r) => r.start !== null && r.end !== null && r.end > origin);
   if (!rows.length) return timelineEmpty(content);
 
-  const dayW = timelineOnPhone() ? 32 : 36;
+  const dayW = timelineOnPhone() ? 28 : 32;
   const last = Math.max(now, ...rows.map((r) => r.end)) + 7 * TIMELINE_DAY_MS;
   const days = Math.ceil((last - origin) / TIMELINE_DAY_MS);
   const x = (ms) => ((ms - origin) / TIMELINE_DAY_MS) * dayW;
@@ -237,12 +341,12 @@ function renderTimelineEvents(content, items) {
     const attr = item.kind === "event" ? "data-event-id" : "data-banner-id";
     const w = Math.max(x(end) - x(start) - 2, 24);
     // The art takes the room between the text and the time left; with too little room there is none.
-    const textW = timelineTextWidth(timelineKindLabel(item), "700 10.5px") * 1.1 + timelineTextWidth(title, "700 13px") + (item.kind === "event" ? 72 : 46);
-    const room = Math.min(w - textW - (left ? 70 : 0), item.kind === "event" ? 286 : 187);
-    const artHtml = art && room >= 140
+    const textW = timelineTextWidth(timelineKindLabel(item), "700 9px") * 1.1 + timelineTextWidth(title, "700 12px") + (item.kind === "event" ? 68 : 44);
+    const room = Math.min(w - textW - (left ? 62 : 0), item.kind === "event" ? 220 : 140);
+    const artHtml = art && room >= 100
       ? `<span class="tl-bar-art${item.kind === "event" ? " is-strip" : ""}" style="width:${Math.round(room)}px"><img src="${escapeHtml(art)}" alt="" loading="lazy" draggable="false"${item.kind === "event" ? "" : ' onload="timelineSeatArt(this)"'} onerror="this.remove()" /></span>`
       : "";
-    return `<button type="button" class="tl-bar is-${status}${item.kind === "event" && timelineIsDone(item) ? " is-done" : ""}${w < 150 ? " is-short" : ""}" ${attr}="${escapeHtml(item.id)}" data-kind="${escapeHtml(timelineKind(item))}" title="${escapeHtml(title)}"
+    return `<button type="button" class="tl-bar is-${status}${item.kind === "event" && timelineIsDone(item) ? " is-done" : ""}${w < 150 ? " is-short" : ""}" ${attr}="${escapeHtml(item.id)}" data-kind="${escapeHtml(timelineKind(item))}" data-tint-id="${escapeHtml(item.id)}"${art ? ` data-tint="${escapeHtml(art)}"` : ""} title="${escapeHtml(title)}"
       style="left:${x(start)}px;width:${w}px;top:${lane * (TIMELINE_BAR_H + TIMELINE_BAR_GAP)}px;height:${TIMELINE_BAR_H}px">
       ${artHtml}
       <span class="tl-bar-label">
@@ -269,6 +373,7 @@ function renderTimelineEvents(content, items) {
         </div>
       </div>
     </div>`;
+  timelineTint(content);
   timelineTickClock();
   if (!timelineClock) timelineClock = setInterval(timelineTickClock, 1000);
 }
@@ -341,11 +446,10 @@ function renderTimelineHistory(content, items) {
   const versionsSince = (run) => marks.filter(([, s]) => s > run.start).length;
   const vOf = (run) => String(run.banner.version || "").replace(/^v/i, "");
 
-  const rowHtml = rows.map((r) => {
+  const rowHtml = rows.map((r, n) => {
     const name = timelineCharDisplay(r.char);
     const src = timelineCharIcon(r.char);
     const face = src ? `<img src="${escapeHtml(src)}" alt="" loading="lazy" draggable="false" />` : "";
-    const afflatus = String((typeof getCharacterAfflatus === "function" && getCharacterAfflatus(r.char.name)) || "").toLowerCase();
     // The run that is on now is the last chip itself.
     const spots = r.active ? r.past.slice(0, -1) : r.past;
     const chips = spots.map((run) => `<button type="button" class="tl-chip" data-banner-id="${escapeHtml(run.banner.id)}" title="${escapeHtml(`${name} · ${timelineBannerTitle(run.banner)}`)}" style="left:${x(run.start)}px">${face}<span>${escapeHtml(vOf(run))}</span></button>`).join("");
@@ -366,7 +470,7 @@ function renderTimelineHistory(content, items) {
       : r.active ? escapeHtml(t("timeline.endsIn", { t: timelineSpan(r.last.end - now) }))
       : escapeHtml(t("timeline.daysAgo", { n: Math.floor((now - r.last.end) / TIMELINE_DAY_MS) }));
     const barX = r.past.length ? x(r.past[0].start) + 18 : endX;
-    return `<div class="tl-hrow" data-afflatus="${escapeHtml(afflatus)}">
+    return `<div class="tl-hrow" data-tint-id="char:${escapeHtml(r.char.name)}"${src ? ` data-tint="${escapeHtml(src)}"` : ""} data-row="${n}">
       <span class="tl-hbar" style="left:${barX}px;width:${Math.max(0, nowX + 10 - barX)}px"></span>
       ${gaps}${chips}
       <button type="button" class="tl-chip is-end${r.active ? " is-active" : ""}" data-banner-id="${escapeHtml((r.next && !r.active ? r.next : endRun).banner.id)}" title="${escapeHtml(name)}" style="left:${endX}px">${face}<span class="tl-chip-lines"><strong>${escapeHtml(name)}</strong><span>${line1}</span><span>${line2}</span></span></button>
@@ -380,6 +484,7 @@ function renderTimelineHistory(content, items) {
         <div class="tl-hrows">${marks.map(([, s]) => `<span class="tl-hline" style="left:${x(s)}px"></span>`).join("")}${rowHtml}</div>
       </div>
     </div>`;
+  timelineTint(content);
 }
 
 /* ---------------- Shared ---------------- */

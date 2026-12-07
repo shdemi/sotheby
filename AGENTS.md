@@ -2495,3 +2495,5 @@ The board restyle tried on 2026-12-05 was dropped; it is kept on the branch
      (`timelineSeatArt()`), in the pop-up it keeps its own size. Event art is a wide strip and stays inside.
    - Done events are in `localStorage["r1999_timeline_done_v1"]`, keyed by name, kind and patch
      (an event `id` moves with a sync); they are hidden unless Filters > Show done events is on.
+   - Events / Banners History is the default style. A bar takes its colour from its own art (`timelineTint()`),
+     not from its kind, and avoids the hues of the bars around it.
