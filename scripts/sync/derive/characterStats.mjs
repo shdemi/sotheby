@@ -58,7 +58,7 @@ export function characterStats() {
   entries.sort((a, b) => b.id - a.id);
   for (const { key, value } of entries) characters[key] = value;
 
-  // Resonance pattern main-piece bonuses at Lv 6 (Reso 15) and Lv 4 (Reso 10)
+  // Resonance pattern main-piece bonuses: main piece Lv 6 at Reso 10, Lv 10 at Reso 15 (byReso has 10-15)
   const styles = mergedTable("talent_style", (r) => `${r.talentMould}:${r.styleId}`);
   const cubeAttrs = new Map();
   for (const row of mergedTable("talent_cube_attr", (r) => `${r.id}:${r.level}`)) {
@@ -106,5 +106,77 @@ export function characterStats() {
     };
   }
 
-  return { characters, patterns };
+  // Main piece level per resonance level (character_talent `exclusive` = "<cube>#<level>").
+  const mainLevelByReso = new Map();
+  for (const row of mergedTable("character_talent", (r) => `${r.heroId}:${r.talentId}`)) {
+    const lv = Number(String(row.exclusive || "").split("#")[1]);
+    const reso = Number(row.talentId);
+    if (lv && reso) mainLevelByReso.set(reso, Math.max(mainLevelByReso.get(reso) || 0, lv));
+  }
+  for (const st of styles) {
+    const shape = MOULD_TO_SHAPE[Number(st.talentMould)];
+    const nameEn = String(lookup("en", st.name).value || "").trim();
+    const entry = patterns[shape]?.[nameEn];
+    if (!entry) continue;
+    let mainCubeId = baseCubeByMould[Number(st.talentMould)];
+    if (st.replaceCube) {
+      const [, replId] = (String(st.replaceCube).split("|")[0] || "").split("#").map(Number);
+      if (replId) mainCubeId = replId;
+    }
+    entry.byReso = {};
+    for (let reso = 10; reso <= 15; reso++) {
+      const lv = mainLevelByReso.get(reso);
+      if (lv) entry.byReso[reso] = extractCube(mainCubeId, lv);
+    }
+  }
+
+  return { characters, patterns, resonance: resonanceBoard(cubeAttrs) };
+}
+
+// Small pieces: cube id -> key used by the DMG Calc (shape letters as the community names them).
+const PIECES = [
+  [10, "L"], [11, "J"], [12, "S"], [13, "Z"], [14, "O"], [15, "T"], [16, "I"],
+  [17, "tri"], [18, "duo"], [19, "dmg1"], [20, "red1"],
+];
+
+/**
+ * Resonance board per shape and resonance level: board size (talent_mould `allShape`),
+ * how many of each small piece the level hands out and at which piece level
+ * (`type<cubeId>` = "<count>#<level>"), plus every piece's stats per level and its cells.
+ */
+function resonanceBoard(cubeAttrs) {
+  const toPct = (v) => +(Number(v || 0) / 1000).toFixed(4);
+  const shapes = new Map(mergedTable("talent_cube_shape", (r) => r.id).map((r) => [Number(r.id), r.shape]));
+  const pieces = {};
+  for (const [id, key] of PIECES) {
+    const byLv = cubeAttrs.get(id);
+    if (!byLv) continue;
+    const levels = {};
+    for (const [lv, row] of [...byLv.entries()].sort((a, b) => a[0] - b[0])) {
+      levels[lv] = {
+        atkPct: toPct(row.atk),
+        dmgBonus: toPct(row.add_dmg),
+        critRate: toPct(row.cri),
+        critDmg: toPct(row.cri_dmg),
+      };
+    }
+    const cells = String(shapes.get(id) || "1")
+      .split("#")
+      .map((line) => line.split(",").map(Number));
+    pieces[key] = { id, cells, size: cells.flat().filter(Boolean).length, levels };
+  }
+  const boards = {};
+  for (const row of mergedTable("talent_mould", (r) => `${r.talentMould}:${r.talentId}`)) {
+    const shape = MOULD_TO_SHAPE[Number(row.talentMould)];
+    if (!shape) continue;
+    const [w, h] = String(row.allShape || "0,0").split(",").map(Number);
+    const give = {};
+    for (const [id, key] of PIECES) {
+      const [count, level] = String(row[`type${id}`] || "").split("#").map(Number);
+      if (count) give[key] = { count, level };
+    }
+    if (!boards[shape]) boards[shape] = {};
+    boards[shape][Number(row.talentId)] = { cells: w * h, pieces: give };
+  }
+  return { pieces, boards };
 }
