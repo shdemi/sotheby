@@ -22437,82 +22437,6 @@ body.modal-open {
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.home-events-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-
-.home-event-strip {
-  position: relative;
-  height: 58px;
-  flex-shrink: 0;
-  border-radius: 4px;
-  border: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-  background: transparent;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  padding: 8px 10px;
-  box-sizing: border-box;
-  transition: background 0.15s ease;
-}
-
-.home-event-strip:last-child {
-  border-bottom: none;
-}
-
-.home-event-strip:hover {
-  background: rgba(255, 255, 255, 0.035);
-}
-
-.home-event-art {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: 190px;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 60%);
-  mask-image: linear-gradient(to right, transparent 0%, black 60%);
-  pointer-events: none;
-}
-
-.home-event-info {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-  max-width: calc(100% - 155px);
-}
-
-.home-event-title {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: #F4EFE9;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, calc(0.8 * var(--shadow-a)));
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.home-event-sub {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.home-event-cat {
-  font-family: 'gg sans', 'Noto Sans', 'Segoe UI', Arial, Helvetica, sans-serif;
-  font-size: 0.7rem;
-  color: rgba(236, 229, 217, 0.64);
-}
-
 /* --- Horizontal Timeline Track --- */
 .timeline-track {
   overflow-x: auto;
@@ -27448,4 +27372,42 @@ body.dmc-dragging * {
   .navbar-right {
     gap: 6px;
   }
+}
+
+/* The Timeline card on Home: the Event Story as a picture, then bars like the Timeline's. */
+.home-tl { container-type: inline-size; display: flex; flex-direction: column; gap: 6px; }
+.home-tl-rows { display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; }
+.home-tl-head { margin: 8px 0 0; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(236, 229, 217, 0.64); }
+.home-tl-hero {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  background: rgb(var(--s-1a1a1a));
+  overflow: hidden;
+  color: #FFFFFF;
+  text-align: left;
+  cursor: pointer;
+}
+.home-tl-hero > * { position: relative; }
+.home-tl-hero .home-tl-hero-bg { position: absolute; inset: -20px; width: calc(100% + 40px); height: calc(100% + 40px); max-width: none; object-fit: cover; filter: blur(14px) brightness(0.42); }
+.home-tl-hero-tags { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.home-tl-kind, .home-tl-left { display: inline-flex; align-items: center; gap: 5px; padding: 2px 6px; border: 1px solid currentColor; border-radius: 4px; font-family: 'gg sans', 'Noto Sans', 'Segoe UI', Arial, sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.04em; line-height: 14px; text-transform: uppercase; }
+.home-tl-kind { color: hsl(6 80% 70%); }
+.home-tl-left { color: #86efac; border-color: rgba(74, 222, 128, 0.35); }
+.home-tl-hero-title { font-family: var(--primary-font); font-size: 1rem; font-weight: 700; line-height: 1.25; }
+.home-tl-hero-art { display: block; width: 100%; aspect-ratio: 1202 / 210; object-fit: cover; border-radius: 4px; }
+.home-tl-hero:hover .home-tl-hero-bg { filter: blur(14px) brightness(0.52); }
+.home-tl-hero:focus-visible { outline: 2px solid #ED7D31; outline-offset: 1px; }
+.home-tl-bar { position: relative; width: 100%; height: 40px; }
+.home-tl-bar .tl-bar-art.is-strip { width: 229px; max-width: 62%; }
+.home-tl-bar .tl-bar-label { width: 100%; }
+.home-tl-bar .tl-bar-text small { display: flex; align-items: center; gap: 4px; }
+@container (min-width: 720px) {
+  .home-tl-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-tl-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; }
+  .home-tl-hero-art { grid-column: 2; grid-row: 1 / span 2; }
 }

@@ -91,7 +91,8 @@ function timelineSetDone(id, done) {
   if (done) timelineDone.add(timelineDoneKey(ev));
   else timelineDone.delete(timelineDoneKey(ev));
   try { localStorage.setItem(TIMELINE_DONE_STORAGE_KEY, JSON.stringify([...timelineDone])); } catch {}
-  renderTimelineInPlace();
+  if (activeBoard === "home") renderHomeBoard();
+  else renderTimelineInPlace();
 }
 
 /** The box on a card or a bar. */
@@ -464,6 +465,66 @@ function renderTimelineEvents(content, items) {
   timelineTint(content);
   timelineTickClock();
   if (!timelineClock) timelineClock = setInterval(timelineTickClock, 1000);
+}
+
+/* ---------------- The Timeline card on Home ---------------- */
+
+const HOME_TIMELINE_SOON_DAYS = 7;
+const HOME_TIMELINE_SOON_MAX = 3;
+
+/** What runs now, the Event Story first as a picture, then what starts this week. Every row opens its pop-up. */
+function homeTimelineHtml() {
+  const now = Date.now();
+  const rows = [
+    ...((calcHistory && calcHistory.banners) || []).filter((b) => !CALC_SKIP_TYPES.has(b.type)).map((b) => ({ ...b, _itemKind: "banner" })),
+    ...timelineEventsData.filter((e) => timelineShowDone || !timelineIsDone(e)).map((e) => ({ ...e, _itemKind: "event" })),
+  ]
+    .filter((item) => item.server === "global")
+    .map((item) => ({ item, ...timelineRun(item, now) }))
+    .filter((r) => r.start !== null && r.end !== null && r.status !== "ended");
+  const order = (a, b) => timelineSortBanners(a.item, b.item);
+  const active = rows.filter((r) => r.status === "active").sort(order);
+  const events = active.filter((r) => r.item._itemKind === "event");
+  const banners = active.filter((r) => r.item._itemKind === "banner");
+  const soon = rows
+    .filter((r) => r.status === "upcoming" && r.start - now < HOME_TIMELINE_SOON_DAYS * TIMELINE_DAY_MS)
+    .sort((a, b) => a.start - b.start || order(a, b))
+    .slice(0, HOME_TIMELINE_SOON_MAX);
+  if (!active.length && !soon.length) return `<div class="guide-empty"><span>${escapeHtml(t("timeline.empty"))}</span></div>`;
+
+  const attrs = ({ item }) => `${item._itemKind === "event" ? "data-event-id" : "data-banner-id"}="${escapeHtml(item.id)}" data-kind="${escapeHtml(timelineKind(item))}"`;
+  const left = (r) => timelineSpan((r.status === "active" ? r.end : r.start) - now);
+  const kind = (item) => `${timelineKindIconSvg(item)}<span>${escapeHtml(timelineKindLabel(item))}</span>`;
+  const parts = (item) => ((item.subEvents || []).length ? ` · ${escapeHtml(t("timeline.parts", { n: item.subEvents.length }))}` : "");
+
+  const heroAt = events.findIndex((r) => r.item.tag === "Event Story" && r.item.banner);
+  const hero = heroAt < 0 ? null : events.splice(heroAt, 1)[0];
+  const heroHtml = !hero ? "" : `
+    <button type="button" class="home-tl-hero" ${attrs(hero)}>
+      <img class="home-tl-hero-bg" src="${escapeHtml(hero.item.banner)}" alt="" aria-hidden="true" />
+      <span class="home-tl-hero-tags"><span class="home-tl-kind">${kind(hero.item)}</span><span class="home-tl-left">${escapeHtml(left(hero))}</span></span>
+      <span class="home-tl-hero-title">${escapeHtml(timelineBannerTitle(hero.item))}</span>
+      <img class="home-tl-hero-art" src="${escapeHtml(hero.item.banner)}" alt="" />
+    </button>`;
+
+  const bar = (r) => {
+    const art = timelineArt(r.item);
+    const isEvent = r.item._itemKind === "event";
+    return `
+      <button type="button" class="tl-bar home-tl-bar is-${r.status}" ${attrs(r)}>
+        ${art ? `<span class="tl-bar-art ${isEvent ? "is-strip" : "is-banner-3d"}"><img src="${escapeHtml(art)}" alt="" loading="lazy" onerror="this.parentElement.remove()" />${isEvent ? `<span class="tl-bar-art-fade" aria-hidden="true"></span>` : ""}</span>` : ""}
+        <span class="tl-bar-label"><span class="tl-bar-text"><b>${escapeHtml(timelineBannerTitle(r.item))}</b><small>${kind(r.item)}<span>${parts(r.item)}</span></small></span></span>
+        <span class="tl-bar-left">${escapeHtml(left(r))}</span>
+      </button>`;
+  };
+  const group = (label, list) => (list.length ? `<h3 class="home-tl-head">${escapeHtml(label)}</h3><div class="home-tl-rows">${list.map(bar).join("")}</div>` : "");
+  return `
+    <div class="home-tl">
+      ${heroHtml}
+      ${events.length ? `<div class="home-tl-rows">${events.map(bar).join("")}</div>` : ""}
+      ${group(t("timeline.banners"), banners)}
+      ${group(t("timeline.upcoming"), soon)}
+    </div>`;
 }
 
 function timelineTickClock() {

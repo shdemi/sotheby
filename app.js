@@ -1444,7 +1444,7 @@ async function initApp() {
       fetch("data/characters_by_afflatus.json").catch(() => null),
       fetch("data/character_reso_shape.json").catch(() => null),
       fetch("data/shape_patterns.json").catch(() => null),
-      fetch("content/i18n.json?v=20261207k").catch(() => null),
+      fetch("content/i18n.json?v=20261207n").catch(() => null),
       fetch("data/name_map.json").catch(() => null),
       fetch("data/psychube_id.json").catch(() => null),
       fetch("data/collab_character.json").catch(() => null),
@@ -25331,8 +25331,6 @@ function renderHomeBoard() {
   const activeBanners = ((calcHistory && calcHistory.banners) || [])
     .filter((b) => b.server === "global" && calcStatus(b) === "current" && Boolean(b.end))
     .sort(timelineSortBanners);
-  const activeEvents = (Array.isArray(timelineEventsData) ? timelineEventsData : [])
-    .filter((e) => e.server === "global" && calcStatus(e) === "current");
 
   if (homeBannerSlideIndex >= activeBanners.length) homeBannerSlideIndex = 0;
   if (homeBannerSlideIndex < 0) homeBannerSlideIndex = Math.max(0, activeBanners.length - 1);
@@ -25373,29 +25371,6 @@ function renderHomeBoard() {
         </div>
       </div>`;
   }
-
-  const activeEventsHtml = activeEvents.length
-    ? `<div class="home-events-list">${activeEvents
-        .map((ev) => {
-          const title = timelineBannerTitle(ev);
-          const remaining = homeBannerDayLabel(ev.end);
-          return `
-            <div class="home-event-strip">
-              ${ev.banner ? `<img class="home-event-art" src="${escapeHtml(ev.banner)}" alt="${escapeHtml(title)}" loading="lazy" onerror="this.style.display='none';" />` : ""}
-              <div class="home-event-info">
-                <div class="home-event-title" title="${escapeHtml(title)}">${escapeHtml(title)}</div>
-                <div class="home-event-sub">
-                  <div class="home-live-pill">
-                    <span class="home-live-dot"></span>
-                    <span>${escapeHtml(remaining)}</span>
-                  </div>
-                  ${ev.tag ? `<span class="home-event-cat">${escapeHtml(timelineKindLabel(ev))}</span>` : ""}
-                </div>
-              </div>
-            </div>`;
-        })
-        .join("")}</div>`
-    : `<div class="guide-empty"><span>${escapeHtml(t("timeline.empty") || "No active events.")}</span></div>`;
 
   const posStyle = (key) => {
     const p = homeWidgetLayout[key] || { x: 0, y: 0, z: 1 };
@@ -25479,10 +25454,13 @@ function renderHomeBoard() {
 
       <section class="home-widget home-events-panel" data-widget="events" style="${posStyle("events")}">
         <div class="home-section-head home-widget-handle">
-          <span class="home-widget-grip" aria-hidden="true">⋮⋮</span>
-          <button type="button" class="home-section-link" id="home-goto-timeline">${escapeHtml(t("toolbar.timeline"))} →</button>
+          <div class="home-section-title-wrap">
+            <span class="home-widget-grip" aria-hidden="true">⋮⋮</span>
+            <h2 class="home-section-title">${escapeHtml(t("toolbar.timeline"))}</h2>
+          </div>
+          <button type="button" class="home-section-link" id="home-goto-timeline">${escapeHtml(t("home.openTimeline"))} →</button>
         </div>
-        ${activeEventsHtml}
+        ${homeTimelineHtml()}
       </section>
 
       <section class="home-widget home-codes-panel" data-widget="codes" style="${posStyle("codes")}">
@@ -25606,6 +25584,13 @@ function renderHomeBoard() {
       if (bannerCarousel.dataset.bannerId) openTimelineDetail(bannerCarousel.dataset.bannerId);
     });
   }
+
+  host.querySelector(".home-tl")?.addEventListener("click", (e) => {
+    const row = e.target.closest("[data-event-id], [data-banner-id]");
+    if (!row) return;
+    if (row.dataset.eventId) openTimelineEventDetail(row.dataset.eventId);
+    else openTimelineDetail(row.dataset.bannerId);
+  });
 
   const gotoTimelineBtn = host.querySelector("#home-goto-timeline");
   if (gotoTimelineBtn) {

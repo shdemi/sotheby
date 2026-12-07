@@ -2549,6 +2549,9 @@ Shop (shown as Shop & Pass) = packs, garments, Roar Jukebox; Event Rerun.
 
 **The Timeline shows all events on top and all summon banners under them** (bars and cards).
 
+**The Timeline card on Home** (`homeTimelineHtml()` in `timeline.js`) has the same look and order: the Event Story as a picture, the other
+events as bars, then banners, then up to three that start within 7 days. Every row opens its pop-up; done events are hidden like on the Timeline.
+
 **Summon banner rows**, from the top: Debut / Limited / Collab; Rerun; Ripples; then Event and Yearning together. Banners of one block
 that do not overlap share a row. The last block is packed into as few rows as possible, newest on top, and also takes the ended
 banners that find no free row above.
