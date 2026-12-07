@@ -15939,6 +15939,7 @@ function calcInfoHtml() {
 
 /** Reads/writes the reader's numbers, the plan, and nothing the data can derive. */
 function calcSaveState() {
+  syncTimelinePlanButtons();
   try {
     localStorage.setItem(
       CALC_STORAGE_KEY,
@@ -24402,6 +24403,16 @@ function renderTimeline() {
 }
 
 /** Draw the timeline again without losing the date in the middle of the screen. */
+/** The +Plan / In Plan buttons already on the page follow the Pull Planner's list. */
+function syncTimelinePlanButtons() {
+  document.querySelectorAll(".timeline-plan-btn[data-plan-id]").forEach((btn) => {
+    const inPlan = calcList.includes(btn.dataset.planId);
+    btn.classList.toggle("is-added", inPlan);
+    btn.disabled = inPlan;
+    btn.textContent = t(inPlan ? "timeline.addedToPlan" : "timeline.addToPlan");
+  });
+}
+
 function renderTimelineInPlace() {
   const horizontal = timelineDir === "horizontal";
   const scroller = () => document.getElementById(horizontal ? "timeline-track" : "timeline-vertical");
@@ -25432,10 +25443,6 @@ function setupTimelineListeners() {
       const planBtn = e.target.closest("#timeline-detail-plan-btn[data-plan-id]");
       if (planBtn && typeof calcAddBanner === "function") {
         calcAddBanner(planBtn.dataset.planId);
-        planBtn.classList.add("is-added");
-        planBtn.disabled = true;
-        planBtn.textContent = t("timeline.addedToPlan") || "In Plan";
-        renderTimeline();
       }
     });
   }
