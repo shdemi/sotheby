@@ -814,7 +814,7 @@ function timelineDetailTopHtml(item, title) {
       <span class="tl-hero-kind">${escapeHtml(timelineKindLabel(item))}</span>
       <div class="tl-hero-foot">
         <div class="tl-hero-title">${escapeHtml(title)}</div>
-        <div class="tl-hero-tags"><span class="tl-status is-${status}">${escapeHtml(t(`timeline.${status}`))}</span>${item.version ? `<span class="tl-status">${escapeHtml(String(item.version).replace(/^v/i, ""))}</span>` : ""}${item.predicted ? `<span class="tl-status">${escapeHtml(t("timeline.predicted"))}</span>` : ""}</div>
+        <div class="tl-hero-tags"><span class="tl-status is-${status}">${escapeHtml(t(`timeline.${status}`))}</span>${item.version ? `<span class="tl-status">${escapeHtml(String(item.version).replace(/^v/i, ""))}</span>` : ""}${item.predicted ? `<span class="tl-status is-predicted">${escapeHtml(t("timeline.predicted"))}</span>` : ""}</div>
       </div>
     </div>
     <div class="tl-times">

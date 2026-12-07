@@ -25308,18 +25308,21 @@ html[lang="vi"] .credits-board-title { font-family: var(--georgia); }
 .tl-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(0 0 0 / 0.34) 0%, rgb(0 0 0 / 0.06) 38%, rgb(0 0 0 / 0.88) 100%); pointer-events: none; }
 #timeline-detail-close { background: rgb(0 0 0 / 0.55); border-radius: 999px; backdrop-filter: blur(6px); }
 /* A banner's art is shown at its own size: it is 292px wide and goes soft when enlarged. */
-.tl-hero.is-banner { height: auto; min-height: 0; max-height: none; padding: 44px 20px 14px; }
+.tl-hero.is-banner { display: block; height: auto; min-height: 0; max-height: none; padding: 44px 20px 14px; }
 .tl-hero.is-banner .tl-hero-back { display: block; position: absolute; inset: -20px; width: calc(100% + 40px); height: calc(100% + 40px); object-fit: cover; filter: blur(14px) brightness(0.45); }
 .tl-hero.is-banner .tl-hero-art { min-height: 0; max-height: none; }
 .tl-hero.is-banner::after { display: none; }
 .tl-hero.is-banner .tl-hero-art { position: static; display: block; width: auto; height: auto; max-width: 100%; }
 .tl-hero.is-banner .tl-hero-foot { position: static; margin-top: 8px; }
-.tl-hero-kind { position: absolute; top: 12px; left: 14px; z-index: 1; padding: 0 9px; border-radius: 4px; background: rgb(0 0 0 / 0.7); color: #FFFFFF; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.04em; line-height: 22px; text-transform: uppercase; }
+.tl-hero-kind { position: absolute; top: 12px; left: 14px; z-index: 1; padding: 0 9px; border-radius: 4px; background: var(--tl-kind); border: none; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35); color: #FFFFFF; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.05em; line-height: 22px; text-transform: uppercase; }
 .tl-hero-foot { position: absolute; left: 20px; right: 20px; bottom: 12px; z-index: 1; }
 .tl-hero-title { color: #FFFFFF; font-family: var(--georgia); font-size: 24px; line-height: 1.15; }
-.tl-hero-tags { display: flex; gap: 6px; margin-top: 8px; }
-.tl-status { padding: 0 8px; border: 1px solid rgb(255 255 255 / 0.35); border-radius: 4px; background: rgb(0 0 0 / 0.55); color: #FFFFFF; font-size: 0.66rem; font-weight: 700; line-height: 20px; }
-.tl-status.is-active { color: #86efac; border-color: #86efac; }
+.tl-hero-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.tl-status { padding: 0 8px; border: none; border-radius: 4px; background: rgb(var(--frame)); color: #FFFFFF; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.03em; line-height: 21px; }
+.tl-status.is-active { background: hsl(150 56% 35%); color: #FFFFFF; }
+.tl-status.is-upcoming { background: hsl(206 62% 41%); color: #FFFFFF; }
+.tl-status.is-ended { background: hsl(218 16% 34%); color: #FFFFFF; }
+.tl-status.is-predicted { background: hsl(34 68% 40%); color: #FFFFFF; }
 .tl-times { display: flex; justify-content: space-between; gap: 16px; }
 .tl-times div:last-child { text-align: right; }
 .tl-times span { display: block; color: rgb(var(--t-8f8a83)); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
