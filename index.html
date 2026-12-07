@@ -422,6 +422,13 @@
               </div>
             </div>
           </div>
+          <div class="timeline-filter-done">
+            <label class="archetype-grid-item cn-dropdown-item">
+              <input type="checkbox" id="timeline-show-done" />
+              <span class="archetype-diamond"></span>
+              <span class="archetype-item-text" data-i18n="timeline.showDone">Show done events</span>
+            </label>
+          </div>
         </div>
       </div>
 
@@ -433,6 +440,16 @@
       <!-- Right Controls: Count, Direction, Today -->
       <div class="timeline-controls-right">
         <span class="timeline-count-badge" id="timeline-count">0 / 0</span>
+
+        <div class="filter-btn-group timeline-style-group" id="timeline-style-group">
+          <button type="button" class="filter-btn active" data-style="cards" data-i18n="toolbar.timeline">Timeline</button>
+          <button type="button" class="filter-btn" data-style="board" data-i18n="timeline.styleBoard">Events, Banners History</button>
+        </div>
+
+        <div class="filter-btn-group timeline-view-group" id="timeline-view-group">
+          <button type="button" class="filter-btn active" data-style="events" data-i18n="timeline.styleEvents">Events</button>
+          <button type="button" class="filter-btn" data-style="history" data-i18n="timeline.styleHistory">Banners History</button>
+        </div>
 
         <div class="filter-btn-group timeline-dir-group" id="timeline-dir-group">
           <button type="button" class="filter-btn active" data-dir="horizontal" data-i18n="timeline.horizontal">Horizontal</button>
@@ -2725,6 +2742,7 @@
   <div id="bgm-yt-host" class="bgm-yt-host" aria-hidden="true"></div>
 
   <script src="app.js"></script>
+  <script src="timeline.js"></script>
   <script src="tracker.js"></script>
 </body>
 </html>

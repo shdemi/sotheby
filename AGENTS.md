@@ -2489,3 +2489,9 @@ The board restyle tried on 2026-12-05 was dropped; it is kept on the branch
    - Look at the new part in all three themes, desktop and phone, before committing.
    - Exported PNGs are always Dark: every html2canvas call removes `data-theme` in `onclone`.
    - The choice is in `localStorage["r1999_theme_v1"]`; the button is left of the language button.
+13. **Timeline has two styles** (`timeline.js`): the card track, and Events / Banners History.
+   - Game reset is 10:00 UTC: a run ending on a date ends at that reset, and the next starts then.
+   - Banner art has a clear background: in an Events bar it stands out over the top edge
+     (`timelineSeatArt()`), in the pop-up it keeps its own size. Event art is a wide strip and stays inside.
+   - Done events are in `localStorage["r1999_timeline_done_v1"]`, keyed by name, kind and patch
+     (an event `id` moves with a sync); they are hidden unless Filters > Show done events is on.

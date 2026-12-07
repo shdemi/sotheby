@@ -24035,6 +24035,7 @@ function timelineFilteredBanners() {
     const isEv = item._itemKind === "event";
     if (isEv) {
       if (!timelineEnabledEventTypes.has(item.category)) return false;
+      if (!timelineShowDone && timelineIsDone(item)) return false;
     } else {
       const bType = item.type || "Standard";
       if (timelineEnabledBannerTypes.size === 0) return false;
@@ -24116,7 +24117,7 @@ function timelineEventCardHtml(ev) {
   ];
 
   return `
-    <article class="timeline-card is-event-card${isLive ? " is-live" : ""}${isPred ? " is-predicted" : ""}" data-event-id="${escapeHtml(ev.id)}" data-kind="${escapeHtml(ev.category || "Event")}">
+    <article class="timeline-card is-event-card${timelineIsDone(ev) ? " is-done" : ""}${isLive ? " is-live" : ""}${isPred ? " is-predicted" : ""}" data-event-id="${escapeHtml(ev.id)}" data-kind="${escapeHtml(ev.category || "Event")}">
       ${ev.banner ? `<div class="timeline-card-art"><img class="timeline-banner-img" src="${escapeHtml(ev.banner)}" alt="${escapeHtml(title)}" loading="lazy" onerror="this.parentElement.style.display='none';" /></div>` : ""}
       <div class="timeline-card-body">
         <div class="calc-card-pills timeline-card-pills">${pills.join("")}</div>
@@ -24129,6 +24130,7 @@ function timelineEventCardHtml(ev) {
             <line x1="3" y1="10" x2="21" y2="10"></line>
           </svg>
           <span>${escapeHtml(dateText)}</span>
+          ${timelineDoneTickHtml(ev)}
         </div>
       </div>
     </article>`;
@@ -24277,6 +24279,7 @@ function renderTimeline() {
 
   const { total, items } = timelineFilteredBanners();
   if (countEl) countEl.textContent = `${items.length} / ${total}`;
+  if (renderTimelineStyle(content, items)) return;
 
   if (!items.length) {
     content.innerHTML = `<div class="guide-empty"><span>${escapeHtml(t("timeline.empty") || "No banners match your filter.")}</span></div>`;
@@ -24463,6 +24466,7 @@ function syncTimelinePlanButtons() {
 }
 
 function renderTimelineInPlace() {
+  if (timelineStyle !== "cards") return renderTimeline();
   const horizontal = timelineDir === "horizontal";
   const scroller = () => document.getElementById(horizontal ? "timeline-track" : "timeline-vertical");
   const dated = () => [...document.querySelectorAll("#timeline-content [data-date]")];
@@ -24486,6 +24490,7 @@ function renderTimelineInPlace() {
 }
 
 function scrollTimelineToToday(smooth = true) {
+  if (timelineStyle !== "cards") return timelineStyleToToday(smooth);
   const marker = document.getElementById("timeline-today-marker");
   if (!marker) return;
   const track = document.getElementById("timeline-track");
@@ -24584,22 +24589,14 @@ function openTimelineEventDetail(eventId) {
 
   const title = timelineBannerTitle(ev);
   titleEl.textContent = title;
-  const version = ev.version ? String(ev.version).replace(/^v/i, "") : "";
-  const pills = [
-    calcPillHtml("", ev.category || "Event", "is-type"),
-    ...(version ? [calcPillHtml("", version, "is-version")] : []),
-    ...(ev.start ? [calcPillHtml(t("planner.calcRelease") || "Starts", calcShortDate(ev.start))] : []),
-    ...(ev.end ? [calcPillHtml(t("planner.calcEnds") || "Ends", calcShortDate(ev.end))] : []),
-  ];
-  if (ev.predicted) pills.push(calcPillHtml("", t("planner.calcPredicted") || "Predicted", "is-predicted"));
-  const prediction = ev.predicted
+  const prediction = ev.predicted && ev.cnStart && ev.lagDays
     ? `<p class="calc-note">${escapeHtml(t("planner.calcPredictedNote", { date: ev.cnStart, n: ev.lagDays }))}</p>`
     : "";
 
   bodyEl.innerHTML = `
-    ${ev.banner ? `<div class="timeline-detail-hero"><img src="${escapeHtml(ev.banner)}" alt="${escapeHtml(title)}" onerror="this.parentElement.style.display='none';" /></div>` : ""}
-    <div class="calc-card-pills calc-info-pills" data-kind="${escapeHtml(ev.category || "Event")}">${pills.join("")}</div>
-    ${ev.nameZh && currentLang !== "cn" && ev.nameZh !== ev.name ? `<p class="calc-info-rule">${escapeHtml(ev.nameZh)}</p>` : ""}
+    ${timelineDetailTopHtml(ev, title)}
+    ${timelineDoneCheckHtml(ev)}
+    ${ev.nameZh && !/^language_/.test(ev.nameZh) && currentLang !== "cn" && ev.nameZh !== ev.name ? `<p class="calc-info-rule">${escapeHtml(ev.nameZh)}</p>` : ""}
     ${prediction}
   `;
   modal.style.display = "flex";
@@ -24616,19 +24613,12 @@ function openTimelineDetail(bannerId) {
   titleEl.textContent = title;
 
   const rule = typeof calcRuleOf === "function" ? calcRuleOf(b) : (b.rule || {});
-  const version = typeof calcVersionTag === "function" ? calcVersionTag(b) : (b.version || "");
-  const pills = [
-    calcPillHtml("", typeof calcKindLabel === "function" ? calcKindLabel(b.type) : (b.type || ""), "is-type"),
-    ...(version ? [calcPillHtml("", version, "is-version")] : []),
-    ...(b.start ? [calcPillHtml(t("planner.calcRelease") || "Starts", calcShortDate(b.start))] : []),
-    ...(b.end ? [calcPillHtml(t("planner.calcEnds") || "Ends", calcShortDate(b.end))] : []),
-  ];
-  if (b.predicted && calcStatus(b) === "upcoming") pills.push(calcPillHtml("", t("planner.calcPredicted") || "Predicted", "is-predicted"));
-  if (Number(rule.freePulls) > 0) pills.push(calcPillHtml("", t("planner.calcPillFree", { n: calcNumber(rule.freePulls) }), "is-perk"));
-  if (Number(rule.discountFirst10) > 0) pills.push(calcPillHtml("", t("planner.calcPillDiscount", { n: calcNumber(rule.discountFirst10) }), "is-perk"));
-  if (rule.selectFirstSix) pills.push(calcPillHtml("", t("planner.calcPillSelect"), "is-perk"));
+  const perks = [];
+  if (Number(rule.freePulls) > 0) perks.push(calcPillHtml("", t("planner.calcPillFree", { n: calcNumber(rule.freePulls) }), "is-perk"));
+  if (Number(rule.discountFirst10) > 0) perks.push(calcPillHtml("", t("planner.calcPillDiscount", { n: calcNumber(rule.discountFirst10) }), "is-perk"));
+  if (rule.selectFirstSix) perks.push(calcPillHtml("", t("planner.calcPillSelect"), "is-perk"));
   const exchange = typeof calcExchange === "function" ? calcExchange(rule) : null;
-  if (exchange) pills.push(calcPillHtml("", t("planner.calcPillExchange", { n: calcNumber(exchange.pulls), c: calcNumber(exchange.copies) }), "is-perk"));
+  if (exchange) perks.push(calcPillHtml("", t("planner.calcPillExchange", { n: calcNumber(exchange.pulls), c: calcNumber(exchange.copies) }), "is-perk"));
 
   const ruleSummary = typeof calcRuleNote === "function" ? calcRuleNote(b) : "";
   const ruleNotes = typeof calcRuleNotes === "function"
@@ -24646,10 +24636,9 @@ function openTimelineDetail(bannerId) {
   const canPlan = b.server === "global" && !CALC_SKIP_TYPES.has(b.type) && b.start && (b.end || b.start) >= calcToday();
   const inPlan = typeof calcList !== "undefined" && calcList.includes(b.id);
 
-  const detailBannerSrc = timelineBannerArtSrc(b);
   bodyEl.innerHTML = `
-    ${detailBannerSrc ? `<div class="timeline-detail-hero"><img src="${escapeHtml(detailBannerSrc)}" alt="${escapeHtml(title)}" onerror="this.parentElement.style.display='none';" /></div>` : ""}
-    <div class="calc-card-pills calc-info-pills" data-kind="${escapeHtml(b.type || "")}">${pills.join("")}</div>
+    ${timelineDetailTopHtml(b, title)}
+    ${perks.length ? `<div class="calc-card-pills calc-info-pills">${perks.join("")}</div>` : ""}
     ${ruleSummary ? `<p class="calc-info-rule">${escapeHtml(ruleSummary)}</p>` : ""}
     ${ruleNotes ? `<ul class="calc-info-notes">${ruleNotes}</ul>` : ""}
     ${prediction}
@@ -25369,6 +25358,7 @@ function toggleTimeline(forceOpen, opts = {}) {
 
 function setupTimelineListeners() {
   loadTimelineState();
+  setupTimelineStyle();
 
   const btnHome = document.getElementById("btn-home");
   if (btnHome) btnHome.addEventListener("click", () => switchBoard("home"));
@@ -25477,6 +25467,8 @@ function setupTimelineListeners() {
       }
       const card = e.target.closest(".timeline-card[data-banner-id]");
       if (card) openTimelineDetail(card.dataset.bannerId);
+      const eventCard = e.target.closest(".timeline-card[data-event-id]");
+      if (eventCard) openTimelineEventDetail(eventCard.dataset.eventId);
     });
   }
 
