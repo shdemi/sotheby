@@ -20125,7 +20125,7 @@ function setupEventListeners() {
     const hideSkin = checkHideSkin ? checkHideSkin.checked : false;
     const hideAfflatus = checkHideAfflatus ? checkHideAfflatus.checked : false;
 
-    const charName = "Sotheby";
+    const charName = "Vertin";
     const rarityVal = 6;
     const insightVal = 3;
     const levelVal = 60;
@@ -20136,7 +20136,7 @@ function setupEventListeners() {
     const previewShape = "Z shape";
     const boxKind = "Equibalance";
     const euphoriaText = "E1";
-    const previewAfflatus = "Plant";
+    const previewAfflatus = "Star";
 
     const resonanceColor = "#4F4F4F";
     const euphoriaColor = (displayOptions.appearance && displayOptions.appearance.euphoriaColor) || "#04FFEE";
@@ -20202,8 +20202,8 @@ function setupEventListeners() {
       ? `<img src="images/colour_references/${rarityVal}.png" alt="" class="char-rarity-line" />`
       : "";
 
-    // Her default look, or the Suspiriorum garment
-    const avatarImgSrc = hideSkin ? "images/headicon_small/300901.png" : "images/headicon_small/300903.png";
+    // 300101 default headicon vs 652902 garment
+    const avatarImgSrc = hideSkin ? "images/headicon_small/300101.png" : "images/headicon_small/652902.png";
 
     const isPatternBgActive = checkShowPatternBg ? checkShowPatternBg.checked : !!displayOptions.showPatternBg;
     const isPatternBorderActive = checkShowPatternBorder ? checkShowPatternBorder.checked : !!displayOptions.showPatternBorder;
