@@ -132,8 +132,8 @@ function dmcEnsureData() {
       .then((r) => (r.ok ? r.json() : fallback))
       .catch(() => fallback);
   dmcLoading = Promise.all([
-    get("data/character_stats.json?v=20261207j", { characters: {}, patterns: {}, resonance: { pieces: {}, boards: {} } }),
-    get("data/dmg_calc_teams.json?v=20261207j", { teams: [], nameZh: {} }),
+    get("data/character_stats.json?v=20261207k", { characters: {}, patterns: {}, resonance: { pieces: {}, boards: {} } }),
+    get("data/dmg_calc_teams.json?v=20261207k", { teams: [], nameZh: {} }),
   ]).then(([stats, teams]) => {
     dmcStats = stats;
     dmcTeams = teams;
@@ -692,11 +692,12 @@ function dmcResoPanelHtml(name, resA, resB) {
     const { calc, v } = dmcItemAttr(k, name, b);
     const lv = k === "main" ? dmcMainLevel(name, b.reso) : dmcPieceLevel(k, shape, b.reso);
     const active = sel && sel.key === k;
-    const shapeCells = dmcRotate(dmcPieceCells(k, shape), active ? sel.rot : 0);
+    const baseCells = dmcPieceCells(k, shape);
+    const shapeCells = dmcRotate(baseCells, active ? sel.rot : 0);
     const art = dmcItemArt(k, name, b);
     return `<div class="dmc-inv-card tone-${dmcPieceTone(k)}${active ? " is-active" : ""}${left <= 0 ? " is-empty" : ""}" data-dmc-sel="${key}.${k}" role="button" tabindex="0"
       title="${escapeHtml(k === "main" ? dmcT("mainPiece") : dmcT("piece." + k))}">
-      <span class="dmc-inv-shape">${dmcPieceOutlineSvg(shapeCells)}${art ? `<img class="dmc-inv-art" src="${escapeHtml(art)}" alt="" style="--rot:${(active ? sel.rot : 0) * 90}deg" onload="dmcArtLoaded(this)" onerror="this.remove()" />` : ""}<span class="dmc-inv-count">${left}/${have}</span></span>
+      <span class="dmc-inv-shape" style="--bw:${shapeCells[0].length};--bh:${shapeCells.length}"><span class="dmc-inv-fit">${dmcPieceOutlineSvg(shapeCells)}${art ? `<img class="dmc-inv-art" src="${escapeHtml(art)}" alt="" style="--iw:${baseCells[0].length};--ih:${baseCells.length};--rot:${(active ? sel.rot : 0) * 90}deg" onload="dmcArtLoaded(this)" onerror="this.remove()" />` : ""}</span><span class="dmc-inv-count">${left}/${have}</span></span>
       <span class="dmc-inv-info"><b class="dmc-inv-lv">Lv. ${lv}</b>${dmcAttrLines(calc, v, baseFlat)}</span>
     </div>`;
   };
