@@ -24808,7 +24808,6 @@ button.build-psychube:hover .build-psychube-name { color: #ED7D31; }
     left: 0;
     right: 0;
     border: 0;
-    border-top: 1px solid #B55829;
     border-radius: 0;
     background: #111111;
     overflow: visible;
@@ -24816,6 +24815,8 @@ button.build-psychube:hover .build-psychube-name { color: #ED7D31; }
     box-shadow: 0 0 0 200vmax rgba(0, 0, 0, 0.6);
     clip-path: inset(0 0 -200vh 0);
   }
+  /* No line between the header and the open menu. */
+  .global-navbar:has(.navbar-menu-wrap.open) { border-bottom-color: transparent; }
   .navbar-menu .nav-dropdown-head { display: none; }
   .navbar-menu .nav-dropdown-body {
     display: grid;
