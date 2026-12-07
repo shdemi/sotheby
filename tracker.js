@@ -123,8 +123,8 @@
       .replace(/"/g, "&quot;");
   }
 
-  function notify(msg) {
-    if (typeof showToast === "function") showToast(msg);
+  function notify(msg, options) {
+    if (typeof showToast === "function") showToast(msg, options);
     else console.log("[PullTracker]", msg);
   }
 
@@ -602,8 +602,8 @@
         fiveCount: fives.length,
         avg6,
         avg5,
-        wr6: w6 + l6 > 0 ? (w6 / (w6 + l6)) * 100 : g6 > 0 ? 100 : null,
-        wr5: w5 + l5 > 0 ? (w5 / (w5 + l5)) * 100 : g5 > 0 ? 100 : null,
+        wr6: w6 + l6 > 0 ? (w6 / (w6 + l6)) * 100 : null,
+        wr5: w5 + l5 > 0 ? (w5 / (w5 + l5)) * 100 : null,
         w6,
         l6,
         g6,
@@ -1397,10 +1397,17 @@
     document.querySelectorAll("[data-del-idx]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const idx = Number(btn.dataset.delIdx);
-        pulls.splice(idx, 1);
+        const [removed] = pulls.splice(idx, 1);
         editingRowIndex = -1;
         savePullsToStorage();
         renderTracker();
+        notify(tr("toast.pullDeleted", "Pull deleted."), {
+          undo: () => {
+            pulls.splice(Math.min(idx, pulls.length), 0, removed);
+            savePullsToStorage();
+            renderTracker();
+          },
+        });
       });
     });
   }
@@ -1685,6 +1692,52 @@
     notify(`Exported ${kornPulls.length} pulls (Kornblume format).`);
   }
 
+  /** Pulls the app can date: a timestamp outside this range cannot be exported. */
+  function isUsableTimestamp(ts) {
+    return Number.isFinite(ts) && ts > Date.UTC(2020, 0, 1) && ts < Date.UTC(2100, 0, 1);
+  }
+
+  /**
+   * Put an imported list in. An empty one is refused; over saved pulls the reader
+   * picks Merge (add what is missing) or Replace.
+   */
+  function confirmImport(imported) {
+    if (!imported.length) throw new Error(tr("tracker.importEmpty", "no pulls found in this file"));
+    const commit = (list) => {
+      pulls = list;
+      selectedPool = "all";
+      selectedBanner = null;
+      historyPage = 1;
+      savePullsToStorage();
+      renderTracker();
+      notify(tr("tracker.importDone", "{n} pulls saved.").replace("{n}", String(pulls.length)));
+    };
+    if (!pulls.length || typeof showConfirmModal !== "function") {
+      commit(imported);
+      return;
+    }
+    const sig = (p) => `${p.timestamp}|${p.arcanist}|${p.banner}`;
+    const merge = () => {
+      const held = new Map();
+      pulls.forEach((p) => held.set(sig(p), (held.get(sig(p)) || 0) + 1));
+      // A ten-pull can hold the same arcanist twice, so count copies rather than names.
+      const missing = imported.filter((p) => {
+        const left = held.get(sig(p)) || 0;
+        if (left > 0) held.set(sig(p), left - 1);
+        return left === 0;
+      });
+      commit([...pulls, ...missing].sort((a, b) => a.timestamp - b.timestamp));
+    };
+    showConfirmModal(
+      tr("tracker.importTitle", "Import pulls"),
+      tr("tracker.importMsg", "You have {now} saved pulls and this file has {next}.")
+        .replace("{now}", String(pulls.length))
+        .replace("{next}", String(imported.length)),
+      () => commit(imported),
+      { yesLabel: tr("tracker.importReplace", "Replace"), alt: { label: tr("tracker.importMerge", "Merge"), onPick: merge } }
+    );
+  }
+
   function importNativeFile(file) {
     const reader = new FileReader();
     reader.onload = () => {
@@ -1692,7 +1745,7 @@
         const parsed = JSON.parse(String(reader.result || "{}"));
         const list = Array.isArray(parsed) ? parsed : Array.isArray(parsed.pulls) ? parsed.pulls : null;
         if (!list) throw new Error("Invalid Sotheby pull JSON");
-        pulls = list
+        const imported = list
           .filter((x) => x && (x.arcanist || x.ArcanistName) && (x.banner || x.BannerType))
           .map((x, idx) => {
             const arc = normalizeArcanistName(x.arcanist || x.ArcanistName);
@@ -1706,12 +1759,8 @@
               timestamp: ts,
             };
           })
-          .filter((x) => !isNaN(x.timestamp));
-        selectedPool = "all";
-        selectedBanner = null;
-        savePullsToStorage();
-        renderTracker();
-        notify(`Imported ${pulls.length} pulls.`);
+          .filter((x) => isUsableTimestamp(x.timestamp));
+        confirmImport(imported);
       } catch (e) {
         notify(`Import failed: ${e.message}`);
       }
@@ -1738,7 +1787,7 @@
         if (!Array.isArray(rawList)) throw new Error("No Kornblume pulls array found");
 
         const imported = rawList
-          .filter((x) => x && x.ArcanistName && x.BannerType && !isNaN(Number(x.Timestamp)))
+          .filter((x) => x && x.ArcanistName && x.BannerType && isUsableTimestamp(Number(x.Timestamp)))
           .map((x, idx) => {
             const arc = normalizeArcanistName(x.ArcanistName);
             return {
@@ -1753,12 +1802,7 @@
         if (imported.length > 1 && imported[0].timestamp >= imported[imported.length - 1].timestamp) {
           imported.reverse();
         }
-        pulls = imported;
-        selectedPool = "all";
-        selectedBanner = null;
-        savePullsToStorage();
-        renderTracker();
-        notify(`Imported ${pulls.length} pulls from Kornblume.`);
+        confirmImport(imported);
       } catch (e) {
         notify(`Kornblume import failed: ${e.message}`);
       }
@@ -2092,17 +2136,31 @@
     return parsed;
   }
 
-  function mergeOcrPulls(existing, incoming) {
-    const byTs = new Map();
-    const addGroup = (ts, arr) => {
-      if (!byTs.has(ts)) byTs.set(ts, []);
-      const existingGroups = byTs.get(ts);
-      const sig = JSON.stringify(arr.map((x) => `${x.arcanist}|${x.banner}`));
-      if (!existingGroups.some((g) => JSON.stringify(g.map((x) => `${x.arcanist}|${x.banner}`)) === sig)) {
-        existingGroups.push(arr);
-      }
-    };
+  /**
+   * Join one timestamp's saved pulls with the rows just scanned, both oldest first.
+   * A rescan of part of a ten-pull adds nothing; pages that overlap are joined where
+   * they overlap.
+   */
+  function joinPullGroup(saved, scanned) {
+    const sig = (p) => `${p.arcanist}|${p.banner}`;
+    const a = saved.map(sig);
+    const b = scanned.map(sig);
+    const contains = (big, small) =>
+      big.some((_, i) => i + small.length <= big.length && small.every((s, j) => s === big[i + j]));
+    if (contains(a, b)) return saved;
+    if (contains(b, a)) return scanned;
+    for (let k = Math.min(a.length, b.length) - 1; k > 0; k -= 1) {
+      if (a.length + b.length - k > 10) continue;
+      if (a.slice(-k).every((s, i) => s === b[i])) return [...saved, ...scanned.slice(k)];
+      if (b.slice(-k).every((s, i) => s === a[i])) return [...scanned, ...saved.slice(k)];
+    }
+    // Two pages of one ten-pull: the page scanned later is the older half.
+    if (a.length + b.length <= 10) return [...scanned, ...saved];
+    return a.length >= b.length ? saved : scanned;
+  }
 
+  /** Saved pulls and a scan, oldest first like everything in storage. */
+  function mergeOcrPulls(existing, incoming) {
     const groupByTs = (list) => {
       const m = new Map();
       list.forEach((p) => {
@@ -2111,29 +2169,13 @@
       });
       return m;
     };
-
-    groupByTs(existing).forEach((arr, ts) => addGroup(ts, arr));
-    groupByTs(incoming).forEach((arr, ts) => addGroup(ts, arr));
-
-    const merged = [];
-    Array.from(byTs.keys())
-      .sort((a, b) => b - a)
-      .forEach((ts) => {
-        const groups = byTs.get(ts);
-        if (groups.length === 1) {
-          merged.push(...groups[0]);
-        } else {
-          const first = groups[0];
-          const second = groups[groups.length - 1];
-          const sumLen = first.length + second.length;
-          if (sumLen <= 10) {
-            merged.push(...first, ...second);
-          } else {
-            merged.push(...first.slice(0, Math.max(0, 10 - second.length)), ...second);
-          }
-        }
-      });
-    return merged;
+    const groups = groupByTs(existing);
+    // The in-game record lists the newest pull first, so each scanned group is reversed.
+    groupByTs(incoming).forEach((rows, ts) => {
+      const scanned = [...rows].reverse();
+      groups.set(ts, groups.has(ts) ? joinPullGroup(groups.get(ts), scanned) : scanned);
+    });
+    return [...groups.keys()].sort((x, y) => x - y).flatMap((ts) => groups.get(ts));
   }
 
   async function handleOcrFiles(fileList) {
@@ -2454,8 +2496,8 @@
     document.getElementById("tracker-reset-btn")?.addEventListener("click", () => {
       closeTrackerDataModal();
       const msg = tr("tracker.resetConfirm", "Delete all saved pull records? This cannot be undone.");
-      if (typeof openConfirmModal === "function") {
-        openConfirmModal(tr("tracker.reset", "Reset Tracker"), msg, () => {
+      if (typeof showConfirmModal === "function") {
+        showConfirmModal(tr("tracker.reset", "Reset Tracker"), msg, () => {
           pulls = [];
           savePullsToStorage();
           renderTracker();

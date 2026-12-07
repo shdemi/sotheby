@@ -24630,3 +24630,38 @@ select.is-enhanced-native,
   .tier-cond .listing-rule-value-input { width: 44px; }
   .tier-cond .tier-icon-btn { width: 20px; }
 }
+
+/* ---- Site toast (messages, Undo) ---- */
+.site-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  transform: translate(-50%, 12px);
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: min(92vw, 520px);
+  padding: 11px 16px;
+  background: #161616;
+  border: 1px solid #B55829;
+  border-radius: 4px;
+  color: #ECE5D9;
+  font: 13px/1.4 'gg sans', 'Noto Sans', 'Segoe UI', Arial, sans-serif;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .18s, transform .18s, visibility .18s;
+}
+.site-toast.is-visible { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.site-toast-undo {
+  flex: none;
+  padding: 5px 10px;
+  background: none;
+  border: 1px solid #ED7D31;
+  border-radius: 4px;
+  color: #ED7D31;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+#confirm-modal { z-index: 2000; }

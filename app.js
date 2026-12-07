@@ -5208,10 +5208,20 @@ function addTeam() {
 function deleteTeam(teamId) {
   const idx = teamsConfig.teams.findIndex((tm) => tm.id === teamId);
   if (idx < 0) return;
-  teamsConfig.teams.splice(idx, 1);
+  const [removed] = teamsConfig.teams.splice(idx, 1);
   saveTeams();
   teamModalDirty = true;
   renderTeamModal();
+  showToast(t("toast.teamDeleted"), {
+    undo: () => {
+      teamsConfig.teams.splice(Math.min(idx, teamsConfig.teams.length), 0, removed);
+      // Someone may have joined another team in the meantime.
+      sanitizeTeamsState();
+      saveTeams();
+      teamModalDirty = true;
+      renderTeamModal();
+    },
+  });
 }
 
 /**
@@ -6151,10 +6161,10 @@ function setupTeamBuildingListeners() {
     btnTeamExport.disabled = true;
     setButtonLabel(btnTeamExport, t("action.rendering"), "action.rendering");
     try {
-      if (!(await exportTeamsPng(withUnused))) alert(t("team.nothingToExport"));
+      if (!(await exportTeamsPng(withUnused))) showToast(t("team.nothingToExport"));
     } catch (err) {
       console.error("Team export failed:", err);
-      alert(t("team.exportFailed"));
+      showToast(t("team.exportFailed"));
     } finally {
       btnTeamExport.disabled = false;
       setButtonLabel(btnTeamExport, t("team.exportPng"), "team.exportPng");
@@ -6888,8 +6898,46 @@ function closeStatsModal() {
 }
 
 // Confirm Action Modal Helper
+/**
+ * A short message at the bottom of the screen. `undo` adds a button that runs it;
+ * a toast with Undo stays longer. A new toast replaces the one on screen.
+ */
+let toastTimer = 0;
+function showToast(message, { undo } = {}) {
+  let el = document.getElementById("site-toast");
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "site-toast";
+    el.className = "site-toast";
+    el.setAttribute("role", "status");
+    document.body.appendChild(el);
+  }
+  const hide = () => el.classList.remove("is-visible");
+  el.textContent = "";
+  const text = document.createElement("span");
+  text.textContent = message;
+  el.appendChild(text);
+  if (undo) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "site-toast-undo";
+    btn.textContent = t("action.undo");
+    btn.addEventListener("click", () => {
+      clearTimeout(toastTimer);
+      hide();
+      undo();
+    }, { once: true });
+    el.appendChild(btn);
+  }
+  el.classList.add("is-visible");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(hide, undo ? 7000 : 4000);
+}
+
 let onConfirmActionCallback = null;
-function showConfirmModal(title, message, onConfirm) {
+let onConfirmAltCallback = null;
+/** `alt` ({ label, onPick }) adds a third button, `yesLabel` renames Yes. */
+function showConfirmModal(title, message, onConfirm, { yesLabel, alt } = {}) {
   const confirmModal = document.getElementById("confirm-modal");
   const confirmTitle = document.getElementById("confirm-modal-title");
   const confirmMessage = document.getElementById("confirm-modal-message");
@@ -6900,6 +6948,14 @@ function showConfirmModal(title, message, onConfirm) {
   if (confirmTitle) confirmTitle.textContent = title || "Confirm Action";
   if (confirmMessage) confirmMessage.textContent = message || "Are you sure you want to proceed?";
   onConfirmActionCallback = onConfirm;
+  onConfirmAltCallback = alt ? alt.onPick : null;
+  const yesBtn = document.getElementById("confirm-modal-btn-yes");
+  if (yesBtn) yesBtn.querySelector("span").textContent = yesLabel || t("action.yes");
+  const altBtn = document.getElementById("confirm-modal-btn-alt");
+  if (altBtn) {
+    altBtn.style.display = alt ? "" : "none";
+    altBtn.textContent = alt ? alt.label : "";
+  }
   confirmModal.style.display = "flex";
 }
 
@@ -6907,6 +6963,7 @@ function closeConfirmModal() {
   const confirmModal = document.getElementById("confirm-modal");
   if (confirmModal) confirmModal.style.display = "none";
   onConfirmActionCallback = null;
+  onConfirmAltCallback = null;
 }
 
 /** Custom tooltip for pattern icons (native title bubbles cannot be styled). */
@@ -12346,7 +12403,17 @@ function renderRotations() {
     btn.addEventListener("click", (e) => {
       e.stopPropagation();
       const uid = btn.dataset.remove;
+      const at = rotationList.findIndex((entry) => entry.uid === uid);
+      const removed = rotationList[at];
       if (!removeRotationEntry(uid)) return;
+      showToast(t("toast.rotationDeleted"), {
+        undo: () => {
+          rotationList.splice(Math.min(at, rotationList.length), 0, removed);
+          saveRotationList();
+          renderRotations();
+          renderRotationPresets();
+        },
+      });
       if (rotationsSelected === uid) {
         showRotationsList();
       } else {
@@ -19414,6 +19481,14 @@ function setupEventListeners() {
   const confirmBtnClose = document.getElementById("confirm-modal-btn-close");
   const confirmBtnCancel = document.getElementById("confirm-modal-btn-cancel");
   const confirmBtnYes = document.getElementById("confirm-modal-btn-yes");
+  const confirmBtnAlt = document.getElementById("confirm-modal-btn-alt");
+  if (confirmBtnAlt) {
+    confirmBtnAlt.addEventListener("click", () => {
+      const cb = onConfirmAltCallback;
+      closeConfirmModal();
+      if (cb) cb();
+    });
+  }
 
   if (confirmBtnClose) confirmBtnClose.addEventListener("click", closeConfirmModal);
   if (confirmBtnCancel) confirmBtnCancel.addEventListener("click", closeConfirmModal);
@@ -19610,6 +19685,7 @@ function setupEventListeners() {
   }
 
   let currentAppearanceTab = loadAppearanceTab();
+  const appearanceDrafts = new Map(); // tab -> its form as it was when filled
 
   function switchAppearanceTab(tabName) {
     currentAppearanceTab = tabName;
@@ -19634,13 +19710,33 @@ function setupEventListeners() {
     // Options and Styling keep the old 440px modal width; Tiers stays the wide sheet.
     if (appearanceModal) appearanceModal.dataset.appearanceTab = tabName;
 
-    if (tabName === "options") initOptionsState();
-    else if (tabName === "styling") initCustomizeState();
-    else if (tabName === "tiers") initListingState();
+    // A tab is filled from the saved settings once per opening, so switching tabs
+    // keeps what was changed; Apply saves every tab that was visited.
+    if (!appearanceDrafts.has(tabName)) {
+      if (tabName === "options") initOptionsState();
+      else if (tabName === "styling") initCustomizeState();
+      else if (tabName === "tiers") initListingState();
+      appearanceDrafts.set(tabName, appearanceSnapshot(tabName));
+    }
+  }
+
+  /** One tab's current form values, to tell whether anything was changed. */
+  function appearanceSnapshot(tabName) {
+    if (tabName === "options") {
+      const fields = [...panelOptions.querySelectorAll("input")].filter((el) => el.id).map((el) => [el.id, el.checked, el.value]);
+      return JSON.stringify([fields, tempCustomHideRules, tempCustomResHideRules, tempCustomAmpHideRules, tempCustomLevelHideRules]);
+    }
+    if (tabName === "styling") return JSON.stringify(readAppearanceForm());
+    return JSON.stringify(tempListingTiers);
+  }
+
+  function appearanceIsDirty() {
+    return [...appearanceDrafts].some(([tab, before]) => appearanceSnapshot(tab) !== before);
   }
 
   function openAppearanceModal(tabName = currentAppearanceTab) {
     if (!appearanceModal) return;
+    appearanceDrafts.clear();
     switchAppearanceTab(tabName);
     appearanceModal.style.display = "flex";
   }
@@ -19649,10 +19745,41 @@ function setupEventListeners() {
     if (appearanceModal) appearanceModal.style.display = "none";
   }
 
-  if (appearanceBtnClose) appearanceBtnClose.addEventListener("click", closeAppearanceModal);
+  /** Save every tab visited since the modal opened. Options goes last: its Hide
+      Chess box lives inside the appearance blob that Styling replaces. */
+  function applyAppearance() {
+    if (appearanceDrafts.has("styling")) saveStylingDraft();
+    if (appearanceDrafts.has("options")) saveOptionsDraft();
+    if (appearanceDrafts.has("tiers")) saveTiersDraft();
+    applyCustomAppearance();
+    renderShowcase();
+    refreshOpenTeamModals();
+    closeAppearanceModal();
+  }
+
+  /** The X, the scrim and Esc: ask before throwing changes away. */
+  function dismissAppearanceModal() {
+    if (!appearanceIsDirty()) {
+      closeAppearanceModal();
+      return;
+    }
+    showConfirmModal(t("appearance.unsavedTitle"), t("appearance.unsavedMsg"), applyAppearance, {
+      yesLabel: t("action.apply"),
+      alt: {
+        label: t("action.discard"),
+        onPick: () => {
+          closeAppearanceModal();
+          applyCustomAppearance(); // Styling previews some values on the board live.
+          renderShowcase();
+        },
+      },
+    });
+  }
+
+  if (appearanceBtnClose) appearanceBtnClose.addEventListener("click", dismissAppearanceModal);
   if (appearanceModal) {
     appearanceModal.addEventListener("click", (e) => {
-      if (e.target === appearanceModal) closeAppearanceModal();
+      if (e.target === appearanceModal) dismissAppearanceModal();
     });
   }
   if (btnAppearance) {
@@ -20260,8 +20387,9 @@ function setupEventListeners() {
 
   if (btnOptions) btnOptions.addEventListener("click", openOptionsModal);
   if (optionsBtnClose) optionsBtnClose.addEventListener("click", closeOptionsModal);
-  if (optionsBtnDone) {
-    optionsBtnDone.addEventListener("click", () => {
+  if (optionsBtnDone) optionsBtnDone.addEventListener("click", applyAppearance);
+
+  function saveOptionsDraft() {
     if (checkShowPatternBg) displayOptions.showPatternBg = checkShowPatternBg.checked;
     if (checkShowPatternBorder) displayOptions.showPatternBorder = checkShowPatternBorder.checked;
 
@@ -20310,10 +20438,6 @@ function setupEventListeners() {
     if (checkHidePsychubeTier) displayOptions.hidePsychubeTier = checkHidePsychubeTier.checked;
 
     saveDisplayOptions();
-    renderShowcase();
-    refreshOpenTeamModals();
-    closeOptionsModal();
-    });
   }
 
   optionsModal.addEventListener("click", (e) => {
@@ -21040,14 +21164,11 @@ function setupEventListeners() {
 
   if (btnCustomize) btnCustomize.addEventListener("click", openCustomizeModal);
   if (customizeBtnClose) customizeBtnClose.addEventListener("click", closeCustomizeModal);
-  if (customizeBtnDone) {
-    customizeBtnDone.addEventListener("click", () => {
-      displayOptions.appearance = readAppearanceForm();
-      saveDisplayOptions();
-      applyCustomAppearance();
-      renderShowcase();
-      closeCustomizeModal();
-    });
+  if (customizeBtnDone) customizeBtnDone.addEventListener("click", applyAppearance);
+
+  function saveStylingDraft() {
+    displayOptions.appearance = readAppearanceForm();
+    saveDisplayOptions();
   }
 
   customizeModal.addEventListener("click", (e) => {
@@ -21728,8 +21849,9 @@ function setupEventListeners() {
     });
   }
 
-  if (listingBtnSave) {
-    listingBtnSave.addEventListener("click", () => {
+  if (listingBtnSave) listingBtnSave.addEventListener("click", applyAppearance);
+
+  function saveTiersDraft() {
     if (inputOtherLabel) listingConfig.otherLabel = inputOtherLabel.value.trim() || "Other";
     if (inputOtherColor) listingConfig.otherColor = inputOtherColor.value;
     listingConfig.otherBg = currentOtherBg;
@@ -21743,9 +21865,6 @@ function setupEventListeners() {
 
     listingConfig.tiers = tempListingTiers;
     saveListingConfig();
-    renderShowcase();
-    closeListingModal();
-    });
   }
 
   if (listingBtnReset) {
@@ -21754,8 +21873,7 @@ function setupEventListeners() {
       t("confirm.resetTiers"),
       t("confirm.resetTiersMsg"),
       () => {
-        listingConfig = JSON.parse(JSON.stringify(DEFAULT_TIERS_CONFIG));
-        tempListingTiers = JSON.parse(JSON.stringify(listingConfig.tiers));
+        tempListingTiers = JSON.parse(JSON.stringify(DEFAULT_TIERS_CONFIG.tiers));
 
         if (inputOtherLabel) inputOtherLabel.value = "Other";
         if (inputOtherColor) inputOtherColor.value = "#a0a0a0";
@@ -22279,7 +22397,7 @@ function setupEventListeners() {
       deliverExportBlob(blob, `Sothebys_Mansion_${new Date().toISOString().slice(0, 10)}.png`);
     } catch (err) {
       console.error("Export failed:", err);
-      alert("Failed to export image. Please try again.");
+      showToast(t("team.exportFailed"));
     } finally {
       setButtonLabel(btnExportImage, t("action.exportPng"));
       btnExportImage.classList.remove("is-busy");
@@ -22365,10 +22483,19 @@ function setupEventListeners() {
     const file = e.target.files && e.target.files[0];
     if (!file) return;
 
-    const reader = new FileReader();
-    reader.onload = (event) => {
+    /** What kind of save this file is, or null when it is not one of ours. */
+    const isMap = (v) => !!v && typeof v === "object" && !Array.isArray(v);
+    const isRosterMap = (v) =>
+      isMap(v) && Object.entries(v).some(([name, entry]) => characterDb[name] && isMap(entry) && "owned" in entry);
+    const isOurSave = (data) =>
+      isMap(data) &&
+      (isRosterMap(data.roster) ||
+        (isMap(data.listingConfig) && isMap(data.displayOptions)) ||
+        (isMap(data.storage) && Object.keys(data.storage).some((k) => k.startsWith("r1999_"))) ||
+        isRosterMap(data));
+
+    const applyImport = (imported) => {
       try {
-        const imported = JSON.parse(event.target.result);
         if (typeof imported === "object" && imported !== null && !Array.isArray(imported)) {
           // Trường hợp 1: File Theme Only (không có hoặc không cần roster)
           const isTheme = imported.isThemeOnly || (imported.listingConfig && imported.displayOptions && !imported.roster);
@@ -22393,7 +22520,7 @@ function setupEventListeners() {
             }
             applyCustomAppearance();
             renderShowcase();
-            alert("Theme settings imported successfully! Your roster remains untouched.");
+            showToast(t("json.importDone"));
             return;
           }
 
@@ -22403,7 +22530,7 @@ function setupEventListeners() {
             sanitizeRosterState();
             saveRoster();
             renderShowcase();
-            alert("Roster imported successfully! Your theme settings remain untouched.");
+            showToast(t("json.importDone"));
             return;
           }
 
@@ -22479,19 +22606,38 @@ function setupEventListeners() {
           renderShowcase();
           if (imported.storage) {
             // Reload page so rotations, planner, calculator, pull tracker, and language pick up all restored keys cleanly
-            alert("Full backup imported successfully! The page will reload to apply all settings.");
             window.location.reload();
             return;
           }
-          alert("Data imported successfully!");
+          showToast(t("json.importDone"));
         } else {
-          alert("Invalid JSON format. Please select a valid JSON file.");
+          showToast(t("json.importInvalid"));
         }
       } catch (err) {
-        alert("Invalid JSON file.");
-      } finally {
-        inputImportFile.value = ""; // Reset file input so re-importing the same file works
+        console.error("Import failed:", err);
+        showToast(t("json.importInvalid"));
       }
+    };
+
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      inputImportFile.value = ""; // Reset file input so re-importing the same file works
+      let imported = null;
+      try {
+        imported = JSON.parse(event.target.result);
+      } catch (err) {
+        imported = null;
+      }
+      if (!isOurSave(imported)) {
+        showToast(t("json.importInvalid"));
+        return;
+      }
+      const countOwned = (roster) => Object.values(roster).filter((c) => c && c.owned).length;
+      const nextRoster = isRosterMap(imported.roster) ? imported.roster : isRosterMap(imported) ? imported : null;
+      const message = nextRoster
+        ? t("json.confirmRoster", { now: countOwned(userRoster), next: countOwned(nextRoster) })
+        : t("json.confirmTheme");
+      showConfirmModal(t("json.confirmTitle"), message, () => applyImport(imported), { yesLabel: t("json.import") });
     };
     reader.readAsText(file);
   });
@@ -22503,11 +22649,9 @@ function setupEventListeners() {
       t("confirm.resetRosterMsg"),
       () => {
         localStorage.removeItem(STORAGE_KEY);
-        localStorage.removeItem(TEAMS_STORAGE_KEY);
         localStorage.removeItem(PSYCHUBE_STORAGE_KEY);
         userRoster = {};
         userPsychubes = {};
-        teamsConfig = { teams: [] };
         pendingTeamCharacter = null;
         loadRoster();
         loadPsychubes();
