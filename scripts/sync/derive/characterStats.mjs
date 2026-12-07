@@ -36,6 +36,14 @@ export function characterStats() {
     list.sort((a, b) => Number(a.level) - Number(b.level));
   }
 
+  const talentByHero = new Map();
+  for (const row of mergedTable("character_talent", (r) => `${r.heroId}:${r.talentId}`)) {
+    const hid = Number(row.heroId);
+    const lv = Number(String(row.exclusive || "").split("#")[1]) || 0;
+    if (!talentByHero.has(hid)) talentByHero.set(hid, []);
+    talentByHero.get(hid)[Number(row.talentId) - 1] = lv;
+  }
+
   const characters = {};
   const entries = [];
   for (const [id] of chars) {
@@ -53,7 +61,9 @@ export function characterStats() {
       criDmg: Number(lv.cri_dmg) || 1300,
     }));
     if (!stats.length) continue;
-    entries.push({ id: heroId, key: name, value: { id: heroId, stats } });
+    // Main piece level at R1..R15 ("<cube>#<level>"); not every character reaches Lv 10.
+    const mainLv = talentByHero.get(heroId) || [];
+    entries.push({ id: heroId, key: name, value: { id: heroId, stats, ...(mainLv.length ? { mainLv } : {}) } });
   }
   entries.sort((a, b) => b.id - a.id);
   for (const { key, value } of entries) characters[key] = value;
@@ -101,6 +111,8 @@ export function characterStats() {
     if (!patterns[shape]) patterns[shape] = {};
     patterns[shape][nameEn] = {
       nameZh,
+      cube: mainCubeId,
+      unlock: Number(st.level) || 0,
       r10: extractCube(mainCubeId, 6),
       r15: extractCube(mainCubeId, 10),
     };
@@ -179,7 +191,22 @@ function resonanceBoard(cubeAttrs) {
     if (!boards[shape]) boards[shape] = {};
     boards[shape][Number(row.talentId)] = { cells: w * h, w, h, pieces: give, layout: layouts.get(`${row.talentMould}:${row.talentId}`) || [] };
   }
-  return { pieces, boards, mains };
+  // Every stat of every cube per level, raw from talent_cube_attr (only non-zero fields).
+  // calc 1 = thousandths of the character's base stat (main pieces), calc 2 = thousandths as a percentage.
+  const attrs = {};
+  const FIELDS = ["hp", "atk", "def", "mdef", "cri", "recri", "cri_dmg", "cri_def", "add_dmg", "drop_dmg", "revive", "absorb", "clutch", "heal", "defenseIgnore", "normalSkillRate"];
+  for (const [id, byLv] of [...cubeAttrs.entries()].sort((a, b) => a[0] - b[0])) {
+    const levels = {};
+    let calc = 2;
+    for (const [lv, row] of [...byLv.entries()].sort((a, b) => a[0] - b[0])) {
+      calc = Number(row.calculateType) || calc;
+      const v = {};
+      for (const f of FIELDS) if (Number(row[f])) v[f] = Number(row[f]);
+      levels[lv] = v;
+    }
+    attrs[id] = { calc, levels };
+  }
+  return { pieces, boards, mains, attrs };
 }
 
 /**
