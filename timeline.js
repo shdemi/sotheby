@@ -425,7 +425,7 @@ function renderTimelineHistory(content, items) {
     </div>`;
   if (!rows.length) {
     content.innerHTML = `${tools}<div class="guide-empty"><span>${escapeHtml(t("timeline.empty"))}</span></div>`;
-    buildFilterDropdown({ group: "tl-star-group", title: "field.rarity" });
+    buildFilterDropdown({ group: "tl-star-group", title: "field.rarity", phone: true });
     return;
   }
 
@@ -482,7 +482,7 @@ function renderTimelineHistory(content, items) {
         <div class="tl-hrows">${marks.map(([, s]) => `<span class="tl-hline" style="left:${x(s)}px"></span>`).join("")}${rowHtml}</div>
       </div>
     </div>`;
-  buildFilterDropdown({ group: "tl-star-group", title: "field.rarity" });
+  buildFilterDropdown({ group: "tl-star-group", title: "field.rarity", phone: true });
   timelineTint(content);
 }
 

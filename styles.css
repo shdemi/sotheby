@@ -25146,7 +25146,7 @@ html[lang="vi"] .credits-board-title { font-family: var(--georgia); }
 .tl-hrows { position: relative; padding: 8px 0; }
 .tl-hline { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(255, 255, 255, 0.08); }
 .tl-hrow { --tl-kind: #5a5a5a; position: relative; height: 44px; }
-.tl-hbar { position: absolute; top: 8px; height: 28px; background: color-mix(in srgb, var(--tl-kind) 85%, transparent); }
+.tl-hbar { position: absolute; top: 8px; height: 28px; background: color-mix(in srgb, var(--tl-kind) 40%, transparent); }
 .tl-gap {
   position: absolute;
   top: 13px;
