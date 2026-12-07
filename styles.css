@@ -23346,10 +23346,10 @@ body.modal-open {
   }
   .timeline-track,
   .timeline-v-list {
-    max-height: calc(100dvh - 155px);
+    max-height: calc(100vh - 230px);
   }
   .timeline-today-marker {
-    min-height: calc(100dvh - 185px);
+    min-height: calc(100vh - 260px);
   }
   .timeline-v-row {
     grid-template-columns: 1fr;
@@ -24833,22 +24833,13 @@ button.build-psychube:hover .build-psychube-name { color: #ED7D31; }
   }
   .navbar-menu-item:hover { background: none; }
   .navbar-menu-item.active { border-color: #ED7D31; }
+}
 
-  /* ---- Boards run edge to edge, right under the header; Home and Statistics do not ---- */
-  .showcase-wrapper:not(.home-wrapper) { margin: 0; padding: 0; }
-  .showcase-wrapper:not(.home-wrapper) > * {
-    border-radius: 0 !important;
-    border-left-width: 0 !important;
-    border-right-width: 0 !important;
-    box-shadow: none;
-  }
-  .showcase-wrapper:not(.home-wrapper) > * { border-top-width: 0 !important; }
-  .showcase-board { border-bottom: 0; }
-  .showcase-board::before, .showcase-board::after { display: none; }
-  .timeline-board { padding: 8px 8px 12px; }
+/* ---- Phone: a board ends inside the screen, so only its own list scrolls ---- */
+@media (max-width: 768px) {
+  body { padding-bottom: 12px; }
   #team-wrapper, #rotations-wrapper, #planner-wrapper, #tracker-wrapper, #builds-wrapper, #tierlist-wrapper {
-    height: calc(100dvh - 51px);
-    overflow: hidden;
+    height: calc(100dvh - 51px - 14px - 12px);
   }
   :is(#team-wrapper, #rotations-wrapper, #planner-wrapper, #tracker-wrapper, #builds-wrapper, #tierlist-wrapper):not([style*="none"]) {
     display: flex !important;
@@ -24860,7 +24851,9 @@ button.build-psychube:hover .build-psychube-name { color: #ED7D31; }
     min-height: 0;
     width: 100%;
   }
-  #tierlist-view-root { padding-left: 12px; padding-right: 12px; }
+  .timeline-track,
+  .timeline-v-list { max-height: calc(100dvh - 190px); }
+  .timeline-today-marker { min-height: calc(100dvh - 220px); }
 }
 
 /* Georgia draws Vietnamese double accents apart from their letter. */
@@ -24868,7 +24861,6 @@ html[lang="vi"] { --georgia: 'Noto Serif', Georgia, serif; }
 html[lang="vi"] .credits-board-title { font-family: var(--georgia); }
 
 @media (max-width: 768px) {
-  body { padding-bottom: 0; }
   #tierlist-wrapper .tierlist-board-toolbar .builds-mode-group { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
 }
 
@@ -24876,7 +24868,8 @@ html[lang="vi"] .credits-board-title { font-family: var(--georgia); }
 @media (min-width: 769px) { .phone-filter-btn { display: none !important; } }
 @media (max-width: 768px) {
   /* The tier's name sits above its cards, which use the whole width. */
-  .tier-row { grid-template-columns: minmax(0, 1fr); padding: 8px 6px; min-height: 0; }
+  #showcase-board { padding-left: 4px; padding-right: 4px; }
+  .tier-row { grid-template-columns: minmax(0, 1fr); padding: 8px 2px; min-height: 0; }
   .tier-label { text-align: left; }
 
   .btn.phone-filter-btn.timeline-filter-btn { height: 32px; min-width: 0; padding: 0 8px !important; letter-spacing: 0; gap: 5px; white-space: nowrap; }
