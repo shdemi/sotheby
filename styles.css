@@ -1107,6 +1107,31 @@ body::before {
   visibility: visible;
 }
 
+/* On touch screens :hover sticks after a tap, so the card stayed raised (z-index 1100) with its
+   tooltip over the modal the tap opened. Touch gets no hover tooltip, and an open modal always
+   puts the cards back under it. */
+@media (hover: none) {
+  .char-card:hover .char-tooltip {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  #showcase-board .char-card:hover {
+    z-index: auto;
+    transform: none;
+  }
+}
+
+body.modal-open .char-card .char-tooltip {
+  opacity: 0;
+  visibility: hidden;
+  transition: none;
+}
+
+body.modal-open #showcase-board .char-card:hover {
+  z-index: auto;
+}
+
 /* Top Information above the Character */
 .char-top-info {
   display: flex;
