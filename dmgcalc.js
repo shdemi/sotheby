@@ -553,7 +553,27 @@ function dmcItemArt(key, name, build) {
 }
 
 /** Art loaded: its cells on the board switch from solid colour to the game's look. */
+/** Art files already loaded once: a re-render marks them ready in the markup, so nothing flashes. */
+const dmcArtReady = new Set();
+const dmcArtTried = new Set();
+
+/** Warms the browser cache with every piece's art (and this character's pattern art). */
+function dmcPreloadArt(name) {
+  const urls = Object.values(dmcStats?.resonance?.pieces || {}).map((p) => dmcCubeArt(p.id));
+  const shape = name ? dmcShapeOf(name) : "";
+  if (shape && typeof getPatternIconPathForShape === "function")
+    for (const p of Object.keys(dmcStats?.patterns?.[shape] || {})) urls.push(getPatternIconPathForShape(shape, p));
+  for (const url of urls) {
+    if (!url || dmcArtReady.has(url) || dmcArtTried.has(url)) continue;
+    dmcArtTried.add(url);
+    const img = new Image();
+    img.onload = () => dmcArtReady.add(url);
+    img.src = url;
+  }
+}
+
 function dmcArtLoaded(img) {
+  dmcArtReady.add(img.getAttribute("src"));
   const i = img.dataset.i;
   const host = img.closest(".dmc-board, .dmc-inv-shape");
   if (!host) return;
@@ -660,6 +680,8 @@ function dmcResoPanelHtml(name, resA, resB) {
   const baseFlat = { ...res.base, atk: res.baseAtk };
   const pats = dmcPatternList(shape);
 
+  dmcPreloadArt(name);
+  const artOf = (b.board || []).map(([k]) => dmcItemArt(k, name, b));
   const cells = [];
   for (let y = 0; y < h; y++)
     for (let x = 0; x < w; x++) {
@@ -667,7 +689,7 @@ function dmcResoPanelHtml(name, resA, resB) {
       const p = i >= 0 ? b.board[i] : null;
       const edge = (nx, ny) => (ny < 0 || ny >= h || nx < 0 || nx >= w || grid[ny][nx] !== i ? 1 : 0);
       const cls = p
-        ? ` is-filled tone-${dmcPieceTone(p[0])}${edge(x, y - 1) ? " e-t" : ""}${edge(x + 1, y) ? " e-r" : ""}${edge(x, y + 1) ? " e-b" : ""}${edge(x - 1, y) ? " e-l" : ""}`
+        ? ` is-filled tone-${dmcPieceTone(p[0])}${dmcArtReady.has(artOf[i]) ? " has-art" : ""}${edge(x, y - 1) ? " e-t" : ""}${edge(x + 1, y) ? " e-r" : ""}${edge(x, y + 1) ? " e-b" : ""}${edge(x - 1, y) ? " e-l" : ""}`
         : "";
       cells.push(`<span class="dmc-cell${cls}" data-x="${x}" data-y="${y}"${p ? ` data-i="${i}" title="${escapeHtml(p[0] === "main" ? dmcT("mainPiece") : dmcT("piece." + p[0]))}"` : ""}></span>`);
     }
@@ -675,7 +697,7 @@ function dmcResoPanelHtml(name, resA, resB) {
   // Game art over each placed piece, turned with it (cells stay underneath for clicks and drops).
   const boardArt = (b.board || [])
     .map(([k, rot, x, y], i) => {
-      const art = dmcItemArt(k, name, b);
+      const art = artOf[i];
       if (!art) return "";
       const m = dmcPieceCells(k, shape);
       const rows = m.length;
@@ -697,7 +719,7 @@ function dmcResoPanelHtml(name, resA, resB) {
     const art = dmcItemArt(k, name, b);
     return `<div class="dmc-inv-card tone-${dmcPieceTone(k)}${active ? " is-active" : ""}${left <= 0 ? " is-empty" : ""}" data-dmc-sel="${key}.${k}" role="button" tabindex="0"
       title="${escapeHtml(k === "main" ? dmcT("mainPiece") : dmcT("piece." + k))}">
-      <span class="dmc-inv-shape" style="--bw:${shapeCells[0].length};--bh:${shapeCells.length}"><span class="dmc-inv-fit">${dmcPieceOutlineSvg(shapeCells)}${art ? `<img class="dmc-inv-art" src="${escapeHtml(art)}" alt="" style="--iw:${baseCells[0].length};--ih:${baseCells.length};--rot:${(active ? sel.rot : 0) * 90}deg" onload="dmcArtLoaded(this)" onerror="this.remove()" />` : ""}</span><span class="dmc-inv-count">${left}/${have}</span></span>
+      <span class="dmc-inv-shape${art && dmcArtReady.has(art) ? " has-art" : ""}" style="--bw:${shapeCells[0].length};--bh:${shapeCells.length}"><span class="dmc-inv-fit">${dmcPieceOutlineSvg(shapeCells)}${art ? `<img class="dmc-inv-art" src="${escapeHtml(art)}" alt="" style="--iw:${baseCells[0].length};--ih:${baseCells.length};--rot:${(active ? sel.rot : 0) * 90}deg" onload="dmcArtLoaded(this)" onerror="this.remove()" />` : ""}</span><span class="dmc-inv-count">${left}/${have}</span></span>
       <span class="dmc-inv-info"><b class="dmc-inv-lv">Lv. ${lv}</b>${dmcAttrLines(calc, v, baseFlat)}</span>
     </div>`;
   };
