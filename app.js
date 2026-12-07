@@ -11136,6 +11136,14 @@ function renderTierlistActiveSubTab() {
     btn.classList.toggle("is-active", btn.dataset.subtab === tierlistSubTab);
   });
 
+  const searchInput = document.getElementById("tierlist-search");
+  if (searchInput) {
+    const key = { psychube: "tierlist.searchPsychube", mane: "tierlist.searchMane", archetype: "tierlist.searchArchetype" }[tierlistSubTab] || "tierlist.search";
+    searchInput.dataset.i18nPlaceholder = key;
+    searchInput.placeholder = t(key);
+    searchInput.setAttribute("aria-label", t(key));
+  }
+
   if (tierlistSubTab === "character") {
     renderTierlistTable();
   } else if (tierlistSubTab === "archetype") {
@@ -11200,6 +11208,9 @@ function renderTierlistView() {
         const next = btn.dataset.subtab || "character";
         if (next === tierlistSubTab) return;
         tierlistSubTab = next;
+        // Each tab searches something else, so a search does not follow to the next one.
+        tierlistSearchQuery = "";
+        if (searchInput) searchInput.value = "";
         saveInfoBookState();
         renderTierlistActiveSubTab();
       });

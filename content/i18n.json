@@ -1,5 +1,8 @@
 {
   "cn": {
+    "tierlist.searchPsychube": "搜索心相",
+    "tierlist.searchMane": "按角色搜索队伍",
+    "tierlist.searchArchetype": "搜索体系或角色",
     "section.hideAmplifyMaterial": "隐藏增幅材料",
     "appear.card": "角色卡",
     "appear.psychube": "心相卡",
@@ -1030,6 +1033,9 @@
     "planner.wildernessOutput": "每日产出"
   },
   "en": {
+    "tierlist.searchPsychube": "Search psychube",
+    "tierlist.searchMane": "Search team by character",
+    "tierlist.searchArchetype": "Search archetype or character",
     "section.hideAmplifyMaterial": "HIDE AMPLIFY MATERIAL",
     "appear.card": "Character card",
     "appear.psychube": "Psychube card",
@@ -2060,6 +2066,9 @@
     "planner.wildernessOutput": "Daily output"
   },
   "vi": {
+    "tierlist.searchPsychube": "Tìm psychube",
+    "tierlist.searchMane": "Tìm đội theo nhân vật",
+    "tierlist.searchArchetype": "Tìm archetype, nhân vật",
     "section.hideAmplifyMaterial": "ẨN NGUYÊN LIỆU AMPLIFY",
     "appear.card": "Thẻ nhân vật",
     "appear.psychube": "Thẻ Psychube",
