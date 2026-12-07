@@ -24910,3 +24910,5 @@ html[lang="vi"] .credits-board-title { font-family: var(--georgia); }
   .planner-step { width: 34px; flex-basis: 34px; }
 }
 @media (max-width: 375px) { #roster-stat .roster-stat-icon { display: none; } }
+
+.amplify-mat-icon { height: 28px; width: auto; margin: -4px 0 -4px 2px; flex: none; }

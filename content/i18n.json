@@ -1,5 +1,6 @@
 {
   "cn": {
+    "section.hideAmplifyMaterial": "隐藏增幅材料",
     "appear.card": "角色卡",
     "appear.psychube": "心相卡",
     "appear.board": "面板",
@@ -1029,6 +1030,7 @@
     "planner.wildernessOutput": "每日产出"
   },
   "en": {
+    "section.hideAmplifyMaterial": "HIDE AMPLIFY MATERIAL",
     "appear.card": "Character card",
     "appear.psychube": "Psychube card",
     "appear.board": "Board",
@@ -2058,6 +2060,7 @@
     "planner.wildernessOutput": "Daily output"
   },
   "vi": {
+    "section.hideAmplifyMaterial": "ẨN NGUYÊN LIỆU AMPLIFY",
     "appear.card": "Thẻ nhân vật",
     "appear.psychube": "Thẻ Psychube",
     "appear.board": "Bảng",
