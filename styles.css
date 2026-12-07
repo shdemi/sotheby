@@ -25917,6 +25917,45 @@ html[lang="vi"] .credits-board-title { font-family: var(--georgia); }
 .dmc-cell.is-filled.e-b.e-l { border-bottom-left-radius: 4px; }
 .dmc-cell.is-filled.e-b.e-r { border-bottom-right-radius: 4px; }
 
+.dmc-reso .dmc-board {
+  position: relative;
+}
+
+.dmc-cell.is-filled.has-art {
+  background: color-mix(in srgb, var(--tone, #6e6e6c) 22%, rgb(var(--s-0c0c0c)));
+}
+
+.dmc-art {
+  position: absolute;
+  left: calc(6px + var(--x) * var(--cell));
+  top: calc(6px + var(--y) * var(--cell));
+  width: calc(var(--bw) * var(--cell));
+  height: calc(var(--bh) * var(--cell));
+  pointer-events: none;
+}
+
+.dmc-art img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--iw) * var(--cell));
+  height: calc(var(--ih) * var(--cell));
+  transform: translate(-50%, -50%) rotate(var(--rot));
+}
+
+.dmc-inv-art {
+  position: absolute;
+  inset: 0 0 16px;
+  width: 100%;
+  height: calc(100% - 16px);
+  object-fit: contain;
+  transform: rotate(var(--rot, 0deg));
+}
+
+.dmc-inv-shape.has-art .dmc-outline-svg {
+  visibility: hidden;
+}
+
 .dmc-cell.is-filled:hover {
   filter: brightness(1.15);
 }

@@ -194,6 +194,8 @@ function resonanceBoard(cubeAttrs) {
   // Every stat of every cube per level, raw from talent_cube_attr (only non-zero fields).
   // calc 1 = thousandths of the character's base stat (main pieces), calc 2 = thousandths as a percentage.
   const attrs = {};
+  // Game art name of each cube (talent_cube_shape `icon`; pattern main pieces are drawn as "mk_<icon>").
+  const icons = new Map(mergedTable("talent_cube_shape", (r) => r.id).map((r) => [Number(r.id), String(r.icon || "")]));
   const FIELDS = ["hp", "atk", "def", "mdef", "cri", "recri", "cri_dmg", "cri_def", "add_dmg", "drop_dmg", "revive", "absorb", "clutch", "heal", "defenseIgnore", "normalSkillRate"];
   for (const [id, byLv] of [...cubeAttrs.entries()].sort((a, b) => a[0] - b[0])) {
     const levels = {};
@@ -204,7 +206,7 @@ function resonanceBoard(cubeAttrs) {
       for (const f of FIELDS) if (Number(row[f])) v[f] = Number(row[f]);
       levels[lv] = v;
     }
-    attrs[id] = { calc, levels };
+    attrs[id] = { calc, icon: icons.get(id) || "", levels };
   }
   return { pieces, boards, mains, attrs };
 }
