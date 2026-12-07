@@ -326,6 +326,7 @@ before sanitising state, and merges duplicate targets with `mergePsychubeState()
   styles.css                 all styling (~283 KB, one file)
   themes.css                 GENERATED theme colours (`npm run theme`, scripts/theme/build.mjs, §16.12)
   rotation-export.js         rotation export helper
+  filters.js                 filter groups as dropdowns (§16.9)
   serve.py                   dev server (HTTP, not file://)
   AGENTS.md                  this file
   vendor/glpk.min.js         glpk.js 4.0.2, verbatim: the farm solver (§14)
@@ -2470,8 +2471,10 @@ The board restyle tried on 2026-12-05 was dropped; it is kept on the branch
    and Planner tabs select in `#B5B5B3`. Rotations
    filters are one toolbar dropdown, the Timeline's menu (`renderRotationFilterGroups()`), also in Presets,
    where it wears the modal's frame, section bars and option boxes.
-9. **Filters keep the old joined look** (owner tried three redesigns on 2026-12-06 and reverted them
-   all): leave `.filter-btn-group` alone unless asked. The Event stepper is one thin frame with bare
+9. **Suitcase, InfoBook and Timeline filters are navbar-style dropdowns** (owner's call, 2026-12-07):
+   `filters.js` `FILTER_DROPDOWNS` builds one per button group, and its rows press the group's own buttons.
+   A new filter group there gets an entry. On a phone Suitcase and InfoBook keep the groups behind Filters.
+   Elsewhere `.filter-btn-group` keeps the old joined look and colours. The Event stepper is one thin frame with bare
    `−` / `+`, its numbers in the item-name colour.
 10. **Appearance > Tiers** is a list on the left and one tier on the right (stacked on a phone);
    rows drag by their grip, conditions read as if / and / or.

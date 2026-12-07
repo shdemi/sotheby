@@ -6,7 +6,6 @@
  */
 const TIMELINE_RESET_UTC_HOUR = 10;
 const TIMELINE_STYLE_STORAGE_KEY = "r1999_timeline_style_v2";
-const TIMELINE_VIEW_STORAGE_KEY = "r1999_timeline_view_v1";
 const TIMELINE_DAY_MS = 86400000;
 const TIMELINE_EVENTS_PAST_DAYS = 90;
 const TIMELINE_BAR_H = 36;
@@ -14,7 +13,6 @@ const TIMELINE_BAR_GAP = 10;
 const TIMELINE_HISTORY_TYPES = new Set(["Debut", "Limited", "Rerun", "Collab"]);
 
 let timelineStyle = "events";
-let timelineView = "events"; // what "Events, Banners History" opens on
 let timelineHistoryStar = 6;
 let timelineHistorySort = "recent";
 let timelineHistoryZoom = 1;
@@ -23,7 +21,6 @@ let timelineClock = null;
 try {
   const saved = localStorage.getItem(TIMELINE_STYLE_STORAGE_KEY);
   if (["cards", "events", "history"].includes(saved)) timelineStyle = saved;
-  if (localStorage.getItem(TIMELINE_VIEW_STORAGE_KEY) === "history") timelineView = "history";
 } catch {}
 
 const timelineLocale = () => (currentLang === "cn" ? "zh-CN" : currentLang === "vi" ? "vi-VN" : "en-US");
@@ -497,8 +494,7 @@ function timelineEmpty(content) {
 function renderTimelineStyle(content, items) {
   const wrapper = document.getElementById("timeline-wrapper");
   if (wrapper) wrapper.dataset.style = timelineStyle;
-  document.querySelectorAll(":is(#timeline-style-group, #timeline-view-group) [data-style]").forEach((el) =>
-    el.classList.toggle("active", el.dataset.style === timelineStyle || (el.dataset.style === "board" && timelineStyle !== "cards")));
+  document.querySelectorAll("#timeline-style-group [data-style]").forEach((el) => el.classList.toggle("active", el.dataset.style === timelineStyle));
   if (timelineStyle === "cards") return false;
   const before = document.getElementById("tl-scroll");
   const keep = before && before.dataset.of === timelineStyle ? [before.scrollLeft, before.scrollTop] : null;
@@ -559,18 +555,16 @@ function timelineDragScroll(el) {
 
 function setupTimelineStyle() {
   setupTimelineDone();
-  document.querySelectorAll("#timeline-style-group, #timeline-view-group").forEach((group) => group.addEventListener("click", (e) => {
+  document.getElementById("timeline-style-group")?.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-style]");
     if (!btn || btn.classList.contains("active")) return;
-    timelineStyle = btn.dataset.style === "board" ? timelineView : btn.dataset.style;
-    if (timelineStyle !== "cards") timelineView = timelineStyle;
+    timelineStyle = btn.dataset.style;
     try {
       localStorage.setItem(TIMELINE_STYLE_STORAGE_KEY, timelineStyle);
-      localStorage.setItem(TIMELINE_VIEW_STORAGE_KEY, timelineView);
     } catch {}
     renderTimeline();
     if (timelineStyle === "cards") requestAnimationFrame(() => scrollTimelineToToday(false));
-  }));
+  });
   const content = document.getElementById("timeline-content");
   if (!content) return;
   content.addEventListener("click", (e) => {

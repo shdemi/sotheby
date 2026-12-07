@@ -11,6 +11,8 @@ const FILTER_DROPDOWNS = [
   { group: "builds-owned-group", title: "filter.ownership", none: "filter.all" },
   { group: "builds-rarity-group", title: "field.rarity", multi: true },
   { group: "builds-afflatus-group", title: "filter.afflatus", multi: true },
+  { group: "timeline-style-group", title: "timeline.view", phone: true },
+  { group: "timeline-dir-group", title: "timeline.direction", phone: true },
 ];
 
 function buildFilterDropdown({ group: id, title, multi, none, phone }) {
@@ -22,6 +24,7 @@ function buildFilterDropdown({ group: id, title, multi, none, phone }) {
   const clear = () => buttons.filter(isOn).forEach((btn) => btn.click());
 
   const wrap = document.createElement("div");
+  wrap.id = `${id}-dropdown`;
   wrap.className = `filter-dropdown${phone ? " on-phone" : ""}`;
   wrap.innerHTML = `
     <button type="button" class="btn btn-secondary lang-dropdown-btn" popovertarget="${id}-menu" aria-haspopup="menu" aria-expanded="false">
