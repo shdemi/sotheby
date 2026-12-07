@@ -7,7 +7,7 @@
 const TIMELINE_RESET_UTC_HOUR = 10;
 const TIMELINE_STYLE_STORAGE_KEY = "r1999_timeline_style_v2";
 const TIMELINE_DAY_MS = 86400000;
-const TIMELINE_EVENTS_PAST_DAYS = 90;
+const TIMELINE_EVENTS_PAST_DAYS = 365;
 const TIMELINE_BAR_H = 36;
 const TIMELINE_BAR_GAP = 10;
 const TIMELINE_HISTORY_TYPES = new Set(["Debut", "Limited", "Rerun", "Collab"]);
