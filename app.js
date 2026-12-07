@@ -22459,6 +22459,11 @@ function setupEventListeners() {
     const tip = card.querySelector(".char-tooltip");
     if (!tip) return;
     tip.style.setProperty("--tooltip-shift", "0px");
+    // Flip below the card when the tooltip would slide under the sticky navbar.
+    tip.classList.remove("tip-below");
+    const navEl = document.getElementById("top-controls");
+    const navBottom = navEl ? navEl.getBoundingClientRect().bottom : 0;
+    if (tip.getBoundingClientRect().top < navBottom + 6) tip.classList.add("tip-below");
     const board = document.getElementById("showcase-board");
     if (!board) return;
     const bounds = board.getBoundingClientRect();
@@ -22480,6 +22485,60 @@ function setupEventListeners() {
     },
     { passive: true }
   );
+
+  /* ---- Suitcase toolbar: drag the board up / down (desktop only) ---------
+     Hold the empty part of the toolbar and drag. The offset is clamped to a
+     short range, saved, and double-click on the toolbar resets it. */
+  (function setupSuitcaseDrag() {
+    const wrapper = document.getElementById("showcase-wrapper");
+    const bar = document.getElementById("mainboard-toolbar");
+    if (!wrapper || !bar) return;
+    const KEY = "r1999_suitcase_offset_v1";
+    const BASE = 18; // .showcase-wrapper margin-top
+    const MIN = -BASE + 6;
+    const MAX = 280;
+    const desktop = window.matchMedia("(min-width: 1025px)");
+    let offset = 0;
+    try { offset = Number(localStorage.getItem(KEY)) || 0; } catch (_) {}
+    const clamp = (v) => Math.max(MIN, Math.min(Math.min(MAX, window.innerHeight - 200), v));
+    const apply = () => {
+      if (!desktop.matches || !offset) wrapper.style.marginTop = "";
+      else wrapper.style.marginTop = `${BASE + clamp(offset)}px`;
+    };
+    const save = () => { try { localStorage.setItem(KEY, String(Math.round(offset))); } catch (_) {} };
+    apply();
+    desktop.addEventListener("change", apply);
+    window.addEventListener("resize", () => { offset = clamp(offset); apply(); });
+
+    let drag = null;
+    bar.addEventListener("pointerdown", (e) => {
+      if (!desktop.matches || e.button !== 0) return;
+      if (e.target.closest("button, input, select, textarea, a, label, [role='menu']")) return;
+      drag = { y: e.clientY, start: offset };
+      bar.setPointerCapture(e.pointerId);
+      bar.classList.add("is-dragging");
+      e.preventDefault();
+    });
+    bar.addEventListener("pointermove", (e) => {
+      if (!drag) return;
+      offset = clamp(drag.start + e.clientY - drag.y);
+      apply();
+    });
+    const end = () => {
+      if (!drag) return;
+      drag = null;
+      bar.classList.remove("is-dragging");
+      save();
+    };
+    bar.addEventListener("pointerup", end);
+    bar.addEventListener("pointercancel", end);
+    bar.addEventListener("dblclick", (e) => {
+      if (e.target.closest("button, input, select, textarea, a, label")) return;
+      offset = 0;
+      apply();
+      save();
+    });
+  })();
 
   // Roster Manager
   if (btnManageAll) btnManageAll.addEventListener("click", openRosterModal);

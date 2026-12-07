@@ -1092,6 +1092,18 @@ body::before {
   filter: drop-shadow(0 0 3px rgba(237, 125, 49, 0.5));
 }
 
+.char-tooltip.tip-below {
+  bottom: auto;
+  top: calc(100% + 8px);
+}
+
+@media (min-width: 1025px) {
+  #mainboard-toolbar { cursor: grab; touch-action: none; }
+  #mainboard-toolbar.is-dragging { cursor: grabbing; user-select: none; }
+  #mainboard-toolbar button, #mainboard-toolbar input, #mainboard-toolbar label { cursor: pointer; }
+  #mainboard-toolbar input[type="text"] { cursor: text; }
+}
+
 .char-card:hover .char-tooltip {
   opacity: 1;
   visibility: visible;
