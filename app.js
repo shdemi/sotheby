@@ -20097,8 +20097,8 @@ function setupEventListeners() {
   let tempCustomLevelHideRules = [];
 
   function renderOptionsChubePreview() {
-    const key = Object.keys(psychubeDb).find((k) => !isSpecialPsychube(k));
-    const chube = key && psychubeDb[key];
+    const key = "6:1508"; // That Inquisitive Dear
+    const chube = psychubeDb[key];
     if (!chube) return;
     document.getElementById("options-chube-preview-card").innerHTML = `
       <div class="char-avatar-box">
@@ -20125,7 +20125,7 @@ function setupEventListeners() {
     const hideSkin = checkHideSkin ? checkHideSkin.checked : false;
     const hideAfflatus = checkHideAfflatus ? checkHideAfflatus.checked : false;
 
-    const charName = "Vertin";
+    const charName = "Sotheby";
     const rarityVal = 6;
     const insightVal = 3;
     const levelVal = 60;
@@ -20136,7 +20136,7 @@ function setupEventListeners() {
     const previewShape = "Z shape";
     const boxKind = "Equibalance";
     const euphoriaText = "E1";
-    const previewAfflatus = "Star";
+    const previewAfflatus = "Plant";
 
     const resonanceColor = "#4F4F4F";
     const euphoriaColor = (displayOptions.appearance && displayOptions.appearance.euphoriaColor) || "#04FFEE";
@@ -20202,8 +20202,8 @@ function setupEventListeners() {
       ? `<img src="images/colour_references/${rarityVal}.png" alt="" class="char-rarity-line" />`
       : "";
 
-    // 300101 default headicon vs 652902 garment
-    const avatarImgSrc = hideSkin ? "images/headicon_small/300101.png" : "images/headicon_small/652902.png";
+    // Her default look, or the Suspiriorum garment
+    const avatarImgSrc = hideSkin ? "images/headicon_small/300901.png" : "images/headicon_small/300903.png";
 
     const isPatternBgActive = checkShowPatternBg ? checkShowPatternBg.checked : !!displayOptions.showPatternBg;
     const isPatternBorderActive = checkShowPatternBorder ? checkShowPatternBorder.checked : !!displayOptions.showPatternBorder;
@@ -20219,7 +20219,7 @@ function setupEventListeners() {
 
     // Preview name row (the preview character is owned, so it follows "Hide Owned")
     const previewNameHtml = !hideOwnedNames
-      ? `<div class="char-name-below${isItalicNameCharacter(charName) ? " is-italic-name" : ""}">${escapeHtml(charName)}</div>`
+      ? `<div class="char-name-below${isItalicNameCharacter(charName) ? " is-italic-name" : ""}">${escapeHtml(displayCharName(charName))}</div>`
       : "";
 
     optionsCharPreviewCard.innerHTML = `
