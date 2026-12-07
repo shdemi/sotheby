@@ -479,6 +479,8 @@ const NAME_ALIASES = {
   "Coppélia": ["Coppélia", "Coppelia"],
   "Avgust": ["Avgust", "Авксивий"],
   "Yenisei": ["Yenisei", "Енисей"],
+  "Зима": ["Zima"],
+  "Zima": ["Зима"],
   "Matilda": ["Matilda", "Matilda Bouanich"],
   "AliEn T": ["AliEn T", "aliEn T"],
   "3F3F": ["3F3F", "???", "Machine D III"],
@@ -491,21 +493,23 @@ const NAME_ALIASES = {
  * makes Chinese searches work.
  */
 function characterMatchesQuery(name, query) {
-  if (!query) return true;
-  const q = query.toLowerCase();
+  const q = foldSearchText(query);
+  if (!q) return true;
+  return [
+    name,
+    ...(NAME_ALIASES[name] || []),
+    characterDisplayCn[name] || nameMap.character[name],
+    characterDisplayEn[name],
+  ].some((text) => foldSearchText(text).includes(q));
+}
 
-  if (name.toLowerCase().includes(q)) return true;
-
-  const aliases = NAME_ALIASES[name];
-  if (Array.isArray(aliases) && aliases.some((a) => String(a).toLowerCase().includes(q))) return true;
-
-  const cn = characterDisplayCn[name] || nameMap.character[name];
-  if (cn && String(cn).toLowerCase().includes(q)) return true;
-
-  const en = characterDisplayEn[name];
-  if (en && String(en).toLowerCase().includes(q)) return true;
-
-  return false;
+/** Lower case without accents, hyphens or spaces, so "an an" finds An-an Lee. */
+function foldSearchText(text) {
+  return String(text || "")
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[\s\-_'’.]+/g, "")
+    .toLowerCase();
 }
 
 function getCharacterRarity(name) {
@@ -7857,6 +7861,9 @@ function formatSkillKeywords(text, opts = {}) {
 
   // 2. Escape HTML on surrounding text
   s = escapeHtml(s);
+  s = s.replace(/&lt;(\/?)i&gt;/gi, (m, slash) => addToken(`<${slash}i>`));
+  // `<1>`, `<2>` are the game's marks for repeated lines.
+  s = s.replace(/&lt;(\d)&gt;/g, (m, n) => addToken(`<sup>${n}</sup>`));
 
   // 3. Highlight numbers & percentages (e.g. 350%, 40%, -35%, 1-star, 0-10, 6;, standalone digits like "by 2, to 2 enemies", "x40%", etc.)
   // Excludes hyphenated target prefixes like 1-target, 2-target, etc., and excludes HTML entity numbers like &#039;
@@ -8238,6 +8245,8 @@ function renderCharacterSkillsSection(name) {
       const adaptiveOptions =
         !isUlt && Array.isArray(currentSkill.adaptiveOptions) ? currentSkill.adaptiveOptions : [];
 
+      let viewRank = charSkillSelectedRank;
+
       if (isUlt) {
         const ultRank = reinforceRanks?.["1"] || currentSkill;
         activeDesc = pickLocalizedDesc(ultRank);
@@ -8245,9 +8254,8 @@ function renderCharacterSkillsSection(name) {
         if (!activeArt) activeArt = pickLocalizedArt(currentSkill);
       } else if (viewSkill.ranks) {
         const availableRanks = Object.keys(viewSkill.ranks).map(Number).sort((a, b) => a - b);
-        if (!availableRanks.includes(charSkillSelectedRank)) {
-          charSkillSelectedRank = availableRanks[availableRanks.length - 1] || 1;
-        }
+        // Only for this card: a one-rank card must not change the rank picked elsewhere.
+        if (!availableRanks.includes(viewRank)) viewRank = availableRanks[availableRanks.length - 1] || 1;
 
         if (availableRanks.length > 1 && !adaptiveOptions.length) {
           rankSelectorHtml = `
@@ -8255,7 +8263,7 @@ function renderCharacterSkillsSection(name) {
               ${availableRanks
                 .map((rk) => {
                   const rkObj = viewSkill.ranks[rk];
-                  const isRkActive = rk === charSkillSelectedRank;
+                  const isRkActive = rk === viewRank;
                   return `
                     <div class="uttu-rank-card-col ${isRkActive ? "is-active" : ""}" data-rank-num="${rk}">
                       <div class="rot-card">
@@ -8272,7 +8280,7 @@ function renderCharacterSkillsSection(name) {
 
         const chosenRank = adaptiveOptions.length
           ? viewSkill.ranks["1"] || {}
-          : viewSkill.ranks[charSkillSelectedRank] || viewSkill.ranks["1"] || {};
+          : viewSkill.ranks[viewRank] || viewSkill.ranks["1"] || {};
         activeDesc = pickLocalizedDesc(chosenRank);
         activeArt = pickLocalizedArt(chosenRank);
         if (adaptiveOptions.length) activeDesc = stripSkillRankMention(activeDesc);
@@ -8280,7 +8288,7 @@ function renderCharacterSkillsSection(name) {
 
       const chosenRankObj = isUlt
         ? reinforceRanks?.["1"] || currentSkill
-        : (viewSkill.ranks ? (viewSkill.ranks[charSkillSelectedRank] || viewSkill.ranks[1] || {}) : viewSkill);
+        : (viewSkill.ranks ? (viewSkill.ranks[viewRank] || viewSkill.ranks[1] || {}) : viewSkill);
 
       let conduitStatsHtml = "";
       const hasCost = chosenRankObj.cost !== undefined;
@@ -8320,7 +8328,7 @@ function renderCharacterSkillsSection(name) {
       // cards, not something the game prints next to the card type.
       const subSlotRaw = (currentSkill.subSlot || "").trim();
       const subSlotTag = subSlotRaw && !/^special\s*\d*$/i.test(subSlotRaw) ? ` · ${subSlotRaw}` : "";
-      const currentRankNum = isUlt ? 1 : charSkillSelectedRank;
+      const currentRankNum = isUlt ? 1 : viewRank;
       const attrBadge = getSkillBadgeText(viewSkill, isCn, currentRankNum);
       // The detail board prints an ultimate's own card type next to the type word
       // (`Ultimate · Buff`), while its strip badge stays "Ultimate".
@@ -9522,6 +9530,7 @@ function buildsVisibleNames() {
   return guideCharacterNames().filter((name) => {
     if (!isCnEnabled("infobook") && futureSightChars.has(name)) return false;
     if (!characterMatchesQuery(name, query)) return false;
+    if (!passesBuildsOwnedFilter(userRoster[name]?.owned)) return false;
     if (buildsRarityFilter.size > 0 && !buildsRarityFilter.has(getCharacterRarity(name))) return false;
     if (buildsAfflatusFilter.size > 0 && !buildsAfflatusFilter.has(guideAfflatusKey(getCharacterAfflatus(name)))) return false;
     return true;
@@ -9541,10 +9550,54 @@ function characterHasBuild(name) {
   );
 }
 
+/** Back to the top of the InfoBook's detail pane, but only when it shows something new. */
+let buildsDetailKey = "";
+function resetBuildsDetailScroll(key) {
+  if (key === buildsDetailKey) return;
+  buildsDetailKey = key;
+  const toTop = () => {
+    const host = document.getElementById("builds-detail");
+    if (!host) return;
+    host.scrollTop = 0;
+    const inner = host.querySelector(".farmshop-content, .fsx-detail");
+    if (inner) inner.scrollTop = 0;
+  };
+  toTop();
+  requestAnimationFrame(toTop); // a pane that is hidden while it renders has no scroll yet
+}
+
+/** Open a character or psychube from another board: no filter may hide it. */
+function openInInfoBook({ character, psychube }) {
+  if (character) buildsSelected = character;
+  if (psychube) selectedPsychubeKey = psychube;
+  infoBookActiveTab = psychube ? "psychubes" : "characters";
+  buildsRarityFilter.clear();
+  buildsAfflatusFilter.clear();
+  buildsOwnedFilter = "";
+  document
+    .querySelectorAll("#builds-rarity-group .active, #builds-owned-group .active")
+    .forEach((btn) => btn.classList.remove("active"));
+  document.querySelectorAll("#builds-afflatus-group .is-active").forEach((btn) => btn.classList.remove("is-active"));
+  const search = document.getElementById("builds-search");
+  if (search) search.value = "";
+  saveInfoBookState();
+  if (activeBoard !== "builds") switchBoard("builds");
+  else renderBuilds();
+  showBuildsDetail();
+}
+
+/** The rail's Owned filter: "" shows everything. */
+let buildsOwnedFilter = "";
+function passesBuildsOwnedFilter(owned) {
+  return !buildsOwnedFilter || (buildsOwnedFilter === "owned") === !!owned;
+}
+
 function renderBuilds() {
   const rarityGroup = document.getElementById("builds-rarity-group");
   const afflatusGroup = document.getElementById("builds-afflatus-group");
   const searchInput = document.getElementById("builds-search");
+  const ownedGroup = document.getElementById("builds-owned-group");
+  if (ownedGroup) ownedGroup.style.display = ["characters", "psychubes"].includes(infoBookActiveTab) ? "" : "none";
   const buildsBody = document.querySelector("#builds-board .builds-body");
   if (buildsBody) {
     buildsBody.classList.toggle("is-tierlist-mode", infoBookActiveTab === "farmshop");
@@ -9569,8 +9622,13 @@ function renderBuilds() {
     return;
   }
 
+  // Psychubes only come in 5 and 6 stars.
+  document.querySelectorAll("#builds-rarity-group .filter-btn").forEach((btn) => {
+    btn.hidden = infoBookActiveTab === "psychubes" && Number(btn.dataset.rarity) < 5;
+  });
+
   if (infoBookActiveTab === "psychubes") {
-    if (rarityGroup) rarityGroup.style.display = "none";
+    if (rarityGroup) rarityGroup.style.display = "";
     if (afflatusGroup) afflatusGroup.style.display = "none";
     if (searchInput) {
       searchInput.style.display = "";
@@ -9633,7 +9691,7 @@ function renderBuilds() {
             </button>`;
         })
         .join("")
-    : guideEmptyState("builds.noData");
+    : guideEmptyState("builds.notFound");
 
   list.querySelectorAll(".builds-row").forEach((row) => {
     row.addEventListener("click", () => {
@@ -9793,15 +9851,15 @@ function renderPsychubesRail() {
   const filtered = allKeys.filter((key) => {
     if (!isCnEnabled("infobook") && futureSightPsychubes.has(key)) return false;
     const p = psychubesDetailedData[key];
+    if (!passesBuildsOwnedFilter(userPsychubes[key]?.owned)) return false;
+    const rarities = [...buildsRarityFilter].filter((r) => r >= 5);
+    if (rarities.length && !rarities.includes(Number(p.rarity))) return false;
     if (!query) return true;
-    return (
-      (p.name && p.name.toLowerCase().includes(query)) ||
-      (p.nameCN && p.nameCN.toLowerCase().includes(query)) ||
-      String(p.id).includes(query)
-    );
+    const q = foldSearchText(query);
+    return [p.name, p.nameCN, String(p.id), ...(p.tags || [])].some((text) => foldSearchText(text).includes(q));
   });
 
-  if (count) count.textContent = `${filtered.length} psychubes`;
+  if (count) count.textContent = t("builds.countPsychubes", { n: filtered.length });
 
   if (!selectedPsychubeKey || !filtered.includes(selectedPsychubeKey)) {
     selectedPsychubeKey = filtered[0] || null;
@@ -9825,7 +9883,7 @@ function renderPsychubesRail() {
             </button>`;
         })
         .join("")
-    : guideEmptyState("builds.noData");
+    : guideEmptyState("builds.notFound");
 
   list.querySelectorAll(".builds-row").forEach((row) => {
     row.addEventListener("click", () => {
@@ -9886,6 +9944,7 @@ function calculatePsychubeStats(p, lvl) {
 function renderPsychubeDetail() {
   const host = document.getElementById("builds-detail");
   if (!host) return;
+  resetBuildsDetailScroll(`psychube:${selectedPsychubeKey}`);
 
   const key = selectedPsychubeKey;
   const p = psychubesDetailedData[key];
@@ -10322,6 +10381,7 @@ let tierlistSubTab = "character"; // "character" | "psychube" | "mane" | "archet
 let farmShopSubTab = "stages"; // "stages" | "shops"
 let farmShopSearchQuery = "";
 let maneBulletinPatchId = "";
+let maneBossDetails = false; // the boss columns' affinity and notes
 let archetypeModeId = "manual";
 const buildsCollapsedSections = new Set();
 
@@ -10334,6 +10394,7 @@ function saveInfoBookState() {
         tierlistSubTab,
         farmShopSubTab,
         manePatchId: maneBulletinPatchId,
+        maneBossDetails,
         archetypeModeId,
         collapsedSections: [...buildsCollapsedSections],
       }),
@@ -10359,6 +10420,7 @@ function loadInfoBookState() {
       if (typeof saved.manePatchId === "string" && saved.manePatchId) {
         maneBulletinPatchId = saved.manePatchId;
       }
+      maneBossDetails = saved.maneBossDetails === true;
       if (["manual", "auto"].includes(saved.archetypeModeId)) {
         archetypeModeId = saved.archetypeModeId;
       }
@@ -10420,18 +10482,12 @@ function wireTierlistCardClicks(container) {
       if (tip) tip.classList.remove("is-visible");
       const target = btn.dataset.char;
       if (target && guideCharacterNames().includes(target)) {
-        buildsSelected = target;
-        infoBookActiveTab = "characters";
-        saveInfoBookState();
-        switchBoard("builds");
+        openInInfoBook({ character: target });
         return;
       }
       const chubeKey = btn.dataset.chubeKey;
       if (chubeKey && psychubesDetailedData[chubeKey]) {
-        selectedPsychubeKey = chubeKey;
-        infoBookActiveTab = "psychubes";
-        saveInfoBookState();
-        switchBoard("builds");
+        openInInfoBook({ psychube: chubeKey });
       }
     });
   });
@@ -10458,32 +10514,28 @@ function renderTierlistTable() {
     tierlistData?.sourceUrl,
     tierlistData?.sourceLabel || "绝不是dd",
   );
-  const sourceBarHtml =
-    titleText || charSourceHtml
-      ? `<div class="psychube-tierlist-head"><span class="arch-source-note">${escapeHtml(titleText)}</span>${charSourceHtml}</div>`
-      : "";
-
   const legend = Array.isArray(tierlistData?.legend) ? tierlistData.legend : [];
-  const legendTitle = currentLang === "cn" ? "梯度说明" : currentLang === "vi" ? "Giải thích phân hạng" : "Tier Definitions";
-  const legendHtml = legend.length
-    ? `
-      <details class="mane-rules-box tierlist-legend-box" open>
-        <summary>
-          <span>${escapeHtml(legendTitle)}</span>
-        </summary>
-        <ul class="tierlist-legend-list">
-          ${legend
-            .map(
-              (item) => `
+  const sourceBarHtml = `
+    <div class="psychube-tierlist-head">
+      <div class="tierlist-head-left">
+        <span class="arch-source-note">${escapeHtml(titleText)}</span>
+        ${tierlistRulesButtonHtml(legend, t("tierlist.legend"))}
+      </div>
+      ${charSourceHtml}
+    </div>`;
+  const legendHtml = tierlistDropHtml(
+    legend.length
+      ? `<ul class="tierlist-legend-list">${legend
+          .map(
+            (item) => `
             <li class="tierlist-legend-row">
               <span class="tierlist-legend-tag" style="--legend-color:${escapeHtml(item.color || "#E09532")}">${escapeHtml(item.id || "")}</span>
               <span class="tierlist-legend-desc">${escapeHtml(pickArchetypeText(item.desc))}</span>
             </li>`,
-            )
-            .join("")}
-        </ul>
-      </details>`
-    : "";
+          )
+          .join("")}</ul>`
+      : "",
+  );
 
   container.innerHTML =
     sourceBarHtml +
@@ -10501,16 +10553,12 @@ function renderTierlistTable() {
           if (!isCnEnabled("infobook") && isTierlistEntryFutureSight(entry)) {
             return false;
           }
-          if (q) {
-            const disp = (displayCharName(canonical) || entry.name).toLowerCase();
-            if (!disp.includes(q) && !entry.name.toLowerCase().includes(q)) return false;
-          }
-          return true;
+          return characterMatchesQuery(canonical, q);
         });
 
       const cardsHtml = cards.length
         ? cards.map((entry) => renderTierlistCharCard(entry)).join("")
-        : `<span class="tierlist-row-empty">No characters in ${label}</span>`;
+        : `<span class="tierlist-row-empty">${escapeHtml(t("tierlist.rowEmpty"))}</span>`;
 
       const countUnit = currentLang === "cn" ? "角色" : currentLang === "vi" ? "nhân vật" : cards.length === 1 ? "character" : "characters";
 
@@ -10599,21 +10647,19 @@ function renderManeBulletinTable() {
         if (n) names.push(n.isTag ? n.label : n.name);
       });
     });
-    return names.some((raw) => {
-      const canonical = resolveCharacterName(raw);
-      const disp = (displayCharName(canonical) || raw).toLowerCase();
-      return disp.includes(q) || raw.toLowerCase().includes(q);
-    });
+    return names.some((raw) => characterMatchesQuery(resolveCharacterName(raw), q));
   };
 
-  const entries = (Array.isArray(patch.entries) ? patch.entries : []).filter((entry) => {
+  // Ranks count the teams shown without a search, so searching keeps each team's rank.
+  const ranked = (Array.isArray(patch.entries) ? patch.entries : []).filter((entry) => {
     if (!isCnEnabled("infobook")) {
       const hasFutureCarry = (entry.carries || []).some(isTierlistEntryFutureSight);
       const hasFutureTeam = (entry.bosses || []).some((b) => (b.team || []).some(isTierlistEntryFutureSight));
       if (hasFutureCarry || hasFutureTeam) return false;
     }
-    return matchesQuery(entry);
+    return true;
   });
+  const entries = ranked.filter(matchesQuery);
 
   const sources = Array.isArray(patch.sources) ? patch.sources : [];
   const sourceLabel = currentLang === "vi" ? "Nguồn:" : currentLang === "cn" ? "来源:" : "Source:";
@@ -10641,6 +10687,7 @@ function renderManeBulletinTable() {
             .join("")}
         </select>
         ${tierlistRulesButtonHtml(rules)}
+        <button type="button" class="tierlist-rules-btn" id="mane-boss-toggle" aria-expanded="${maneBossDetails}">${escapeHtml(t("tierlist.bossDetails"))}<span class="tierlist-rules-caret" aria-hidden="true"></span></button>
       </div>
       ${sourcesHtml}
     </div>
@@ -10671,8 +10718,8 @@ function renderManeBulletinTable() {
 
   const rowsHtml = entries.length
     ? entries
-        .map((entry, idx) => {
-          const rankNum = typeof entry.rank === "number" ? (isCnEnabled("infobook") ? entry.rank : idx + 1) : null;
+        .map((entry) => {
+          const rankNum = typeof entry.rank === "number" ? (isCnEnabled("infobook") ? entry.rank : ranked.indexOf(entry) + 1) : null;
           const rankStr = rankNum != null ? String(rankNum) : (entry.rank != null ? String(entry.rank) : "—");
           const isTop3 = typeof rankNum === "number" && rankNum <= 3;
           const carriesHtml = (entry.carries || [])
@@ -10681,13 +10728,15 @@ function renderManeBulletinTable() {
             .join("");
 
           const bossCellsHtml = (entry.bosses || [])
-            .map((b) => {
+            .map((b, bossIdx) => {
+              const boss = bosses[bossIdx] || {};
               const teamHtml = (b.team || [])
                 .map(normalizeTierlistEntry)
                 .map((m) => renderTierlistCharCard(m, "mane-card"))
                 .join("");
               return `
                 <td class="mane-cell-boss">
+                  <span class="mane-cell-label">${boss.icon ? `<img src="${escapeHtml(boss.icon)}" alt="" loading="lazy" />` : ""}${escapeHtml(boss.name || "")}</span>
                   <div class="mane-boss-cell-inner">
                     <div class="mane-team-cards">${teamHtml}</div>
                     ${b.score ? `<span class="mane-boss-score">${escapeHtml(formatManeScore(b.score))}</span>` : ""}
@@ -10712,7 +10761,7 @@ function renderManeBulletinTable() {
       ${patchBarHtml}
       ${rulesHtml}
       <div class="mane-table-wrap">
-        <table class="mane-table">
+        <table class="mane-table mane-boss-table${maneBossDetails ? "" : " is-boss-compact"}">
           <thead>
             <tr>
               <th class="mane-col-rank">${escapeHtml(t("tierlist.maneRank") || "Rank")}</th>
@@ -10729,6 +10778,21 @@ function renderManeBulletinTable() {
     </div>
   `;
 
+  const bossToggle = container.querySelector("#mane-boss-toggle");
+  bossToggle.addEventListener("click", () => {
+    maneBossDetails = !maneBossDetails;
+    bossToggle.setAttribute("aria-expanded", String(maneBossDetails));
+    container.querySelector(".mane-boss-table").classList.toggle("is-boss-compact", !maneBossDetails);
+    saveInfoBookState();
+  });
+
+  // On a phone each team is a card: press it to see its three boss teams.
+  container.querySelectorAll(".mane-row").forEach((row) => {
+    row.addEventListener("click", (e) => {
+      if (!e.target.closest(".tierlist-card")) row.classList.toggle("is-open");
+    });
+  });
+
   const patchSelect = container.querySelector("#mane-patch-select");
   if (patchSelect) {
     patchSelect.addEventListener("change", () => {
@@ -10742,27 +10806,29 @@ function renderManeBulletinTable() {
 }
 
 /** The small Rules & Mechanics button of a tier list bar; its panel slides down under the bar. */
-function tierlistRulesButtonHtml(rules) {
+function tierlistRulesButtonHtml(rules, label = t("tierlist.maneRules")) {
   if (!rules.length) return "";
-  return `<button type="button" class="tierlist-rules-btn" aria-expanded="false" aria-controls="tierlist-rules-drop">${escapeHtml(t("tierlist.maneRules") || "Rules & Mechanics")}<span class="tierlist-rules-caret" aria-hidden="true"></span></button>`;
+  return `<button type="button" class="tierlist-rules-btn" aria-expanded="false" aria-controls="tierlist-rules-drop">${escapeHtml(label)}<span class="tierlist-rules-caret" aria-hidden="true"></span></button>`;
 }
 
-function tierlistRulesPanelHtml(rules) {
-  if (!rules.length) return "";
+function tierlistDropHtml(inner) {
+  if (!inner) return "";
   return `
     <div class="tierlist-rules-drop" id="tierlist-rules-drop">
       <div class="tierlist-rules-inner">
-        <div class="mane-rules-box">
-          <ul class="mane-rules-list">
-            ${rules.map((r) => `<li>${escapeHtml(r)}</li>`).join("")}
-          </ul>
-        </div>
+        <div class="mane-rules-box">${inner}</div>
       </div>
     </div>`;
 }
 
+function tierlistRulesPanelHtml(rules) {
+  return tierlistDropHtml(
+    rules.length ? `<ul class="mane-rules-list">${rules.map((r) => `<li>${escapeHtml(r)}</li>`).join("")}</ul>` : "",
+  );
+}
+
 document.addEventListener("click", (e) => {
-  const btn = e.target.closest && e.target.closest(".tierlist-rules-btn");
+  const btn = e.target.closest && e.target.closest(".tierlist-rules-btn[aria-controls='tierlist-rules-drop']");
   if (!btn) return;
   const drop = document.getElementById("tierlist-rules-drop");
   if (!drop) return;
@@ -10831,18 +10897,14 @@ function renderArchetypeTierlistTable() {
     return (entry.team || []).some((m) => {
       const n = normalizeTierlistEntry(m);
       if (!n || n.isTag) return false;
-      const canonical = resolveCharacterName(n.name);
-      const disp = (displayCharName(canonical) || n.name).toLowerCase();
-      return disp.includes(q) || n.name.toLowerCase().includes(q) || canonical.toLowerCase().includes(q);
+      return characterMatchesQuery(resolveCharacterName(n.name), q);
     });
   };
 
-  const entries = (Array.isArray(mode.entries) ? mode.entries : []).filter((entry) => {
-    if (!isCnEnabled("infobook") && (entry.team || []).some(isTierlistEntryFutureSight)) {
-      return false;
-    }
-    return matchesQuery(entry);
-  });
+  const ranked = (Array.isArray(mode.entries) ? mode.entries : []).filter(
+    (entry) => isCnEnabled("infobook") || !(entry.team || []).some(isTierlistEntryFutureSight),
+  );
+  const entries = ranked.filter(matchesQuery);
 
   const archSourceHtml = renderTierlistSourceHtml(
     archetypeTierlistData?.sourceUrl,
@@ -10895,8 +10957,8 @@ function renderArchetypeTierlistTable() {
 
   const rowsHtml = entries.length
     ? entries
-        .map((entry, idx) => {
-          const rankNum = typeof entry.rank === "number" ? (isCnEnabled("infobook") ? entry.rank : idx + 1) : null;
+        .map((entry) => {
+          const rankNum = typeof entry.rank === "number" ? (isCnEnabled("infobook") ? entry.rank : ranked.indexOf(entry) + 1) : null;
           const rankStr = rankNum != null ? String(rankNum) : (entry.rank != null ? String(entry.rank) : "—");
           const isTop3 = typeof rankNum === "number" && rankNum <= 3;
           const archLabel = pickArchetypeText(entry.archetype);
@@ -10916,9 +10978,9 @@ function renderArchetypeTierlistTable() {
                 <td class="arch-cell-name">${escapeHtml(archLabel)}</td>
                 <td class="arch-cell-score"><span class="arch-score-badge ${scoreClass}">${escapeHtml(String(entry.score))}</span></td>
                 <td class="arch-cell-team"><div class="mane-team-cards arch-team-cards">${teamHtml}</div></td>
-                <td class="arch-cell-num">${escapeHtml(varianceStr)}</td>
-                <td class="arch-cell-num"><span class="arch-stability-badge">${escapeHtml(stabStr)}</span></td>
-                <td class="arch-cell-patch"><span class="arch-patch-badge">${escapeHtml(patchStr)}</span></td>
+                <td class="arch-cell-num" data-label="${escapeHtml(t("tierlist.archVariance"))}">${escapeHtml(varianceStr)}</td>
+                <td class="arch-cell-num" data-label="${escapeHtml(t("tierlist.archStability"))}"><span class="arch-stability-badge">${escapeHtml(stabStr)}</span></td>
+                <td class="arch-cell-patch" data-label="${escapeHtml(t("tierlist.archPatch"))}"><span class="arch-patch-badge">${escapeHtml(patchStr)}</span></td>
               </tr>`;
           }
 
@@ -10929,8 +10991,8 @@ function renderArchetypeTierlistTable() {
               <td class="arch-cell-name">${escapeHtml(archLabel)}</td>
               <td class="arch-cell-score"><span class="arch-score-badge ${scoreClass}">${escapeHtml(String(entry.score))}</span></td>
               <td class="arch-cell-team"><div class="mane-team-cards arch-team-cards">${teamHtml}</div></td>
-              <td class="arch-cell-num">${escapeHtml(formatArchetypeDpr(entry.maneDpr))}</td>
-              <td class="arch-cell-num">${escapeHtml(formatArchetypeDpr(entry.generalDpr))}</td>
+              <td class="arch-cell-num" data-label="${escapeHtml(t("tierlist.archManeDpr"))}">${escapeHtml(formatArchetypeDpr(entry.maneDpr))}</td>
+              <td class="arch-cell-num" data-label="${escapeHtml(t("tierlist.archGeneralDpr"))}">${escapeHtml(formatArchetypeDpr(entry.generalDpr))}</td>
               <td class="arch-cell-notes">${noteStr ? escapeHtml(noteStr) : `<span class="arch-note-empty">—</span>`}</td>
             </tr>`;
         })
@@ -11101,6 +11163,14 @@ function renderTierlistView() {
       });
       tableEl.addEventListener("mouseleave", () => tipEl.classList.remove("is-visible"));
       root.addEventListener("scroll", () => tipEl.classList.remove("is-visible"));
+    }
+
+    const searchInput = document.getElementById("tierlist-search");
+    if (searchInput) {
+      searchInput.addEventListener("input", () => {
+        tierlistSearchQuery = searchInput.value;
+        renderTierlistActiveSubTab();
+      });
     }
 
     wrapper.querySelectorAll(".tierlist-subtab-btn").forEach((btn) => {
@@ -11392,6 +11462,7 @@ function renderFarmShopActiveSubTab() {
     return;
   }
 
+  resetBuildsDetailScroll(`farmshop:${farmShopSubTab}:${farmShopSelectedShopId}`);
   const q = String(farmShopSearchQuery || "").trim().toLowerCase();
   bodyEl.innerHTML = farmShopSubTab === "shops"
     ? renderFarmShopShopsBody(q)
@@ -11444,9 +11515,9 @@ function renderFarmShopView() {
   if (shopBtn) shopBtn.textContent = t("farmShop.subShops") || "Shop Efficiency";
   const sourceWrap = detail.querySelector(".farmshop-source-wrap");
   if (sourceWrap) {
-    sourceWrap.innerHTML = meta.sourceUrl
+    sourceWrap.innerHTML = (meta.updated ? `<span class="farmshop-updated">${escapeHtml(t("farmShop.updated", { date: meta.updated }))}</span>` : "") + (meta.sourceUrl
       ? renderTierlistSourceHtml(meta.sourceUrl, "His Bounden Duty")
-      : `<span class="farmshop-meta-pill">Source: His Bounden Duty</span>`;
+      : `<span class="farmshop-meta-pill">Source: His Bounden Duty</span>`);
   }
 
   renderFarmShopActiveSubTab();
@@ -11672,6 +11743,7 @@ function renderMatrixBarChartHtml(chart, selfName, colIdx, accent) {
 function renderBuildsDetail() {
   const host = document.getElementById("builds-detail");
   if (!host) return;
+  resetBuildsDetailScroll(`character:${buildsSelected}`);
 
   const buildsCard = document.getElementById("builds-board");
 
@@ -11740,9 +11812,11 @@ function renderBuildsDetail() {
         .map((entry) => {
           const key = psychubeKeyFromName(entry);
           const chube = key ? psychubeDb[key] : null;
-          return `<span class="build-psychube">${
+          const tag = key && psychubesDetailedData[key] ? "button" : "span";
+          const attrs = tag === "button" ? ` type="button" data-open-chube="${escapeHtml(key)}"` : "";
+          return `<${tag} class="build-psychube"${attrs}>${
             chube ? `<img src="${escapeHtml(chube.iconUrl)}" alt="" />` : `<span class="build-psychube-blank"></span>`
-          }<span class="build-psychube-name">${escapeHtml(psychubeNameFromName(entry))}</span></span>`;
+          }<span class="build-psychube-name">${escapeHtml(psychubeNameFromName(entry))}</span></${tag}>`;
         })
         .join("")
     : `<span class="builds-muted">${escapeHtml(t("builds.noData"))}</span>`;
@@ -11839,9 +11913,15 @@ function renderBuildsDetail() {
       return clean;
     });
     const dmgIcon = profile.dmgType === "Reality" ? "images/dmg_type_icon/reality_dmg.png" : "images/dmg_type_icon/mental_dmg.png";
+    const afflatusKey = guideAfflatusKey(getCharacterAfflatus(name));
+    const afflatusIcon = GUIDE_AFFLATUS_ICONS[afflatusKey];
+    const afflatusHtml = afflatusIcon
+      ? `<img src="${escapeHtml(afflatusIcon)}" alt="${escapeHtml(afflatusKey)}" title="${escapeHtml(t(`afflatus.${afflatusKey}`))}" style="width: 18px; height: 18px; object-fit: contain;" />`
+      : "";
     const tagsHtml = roleTagsList.map((tg) => `<span class="flag" style="font-size: 0.6rem; padding: 2px 6px;">${escapeHtml(tg)}</span>`).join(" ");
     profileMetaHtml = `
       <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px;">
+        ${afflatusHtml}
         <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.7rem; color: #ECE5D9;">
           <img src="${escapeHtml(dmgIcon)}" alt="${escapeHtml(dmgLabel)}" style="width: 14px; height: 14px; object-fit: contain;" />
           ${escapeHtml(dmgLabel)}
@@ -11874,6 +11954,10 @@ function renderBuildsDetail() {
     </div>
   `;
   setupCharacterSkillsListeners(host);
+
+  host.querySelectorAll("[data-open-chube]").forEach((btn) => {
+    btn.addEventListener("click", () => openInInfoBook({ psychube: btn.dataset.openChube }));
+  });
 
   const matrixHost = host.querySelector("[data-matrix-host]");
   const matrixChart = charts.find((c) => c.type === "matrix");
@@ -19392,6 +19476,15 @@ function setupGuideListeners() {
         if (buildsRarityFilter.has(rarity)) buildsRarityFilter.delete(rarity);
         else buildsRarityFilter.add(rarity);
         btn.classList.toggle("active", buildsRarityFilter.has(rarity));
+        renderBuilds();
+      });
+    });
+
+    const ownedBtns = document.querySelectorAll("#builds-owned-group .filter-btn");
+    ownedBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buildsOwnedFilter = buildsOwnedFilter === btn.dataset.owned ? "" : btn.dataset.owned;
+        ownedBtns.forEach((b) => b.classList.toggle("active", b.dataset.owned === buildsOwnedFilter));
         renderBuilds();
       });
     });

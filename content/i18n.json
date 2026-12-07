@@ -1,5 +1,12 @@
 {
   "cn": {
+    "tierlist.rowEmpty": "没有找到。",
+    "builds.countPsychubes": "{n} 个心相",
+    "builds.notFound": "没有找到。",
+    "farmShop.updated": "数据：{date}",
+    "tierlist.search": "搜索角色",
+    "tierlist.legend": "梯度说明",
+    "tierlist.bossDetails": "首领详情",
     "action.undo": "撤销",
     "action.discard": "放弃更改",
     "toast.teamDeleted": "已删除队伍。",
@@ -993,6 +1000,13 @@
     "planner.wildernessOutput": "每日产出"
   },
   "en": {
+    "tierlist.rowEmpty": "Nothing found.",
+    "builds.countPsychubes": "{n} psychubes",
+    "builds.notFound": "Nothing found.",
+    "farmShop.updated": "Data: {date}",
+    "tierlist.search": "Search character",
+    "tierlist.legend": "Tier Definitions",
+    "tierlist.bossDetails": "Boss details",
     "action.undo": "Undo",
     "action.discard": "Discard",
     "toast.teamDeleted": "Team deleted.",
@@ -1986,6 +2000,13 @@
     "planner.wildernessOutput": "Daily output"
   },
   "vi": {
+    "tierlist.rowEmpty": "Không tìm thấy.",
+    "builds.countPsychubes": "{n} psychube",
+    "builds.notFound": "Không tìm thấy.",
+    "farmShop.updated": "Dữ liệu: {date}",
+    "tierlist.search": "Tìm nhân vật",
+    "tierlist.legend": "Giải thích phân hạng",
+    "tierlist.bossDetails": "Chi tiết boss",
     "action.undo": "Hoàn tác",
     "action.discard": "Bỏ thay đổi",
     "toast.teamDeleted": "Đã xoá đội.",

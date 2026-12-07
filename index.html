@@ -998,6 +998,10 @@
         <aside class="builds-rail">
           <div class="builds-rail-tools">
             <input type="text" id="builds-search" class="search-input" data-i18n-placeholder="toolbar.search" placeholder="Search Characters" />
+            <div class="filter-btn-group builds-rarity-group" id="builds-owned-group" role="group" aria-label="Owned">
+              <button type="button" class="filter-btn" data-owned="owned" data-i18n="filter.owned">Owned</button>
+              <button type="button" class="filter-btn" data-owned="unowned" data-i18n="filter.unowned">Unowned</button>
+            </div>
             <div class="filter-btn-group builds-rarity-group" id="builds-rarity-group" role="group" aria-label="Rarity">
               <button type="button" class="filter-btn" data-rarity="6">✦6</button>
               <button type="button" class="filter-btn" data-rarity="5">✦5</button>
@@ -1040,6 +1044,7 @@
         <button type="button" class="btn btn-secondary btn-sm builds-mode-btn tierlist-subtab-btn" data-subtab="mane" data-i18n="tierlist.tabMane">Mane's Bulletin</button>
         <button type="button" class="btn btn-secondary btn-sm builds-mode-btn tierlist-subtab-btn" data-subtab="archetype" data-i18n="tierlist.tabArchetype">Archetypes</button>
       </div>
+      <input type="text" id="tierlist-search" class="search-input tierlist-search" data-i18n-placeholder="tierlist.search" placeholder="Search" />
     </div>
 
     <div id="tierlist-board" class="tierlist-board">
