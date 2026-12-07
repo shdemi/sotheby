@@ -132,8 +132,8 @@ function dmcEnsureData() {
       .then((r) => (r.ok ? r.json() : fallback))
       .catch(() => fallback);
   dmcLoading = Promise.all([
-    get("data/character_stats.json?v=20261207h", { characters: {}, patterns: {}, resonance: { pieces: {}, boards: {} } }),
-    get("data/dmg_calc_teams.json?v=20261207h", { teams: [], nameZh: {} }),
+    get("data/character_stats.json?v=20261207i", { characters: {}, patterns: {}, resonance: { pieces: {}, boards: {} } }),
+    get("data/dmg_calc_teams.json?v=20261207i", { teams: [], nameZh: {} }),
   ]).then(([stats, teams]) => {
     dmcStats = stats;
     dmcTeams = teams;
@@ -292,7 +292,6 @@ function dmcBoardUsage(shape, build) {
 // character's main piece. Same convention as the game's talent_scheme rows (checked on all 120).
 
 let dmcBoardSel = null; // { build: "A" | "B", key, rot }
-let dmcDrag = null; // { build, key, rot, from: board index or -1 }
 
 function dmcRotate(cells, rot) {
   let m = cells;
@@ -543,6 +542,16 @@ function dmcCubeArt(id) {
   return `images/resonance/${Number(id) > 600 ? "mk_" : ""}${icon}.webp`;
 }
 
+/** Art for a list or board item: the main piece shows its pattern icon (Placidity until R10). */
+function dmcItemArt(key, name, build) {
+  if (key !== "main") return dmcCubeArt(dmcItemCube(key, name, build));
+  const shape = dmcShapeOf(name);
+  const pats = dmcStats?.patterns?.[shape] || {};
+  const cube = dmcMainCube(shape, build.pattern, build.reso);
+  const pattern = Object.keys(pats).find((p) => pats[p].cube === cube) || build.pattern;
+  return typeof getPatternIconPathForShape === "function" ? getPatternIconPathForShape(shape, pattern) : "";
+}
+
 /** Art loaded: its cells on the board switch from solid colour to the game's look. */
 function dmcArtLoaded(img) {
   const i = img.dataset.i;
@@ -660,13 +669,13 @@ function dmcResoPanelHtml(name, resA, resB) {
       const cls = p
         ? ` is-filled tone-${dmcPieceTone(p[0])}${edge(x, y - 1) ? " e-t" : ""}${edge(x + 1, y) ? " e-r" : ""}${edge(x, y + 1) ? " e-b" : ""}${edge(x - 1, y) ? " e-l" : ""}`
         : "";
-      cells.push(`<span class="dmc-cell${cls}" data-x="${x}" data-y="${y}"${p ? ` data-i="${i}" draggable="true" title="${escapeHtml(p[0] === "main" ? dmcT("mainPiece") : dmcT("piece." + p[0]))}"` : ""}></span>`);
+      cells.push(`<span class="dmc-cell${cls}" data-x="${x}" data-y="${y}"${p ? ` data-i="${i}" title="${escapeHtml(p[0] === "main" ? dmcT("mainPiece") : dmcT("piece." + p[0]))}"` : ""}></span>`);
     }
 
   // Game art over each placed piece, turned with it (cells stay underneath for clicks and drops).
   const boardArt = (b.board || [])
     .map(([k, rot, x, y], i) => {
-      const art = dmcCubeArt(dmcItemCube(k, name, b));
+      const art = dmcItemArt(k, name, b);
       if (!art) return "";
       const m = dmcPieceCells(k, shape);
       const rows = m.length;
@@ -684,8 +693,8 @@ function dmcResoPanelHtml(name, resA, resB) {
     const lv = k === "main" ? dmcMainLevel(name, b.reso) : dmcPieceLevel(k, shape, b.reso);
     const active = sel && sel.key === k;
     const shapeCells = dmcRotate(dmcPieceCells(k, shape), active ? sel.rot : 0);
-    const art = dmcCubeArt(dmcItemCube(k, name, b));
-    return `<div class="dmc-inv-card tone-${dmcPieceTone(k)}${active ? " is-active" : ""}${left <= 0 ? " is-empty" : ""}" data-dmc-sel="${key}.${k}" role="button" tabindex="0" draggable="${left > 0 ? "true" : "false"}"
+    const art = dmcItemArt(k, name, b);
+    return `<div class="dmc-inv-card tone-${dmcPieceTone(k)}${active ? " is-active" : ""}${left <= 0 ? " is-empty" : ""}" data-dmc-sel="${key}.${k}" role="button" tabindex="0"
       title="${escapeHtml(k === "main" ? dmcT("mainPiece") : dmcT("piece." + k))}">
       <span class="dmc-inv-shape">${dmcPieceOutlineSvg(shapeCells)}${art ? `<img class="dmc-inv-art" src="${escapeHtml(art)}" alt="" style="--rot:${(active ? sel.rot : 0) * 90}deg" onload="dmcArtLoaded(this)" onerror="this.remove()" />` : ""}<span class="dmc-inv-count">${left}/${have}</span></span>
       <span class="dmc-inv-info"><b class="dmc-inv-lv">Lv. ${lv}</b>${dmcAttrLines(calc, v, baseFlat)}</span>
@@ -726,8 +735,7 @@ function dmcResoPanelHtml(name, resA, resB) {
         </div>
         <div class="dmc-reso-actions">
           <button type="button" class="btn btn-primary btn-sm" data-dmc-layout="${key}" title="${escapeHtml(dmcT("gameLayoutHint"))}">${escapeHtml(dmcT("gameLayout"))}</button>
-          <button type="button" class="btn btn-secondary btn-sm" data-dmc-autofill="${key}" title="${escapeHtml(dmcT("autofillHint"))}">${escapeHtml(dmcT("autofill"))}</button>
-          <button type="button" class="btn btn-secondary btn-sm" data-dmc-rotate="${key}"${sel ? "" : " disabled"}>↻ ${escapeHtml(dmcT("rotate"))}</button>
+          ${dmcInfobookSelect(name, key)}
         </div>
         <div class="dmc-cells-line"><span class="dmc-cells ${res.usage.used > res.usage.cap ? "is-over" : ""}">${dmcCellsHtml(res.usage)}</span></div>
       </div>
@@ -743,11 +751,200 @@ function dmcResoPanelHtml(name, resA, resB) {
   </section>`;
 }
 
+/* ---------------- InfoBook resonance codes ---------------- */
+
+/**
+ * Reads an in-game resonance share code: base64 bytes, byte 0 the board style, then two bytes
+ * per piece, (cubeId - 1) << 2 | quarter turns and column << 4 | row of the turned piece's
+ * top-left corner. Returns board items, or null when the code is unreadable or a cube is unknown.
+ */
+function dmcDecodeResoCode(code) {
+  let bytes;
+  try {
+    bytes = Array.from(atob(String(code || "").trim()), (c) => c.charCodeAt(0));
+  } catch {
+    return null;
+  }
+  if (bytes.length < 3 || bytes.length % 2 !== 1) return null;
+  const byId = {};
+  for (const [k, p] of Object.entries(dmcStats?.resonance?.pieces || {})) byId[p.id] = k;
+  const out = [];
+  for (let i = 1; i < bytes.length; i += 2) {
+    const id = (bytes[i] >> 2) + 1;
+    const rot = bytes[i] & 3;
+    const key = (id >= 41 && id <= 44) || (id >= 61 && id <= 64) ? "main" : byId[id];
+    if (!key) return null;
+    out.push([key, rot, bytes[i + 1] >> 4, bytes[i + 1] & 15]);
+  }
+  return out;
+}
+
+/** True when the items fit the board of that resonance level and its piece supply. */
+function dmcBoardValid(board, shape, reso) {
+  const { w, h } = dmcBoardDims(shape, reso);
+  const inv = dmcBoard(shape, reso)?.pieces || {};
+  const grid = Array.from({ length: h }, () => Array(w).fill(-1));
+  let mains = 0;
+  for (const [key, rot, x, y] of board) {
+    if (key === "main" && ++mains > 1) return false;
+    for (const [cx, cy] of dmcFootprint(key, rot, x, y, shape)) {
+      if (cx < 0 || cy < 0 || cx >= w || cy >= h || grid[cy][cx] !== -1) return false;
+      grid[cy][cx] = 1;
+    }
+  }
+  const used = dmcCountsFromBoard(board);
+  return Object.keys(used).every((k) => used[k] <= (inv[k]?.count || 0));
+}
+
+function dmcInfobookCodes(name) {
+  const entry = typeof getBuild === "function" ? getBuild(name) : null;
+  return Object.entries(entry?.resonance || {}).filter(([, code]) => typeof code === "string" && code);
+}
+
+function dmcInfobookSelect(name, key) {
+  const codes = dmcInfobookCodes(name);
+  if (!codes.length) return "";
+  const label = (l) => (typeof displayResonanceLabel === "function" ? displayResonanceLabel(l) : l);
+  return `<select class="dmc-select dmc-infobook" data-dmc-infobook="${key}" aria-label="${escapeHtml(dmcT("infobookReso"))}">
+    <option value="">${escapeHtml(dmcT("infobookReso"))}</option>
+    ${codes.map(([l], i) => `<option value="${i}">${escapeHtml(label(l))}</option>`).join("")}
+  </select>`;
+}
+
+/**
+ * Loads an InfoBook layout into a build. Keeps the current resonance level when the layout fits
+ * it, otherwise moves to the lowest level (R10 and up) that holds it. Returns false if none does.
+ */
+function dmcApplyResoCode(name, build, code) {
+  const shape = dmcShapeOf(name);
+  const board = dmcDecodeResoCode(code);
+  if (!board) return false;
+  const maxR = dmcMaxReso(name);
+  const levels = [build.reso, ...Array.from({ length: maxR }, (_, i) => i + 1).filter((r) => r >= Math.min(10, maxR))];
+  const reso = levels.find((r) => r <= maxR && dmcBoardValid(board, shape, r));
+  if (!reso) return false;
+  build.reso = reso;
+  dmcSetBoard(build, board);
+  return true;
+}
+
 /** Placement anchored so the cell under the pointer is the piece's first filled cell. */
 function dmcPlacementAt(shape, key, rot, x, y) {
   const m = dmcRotate(dmcPieceCells(key, shape), rot);
   const dx = m[0].findIndex((v) => v);
   return [key, rot, x - Math.max(0, dx), y];
+}
+
+/**
+ * Turns a placed piece a quarter clockwise where it sits. Tries the same corner, then the
+ * same centre, then the nearest spot that fits; returns the new board or null when none does.
+ */
+function dmcRotatePlaced(board, i, shape, w, h) {
+  const [key, rot, x, y] = board[i];
+  const others = board.filter((_, j) => j !== i);
+  const grid = dmcBoardGrid(others, shape, w, h);
+  const r = (rot + 1) % 4;
+  const m0 = dmcRotate(dmcPieceCells(key, shape), rot);
+  const m1 = dmcRotate(dmcPieceCells(key, shape), r);
+  const cx = x + (Math.max(...m0.map((row) => row.length)) - Math.max(...m1.map((row) => row.length))) / 2;
+  const cy = y + (m0.length - m1.length) / 2;
+  const tries = [[x, y]];
+  for (let d = 0; d <= 2; d++)
+    for (let oy = -d; oy <= d; oy++)
+      for (let ox = -d; ox <= d; ox++)
+        if (Math.max(Math.abs(ox), Math.abs(oy)) === d) tries.push([Math.round(cx) + ox, Math.round(cy) + oy]);
+  for (const [nx, ny] of tries) {
+    if (dmcFits(grid, w, h, dmcFootprint(key, r, nx, ny, shape))) {
+      const next = board.slice();
+      next[i] = [key, r, nx, ny];
+      return next;
+    }
+  }
+  return null;
+}
+
+let dmcLastTap = null; // { build, i, t } for double tap on a placed piece
+
+/**
+ * Pointer drag (mouse, pen and touch): a piece icon from the list, or a placed piece.
+ * Over the board it shows where it lands; let go outside the board and a placed piece is removed.
+ */
+function dmcStartDrag(e, ctx) {
+  const { boardEl, b, bk, shape, key, rot, from, grab, art, rerender } = ctx;
+  const { w, h } = dmcBoardDims(shape, b.reso);
+  const sx = e.clientX;
+  const sy = e.clientY;
+  let moving = false;
+  let float = null;
+  let last = null;
+  const cellPx = () => boardEl.querySelector(".dmc-cell")?.getBoundingClientRect().width || 40;
+  const clearGhost = () => boardEl.querySelectorAll(".is-ghost, .is-ghost-bad").forEach((c) => c.classList.remove("is-ghost", "is-ghost-bad"));
+  const others = from >= 0 ? b.board.filter((_, j) => j !== from) : b.board;
+  const target = (px, py) => {
+    const cell = document.elementFromPoint(px, py)?.closest(".dmc-cell");
+    if (!cell || !boardEl.contains(cell)) return null;
+    const placement = [key, rot, +cell.dataset.x - grab[0], +cell.dataset.y - grab[1]];
+    const cells = dmcFootprint(...placement, shape);
+    return { placement, cells, ok: dmcFits(dmcBoardGrid(others, shape, w, h), w, h, cells) };
+  };
+  const begin = () => {
+    moving = true;
+    const m = dmcRotate(dmcPieceCells(key, shape), rot);
+    const px = cellPx();
+    const base = dmcPieceCells(key, shape);
+    float = document.createElement("div");
+    float.className = "dmc-drag-float";
+    float.style.cssText = `width:${Math.max(...m.map((r) => r.length)) * px}px;height:${m.length * px}px;--gx:${(grab[0] + 0.5) * px}px;--gy:${(grab[1] + 0.5) * px}px`;
+    if (art) {
+      const img = document.createElement("img");
+      img.src = art;
+      img.alt = "";
+      img.style.cssText = `width:${Math.max(...base.map((r) => r.length)) * px}px;height:${base.length * px}px;--rot:${rot * 90}deg`;
+      float.appendChild(img);
+    } else float.innerHTML = dmcPieceOutlineSvg(m);
+    document.body.appendChild(float);
+    if (from >= 0) boardEl.querySelectorAll(`[data-i="${from}"]`).forEach((c) => c.classList.add("is-lifted"));
+    document.body.classList.add("dmc-dragging");
+  };
+  const move = (ev) => {
+    if (!moving) {
+      if (Math.hypot(ev.clientX - sx, ev.clientY - sy) < 6) return;
+      begin();
+    }
+    ev.preventDefault();
+    // Near the top or bottom edge the page scrolls, so the list can reach the board on phones.
+    const edge = 70;
+    if (ev.clientY < edge) window.scrollBy(0, -Math.ceil((edge - ev.clientY) / 4));
+    else if (ev.clientY > window.innerHeight - edge) window.scrollBy(0, Math.ceil((ev.clientY - window.innerHeight + edge) / 4));
+    float.style.left = `${ev.clientX}px`;
+    float.style.top = `${ev.clientY}px`;
+    clearGhost();
+    last = target(ev.clientX, ev.clientY);
+    float.classList.toggle("is-off", !last);
+    if (last) last.cells.forEach(([cx, cy]) => boardEl.querySelector(`[data-x="${cx}"][data-y="${cy}"]`)?.classList.add(last.ok ? "is-ghost" : "is-ghost-bad"));
+  };
+  const end = (ev) => {
+    document.removeEventListener("pointermove", move);
+    document.removeEventListener("pointerup", end);
+    document.removeEventListener("pointercancel", end);
+    if (!moving) return ctx.onTap?.();
+    float?.remove();
+    document.body.classList.remove("dmc-dragging");
+    // Swallow only the click this drag would fire.
+    const swallow = (ce) => {
+      ce.stopPropagation();
+      ce.preventDefault();
+    };
+    document.addEventListener("click", swallow, { capture: true, once: true });
+    setTimeout(() => document.removeEventListener("click", swallow, { capture: true }), 60);
+    const t = ev.type === "pointercancel" ? null : target(ev.clientX, ev.clientY);
+    if (t && t.ok) dmcSetBoard(b, [...others, t.placement]);
+    else if (!t && from >= 0 && ev.type !== "pointercancel") dmcSetBoard(b, others); // dropped off the board
+    rerender();
+  };
+  document.addEventListener("pointermove", move, { passive: false });
+  document.addEventListener("pointerup", end);
+  document.addEventListener("pointercancel", end);
 }
 
 function dmcBindBoard(host, name, rerender) {
@@ -761,21 +958,40 @@ function dmcBindBoard(host, name, rerender) {
     rerender();
   };
   host.querySelectorAll("[data-dmc-sel]").forEach((el) => {
-    el.addEventListener("click", () => pick(el));
+    el.addEventListener("click", (e) => {
+      if (e.target.closest(".dmc-inv-shape")) return; // the icon handles its own taps
+      pick(el);
+    });
     el.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
         pick(el);
       }
     });
-    // Drag a piece from the list onto the board.
-    el.addEventListener("dragstart", (e) => {
+    // Only the piece icon is dragged onto the board; the card stays in the list.
+    const icon = el.querySelector(".dmc-inv-shape");
+    icon?.addEventListener("pointerdown", (e) => {
+      if (e.button > 0 || el.classList.contains("is-empty")) return;
       const [bk, k] = el.dataset.dmcSel.split(".");
-      if (el.classList.contains("is-empty")) return e.preventDefault();
+      const boardEl = host.querySelector(`[data-dmc-board="${bk}"]`);
+      if (!boardEl) return;
+      e.preventDefault();
       const rot = dmcBoardSel && dmcBoardSel.build === bk && dmcBoardSel.key === k ? dmcBoardSel.rot : 0;
-      dmcDrag = { build: bk, key: k, rot, from: -1 };
-      e.dataTransfer.effectAllowed = "move";
-      e.dataTransfer.setData("text/plain", k);
+      const m = dmcRotate(dmcPieceCells(k, shape), rot);
+      const b = lab.builds[bk];
+      dmcStartDrag(e, {
+        boardEl, b, bk, shape, key: k, rot, from: -1,
+        grab: [Math.max(0, m[0].findIndex((v) => v)), 0],
+        art: dmcItemArt(k, name, b),
+        rerender,
+        onTap: () => {
+          // Tapping the icon of the piece in hand turns it; otherwise it picks the piece up.
+          if (dmcBoardSel && dmcBoardSel.build === bk && dmcBoardSel.key === k) {
+            dmcBoardSel.rot = (dmcBoardSel.rot + 1) % 4;
+            rerender();
+          } else pick(el);
+        },
+      });
     });
   });
   host.querySelectorAll("[data-dmc-reso-build]").forEach((el) =>
@@ -793,62 +1009,51 @@ function dmcBindBoard(host, name, rerender) {
       document.getElementById("dmc-reso")?.scrollIntoView({ behavior: "smooth", block: "start" });
     })
   );
-  host.querySelectorAll("[data-dmc-rotate]").forEach((el) =>
-    el.addEventListener("click", () => {
-      if (!dmcBoardSel) return;
-      dmcBoardSel.rot = (dmcBoardSel.rot + 1) % 4;
-      rerender();
-    })
-  );
   host.querySelectorAll("[data-dmc-board]").forEach((boardEl) => {
     const bk = boardEl.dataset.dmcBoard;
     const b = lab.builds[bk];
     const { w, h } = dmcBoardDims(shape, b.reso);
     const clearGhost = () => boardEl.querySelectorAll(".is-ghost, .is-ghost-bad").forEach((c) => c.classList.remove("is-ghost", "is-ghost-bad"));
+    const flashBad = (i) =>
+      boardEl.querySelectorAll(`[data-i="${i}"]`).forEach((c) => {
+        c.classList.remove("is-shake");
+        void c.offsetWidth;
+        c.classList.add("is-shake");
+      });
     boardEl.addEventListener("mouseover", (e) => {
       const cell = e.target.closest(".dmc-cell");
       clearGhost();
-      if (!cell || !dmcBoardSel || dmcBoardSel.build !== bk) return;
+      if (!cell || !dmcBoardSel || dmcBoardSel.build !== bk || document.body.classList.contains("dmc-dragging")) return;
       const [k, r, x, y] = dmcPlacementAt(shape, dmcBoardSel.key, dmcBoardSel.rot, +cell.dataset.x, +cell.dataset.y);
       const cells = dmcFootprint(k, r, x, y, shape);
       const ok = dmcFits(dmcBoardGrid(b.board, shape, w, h), w, h, cells);
       cells.forEach(([cx, cy]) => boardEl.querySelector(`[data-x="${cx}"][data-y="${cy}"]`)?.classList.add(ok ? "is-ghost" : "is-ghost-bad"));
     });
     boardEl.addEventListener("mouseleave", clearGhost);
-    // Drag: from the list, or a placed piece to a new spot (dropping outside puts it back).
-    boardEl.addEventListener("dragstart", (e) => {
+    // A placed piece: drag to move it (off the board removes it), tap twice to turn it.
+    boardEl.addEventListener("pointerdown", (e) => {
       const cell = e.target.closest(".dmc-cell[data-i]");
-      if (!cell) return;
-      const p = b.board[+cell.dataset.i];
-      dmcDrag = { build: bk, key: p[0], rot: p[1], from: +cell.dataset.i };
-      e.dataTransfer.effectAllowed = "move";
-      e.dataTransfer.setData("text/plain", p[0]);
-    });
-    const dropTarget = (e) => {
-      const cell = e.target.closest(".dmc-cell");
-      if (!cell || !dmcDrag || dmcDrag.build !== bk) return null;
-      const placement = dmcPlacementAt(shape, dmcDrag.key, dmcDrag.rot, +cell.dataset.x, +cell.dataset.y);
-      const others = dmcDrag.from >= 0 ? b.board.filter((_, j) => j !== dmcDrag.from) : b.board;
-      const cells = dmcFootprint(...placement, shape);
-      return { placement, others, cells, ok: dmcFits(dmcBoardGrid(others, shape, w, h), w, h, cells) };
-    };
-    boardEl.addEventListener("dragover", (e) => {
-      const t = dropTarget(e);
-      if (!t) return;
+      if (!cell || e.button > 0) return;
       e.preventDefault();
-      clearGhost();
-      t.cells.forEach(([cx, cy]) => boardEl.querySelector(`[data-x="${cx}"][data-y="${cy}"]`)?.classList.add(t.ok ? "is-ghost" : "is-ghost-bad"));
-    });
-    boardEl.addEventListener("dragleave", (e) => {
-      if (!boardEl.contains(e.relatedTarget)) clearGhost();
-    });
-    boardEl.addEventListener("drop", (e) => {
-      const t = dropTarget(e);
-      dmcDrag = null;
-      if (!t) return;
-      e.preventDefault();
-      if (t.ok) dmcSetBoard(b, [...t.others, t.placement]);
-      rerender();
+      const i = +cell.dataset.i;
+      const [k, rot, px, py] = b.board[i];
+      dmcStartDrag(e, {
+        boardEl, b, bk, shape, key: k, rot, from: i,
+        grab: [+cell.dataset.x - px, +cell.dataset.y - py],
+        art: dmcItemArt(k, name, b),
+        rerender,
+        onTap: () => {
+          const now = Date.now();
+          const prev = dmcLastTap;
+          dmcLastTap = { build: bk, i, t: now };
+          if (!prev || prev.build !== bk || prev.i !== i || now - prev.t > 450) return;
+          dmcLastTap = null;
+          const next = dmcRotatePlaced(b.board, i, shape, w, h);
+          if (!next) return flashBad(i);
+          dmcSetBoard(b, next);
+          rerender();
+        },
+      });
     });
     boardEl.addEventListener("contextmenu", (e) => {
       const cell = e.target.closest(".dmc-cell[data-i]");
@@ -857,19 +1062,11 @@ function dmcBindBoard(host, name, rerender) {
       dmcSetBoard(b, b.board.filter((_, i) => i !== +cell.dataset.i));
       rerender();
     });
+    // With a piece in hand: tap an empty cell to put it down.
     boardEl.addEventListener("click", (e) => {
       const cell = e.target.closest(".dmc-cell");
-      if (!cell) return;
+      if (!cell || cell.dataset.i != null) return;
       const sel = dmcBoardSel && dmcBoardSel.build === bk ? dmcBoardSel : null;
-      if (cell.dataset.i != null) {
-        // Pick the piece up: it leaves the board and goes into the hand with its turn.
-        const i = +cell.dataset.i;
-        const p = b.board[i];
-        dmcSetBoard(b, b.board.filter((_, j) => j !== i));
-        dmcBoardSel = { build: bk, key: p[0], rot: p[1] };
-        rerender();
-        return;
-      }
       if (!sel) return;
       const placement = dmcPlacementAt(shape, sel.key, sel.rot, +cell.dataset.x, +cell.dataset.y);
       const cells = dmcFootprint(...placement, shape);
@@ -889,11 +1086,19 @@ function dmcBindBoard(host, name, rerender) {
       rerender();
     })
   );
-  host.querySelectorAll("[data-dmc-autofill]").forEach((el) =>
-    el.addEventListener("click", () => {
-      const b = lab.builds[el.dataset.dmcAutofill];
-      dmcSetBoard(b, dmcPackFitting(shape, b.reso, dmcDefaultPieces(shape, b.reso)));
+  host.querySelectorAll("[data-dmc-infobook]").forEach((el) =>
+    el.addEventListener("change", () => {
+      const codes = dmcInfobookCodes(name);
+      const entry = codes[+el.value];
+      if (!entry) return;
+      const b = lab.builds[el.dataset.dmcInfobook];
       dmcBoardSel = null;
+      if (!dmcApplyResoCode(name, b, entry[1])) {
+        el.value = "";
+        if (typeof showToast === "function") showToast(dmcT("infobookResoBad"));
+        else alert(dmcT("infobookResoBad"));
+        return;
+      }
       rerender();
     })
   );
@@ -906,10 +1111,6 @@ function dmcBindBoard(host, name, rerender) {
     })
   );
 }
-
-document.addEventListener("dragend", () => {
-  dmcDrag = null;
-});
 
 document.addEventListener("keydown", (e) => {
   if (!dmcBoardSel || !document.querySelector("[data-dmc-board]")) return;
@@ -1280,7 +1481,6 @@ function dmcRenderLab(host) {
   const profile = dmcProfile(name);
   const sheet = dmcSheetMember(name);
   const aff = dmcAfflatusIcon(name);
-  const dmgType = profile?.dmgType || "";
   const prio = dmcPriority(name, "A");
 
   host.innerHTML = `
@@ -1293,8 +1493,6 @@ function dmcRenderLab(host) {
             <span class="dmc-char-meta">
               ${dmcStars(dmcRarity(name))}
               ${aff ? `<img class="dmc-aff-icon" src="${escapeHtml(aff)}" alt="" />` : ""}
-              ${dmgType ? `<span class="dmc-tag">${escapeHtml(dmcT(dmgType === "Mental" ? "mental" : "reality"))}</span>` : ""}
-              <span class="dmc-tag">${escapeHtml(dmcShapeLabel(shape))}</span>
             </span>
           </span>
           <span class="dmc-char-change">${escapeHtml(dmcT("change"))}</span>

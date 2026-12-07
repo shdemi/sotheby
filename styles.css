@@ -25867,8 +25867,8 @@ html[lang="vi"] .credits-board-title { font-family: var(--georgia); }
 
 .dmc-pattern.is-active {
   border-color: var(--pat, #D05126);
+  background: color-mix(in srgb, var(--pat, #D05126) 12%, rgb(var(--s-101010)));
   color: #ffffff;
-  box-shadow: inset 0 -2px 0 var(--pat, #D05126);
 }
 
 .dmc-pattern-stats {
@@ -25921,8 +25921,90 @@ html[lang="vi"] .credits-board-title { font-family: var(--georgia); }
   position: relative;
 }
 
+/* With the game art on top the cell keeps the board's own colour, as in game. */
 .dmc-cell.is-filled.has-art {
-  background: color-mix(in srgb, var(--tone, #6e6e6c) 22%, rgb(var(--s-0c0c0c)));
+  background: rgb(var(--s-1b1b1b));
+  border-width: 1px;
+  border-radius: 0;
+}
+
+.dmc-cell.is-filled {
+  touch-action: none;
+}
+
+.dmc-cell.is-lifted {
+  opacity: 0.35;
+}
+
+.dmc-cell.is-shake {
+  animation: dmc-shake 0.3s ease;
+}
+
+@keyframes dmc-shake {
+  25% { transform: translateX(-2px); background: rgba(160, 68, 59, 0.55); }
+  75% { transform: translateX(2px); background: rgba(160, 68, 59, 0.55); }
+}
+
+.dmc-drag-float {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  transform: translate(calc(-1 * var(--gx)), calc(-1 * var(--gy)));
+  opacity: 0.9;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.6));
+}
+
+.dmc-drag-float.is-off {
+  opacity: 0.5;
+}
+
+.dmc-drag-float img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(var(--rot, 0deg));
+}
+
+.dmc-drag-float .dmc-outline-svg {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+}
+
+body.dmc-dragging,
+body.dmc-dragging * {
+  cursor: grabbing !important;
+  user-select: none;
+}
+
+.dmc-infobook {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 30px;
+  max-width: 240px;
+  padding: 0 24px 0 10px;
+  background-color: rgb(var(--s-101010));
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0h10L5 6z' fill='%23B5B5B3'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 8px 5px;
+  border: 1px solid rgb(var(--s-3a3a3a));
+  border-radius: 4px;
+  color: #ECE5D9;
+  font-family: var(--primary-font);
+  font-size: 0.76rem;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.dmc-infobook:hover {
+  border-color: rgba(237, 125, 49, 0.75);
+}
+
+.dmc-infobook option {
+  background: rgb(var(--s-212121));
+  color: #ffffff;
 }
 
 .dmc-art {
@@ -26102,7 +26184,7 @@ html[lang="vi"] .credits-board-title { font-family: var(--georgia); }
   padding: 6px;
   border: 1px solid transparent;
   border-radius: 5px;
-  cursor: grab;
+  cursor: pointer;
   user-select: none;
 }
 
@@ -26123,6 +26205,8 @@ html[lang="vi"] .credits-board-title { font-family: var(--georgia); }
 
 .dmc-inv-shape {
   position: relative;
+  cursor: grab;
+  touch-action: none;
   flex: 0 0 74px;
   display: flex;
   align-items: flex-start;
