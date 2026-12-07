@@ -41,10 +41,10 @@ TEAMS = [
      "title": {"en": "Igor Burn", "cn": "伊戈尔 燃烧队", "vi": "Igor Thiêu đốt"}},
     {"file": "3.9珐琅眼术具计算表.xlsx", "id": "coppelia-tools", "patch": "3.9", "focus": "珐琅眼",
      "title": {"en": "Coppélia Incant Tools", "cn": "珐琅眼 术具队", "vi": "Coppélia Thuật cụ"}},
-    {"file": "余辉计算表-紫水晶.xlsx", "id": "beryl-afterglow-purple", "patch": "", "focus": "贝丽尔",
-     "title": {"en": "Beryl Afterglow (Purple Crystal)", "cn": "贝丽尔 余辉队（紫水晶）", "vi": "Beryl Dư huy (Thủy tinh tím)"}},
-    {"file": "余辉计算表-蓝水晶.xlsx", "id": "beryl-afterglow-blue", "patch": "", "focus": "贝丽尔",
-     "title": {"en": "Beryl Afterglow (Blue Crystal)", "cn": "贝丽尔 余辉队（蓝水晶）", "vi": "Beryl Dư huy (Thủy tinh xanh)"}},
+    # The blue-crystal sheet (余辉计算表-蓝水晶.xlsx) is the same team with another
+    # crystal; the owner asked to show only one Beryl Afterglow team.
+    {"file": "余辉计算表-紫水晶.xlsx", "id": "beryl-afterglow", "patch": "", "focus": "贝丽尔",
+     "title": {"en": "Beryl Afterglow", "cn": "贝丽尔 余辉队", "vi": "Beryl Dư huy"}},
 ]
 
 PIECE_KEYS = {
