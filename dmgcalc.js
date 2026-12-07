@@ -132,8 +132,8 @@ function dmcEnsureData() {
       .then((r) => (r.ok ? r.json() : fallback))
       .catch(() => fallback);
   dmcLoading = Promise.all([
-    get("data/character_stats.json?v=20261207e", { characters: {}, patterns: {}, resonance: { pieces: {}, boards: {} } }),
-    get("data/dmg_calc_teams.json?v=20261207e", { teams: [], nameZh: {} }),
+    get("data/character_stats.json?v=20261207f", { characters: {}, patterns: {}, resonance: { pieces: {}, boards: {} } }),
+    get("data/dmg_calc_teams.json?v=20261207f", { teams: [], nameZh: {} }),
   ]).then(([stats, teams]) => {
     dmcStats = stats;
     dmcTeams = teams;
@@ -281,10 +281,359 @@ function dmcPieceStats(key, shape, reso) {
 function dmcBoardUsage(shape, build) {
   const board = dmcBoard(shape, build.reso);
   const pieces = dmcStats?.resonance?.pieces || {};
-  let used = 5; // the main piece
+  let used = Array.isArray(build.board) && !build.board.some((p) => p[0] === "main") ? 0 : 5; // the main piece
   for (const key of DMC_PIECE_ORDER) used += dmcNum(build.pieces[key]) * (pieces[key]?.size || 0);
   return { used, cap: board?.cells || 49, board };
 }
+
+/* ---------------- resonance board (7x7 placement, as in game) ---------------- */
+// A build's board is a list of [pieceKey, quarterTurnsClockwise, column, row]; "main" is the
+// character's main piece. Same convention as the game's talent_scheme rows (checked on all 120).
+
+let dmcBoardSel = null; // { build: "A" | "B", key, rot }
+
+function dmcRotate(cells, rot) {
+  let m = cells;
+  for (let i = 0; i < ((rot % 4) + 4) % 4; i++) {
+    const rows = m.length;
+    const cols = Math.max(...m.map((r) => r.length));
+    const out = Array.from({ length: cols }, () => Array(rows).fill(0));
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) out[x][rows - 1 - y] = m[y][x] || 0;
+    m = out;
+  }
+  return m;
+}
+
+function dmcPieceCells(key, shape) {
+  if (key === "main") return dmcStats?.resonance?.mains?.[shape] || [[1]];
+  return dmcStats?.resonance?.pieces?.[key]?.cells || [[1]];
+}
+
+function dmcBoardDims(shape, reso) {
+  const b = dmcBoard(shape, reso);
+  return { w: b?.w || 7, h: b?.h || 7 };
+}
+
+/** Cells a placement covers, as [x, y]. */
+function dmcFootprint(key, rot, x, y, shape) {
+  const out = [];
+  dmcRotate(dmcPieceCells(key, shape), rot).forEach((row, dy) => row.forEach((v, dx) => v && out.push([x + dx, y + dy])));
+  return out;
+}
+
+/** grid[y][x] = index into board, or -1. */
+function dmcBoardGrid(board, shape, w, h) {
+  const grid = Array.from({ length: h }, () => Array(w).fill(-1));
+  (board || []).forEach(([key, rot, x, y], i) => {
+    for (const [cx, cy] of dmcFootprint(key, rot, x, y, shape)) if (cy >= 0 && cy < h && cx >= 0 && cx < w) grid[cy][cx] = i;
+  });
+  return grid;
+}
+
+function dmcFits(grid, w, h, cells) {
+  return cells.every(([x, y]) => x >= 0 && y >= 0 && x < w && y < h && grid[y][x] === -1);
+}
+
+function dmcCountsFromBoard(board) {
+  const out = { L: 0, J: 0, S: 0, O: 0, T: 0, I: 0, tri: 0, duo: 0, dmg1: 0, Z: 0, red1: 0 };
+  for (const [key] of board || []) if (key in out) out[key] += 1;
+  return out;
+}
+
+function dmcGameLayout(shape, reso) {
+  return JSON.parse(JSON.stringify(dmcBoard(shape, reso)?.layout || []));
+}
+
+/**
+ * Packs piece counts onto the board. Walks the cells in reading order: the first empty cell is
+ * either covered by a piece (any type left, any turn, that piece's first cell on it) or left as
+ * a hole while the spare-cell budget allows. Identical pieces are grouped, so the search stays
+ * small. Returns null when the pieces cannot all fit (or the search runs too long).
+ */
+function dmcPackBoard(shape, reso, counts) {
+  const { w, h } = dmcBoardDims(shape, reso);
+  const pieces = dmcStats?.resonance?.pieces || {};
+  const left = { main: 1 };
+  let need = (dmcPieceCells("main", shape).flat().filter(Boolean).length);
+  for (const key of DMC_PIECE_ORDER) {
+    const n = dmcNum(counts[key]);
+    if (n > 0) {
+      left[key] = n;
+      need += n * (pieces[key]?.size || 1);
+    }
+  }
+  let holes = w * h - need;
+  if (holes < 0) return null;
+  const types = Object.keys(left).sort((a, b) => (a === "main" ? -1 : b === "main" ? 1 : (pieces[b]?.size || 1) - (pieces[a]?.size || 1)));
+  const turns = {};
+  for (const k of types) {
+    const seen = new Set();
+    turns[k] = [];
+    for (let r = 0; r < 4; r++) {
+      const m = dmcRotate(dmcPieceCells(k, shape), r);
+      const sig = JSON.stringify(m);
+      if (seen.has(sig)) continue;
+      seen.add(sig);
+      const cells = [];
+      m.forEach((row, dy) => row.forEach((v, dx) => v && cells.push([dx, dy])));
+      const dx0 = m[0].findIndex((v) => v);
+      turns[k].push({ r, dx0, cells });
+    }
+  }
+  const grid = new Int8Array(w * h);
+  const placed = [];
+  let budget = 400000;
+  const step = (from) => {
+    let idx = from;
+    while (idx < w * h && grid[idx]) idx++;
+    if (idx >= w * h) return types.every((k) => left[k] === 0);
+    if (--budget < 0) return false;
+    const x = idx % w;
+    const y = (idx / w) | 0;
+    for (const k of types) {
+      if (!left[k]) continue;
+      for (const t of turns[k]) {
+        const ox = x - t.dx0;
+        let ok = true;
+        for (const [cx, cy] of t.cells) {
+          const X = ox + cx;
+          const Y = y + cy;
+          if (X < 0 || X >= w || Y >= h || grid[Y * w + X]) {
+            ok = false;
+            break;
+          }
+        }
+        if (!ok) continue;
+        for (const [cx, cy] of t.cells) grid[(y + cy) * w + ox + cx] = 1;
+        left[k]--;
+        placed.push([k, t.r, ox, y]);
+        if (step(idx + 1)) return true;
+        placed.pop();
+        left[k]++;
+        for (const [cx, cy] of t.cells) grid[(y + cy) * w + ox + cx] = 0;
+      }
+    }
+    if (holes > 0) {
+      holes--;
+      grid[idx] = 2;
+      if (step(idx + 1)) return true;
+      grid[idx] = 0;
+      holes++;
+    }
+    return false;
+  };
+  return step(0) ? placed : null;
+}
+
+/** Packs counts; when they cannot all fit, drops the least useful pieces one at a time. */
+function dmcPackFitting(shape, reso, counts) {
+  const c = { ...counts };
+  const dropOrder = ["red1", "Z", "dmg1", "duo", "tri", "I", "T", "O", "S", "L", "J"];
+  for (let tries = 0; tries < 40; tries++) {
+    const board = dmcPackBoard(shape, reso, c);
+    if (board) return board;
+    const k = dropOrder.find((key) => dmcNum(c[key]) > 0);
+    if (!k) break;
+    c[k] -= 1;
+  }
+  return dmcGameLayout(shape, reso);
+}
+
+/** Makes sure a build has a board; old saves and sheet presets only have counts. */
+function dmcEnsureBoard(build, shape) {
+  if (Array.isArray(build.board) && build.boardShape === shape) return;
+  build.boardShape = shape;
+  build.board = dmcPackFitting(shape, build.reso, build.pieces || {});
+  build.pieces = dmcCountsFromBoard(build.board);
+}
+
+function dmcSetBoard(build, board) {
+  build.board = board;
+  build.pieces = dmcCountsFromBoard(board);
+}
+
+/** After a resonance change: drop the pieces the new level does not hand out. */
+function dmcTrimBoard(build, shape) {
+  const inv = dmcBoard(shape, build.reso)?.pieces || {};
+  const { w, h } = dmcBoardDims(shape, build.reso);
+  const used = {};
+  const kept = [];
+  for (const p of build.board || []) {
+    const [key, rot, x, y] = p;
+    const inside = dmcFootprint(key, rot, x, y, shape).every(([cx, cy]) => cx < w && cy < h);
+    if (!inside) continue;
+    if (key !== "main") {
+      used[key] = (used[key] || 0) + 1;
+      if (used[key] > (inv[key]?.count || 0)) continue;
+    }
+    kept.push(p);
+  }
+  dmcSetBoard(build, kept);
+}
+
+function dmcPieceTone(key) {
+  if (key === "main") return "main";
+  if (["O", "T", "I"].includes(key)) return "atk";
+  if (["J", "duo", "L", "tri"].includes(key)) return "crit";
+  if (["S", "dmg1"].includes(key)) return "dmg";
+  return "def";
+}
+
+function dmcBoardHtml(key, shape, b) {
+  const { w, h } = dmcBoardDims(shape, b.reso);
+  const grid = dmcBoardGrid(b.board, shape, w, h);
+  const inv = dmcBoard(shape, b.reso)?.pieces || {};
+  const counts = dmcCountsFromBoard(b.board);
+  const pieces = dmcStats?.resonance?.pieces || {};
+  const color = typeof getPatternColor === "function" ? getPatternColor(b.pattern) : "";
+  const sel = dmcBoardSel && dmcBoardSel.build === key ? dmcBoardSel : null;
+  const mainPlaced = (b.board || []).some((p) => p[0] === "main");
+  const cells = [];
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++) {
+      const i = grid[y][x];
+      const p = i >= 0 ? b.board[i] : null;
+      const edge = (nx, ny) => (ny < 0 || ny >= h || nx < 0 || nx >= w || grid[ny][nx] !== i ? 1 : 0);
+      const cls = p
+        ? ` is-filled tone-${dmcPieceTone(p[0])}${edge(x, y - 1) ? " e-t" : ""}${edge(x + 1, y) ? " e-r" : ""}${edge(x, y + 1) ? " e-b" : ""}${edge(x - 1, y) ? " e-l" : ""}`
+        : "";
+      cells.push(`<span class="dmc-cell${cls}" data-x="${x}" data-y="${y}"${p ? ` data-i="${i}" title="${escapeHtml(dmcT(p[0] === "main" ? "mainPiece" : "piece." + p[0]))}"` : ""}></span>`);
+    }
+  const chip = (k) => {
+    const have = k === "main" ? 1 : inv[k]?.count || 0;
+    const n = k === "main" ? (mainPlaced ? 1 : 0) : counts[k];
+    const left = have - n;
+    const s = k === "main" ? null : dmcPieceStats(k, shape, b.reso);
+    const tip = k === "main" ? dmcT("mainPiece") : `${dmcT("piece." + k)} · ${dmcStatLine(s) || dmcT("noOffense")}`;
+    const svgCells = dmcRotate(dmcPieceCells(k, shape), sel && sel.key === k ? sel.rot : 0);
+    return `<button type="button" class="dmc-piece-chip tone-${dmcPieceTone(k)}${sel && sel.key === k ? " is-active" : ""}${left <= 0 ? " is-empty" : ""}" data-dmc-sel="${key}.${k}" title="${escapeHtml(tip)}"${left <= 0 && !(sel && sel.key === k) ? " disabled" : ""}>
+      ${dmcPieceSvg(svgCells)}<span class="dmc-chip-count">${left}</span></button>`;
+  };
+  const keys = ["main", ...DMC_PIECE_ORDER.filter((k) => pieces[k] && (inv[k]?.count || 0) > 0)];
+  return `
+    <div class="dmc-board-wrap">
+      <div class="dmc-board${sel ? " is-placing" : ""}" style="--w:${w};--h:${h};--pat:${escapeHtml(color || "#D05126")}" data-dmc-board="${key}" role="grid" aria-label="${escapeHtml(dmcT("resonance"))}">${cells.join("")}</div>
+      <div class="dmc-board-side">
+        <div class="dmc-piece-tray">${keys.map(chip).join("")}</div>
+        <div class="dmc-board-hint">${escapeHtml(dmcT(sel ? "boardHintPlace" : "boardHint"))}</div>
+        <div class="dmc-board-tools">
+          <button type="button" class="dmc-link-btn" data-dmc-rotate="${key}"${sel ? "" : " disabled"}>↻ ${escapeHtml(dmcT("rotate"))}</button>
+          <button type="button" class="dmc-link-btn" data-dmc-layout="${key}" title="${escapeHtml(dmcT("gameLayoutHint"))}">${escapeHtml(dmcT("gameLayout"))}</button>
+          <button type="button" class="dmc-link-btn" data-dmc-autofill="${key}" title="${escapeHtml(dmcT("autofillHint"))}">${escapeHtml(dmcT("autofill"))}</button>
+          <button type="button" class="dmc-link-btn" data-dmc-clear="${key}">${escapeHtml(dmcT("clearBoard"))}</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+/** Placement anchored so the cell under the pointer is the piece's first filled cell. */
+function dmcPlacementAt(shape, key, rot, x, y) {
+  const m = dmcRotate(dmcPieceCells(key, shape), rot);
+  const dx = m[0].findIndex((v) => v);
+  return [key, rot, x - Math.max(0, dx), y];
+}
+
+function dmcBindBoard(host, name, rerender) {
+  const lab = dmcState.lab;
+  const shape = dmcShapeOf(name);
+  host.querySelectorAll("[data-dmc-sel]").forEach((el) =>
+    el.addEventListener("click", () => {
+      const [bk, k] = el.dataset.dmcSel.split(".");
+      dmcBoardSel = dmcBoardSel && dmcBoardSel.build === bk && dmcBoardSel.key === k ? null : { build: bk, key: k, rot: 0 };
+      rerender();
+    })
+  );
+  host.querySelectorAll("[data-dmc-rotate]").forEach((el) =>
+    el.addEventListener("click", () => {
+      if (!dmcBoardSel) return;
+      dmcBoardSel.rot = (dmcBoardSel.rot + 1) % 4;
+      rerender();
+    })
+  );
+  host.querySelectorAll("[data-dmc-board]").forEach((boardEl) => {
+    const bk = boardEl.dataset.dmcBoard;
+    const b = lab.builds[bk];
+    const { w, h } = dmcBoardDims(shape, b.reso);
+    const clearGhost = () => boardEl.querySelectorAll(".is-ghost, .is-ghost-bad").forEach((c) => c.classList.remove("is-ghost", "is-ghost-bad"));
+    boardEl.addEventListener("mouseover", (e) => {
+      const cell = e.target.closest(".dmc-cell");
+      clearGhost();
+      if (!cell || !dmcBoardSel || dmcBoardSel.build !== bk) return;
+      const [k, r, x, y] = dmcPlacementAt(shape, dmcBoardSel.key, dmcBoardSel.rot, +cell.dataset.x, +cell.dataset.y);
+      const cells = dmcFootprint(k, r, x, y, shape);
+      const ok = dmcFits(dmcBoardGrid(b.board, shape, w, h), w, h, cells);
+      cells.forEach(([cx, cy]) => boardEl.querySelector(`[data-x="${cx}"][data-y="${cy}"]`)?.classList.add(ok ? "is-ghost" : "is-ghost-bad"));
+    });
+    boardEl.addEventListener("mouseleave", clearGhost);
+    boardEl.addEventListener("contextmenu", (e) => {
+      const cell = e.target.closest(".dmc-cell[data-i]");
+      if (!cell) return;
+      e.preventDefault();
+      dmcSetBoard(b, b.board.filter((_, i) => i !== +cell.dataset.i));
+      rerender();
+    });
+    boardEl.addEventListener("click", (e) => {
+      const cell = e.target.closest(".dmc-cell");
+      if (!cell) return;
+      const sel = dmcBoardSel && dmcBoardSel.build === bk ? dmcBoardSel : null;
+      if (cell.dataset.i != null) {
+        // Pick the piece up: it leaves the board and goes into the hand with its turn.
+        const i = +cell.dataset.i;
+        const p = b.board[i];
+        dmcSetBoard(b, b.board.filter((_, j) => j !== i));
+        dmcBoardSel = { build: bk, key: p[0], rot: p[1] };
+        rerender();
+        return;
+      }
+      if (!sel) return;
+      const placement = dmcPlacementAt(shape, sel.key, sel.rot, +cell.dataset.x, +cell.dataset.y);
+      const cells = dmcFootprint(...placement, shape);
+      if (!dmcFits(dmcBoardGrid(b.board, shape, w, h), w, h, cells)) return;
+      dmcSetBoard(b, [...b.board, placement]);
+      const inv = dmcBoard(shape, b.reso)?.pieces || {};
+      const left = sel.key === "main" ? 0 : (inv[sel.key]?.count || 0) - b.pieces[sel.key];
+      if (left <= 0) dmcBoardSel = null;
+      rerender();
+    });
+  });
+  host.querySelectorAll("[data-dmc-layout]").forEach((el) =>
+    el.addEventListener("click", () => {
+      const b = lab.builds[el.dataset.dmcLayout];
+      dmcSetBoard(b, dmcGameLayout(shape, b.reso));
+      dmcBoardSel = null;
+      rerender();
+    })
+  );
+  host.querySelectorAll("[data-dmc-autofill]").forEach((el) =>
+    el.addEventListener("click", () => {
+      const b = lab.builds[el.dataset.dmcAutofill];
+      dmcSetBoard(b, dmcPackFitting(shape, b.reso, dmcDefaultPieces(shape, b.reso)));
+      dmcBoardSel = null;
+      rerender();
+    })
+  );
+  host.querySelectorAll("[data-dmc-clear]").forEach((el) =>
+    el.addEventListener("click", () => {
+      const b = lab.builds[el.dataset.dmcClear];
+      dmcSetBoard(b, (b.board || []).filter((p) => p[0] === "main"));
+      dmcBoardSel = null;
+      rerender();
+    })
+  );
+}
+
+document.addEventListener("keydown", (e) => {
+  if (!dmcBoardSel || !document.querySelector("[data-dmc-board]")) return;
+  if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  if (e.key === "r" || e.key === "R") {
+    dmcBoardSel.rot = (dmcBoardSel.rot + 1) % 4;
+    dmcSave();
+    renderDmgCalcBoard();
+  } else if (e.key === "Escape") {
+    dmcBoardSel = null;
+    renderDmgCalcBoard();
+  }
+});
 
 /** Everything the formula needs for one build, before and after battle buffs. */
 function dmcEvalBuild(name, build, lab, overrides) {
@@ -329,7 +678,7 @@ function dmcEvalBuild(name, build, lab, overrides) {
     critDef: dmcNum(lab.boss.critDef) / 100,
     might,
     mult: dmcNum(lab.mult, 100) / 100,
-    afflatus: dmcNum(lab.boss.afflatus, 1),
+    afflatus: dmcNum(lab.boss.afflatus, 1) > 1 ? 1.3 : 1,
   });
   return {
     shape,
@@ -358,11 +707,13 @@ function dmcCritTerm(cr, cdNet) {
 }
 
 function dmcHit(p) {
-  const atkDef = Math.max(0, p.atk - p.def * (1 - p.defShred) * (1 - p.pen));
-  const dmgMult = Math.max(0, 1 + p.dmg - p.dmgRed);
-  const cdNet = Math.max(1, p.cd - p.critDef);
+  // Floors as measured in game: ATK−DEF never drops under 10% of ATK, the DMG bonus term
+  // under 0.3, the crit multiplier (Crit DMG − Crit DEF) under 1.1, Might under 0.
+  const atkDef = Math.max(p.atk * 0.1, p.atk - Math.max(0, p.def * (1 - p.defShred) * (1 - p.pen)));
+  const dmgMult = Math.max(0.3, 1 + p.dmg - p.dmgRed);
+  const cdNet = Math.max(1.1, p.cd - p.critDef);
   const crit = dmcCritTerm(p.cr, cdNet);
-  const mightMult = 1 + p.might;
+  const mightMult = Math.max(0, 1 + p.might);
   const base = atkDef * dmgMult * mightMult * p.mult * p.afflatus;
   return { atkDef, dmgMult, cdNet, crit, mightMult, nonCrit: base, critHit: base * cdNet, expected: base * crit, excessCr: Math.max(0, p.cr - 1) };
 }
@@ -531,6 +882,7 @@ function dmcApplyCharacterDefaults(name) {
       b.pattern = pats.includes(rec.pattern) ? rec.pattern : pats.find((p) => p !== "Placidity") || pats[0] || "";
       b.pieces = dmcDefaultPieces(shape, 15);
     }
+    b.board = null;
     b.psychube = rec.chubes[i] || rec.chubes[0] || b.psychube || dmcTopChube();
     if (i === 1) {
       // B starts as A with the second pattern / psychube, so the diff means something.
@@ -578,6 +930,7 @@ function dmcApplySheetPreset(b, m) {
     T: Math.min(2, ti), I: Math.max(0, ti - Math.min(2, ti)),
     tri: dmcNum(p.tri), duo: dmcNum(p.duo), dmg1: dmcNum(p.dmg1), Z: dmcNum(p.Z), red1: dmcNum(p.red1),
   };
+  b.board = null; // packed onto the 7x7 board on the next render
   const tr = m.triggered || {};
   const might = dmcNum(tr.incantMight) || dmcNum(tr.ultMight);
   b.extra = {
@@ -624,6 +977,8 @@ function dmcRenderLab(host) {
   const lab = dmcState.lab;
   const name = dmcLabCharacter();
   const shape = dmcShapeOf(name);
+  dmcEnsureBoard(lab.builds.A, shape);
+  dmcEnsureBoard(lab.builds.B, shape);
   const resA = dmcEvalBuild(name, lab.builds.A, lab);
   const resB = dmcEvalBuild(name, lab.builds.B, lab);
   const diff = resA.hit.expected > 0 ? resB.hit.expected / resA.hit.expected - 1 : 0;
@@ -774,31 +1129,7 @@ function dmcBuildCardHtml(key, name, shape, res, other) {
           .join("")}
       </div>
       <div class="dmc-pattern-stats" data-dmc-live="patstats-${key}">${escapeHtml(dmcStatLine(res.pat))}</div>
-      <div class="dmc-pieces">
-        ${DMC_PIECE_ORDER.filter((k) => pieces[k])
-          .map((k) => {
-            const n = dmcNum(b.pieces[k]);
-            const have = board?.pieces?.[k]?.count ?? 0;
-            const s = dmcPieceStats(k, shape, b.reso);
-            return `<div class="dmc-piece${n > have ? " is-over" : ""}${n ? " is-used" : ""}" title="${escapeHtml(dmcStatLine(s) || dmcT("noOffense"))}">
-              ${dmcPieceSvg(pieces[k].cells)}
-              <div class="dmc-piece-info">
-                <span class="dmc-piece-name">${escapeHtml(dmcT("piece." + k))}</span>
-                <span class="dmc-piece-stat">${escapeHtml(dmcStatLine(s) || "—")}</span>
-              </div>
-              <div class="dmc-stepper">
-                <button type="button" data-dmc-step="${key}.${k}" data-delta="-1" aria-label="-1">−</button>
-                <span class="dmc-step-val">${n}<em>/${have}</em></span>
-                <button type="button" data-dmc-step="${key}.${k}" data-delta="1" aria-label="+1">+</button>
-              </div>
-            </div>`;
-          })
-          .join("")}
-      </div>
-      <div class="dmc-board-tools">
-        <button type="button" class="dmc-link-btn" data-dmc-autofill="${key}">${escapeHtml(dmcT("autofill"))}</button>
-        <button type="button" class="dmc-link-btn" data-dmc-clear="${key}">${escapeHtml(dmcT("clearBoard"))}</button>
-      </div>
+      ${dmcBoardHtml(key, shape, b)}
     </div>
 
     <details class="dmc-block dmc-extra"${Object.values(b.extra).some((v) => dmcNum(v)) ? " open" : ""}>
@@ -966,7 +1297,6 @@ function dmcSharedHtml() {
         <span class="dmc-label">${escapeHtml(dmcT("afflatus"))}</span>
         <div class="dmc-seg dmc-seg-sm">
           ${[
-            [0.8, "affWeak"],
             [1, "affNeutral"],
             [1.3, "affStrong"],
           ]
@@ -1058,11 +1388,7 @@ function dmcBindLab(host, name) {
         const raw = el.dataset.val;
         if (field === "pattern") b.pattern = raw;
         else b[field] = dmcNum(raw);
-        if (field === "reso") {
-          const shape = dmcShapeOf(name);
-          const usage = dmcBoardUsage(shape, b);
-          if (usage.used > usage.cap) b.pieces = dmcDefaultPieces(shape, b.reso);
-        }
+        if (field === "reso") dmcTrimBoard(b, dmcShapeOf(name));
         rerender();
       });
       return;
@@ -1075,28 +1401,7 @@ function dmcBindLab(host, name) {
     });
     if (field === "level") el.addEventListener("change", rerender);
   });
-  host.querySelectorAll("[data-dmc-step]").forEach((el) =>
-    el.addEventListener("click", () => {
-      const [bk, piece] = el.dataset.dmcStep.split(".");
-      const b = lab.builds[bk];
-      b.pieces[piece] = Math.max(0, dmcNum(b.pieces[piece]) + dmcNum(el.dataset.delta));
-      rerender();
-    })
-  );
-  host.querySelectorAll("[data-dmc-autofill]").forEach((el) =>
-    el.addEventListener("click", () => {
-      const b = lab.builds[el.dataset.dmcAutofill];
-      b.pieces = dmcDefaultPieces(dmcShapeOf(name), b.reso);
-      rerender();
-    })
-  );
-  host.querySelectorAll("[data-dmc-clear]").forEach((el) =>
-    el.addEventListener("click", () => {
-      const b = lab.builds[el.dataset.dmcClear];
-      Object.keys(b.pieces).forEach((k) => (b.pieces[k] = 0));
-      rerender();
-    })
-  );
+  dmcBindBoard(host, name, rerender);
   host.querySelectorAll("[data-dmc-copy]").forEach((el) =>
     el.addEventListener("click", () => {
       const from = el.dataset.dmcCopy;
@@ -1141,32 +1446,35 @@ function dmcRenderPicker(focus) {
   let layer = document.getElementById("dmc-picker");
   if (!dmcPicker) {
     if (layer) layer.remove();
-    document.body.classList.remove("dmc-picker-open");
     return;
   }
+  const isChar = dmcPicker.kind === "char";
   if (!layer) {
     layer = document.createElement("div");
     layer.id = "dmc-picker";
-    layer.className = "dmc-picker-backdrop";
+    layer.className = "modal-backdrop team-nested-backdrop";
+    layer.style.display = "flex";
     document.body.appendChild(layer);
   }
-  document.body.classList.add("dmc-picker-open");
-  const isChar = dmcPicker.kind === "char";
-  const rarities = isChar ? [6, 5, 4, 3, 2] : [6, 5, 4, 3];
+  // Same frame, toolbar and tiles as Teams' Select Character / Select Psychube.
+  const rarities = isChar ? [6, 5, 4, 3, 2] : [6, 5];
   layer.innerHTML = `
-    <div class="dmc-picker" role="dialog" aria-modal="true" aria-label="${escapeHtml(dmcT(isChar ? "pickCharacter" : "pickPsychube"))}">
-      <header class="dmc-picker-head">
-        <h3>${escapeHtml(dmcT(isChar ? "pickCharacter" : "pickPsychube"))}${isChar ? "" : ` <span class="dmc-hint">${escapeHtml(dmcT(dmcPicker.build === "A" ? "buildA" : "buildB"))}</span>`}</h3>
-        <button type="button" class="modal-close" data-dmc-close aria-label="${escapeHtml(t("action.close"))}"><img src="images/random_icon/cross.png" alt="" class="modal-close-img" /></button>
-      </header>
-      <div class="dmc-picker-tools">
-        <input type="text" class="search-input" id="dmc-picker-search" placeholder="${escapeHtml(dmcT(isChar ? "searchCharacter" : "searchPsychube"))}" value="${escapeHtml(dmcPicker.query)}" autocomplete="off" />
-        <div class="filter-btn-group">
-          ${rarities.map((r) => `<button type="button" class="filter-btn${dmcPicker.rarity.has(r) ? " active" : ""}" data-dmc-rarity="${r}">✦${r}</button>`).join("")}
-        </div>
-        ${isChar ? `<div class="filter-btn-group">${["all", "sheet", "dps"].map((f) => `<button type="button" class="filter-btn${dmcPicker.filter === f ? " active" : ""}" data-dmc-filter="${f}">${escapeHtml(dmcT("filter." + f))}</button>`).join("")}</div>` : ""}
+    <div class="modal-card archetype-modal-card modal-card-large" role="dialog" aria-modal="true">
+      <div class="archetype-modal-header">
+        <h2 class="archetype-modal-title"><span>${escapeHtml(t(isChar ? "team.selectCharacter" : "team.selectPsychube"))}</span></h2>
+        <button class="modal-close" data-dmc-close aria-label="${escapeHtml(t("action.close"))}"><img src="images/random_icon/cross.png" alt="Close" class="modal-close-img" /></button>
       </div>
-      <div class="dmc-picker-body" id="dmc-picker-body"></div>
+      <div class="roster-toolbar">
+        <div class="roster-toolbar-left">
+          <input type="text" id="dmc-picker-search" class="search-input" placeholder="${escapeHtml(t(isChar ? "toolbar.search" : "toolbar.searchChubes"))}" value="${escapeHtml(dmcPicker.query)}" autocomplete="off" />
+          <div class="roster-toolbar-right">
+            <div class="filter-btn-group">
+              ${rarities.map((r) => `<button type="button" class="filter-btn${dmcPicker.rarity.has(r) ? " active" : ""}" data-dmc-rarity="${r}">✦${r}</button>`).join("")}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="roster-grid" id="dmc-picker-grid"></div>
     </div>`;
   dmcFillPicker();
   const search = layer.querySelector("#dmc-picker-search");
@@ -1175,10 +1483,7 @@ function dmcRenderPicker(focus) {
     dmcFillPicker();
   });
   search.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") {
-      const first = layer.querySelector("[data-dmc-pick]");
-      if (first) first.click();
-    }
+    if (e.key === "Enter") layer.querySelector("[data-dmc-pick]")?.click();
   });
   layer.querySelectorAll("[data-dmc-rarity]").forEach((el) =>
     el.addEventListener("click", () => {
@@ -1186,13 +1491,6 @@ function dmcRenderPicker(focus) {
       if (dmcPicker.rarity.has(r)) dmcPicker.rarity.delete(r);
       else dmcPicker.rarity.add(r);
       el.classList.toggle("active", dmcPicker.rarity.has(r));
-      dmcFillPicker();
-    })
-  );
-  layer.querySelectorAll("[data-dmc-filter]").forEach((el) =>
-    el.addEventListener("click", () => {
-      dmcPicker.filter = el.dataset.dmcFilter;
-      layer.querySelectorAll("[data-dmc-filter]").forEach((b) => b.classList.toggle("active", b === el));
       dmcFillPicker();
     })
   );
@@ -1213,75 +1511,57 @@ document.addEventListener("keydown", (e) => {
 });
 
 function dmcFillPicker() {
-  const body = document.getElementById("dmc-picker-body");
-  if (!body || !dmcPicker) return;
-  const q = dmcPicker.query.trim();
+  const grid = document.getElementById("dmc-picker-grid");
+  if (!grid || !dmcPicker) return;
+  const q = dmcPicker.query.trim().toLowerCase();
+  const lab = dmcState.lab;
+  let html = "";
   if (dmcPicker.kind === "char") {
-    const lab = dmcState.lab;
-    const sheetNames = new Set((dmcTeams?.teams || []).flatMap((tm) => tm.members.map((m) => m.name)));
-    let names = Object.keys(dmcStats?.characters || {}).filter((n) => characterDb[n]);
-    names = names.filter((n) => {
-      if (typeof isCharacterExcluded === "function" && isCharacterExcluded(n)) return false;
-      if (dmcPicker.rarity.size && !dmcPicker.rarity.has(dmcRarity(n))) return false;
-      if (dmcPicker.filter === "sheet" && !sheetNames.has(n)) return false;
-      if (dmcPicker.filter === "dps" && !dmcIsDps(n)) return false;
-      return !q || characterMatchesQuery(n, q);
-    });
-    names.sort((a, b) => dmcRarity(b) - dmcRarity(a) || (typeof getCharacterReleaseId === "function" ? getCharacterReleaseId(b) - getCharacterReleaseId(a) : 0));
-    const recent = !q && !dmcPicker.rarity.size && dmcPicker.filter === "all" ? lab.recent.filter((n) => characterDb[n] && dmcStats.characters[n]) : [];
-    body.innerHTML = `
-      ${recent.length ? `<div class="dmc-sub">${escapeHtml(dmcT("recent"))}</div><div class="roster-grid dmc-pick-grid">${recent.map((n) => dmcCharTile(n, sheetNames)).join("")}</div><div class="dmc-sub">${escapeHtml(dmcT("allCharacters"))}</div>` : ""}
-      <div class="roster-grid dmc-pick-grid">${names.map((n) => dmcCharTile(n, sheetNames)).join("") || `<div class="guide-empty"><span>${escapeHtml(dmcT("noMatch"))}</span></div>`}</div>`;
+    const names = Object.keys(dmcStats?.characters || {})
+      .filter((n) => characterDb[n])
+      .filter((n) => !(typeof isCharacterExcluded === "function" && isCharacterExcluded(n)))
+      .filter((n) => !dmcPicker.rarity.size || dmcPicker.rarity.has(dmcRarity(n)))
+      .filter((n) => !q || characterMatchesQuery(n, q))
+      .sort(typeof compareUnownedCharacters === "function" ? compareUnownedCharacters : (a, b) => dmcRarity(b) - dmcRarity(a));
+    html = names.map((n) => dmcCharTile(n)).join("");
+    if (!names.length) html = `<div class="team-unused-empty">${escapeHtml(t("team.noCharacters"))}</div>`;
   } else {
-    const lab = dmcState.lab;
-    const name = lab.character;
-    const rec = dmcRecommended(name).chubes;
-    let keys = Object.keys(psychubeDb || {}).filter((k) => {
-      if (dmcPicker.rarity.size && !dmcPicker.rarity.has(psychubeDb[k]?.rarity)) return false;
-      return !q || psychubeMatchesQuery(k, q.toLowerCase());
-    });
-    keys.sort((a, b) => (psychubeDb[b]?.rarity || 0) - (psychubeDb[a]?.rarity || 0) || Number(psychubeDb[b]?.id || 0) - Number(psychubeDb[a]?.id || 0));
-    const top = !q && !dmcPicker.rarity.size ? [...new Set([...rec, ...lab.recentChubes])].filter((k) => psychubeDb[k]) : [];
-    body.innerHTML = `
-      ${top.length ? `<div class="dmc-sub">${escapeHtml(dmcT("suggested"))}</div><div class="dmc-chube-grid">${top.map((k) => dmcChubeTile(k, rec)).join("")}</div><div class="dmc-sub">${escapeHtml(dmcT("allPsychubes"))}</div>` : ""}
-      <div class="dmc-chube-grid">${keys.map((k) => dmcChubeTile(k, rec)).join("") || `<div class="guide-empty"><span>${escapeHtml(dmcT("noMatch"))}</span></div>`}</div>`;
+    const rec = dmcRecommended(lab.character).chubes.filter((k) => psychubeDb[k]);
+    const order = (typeof psychubeOrder !== "undefined" && psychubeOrder.length ? psychubeOrder : Object.keys(psychubeDb || {}))
+      .filter((k) => psychubeDb[k] && !(typeof isSpecialPsychube === "function" && isSpecialPsychube(k)));
+    const keys = [...new Set([...rec, ...order])]
+      .filter((k) => !dmcPicker.rarity.size || dmcPicker.rarity.has(psychubeDb[k]?.rarity))
+      .filter((k) => !q || psychubeMatchesQuery(k, q));
+    html = keys.map((k) => dmcChubeTile(k)).join("");
+    if (!keys.length) html = `<div class="team-unused-empty">${escapeHtml(t("team.noPsychubes"))}</div>`;
   }
-  body.querySelectorAll("[data-dmc-pick]").forEach((el) =>
-    el.addEventListener("click", () => dmcPick(el.dataset.dmcPick))
-  );
+  grid.innerHTML = html;
+  grid.querySelectorAll("[data-dmc-pick]").forEach((el) => el.addEventListener("click", () => dmcPick(el.dataset.dmcPick)));
 }
 
-function dmcIsDps(name) {
-  const p = dmcProfile(name);
-  const tags = p?.roleTags || [];
-  if (!tags.length) return true;
-  return tags.some((tag) => /dps|sub-?dps/i.test(String(tag)));
-}
-
-function dmcCharTile(n, sheetNames) {
-  const label = escapeHtml(displayCharName(n));
+function dmcCharTile(n) {
   const active = n === dmcState.lab.character;
-  return `<div class="roster-char-item dmc-pick${active ? " is-active" : ""}" data-dmc-pick="${escapeHtml(n)}" role="button" tabindex="0" title="${label}">
+  const char = (typeof userRoster !== "undefined" && userRoster[n]) || {};
+  const img = typeof getCardAvatarUrl === "function" ? getCardAvatarUrl(n, char, characterDb[n]) : characterDb[n];
+  return `<div class="roster-char-item is-owned${active ? " is-selected" : ""}" data-dmc-pick="${escapeHtml(n)}">
     <div class="roster-avatar-box">
-      <img src="${escapeHtml(characterDb[n])}" alt="" class="roster-avatar-img" loading="lazy" decoding="async" />
-      ${sheetNames.has(n) ? `<span class="dmc-pick-badge" title="${escapeHtml(dmcT("hasSheet"))}">CN</span>` : ""}
+      <img src="${escapeHtml(img)}" alt="${escapeHtml(n)}" class="roster-avatar-img" loading="lazy" decoding="async" />
     </div>
-    <span class="roster-char-name${typeof isItalicNameCharacter === "function" && isItalicNameCharacter(n) ? " is-italic-name" : ""}">${label}</span>
+    <span class="roster-char-name${typeof isItalicNameCharacter === "function" && isItalicNameCharacter(n) ? " is-italic-name" : ""}">${escapeHtml(displayCharName(n))}</span>
   </div>`;
 }
 
-function dmcChubeTile(k, rec) {
+function dmcChubeTile(k) {
   const c = psychubeDb[k];
   const s = dmcChubeStats(k);
-  const line = dmcStatLine(s);
   const active = dmcPicker && dmcState.lab.builds[dmcPicker.build]?.psychube === k;
-  return `<button type="button" class="dmc-chube-tile${active ? " is-active" : ""}" data-dmc-pick="${escapeHtml(k)}">
-    <span class="dmc-chube-icon"><img src="${escapeHtml(c.iconUrl)}" alt="" loading="lazy" decoding="async" /></span>
-    <span class="dmc-chube-text">
-      <span class="dmc-chube-name">${escapeHtml(psychubeName(k))}${rec.includes(k) ? ` <em class="dmc-rec">${escapeHtml(dmcT("recommended"))}</em>` : ""}</span>
-      <span class="dmc-chube-line">${dmcStars(c.rarity || 6)} ${escapeHtml(dmcT("short.atk"))} ${s.atk}${line ? ` · ${escapeHtml(line)}` : ""}</span>
-    </span>
-  </button>`;
+  return `<div class="roster-char-item is-owned${active ? " is-selected" : ""}" data-dmc-pick="${escapeHtml(k)}" title="${escapeHtml(dmcStatLine(s))}">
+    <div class="roster-avatar-box is-chube">
+      <img src="${escapeHtml(c.iconUrl)}" alt="${escapeHtml(c.name || k)}" class="roster-avatar-img" loading="lazy" decoding="async" />
+    </div>
+    <span class="roster-char-name">${escapeHtml(psychubeName(k))}</span>
+    <span class="chube-manage-meta">${escapeHtml(dmcT("short.atk"))} ${s.atk}</span>
+  </div>`;
 }
 
 function dmcPick(value) {
@@ -1673,23 +1953,33 @@ function dmcTeamDetailHtml(team, cur, sheetP) {
 
 /* ---------------- render: Formula ---------------- */
 
+const DMC_FORMULA_SECTIONS = ["dmg", "atk", "crit", "bonus", "might", "aff", "gen", "algo"];
+
 function dmcRenderFormula(host) {
-  const li = (k) => `<li>${escapeHtml(dmcT(k))}</li>`;
+  const lines = (k) => dmcT(k).split("\n").filter(Boolean);
+  const sec = (id, n) => {
+    const terms = lines(`f.${id}.terms`).map((l) => l.split("|"));
+    const rules = lines(`f.${id}.rules`);
+    return `
+      <section class="dmc-panel dmc-f-sec" id="dmc-f-${id}">
+        <header class="dmc-f-head"><span class="dmc-f-num">${String(n).padStart(2, "0")}</span><h3>${escapeHtml(dmcT(`f.${id}.t`))}</h3></header>
+        <pre class="dmc-code dmc-f-eq">${escapeHtml(dmcT(`f.${id}.eq`))}</pre>
+        ${terms.length ? `<dl class="dmc-f-terms">${terms.map(([a, b]) => `<dt>${escapeHtml(a)}</dt><dd>${escapeHtml(b || "")}</dd>`).join("")}</dl>` : ""}
+        ${rules.length ? `<ul class="dmc-list dmc-f-rules">${rules.map((r) => `<li>${escapeHtml(r)}</li>`).join("")}</ul>` : ""}
+      </section>`;
+  };
   host.innerHTML = `
     <div class="dmc-formula">
-      <section class="dmc-panel">
-        <header class="dmc-panel-head"><h3>${escapeHtml(dmcT("f.title"))}</h3></header>
-        <pre class="dmc-code">${escapeHtml(dmcT("f.code"))}</pre>
-        <ul class="dmc-list">${li("f.l1")}${li("f.l2")}${li("f.l3")}${li("f.l4")}${li("f.l5")}</ul>
-      </section>
-      <section class="dmc-panel">
-        <header class="dmc-panel-head"><h3>${escapeHtml(dmcT("f.statsTitle"))}</h3></header>
-        <pre class="dmc-code">${escapeHtml(dmcT("f.statsCode"))}</pre>
-        <ul class="dmc-list">${li("f.s1")}${li("f.s2")}${li("f.s3")}</ul>
-      </section>
-      <section class="dmc-panel">
-        <header class="dmc-panel-head"><h3>${escapeHtml(dmcT("f.sourceTitle"))}</h3></header>
-        <ul class="dmc-list">${li("f.src1")}${li("f.src2")}${li("f.src3")}${li("f.src4")}</ul>
-      </section>
+      <nav class="dmc-f-toc" aria-label="${escapeHtml(dmcT("f.toc"))}">
+        <div class="dmc-label">${escapeHtml(dmcT("f.toc"))}</div>
+        ${DMC_FORMULA_SECTIONS.map((id, i) => `<a href="#dmc-f-${id}" data-dmc-f="${id}"><span>${String(i + 1).padStart(2, "0")}</span>${escapeHtml(dmcT(`f.${id}.t`))}</a>`).join("")}
+      </nav>
+      <div class="dmc-f-body">${DMC_FORMULA_SECTIONS.map((id, i) => sec(id, i + 1)).join("")}</div>
     </div>`;
+  host.querySelectorAll("[data-dmc-f]").forEach((a) =>
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      document.getElementById(`dmc-f-${a.dataset.dmcF}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    })
+  );
 }
