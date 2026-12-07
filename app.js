@@ -1444,7 +1444,7 @@ async function initApp() {
       fetch("data/characters_by_afflatus.json").catch(() => null),
       fetch("data/character_reso_shape.json").catch(() => null),
       fetch("data/shape_patterns.json").catch(() => null),
-      fetch("content/i18n.json?v=20261207n").catch(() => null),
+      fetch("content/i18n.json?v=20261207o").catch(() => null),
       fetch("data/name_map.json").catch(() => null),
       fetch("data/psychube_id.json").catch(() => null),
       fetch("data/collab_character.json").catch(() => null),
@@ -24171,7 +24171,7 @@ function timelineEventCardHtml(ev) {
     : (t("timeline.ongoing") || "Permanent");
   const versionTag = ev.version ? String(ev.version).replace(/^v/i, "") : "";
   const pills = [
-    `<span class="calc-pill is-type">${timelineKindIconSvg(ev)}${escapeHtml(timelineKindLabel(ev))}</span>`,
+    `<span class="calc-pill is-type">${escapeHtml(timelineKindLabel(ev))}</span>`,
     ...(versionTag ? [`<span class="calc-pill is-version">${escapeHtml(versionTag)}</span>`] : []),
     ...(isLive ? [`<span class="calc-pill is-perk">${escapeHtml(t("timeline.live") || "Live")}</span>`] : []),
     ...(isPred ? [`<span class="calc-pill is-predicted">${escapeHtml(t("timeline.predicted") || "Predicted")}</span>`] : []),
@@ -25256,13 +25256,11 @@ function setupHomeCanvasDrag(canvas) {
   }
 }
 
-function homeBannerDayLabel(endIso) {
-  if (!endIso) return t("timeline.ongoing") || "Permanent";
-  const today = calcToday();
-  const diff = timelineDayGap(today, endIso);
-  if (diff === null || Number.isNaN(diff)) return timelineFormatDate(endIso);
-  if (diff <= 0) return t("timeline.today") || "Today";
-  return t("home.daysLeft", { n: diff });
+/** The time tag on the running banner, the same one the Timeline card's rows have. */
+function homeBannerTimeHtml(b) {
+  const now = Date.now();
+  const { start, end, status } = timelineRun(b, now);
+  return `<span class="tl-bar-left home-time-tag">${escapeHtml(timelineSpan((status === "upcoming" ? start : end) - now))}</span>`;
 }
 
 function renderHomeBoard() {
@@ -25329,7 +25327,7 @@ function renderHomeBoard() {
   }
 
   const activeBanners = ((calcHistory && calcHistory.banners) || [])
-    .filter((b) => b.server === "global" && calcStatus(b) === "current" && Boolean(b.end))
+    .filter((b) => b.server === "global" && calcStatus(b) === "current" && Boolean(b.end) && timelineRun(b).status !== "ended")
     .sort(timelineSortBanners);
 
   if (homeBannerSlideIndex >= activeBanners.length) homeBannerSlideIndex = 0;
@@ -25343,7 +25341,6 @@ function renderHomeBoard() {
     const title = timelineBannerTitle(b);
     activeBannerHeaderTitle = `<span class="home-banner-head-title" title="${escapeHtml(title)}">${escapeHtml(title)}</span>`;
     const artSrc = timelineBannerArtSrc(b);
-    const remaining = homeBannerDayLabel(b.end);
     bannerDotsHtml = activeBanners.length > 1
       ? `<div class="home-banner-dots">${activeBanners
           .map((_, idx) => `<button type="button" class="home-banner-dot${idx === homeBannerSlideIndex ? " is-active" : ""}" data-slide-idx="${idx}" aria-label="Banner ${idx + 1}"></button>`)
@@ -25364,10 +25361,7 @@ function renderHomeBoard() {
           </button>
         ` : ""}
         <div class="home-banner-overlay">
-          <div class="home-live-pill">
-            <span class="home-live-dot"></span>
-            <span>${escapeHtml(remaining)}</span>
-          </div>
+          ${homeBannerTimeHtml(b)}
         </div>
       </div>`;
   }
@@ -25530,7 +25524,6 @@ function renderHomeBoard() {
     const b = activeBanners[homeBannerSlideIndex];
     const title = timelineBannerTitle(b);
     const artSrc = timelineBannerArtSrc(b);
-    const remaining = homeBannerDayLabel(b.end);
     const slideAnimClass = homeBannerSlideDir > 0 ? " is-slide-next" : homeBannerSlideDir < 0 ? " is-slide-prev" : "";
     homeBannerSlideDir = 0;
 
@@ -25553,8 +25546,8 @@ function renderHomeBoard() {
         nextImg.alt = title;
         oldImg.replaceWith(nextImg);
       }
-      const pillSpan = carouselEl.querySelector(".home-live-pill span:last-child");
-      if (pillSpan) pillSpan.textContent = remaining;
+      const overlay = carouselEl.querySelector(".home-banner-overlay");
+      if (overlay) overlay.innerHTML = homeBannerTimeHtml(b);
     }
   };
 

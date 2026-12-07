@@ -2549,16 +2549,16 @@ Shop (shown as Shop & Pass) = packs, garments, Roar Jukebox; Event Rerun.
 
 **The Timeline shows all events on top and all summon banners under them** (bars and cards).
 
-**The Timeline card on Home** (`homeTimelineHtml()` in `timeline.js`) has the same look and order: the Event Story as a picture, the other
-events as bars, then banners, then up to three that start within 7 days. Every row opens its pop-up; done events are hidden like on the Timeline.
+**The Timeline card on Home** (`homeTimelineHtml()` in `timeline.js`) shows **events only: no summon banners, no Shop** (owner's rule). The Event Story is a
+picture, the other events are bars in the Timeline's order with softer see-through colours, then up to three that start within 7 days. **No icons on event tags**, here or on the Timeline. Every row opens its pop-up; done events are hidden like on the Timeline.
 
 **Summon banner rows**, from the top: Debut / Limited / Collab; Rerun; Ripples; then Event and Yearning together. Banners of one block
 that do not overlap share a row. The last block is packed into as few rows as possible, newest on top, and also takes the ended
 banners that find no free row above.
 
 **Event row order on the Timeline** (same in every patch; `EVENT_GROUP_ORDER` and `timelineShopRank()` in `timeline.js`): Event Story; Freebies;
-Character Story, Anecdote and Warm Up together; Mini-Game; Content; Bonus; Event Rerun; Shop. **Inside Shop: garments first, New Packs
-second, Roar Jukebox third**, each in its own rows. Inside the other groups: start date, then `priority`, then the longer run, then the title.
+Character Story, Anecdote and Warm Up together; Mini-Game; Content; Bonus; Event Rerun; Shop. **Inside Shop: garments first, Roar Jukebox
+second, New Packs last**, each in its own rows. Inside the other groups: start date, then `priority`, then the longer run, then the title.
 Ended events with no free row in their group go to the bottom.
 
 **Groups:** sections under one picture, the Jukebox with Roaring Revelry, everything the shop sells except New Packs, and small log-in

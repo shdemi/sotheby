@@ -167,35 +167,6 @@ const TIMELINE_CATEGORY_PALETTE = {
   "Event Rerun": [38, 54, 37],
 };
 
-function timelineKindIconSvg(item) {
-  const icon = (d) =>
-    `<svg class="tl-kind-ico" viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-  if (item.kind !== "event") {
-    return icon('<path d="M8 1.8l1.8 3.9 4.2.5-3.1 2.9.8 4.2L8 11.2l-3.7 2.1.8-4.2L2 6.2l4.2-.5z"/>');
-  }
-  if (item.tag === "Shop") {
-    return icon('<path d="M3 5.5h10l-.8 8H3.8z"/><path d="M5.5 5.5V4a2.5 2.5 0 0 1 5 0v1.5"/>');
-  }
-  switch (item.tag) {
-    case "Event Story":
-      return icon('<path d="M2.5 12.5V3.5l5.5 2 5.5-2v9l-5.5 2z"/>');
-    case "Freebies":
-      return icon('<path d="M2.5 7h11v6.5h-11zM1.8 4.5h12.4V7H1.8zM8 4.5v9M8 4.5C5 4.5 4.5 1.8 6 1.8S8 4.5 8 4.5 8.5 1.8 10 1.8 11 4.5 8 4.5"/>');
-    case "Character Story":
-    case "Anecdote":
-    case "Warm Up":
-      return icon('<path d="M3 2.5h7.5a2 2 0 0 1 2 2v9H5a2 2 0 0 0-2 2z"/><path d="M3 13.5a2 2 0 0 1 2-2h7.5"/>');
-    case "Bonus":
-      return icon('<path d="M8 2l1.2 3.3L12.5 6.5 9.2 7.7 8 11 6.8 7.7 3.5 6.5l3.3-1.2z"/>');
-    case "Mini-Game":
-      return icon('<rect x="1.8" y="4.5" width="12.4" height="7.5" rx="3.5"/><path d="M5.2 7v2.6M3.9 8.3h2.6M10.8 8.3h.01"/>');
-    case "Content":
-      return icon('<path d="M2.5 2.5l8 8M13.5 2.5l-8 8M2.5 10.5l3 3M13.5 10.5l-3 3"/>');
-    default:
-      return icon('<circle cx="8" cy="8" r="5.2"/>');
-  }
-}
-
 async function timelineTint(root) {
   const els = [...root.querySelectorAll("[data-tint-id]")];
   const countsByKey = new Map();
@@ -294,10 +265,10 @@ function timelineSeatArt(img) {
   img.style.top = `${-timelineArtTops.get(img.src) * img.offsetHeight}px`;
 }
 
-// Shop rows are in the same order in every patch: garments, New Packs, Roar Jukebox.
+// Shop rows are in the same order in every patch: garments, Roar Jukebox, New Packs.
 function timelineShopRank(item) {
   const name = String(item.name || "");
-  return /^new packs/i.test(name) ? 1 : /jukebox/i.test(name) ? 2 : 0;
+  return /^new packs/i.test(name) ? 2 : /jukebox/i.test(name) ? 1 : 0;
 }
 
 function renderTimelineEvents(content, items) {
@@ -439,7 +410,7 @@ function renderTimelineEvents(content, items) {
       ${artHtml}
       <span class="tl-bar-label">
         ${item.kind === "event" ? timelineDoneTickHtml(item) : ""}
-        <span class="tl-bar-kind">${timelineKindIconSvg(item)}<span>${escapeHtml(timelineKindLabel(item))}</span></span>
+        <span class="tl-bar-kind">${escapeHtml(timelineKindLabel(item))}</span>
         <span class="tl-bar-sep" aria-hidden="true"></span>
         <span class="tl-bar-text"><b>${escapeHtml(title)}</b><small>${escapeHtml(`${fmt(start)} – ${fmt(end)}`)}${(item.subEvents || []).length ? ` · ${escapeHtml(t("timeline.parts", { n: item.subEvents.length }))}` : ""}${item.predicted ? ` · ${escapeHtml(t("timeline.predicted"))}` : ""}</small></span>
       </span>
@@ -472,29 +443,25 @@ function renderTimelineEvents(content, items) {
 const HOME_TIMELINE_SOON_DAYS = 7;
 const HOME_TIMELINE_SOON_MAX = 3;
 
-/** What runs now, the Event Story first as a picture, then what starts this week. Every row opens its pop-up. */
+/** Events only, without Shop: what runs now, the Event Story first as a picture, then what starts this week. Every row opens its pop-up. */
 function homeTimelineHtml() {
   const now = Date.now();
-  const rows = [
-    ...((calcHistory && calcHistory.banners) || []).filter((b) => !CALC_SKIP_TYPES.has(b.type)).map((b) => ({ ...b, _itemKind: "banner" })),
-    ...timelineEventsData.filter((e) => timelineShowDone || !timelineIsDone(e)).map((e) => ({ ...e, _itemKind: "event" })),
-  ]
-    .filter((item) => item.server === "global")
+  const rows = timelineEventsData
+    .filter((e) => e.server === "global" && e.tag !== "Shop" && (timelineShowDone || !timelineIsDone(e)))
+    .map((e) => ({ ...e, _itemKind: "event" }))
     .map((item) => ({ item, ...timelineRun(item, now) }))
     .filter((r) => r.start !== null && r.end !== null && r.status !== "ended");
   const order = (a, b) => timelineSortBanners(a.item, b.item);
-  const active = rows.filter((r) => r.status === "active").sort(order);
-  const events = active.filter((r) => r.item._itemKind === "event");
-  const banners = active.filter((r) => r.item._itemKind === "banner");
+  const events = rows.filter((r) => r.status === "active").sort(order);
   const soon = rows
     .filter((r) => r.status === "upcoming" && r.start - now < HOME_TIMELINE_SOON_DAYS * TIMELINE_DAY_MS)
     .sort((a, b) => a.start - b.start || order(a, b))
     .slice(0, HOME_TIMELINE_SOON_MAX);
-  if (!active.length && !soon.length) return `<div class="guide-empty"><span>${escapeHtml(t("timeline.empty"))}</span></div>`;
+  if (!events.length && !soon.length) return `<div class="guide-empty"><span>${escapeHtml(t("timeline.empty"))}</span></div>`;
 
-  const attrs = ({ item }) => `${item._itemKind === "event" ? "data-event-id" : "data-banner-id"}="${escapeHtml(item.id)}" data-kind="${escapeHtml(timelineKind(item))}"`;
+  const attrs = ({ item }) => `data-event-id="${escapeHtml(item.id)}" data-kind="${escapeHtml(timelineKind(item))}"`;
   const left = (r) => timelineSpan((r.status === "active" ? r.end : r.start) - now);
-  const kind = (item) => `${timelineKindIconSvg(item)}<span>${escapeHtml(timelineKindLabel(item))}</span>`;
+  const kind = (item) => escapeHtml(timelineKindLabel(item));
   const parts = (item) => ((item.subEvents || []).length ? ` · ${escapeHtml(t("timeline.parts", { n: item.subEvents.length }))}` : "");
 
   const heroAt = events.findIndex((r) => r.item.tag === "Event Story" && r.item.banner);
@@ -509,11 +476,10 @@ function homeTimelineHtml() {
 
   const bar = (r) => {
     const art = timelineArt(r.item);
-    const isEvent = r.item._itemKind === "event";
     return `
       <button type="button" class="tl-bar home-tl-bar is-${r.status}" ${attrs(r)}>
-        ${art ? `<span class="tl-bar-art ${isEvent ? "is-strip" : "is-banner-3d"}"><img src="${escapeHtml(art)}" alt="" loading="lazy" onerror="this.parentElement.remove()" />${isEvent ? `<span class="tl-bar-art-fade" aria-hidden="true"></span>` : ""}</span>` : ""}
-        <span class="tl-bar-label"><span class="tl-bar-text"><b>${escapeHtml(timelineBannerTitle(r.item))}</b><small>${kind(r.item)}<span>${parts(r.item)}</span></small></span></span>
+        ${art ? `<span class="tl-bar-art is-strip"><img src="${escapeHtml(art)}" alt="" loading="lazy" onerror="this.parentElement.remove()" /></span>` : ""}
+        <span class="tl-bar-label"><span class="tl-bar-text"><b>${escapeHtml(timelineBannerTitle(r.item))}</b><small>${kind(r.item)}${parts(r.item)}</small></span></span>
         <span class="tl-bar-left">${escapeHtml(left(r))}</span>
       </button>`;
   };
@@ -522,7 +488,6 @@ function homeTimelineHtml() {
     <div class="home-tl">
       ${heroHtml}
       ${events.length ? `<div class="home-tl-rows">${events.map(bar).join("")}</div>` : ""}
-      ${group(t("timeline.banners"), banners)}
       ${group(t("timeline.upcoming"), soon)}
     </div>`;
 }
@@ -877,7 +842,7 @@ function timelineDetailTopHtml(ev, title) {
     <div class="tl-ev${ev.kind === "event" ? "" : " is-banner"}" data-kind="${escapeHtml(timelineKind(ev))}">
       ${art ? `<img class="tl-ev-back" src="${art}" alt="" onerror="this.remove()" />` : ""}
       <div class="tl-ev-tags">
-        <span class="tl-ev-tag is-kind">${timelineKindIconSvg(ev)}${escapeHtml(timelineKindLabel(ev))}</span>
+        <span class="tl-ev-tag is-kind">${escapeHtml(timelineKindLabel(ev))}</span>
         <span class="tl-ev-tag is-${status}">${escapeHtml(t(`timeline.${status}`))}</span>
         ${ev.version ? `<span class="tl-ev-tag">${escapeHtml(String(ev.version).replace(/^v/i, ""))}</span>` : ""}
         ${ev.predicted ? `<span class="tl-ev-tag">${escapeHtml(t("timeline.predicted"))}</span>` : ""}
