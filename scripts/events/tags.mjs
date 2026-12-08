@@ -14,9 +14,9 @@ const BY_CATEGORY = {
 };
 
 const RULES = [
-  ["Bonus", /roaring revelry|roar carnival|^double |euphoria and lucidity|greetings from the suitcase/],
+  ["Bonus", /roaring revelry|roar carnival|^double |greetings from the suitcase/],
   ["Shop", /roar jukebox|garments? (shop|sale)|series garments|new garments|past garments|theme pack|^new packs/],
-  ["Freebies", /log[- ]?in|sign[- ]?in|^free |claim|in the suitcase|suitcase friendship|portrait of the past|days by the shore/],
+  ["Freebies", /log[- ]?in|sign[- ]?in|^free |claim|in the suitcase|suitcase friendship|portrait of the past|days by the shore|euphoria and lucidity/],
   ["Content", /mane's bulletin|flashback|uttu|phototaxis|series of dusks/],
   ["Mini-Game", /mini-game|critter|arcade|puppet arena|party gameplay/],
   ["Event Story", /silver jubilee|book of deeds/],

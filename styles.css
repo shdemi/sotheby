@@ -24689,11 +24689,19 @@ button.build-psychube:hover .build-psychube-name { color: #ED7D31; }
 .appear-nav-btn.is-active { color: #ED7D31; }
 .appear-nav-head {
   flex: none;
-  padding: 8px 12px 2px;
-  font-size: 0.66rem;
-  letter-spacing: 0.08em;
+  margin-top: 8px;
+  padding: 10px 12px 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgb(var(--t-8f8a83));
+  color: rgb(var(--t-e6e0d5, 230, 224, 213));
+}
+.appear-nav-head:first-child {
+  margin-top: 0;
+  border-top: 0;
+  padding-top: 6px;
 }
 .appear-preview { flex: 1; min-height: 150px; }
 .appear-pane .is-off { display: none !important; }

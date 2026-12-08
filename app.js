@@ -19933,7 +19933,7 @@ function setupEventListeners() {
   }
 
   // Options and Styling: an index on the left, the picked section on the right.
-  const STYLING_PANES = "bg title rows width spacing chess size insight reso reso accents unowned psychube".split(" ");
+  const STYLING_PANES = "bg title rows rows rows chess size insight reso reso accents unowned psychube".split(" ");
   [...document.getElementById("styling-sections").children].forEach((el, i) => {
     el.dataset.appear = STYLING_PANES[i];
   });
@@ -24089,7 +24089,7 @@ function timelineFilteredBanners() {
       const isEv = item._itemKind === "event";
       if (isEv) {
         if (!timelineEnabledEventTypes.has(item.tag)) return false;
-        if (typeof timelineHideShops !== "undefined" && timelineHideShops && item.isShopPass) return false;
+        if (typeof timelineHideShops !== "undefined" && timelineHideShops && (item.tag === "Shop" || item.isShopPass)) return false;
         if (!timelineShowDone && timelineIsDone(item)) return false;
       } else {
         const bType = item.type || "Standard";

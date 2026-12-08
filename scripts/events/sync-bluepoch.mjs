@@ -45,11 +45,12 @@ const UA =
  * ------------------------------------------------------------------ */
 
 function parseArgs(argv) {
-  const opts = { list: false, post: null, patch: null, lang: "en", dryRun: false, keepExtra: false };
+  const opts = { list: false, post: null, postFile: null, patch: null, lang: "en", dryRun: false, keepExtra: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--list" || a === "-l") opts.list = true;
     else if (a === "--post") opts.post = argv[++i];
+    else if (a === "--post-file") opts.postFile = argv[++i];
     else if (a === "--patch" || a === "-p") opts.patch = argv[++i];
     else if (a === "--lang") opts.lang = String(argv[++i] || "").toLowerCase();
     else if (a === "--dry-run") opts.dryRun = true;
@@ -62,7 +63,7 @@ function parseArgs(argv) {
       process.exit(1);
     }
   }
-  if (!opts.list && !opts.post && !opts.patch) {
+  if (!opts.list && !opts.post && !opts.postFile && !opts.patch) {
     printHelp();
     process.exit(1);
   }
@@ -146,7 +147,7 @@ function findOverview(posts, patch) {
  * Post HTML -> sections
  * ------------------------------------------------------------------ */
 
-const DATE_LABELS = ["Duration", "Event Duration", "Event Time", "Story Mode", "Hard Mode", "Event Stages", "Event Shop"];
+const DATE_LABELS = ["Duration", "Event Duration", "Event Time", "Story Mode", "Hard Mode", "Event Stages", "Event Shop", "Voting Period", "Results Announcement"];
 const LABELS = [
   ...DATE_LABELS,
   "Eligibility",
@@ -396,9 +397,16 @@ function toEntry(section, hourFor, baseDate) {
   else if (/\bBanner$/.test(subtitle) || section.fields["Summon Intro"]) kind = "banner";
   else if (!dates.start) kind = "undated";
   else if (!dates.end) kind = "system";
+  let description = ["Event Intro", "System Intro", "Reward Info", "Garment Intro", "Characters Available", "Reminder"].flatMap((l) => section.fields[l] || []).filter((l) => !/\] Price:/.test(l)).join(" ");
+  if (!description) {
+    description = DATE_LABELS
+      .flatMap((l) => section.fields[l] || [])
+      .filter((l) => extractDates(l, baseDate).length === 0 && !/^\[[^\]]+\]$/.test(l.trim()))
+      .join(" ");
+  }
   return {
     kind,
-    title: /^New Anecdote$/i.test(section.title) ? ((section.fields.Duration || []).join(" ").match(/\[([^\]]+)\]/) || [])[1] || section.title : section.title,
+    title: /^New Anecdote$/i.test(section.title) ? ((section.fields.Duration || section.fields["Event Time"] || []).join(" ").match(/\[([^\]]+)\]/) || [])[1] || section.title : section.title,
     subtitle,
     category: inferCategory(section),
     start: dates.start,
@@ -407,7 +415,7 @@ function toEntry(section, hourFor, baseDate) {
     assumed: dates.assumed,
     offZone: dates.offZone,
     eligibility: (section.fields.Eligibility || []).join(" "),
-    description: ["Event Intro", "System Intro", "Reward Info", "Garment Intro", "Characters Available", "Reminder"].flatMap((l) => section.fields[l] || []).filter((l) => !/\] Price:/.test(l)).join(" "),
+    description,
     packs: readPacks(section, dates),
     times: readTimes(section, baseDate),
     rewards: readRewards(section),
@@ -429,6 +437,24 @@ function parseEntries(post, hourFor) {
     entry.key = seen.has(norm(entry.title)) && entry.subtitle ? `${entry.title}: ${entry.subtitle}` : entry.title;
     if (entry.start) seen.add(norm(entry.title));
     out.push(entry);
+  }
+  // Undated garment shop sections (e.g. Steam news without [Event Time]) inherit the patch span.
+  const span = out.find((e) => e.kind === "event" && e.start && e.end);
+  if (span) {
+    for (const e of out) {
+      if (e.kind !== "undated" || !e.packs.length) continue;
+      const series = e.text.match(/"([^"]+)" Series:/i)?.[1];
+      e.kind = "event";
+      e.category = "Time-Limited";
+      e.title = series ? `Garment Shop: ${series}` : "Garment Shop";
+      e.key = e.title;
+      e.start = span.start;
+      e.end = span.end;
+      for (const p of e.packs) {
+        p.start ||= span.start;
+        p.end ||= span.end;
+      }
+    }
   }
   // "[A garment] can be obtained through [Musae's Arcade] for FREE": it belongs to that event, not to the shop.
   for (const e of out) {
@@ -482,7 +508,9 @@ function pictureSaver(patch, dryRun) {
   return async (url, title) => {
     if (byUrl.has(url)) return byUrl.get(url);
     const { protocol, hostname } = new URL(url);
-    if (protocol !== "https:" || !hostname.endsWith(".sl916.com")) return { error: `picture host not allowed: ${hostname}` };
+    if (protocol !== "https:" || (!hostname.endsWith(".sl916.com") && hostname !== "clan.fastly.steamstatic.com")) {
+      return { error: `picture host not allowed: ${hostname}` };
+    }
     const base = `images/events/v${patch.replace(/\./g, "_")}_bp_${slugify(title)}`;
     let out;
     if (dryRun) out = { rel: `${base}.webp` };
@@ -599,7 +627,7 @@ function groupFresh(fresh, matched) {
       out.push({ child: r.ev, parent: head.ev });
     }
   };
-  const isPass = (r) => /^roar jukebox/i.test(r.ev.title);
+  const isPass = (r) => /^roar jukebox/i.test(r.ev.title) || /^roar jukebox$/i.test(r.ev.subtitle || "");
   for (const r of rows.filter((x) => x.entry.img)) join(rows.filter((x) => x.entry.img === r.entry.img), r);
   const pass = rows.filter((r) => isPass(r) || /^roaring revelry/i.test(r.ev.title));
   join(pass, pass.find(isPass));
@@ -765,7 +793,8 @@ async function main() {
   const opts = parseArgs(process.argv.slice(2));
   // Only --list reads every post; a patch is looked up in the newest page first.
   let posts;
-  if (opts.list) posts = await fetchAllPosts(opts.lang);
+  if (opts.postFile) posts = [JSON.parse(fs.readFileSync(opts.postFile, "utf8"))];
+  else if (opts.list) posts = await fetchAllPosts(opts.lang);
   else posts = (await query(opts.lang, 1, opts.post || "")).pageData;
 
   if (opts.list) {
@@ -777,7 +806,8 @@ async function main() {
   }
 
   let post;
-  if (opts.post) post = posts.find((p) => String(p.id) === opts.post);
+  if (opts.postFile) post = posts[0];
+  else if (opts.post) post = posts.find((p) => String(p.id) === opts.post);
   else {
     try {
       post = findOverview(posts, opts.patch);

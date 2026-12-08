@@ -1,0 +1,436 @@
+{
+  "version": "3.8",
+  "title": "The Temporal Scale",
+  "server": "global",
+  "meta": {
+    "bluepoch_post": "steam-1844751498221416"
+  },
+  "events": [
+    {
+      "category": "Sign-In",
+      "title": "The Temporal Scale",
+      "tag": "Freebies",
+      "subtitle": "Sign-in Event",
+      "start": "2026-09-24T05:00:00-05:00",
+      "end": "2026-11-05T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-09-24 ▸ 2026-10-15 04:59 (UTC-5) | 2026-10-15 05:00 ▸ 2026-11-05 04:59 (UTC-5)",
+      "description": "The Sign-in Event [The Temporal Scale] contains two parts. Players can get Unilog x14 in total.",
+      "rewards": [],
+      "banner": "images/events/v3_8_bp_the_temporal_scale.webp"
+    },
+    {
+      "category": "Version Event",
+      "title": "The Temporal Scale: Main Event",
+      "tag": "Event Story",
+      "start": "2026-09-24T05:00:00-05:00",
+      "end": "2026-11-02T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-09-24 ▸ 2026-11-02 04:59 (UTC-5) | 2026-10-01 05:00 ▸ 2026-11-02 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "Stories and challenges of [The Temporal Scale] will be available during the event. Complete challenges and event tasks to obtain [Plumb Line], and exchange them for rewards in the event shop.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Plumb Line",
+          "count": null
+        }
+      ],
+      "times": [
+        {
+          "label": "Story Mode",
+          "text": "After the version update on 2026-09-24 ▸ 2026-11-02 04:59 (UTC-5)"
+        },
+        {
+          "label": "Hard Mode",
+          "text": "2026-10-01 05:00 ▸ 2026-11-02 04:59 (UTC-5)"
+        },
+        {
+          "label": "Event Shop",
+          "text": "After the version update on 2026-09-24 ▸ 2026-11-05 04:59 (UTC-5)"
+        }
+      ],
+      "banner": "images/events/v3_8_bp_the_temporal_scale_main_event.webp"
+    },
+    {
+      "category": "Character Story",
+      "title": "A Fledgling's Brave Fall",
+      "tag": "Character Story",
+      "subtitle": "Everecho's Character Story",
+      "start": "2026-09-24T05:00:00-05:00",
+      "end": "2026-10-15T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-09-24 ▸ 2026-10-15 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v3_8_bp_a_fledgling_s_brave_fall.webp"
+    },
+    {
+      "category": "Character Story",
+      "title": "See You in the New World",
+      "tag": "Character Story",
+      "subtitle": "Cornerstone's Character Story",
+      "start": "2026-10-15T05:00:00-05:00",
+      "end": "2026-11-05T04:59:00-05:00",
+      "duration_text": "2026-10-15 05:00 ▸ 2026-11-05 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v3_8_bp_see_you_in_the_new_world.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "The Night Beckons",
+      "tag": "Mini-Game",
+      "start": "2026-10-31T00:00:00-05:00",
+      "end": "2026-11-03T04:59:00-05:00",
+      "duration_text": "2026-10-31 00:00 ▸ 2026-11-03 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time].",
+      "description": "Log in during the event to claim Clear Drops, Growth Materials, and other rewards via mail.",
+      "rewards": [],
+      "banner": "images/events/v3_8_bp_the_night_beckons.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Puppet Arena",
+      "tag": "Mini-Game",
+      "subtitle": "Friendly Match",
+      "start": "2026-10-15T05:00:00-05:00",
+      "end": "2026-11-05T04:59:00-05:00",
+      "duration_text": "2026-10-15 05:00 ▸ 2026-11-05 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "",
+      "rewards": [
+        {
+          "item": "Bette's Garment [A Life in Frames]",
+          "count": null
+        },
+        {
+          "item": "Crystal Casket",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v3_8_bp_puppet_arena.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Focused Flashback",
+      "tag": "Content",
+      "subtitle": "New Regularly Updated Mode",
+      "start": "2026-09-26T05:00:00-05:00",
+      "end": "2026-11-05T04:59:00-05:00",
+      "duration_text": "2026-09-26 05:00 ▸ 2026-11-05 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 3RD-02 [Frog and Toffee].",
+      "description": "No matter the abyss spawned by the soul's darkest storms, hope always finds a way. ?During the event, deploy multiple teams to challenge stages. Complete each stage within a certain number of rounds to collect stars, which can be accumulated to claim rewards. ?[Brainwave Shop] is now available. Complete designated tasks to earn Primordial Pattern, which can be exchanged for rewards in [Brainwave Shop]. Unspent Solidified Myth from Reveries in the Rain will be converted into Primordial Pattern at an equivalent rate.",
+      "rewards": [
+        {
+          "item": "Primordial Pattern",
+          "count": null
+        },
+        {
+          "item": "Unitone · [Ripples on the Water]",
+          "count": null
+        },
+        {
+          "item": "Banner of Wonder",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v3_8_bp_focused_flashback.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Mane's Bulletin",
+      "tag": "Content",
+      "start": "2026-09-24T05:00:00-05:00",
+      "end": "2026-11-05T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-09-24 ▸ 2026-11-05 04:59 (UTC-5)",
+      "description": "",
+      "rewards": [
+        {
+          "item": "Gluttony",
+          "count": null
+        },
+        {
+          "item": "Crystal Casket",
+          "count": null
+        },
+        {
+          "item": "Sonorous Knell",
+          "count": null
+        },
+        {
+          "item": "Greed",
+          "count": null
+        },
+        {
+          "item": "Polarization",
+          "count": null
+        },
+        {
+          "item": "Resonance Materials",
+          "count": null
+        },
+        {
+          "item": "Insight Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v3_8_bp_mane_s_bulletin.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Double Minting",
+      "tag": "Bonus",
+      "start": "2026-10-02T05:00:00-05:00",
+      "end": "2026-10-12T04:59:00-05:00",
+      "duration_text": "2026-10-02 05:00 ▸ 2026-10-12 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 2ND-10 [The Chew-Chew Potion].",
+      "description": "During the event, get double rewards from [Mintage Aesthetics] stages (up to 4 times per day; 20 times in total).",
+      "rewards": [],
+      "banner": "images/events/v3_8_bp_double_minting.webp"
+    },
+    {
+      "category": "Event Rerun",
+      "title": "The Midnight Whistle",
+      "tag": "Event Rerun",
+      "subtitle": "Time-Limited Re-Release",
+      "start": "2026-10-23T05:00:00-05:00",
+      "end": "2026-11-05T04:59:00-05:00",
+      "duration_text": "2026-10-23 05:00 ▸ 2026-11-05 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "Stories and challenges of [The Midnight Whistle] will be available during the event. Complete challenges to obtain [Ironheart of the Danube], and exchange them for rewards in the event shop.",
+      "rewards": [
+        {
+          "item": "Ironheart of the Danube",
+          "count": null
+        },
+        {
+          "item": "Unilog",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v3_8_bp_the_midnight_whistle.webp"
+    },
+    {
+      "category": "Warm Up",
+      "title": "Unrecorded Legends",
+      "tag": "Warm Up",
+      "subtitle": "UTTU Scouting Trip",
+      "start": "2026-10-29T05:00:00-05:00",
+      "end": "2026-11-05T04:59:00-05:00",
+      "duration_text": "2026-10-29 05:00 ▸ 2026-11-05 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "",
+      "rewards": [
+        {
+          "item": "Clear Drop",
+          "count": 400
+        },
+        {
+          "item": "Picrasma Candy",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v3_8_bp_unrecorded_legends.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Roar Jukebox: Old Tipsy Days",
+      "tag": "Shop",
+      "subtitle": "Roar Jukebox",
+      "start": "2026-09-24T05:00:00-05:00",
+      "end": "2026-11-04T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-09-24 ▸ 2026-11-04 04:59 (UTC-5)",
+      "description": "During this event, Timekeepers can increase Decibel Level by completing tasks in Roar Jukebox and gain abundant rewards. Unlock [Collector's Edition] to get Hissabeth's limited garment [Verses to Heaven], Crystal Casket, Unilogs, and Lakeside Ripple! Unlock [Deluxe Edition] to increase your Decibel Level by 10, get Exclusive Dynamic Portrait, Sonorous Knell x5, Clear Drops, and Jar of Picrasma Candy x3! Increase your Decibel Level to 10 and unlock [Collector's Edition] to get Hissabeth's limited garment [Verses to Heaven].",
+      "rewards": [],
+      "banner": "images/events/v3_8_bp_old_tipsy_days.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Verses in the Brick",
+      "tag": "Shop",
+      "subtitle": "Wilderness Theme Pack",
+      "start": "2026-09-24T05:00:00-05:00",
+      "end": "2026-11-05T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-09-24 ▸ 2026-11-05 04:59 (UTC-5)",
+      "description": "During the event, the [Verses in the Brick] theme pack (partial) will be available in [Wilderness Shop] for a limited time!",
+      "rewards": [],
+      "group": "Garment Shop: Building on Tomorrow",
+      "banner": "images/events/v3_8_bp_verses_in_the_brick.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Fluffs, Shells, and Waves!",
+      "tag": "Mini-Game",
+      "start": "2026-10-01T05:00:00-05:00",
+      "end": "2026-10-12T04:59:00-05:00",
+      "duration_text": "2026-10-01 05:00 ▸ 2026-10-12 04:59 (UTC-5) | 2026-10-08 05:00 ▸ 2026-10-12 04:59 (UTC-5)",
+      "description": "An unprecedented boat race! The Critters are putting their pride (and some pebble candies) on the line! Your support means the world! During the event, vote for \"The Fluffballs\" or \"The Hardshells\" to claim rewards.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Limited Building [Fragrant Charm]",
+          "count": null,
+          "icon": "images/items/building/13812.webp",
+          "rarity": 5
+        },
+        {
+          "item": "Jar of Picrasma Candy",
+          "count": null
+        },
+        {
+          "item": "Delicate Insight Package",
+          "count": null
+        }
+      ],
+      "times": [
+        {
+          "label": "Voting Period",
+          "text": "2026-10-01 05:00 ▸ 2026-10-12 04:59 (UTC-5)"
+        },
+        {
+          "label": "Results Announcement",
+          "text": "2026-10-08 05:00 ▸ 2026-10-12 04:59 (UTC-5)"
+        }
+      ],
+      "banner": "images/events/v3_8_bp_fluffs_shells_and_waves.webp"
+    },
+    {
+      "category": "Anecdote",
+      "title": "Bkornblume: The Year Bkornblume Talks About",
+      "tag": "Anecdote",
+      "start": "2026-09-28T05:00:00-05:00",
+      "end": "2026-10-12T04:59:00-05:00",
+      "duration_text": "2026-09-28 05:00 ▸ 2026-10-12 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "",
+      "rewards": [
+        {
+          "item": "5-Star Psychube",
+          "count": null
+        },
+        {
+          "item": "Greed",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v3_8_bp_bkornblume_the_year_bkornblume_talks_about.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Garment Shop: Building on Tomorrow",
+      "tag": "Shop",
+      "start": "2026-09-24T05:00:00-05:00",
+      "end": "2026-11-05T04:59:00-05:00",
+      "description": "",
+      "rewards": [],
+      "packs": [
+        {
+          "name": "Finale in Silver",
+          "character": "Lorentz Butterfly",
+          "price": "$9.99 / Crystal Drop x1,080",
+          "start": "2026-09-24T05:00:00-05:00",
+          "end": "2026-11-05T04:59:00-05:00"
+        }
+      ],
+      "banner": "images/events/v3_8_bp_garment_shop_building_on_tomorrow.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Garment Shop: Card #0 to #21",
+      "tag": "Shop",
+      "start": "2026-09-24T05:00:00-05:00",
+      "end": "2026-11-05T04:59:00-05:00",
+      "description": "",
+      "rewards": [],
+      "packs": [
+        {
+          "name": "Returning Nevermore",
+          "character": "Igor",
+          "price": "$9.99 / Crystal Drop x1,080",
+          "start": "2026-09-24T05:00:00-05:00",
+          "end": "2026-11-05T04:59:00-05:00"
+        }
+      ],
+      "group": "Garment Shop: Building on Tomorrow",
+      "banner": "images/events/v3_8_bp_garment_shop_card_0_to_21.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Garment Shop: Yearly Bookmarks",
+      "tag": "Shop",
+      "subtitle": "[A Lullaby for the Spirits] - Everecho",
+      "start": "2026-09-24T05:00:00-05:00",
+      "end": "2026-11-05T04:59:00-05:00",
+      "description": "",
+      "rewards": [],
+      "packs": [
+        {
+          "name": "A Lullaby for the Spirits",
+          "character": "Everecho",
+          "price": "$9.99 / Crystal Drop x1,080",
+          "start": "2026-09-24T05:00:00-05:00",
+          "end": "2026-11-05T04:59:00-05:00"
+        },
+        {
+          "name": "The Cabinet of Vivification",
+          "character": "Cornerstone",
+          "price": "$9.99 / Crystal Drop x1,080",
+          "start": "2026-09-24T05:00:00-05:00",
+          "end": "2026-11-05T04:59:00-05:00"
+        }
+      ],
+      "group": "Garment Shop: Building on Tomorrow",
+      "banner": "images/events/v3_8_bp_garment_shop_yearly_bookmarks.webp"
+    }
+  ],
+  "banners": [
+    {
+      "title": "Speak and the Past Will Echo",
+      "type": "Time-Limited Character Banner",
+      "start": "2026-09-24T05:00:00-05:00",
+      "end": "2026-10-15T04:59:00-05:00"
+    },
+    {
+      "title": "The Future's Foundation",
+      "type": "Time-Limited Character Banner",
+      "start": "2026-10-15T05:00:00-05:00",
+      "end": "2026-11-05T04:59:00-05:00"
+    }
+  ]
+}

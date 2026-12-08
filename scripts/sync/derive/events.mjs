@@ -128,7 +128,51 @@ function inferEventPriority(ev, category) {
   return 50;
 }
 
-function buildOverviewPayload(ev, category) {
+function splitTwoPartSignIn(ev, category, out, patchTitle) {
+  const text = `${ev.title || ""} ${out.durationText || ""} ${out.details || ""}`;
+  const isSignIn =
+    category === "Sign-In" ||
+    ((out.tag === "Freebies" || /sign-?in/i.test(ev.title || "")) && /two parts|part\s*i\b/i.test(text));
+  if (!isSignIn) return;
+  if ((out.subEvents || []).some((s) => /\b(Part\s*)?II\b/i.test(s.name || ""))) return;
+
+  const chunks = String(out.durationText || "").split("|").map((s) => s.trim()).filter(Boolean);
+  if (chunks.length !== 2) return;
+  const ranges = chunks.map((c) => [...c.matchAll(/\d{4}-\d{2}-\d{2}/g)].map((m) => m[0]));
+  if (ranges.some((r) => r.length < 2)) return;
+
+  const rewards = Array.isArray(out.rewards) ? out.rewards : [];
+  let total = rewards.find((r) => /^unilog$/i.test(String(r.item || "").trim()) && r.count > 0)?.count || 0;
+  if (!total) {
+    const m =
+      rewards.map((r) => String(r.item || "")).join(" ").match(/Unilog\s*[x×]\s*(\d+)/i) ||
+      text.match(/Unilog\s*[x×]\s*(\d+)/i) ||
+      text.match(/\b(\d+)\s+Free\s+Summons\b/i);
+    if (m) total = Number(m[1]);
+  }
+  if (!total || total < 2) return;
+
+  const base = String(patchTitle || ev.title || "")
+    .replace(/:\s*Sign-in Event$/i, "")
+    .replace(/^Sign-in Event\s*:?\s*/i, "")
+    .trim();
+  const partName = (n) => (base && !/^Version\s+\d/i.test(base) ? `Sign-in: ${base} ${n}` : `Part ${n}`);
+
+  const first = Math.floor(total / 2);
+  const second = total - first;
+  out.subEvents = [
+    { name: partName("I"), start: ranges[0][0], end: ranges[0][1], rewards: [{ item: "Unilog", count: first }] },
+    { name: partName("II"), start: ranges[1][0], end: ranges[1][1], rewards: [{ item: "Unilog", count: second }] },
+    ...(out.subEvents || []),
+  ];
+  const rest = rewards.filter(
+    (r) => !/^unilog$/i.test(String(r.item || "").trim()) && !/contains two parts.*Unilog/i.test(String(r.item || ""))
+  );
+  if (rest.length) out.rewards = rest;
+  else delete out.rewards;
+}
+
+function buildOverviewPayload(ev, category, patchTitle) {
   const out = {};
   if (ev.subtitle) out.subtitle = ev.subtitle;
   if (ev.eligibility && String(ev.eligibility).trim().toLowerCase() !== "none") out.eligibility = ev.eligibility;
@@ -153,6 +197,7 @@ function buildOverviewPayload(ev, category) {
   if (ev.zh && typeof ev.zh === "object") out.zh = ev.zh;
   out.priority = inferEventPriority(ev, category);
   if (isShopOrPassEvent(ev)) out.isShopPass = true;
+  splitTwoPartSignIn(ev, category, out, patchTitle);
   return out;
 }
 
@@ -241,7 +286,7 @@ function mergePatchOverviews(allEvents) {
       const keys = overviewMatchKeys(raw);
       if (raw.nameZh) keys.add(normName(raw.nameZh));
       const rawCat = explicitCategory || classifyOverviewEvent(raw);
-      const payload = buildOverviewPayload(raw, rawCat);
+      const payload = buildOverviewPayload(raw, rawCat, doc?.title);
       const { start, end } = parseOverviewDates(raw, fallbackStart);
 
       const artKey = normName(raw.title);

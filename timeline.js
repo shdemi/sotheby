@@ -8,7 +8,6 @@ const TIMELINE_RESET_UTC_HOUR = 10;
 const TIMELINE_STYLE_STORAGE_KEY = "r1999_timeline_style_v2";
 const TIMELINE_DAY_MS = 86400000;
 const TIMELINE_EVENTS_PAST_DAYS = 365;
-const TIMELINE_EVENTS_MIN_VERSION = 3.9;
 const TIMELINE_BAR_H = 38;
 const TIMELINE_BAR_GAP = 7;
 const TIMELINE_HISTORY_TYPES = new Set(["Debut", "Limited", "Rerun", "Collab"]);
@@ -62,16 +61,20 @@ const timelineArt = (item) => (item.kind === "event" ? item.banner || "" : timel
 // Keyed by name, kind and patch: an event id holds its place in the list, which moves with a sync.
 const TIMELINE_DONE_STORAGE_KEY = "r1999_timeline_done_v1";
 const TIMELINE_SHOW_DONE_STORAGE_KEY = "r1999_timeline_show_done_v1";
+const TIMELINE_HIDE_OLD_PATCHES_STORAGE_KEY = "r1999_timeline_hide_old_patches_v1";
 const TIMELINE_HIDE_SHOPS_STORAGE_KEY = "r1999_timeline_hide_shops_v1";
 const TIMELINE_EVENTS_FIRST_STORAGE_KEY = "r1999_timeline_events_first_v1";
 let timelineDone = new Set();
 let timelineShowDone = false;
+let timelineHideOldPatches = true;
 let timelineHideShops = false;
 let timelineEventsFirst = false;
 try {
   const saved = JSON.parse(localStorage.getItem(TIMELINE_DONE_STORAGE_KEY) || "[]");
   if (Array.isArray(saved)) timelineDone = new Set(saved);
   timelineShowDone = localStorage.getItem(TIMELINE_SHOW_DONE_STORAGE_KEY) === "true";
+  const savedHideOld = localStorage.getItem(TIMELINE_HIDE_OLD_PATCHES_STORAGE_KEY);
+  timelineHideOldPatches = savedHideOld === null ? true : savedHideOld === "true";
   timelineHideShops = localStorage.getItem(TIMELINE_HIDE_SHOPS_STORAGE_KEY) === "true";
   timelineEventsFirst = localStorage.getItem(TIMELINE_EVENTS_FIRST_STORAGE_KEY) === "true";
 } catch {}
@@ -123,6 +126,15 @@ function setupTimelineDone() {
   document.getElementById("timeline-detail-body")?.addEventListener("change", (e) => {
     if (e.target.matches("input[data-done-id]")) timelineSetDone(e.target.dataset.doneId, e.target.checked);
   });
+  const hideOld = document.getElementById("timeline-hide-old-patches");
+  if (hideOld) {
+    hideOld.checked = timelineHideOldPatches;
+    hideOld.addEventListener("change", () => {
+      timelineHideOldPatches = hideOld.checked;
+      try { localStorage.setItem(TIMELINE_HIDE_OLD_PATCHES_STORAGE_KEY, String(timelineHideOldPatches)); } catch {}
+      renderTimelineInPlace();
+    });
+  }
   const show = document.getElementById("timeline-show-done");
   if (show) {
     show.checked = timelineShowDone;
@@ -286,17 +298,15 @@ function timelineShopRank(item) {
 
 function renderTimelineEvents(content, items) {
   const now = Date.now();
-  const minTime = now - TIMELINE_EVENTS_PAST_DAYS * TIMELINE_DAY_MS;
-  const rows = items
-    .filter((item) => {
-      const v = parseFloat(item.version);
-      return Number.isFinite(v) && v >= TIMELINE_EVENTS_MIN_VERSION;
-    })
+  const allRows = items
     .map((item) => ({ item, ...timelineRun(item, now) }))
-    .filter((r) => r.start !== null && r.end !== null && r.end > minTime);
+    .filter((r) => r.start !== null && r.end !== null);
+  const activeVersions = new Set(allRows.filter((r) => r.end > now && r.item.version).map((r) => String(r.item.version)));
+  const rows = timelineHideOldPatches
+    ? allRows.filter((r) => r.end > now || (r.item.version && activeVersions.has(String(r.item.version))))
+    : allRows;
   if (!rows.length) return timelineEmpty(content);
-  const earliest = rows.reduce((m, r) => Math.min(m, r.start), now);
-  const origin = Math.max(minTime, earliest);
+  const origin = rows.reduce((m, r) => Math.min(m, r.start), now);
 
   const dayW = timelineOnPhone() ? 28 : 32;
   const last = Math.max(now, ...rows.map((r) => r.end)) + 7 * TIMELINE_DAY_MS;
@@ -448,7 +458,7 @@ function renderTimelineEvents(content, items) {
 
   const width = days * dayW;
   content.innerHTML = `
-    <div class="tl-scroll" id="tl-scroll">
+    <div class="tl-scroll" id="tl-scroll" data-origin="${origin}" data-day-w="${dayW}">
       <div class="tl-canvas" style="width:${width}px">
         <div class="tl-head">
           <div class="tl-months">${months.map((m) => `<div class="tl-month" style="left:${m.i * dayW}px;width:${m.n * dayW}px"><span>${escapeHtml(m.name)}</span></div>`).join("")}
@@ -650,13 +660,26 @@ function renderTimelineStyle(content, items) {
   if (timelineStyle === "cards") return false;
   const before = document.getElementById("tl-scroll");
   const keep = before && before.dataset.of === timelineStyle ? [before.scrollLeft, before.scrollTop] : null;
+  const keepTime =
+    before && before.dataset.of === "events" && timelineStyle === "events" && before.dataset.origin && before.dataset.dayW
+      ? Number(before.dataset.origin) + (before.scrollLeft / Number(before.dataset.dayW)) * TIMELINE_DAY_MS
+      : null;
   if (timelineStyle === "events") renderTimelineEvents(content, items);
   else renderTimelineHistory(content, items);
   const scroll = document.getElementById("tl-scroll");
   if (scroll) {
     scroll.dataset.of = timelineStyle;
     timelineDragScroll(scroll);
-    if (keep) [scroll.scrollLeft, scroll.scrollTop] = keep;
+    if (keepTime !== null && scroll.dataset.origin && scroll.dataset.dayW) {
+      const nextOrigin = Number(scroll.dataset.origin);
+      const nextDayW = Number(scroll.dataset.dayW);
+      if (keepTime >= nextOrigin) {
+        scroll.scrollLeft = ((keepTime - nextOrigin) / TIMELINE_DAY_MS) * nextDayW;
+      } else {
+        timelineStyleToToday(false);
+      }
+      scroll.scrollTop = keep[1];
+    } else if (keep) [scroll.scrollLeft, scroll.scrollTop] = keep;
     else timelineStyleToToday(false);
   }
   return true;
