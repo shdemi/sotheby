@@ -6412,56 +6412,86 @@ function setupTeamBuildingListeners() {
 
 /** Builds the statistic rows for the Statistics modal. */
 function buildStatsModel() {
-  const names = Object.keys(characterDb).filter((n) => futureSightEnabled || !futureSightChars.has(n));
+  const names = Object.keys(characterDb)
+    .filter((n) => futureSightEnabled || !futureSightChars.has(n))
+    .sort(compareCharacters);
 
   let ownedChars = 0, totalChars = 0;
-  const euphoriaByRarity = {}; // rarity -> { hit, total } (owned euphoria tiers)
-  const r10ByRarity = {};      // rarity -> { hit, total }
-  const patternByRarity = {};  // rarity -> { hit, total }
+  const ownedCharItems = [];
+  const euphoriaByRarity = {}; // rarity -> { hit, total, items }
+  const r10ByRarity = {};      // rarity -> { hit, total, items }
+  const patternByRarity = {};  // rarity -> { hit, total, items }
+  const lv60ByRarity = {
+    6: { hit: 0, total: 0, items: [] },
+    5: { hit: 0, total: 0, items: [] },
+  };
   let overInvested = 0;
-  // Characters at the level cap (60) — a character capped lower (e.g. I2 Lv.50)
-  // never qualifies, so this is a plain level === max check.
-  let maxLevelChars = 0;
+  const overInvestItems = [];
 
   names.forEach((name) => {
     const rarity = getCharacterRarity(name);
     const char = userRoster[name] || {};
     totalChars++;
-    if (char.owned) ownedChars++;
-    if (rarity >= 2 && rarity <= 6) {
-      r10ByRarity[rarity] = r10ByRarity[rarity] || { hit: 0, total: 0 };
-      r10ByRarity[rarity].total++;
-      if (char.owned && Number(char.resonance) >= 10) r10ByRarity[rarity].hit++;
-
-      patternByRarity[rarity] = patternByRarity[rarity] || { hit: 0, total: 0 };
-      patternByRarity[rarity].total++;
-      if (char.owned && getMainPattern(name, char) !== DEFAULT_PATTERN) patternByRarity[rarity].hit++;
+    if (char.owned) {
+      ownedChars++;
+      ownedCharItems.push({ kind: "char", id: name });
     }
-    if (char.owned && Number(char.resonance) >= 11) overInvested++;
-    if (char.owned && Number(char.level) >= PSYCHUBE_MAX_LEVEL) maxLevelChars++;
+    if (rarity >= 2 && rarity <= 6) {
+      r10ByRarity[rarity] = r10ByRarity[rarity] || { hit: 0, total: 0, items: [] };
+      r10ByRarity[rarity].total++;
+      if (char.owned && Number(char.resonance) >= 10) {
+        r10ByRarity[rarity].hit++;
+        r10ByRarity[rarity].items.push({ kind: "char", id: name, badge: `R${Number(char.resonance)}` });
+      }
+
+      patternByRarity[rarity] = patternByRarity[rarity] || { hit: 0, total: 0, items: [] };
+      patternByRarity[rarity].total++;
+      if (char.owned && getMainPattern(name, char) !== DEFAULT_PATTERN) {
+        patternByRarity[rarity].hit++;
+        patternByRarity[rarity].items.push({ kind: "char", id: name });
+      }
+    }
+    if (rarity === 6 || rarity === 5) {
+      lv60ByRarity[rarity].total++;
+      if (char.owned && Number(char.level) >= PSYCHUBE_MAX_LEVEL) {
+        lv60ByRarity[rarity].hit++;
+        lv60ByRarity[rarity].items.push({ kind: "char", id: name });
+      }
+    }
+    if (char.owned && Number(char.resonance) >= 11) {
+      overInvested++;
+      overInvestItems.push({ kind: "char", id: name, badge: `R${Number(char.resonance)}` });
+    }
 
     // Euphoria is counted per TIER (a character with E1+E2 contributes 2),
     // matching how the game lists them. Future-Sight tiers only count when on.
     const levels = getEligibleEuphoriaLevels(name);
     if (levels.length > 0 && rarity >= 2 && rarity <= 6) {
-      euphoriaByRarity[rarity] = euphoriaByRarity[rarity] || { hit: 0, total: 0 };
+      euphoriaByRarity[rarity] = euphoriaByRarity[rarity] || { hit: 0, total: 0, items: [] };
+      const ownedTiers = [];
       levels.forEach((tier) => {
         euphoriaByRarity[rarity].total++;
         if (!char.owned) return;
-        if (tier === 1 && char.e1) euphoriaByRarity[rarity].hit++;
-        if (tier === 2 && char.e2) euphoriaByRarity[rarity].hit++;
+        if (tier === 1 && char.e1) { euphoriaByRarity[rarity].hit++; ownedTiers.push("E1"); }
+        if (tier === 2 && char.e2) { euphoriaByRarity[rarity].hit++; ownedTiers.push("E2"); }
       });
+      if (ownedTiers.length) {
+        euphoriaByRarity[rarity].items.push({ kind: "char", id: name, badge: ownedTiers.join("+") });
+      }
     }
   });
 
   // Psychubes (special count-only chubes are excluded from all ratios)
-  const chubeTotalByRarity = { 6: 0, 5: 0 };
-  const chubeOwnedByRarity = { 6: 0, 5: 0 };
-  const chubeLv60 = { 6: { hit: 0, total: 0 }, 5: { hit: 0, total: 0 } };
-  const chubeAmpMax = { 6: { hit: 0, total: 0 }, 5: { hit: 0, total: 0 } };
+  const chubeByRarity = {
+    6: { hit: 0, total: 0, items: [] },
+    5: { hit: 0, total: 0, items: [] },
+  };
+  const chubeLv60 = { 6: { hit: 0, total: 0, items: [] }, 5: { hit: 0, total: 0, items: [] } };
+  const chubeAmpMax = { 6: { hit: 0, total: 0, items: [] }, 5: { hit: 0, total: 0, items: [] } };
+  const chubeOwnedItems = [];
   let chubeCount6 = 0, chubeCount5 = 0;
 
-  psychubeOrder.forEach((key) => {
+  [...psychubeOrder].sort(comparePsychubes).forEach((key) => {
     // Future Sight chubes only count when the toggle is on
     if (!futureSightEnabled && futureSightPsychubes.has(key)) return;
     if (isSpecialPsychube(key)) {
@@ -6473,50 +6503,210 @@ function buildStatsModel() {
     }
     const c = psychubeDb[key];
     const st = userPsychubes[key] || {};
-    chubeTotalByRarity[c.rarity]++;
+    chubeByRarity[c.rarity].total++;
     chubeLv60[c.rarity].total++;
     chubeAmpMax[c.rarity].total++;
     if (st.owned) {
-      chubeOwnedByRarity[c.rarity]++;
-      if (Number(st.level) >= PSYCHUBE_MAX_LEVEL) chubeLv60[c.rarity].hit++;
-      if (Number(st.amplification) >= PSYCHUBE_MAX_AMP) chubeAmpMax[c.rarity].hit++;
+      chubeByRarity[c.rarity].hit++;
+      chubeByRarity[c.rarity].items.push({ kind: "chube", id: key });
+      chubeOwnedItems.push({ kind: "chube", id: key });
+      if (Number(st.level) >= PSYCHUBE_MAX_LEVEL) {
+        chubeLv60[c.rarity].hit++;
+        chubeLv60[c.rarity].items.push({ kind: "chube", id: key });
+      }
+      if (Number(st.amplification) >= PSYCHUBE_MAX_AMP) {
+        chubeAmpMax[c.rarity].hit++;
+        chubeAmpMax[c.rarity].items.push({ kind: "chube", id: key });
+      }
     }
   });
 
-  const chubeOwned = chubeOwnedByRarity[6] + chubeOwnedByRarity[5];
-  const chubeTotal = chubeTotalByRarity[6] + chubeTotalByRarity[5];
+  const chubeOwned = chubeByRarity[6].hit + chubeByRarity[5].hit;
+  const chubeTotal = chubeByRarity[6].total + chubeByRarity[5].total;
 
   return {
-    characters: { hit: ownedChars, total: totalChars },
-    overInvested,
-    maxLevelChars,
+    characters: { hit: ownedChars, total: totalChars, items: ownedCharItems },
+    overInvested: { count: overInvested, items: overInvestItems },
+    lv60ByRarity,
     euphoriaByRarity, r10ByRarity, patternByRarity,
-    chubeOwned: { hit: chubeOwned, total: chubeTotal },
-    chubeOwnedByRarity, chubeTotalByRarity,
+    chubeOwned: { hit: chubeOwned, total: chubeTotal, items: chubeOwnedItems },
+    chubeByRarity,
     chubeCount: { 6: chubeCount6, 5: chubeCount5 },
     chubeLv60, chubeAmpMax,
   };
 }
 
-function statsBarHtml(label, hit, total, sub) {
+let statsListRegistry = [];
+let statsPopoverAnchor = null;
+let statsPopoverPinned = false;
+let statsPopoverCloseTimer = null;
+
+function cancelStatsPopoverClose() {
+  if (statsPopoverCloseTimer) {
+    clearTimeout(statsPopoverCloseTimer);
+    statsPopoverCloseTimer = null;
+  }
+}
+
+function scheduleStatsPopoverClose() {
+  if (statsPopoverPinned) return;
+  cancelStatsPopoverClose();
+  statsPopoverCloseTimer = setTimeout(() => {
+    if (!statsPopoverPinned) closeStatsPopover();
+  }, 160);
+}
+
+function closeStatsPopover(immediate) {
+  cancelStatsPopoverClose();
+  statsPopoverPinned = false;
+  const pop = document.getElementById("stats-list-popover");
+  if (pop) {
+    if (immediate) pop.remove();
+    else {
+      pop.classList.remove("is-open");
+      setTimeout(() => { if (!pop.classList.contains("is-open")) pop.remove(); }, 150);
+    }
+  }
+  if (statsPopoverAnchor) {
+    statsPopoverAnchor.setAttribute("aria-expanded", "false");
+    statsPopoverAnchor.classList.remove("is-pinned");
+    statsPopoverAnchor.closest(".stat-row")?.classList.remove("is-open");
+    statsPopoverAnchor = null;
+  }
+}
+
+function statsPopoverTilesHtml(items) {
+  const app = displayOptions.appearance || DEFAULT_THEME_APPEARANCE;
+  const rarityColors = {
+    6: app.portraitColorR6 || "#DD9925",
+    5: app.portraitColorR5 || "#C7AF6C",
+    4: app.portraitColorR4 || "#6A4972",
+    3: app.portraitColorR3 || "#545C7D",
+    2: app.portraitColorR2 || "#496441",
+  };
+  return items.map((entry) => {
+    let img = "";
+    let label = "";
+    let rarity = 0;
+    if (entry.kind === "chube") {
+      const c = psychubeDb[entry.id];
+      if (!c) return "";
+      img = c.iconUrl || "";
+      label = (currentLang === "cn" && c.nameCN) ? c.nameCN : c.name;
+      rarity = c.rarity || 0;
+    } else {
+      img = characterDb[entry.id] || "";
+      label = typeof getDisplayName === "function" ? getDisplayName(entry.id) : entry.id;
+      rarity = getCharacterRarity(entry.id) || 0;
+    }
+    const tip = entry.badge ? `${label} (${entry.badge})` : label;
+    const badge = entry.badge ? `<span class="stats-popover-badge">${escapeHtml(entry.badge)}</span>` : "";
+    const lineColor = rarityColors[rarity] || "transparent";
+    return `<div class="stats-popover-tile${entry.kind === "chube" ? " is-chube" : ""}" style="--tile-rarity: ${lineColor};" title="${escapeHtml(tip)}">${img ? `<img src="${escapeHtml(img)}" alt="${escapeHtml(label)}" loading="lazy" />` : ""}${badge}</div>`;
+  }).join("");
+}
+
+function openStatsPopover(btn, fromClick) {
+  cancelStatsPopoverClose();
+  const id = Number(btn.dataset.statListId);
+  const entry = statsListRegistry[id];
+  if (!entry || !entry.items.length) return;
+  if (!fromClick && statsPopoverPinned && statsPopoverAnchor !== btn) return;
+  if (statsPopoverAnchor === btn) {
+    if (fromClick) {
+      if (statsPopoverPinned) {
+        closeStatsPopover();
+      } else {
+        statsPopoverPinned = true;
+        btn.classList.add("is-pinned");
+      }
+    }
+    return;
+  }
+  closeStatsPopover(true);
+  statsPopoverAnchor = btn;
+  statsPopoverPinned = Boolean(fromClick);
+  btn.setAttribute("aria-expanded", "true");
+  btn.classList.toggle("is-pinned", statsPopoverPinned);
+  const row = btn.closest(".stat-row");
+  row?.classList.add("is-open");
+
+  const canvas = document.getElementById("stats-canvas");
+  const card = btn.closest(".stats-widget");
+  const cardRect = card ? card.getBoundingClientRect() : btn.getBoundingClientRect();
+  const rowRect = row ? row.getBoundingClientRect() : btn.getBoundingClientRect();
+  const host = canvas || document.body;
+  const hostRect = host.getBoundingClientRect();
+
+  const pop = document.createElement("div");
+  pop.id = "stats-list-popover";
+  pop.className = "stats-popover";
+  pop.setAttribute("role", "dialog");
+  pop.style.width = `${Math.round(Math.min(cardRect.width, window.innerWidth - 20))}px`;
+  pop.innerHTML = `<div class="stats-popover-grid">${statsPopoverTilesHtml(entry.items)}</div>`;
+  pop.addEventListener("pointerenter", cancelStatsPopoverClose);
+  pop.addEventListener("pointerleave", scheduleStatsPopoverClose);
+  host.appendChild(pop);
+
+  const left = cardRect.left - hostRect.left;
+  const top = rowRect.bottom - hostRect.top + 6;
+  pop.style.left = `${Math.round(Math.max(0, left))}px`;
+  pop.style.top = `${Math.round(top)}px`;
+  if (canvas) {
+    const needed = top + pop.offsetHeight + 24;
+    if (needed > (parseFloat(canvas.style.minHeight) || 0)) {
+      canvas.style.minHeight = `${Math.round(needed)}px`;
+    }
+  }
+  requestAnimationFrame(() => pop.classList.add("is-open"));
+}
+
+let statsPopoverGlobalBound = false;
+function bindStatsPopoverDismiss() {
+  if (statsPopoverGlobalBound) return;
+  statsPopoverGlobalBound = true;
+  document.addEventListener("pointerdown", (e) => {
+    const pop = document.getElementById("stats-list-popover");
+    if (!pop) return;
+    if (pop.contains(e.target) || (statsPopoverAnchor && statsPopoverAnchor.contains(e.target))) return;
+    closeStatsPopover();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeStatsPopover();
+  });
+  window.addEventListener("resize", closeStatsPopover);
+}
+
+function statsValueHtml(text, items, title) {
+  const hasItems = Array.isArray(items) && items.length > 0;
+  let btn = "";
+  if (hasItems) {
+    const id = statsListRegistry.length;
+    statsListRegistry.push({ title: title || "", items });
+    btn = `<button type="button" class="stat-row-toggle" data-stat-list-id="${id}" aria-expanded="false" aria-label="Toggle list">▾</button>`;
+  }
+  return `<span class="stat-row-val-wrap"><span class="stat-row-value">${text}</span>${btn}</span>`;
+}
+
+function statsBarHtml(label, hit, total, sub, items) {
   const pct = total > 0 ? Math.round((hit / total) * 100) : 0;
   return `
     <div class="stat-row${sub ? " stat-row-sub" : ""}">
       <div class="stat-row-head">
         <span class="stat-row-label">${label}</span>
-        <span class="stat-row-value">${hit}/${total} · ${pct}%</span>
+        ${statsValueHtml(`${hit}/${total} · ${pct}%`, items, label)}
       </div>
       <div class="stat-bar"><span class="stat-bar-fill" style="width: ${pct}%;"></span></div>
     </div>
   `;
 }
 
-function statsValueRowHtml(label, value) {
+function statsValueRowHtml(label, value, items) {
   return `
     <div class="stat-row">
       <div class="stat-row-head">
         <span class="stat-row-label">${label}</span>
-        <span class="stat-row-value">${value}</span>
+        ${statsValueHtml(value, items, label)}
       </div>
     </div>
   `;
@@ -6526,17 +6716,19 @@ function statsValueRowHtml(label, value) {
 function statsRarityBlockHtml(title, byRarity, colorMap, opts) {
   const o = opts || {};
   const rarities = o.rarities || [6, 5, 4, 3, 2];
+  const groupLabel = o.groupTitle || title;
   const rows = rarities.map((r) => {
     const e = byRarity[r];
     if (!e || e.total === 0) return "";
     const color = (colorMap && colorMap[r]) || "var(--accent-gold)";
-    if (o.bar === false) return statsValueRowHtml(`✦${r}`, `${e.hit}`);
+    const rowTitle = groupLabel ? `${groupLabel} · ✦${r}` : `✦${r}`;
+    if (o.bar === false) return statsValueRowHtml(`✦${r}`, `${e.hit}`, e.items);
     const pct = Math.round((e.hit / e.total) * 100);
     return `
       <div class="stat-row stat-row-sub">
         <div class="stat-row-head">
           <span class="stat-row-label">✦${r}</span>
-          <span class="stat-row-value">${e.hit}/${e.total} · ${pct}%</span>
+          ${statsValueHtml(`${e.hit}/${e.total} · ${pct}%`, e.items, rowTitle)}
         </div>
         <div class="stat-bar"><span class="stat-bar-fill" style="width: ${pct}%; background: ${color};"></span></div>
       </div>
@@ -6695,22 +6887,44 @@ function saveStatsLayout() {
   } catch {}
 }
 
+const STATS_DEFAULT_COLUMNS = [
+  ["chars", "maxLevel", "euphorias"],
+  ["r10", "pattern"],
+  ["psychubes", "chubeLv60", "chubeAmp"],
+];
+
 function getStatsDefaultLayout(canvas) {
   const layout = {};
   if (!canvas) return layout;
-  const gap = 16;
+  const gap = 18;
   const cardW = 340;
   const canvasW = canvas.clientWidth || Math.max(340, window.innerWidth - 84);
-  const cols = Math.max(1, Math.min(4, Math.floor((canvasW + gap) / (cardW + gap))));
+  const cols = Math.max(1, Math.min(3, Math.floor((canvasW + gap) / (cardW + gap))));
+  const els = new Map(
+    Array.from(canvas.querySelectorAll(".stats-widget[data-widget]")).map((el) => [el.dataset.widget, el])
+  );
+  if (cols === 3) {
+    let z = 1;
+    STATS_DEFAULT_COLUMNS.forEach((colKeys, colIdx) => {
+      let y = 0;
+      colKeys.forEach((key) => {
+        const el = els.get(key);
+        if (!el) return;
+        layout[key] = { x: colIdx * (cardW + gap), y, z: z++ };
+        y += (el.offsetHeight || 120) + gap;
+      });
+    });
+    return layout;
+  }
   const colHeights = new Array(cols).fill(0);
-  Array.from(canvas.querySelectorAll(".stats-widget[data-widget]")).forEach((el, idx) => {
+  STATS_DEFAULT_COLUMNS.flat().forEach((key, idx) => {
+    const el = els.get(key);
+    if (!el) return;
     let bestCol = 0;
     for (let c = 1; c < cols; c++) {
       if (colHeights[c] < colHeights[bestCol]) bestCol = c;
     }
-    const x = bestCol * (cardW + gap);
-    const y = colHeights[bestCol];
-    layout[el.dataset.widget] = { x, y, z: idx + 1 };
+    layout[key] = { x: bestCol * (cardW + gap), y: colHeights[bestCol], z: idx + 1 };
     colHeights[bestCol] += (el.offsetHeight || 120) + gap;
   });
   return layout;
@@ -6836,6 +7050,9 @@ function setupStatsCanvasDrag(canvas) {
 function renderStatsModal() {
   const host = document.getElementById("stats-content");
   if (!host) return;
+  closeStatsPopover();
+  statsListRegistry = [];
+  bindStatsPopoverDismiss();
   const m = buildStatsModel();
   const app = displayOptions.appearance || DEFAULT_THEME_APPEARANCE;
   const rarityColors = {
@@ -6851,55 +7068,50 @@ function renderStatsModal() {
       key: "chars",
       title: t("stats.characters"),
       body: `
-        ${statsBarHtml(t("stats.ownedAmount"), m.characters.hit, m.characters.total)}
+        ${statsBarHtml(t("stats.ownedAmount"), m.characters.hit, m.characters.total, false, m.characters.items)}
         ${statsChessHtml()}
         <div class="stat-note">${t("stats.includesCollab")}</div>`,
     },
     {
-      key: "maxLevel",
-      title: t("stats.maxLevel"),
-      body: statsValueRowHtml(t("stats.maxLevel"), m.maxLevelChars),
-    },
-    {
       key: "euphorias",
       title: t("stats.euphorias"),
-      body: statsRarityBlockHtml("", m.euphoriaByRarity, rarityColors, { rarities: [6, 5] }),
+      body: statsRarityBlockHtml("", m.euphoriaByRarity, rarityColors, { rarities: [6, 5], groupTitle: t("stats.euphorias") }),
+    },
+    {
+      key: "maxLevel",
+      title: t("stats.maxLevel"),
+      body: statsRarityBlockHtml("", m.lv60ByRarity, rarityColors, { rarities: [6, 5], groupTitle: t("stats.maxLevel") }),
     },
     {
       key: "r10",
       title: t("stats.totalR10"),
-      body: statsRarityBlockHtml("", m.r10ByRarity, rarityColors),
-    },
-    {
-      key: "overInvest",
-      title: t("stats.overInvestment"),
-      body: statsValueRowHtml(t("stats.overInvestment"), m.overInvested),
+      body: `
+        ${statsRarityBlockHtml("", m.r10ByRarity, rarityColors, { groupTitle: t("stats.totalR10") })}
+        <div class="stat-row-divider"></div>
+        ${statsValueRowHtml(t("stats.overInvestment"), m.overInvested.count, m.overInvested.items)}`,
     },
     {
       key: "pattern",
       title: t("stats.patternUnlocked"),
-      body: statsRarityBlockHtml("", m.patternByRarity, rarityColors),
+      body: statsRarityBlockHtml("", m.patternByRarity, rarityColors, { groupTitle: t("stats.patternUnlocked") }),
     },
     {
       key: "psychubes",
       title: t("stats.psychubes"),
       body: `
-        ${statsBarHtml(t("stats.ownedPsychube"), m.chubeOwned.hit, m.chubeOwned.total)}
+        ${statsBarHtml(t("stats.ownedPsychube"), m.chubeOwned.hit, m.chubeOwned.total, false, m.chubeOwned.items)}
         ${statsSpecialChubesHtml()}
-        ${statsRarityBlockHtml(t("stats.chubeCount"), {
-          6: { hit: m.chubeOwnedByRarity[6], total: m.chubeTotalByRarity[6] },
-          5: { hit: m.chubeOwnedByRarity[5], total: m.chubeTotalByRarity[5] },
-        }, rarityColors, { rarities: [6, 5] })}`,
+        ${statsRarityBlockHtml(t("stats.chubeCount"), m.chubeByRarity, rarityColors, { rarities: [6, 5], groupTitle: t("stats.chubeCount") })}`,
     },
     {
       key: "chubeLv60",
       title: t("stats.chubeLv60"),
-      body: statsRarityBlockHtml("", m.chubeLv60, rarityColors, { rarities: [6, 5] }),
+      body: statsRarityBlockHtml("", m.chubeLv60, rarityColors, { rarities: [6, 5], groupTitle: t("stats.chubeLv60") }),
     },
     {
       key: "chubeAmp",
       title: t("stats.chubeAmp"),
-      body: statsRarityBlockHtml("", m.chubeAmpMax, rarityColors, { rarities: [6, 5] }),
+      body: statsRarityBlockHtml("", m.chubeAmpMax, rarityColors, { rarities: [6, 5], groupTitle: t("stats.chubeAmp") }),
     },
   ];
 
@@ -6933,6 +7145,26 @@ function renderStatsModal() {
   if (missingAny) statsWidgetLayout = getStatsDefaultLayout(canvas);
   applyStatsCanvasLayout(canvas);
   setupStatsCanvasDrag(canvas);
+
+  canvas.addEventListener("click", (e) => {
+    const btn = e.target.closest(".stat-row-toggle");
+    if (!btn) return;
+    e.stopPropagation();
+    openStatsPopover(btn, true);
+  });
+  canvas.addEventListener("pointerover", (e) => {
+    if (e.pointerType !== "mouse") return;
+    const btn = e.target.closest(".stat-row-toggle");
+    if (!btn) return;
+    openStatsPopover(btn, false);
+  });
+  canvas.addEventListener("pointerout", (e) => {
+    if (e.pointerType !== "mouse") return;
+    const btn = e.target.closest(".stat-row-toggle");
+    if (!btn) return;
+    if (btn.contains(e.relatedTarget)) return;
+    scheduleStatsPopoverClose();
+  });
 
   const resetBtn = host.querySelector("#stats-reset-layout");
   if (resetBtn) {
