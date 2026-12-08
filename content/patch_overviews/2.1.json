@@ -1,0 +1,584 @@
+{
+  "version": "2.1",
+  "title": "Route 77: The Haunted Highway",
+  "server": "global",
+  "meta": {
+    "bluepoch_post": 109
+  },
+  "events": [
+    {
+      "category": "Version Event",
+      "title": "Main Event",
+      "tag": "Event Story",
+      "start": "2024-12-05T05:00:00-05:00",
+      "end": "2025-01-06T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-12-05 ▸ 2025-01-06 04:59 (UTC-5) | After the version update on 2024-12-05 ▸ 2025-01-06 04:59 (UTC-5) | 2024-12-12 05:00 ▸ 2025-01-06 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time] Complete the Trail of THH-20 [Gone Are the Old Days] in the main event.",
+      "description": "Experience the [Route 77: The Haunted Highway] story and stages during the event. Timekeepers can clear challenges and event tasks to acquire [\"Old Keys\"]. ※ Once the mode is open, you can enter via the button on the right side of the event map. ※ Take part in the event to help Barbara gather urban legend materials. Select different combinations of keywords to shape the plot and unlock different endings. ※ After each deduction, Barbara will review the quality of your narrative, providing a professional critique. ※ Unlock different endings to earn corresponding rewards.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "\"Old Keys\"",
+          "count": null
+        },
+        {
+          "item": "Column 77: Urban Legends",
+          "count": null
+        }
+      ],
+      "times": [
+        {
+          "label": "Event Time",
+          "text": "After the version update on 2024-12-05 ▸ 2025-01-06 04:59 (UTC-5)"
+        },
+        {
+          "label": "Story Mode",
+          "text": "After the version update on 2024-12-05 ▸ 2025-01-06 04:59 (UTC-5)"
+        },
+        {
+          "label": "Hard Mode",
+          "text": "2024-12-12 05:00 ▸ 2025-01-06 04:59 (UTC-5)"
+        },
+        {
+          "label": "Event Shop",
+          "text": "After the version update on 2024-12-05 ▸ 2025-01-09 04:59 (UTC-5)"
+        }
+      ],
+      "banner": "images/events/v2_1_bp_main_event.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Guest Guidelines",
+      "tag": "Mini-Game",
+      "start": "2024-12-05T05:00:00-05:00",
+      "end": "2025-01-06T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-12-05 ▸ 2025-01-06 04:59 (UTC-5)",
+      "description": "Complete tasks in [Guest Guidelines] to obtain rewards during the event.",
+      "rewards": [],
+      "group": "Main Event",
+      "banner": "images/events/v2_1_bp_main_event.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "\"Old Keys\"",
+      "tag": "Mini-Game",
+      "subtitle": "Clandestine Concierge",
+      "start": "2024-12-05T05:00:00-05:00",
+      "end": "2025-01-09T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-12-05 ▸ 2025-01-09 04:59 (UTC-5)",
+      "description": "During the event, you can exchange for rewards in the event shop by consuming [\"Old Keys\"].",
+      "rewards": [
+        {
+          "item": "New 6-star Psychube: [And the Maid Says]",
+          "count": null
+        },
+        {
+          "item": "Gluttony",
+          "count": null
+        },
+        {
+          "item": "Crystal Casket",
+          "count": null
+        },
+        {
+          "item": "Unilog",
+          "count": null
+        },
+        {
+          "item": "part of [West by Southwest] themed Islands and Buildings",
+          "count": null
+        },
+        {
+          "item": "Advanced Insight Materials",
+          "count": null
+        },
+        {
+          "item": "Advanced Resonance Materials",
+          "count": null
+        },
+        {
+          "item": "Dust",
+          "count": null
+        },
+        {
+          "item": "Sharpodonty",
+          "count": null
+        },
+        {
+          "item": "etc",
+          "count": null
+        }
+      ],
+      "group": "Main Event",
+      "banner": "images/events/v2_1_bp_main_event.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Tuesday - Bedtime Story",
+      "tag": "Mini-Game",
+      "start": "2024-12-05T05:00:00-05:00",
+      "end": "2024-12-26T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-12-05 ▸ 2024-12-26 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "Through the keyhole, A glimpse of a fearful face. Tonight, the story continues ...",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_1_bp_tuesday_bedtime_story.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Argus - The Red Wall",
+      "tag": "Mini-Game",
+      "start": "2024-12-26T05:00:00-05:00",
+      "end": "2025-01-09T04:59:00-05:00",
+      "duration_text": "2024-12-26 05:00 ▸ 2025-01-09 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "In the darkness, a burning gaze. There she lingers, in search of truth. Is what she sees reality, or is it a ruse?",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_1_bp_argus_the_red_wall.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Room Service Voucher I]",
+      "tag": "Mini-Game",
+      "start": "2024-12-05T05:00:00-05:00",
+      "end": "2024-12-26T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-12-05 ▸ 2024-12-26 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 01",
+      "description": "During the event, sign in for 7 days in total to get Unilog x7.",
+      "rewards": [],
+      "banner": "images/events/v2_1_bp_room_service_voucher_i.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Room Service Voucher II",
+      "tag": "Mini-Game",
+      "start": "2024-12-26T05:00:00-05:00",
+      "end": "2025-01-09T04:59:00-05:00",
+      "duration_text": "2024-12-26 05:00 ▸ 2025-01-09 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 01",
+      "description": "During the event, sign in for 7 days in total to get Unilog x7.",
+      "rewards": [],
+      "banner": "images/events/v2_1_bp_room_service_voucher_ii.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Winternight Gift Box",
+      "tag": "Mini-Game",
+      "start": "2024-12-21T05:00:00-05:00",
+      "end": "2025-01-09T04:59:00-05:00",
+      "duration_text": "2024-12-21 05:00 ▸ 2025-01-09 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 04",
+      "description": "Take part in the event to get a limited Building, Clear Drops, and more.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Limited Building",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_1_bp_winternight_gift_box.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Mane's Bulletin - Winter Special",
+      "tag": "Content",
+      "start": "2024-12-08T05:00:00-05:00",
+      "end": "2025-01-09T04:59:00-05:00",
+      "duration_text": "2024-12-08 05:00 ▸ 2025-01-09 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "Fortune favors the bold. Fight the arcane creatures posted on the bulletin board to win honor and wealth. For those with courage and insight, Mane's Bulletin is the place to go. Investigation Targets: [Darkness of the Abyss], [Isle Cryptid], and [Bellows of the Earth]. This investigation sees the introduction of a new mode, [Breaking Catastrophe], in which enemy combat mechanics will undergo huge changes, and the battle effects of certain ally characters will be significantly enhanced.",
+      "rewards": [
+        {
+          "item": "Gluttony",
+          "count": null
+        },
+        {
+          "item": "Crystal Casket",
+          "count": null
+        },
+        {
+          "item": "Greed",
+          "count": null
+        },
+        {
+          "item": "Polarization",
+          "count": null
+        },
+        {
+          "item": "Resonance Materials",
+          "count": null
+        },
+        {
+          "item": "Insight Materials",
+          "count": null
+        },
+        {
+          "item": "[Extra Rewards]: Serpent Scepter",
+          "count": null
+        },
+        {
+          "item": "Fruit of Good and Evil",
+          "count": null
+        },
+        {
+          "item": "Exquisite Growth Materials",
+          "count": null
+        },
+        {
+          "item": "Sonorous Knell",
+          "count": null
+        },
+        {
+          "item": "HF Polarization",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_1_bp_mane_s_bulletin_winter_special.webp"
+    },
+    {
+      "category": "Anecdote",
+      "title": "New Anecdote",
+      "tag": "Anecdote",
+      "start": "2024-12-12T05:00:00-05:00",
+      "end": "2025-01-09T04:59:00-05:00",
+      "duration_text": "2024-12-12 05:00 ▸ 2025-01-09 04:59 (UTC-5) | [Blonney - Where the Fire Starts] 2024-12-12 05:00 ▸ 2024-12-26 04:59 (UTC-5) | [Diggers - When Peace Blooms] 2024-12-26 05:00 ▸ 2025-01-09 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "Time-worn photos hung in the darkroom. Ripples under a misty basin hold stories of the past, ready to resurface once more. Can you recall those memories? The Anecdotes of Blonney and Diggers are coming soon.",
+      "rewards": [
+        {
+          "item": "5-star Psychube",
+          "count": null
+        },
+        {
+          "item": "Greed",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_1_bp_new_anecdote.webp"
+    },
+    {
+      "category": "Event Rerun",
+      "title": "[Revival! The Uluru Games] Time-Limited Re-Release",
+      "tag": "Event Rerun",
+      "start": "2024-12-24T05:00:00-05:00",
+      "end": "2025-01-06T04:59:00-05:00",
+      "duration_text": "2024-12-24 05:00 ▸ 2025-01-06 04:59 (UTC-5) | 2024-12-24 05:00 ▸ 2025-01-03 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "Stories and challenges of [Revival! The Uluru Games] will be available during the event. Complete challenges to obtain [Ancient Flames], and exchange them for rewards at [Red Soil Cave].",
+      "rewards": [
+        {
+          "item": "Ancient Flames",
+          "count": null
+        },
+        {
+          "item": "Unilogs",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "times": [
+        {
+          "label": "Event Time",
+          "text": "2024-12-24 05:00 ▸ 2025-01-06 04:59 (UTC-5)"
+        },
+        {
+          "label": "Event Stages",
+          "text": "2024-12-24 05:00 ▸ 2025-01-03 04:59 (UTC-5)"
+        },
+        {
+          "label": "Event Shop",
+          "text": "2024-12-24 05:00 ▸ 2025-01-06 04:59 (UTC-5)"
+        }
+      ],
+      "banner": "images/events/v2_1_bp_revival_the_uluru_games_time_limited_re_release.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Double Analysis",
+      "tag": "Bonus",
+      "start": "2024-12-17T05:00:00-05:00",
+      "end": "2024-12-27T04:59:00-05:00",
+      "duration_text": "2024-12-17 05:00 ▸ 2024-12-27 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 2ND. 10 [The Chew-Chew Potion]",
+      "description": "During the event, get double rewards from [Pneuma Analysis] stages (up to 4 times per day; 20 times in total). Your two daily [In-depth Analysis] wins are not included.",
+      "rewards": [],
+      "banner": "images/events/v2_1_bp_double_analysis.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Gifts From Across the Equator",
+      "tag": "Mini-Game",
+      "start": "2025-01-04T05:00:00-05:00",
+      "end": "2025-01-09T04:59:00-05:00",
+      "duration_text": "2025-01-04 05:00 ▸ 2025-01-09 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "From distant lands comes a gift; beneath the cover, what secrets await?",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Picrasma Candy",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_1_bp_gifts_from_across_the_equator.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Gift of the Stars",
+      "tag": "Mini-Game",
+      "start": "2024-12-05T05:00:00-05:00",
+      "end": "2025-01-09T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-12-05 ▸ 2025-01-09 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 01 before 2024-12-05 04:59 (UTC-5)",
+      "description": "We prepared this gift for you because of the adjustment to the event duration. Please log in during the event to receive Clear Drop x600 and Jar of Picrasma Candy x5 (time-limited) via Mail.",
+      "rewards": []
+    },
+    {
+      "category": "Side Event",
+      "title": "[Blue Lullaby] Summoning Event",
+      "tag": "Mini-Game",
+      "start": "2024-12-05T05:00:00-05:00",
+      "end": "2024-12-26T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-12-05 ▸ 2024-12-26 04:59 (UTC-5)",
+      "description": "During the event, the following characters enjoy RATE UP: 6-star [Tuesday (Spirit)] and 5-star [Barbara (Spirit)]. ※ The first 10 summons guarantee at least one 5-star or higher character. ※ This is a [Time-Limited Character Banner] and shares the same guarantee with summoning events of the same type. ※ Please tap the [Details] button in the bottom left corner of the summon page for more information. ※ [Tuesday] and [Barbara] are new non-limited characters and will be added to the permanent character banner after the v2.4 update.",
+      "rewards": [],
+      "banner": "images/events/v2_1_bp_blue_lullaby_summoning_event.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "[Shooting in the Dark] Summoning Event",
+      "tag": "Mini-Game",
+      "start": "2024-12-26T05:00:00-05:00",
+      "end": "2025-01-09T04:59:00-05:00",
+      "duration_text": "2024-12-26 05:00 ▸ 2025-01-09 04:59 (UTC-5)",
+      "description": "During the event, the following characters enjoy RATE UP: 6-star [Argus (Plant)], 5-star [Tennant (Beast)] and [Satsuki (Plant)]. ※ The first 10 summons guarantee at least one 5-star or higher character. ※ This is a [Time-Limited Character Banner] and shares the same guarantee with summoning events of the same type. ※ Please tap the [Details] button in the bottom left corner of the summon page for more information. ※ [Argus] is a new non-limited character and will be added to the permanent character banner after the v2.4 update.",
+      "rewards": [],
+      "banner": "images/events/v2_1_bp_shooting_in_the_dark_summoning_event.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Invitation From the Water",
+      "tag": "Mini-Game",
+      "start": "2024-12-28T05:00:00-05:00",
+      "end": "2025-01-11T04:59:00-05:00",
+      "duration_text": "2024-12-28 05:00 ▸ 2025-01-11 04:59 (UTC-5)",
+      "description": "※ You can perform up to 40 summons in this banner. Once you have obtained one [The Golden Thread], the banner will be closed. ※ During the [Invitation From the Water] event period, 40 summons guarantee one random [The Golden Thread]. You may unravel [The Golden Thread] to select one 6-star character as follows: ● [The Golden Thread I]: Lilya, Voyager, Regulus, Tooth Fairy, 37, Ezra, Ms. NewBabel, Eternity, Pickles, Kaalaa Baunaa, and A Knight. ● [The Golden Thread II]: Centurion, Medicine Pocket, Melania, Shamane, Spathodea, Druvis III, An-an Lee, Sotheby, Jessica, and 6. ※ [The Golden Thread] will expire simultaneously with the event. Please select your 6-star character in [The Golden Thread] before the event ends. ※ 6-star characters can not be directly summoned from the event. The rare result obtained from the summoning is guaranteed to be one [The Golden Thread]. [The Golden Thread I] and [The Golden Thread II] share the same summon rate. ※ This is a [Time-Limited Event Banner] and doesn't share the guarantee count with other banners. In this summon event, guaranteed draw counts accumulate separately and are not shared with other summonings. After the event, the guaranteed count will be cleared and will not carry over to other events. ※ When fewer than 10 summon chances remain, players can only perform single summon (\"Summon x1\").",
+      "rewards": [],
+      "banner": "images/events/v2_1_bp_invitation_from_the_water.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Yearning of the Water",
+      "tag": "Mini-Game",
+      "start": "2025-01-01T00:00:00-05:00",
+      "end": "2025-01-14T23:59:00-05:00",
+      "duration_text": "2025-01-01 00:00 ▸ 2025-01-14 23:59 (UTC-5)",
+      "description": "During the event, the following characters enjoy RATE UP: 6-star [Marcus (Plant)] and [Vila (Plant)]. ※ This banner offers a 20% discount for the first three Summon x10 (each of the first 3 Summon x10 requires only 8 Unilogs). ※ For 6-star summons, there's a 70% chance to get one of the two rate-up 6-star characters. The two rate-up characters share the same rate. If the summoned 6-star is not one of the rate-up 6-star characters, the next 6-star summon will guarantee one of the rate-up 6-star characters. ※ This is a [Time-Limited Event Banner] and doesn't share the guarantee count with other banners. In this summon event, guaranteed draw counts accumulate separately and are not shared with other summonings. After the event, the guaranteed count will be cleared and will not carry over to other events.",
+      "rewards": [],
+      "banner": "images/events/v2_1_bp_yearning_of_the_water.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Roar Jukebox: Into The Fog",
+      "tag": "Shop",
+      "start": "2024-12-05T05:00:00-05:00",
+      "end": "2025-01-06T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-12-05 ▸ 2025-01-06 04:59 (UTC-5)",
+      "description": "During this event, Timekeepers can level up Decibel Lv. by completing tasks in Roar Jukebox to gain an abundance of rewards. Unlock [Collector's Edition] to get Blonney's limited garment [The Giallo Grind] and Unilogs! Unlock [Deluxe Edition] to level up your Decibel Lv. by 10, get a limited portrait, Sonorous Knell x5, Clear Drops, and Jar of Picrasma Candy! [Note] The duration of [Roar Jukebox: Into The Fog] is shorter than usual. To make up for this, we'll be giving out [Roar Decibel x10,000] to all players once the current Roar Jukebox event begins. Level up your Decibel Lv. above 30 and unlock [Collector's Edition] to get Blonney's limited garment [The Giallo Grind]. Check out and wear your new garment on the character's garment interface.",
+      "rewards": [],
+      "banner": "images/events/v2_1_bp_roar_jukebox_into_the_fog.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "New Garments",
+      "tag": "Shop",
+      "subtitle": "Garment Shop",
+      "start": "2024-12-05T05:00:00-05:00",
+      "end": "2025-01-09T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-12-05 ▸ 2025-01-09 04:59 (UTC-5)",
+      "description": "During the event, the following new garments will be for sale in [Garment Shop] for a limited time.",
+      "rewards": [],
+      "banner": "images/events/v2_1_bp_new_garments.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Wilderness Shop",
+      "tag": "Shop",
+      "subtitle": "Wilderness Theme Pack [West by Southwest]",
+      "start": "2024-12-05T05:00:00-05:00",
+      "end": "2025-01-09T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-12-05 ▸ 2025-01-09 04:59 (UTC-5)",
+      "description": "During the event, the [West by Southwest] theme pack (partial) will be available in [Wilderness Shop] for a limited time! In addition, the [Dīpa Festival] theme pack (partial) will be permanently available in the [Wilderness Shop]. Also, the [Leap Over Red Sands] theme pack (partial) will be available in [Wilderness Shop] from 2024-12-24 05:00 to 2025-01-06 04:59 (UTC-5).",
+      "rewards": [],
+      "group": "New Garments",
+      "banner": "images/events/v2_1_bp_wilderness_shop.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "New Packs",
+      "tag": "Shop",
+      "start": "2024-12-05T05:00:00-05:00",
+      "end": "2025-01-09T04:59:00-05:00",
+      "description": "",
+      "isShopPass": true,
+      "rewards": [],
+      "packs": [
+        {
+          "name": "New Packs",
+          "price": "$14.99",
+          "limit": 2,
+          "start": "2024-12-05T05:00:00-05:00",
+          "end": "2025-01-09T04:59:00-05:00",
+          "items": [
+            {
+              "item": "■ Crystal Drop x980 ■ Unilog x4 ■ Thoughts in Entirety",
+              "count": 30
+            }
+          ],
+          "note": "Sold in two halves, one purchase each."
+        },
+        {
+          "name": "Bedtime Gift---------------",
+          "price": "$1.99",
+          "limit": 2,
+          "start": "2024-12-05T05:00:00-05:00",
+          "end": "2025-01-09T04:59:00-05:00",
+          "items": [
+            {
+              "item": "■ Unilog x2 ■ Picrasma Candy",
+              "count": 1
+            }
+          ],
+          "note": "time-limited Sold in two halves, one purchase each."
+        },
+        {
+          "name": "Gift of a Dream---------------",
+          "price": "$4.99",
+          "limit": 2,
+          "start": "2024-12-05T05:00:00-05:00",
+          "end": "2025-01-09T04:59:00-05:00",
+          "items": [
+            {
+              "item": "■ Unilog x4 ■ Moment of Dissonance x5 ■ Picrasma Candy x1 ■ Sharpodonty",
+              "count": 30000
+            }
+          ],
+          "note": "time-limited Sold in two halves, one purchase each."
+        },
+        {
+          "name": "Harvest of Fear---------------",
+          "price": "$29.99",
+          "limit": 2,
+          "start": "2024-12-05T05:00:00-05:00",
+          "end": "2025-01-09T04:59:00-05:00",
+          "items": [
+            {
+              "item": "■ Clear Drop x1,200 ■ Unilog x12 ■ Crystal Casket x1 ■ MF Polarization x15 ■ Brief Cacophony",
+              "count": 10
+            }
+          ],
+          "note": "Sold in two halves, one purchase each."
+        },
+        {
+          "name": "Harvest of Horror---------------",
+          "price": "$49.99",
+          "limit": 2,
+          "start": "2024-12-05T05:00:00-05:00",
+          "end": "2025-01-09T04:59:00-05:00",
+          "items": [
+            {
+              "item": "■ Clear Drop x1,500 ■ Unilog x20 ■ Gluttony x1 ■ Crystal Casket x1 ■ Sharpodonty x100,000 ■ Dust x150,000 ■ Delicate Insight Casket x20 ■ Sonorous Knell",
+              "count": 5
+            }
+          ],
+          "note": "Sold in two halves, one purchase each."
+        },
+        {
+          "name": "Materials Bonanza---------------",
+          "price": "$4.99",
+          "start": "2024-12-05T05:00:00-05:00",
+          "end": "2025-01-09T04:59:00-05:00",
+          "note": "There are 3 selectable areas, each containing various consumables options. You can choose one consumable from each area to create a custom bundle for purchase. There are Delicate Insight Casket, Brief Cacophony, LF Polarization, Dust, Sharpodonty, and more for you to choose from."
+        },
+        {
+          "name": "Materials Party---------------",
+          "price": "$9.99",
+          "start": "2024-12-05T05:00:00-05:00",
+          "end": "2025-01-09T04:59:00-05:00",
+          "note": "There are 3 selectable areas, each containing various consumables options. You can choose one consumable from each area to create a custom bundle for purchase. There are Gluttony, Crystal Casket, Exquisite Insight Casket, Sonorous Knell, HF Polarization, and more for you to choose from."
+        },
+        {
+          "name": "Yearning of the Snow---------------",
+          "price": "$2.99",
+          "start": "2024-12-21T05:00:00-05:00",
+          "end": "2025-01-09T04:59:00-05:00",
+          "items": [
+            {
+              "item": "■ Unilog x2 ■ Pop-up Yuletide Castle",
+              "count": 1
+            }
+          ],
+          "note": "Building"
+        },
+        {
+          "name": "Nourishing Snow Offer---------------",
+          "price": "$24.99",
+          "start": "2024-12-21T05:00:00-05:00",
+          "end": "2025-01-09T04:59:00-05:00",
+          "items": [
+            {
+              "item": "■ Unilog x10 ■ Clear Drop x1,000 ■ Crystal Casket x1 ■ Thoughts in Entirety x50 ■ Brief Cacophony",
+              "count": 8
+            }
+          ]
+        },
+        {
+          "name": "Nourishing Snow Bargain---------------",
+          "price": "$37.99",
+          "start": "2024-12-21T05:00:00-05:00",
+          "end": "2025-01-09T04:59:00-05:00",
+          "items": [
+            {
+              "item": "■ Unilog x10 ■ Clear Drop x2,000 ■ Gluttony x1 ■ Thoughts in Entirety x80 ■ Delicate Insight Casket x15 ■ Fine Insight Casket x15 ■ Sonorous Knell",
+              "count": 4
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

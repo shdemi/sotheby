@@ -1,0 +1,528 @@
+{
+  "version": "2.2",
+  "title": "Tristes Tropiques",
+  "server": "global",
+  "meta": {
+    "bluepoch_post": 118
+  },
+  "events": [
+    {
+      "category": "Side Event",
+      "title": "Mystery Box Carnival Festival Event",
+      "tag": "Mini-Game",
+      "subtitle": "Unowned Standard 6-Star Guaranteed",
+      "start": "2025-01-09T05:00:00-05:00",
+      "end": "2025-02-20T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-01-09 ▸ 2025-02-20 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 01",
+      "description": "Log in during the event to get a 6-star character available up to Version 1.9 [Vereinsamt] from the [Standard Pool] that you don't already have for free! If you already have all the characters from the [Standard Pool], you can select and get a 6-star character's Artifice.",
+      "rewards": [],
+      "banner": "images/events/v2_2_bp_mystery_box_carnival_festival_event.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Roar Jukebox: Carnival Album",
+      "tag": "Shop",
+      "subtitle": "Free Festival-Version Roar Jukebox",
+      "start": "2025-01-09T05:00:00-05:00",
+      "end": "2025-02-17T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-01-09 ▸ 2025-02-17 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 04",
+      "description": "※Log in during the event to unlock [Collector's Edition] of [Roar Jukebox: Carnival Album] for free. ※[Roar Jukebox: Carnival Album] shares the same tasks and Decibel Level as the current Roar Jukebox. ※Reach Decibel Lv. 10 to get [Silhouettes of Fashion]. Open it to select a specific character garment or a [Bespoke Garment]. ※The character garments in this event include: Charlie - [Through Mirrors and Curtains], Bkornblume - [Truth Behind the Deep Red], and Matilda - [The Genius's Holiday]. ※Bespoke Garment: An incomplete garment order. Can be used to save 880 Crystal Drops when purchasing a garment.",
+      "rewards": [],
+      "banner": "images/events/v2_2_bp_roar_jukebox_carnival_album.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Triumph of Freedom",
+      "tag": "Mini-Game",
+      "start": "2025-01-09T05:00:00-05:00",
+      "end": "2025-02-20T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-01-09 ▸ 2025-02-20 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 01",
+      "description": "During the event, log in and obtain Decatone - [Longing for Innocence] to get Summon x10 for the [Longing for Innocence] banner.",
+      "rewards": [],
+      "banner": "images/events/v2_2_bp_triumph_of_freedom.webp"
+    },
+    {
+      "category": "Sign-In",
+      "title": "Twilight in the Southern Hemisphere",
+      "tag": "Freebies",
+      "subtitle": "Sign-in Event",
+      "start": "2025-01-09T05:00:00-05:00",
+      "end": "2025-01-30T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-01-09 ▸ 2025-01-30 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 01",
+      "description": "During the event, sign in for 10 days to get a total of Unilog x10.",
+      "rewards": [],
+      "banner": "images/events/v2_2_bp_twilight_in_the_southern_hemisphere.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Twilight in the Southern Hemisphere II",
+      "tag": "Mini-Game",
+      "start": "2025-01-30T05:00:00-05:00",
+      "end": "2025-02-20T04:59:00-05:00",
+      "duration_text": "2025-01-30 05:00 ▸ 2025-02-20 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 01",
+      "description": "During the event, sign in for 10 days to get a total of Unilog x10.",
+      "rewards": [],
+      "group": "Twilight in the Southern Hemisphere",
+      "banner": "images/events/v2_2_bp_twilight_in_the_southern_hemisphere.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Carnival Invitation",
+      "tag": "Mini-Game",
+      "start": "2025-01-09T05:00:00-05:00",
+      "end": "2025-02-20T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-01-09 ▸ 2025-02-20 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 01",
+      "description": "Log in during the event to get one of the following 5-star characters. A repeated character will be converted into an Artifice or Tracks of the Lost. [Available Characters]: X, Sweetheart, Baby Blue, Charlie, Bkornblume, Dikke, Balloon Party, Necrologist, Satsuki, Tennant, Click, Blonney, Horrorpedia, Diggers, Kanjira, Desert Flannel, Ulu, Yenisei, and Avgust.",
+      "rewards": [],
+      "banner": "images/events/v2_2_bp_carnival_invitation.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Carnival Guide",
+      "tag": "Mini-Game",
+      "start": "2025-01-09T05:00:00-05:00",
+      "end": "2025-02-20T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-01-09 ▸ 2025-02-20 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 01",
+      "description": "Log in during the event and complete specific tasks to unlock rewards.",
+      "rewards": [
+        {
+          "item": "Clear Drop",
+          "count": 500
+        },
+        {
+          "item": "Limited Dynamic Portrait: [Extraordinary Journey]",
+          "count": null,
+          "icon": "images/items/icon/171204.png",
+          "rarity": 6
+        },
+        {
+          "item": "Limited Collectible: [\"Clickety-clack\" Toy Train]",
+          "count": null,
+          "icon": "images/items/collectible/221001.webp"
+        },
+        {
+          "item": "Limited Building: [Hot-Air Balloon]",
+          "count": null,
+          "icon": "images/items/building/12211.webp",
+          "rarity": 5
+        }
+      ],
+      "banner": "images/events/v2_2_bp_carnival_guide.webp"
+    },
+    {
+      "category": "Sign-In",
+      "title": "Turning of the Year",
+      "tag": "Freebies",
+      "subtitle": "Sign-in Event",
+      "start": "2025-01-25T05:00:00-05:00",
+      "end": "2025-02-08T04:59:00-05:00",
+      "duration_text": "2025-01-25 05:00 ▸ 2025-02-08 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 01",
+      "description": "During the event, sign in for 7 days to get Clear Drops and a Limited Building.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Limited Building",
+          "count": null
+        }
+      ],
+      "group": "Twilight in the Southern Hemisphere",
+      "banner": "images/events/v2_2_bp_turning_of_the_year.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Irresistible Bait: Like Dust to Critters",
+      "tag": "Mini-Game",
+      "start": "2025-01-28T05:00:00-05:00",
+      "end": "2025-02-04T04:59:00-05:00",
+      "duration_text": "2025-01-28 05:00 ▸ 2025-02-04 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 01",
+      "description": "Ms. NewBabel's Critter Rehabilitation Center is racing to establish operations in the Wilderness, but their first batch of products has fallen victim to a rebellion by rogue \"staff.\" Follow the hints and recover the lost items—what could the \"staff\" truly be after?! During the event, log in daily to earn rare materials.",
+      "rewards": [],
+      "banner": "images/events/v2_2_bp_irresistible_bait_like_dust_to_critters.webp"
+    },
+    {
+      "category": "Version Event",
+      "title": "Complete the main story [Vereinsamt]",
+      "tag": "Event Story",
+      "subtitle": "Main Event",
+      "start": "2025-01-09T05:00:00-05:00",
+      "end": "2025-02-17T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-01-09 ▸ 2025-02-17 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "The new main story [Tristes Tropiques] and battles will be available during the event. Consume Cellular Activity in main story, Insight, and Resource stages (excluding Reflections stages) to gain [Spare Scrap] and possibly gain [Picrasma Gummy]. [Spare Scrap] can be exchanged for event rewards in the event shop [Veteran's Garage]. ※[Picrasma Gummy]: Bear-shaped candies, always the first to sell out. It restores a small amount of Cellular Activity, yet its shelf life is short. Enjoy it before it expires!",
+      "rewards": [],
+      "times": [
+        {
+          "label": "Event Time",
+          "text": "After the version update on 2025-01-09 ▸ 2025-02-17 04:59 (UTC-5)"
+        },
+        {
+          "label": "Event Shop",
+          "text": "After the version update on 2025-01-09 ▸ 2025-02-20 04:59 (UTC-5)"
+        }
+      ],
+      "banner": "images/events/v2_2_bp_complete_the_main_story_vereinsamt.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Trip to São Paulo",
+      "tag": "Mini-Game",
+      "start": "2025-01-09T05:00:00-05:00",
+      "end": "2025-02-17T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-01-09 ▸ 2025-02-17 04:59 (UTC-5)",
+      "description": "Complete tasks in [Trip to São Paulo] to obtain rewards during the event.",
+      "rewards": [
+        {
+          "item": "Spare Scrap",
+          "count": null
+        }
+      ],
+      "group": "Complete the main story [Vereinsamt]",
+      "banner": "images/events/v2_2_bp_complete_the_main_story_vereinsamt.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Veteran's Garage",
+      "tag": "Mini-Game",
+      "start": "2025-01-09T05:00:00-05:00",
+      "end": "2025-02-20T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-01-09 ▸ 2025-02-20 04:59 (UTC-5)",
+      "description": "During the event, you can exchange for rewards in [Veteran's Garage] by consuming [Spare Scrap].",
+      "rewards": [
+        {
+          "item": "New 6-star Psychube - [Transcendent Love]",
+          "count": null
+        },
+        {
+          "item": "Gluttony",
+          "count": null
+        },
+        {
+          "item": "Crystal Casket",
+          "count": null
+        },
+        {
+          "item": "Unilog",
+          "count": null
+        },
+        {
+          "item": "Islands and Buildings from the Wilderness theme pack [Tropical Splendor]",
+          "count": null
+        },
+        {
+          "item": "Delicate Insight Materials",
+          "count": null
+        },
+        {
+          "item": "Delicate Resonance Materials",
+          "count": null
+        },
+        {
+          "item": "Dust",
+          "count": null
+        },
+        {
+          "item": "Sharpodonty",
+          "count": null
+        }
+      ],
+      "group": "Complete the main story [Vereinsamt]",
+      "banner": "images/events/v2_2_bp_complete_the_main_story_vereinsamt.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Anjo Nala: The Overcast October",
+      "tag": "Mini-Game",
+      "start": "2025-01-09T05:00:00-05:00",
+      "end": "2025-02-20T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-01-09 ▸ 2025-02-20 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "Lost, frightened, searching. A maze called the past, an endless escape. Will the dream ever end?",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_2_bp_anjo_nala_the_overcast_october.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Lopera: Into the Rainforest",
+      "tag": "Mini-Game",
+      "start": "2025-01-30T05:00:00-05:00",
+      "end": "2025-02-20T04:59:00-05:00",
+      "duration_text": "2025-01-30 05:00 ▸ 2025-02-20 04:59 (UTC-5)",
+      "eligibility": "Clear the main story [In Our Time]",
+      "description": "Don't step into the jungle rashly. But if it's too late, hold your breath. Grip your gun tightly, and watch for distant shadows.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_2_bp_lopera_into_the_rainforest.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Phototaxis in Study: Mask On",
+      "tag": "Content",
+      "subtitle": "New Challenge Mode",
+      "start": "2025-01-30T05:00:00-05:00",
+      "end": "2025-02-20T04:59:00-05:00",
+      "duration_text": "[Memory Palace, Imagination Palace I–III] 2025-01-30 05:00 ▸ 2025-02-13 04:59 (UTC-5) | [Imagination Palace IV–VI] 2025-02-06 05:00 ▸ 2025-02-13 04:59 (UTC-5) | [Moth Code] 2025-01-30 05:00 ▸ 2025-02-20 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [Nouvelles et Textes pour Rien]",
+      "description": "Seek the truth of the memories from the intel sent by Moth.",
+      "rewards": [
+        {
+          "item": "Poltergeist - [Under a Different Sea]",
+          "count": null
+        },
+        {
+          "item": "Themed Portrait",
+          "count": null
+        },
+        {
+          "item": "Crystal Casket",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_2_bp_phototaxis_in_study_mask_on.webp"
+    },
+    {
+      "category": "Anecdote",
+      "title": "New Anecdote",
+      "tag": "Anecdote",
+      "start": "2025-01-13T05:00:00-05:00",
+      "end": "2025-02-10T04:59:00-05:00",
+      "duration_text": "2025-01-13 05:00 ▸ 2025-01-27 04:59 (UTC-5) | 2025-01-27 05:00 ▸ 2025-02-10 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "Time-worn photos hung in the darkroom. Ripples under a misty basin hold stories of the past, ready to resurface once more. Can you recall those memories? The anecdotes of 37 and Mesmer Jr. are coming soon.",
+      "rewards": [
+        {
+          "item": "5-Star Psychube",
+          "count": null
+        },
+        {
+          "item": "Greed",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_2_bp_new_anecdote.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Mane's Bulletin",
+      "tag": "Content",
+      "start": "2025-01-14T05:00:00-05:00",
+      "end": "2025-02-20T04:59:00-05:00",
+      "duration_text": "2025-01-14 05:00 ▸ 2025-02-20 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "Fortune favors the bold. Fight the mysterious creatures posted on the bulletin board to win honor and wealth. For those with courage and insight, Mane's Bulletin is the place to go. Investigation targets: [Fog of War], [Hypothesis of Exhibition], [Gold in the Cave]. Additionally, this investigation will feature the [Breaking Catastrophe] mode.",
+      "rewards": [
+        {
+          "item": "Gluttony",
+          "count": null
+        },
+        {
+          "item": "Greed",
+          "count": null
+        },
+        {
+          "item": "Polarization",
+          "count": null
+        },
+        {
+          "item": "Resonance Materials",
+          "count": null
+        },
+        {
+          "item": "Insight Materials",
+          "count": null
+        },
+        {
+          "item": "※Extra Rewards: Mistilteinn",
+          "count": null
+        },
+        {
+          "item": "Golden Fleece",
+          "count": null
+        },
+        {
+          "item": "Exquisite Growth Materials",
+          "count": null
+        },
+        {
+          "item": "Sonorous Knell",
+          "count": null
+        },
+        {
+          "item": "HF Polarization",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_2_bp_mane_s_bulletin.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Greetings from the Suitcase",
+      "tag": "Bonus",
+      "start": "2025-01-09T05:00:00-05:00",
+      "end": "2025-02-20T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-01-09 ▸ 2025-02-20 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "During the event, you can invite players who meet the return conditions to come back and complete corresponding tasks to earn Clear Drop rewards.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_2_bp_greetings_from_the_suitcase.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Double Analysis",
+      "tag": "Bonus",
+      "start": "2025-02-08T05:00:00-05:00",
+      "end": "2025-02-18T04:59:00-05:00",
+      "duration_text": "2025-02-08 05:00 ▸ 2025-02-18 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 2ND. 10 [The Chew-Chew Potion].",
+      "description": "During the event, get double rewards from [Pneuma Analysis] stages (up to 4 times per day; 20 times in total). Your two daily [In-depth Analysis] wins are not included.",
+      "rewards": [],
+      "banner": "images/events/v2_2_bp_double_analysis.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Memo: Prepare for Victory!",
+      "tag": "Mini-Game",
+      "start": "2025-02-15T05:00:00-05:00",
+      "end": "2025-02-20T04:59:00-05:00",
+      "duration_text": "2025-02-15 05:00 ▸ 2025-02-20 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "Champions, gold medals, cheers—none of them is here—just an endless list of preparations that stretches on forever. ※Log in daily during the event to uncover clues and earn rewards.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Picrasma Candy",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_2_bp_memo_prepare_for_victory.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Longing for Innocence",
+      "tag": "Mini-Game",
+      "subtitle": "Carnival Limited Summon",
+      "start": "2025-01-09T05:00:00-05:00",
+      "end": "2025-02-20T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-01-09 ▸ 2025-02-20 04:59 (UTC-5)",
+      "description": "During the event, the following characters enjoy RATE UP: 6-star [Anjo Nala (Beast)], 5-star [Mr. Duncan (Beast)]. ※[Longing for Innocence] is a [Mystery Box Carnival Limited Banner] and does NOT share guarantees with any other summoning events. ※[Anjo Nala] is a new carnival limited character and can only be summoned in the [Mystery Box Carnival Limited Banner]. ※A 5-star or higher character is guaranteed within the first 10 summons. ※After the event, the [Mystery Box Carnival Limited Banner] guaranteed count will be cleared and will not carry over to other events. ※Please tap the [Details] button in the bottom left corner of the summon page for more information. [Carnival Summon Reward]: ※In [Mystery Box Carnival Limited Banner], each summon will grant a [Cassette of the Lost]. 200 [Cassette of the Lost] can be exchanged for one Anjo Nala in [Limited Shop]. 5-star character Mr. Duncan and Insight Materials are also available in [Limited Shop]. ※[Cassette of the Lost] will expire upon the closing of [Limited Shop]. Make sure you use your [Cassette of the Lost] in time.",
+      "rewards": [],
+      "banner": "images/events/v2_2_bp_longing_for_innocence.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "[Boon of the Water] Time-Limited Summoning Event",
+      "tag": "Mini-Game",
+      "start": "2025-01-25T05:00:00-05:00",
+      "end": "2025-02-15T04:59:00-05:00",
+      "duration_text": "2025-01-25 05:00 ▸ 2025-02-15 04:59 (UTC-5)",
+      "description": "※Players can select and lock three 6-star characters from the designated range for Rate Up. ※For this summoning event, the first Summon x10 only cost 5 Unilogs. ※When obtaining a 6-star character in this summoning, you are guaranteed to get one of the three selected characters, with equal odds among the three selected. ※[Boon of the Water] is a [Time-Limited Event Banner] and does NOT share guarantee with any other summoning events. ※After the event ends, the guaranteed count for [Boon of the Water] will be cleared and will not carry over to other events. ※Please tap the [Details] button in the bottom left corner of the summon page for more information. [Designated Range] 37, Spathodea, Tooth Fairy, Shamane, Ezra, Marcus",
+      "rewards": [],
+      "banner": "images/events/v2_2_bp_boon_of_the_water_time_limited_summoning_event.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Roar Jukebox: Tropicalismo",
+      "tag": "Shop",
+      "start": "2025-01-09T05:00:00-05:00",
+      "end": "2025-02-17T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-01-09 ▸ 2025-02-17 04:59 (UTC-5)",
+      "description": "During this event, Timekeepers can increase their Decibel Level by completing tasks in [Roar Jukebox] and gain abundant rewards. Unlock [Collector's Edition] to get Yenisei's limited garment, [Around the Riverbend], Crystal Casket, and Unilog. Unlock [Deluxe Edition] to increase your Decibel Level by 10, get a limited dynamic portrait, Sonorous Knell, Clear Drops, and Jars of Picrasma Candy! Increase your Decibel Level to 10 and unlock [Collector's Edition] to get Yenisei's limited garment, [Around the Riverbend]. You can check and put on the new garment on the character's garment interface. [Note]: ※Starting from v2.2, players will receive a Roar Jukebox theme garment upon purchasing [Collector's Edition] and reaching Decibel Lv. 10. ※Starting from v2.2, the portrait that comes with the purchase of [Deluxe Edition] will be upgraded to a dynamic portrait.",
+      "rewards": [],
+      "group": "Roar Jukebox: Carnival Album",
+      "banner": "images/events/v2_2_bp_roar_jukebox_tropicalismo.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "\"Paulistana Heat Wave\" Series Garments",
+      "tag": "Shop",
+      "start": "2025-01-09T05:00:00-05:00",
+      "end": "2025-02-20T04:59:00-05:00",
+      "duration_text": "After the update on 2025-01-09 ▸ 2025-02-20 04:59 (UTC-5)",
+      "description": "",
+      "rewards": [],
+      "banner": "images/events/v2_2_bp_paulistana_heat_wave_series_garments.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Tropical Splendor",
+      "tag": "Shop",
+      "subtitle": "New Wilderness Theme Pack",
+      "start": "2025-01-09T05:00:00-05:00",
+      "end": "2025-02-20T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-01-09 ▸ 2025-02-20 04:59 (UTC-5)",
+      "description": "Colors grow from the heat, sunlight slipping through the green canopy, melting into rivers, and flowing besides vibrant houses. [Details]: During the event, the [Tropical Splendor] theme pack (partial) will be available in [Wilderness Shop] for a limited time! Besides, the [Thoughts of the Sand] theme pack (partial), and the [Leap Over Red Sands] theme pack (partial) will be permanently available in the [Wilderness Shop].",
+      "rewards": [],
+      "group": "\"Paulistana Heat Wave\" Series Garments",
+      "banner": "images/events/v2_2_bp_tropical_splendor.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "New Packs",
+      "tag": "Shop",
+      "start": "2025-01-09T05:00:00-05:00",
+      "end": "2025-02-20T04:59:00-05:00",
+      "description": "",
+      "isShopPass": true,
+      "rewards": []
+    }
+  ],
+  "banners": [
+    {
+      "title": "Fledgling's First Flight",
+      "type": "Time-Limited Character Banner",
+      "start": "2025-01-30T05:00:00-05:00",
+      "end": "2025-02-20T04:59:00-05:00",
+      "rate_up_6": [
+        "Lopera (Beast)"
+      ],
+      "rate_up_5": [
+        "Ulu (Mineral)",
+        "Click (Spirit)"
+      ]
+    }
+  ]
+}

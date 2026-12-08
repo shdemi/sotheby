@@ -1,0 +1,393 @@
+{
+  "version": "2.3",
+  "title": "Chronicles of Uluru: London Dawning",
+  "server": "global",
+  "meta": {
+    "bluepoch_post": 126
+  },
+  "events": [
+    {
+      "category": "Version Event",
+      "title": "Main Event",
+      "tag": "Event Story",
+      "start": "2025-02-20T05:00:00-05:00",
+      "end": "2025-03-27T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-02-20 ▸ 2025-03-24 04:59 (UTC-5) | After the version update on 2025-02-20 ▸ 2025-03-27 04:59 (UTC-5) | After the version update on 2025-02-20 ▸ 2025-03-24 04:59 (UTC-5) | 2025-02-27 05:00 ▸ 2025-03-24 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "Stories and challenges of [Chronicles of Uluru: London Dawning] will be available during the event. Complete challenges and event tasks to obtain [Paper Medallions], and exchange for rewards in the event shop. Complete tasks in [As the Smog Clears] to obtain rewards during the event. During the event, you can exchange for rewards in the event shop by consuming [Paper Medallions].",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Paper Medallions",
+          "count": null
+        },
+        {
+          "item": "As the Smog Clears",
+          "count": null
+        },
+        {
+          "item": "Paper Medallions",
+          "count": null
+        },
+        {
+          "item": "Victory Podium",
+          "count": null
+        },
+        {
+          "item": "New 6-Star Psychube [Offbeat Strides]",
+          "count": null
+        },
+        {
+          "item": "Gluttony",
+          "count": null
+        },
+        {
+          "item": "Crystal Casket",
+          "count": null
+        },
+        {
+          "item": "Unilogs",
+          "count": null
+        },
+        {
+          "item": "Part of [Foggy Town] Themed Islands and Buildings",
+          "count": null
+        },
+        {
+          "item": "Delicate Insight Materials",
+          "count": null
+        },
+        {
+          "item": "Delicate Resonance Materials",
+          "count": null
+        },
+        {
+          "item": "Dusts",
+          "count": null
+        },
+        {
+          "item": "Sharpodonties",
+          "count": null
+        }
+      ],
+      "times": [
+        {
+          "label": "Duration",
+          "text": "After the version update on 2025-02-20 ▸ 2025-03-24 04:59 (UTC-5) | After the version update on 2025-02-20 ▸ 2025-03-27 04:59 (UTC-5)"
+        },
+        {
+          "label": "Story Mode",
+          "text": "After the version update on 2025-02-20 ▸ 2025-03-24 04:59 (UTC-5)"
+        },
+        {
+          "label": "Hard Mode",
+          "text": "2025-02-27 05:00 ▸ 2025-03-24 04:59 (UTC-5)"
+        },
+        {
+          "label": "Event Shop",
+          "text": "After the version update on 2025-02-20 ▸ 2025-03-27 04:59 (UTC-5)"
+        }
+      ],
+      "banner": "images/events/v2_3_bp_main_event.webp"
+    },
+    {
+      "category": "Character Story",
+      "title": "Character Story",
+      "tag": "Character Story",
+      "start": "2025-02-20T05:00:00-05:00",
+      "end": "2025-03-06T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-02-20 ▸ 2025-03-06 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "What is the worth of gold, or a medal's weight? Our aspirations soar far higher than this. Yet so often they are shackled by such constraints. Please help Willow drive out the garden invaders and her inner demons.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_3_bp_character_story.webp"
+    },
+    {
+      "category": "Character Story",
+      "title": "Character Story",
+      "tag": "Character Story",
+      "start": "2025-03-06T05:00:00-05:00",
+      "end": "2025-03-27T04:59:00-05:00",
+      "duration_text": "2025-03-06 05:00 ▸ 2025-03-27 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "In the darkness, a burning gaze. There she lingers, in search of truth. Is what she sees reality, or is it a ruse?",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_3_bp_character_story.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Parade through the Fog I",
+      "tag": "Mini-Game",
+      "start": "2025-02-20T05:00:00-05:00",
+      "end": "2025-03-06T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-02-20 ▸ 2025-03-06 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 01",
+      "description": "During the event, sign in for 7 days to get a total of Unilog x7.",
+      "rewards": [],
+      "banner": "images/events/v2_3_bp_parade_through_the_fog_i.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Parade through the Fog II",
+      "tag": "Mini-Game",
+      "start": "2025-03-06T05:00:00-05:00",
+      "end": "2025-03-27T04:59:00-05:00",
+      "duration_text": "2025-03-06 05:00 ▸ 2025-03-27 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 01",
+      "description": "During the event, sign in for 7 days to get a total of Unilog x7.",
+      "rewards": [],
+      "banner": "images/events/v2_3_bp_parade_through_the_fog_ii.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Between Rainy Seasons",
+      "tag": "Mini-Game",
+      "start": "2025-02-20T05:00:00-05:00",
+      "end": "2025-03-27T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-02-20 ▸ 2025-03-27 04:59 (UTC-5)",
+      "description": "Take part in the event to get Decibel Levels for the Roar Jukebox and growth materials! ※To compensate for the adjusted schedule, we will distribute the remaining compensation to all players via mail at the start of Version 2.3: Unilog x10.",
+      "rewards": [],
+      "banner": "images/events/v2_3_bp_between_rainy_seasons.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Euphoria and Lucidity",
+      "tag": "Bonus",
+      "start": "2025-02-20T05:00:00-05:00",
+      "end": "2025-03-27T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-02-20 ▸ 2025-03-27 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "Capture a fleeting flash of inspiration, reflected in familiar eyes. Compose the cadence, frame the theory. And watch the ripples of change emerge anew.",
+      "rewards": [
+        {
+          "item": "Brand-New [Euphoria] Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_3_bp_euphoria_and_lucidity.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Strategic Formation Gameplay",
+      "tag": "Mini-Game",
+      "subtitle": "Puppet Arena",
+      "start": "2025-02-20T05:00:00-05:00",
+      "end": "2025-03-27T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-02-20 ▸ 2025-03-27 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "Peace as the principle, competition as the spirit. Uluru's unlisted event is now unveiled. PS: Challengers are advised to wear Rabbit Feet for a bit of extra luck—it never hurts! Participating in [Puppet Arena] requires preparing your team. Hollow Puppets will be your opponents. > First, select your lineup. The wheel will determine your opponents. > Once the battle begins, it will lasts for multiple rounds in fully auto mode, with no manual intervention allowed. The results will be calculated immediately after the battle. > During battles, earn [Timeless Timber] to purchase characters and items, which can be used during current session. > At specific battle rounds, you can choose to strengthen your teams with special effects, with only one effect available each time. > Before battles, you can also choose to place a bet—winner takes all, while the defeated will lose ''a little HP.'' > After the battles, your courage will be rewarded, allowing you to obtain [Puppet Hearts] to exchange for rewards at the shop.",
+      "rewards": [
+        {
+          "item": "Crystal Casket",
+          "count": null
+        },
+        {
+          "item": "Sonorous Knell",
+          "count": null
+        },
+        {
+          "item": "Advanced Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_3_bp_strategic_formation_gameplay.webp"
+    },
+    {
+      "category": "Anecdote",
+      "title": "New Anecdote",
+      "tag": "Anecdote",
+      "start": "2025-03-01T05:00:00-05:00",
+      "end": "2025-03-15T04:59:00-05:00",
+      "duration_text": "2025-03-01 05:00 ▸ 2025-03-15 04:59 (UTC-5) | 2025-03-01 05:00 ▸ 2025-03-15 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "Time-worn photos hung in the darkroom. Ripples under a misty basin hold stories of the past, ready to resurface once more. Can you recall those memories?",
+      "rewards": [
+        {
+          "item": "5-Star Psychube",
+          "count": null
+        },
+        {
+          "item": "Greed",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_3_bp_new_anecdote.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Challenge Events",
+      "tag": "Content",
+      "subtitle": "Mane's Bulletin",
+      "start": "2025-02-27T05:00:00-05:00",
+      "end": "2025-03-27T04:59:00-05:00",
+      "duration_text": "2025-02-27 05:00 ▸ 2025-03-27 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "Fortune favors the bold. Fight the arcane creatures posted on the bulletin board to win honor and wealth. For those with courage and insight, Mane's Bulletin is the place to go. Investigation Targets: [Darkness of the Abyss], [Fog of War], [Projection of Nightmare].",
+      "rewards": [
+        {
+          "item": "Gluttony",
+          "count": null
+        },
+        {
+          "item": "Crystal Casket",
+          "count": null
+        },
+        {
+          "item": "Greed",
+          "count": null
+        },
+        {
+          "item": "Polarization",
+          "count": null
+        },
+        {
+          "item": "Resonance Materials",
+          "count": null
+        },
+        {
+          "item": "Insight Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_3_bp_challenge_events.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Double Analysis",
+      "tag": "Bonus",
+      "start": "2025-03-13T05:00:00-05:00",
+      "end": "2025-03-23T04:59:00-05:00",
+      "duration_text": "2025-03-13 05:00 ▸ 2025-03-23 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 2ND. 10 [The Chew-Chew Potion]",
+      "description": "During the event, get double rewards from [Pneuma Analysis] stages (up to 4 times per day; 20 times in total). Your two daily [In-depth Analysis] wins are not included.",
+      "rewards": [],
+      "banner": "images/events/v2_3_bp_double_analysis.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Anchors Aweigh, \"Free Breeze\"!",
+      "tag": "Mini-Game",
+      "start": "2025-03-22T05:00:00-05:00",
+      "end": "2025-03-27T04:59:00-05:00",
+      "duration_text": "2025-03-22 05:00 ▸ 2025-03-27 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "The jealous sea envies every sailor who glances back at the land.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Picrasma Candy",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_3_bp_anchors_aweigh_free_breeze.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "[When the Swan Dances] Time-Limited Character Banner",
+      "tag": "Mini-Game",
+      "start": "2025-02-20T05:00:00-05:00",
+      "end": "2025-03-06T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-02-20 05:00 ▸ 2025-03-06 04:59 (UTC-5)",
+      "description": "During the event, the following characters enjoy RATE UP: 6-star [Willow (Plant)], 5-star [Kanjira (Plant)], 5-star [X (Intelligence)]. ※A 5-star or higher character is guaranteed within the first 10 summons. ※This is a [Time-Limited Character Banner] and shares the same guarantee with summoning events of the same type. ※Please tap the [Details] button in the bottom left corner of the summon page for more information. ※[Willow] is a new non-limited character and will be added to the [Standard Pool] after the v2.6 update.",
+      "rewards": [],
+      "banner": "images/events/v2_3_bp_when_the_swan_dances_time_limited_character_banner.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "[The Book of Whys] Time-Limited Character Banner",
+      "tag": "Mini-Game",
+      "start": "2025-03-06T05:00:00-05:00",
+      "end": "2025-03-27T04:59:00-05:00",
+      "duration_text": "2025-03-06 05:00 ▸ 2025-03-27 04:59 (UTC-5)",
+      "description": "During the event, the following characters enjoy RATE UP: 6-star [Flutterpage (Star)] and 5-star [Brimley (Mineral)]. ※A 5-star or higher character is guaranteed within the first 10 summons. ※This is a [Time-Limited Character Banner] and shares the same guarantee with summoning events of the same type. ※Please tap the [Details] button in the bottom left corner of the summon page for more information. ※[Flutterpage] and [Brimley] are new non-limited characters and will be added to the [Standard Pool] after the v2.6 update.",
+      "rewards": [],
+      "banner": "images/events/v2_3_bp_the_book_of_whys_time_limited_character_banner.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Time-Limited Event Banner",
+      "tag": "Mini-Game",
+      "subtitle": "Ripples on the Water",
+      "start": "2025-02-20T05:00:00-05:00",
+      "end": "2025-03-20T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-02-20 ▸ 2025-03-20 04:59 (UTC-5)",
+      "description": "※Players can freely select one 6-star character from the designated range for RATE UP. The chosen character can be changed at any time. ※The first 6-star character obtained during this summon event is guaranteed to be the selected 6-star character (one-time only). Subsequent 6-star character summons have a 50% probability of being the selected character. If a non-selected 6-star character is summoned, the next 6-star summon is guaranteed to be the selected character. ※In this event, the first Summon x10 is only Unilog x7. ※[Ripples on the Water] is a [Time-Limited Event Banner] and does not share guarantee with other types of banners. ※This is a [Ripples on the Water] banner and shares the same guarantee with summoning events of the same type. After the event, the guaranteed count will not be cleared and will carry over to the next [Ripples on the Water] banner. ※Please tap the [Details] button in the bottom left corner of the summon page for more information. Available characters for selection: Sotheby, Eternity, Druvis, Lilya, Ms. NewBabel, Shamane",
+      "rewards": [],
+      "banner": "images/events/v2_3_bp_time_limited_event_banner.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Yearning of the Water",
+      "tag": "Mini-Game",
+      "start": "2025-03-01T00:00:00-05:00",
+      "end": "2025-03-14T23:59:00-05:00",
+      "duration_text": "2025-03-01 00:00 ▸ 2025-03-14 23:59 (UTC-5)",
+      "description": "During the event, the following characters enjoy RATE UP: 6-star [Mercuria (Spirit)], [Kakania (Plant)]. ※This banner offers a 20% discount for the first 3 Summon x10 (each of the first 3 Summon x10 requires only 8 Unilogs). ※For 6-star summons, there's a 70% chance to get one of the two rate-up 6-star characters. The two rate-up characters share the same rate. If the summoned 6-star is not one of the rate-up 6-star characters, the next 6-star summon will guarantee one of the rate-up 6-star characters. ※This is a [Time-Limited Event Banner] and does not share guarantee count with other types of banners or similar banners. After the event, the guarantee count will be cleared and will NOT carry over to other events.",
+      "rewards": [],
+      "banner": "images/events/v2_3_bp_yearning_of_the_water.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "New Arrivals in Roar Jukebox: Chimney Choir",
+      "tag": "Shop",
+      "start": "2025-02-20T05:00:00-05:00",
+      "end": "2025-03-24T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-02-20 ▸ 2025-03-24 04:59 (UTC-5)",
+      "description": "During this event, you can increase Decibel Level by completing tasks in Roar Jukebox and gain abundant rewards. Unlock [Collector's Edition] to get Tennant's limited garment [Dueling Connoisseurs] and Unilogs. Unlock [Deluxe Edition] to increase your Decibel Level by 10, get Exclusive Dynamic Portrait, Sonorous Knell x5, Clear Drops, and Jars of Picrasma Candy! [Note]: [Roar Jukebox: Chimney Choir] will last a shorter time than the past sessions. Therefore, Timekeepers can gain Decibel Levels for the next Roar Jukebox by participating in events. Increase your Decibel Level to 30 and unlock [Collector's Edition] to get Tennant's limited garment, [Dueling Connoisseurs]. You can check and put on the new garment on the character's garment interface. [New Additions]: [Normal Edition] and [Collector's Edition] Decibel Lv. rewards now include [Euphoria] materials.",
+      "rewards": [],
+      "banner": "images/events/v2_3_bp_new_arrivals_in_roar_jukebox_chimney_choir.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Garment Shop",
+      "tag": "Shop",
+      "start": "2025-02-20T05:00:00-05:00",
+      "end": "2025-03-27T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-02-20 ▸ 2025-03-27 04:59 (UTC-5)",
+      "description": "During the event, the following new garments will be for sale in [Garment Shop] for a limited time.",
+      "rewards": [],
+      "group": "New Arrivals in Roar Jukebox: Chimney Choir",
+      "banner": "images/events/v2_3_bp_garment_shop.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "New Theme Pack for Wilderness: [Foggy Town]",
+      "tag": "Shop",
+      "start": "2025-02-20T05:00:00-05:00",
+      "end": "2025-03-27T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-02-20 ▸ 2025-03-27 04:59 (UTC-5)",
+      "description": "During the event, the [Foggy Town] theme pack (partial) will be available in [Wilderness Shop] for a limited time!",
+      "rewards": [],
+      "group": "New Arrivals in Roar Jukebox: Chimney Choir",
+      "banner": "images/events/v2_3_bp_new_theme_pack_for_wilderness_foggy_town.webp"
+    }
+  ]
+}

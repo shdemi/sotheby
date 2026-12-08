@@ -1,0 +1,396 @@
+{
+  "version": "1.7",
+  "title": "E lucevan le stelle",
+  "server": "global",
+  "meta": {
+    "bluepoch_post": 65
+  },
+  "events": [
+    {
+      "category": "Version Event",
+      "title": "Complete the main story [The Prisoner in the Cave] and the special chapter [The Star]",
+      "tag": "Event Story",
+      "subtitle": "Main Event",
+      "start": "2024-07-11T05:00:00-05:00",
+      "end": "2024-08-15T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-07-11 ▸ 2024-08-15 04:59(UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "New main story chapter [E lucevan le stelle] and battles available during the event. Consume Cellular Activity to gain [\"Symphony\"] and possibly gain [Picrasma Gummy]. [\"Symphony\"] can be used to exchange for event rewards in [Outdoor Theater]. ※ Picrasma Gummy: Bear-shaped candies, always the first to sell out. It restores a small amount of Cellular Activity, yet its shelf life is short. Enjoy it before it expires!",
+      "rewards": [],
+      "banner": "images/events/v1_7_bp_complete_the_main_story_the_prisoner_in_the_cave_and_the.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Clear Drops, [\"Symphony\"], [Picrasma Gummy]",
+      "tag": "Mini-Game",
+      "subtitle": "Golden Waltz",
+      "start": "2024-07-11T05:00:00-05:00",
+      "end": "2024-08-12T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-07-11 ▸ 2024-08-12 04:59(UTC-5)",
+      "description": "※ Complete tasks in [Golden Waltz] to obtain rewards during the event.",
+      "rewards": [],
+      "group": "Complete the main story [The Prisoner in the Cave] and the special chapter [The Star]",
+      "banner": "images/events/v1_7_bp_complete_the_main_story_the_prisoner_in_the_cave_and_the.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "\"Symphony\"",
+      "tag": "Mini-Game",
+      "subtitle": "Outdoor Theater",
+      "start": "2024-07-11T05:00:00-05:00",
+      "end": "2024-08-15T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-07-11 ▸ 2024-08-15 04:59(UTC-5)",
+      "description": "During the event, you can exchange for rewards in the event shop by consuming [\"Symphony\"].",
+      "rewards": [
+        {
+          "item": "New 6-star Psychube - Knock on the Door",
+          "count": null
+        },
+        {
+          "item": "Gluttony",
+          "count": null
+        },
+        {
+          "item": "Unilog",
+          "count": null
+        },
+        {
+          "item": "Part of [Gate to the Ring Road] Themed Islands and Buildings",
+          "count": null
+        },
+        {
+          "item": "Advanced Insight Materials",
+          "count": null
+        },
+        {
+          "item": "Advanced Resonance Materials",
+          "count": null
+        },
+        {
+          "item": "Dust",
+          "count": null
+        },
+        {
+          "item": "Sharpodonty",
+          "count": null
+        },
+        {
+          "item": "etc",
+          "count": null
+        }
+      ],
+      "group": "Complete the main story [The Prisoner in the Cave] and the special chapter [The Star]",
+      "banner": "images/events/v1_7_bp_complete_the_main_story_the_prisoner_in_the_cave_and_the.webp"
+    },
+    {
+      "category": "Character Story",
+      "title": "Character Story [Isolde - The Small Room]",
+      "tag": "Character Story",
+      "start": "2024-07-11T05:00:00-05:00",
+      "end": "2024-08-01T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-07-11 ▸ 2024-08-01 04:59(UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "A narrow little room, an ordinary door. A small table and a glass jar of violets. No, there's nothing there at all.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v1_7_bp_character_story_isolde_the_small_room.webp"
+    },
+    {
+      "category": "Character Story",
+      "title": "Character Story [Marcus - The Tall Lighthouse]",
+      "tag": "Character Story",
+      "start": "2024-08-01T05:00:00-05:00",
+      "end": "2024-08-15T04:59:00-05:00",
+      "duration_text": "2024-08-01 05:00 ▸ 2024-08-15 04:59(UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "A mailbox, a few good friends, a big decision. You always read about these things in books. And then, a new page.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v1_7_bp_character_story_marcus_the_tall_lighthouse.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Curtain and Dome I",
+      "tag": "Mini-Game",
+      "start": "2024-07-11T05:00:00-05:00",
+      "end": "2024-08-01T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-07-11 ▸ 2024-08-01 04:59(UTC-5)",
+      "eligibility": "Complete the main story [1ST. 01]",
+      "description": "During the event, sign in for 7 days in total to get Unilog x7.",
+      "rewards": [],
+      "banner": "images/events/v1_7_bp_curtain_and_dome_i.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Curtain and Dome II",
+      "tag": "Mini-Game",
+      "start": "2024-08-01T05:00:00-05:00",
+      "end": "2024-08-15T04:59:00-05:00",
+      "duration_text": "2024-08-01 05:00 ▸ 2024-08-15 04:59(UTC-5)",
+      "eligibility": "Complete the main story [1ST. 01]",
+      "description": "During the event, sign in for 7 days in total to get Unilog x7.",
+      "rewards": [],
+      "banner": "images/events/v1_7_bp_curtain_and_dome_ii.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Summer Heat Relief",
+      "tag": "Mini-Game",
+      "start": "2024-07-13T05:00:00-05:00",
+      "end": "2024-07-23T04:59:00-05:00",
+      "duration_text": "2024-07-13 05:00 ▸ 2024-07-23 04:59(UTC-5)",
+      "eligibility": "Complete the main story [1ST. 01]",
+      "description": "During the event, sign in for a total of 7 days to get limited Building and Clear Drops.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Limited Building [Starfish Lantern]",
+          "count": null,
+          "icon": "images/items/building/12012.webp",
+          "rarity": 5
+        }
+      ],
+      "banner": "images/events/v1_7_bp_summer_heat_relief.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "New Investigation Target",
+      "tag": "Content",
+      "subtitle": "[Mane's Bulletin] Isle Cryptid",
+      "start": "2024-07-18T05:00:00-05:00",
+      "end": "2024-08-15T04:59:00-05:00",
+      "duration_text": "2024-07-18 05:00 ▸ 2024-08-15 04:59(UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "Fortune favors the bold. Fight the arcane creatures posted on the bulletin board to win honor and wealth. For those with courage and insight, Mane's Bulletin is the place to go. Investigation Targets: [Isle Cryptid], [Hypothesis of Exhibition], and [Projection of Nightmares].",
+      "rewards": [
+        {
+          "item": "Gluttony",
+          "count": null
+        },
+        {
+          "item": "Greed",
+          "count": null
+        },
+        {
+          "item": "Polarization",
+          "count": null
+        },
+        {
+          "item": "Resonance Materials",
+          "count": null
+        },
+        {
+          "item": "Insight Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v1_7_bp_new_investigation_target.webp"
+    },
+    {
+      "category": "Anecdote",
+      "title": "New Anecdote",
+      "tag": "Anecdote",
+      "start": "2024-07-15T05:00:00-05:00",
+      "end": "2024-08-12T04:59:00-05:00",
+      "duration_text": "2024-07-15 05:00 ▸ 2024-08-12 04:59(UTC-5) | [A Knight - The Ninth Virtue] Event Time: 2024-07-15 05:00 ▸ 2024-07-29 04:59(UTC-5) | [X - The Will of Gears] Event Time: 2024-07-29 05:00 ▸ 2024-08-12 04:59(UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "Time-worn photos hung in the darkroom. Ripples under a misty basin hold stories of the past, ready to resurface once more. Can you recall those memories?",
+      "rewards": [
+        {
+          "item": "5-star Psychube",
+          "count": null
+        },
+        {
+          "item": "Greed",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v1_7_bp_new_anecdote.webp"
+    },
+    {
+      "category": "Event Rerun",
+      "title": "[A Nightmare at Green Lake] Time-Limited Re-Release",
+      "tag": "Event Rerun",
+      "start": "2024-07-29T05:00:00-05:00",
+      "end": "2024-08-11T04:59:00-05:00",
+      "duration_text": "2024-07-29 05:00 ▸ 2024-08-11 04:59(UTC-5) | 2024-07-29 05:00 ▸ 2024-08-08 04:59(UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "Stories and challenges of [A Nightmare at Green Lake] will be available during the event. Complete challenges to obtain [Canned Scream], and exchange them for rewards in the [Treeshed Counter].",
+      "rewards": [
+        {
+          "item": "Canned Scream",
+          "count": null
+        },
+        {
+          "item": "Unilogs",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "times": [
+        {
+          "label": "Event Time",
+          "text": "2024-07-29 05:00 ▸ 2024-08-11 04:59(UTC-5)"
+        },
+        {
+          "label": "Event Stages",
+          "text": "2024-07-29 05:00 ▸ 2024-08-08 04:59(UTC-5)"
+        },
+        {
+          "label": "Event Shop",
+          "text": "2024-07-29 05:00 ▸ 2024-08-11 04:59(UTC-5)"
+        }
+      ],
+      "banner": "images/events/v1_7_bp_a_nightmare_at_green_lake_time_limited_re_release.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Double Analysis",
+      "tag": "Bonus",
+      "start": "2024-08-05T05:00:00-05:00",
+      "end": "2024-08-15T04:59:00-05:00",
+      "duration_text": "2024-08-05 05:00 ▸ 2024-08-15 04:59(UTC-5)",
+      "eligibility": "Complete the main story 2ND. 10 [The Chew-Chew Potion].",
+      "description": "During the event, get double rewards from [Pneuma Analysis] stages (up to 4 times per day; 20 times in total). Your two daily [In-depth Analysis] wins are not included.",
+      "rewards": [],
+      "banner": "images/events/v1_7_bp_double_analysis.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Go North, Friend!",
+      "tag": "Mini-Game",
+      "start": "2024-08-10T05:00:00-05:00",
+      "end": "2024-08-15T04:59:00-05:00",
+      "duration_text": "2024-08-10 05:00 ▸ 2024-08-15 04:59(UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "Forward, northward, dear friend! Don't miss out on that distant, cold, yet never lonely realm! Don't miss out on the strong drink and stirring stories waiting for you there!",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Picrasma Candy",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v1_7_bp_go_north_friend.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Gift of the Stars",
+      "tag": "Mini-Game",
+      "start": "2024-07-11T05:00:00-05:00",
+      "end": "2024-08-11T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-07-11 ▸ 2024-08-11 04:59(UTC-5)",
+      "eligibility": "Complete the main story [1ST. 01] before 2024-07-11 04:59(UTC-5)",
+      "description": "We prepared this gift for you because of the adjustment of the event duration. Please log in during the event to receive Clear Drop x600, Jar of Picrasma Candy x5 (time-limited) in Mail.",
+      "rewards": [],
+      "banner": "images/events/v1_7_bp_gift_of_the_stars.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "[Vissi D'arte, Vissi D'amore] Time-Limited Character Banner",
+      "tag": "Mini-Game",
+      "start": "2024-07-11T05:00:00-05:00",
+      "end": "2024-08-01T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-07-11 ▸ 2024-08-01 04:59(UTC-5)",
+      "description": "During the event, the following characters enjoy RATE UP: 6-star Isolde (Spirit), 5-star Tennant (Beast), Necrologist (Mineral). ※ This is a [Time-Limited Character Banner] and shares the same guarantee with summoning events of the same type. ※ Please tap the [Details] button in the bottom left corner of the summon page for more information. ※ [Isolde] is a new non-limited character and will be added to the permanent character banner after the v2.0 update.",
+      "rewards": [],
+      "banner": "images/events/v1_7_bp_vissi_d_arte_vissi_d_amore_time_limited_character_banner.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "[Reading in Sea Breeze] Time-Limited Character Banner",
+      "tag": "Mini-Game",
+      "start": "2024-08-01T05:00:00-05:00",
+      "end": "2024-08-15T04:59:00-05:00",
+      "duration_text": "2024-08-01 05:00 ▸ 2024-08-15 04:59(UTC-5)",
+      "description": "During the event, the following characters enjoy RATE UP: 6-star Marcus (Plant), 5-star Charlie (Star), Dikke (Beast). ※ This is a [Time-Limited Character Banner] and shares the same guarantee with summoning events of the same type. ※ Please tap the [Details] button in the bottom left corner of the summon page for more information. ※ [Marcus] is a new non-limited character and will be added to the permanent character banner after the v2.0 update.",
+      "rewards": [],
+      "banner": "images/events/v1_7_bp_reading_in_sea_breeze_time_limited_character_banner.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Yearning of the Water",
+      "tag": "Mini-Game",
+      "start": "2024-08-01T00:00:00-05:00",
+      "end": "2024-08-14T23:59:00-05:00",
+      "duration_text": "2024-08-01 00:00 ▸ 2024-08-14 23:59(UTC-5)",
+      "description": "During the event, the following characters enjoy RATE UP: 6-star 37 (Star), Jessica (Plant). ※ Summer Heat Relief Special Bonus: 20% off! Each of your first three \"Summon x10\" attempts in the Time-Limited Event Banner consumes Unilog x8 only. ※ For 6-star summons, there's a 70% chance to get one of the two rate-up 6-star characters. The two rate-up characters share the same rate. If the summoned 6-star is not one of the rate-up 6-star characters, the next 6-star summon will guarantee one of the rate-up 6-star characters. ※ This is a [Time-Limited Event Banner] and doesn't share the guarantee count with other banners. After the event, the guaranteed count will be cleared and will not carry over to other events.",
+      "rewards": [],
+      "banner": "images/events/v1_7_bp_yearning_of_the_water.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Roar Jukebox: Ornament and Crime",
+      "tag": "Shop",
+      "start": "2024-07-11T05:00:00-05:00",
+      "end": "2024-08-12T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-07-11 ▸ 2024-08-12 04:59(UTC-5)",
+      "description": "During this event, Timekeepers can level up Decibel by completing tasks in ROAR JUKEBOX to gain an abundance of rewards. Unlock [Collector's Edition] to get Satsuki's limited garment [Silver Rose] and Unilogs! Unlock [Deluxe Edition] to level up your Decibel by 10, get a limited portrait, Clear Drops, and Picrasma Candy! Level up your Decibel above 30 and unlock [Collector's Edition] to get Satsuki's limited garment [Silver Rose]. Check out and wear your new garment on the character's garment interface. [Special Note] The duration of [Roar Jukebox: Ornament and Crime] is shorter than previous events. As a compensation for the adjustment, we will send [Roar Decibel] x10,000 to all players after the version update.",
+      "rewards": [],
+      "banner": "images/events/v1_7_bp_roar_jukebox_ornament_and_crime.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Garment Shop",
+      "tag": "Shop",
+      "start": "2024-07-11T05:00:00-05:00",
+      "end": "2024-08-15T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-07-11 ▸ 2024-08-15 04:59(UTC-5)",
+      "description": "During the event, the following new garments will be for sale in [Garment Shop] for a limited time.",
+      "rewards": [],
+      "banner": "images/events/v1_7_bp_garment_shop.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Garment Shop",
+      "tag": "Shop",
+      "start": "2024-07-26T05:00:00-05:00",
+      "end": "2024-08-11T04:59:00-05:00",
+      "duration_text": "2024-07-26 05:00 ▸ 2024-08-11 04:59(UTC-5)",
+      "description": "During the event, the following new garments will be for sale in [Garment Shop] for a limited time.",
+      "rewards": [],
+      "group": "Garment Shop",
+      "banner": "images/events/v1_7_bp_garment_shop.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Wilderness Shop",
+      "tag": "Content",
+      "start": "2024-07-11T05:00:00-05:00",
+      "end": "2024-08-15T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-07-11 ▸ 2024-08-15 04:59(UTC-5)",
+      "description": "During the event, the [Gate to the Ring Road] theme pack (partial) will be available in [Wilderness Shop] for a limited time! Also, the [Forest of Silence] theme pack (partial) will be available in [Wilderness Shop] from 2024-07-29 05:00 to 2024-08-11 04:59.",
+      "rewards": [],
+      "banner": "images/events/v1_7_bp_wilderness_shop.webp"
+    }
+  ]
+}

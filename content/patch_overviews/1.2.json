@@ -1,0 +1,254 @@
+{
+  "version": "1.2",
+  "title": "A Nightmare at Green Lake",
+  "server": "global",
+  "meta": {
+    "bluepoch_post": 20
+  },
+  "events": [
+    {
+      "category": "Side Event",
+      "title": "[A Nightmare at Green Lake] Event Intro",
+      "tag": "Mini-Game",
+      "start": "2023-12-07T05:00:00-05:00",
+      "end": "2024-01-15T04:59:00-05:00",
+      "duration_text": "After the version update on 12/7 ▸ 1/15, 4:59:59（UTC-5） | Crisis Mode: 12/14 5:00:00 ▸ 1/15, 4:59:59 (UTC-5)",
+      "description": "During the event, every Timekeeper can experience the [A Nightmare at Green Lake] story and event stages. Complete stage challenges and event tasks to earn [Canned Scream] that can be exchanged for event rewards at the event shop. [Campsite Handbook] Event Intro During the event, you can complete the [Campsite Handbook] tasks to earn rewards.",
+      "rewards": [],
+      "banner": "images/events/v1_2_bp_a_nightmare_at_green_lake_event_intro.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Canned Scream, Dry Wood",
+      "tag": "Mini-Game",
+      "start": "2023-12-07T05:00:00-05:00",
+      "end": "2024-01-18T04:59:00-05:00",
+      "duration_text": "After the version update on 12/7 ▸ 1/18, 4:59:59 (UTC-5)",
+      "description": "",
+      "rewards": [],
+      "group": "[A Nightmare at Green Lake] Event Intro",
+      "banner": "images/events/v1_2_bp_a_nightmare_at_green_lake_event_intro.webp"
+    },
+    {
+      "category": "Character Story",
+      "title": "[Tooth Fairy Character Story] The Old Teeth & The Worn Marks",
+      "tag": "Character Story",
+      "start": "2023-12-07T05:00:00-05:00",
+      "end": "2023-12-28T04:59:00-05:00",
+      "duration_text": "After the version update on 12/7 ▸ 12/28, 4:59:59 (UTC-5)",
+      "description": "People name lasting wounds that never leave as scars, and call lasting memories that never fade as stories. And within this light yet weighted bag of woven yarn, one finds nothing but some teeth. [Requirement] Clear [A Nightmare at Green Lake] event stage GLN. 04 to unlock this event. Join the event to obtain growth materials, Clear Drops, and other rewards.",
+      "rewards": [],
+      "banner": "images/events/v1_2_bp_tooth_fairy_character_story_the_old_teeth_the_worn_marks.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Camping Safety Guide",
+      "tag": "Mini-Game",
+      "start": "2023-12-07T05:00:00-05:00",
+      "end": "2023-12-21T04:59:00-05:00",
+      "duration_text": "After the version update on 12/7 ▸ 12/21, 4:59:59 (UTC-5)",
+      "description": "Clear the story [In Our Time] to unlock this event. Join the event to claim growth materials, Clear Drops, and other rewards.",
+      "rewards": [],
+      "banner": "images/events/v1_2_bp_camping_safety_guide.webp"
+    },
+    {
+      "category": "Character Story",
+      "title": "[Jessica Character Story] One Flew Over the Old House",
+      "tag": "Character Story",
+      "start": "2023-12-28T05:00:00-05:00",
+      "end": "2024-01-18T04:59:00-05:00",
+      "duration_text": "12/28 5:00:00 ▸ 1/18 4:59:59 (UTC-5)",
+      "description": "The mist and water. Her four limbs remember those cold and gentle feelings, just like her mind recalling the games, the moon, and the nest non-stop. However, change is necessary. Within eleven days, she must complete a leap supported by six pairs of hands. [Requirement] Unlock the event by completing the main story [In Our Time] to get growth materials, Clear Drops, and other rewards.",
+      "rewards": [],
+      "banner": "images/events/v1_2_bp_jessica_character_story_one_flew_over_the_old_house.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "A Tooth for a Tooth",
+      "tag": "Mini-Game",
+      "start": "2023-12-28T05:00:00-05:00",
+      "end": "2024-01-11T04:59:00-05:00",
+      "duration_text": "12/28 5:00:00 ▸ 1/11 4:59:59 (UTC-5)",
+      "description": "The practice of straightforward and honest business deserves commendation. Ignore those front teeth, typos, strange orders, and other things. This is a good deal, even if the merchant in front of you turns out to be unexpectedly shrewd. Display your goods, state your price, don't compromise on profits, and have no regrets. [Requirement] You can unlock this event after completing the main story [In Our Time]. Participate in the event to get growth materials and Clear Drops.",
+      "rewards": [],
+      "banner": "images/events/v1_2_bp_a_tooth_for_a_tooth.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "[Time-Limited Seasonal Challenge] UTTU Flash Gathering: A Night Visit to the Lake",
+      "tag": "Content",
+      "start": "2023-12-28T05:00:00-05:00",
+      "end": "2024-01-18T04:59:00-05:00",
+      "duration_text": "12/28 5:00:00 ▸ 1/18 4:59:59 (UTC-5) | 12/28 5:00:00 ▸ 1/11 4:59:59 (UTC-5) | 1/4 5:00:00 ▸ 1/11 4:59:59 (UTC-5) | 12/28 5:00:00 ▸ 1/18 4:59:59 (UTC-5)",
+      "description": "A special invitation arrives unexpectedly, and new challenges await you to complete. “This is the invitation from the most prestigious magazine for arcanists— UTTU!” By taking a look at the captivating books and cards, even the most terrifying screen monsters cannot extinguish the guests’ enthusiasm ...",
+      "rewards": [
+        {
+          "item": "Garment of Eagle - [The Sixth Sense]; limited portrait",
+          "count": null
+        },
+        {
+          "item": "Crystal Casket",
+          "count": null
+        },
+        {
+          "item": "other growth materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v1_2_bp_time_limited_seasonal_challenge_uttu_flash_gathering_a_n.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "[Summon Event] The Fairies Shining at Night",
+      "tag": "Mini-Game",
+      "start": "2023-12-07T05:00:00-05:00",
+      "end": "2023-12-28T04:59:00-05:00",
+      "duration_text": "After the version update on 12/7 ▸ 12/28 4:59:59 (UTC-5)",
+      "description": "During the summon event [The Fairies Shining at Night], the following characters enjoy Rate Up: 6-star: Tooth Fairy (Star) 5-star: Blonney (Star), Bkornblume (Plant) ※ This is a [time-limited character summoning event] and shares the same guarantee as summoning events of the same type. ※ [Tooth Fairy] and [Blonney] have been added as non-limited event characters. They will be added to the Permanent Character Banner after the v1.5 update. ※ For more information, please check the summon interface.",
+      "rewards": [],
+      "banner": "images/events/v1_2_bp_summon_event_the_fairies_shining_at_night.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "[Summon Event] The Changeling Awaits",
+      "tag": "Mini-Game",
+      "start": "2023-12-28T05:00:00-05:00",
+      "end": "2024-01-18T04:59:00-05:00",
+      "duration_text": "12/28 5:00:00 ▸ 1/18 4:59:59 (UTC-5)",
+      "description": "During the summon event [The Changeling Awaits], the following characters enjoy Rate Up: 6-star: Jessica (Plant) 5-star: Horropedia (Mineral), Necrologist (Mineral) ※ This is a [time-limited character summoning event] and shares the same guarantee as summoning events of the same type. ※ [Jessica] and [Horropedia] have been added as non-limited event characters. They will be added to the Permanent Character Banner after the v1.5 update. ※ For more information, please check the summon interface.",
+      "rewards": [],
+      "banner": "images/events/v1_2_bp_summon_event_the_changeling_awaits.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "[New Garments in Bank] The Horror Show Time-limited Sale",
+      "tag": "Shop",
+      "start": "2023-12-07T05:00:00-05:00",
+      "end": "2024-01-18T04:59:00-05:00",
+      "duration_text": "After the version update on 12/7 ▸ 1/18 4:59:59 (UTC-5)",
+      "description": "During the event, the following new garments can be purchased from [Garment Shop] for a limited time. [The Horror Show] series - Deep in the Curtains - Sotheby [The Horror Show] series - Breathing in Silence - X",
+      "rewards": [],
+      "banner": "images/events/v1_2_bp_new_garments_in_bank_the_horror_show_time_limited_sale.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "ROAR JUKEBOX: Psycho Trap",
+      "tag": "Shop",
+      "start": "2023-12-07T05:00:00-05:00",
+      "end": "2024-01-15T04:59:00-05:00",
+      "duration_text": "After the version update on 12/7 ▸ 1/15 4:59:59 (UTC-5)",
+      "description": "During this event, Timekeepers can level up Decibel by completing tasks in ROAR JUKEBOX and gain abundant rewards. Unlock [Collector's Edition] to get Bkornblume’s time-limited garment - The Truth Behind the Deep Red and Unilogs! Unlock [Deluxe Edition] to level up your Decibel by 10, get exclusive portraits, Clear Drops and Picrasma Candy! [Requirement] Level up your Decibel above 30 and unlock [Collector's Edition] to get a time-limited garment of Bkornblume - [The Truth Behind the Deep Red]. Check and wear your new garment on the character’s garment interface.",
+      "rewards": [],
+      "banner": "images/events/v1_2_bp_roar_jukebox_psycho_trap.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "New Arrival in Wilderness",
+      "tag": "Shop",
+      "subtitle": "New theme pack for Wilderness - [Forest of Silence]",
+      "start": "2023-12-07T05:00:00-05:00",
+      "end": "2024-01-18T04:59:00-05:00",
+      "duration_text": "After the version update on 12/7 ▸ 1/18 4:59:59 (UTC-5)",
+      "description": "",
+      "rewards": [],
+      "group": "[New Garments in Bank] The Horror Show Time-limited Sale",
+      "banner": "images/events/v1_2_bp_new_arrival_in_wilderness.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "A Nightmare at Green Lake Gift Pack",
+      "tag": "Mini-Game",
+      "subtitle": "Invitation From the Green Lake",
+      "start": "2023-12-07T05:00:00-05:00",
+      "end": "2024-01-18T04:59:00-05:00",
+      "duration_text": "After the version update on 12/7 ▸ 1/18 4:59:59 (UTC-5)",
+      "description": "",
+      "rewards": [],
+      "banner": "images/events/v1_2_bp_a_nightmare_at_green_lake_gift_pack.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Treeshed Gift",
+      "tag": "Mini-Game",
+      "start": "2023-12-07T05:00:00-05:00",
+      "end": "2024-01-18T04:59:00-05:00",
+      "duration_text": "After the version update on 12/7 ▸ 1/18 4:59 (UTC-5)",
+      "description": "",
+      "rewards": [],
+      "group": "A Nightmare at Green Lake Gift Pack",
+      "banner": "images/events/v1_2_bp_a_nightmare_at_green_lake_gift_pack.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Special Offer of Green Lake",
+      "tag": "Mini-Game",
+      "start": "2023-12-07T05:00:00-05:00",
+      "end": "2024-01-18T04:59:00-05:00",
+      "duration_text": "After the version update on 12/7 ▸ 1/18 4:59 (UTC-5)",
+      "description": "",
+      "rewards": [],
+      "group": "A Nightmare at Green Lake Gift Pack",
+      "banner": "images/events/v1_2_bp_a_nightmare_at_green_lake_gift_pack.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Treasure of Green Lake",
+      "tag": "Mini-Game",
+      "start": "2023-12-07T05:00:00-05:00",
+      "end": "2023-12-28T04:59:00-05:00",
+      "duration_text": "After the version update on 12/7 ▸ 12/28 4:59 (UTC-5)",
+      "description": "",
+      "rewards": [],
+      "group": "A Nightmare at Green Lake Gift Pack",
+      "banner": "images/events/v1_2_bp_a_nightmare_at_green_lake_gift_pack.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Treeshed Treasure",
+      "tag": "Mini-Game",
+      "start": "2023-12-28T05:00:00-05:00",
+      "end": "2024-01-18T04:59:00-05:00",
+      "duration_text": "12/28 5:00 ▸ 1/18 4:59 (UTC-5)",
+      "description": "",
+      "rewards": [],
+      "group": "A Nightmare at Green Lake Gift Pack",
+      "banner": "images/events/v1_2_bp_a_nightmare_at_green_lake_gift_pack.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Green Lake Bargain",
+      "tag": "Mini-Game",
+      "start": "2023-12-07T05:00:00-05:00",
+      "end": "2024-01-18T04:59:00-05:00",
+      "duration_text": "After the version update on 12/7 ▸ 1/18 4:59 (UTC-5)",
+      "description": "",
+      "rewards": [],
+      "group": "A Nightmare at Green Lake Gift Pack",
+      "banner": "images/events/v1_2_bp_a_nightmare_at_green_lake_gift_pack.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Green Lake Carnival",
+      "tag": "Mini-Game",
+      "start": "2023-12-07T05:00:00-05:00",
+      "end": "2024-01-28T04:59:00-05:00",
+      "duration_text": "After the version update on 12/7 ▸ 1/28 4:59 (UTC-5)",
+      "description": "",
+      "rewards": [],
+      "group": "A Nightmare at Green Lake Gift Pack",
+      "banner": "images/events/v1_2_bp_a_nightmare_at_green_lake_gift_pack.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "New Year Special",
+      "tag": "Mini-Game",
+      "start": "2024-01-01T05:00:00-05:00",
+      "end": "2024-01-31T04:59:00-05:00",
+      "duration_text": "1/1 5:00-1/31 4:59 (UTC-5)",
+      "description": "",
+      "rewards": [],
+      "group": "A Nightmare at Green Lake Gift Pack",
+      "banner": "images/events/v1_2_bp_a_nightmare_at_green_lake_gift_pack.webp"
+    }
+  ]
+}

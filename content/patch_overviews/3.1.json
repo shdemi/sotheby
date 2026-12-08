@@ -1,0 +1,779 @@
+{
+  "version": "3.1",
+  "title": "The Midnight Whistle",
+  "server": "global",
+  "meta": {
+    "bluepoch_post": 215
+  },
+  "events": [
+    {
+      "category": "Side Event",
+      "title": "Complete the main story 1ST-16 [Heaven Apostles]",
+      "tag": "Mini-Game",
+      "start": "2025-12-11T05:00:00-05:00",
+      "end": "2026-01-22T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-12-11 ▸ 2026-01-19 04:59 (UTC-5) | After the version update on 2025-12-11 ▸ 2026-01-22 04:59 (UTC-5) | After the version update on 2025-12-11 ▸ 2026-01-19 04:59 (UTC-5) | 2025-12-18 05:00 ▸ 2026-01-19 04:59 (UTC-5)",
+      "description": "Stories and challenges of [The Midnight Whistle] will be available during the event. Complete challenges and event tasks to obtain [Ironheart of the Danube], and exchange for rewards in the event shop. Complete tasks in [Midnight Express] to obtain rewards during the event. During the event, you can exchange for rewards in the event shop by consuming [Ironheart of the Danube].",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Ironheart of the Danube",
+          "count": null
+        },
+        {
+          "item": "Midnight Express",
+          "count": null
+        },
+        {
+          "item": "Ironheart of the Danube",
+          "count": null
+        },
+        {
+          "item": "Dining Car",
+          "count": null
+        },
+        {
+          "item": "New 6-Star Psychube - [The Wandering Improviser]",
+          "count": null
+        },
+        {
+          "item": "Gluttony",
+          "count": null
+        },
+        {
+          "item": "Crystal Casket",
+          "count": null
+        },
+        {
+          "item": "Unilogs",
+          "count": null
+        },
+        {
+          "item": "Part of [The Way Here and Back] Theme Islands",
+          "count": null
+        },
+        {
+          "item": "Vision Blocks",
+          "count": null
+        },
+        {
+          "item": "Delicate Insight Materials",
+          "count": null
+        },
+        {
+          "item": "Delicate Resonance Materials",
+          "count": null
+        },
+        {
+          "item": "Old Tickets",
+          "count": null
+        },
+        {
+          "item": "Dusts",
+          "count": null
+        },
+        {
+          "item": "Sharpodonties",
+          "count": null
+        }
+      ],
+      "times": [
+        {
+          "label": "Duration",
+          "text": "After the version update on 2025-12-11 ▸ 2026-01-19 04:59 (UTC-5) | After the version update on 2025-12-11 ▸ 2026-01-22 04:59 (UTC-5)"
+        },
+        {
+          "label": "Story Mode",
+          "text": "After the version update on 2025-12-11 ▸ 2026-01-19 04:59 (UTC-5)"
+        },
+        {
+          "label": "Hard Mode",
+          "text": "2025-12-18 05:00 ▸ 2026-01-19 04:59 (UTC-5)"
+        },
+        {
+          "label": "Event Shop",
+          "text": "After the version update on 2025-12-11 ▸ 2026-01-22 04:59 (UTC-5)"
+        }
+      ],
+      "banner": "images/events/v3_1_bp_complete_the_main_story_1st_16_heaven_apostles.webp"
+    },
+    {
+      "category": "Character Story",
+      "title": "A Shadow's Weight",
+      "tag": "Character Story",
+      "subtitle": "Rubuska's Character Story",
+      "start": "2025-12-11T05:00:00-05:00",
+      "end": "2026-01-01T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-12-11 ▸ 2026-01-01 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles]",
+      "description": "Sew wounds with shadows, fill eyes with moonlight. In the dead of night, they awaken, as the warm candles of \"home\" are reignited. Remember the blurred figures and outline them with a single line.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v3_1_bp_a_shadow_s_weight.webp"
+    },
+    {
+      "category": "Character Story",
+      "title": "Cold Steel",
+      "tag": "Character Story",
+      "subtitle": "Corvus's Character Story",
+      "start": "2026-01-01T05:00:00-05:00",
+      "end": "2026-01-22T04:59:00-05:00",
+      "duration_text": "2026-01-01 05:00 ▸ 2026-01-22 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles]",
+      "description": "Amidst the flying sparks, the once fragmented crimson, stitched back together again, piece by piece. Link the vessels, mend the necrotic tissue, and pull life back from the hands of death.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v3_1_bp_cold_steel.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Through the Silver-Lit Night I",
+      "tag": "Mini-Game",
+      "start": "2025-12-11T05:00:00-05:00",
+      "end": "2026-01-01T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-12-11 ▸ 2026-01-01 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-01 [Wretched Brats]",
+      "description": "During the event, sign in for 7 days in total to get Unilog x7.",
+      "rewards": [],
+      "banner": "images/events/v3_1_bp_through_the_silver_lit_night_i.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Through the Silver-Lit Night II",
+      "tag": "Mini-Game",
+      "start": "2026-01-01T05:00:00-05:00",
+      "end": "2026-01-22T04:59:00-05:00",
+      "duration_text": "2026-01-01 05:00 ▸ 2026-01-22 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-01 [Wretched Brats]",
+      "description": "During the event, sign in for 7 days in total to get Unilog x7.",
+      "rewards": [],
+      "banner": "images/events/v3_1_bp_through_the_silver_lit_night_ii.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Evergreens and Ribbons",
+      "tag": "Mini-Game",
+      "start": "2025-12-20T05:00:00-05:00",
+      "end": "2026-01-08T04:59:00-05:00",
+      "duration_text": "2025-12-20 05:00 ▸ 2026-01-08 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-01 [Wretched Brats]",
+      "description": "Participate during the event to gain lots of rewards.",
+      "rewards": [],
+      "banner": "images/events/v3_1_bp_evergreens_and_ribbons.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Euphoria and Lucidity",
+      "tag": "Bonus",
+      "start": "2025-12-11T05:00:00-05:00",
+      "end": "2026-01-22T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-12-11 ▸ 2026-01-22 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles]",
+      "description": "A flash of inspiration in familiar eyes, a moment of epiphany when euphoria flies.",
+      "rewards": [
+        {
+          "item": "Jar of Picrasma Candy",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v3_1_bp_euphoria_and_lucidity.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "The Bottomless Depths",
+      "tag": "Mini-Game",
+      "start": "2025-12-11T05:00:00-05:00",
+      "end": "2026-01-22T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-12-11 ▸ 2026-01-22 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 5TH-20 [The Truth Seeker]",
+      "description": "Challenge [Depths of Myth] 1 time during the event to claim the corresponding rewards. The event interface periodically refreshes to show the server-wide Deepest Confluence for the [Wailing Whirl] challenge in [Depths of Myth]. During the event, when the server-wide Deepest Confluence reaches 500M and 1000M, you can claim rewards.",
+      "rewards": [
+        {
+          "item": "Jar of Picrasma Candy",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v3_1_bp_the_bottomless_depths.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Roaring Revelry",
+      "tag": "Bonus",
+      "start": "2026-01-07T05:00:00-05:00",
+      "end": "2026-01-21T04:59:00-05:00",
+      "duration_text": "2026-01-07 05:00 ▸ 2026-01-21 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-01 [Wretched Brats]",
+      "description": "During the event, complete tasks to earn Roar Decibels for the Roar Jukebox of this version and increase Decibel Level. Decibels earned through this event do not count toward the weekly cap. Weekly tasks refresh every Monday at 05:00 (UTC-5). Once the Decibel Level reaches the cap of the event, you can no longer receive Decibels from the tasks in this event.",
+      "rewards": [],
+      "group": "Roar Jukebox",
+      "banner": "images/events/v3_1_bp_roaring_revelry.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Pre-Storm Protocol",
+      "tag": "Mini-Game",
+      "start": "2025-12-20T05:00:00-05:00",
+      "end": "2026-01-22T04:59:00-05:00",
+      "duration_text": "2025-12-20 05:00 ▸ 2026-01-22 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 3RD-15 [The Other Future]",
+      "description": "One month after Ulrich submitted his report on the Pre-Storm Protocol to the higher-ups, Laplace experienced a massive linguistic breakdown. The cause is soon revealed: Musae III's collection had been stolen, causing malfunctions in the toy box and widespread disorder outside. Enigma, Ulrich, and others are tasked with re-entering the box to recover the stolen items and restore order to Laplace. ● Brand-new exploration maps and events ● New terrains and vehicles ● New faction buildings and rewards ● New Loadouts available ● Streamlined resources and functions",
+      "rewards": [
+        {
+          "item": "Brand-new A Knock's Aftershock [Greetings from Laplace]",
+          "count": null,
+          "icon": "images/items/icon/350102.png",
+          "rarity": 6
+        },
+        {
+          "item": "Gluttony",
+          "count": null
+        },
+        {
+          "item": "Sonorous Knell",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v3_1_bp_pre_storm_protocol.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Puppet Arena - Artefact Masters",
+      "tag": "Mini-Game",
+      "start": "2026-01-01T05:00:00-05:00",
+      "end": "2026-01-22T04:59:00-05:00",
+      "duration_text": "2026-01-01 05:00 ▸ 2026-01-22 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles]",
+      "description": "Peaceful competition and friendly exchange—the Puppets' journey begins anew. The brand-new [Artefact Masters] challenge is now open. Prepare yourself for a new round of contests! New Artefact processing feature: with careful polishing and hammering, your Artefacts may become even more amazing. New Artefact exchange feature: trade in unwanted Artefacts to try your luck for more useful ones. New [Heartfelt Synergy]: by possessing multiple [Heartfelt Synergies] with matching traits, you can add new buffs to your team.",
+      "rewards": [
+        {
+          "item": "Cristallo's Garment [A Dream in Stained Glass]",
+          "count": null
+        },
+        {
+          "item": "Crystal Casket",
+          "count": null
+        },
+        {
+          "item": "Sonorous Knell",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v3_1_bp_puppet_arena_artefact_masters.webp"
+    },
+    {
+      "category": "Anecdote",
+      "title": "Anecdote: New Gameplay",
+      "tag": "Anecdote",
+      "start": "2025-12-18T05:00:00-05:00",
+      "end": "2026-01-01T04:59:00-05:00",
+      "duration_text": "2025-12-18 05:00 ▸ 2026-01-01 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles]",
+      "description": "Time-worn photos hung in the darkroom. Ripples under a misty basin hold stories of the past, ready to resurface once more. Can you recall those memories? Necrologist's Anecdote is coming soon.",
+      "rewards": [
+        {
+          "item": "5-Star Psychube",
+          "count": null
+        },
+        {
+          "item": "Greed",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v3_1_bp_anecdote_new_gameplay.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Mane's Bulletin",
+      "tag": "Content",
+      "start": "2025-12-11T05:00:00-05:00",
+      "end": "2026-01-22T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-12-11 ▸ 2026-01-22 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles]",
+      "description": "Fortune favors the bold. Fight the arcane creatures posted on the bulletin board to win honor and wealth. For those with courage and insight, Mane's Bulletin is the place to go. Investigation Targets: [Marsh Creation], [Avatar of Abhorrence], [Echoes of Opera].",
+      "rewards": [
+        {
+          "item": "Gluttony",
+          "count": null
+        },
+        {
+          "item": "Crystal Casket",
+          "count": null
+        },
+        {
+          "item": "Greed",
+          "count": null
+        },
+        {
+          "item": "Polarization",
+          "count": null
+        },
+        {
+          "item": "Resonance Materials",
+          "count": null
+        },
+        {
+          "item": "Insight Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v3_1_bp_mane_s_bulletin.webp"
+    },
+    {
+      "category": "Event Rerun",
+      "title": "Last Evenings on Earth",
+      "tag": "Event Rerun",
+      "subtitle": "Time-Limited Re-Release",
+      "start": "2026-01-09T05:00:00-05:00",
+      "end": "2026-01-19T04:59:00-05:00",
+      "duration_text": "2026-01-09 05:00 ▸ 2026-01-19 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles]",
+      "description": "Stories and challenges of [Last Evenings on Earth] will be available during the event. Complete challenges and event tasks to obtain [Seagull's Call] and exchange for rewards in the event shop.",
+      "rewards": [
+        {
+          "item": "Seagull's Call",
+          "count": null
+        },
+        {
+          "item": "Unilogs",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "times": [
+        {
+          "label": "Event Stages",
+          "text": "2026-01-09 05:00 ▸ 2026-01-19 04:59 (UTC-5)"
+        },
+        {
+          "label": "Event Shop",
+          "text": "2026-01-09 05:00 ▸ 2026-01-22 04:59 (UTC-5)"
+        }
+      ],
+      "banner": "images/events/v3_1_bp_last_evenings_on_earth.webp"
+    },
+    {
+      "category": "Warm Up",
+      "title": "Salut, Paname",
+      "tag": "Warm Up",
+      "start": "2026-01-15T05:00:00-05:00",
+      "end": "2026-01-22T04:59:00-05:00",
+      "duration_text": "2026-01-15 05:00 ▸ 2026-01-22 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles]",
+      "description": "Welcome to the City of Light, the capital of arts and romance.",
+      "rewards": [
+        {
+          "item": "Clear Drop",
+          "count": 400
+        },
+        {
+          "item": "Picrasma Candy",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v3_1_bp_salut_paname.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Yearning of the Water",
+      "tag": "Mini-Game",
+      "start": "2026-01-01T00:00:00-05:00",
+      "end": "2026-01-14T23:59:00-05:00",
+      "duration_text": "2026-01-01 00:00 ▸ 2026-01-14 23:59 (UTC-5)",
+      "description": "During the event, the following characters enjoy RATE UP: 6-star [Aleph (Intelligence)], [Kiperina (Star)]. ※This banner offers a 20% discount for the first 3 Summon x10 (each of the first 3 Summon x10 requires only 8 Unilogs). ※For 6-star summons, there's a 70% chance to get one of the two rate-up 6-star characters. The two rate-up characters share the same rate. If the summoned 6-star is not one of the rate-up 6-star characters, the next 6-star summon will guarantee one of the rate-up 6-star characters. ※This is a [Time-Limited Event Banner] and does not share guarantee count with other types of banners or similar banners. After the event, the guarantee count will be cleared and will NOT carry over to other events.",
+      "rewards": [],
+      "banner": "images/events/v3_1_bp_yearning_of_the_water.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Covenant of the Water",
+      "tag": "Mini-Game",
+      "start": "2025-12-20T05:00:00-05:00",
+      "end": "2026-01-04T04:59:00-05:00",
+      "duration_text": "2025-12-20 05:00 ▸ 2026-01-04 04:59 (UTC-5)",
+      "description": "※You can perform up to 60 summons in this banner. Once you have obtained two [The Golden Skein], the banner will be closed. ※During the event period, 30 summons guarantee one of [The Golden Skeins]. You may unravel [The Golden Skein] to select one 6-star character as follows: ●The Golden Skein I: Fatutu, Willow, Tuesday, Kakania, Windsong, Noire, An-an Lee, Voyager, Barcarola ●The Golden Skein II: Recoleta, Flutterpage, Semmelweis, Pickles, Argus, J, Getian, Vila, Marcus ※[The Golden Skein] will expire simultaneously with the event. Please select your 6-star character in [The Golden Skein] before the event ends. ※6-star characters can not be directly summoned from the event. 30 summons guarantee one random [The Golden Skein]. [The Golden Skein I] and [The Golden Skein II] share the same summon rate. ※This is a [Time-Limited Event Banner] and does not share guarantee count with other types of banners or similar banners. After the event, the guarantee count will be cleared and will NOT carry over to other events. ※When fewer than 10 summon chances remain, only single summons (Summon x1) can be performed.",
+      "rewards": [],
+      "banner": "images/events/v3_1_bp_covenant_of_the_water.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Roar Jukebox",
+      "tag": "Shop",
+      "start": "2025-12-11T05:00:00-05:00",
+      "end": "2026-01-21T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-12-11 ▸ 2026-01-21 04:59 (UTC-5)",
+      "description": "During this event, Timekeepers can increase Decibel Level by completing tasks in Roar Jukebox and gain abundant rewards. Unlock [Collector's Edition] to get A Knight's limited garment [The Evergreen Soul], Crystal Casket, and Unilogs. Unlock [Deluxe Edition] to increase Decibel Level by 10, get Exclusive Dynamic Portrait, Sonorous Knell x5, Clear Drops, and Jar of Picrasma Candy x3! Increase your Decibel Level to 10 and unlock [Collector's Edition] to get A Knight's limited garment, [The Evergreen Soul]. Check and wear the new garment on the character's garment interface.",
+      "rewards": [],
+      "banner": "images/events/v3_1_bp_roar_jukebox.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "A Night of the Bizarre",
+      "tag": "Shop",
+      "subtitle": "New Garments",
+      "start": "2025-12-11T05:00:00-05:00",
+      "end": "2026-01-22T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-12-11 ▸ 2026-01-22 04:59 (UTC-5)",
+      "description": "During the event, the following new garments will be for sale in [Garment Shop] for a limited time. [A Night of the Bizarre] Series: [A Feast of Imagery] - Aleph [A Night of the Bizarre] Series: [The Nightmare's Trespasser] - Windsong Mercuria's new garment will be for sale in [Garment Shop] during 2025-12-20 05:00 - 2026-01-22 04:59 (UTC-5). [Yearly Bookmarks] Series: [The Nightmare's Carol] - Mercuria During the event, Cristallo's themed garment [A Dream in Stained Glass] can be obtained for free for a limited time through the [Puppet Arena] event.",
+      "rewards": [],
+      "packs": [
+        {
+          "name": "A Feast of Imagery",
+          "character": "Aleph",
+          "price": "$9.99 / Crystal Drop x1,080",
+          "start": "2025-12-11T05:00:00-05:00",
+          "end": "2026-01-22T04:59:00-05:00"
+        },
+        {
+          "name": "The Nightmare's Trespasser",
+          "character": "Windsong",
+          "price": "$9.99 / Crystal Drop x1,080",
+          "start": "2025-12-11T05:00:00-05:00",
+          "end": "2026-01-22T04:59:00-05:00"
+        },
+        {
+          "name": "The Nightmare's Carol",
+          "character": "Mercuria",
+          "price": "$9.99 / Crystal Drop x1,080",
+          "start": "2025-12-11T05:00:00-05:00",
+          "end": "2026-01-22T04:59:00-05:00"
+        }
+      ],
+      "banner": "images/events/v3_1_bp_a_night_of_the_bizarre.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Wilderness Shop",
+      "tag": "Content",
+      "start": "2025-12-11T05:00:00-05:00",
+      "end": "2026-01-22T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-12-11 ▸ 2026-01-22 04:59 (UTC-5)",
+      "description": "During the event, the [The Way Here and Back] theme pack (partial) will be for sale in [Wilderness Shop] for a limited time! Also, the [The Shelled Isle] theme pack (partial) will be for sale in [Wilderness Shop] during 2026-01-09 05:00 - 2026-01-22 04:59 (UTC-5).",
+      "rewards": [],
+      "banner": "images/events/v3_1_bp_wilderness_shop.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "New Packs",
+      "tag": "Shop",
+      "start": "2025-12-11T05:00:00-05:00",
+      "end": "2026-01-22T04:59:00-05:00",
+      "description": "",
+      "isShopPass": true,
+      "rewards": [],
+      "packs": [
+        {
+          "name": "New Packs",
+          "price": "$49.99",
+          "limit": 2,
+          "start": "2025-12-11T05:00:00-05:00",
+          "end": "2026-01-22T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Clear Drop",
+              "count": 1500
+            },
+            {
+              "item": "Unilog",
+              "count": 20
+            },
+            {
+              "item": "Gluttony",
+              "count": 1
+            },
+            {
+              "item": "Crystal Casket",
+              "count": 1
+            },
+            {
+              "item": "Delicate Insight Casket",
+              "count": 20
+            },
+            {
+              "item": "Sonorous Knell",
+              "count": 5
+            },
+            {
+              "item": "Key of Thought",
+              "count": 3
+            },
+            {
+              "item": "Sharpodonty",
+              "count": 100000
+            },
+            {
+              "item": "Dust",
+              "count": 150000
+            }
+          ],
+          "note": "Sold in two halves, one purchase each."
+        },
+        {
+          "name": "Souvenirs of the Platform",
+          "price": "$29.99",
+          "limit": 2,
+          "start": "2025-12-11T05:00:00-05:00",
+          "end": "2026-01-22T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Clear Drop",
+              "count": 1200
+            },
+            {
+              "item": "Unilog",
+              "count": 12
+            },
+            {
+              "item": "Crystal Casket",
+              "count": 1
+            },
+            {
+              "item": "MF Polarization",
+              "count": 15
+            },
+            {
+              "item": "Brief Cacophony",
+              "count": 10
+            },
+            {
+              "item": "Sprout of Fantasy",
+              "count": 20
+            }
+          ],
+          "note": "Sold in two halves, one purchase each."
+        },
+        {
+          "name": "Gift of the Needle",
+          "price": "$4.99",
+          "limit": 2,
+          "start": "2025-12-11T05:00:00-05:00",
+          "end": "2026-01-22T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Unilog",
+              "count": 4
+            },
+            {
+              "item": "Moment of Dissonance",
+              "count": 5
+            },
+            {
+              "item": "Picrasma Candy",
+              "count": 1
+            },
+            {
+              "item": "Sharpodonty",
+              "count": 30000
+            }
+          ],
+          "note": "Sold in two halves, one purchase each."
+        },
+        {
+          "name": "Gift of the Whistle",
+          "price": "$1.99",
+          "limit": 2,
+          "start": "2025-12-11T05:00:00-05:00",
+          "end": "2026-01-22T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Unilog",
+              "count": 2
+            },
+            {
+              "item": "Picrasma Candy",
+              "count": 1
+            }
+          ],
+          "note": "Sold in two halves, one purchase each."
+        },
+        {
+          "name": "Gift from the Glowhouse",
+          "price": "$14.99",
+          "limit": 2,
+          "start": "2025-12-11T05:00:00-05:00",
+          "end": "2026-01-22T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Unilog",
+              "count": 10
+            },
+            {
+              "item": "Glowing Strand",
+              "count": 600
+            }
+          ],
+          "note": "Sold in two halves, one purchase each."
+        },
+        {
+          "name": "The Shimmering Feast",
+          "price": "$3.99",
+          "start": "2025-12-20T05:00:00-05:00",
+          "end": "2026-01-22T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Purchase to immediately get: Crystal Drop x500 Exquisite Insight Casket x2 Within 14 days of purchase",
+              "count": null
+            },
+            {
+              "item": "log in to claim the following rewards each day: Clear Drop x100 Picrasma Candy",
+              "count": 1
+            }
+          ],
+          "note": "including the purchase day"
+        },
+        {
+          "name": "Claim for 5 days in total",
+          "price": "$2.99",
+          "limit": 1,
+          "start": "2025-12-20T05:00:00-05:00",
+          "end": "2026-01-08T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Unilog",
+              "count": 2
+            },
+            {
+              "item": "Festive Building: [Tinkletide]",
+              "count": 1,
+              "icon": "images/items/building/13311.webp",
+              "rarity": 5
+            }
+          ]
+        },
+        {
+          "name": "Nourishing Snow Offer",
+          "price": "$24.99",
+          "limit": 1,
+          "start": "2025-12-20T05:00:00-05:00",
+          "end": "2026-01-08T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Clear Drop x1,000 Unilog x10 Crystal Casket x1 Thoughts in Entirety x50 Brief Cacophony x8 Sprout of Fantasy",
+              "count": 15
+            }
+          ]
+        },
+        {
+          "name": "Nourishing Snow Bargain",
+          "price": "$37.99",
+          "limit": 1,
+          "start": "2025-12-20T05:00:00-05:00",
+          "end": "2026-01-08T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Clear Drop x2,000 Unilog x10 Gluttony x1 Thoughts in Entirety x80 Delicate Insight Casket x15 Fine Insight Casket x15 Sonorous Knell x4 Key of Thought",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "name": "Materials Bonanza",
+          "price": "$4.99",
+          "limit": 1,
+          "start": "2025-12-11T05:00:00-05:00",
+          "end": "2026-01-22T04:59:00-05:00",
+          "note": "There are 3 selectable areas, each containing various consumable options. You can choose one consumable from each area to create a custom bundle for purchase. There are Delicate Insight Casket, Euphoria Materials, Simple Vision Blocks, Brief Cacophony, LF Polarization, Dust, Sharpodonty, and more for you to choose from."
+        },
+        {
+          "name": "Materials Party",
+          "price": "$9.99",
+          "limit": 1,
+          "start": "2025-12-11T05:00:00-05:00",
+          "end": "2026-01-22T04:59:00-05:00",
+          "note": "There are 3 selectable areas, each containing various consumable options. You can choose one consumable from each area to create a custom bundle for purchase. There are Gluttony, Crystal Casket, Euphoria Materials, Delicate Vision Blocks, Exquisite Insight Casket, Sonorous Knell, HF Polarization, and more for you to choose from."
+        },
+        {
+          "name": "Decatone - Ripples on the Water",
+          "price": "$10.99",
+          "limit": 2,
+          "start": "2025-12-11T05:00:00-05:00",
+          "end": "2026-01-22T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Decatone - Ripples on the Water",
+              "count": null,
+              "icon": "images/items/icon/140101.png",
+              "rarity": 6
+            }
+          ],
+          "note": "This item is exclusive for summoning characters from the [Ripples on the Water] summoning event. If you use this item while your [Ripples on the Water] first summon discount is still available, your discount will remain. After the time-limited [Ripples on the Water] summoning event ends, this item will expire."
+        }
+      ]
+    }
+  ],
+  "banners": [
+    {
+      "title": "The Midnight Flutist",
+      "type": "Time-Limited Character Banner",
+      "start": "2025-12-11T05:00:00-05:00",
+      "end": "2026-01-01T04:59:00-05:00",
+      "rate_up_6": [
+        "Rubuska (Mineral)"
+      ],
+      "rate_up_5": [
+        "Baby Blue (Star)",
+        "Click (Spirit)"
+      ]
+    },
+    {
+      "title": "The Land's Iron Stitch",
+      "type": "Time-Limited Character Banner",
+      "start": "2026-01-01T05:00:00-05:00",
+      "end": "2026-01-22T04:59:00-05:00",
+      "rate_up_6": [
+        "Corvus (Intelligence)"
+      ],
+      "rate_up_5": [
+        "Satsuki (Plant)",
+        "Sweetheart (Beast)"
+      ]
+    },
+    {
+      "title": "Ripples on the Water",
+      "type": "Time-Limited Event Banner",
+      "start": "2025-12-11T05:00:00-05:00",
+      "end": "2026-01-22T04:59:00-05:00"
+    }
+  ]
+}

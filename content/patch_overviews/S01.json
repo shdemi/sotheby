@@ -1,0 +1,647 @@
+{
+  "version": "S01",
+  "title": "Reverse: 1999 x Assassin's Creed",
+  "server": "global",
+  "meta": {
+    "bluepoch_post": 188
+  },
+  "events": [
+    {
+      "category": "Side Event",
+      "title": "Roaring Blessing",
+      "tag": "Freebies",
+      "subtitle": "Log in for free Subscription",
+      "start": "2025-08-07T05:00:00-05:00",
+      "end": "2025-09-19T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-08-07 ▸ 2025-09-19 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-01 [Wretched Brats].",
+      "description": "Log in during the event to claim [Roaring Blessing]. Log in daily to claim Clear Drop x90 and Picrasma Candy (time-limited) x1 for a total of 30 days. That is, you can get Clear Drop x2,700 and Picrasma Candy (time-limited) x30 in total!",
+      "rewards": [],
+      "banner": "images/events/vS01_bp_roaring_blessing.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Collaboration Summon Extra Prizes",
+      "tag": "Mini-Game",
+      "start": "2025-08-07T05:00:00-05:00",
+      "end": "2025-09-19T04:59:00-05:00",
+      "duration_text": "[A Prophet Guided by Time] After the version update on 2025-08-07 ▸ 2025-09-19 04:59 (UTC-5) | [Wine-Dark Reflections of the Eagle] 2025-08-28 05:00 ▸ 2025-09-19 04:59 (UTC-5)",
+      "description": "When the collaboration banners [A Prophet Guided by Time] and [Wine-Dark Reflections of the Eagle] are available: ●For each banner, the first 100 summons: Get an extra 6-star collaboration character. ●Every 60 summons after: Get an extra 6-star collaboration character.",
+      "rewards": [],
+      "banner": "images/events/vS01_bp_collaboration_summon_extra_prizes.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Looking Above the Dome",
+      "tag": "Mini-Game",
+      "start": "2025-08-07T05:00:00-05:00",
+      "end": "2025-09-19T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-08-07 ▸ 2025-09-19 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-01 [Wretched Brats].",
+      "description": "Log in during the event to get a Decatone - [A Prophet Guided by Time]. The Decatone can be used to summon 10 times in the banner [A Prophet Guided by Time].",
+      "rewards": [],
+      "banner": "images/events/vS01_bp_looking_above_the_dome.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Beginning the Epic",
+      "tag": "Mini-Game",
+      "start": "2025-08-28T05:00:00-05:00",
+      "end": "2025-09-19T04:59:00-05:00",
+      "duration_text": "2025-08-28 05:00 ▸ 2025-09-19 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-01 [Wretched Brats].",
+      "description": "Log in during the event to get a Decatone - [Wine-Dark Reflections of the Eagle]. The Decatone can be used to summon 10 times in the banner [Wine-Dark Reflections of the Eagle].",
+      "rewards": [],
+      "banner": "images/events/vS01_bp_beginning_the_epic.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Dusk in Florence",
+      "tag": "Mini-Game",
+      "start": "2025-08-07T05:00:00-05:00",
+      "end": "2025-08-28T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-08-07 ▸ 2025-08-28 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-01 [Wretched Brats].",
+      "description": "During the event, sign in for 10 days in total to get Unilog x10.",
+      "rewards": [],
+      "banner": "images/events/vS01_bp_dusk_in_florence.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "When Dionysus Chants",
+      "tag": "Mini-Game",
+      "start": "2025-08-28T05:00:00-05:00",
+      "end": "2025-09-19T04:59:00-05:00",
+      "duration_text": "2025-08-28 05:00 ▸ 2025-09-19 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-01 [Wretched Brats].",
+      "description": "During the event, sign in for 10 days in total to get Unilog x10.",
+      "rewards": [],
+      "banner": "images/events/vS01_bp_when_dionysus_chants.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Log in to Claim 5-Star Collaboration Character",
+      "tag": "Freebies",
+      "start": "2025-08-28T05:00:00-05:00",
+      "end": "2025-09-19T04:59:00-05:00",
+      "duration_text": "2025-08-28 05:00 ▸ 2025-09-19 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "Log in to claim 5-star collaboration character [Alexios] and his Artifices during the event.",
+      "rewards": [],
+      "banner": "images/events/vS01_bp_log_in_to_claim_5_star_collaboration_character.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Stage Beyond Sunlight",
+      "tag": "Mini-Game",
+      "start": "2025-08-07T05:00:00-05:00",
+      "end": "2025-09-19T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-08-07 ▸ 2025-09-19 04:59 (UTC-5) | After the version update on 2025-08-07 ▸ 2025-08-28 04:59 | 2025-08-09 05:00 ▸ 2025-09-19 04:59 (UTC-5) | 2025-08-21 05:00 ▸ 2025-09-04 04:59 | After the version update on 2025-08-07 ▸ 2025-09-19 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "This feature includes multiple activities and various contents. Activity 1: [Data Collection]",
+      "rewards": [
+        {
+          "item": "Unilog",
+          "count": 3
+        },
+        {
+          "item": "Collaboration Collectible - [Assassin Observation Result]",
+          "count": null,
+          "icon": "images/items/collectible/3051001.webp"
+        },
+        {
+          "item": "Alexios's Artifices",
+          "count": null
+        },
+        {
+          "item": "Collaboration Portrait - [Firenze in Retrospect]",
+          "count": null,
+          "icon": "images/items/icon/173103.png",
+          "rarity": 5
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        },
+        {
+          "item": "※ [Assassin Observation Result] is a collaboration-exclusive collectible",
+          "count": null,
+          "icon": "images/items/collectible/3051001.webp"
+        },
+        {
+          "item": "[Firenze in Retrospect] is a collaboration-exclusive portrait. They will be permanently removed after the event ends",
+          "count": null,
+          "icon": "images/items/icon/173103.png",
+          "rarity": 5
+        },
+        {
+          "item": "with no other way to obtain them again",
+          "count": null
+        }
+      ],
+      "times": [
+        {
+          "label": "Duration",
+          "text": "After the version update on 2025-08-07 ▸ 2025-09-19 04:59 (UTC-5) | After the version update on 2025-08-07 ▸ 2025-08-28 04:59 | 2025-08-09 05:00 ▸ 2025-09-19 04:59 (UTC-5) | 2025-08-21 05:00 ▸ 2025-09-04 04:59"
+        },
+        {
+          "label": "Event Time",
+          "text": "After the version update on 2025-08-07 ▸ 2025-09-19 04:59 (UTC-5)"
+        }
+      ],
+      "banner": "images/events/vS01_bp_stage_beyond_sunlight.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Collaboration Story",
+      "tag": "Mini-Game",
+      "subtitle": "La Primavera di Firenze",
+      "start": "2025-08-07T05:00:00-05:00",
+      "end": "2025-09-19T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-08-07 ▸ 2025-09-15 04:59 (UTC-5) | After the version update on 2025-08-07 ▸ 2025-09-15 04:59 (UTC-5) | After the version update on 2025-08-07 ▸ 2025-09-19 04:59 (UTC-5) | After the version update on 2025-08-07 ▸ 2025-09-15 04:59 (UTC-5) | After the version update on 2025-08-07 ▸ 2025-09-19 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles]. Complete the collaboration story LPdF-12 [A Moment of Peace]. Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "Stories and challenges of [La Primavera di Firenze] will be available during the event. Complete challenges and event tasks to obtain [Florins], and exchange them for rewards in the event shop. ※ Once the mode is open, you can explore Florence, Venice, and Monteriggioni to gather stories. ※ Resolve conflicts and complete assassination tasks in Florence and Venice to earn currency. ※ Each task allows you to select suitable characters with unique ability traits and special skills. By switching [Guild Tokens], they can change their occupations and acquire new abilities. ※ The currency can be used to renovate the villa in Monteriggioni. Complete the renovation to unlock items and enhance their effects. Once the feature is available, you can view collected character info, geographical info, and cultural info here. Brotherhood's Checklist Complete tasks in [Brotherhood's Checklist] to obtain rewards during the event. During the event, you can exchange for rewards in the event shop by consuming [Florins]. Recommendations: New 6-Star Psychube - [As the Bell Tolls], Gluttony, Crystal Casket, Unilogs, part of [Memories of Florence] themed Islands, Vision Blocks, Advanced Insight Materials, Advanced Resonance Materials, Old Tickets, Dusts, Sharpodonties, etc. ※ Vision Blocks: Can be used to exchange for removed Buildings or Archipelagos in [Wilderness Shop]. ※ [As the Bell Tolls] is a collaboration-exclusive Psychube. It will be permanently removed after the event ends, with no other way to obtain it again.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Florins",
+          "count": null
+        },
+        {
+          "item": "Into the Shadows",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        },
+        {
+          "item": "Psychube Materials",
+          "count": null
+        },
+        {
+          "item": "Resonance Materials",
+          "count": null
+        },
+        {
+          "item": "Database",
+          "count": null
+        },
+        {
+          "item": "Florins",
+          "count": null
+        },
+        {
+          "item": "Claudia's Exchange",
+          "count": null
+        }
+      ],
+      "times": [
+        {
+          "label": "Event Time",
+          "text": "After the version update on 2025-08-07 ▸ 2025-09-15 04:59 (UTC-5) | After the version update on 2025-08-07 ▸ 2025-09-15 04:59 (UTC-5) | After the version update on 2025-08-07 ▸ 2025-09-19 04:59 (UTC-5) | After the version update on 2025-08-07 ▸ 2025-09-15 04:59 (UTC-5) | After the version update on 2025-08-07 ▸ 2025-09-19 04:59 (UTC-5)"
+        },
+        {
+          "label": "Event Shop",
+          "text": "After the version update on 2025-08-07 ▸ 2025-09-19 04:59 (UTC-5)"
+        }
+      ],
+      "banner": "images/events/vS01_bp_collaboration_story.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Collaboration Story: Drama in Athens",
+      "tag": "Mini-Game",
+      "start": "2025-08-28T05:00:00-05:00",
+      "end": "2025-09-19T04:59:00-05:00",
+      "duration_text": "2025-08-28 05:00 ▸ 2025-09-19 04:59 | 2025-09-04 05:00 ▸ 2025-09-19 04:59 | 2025-08-28 05:00 ▸ 2025-09-19 04:59",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "※ During the event, you will investigate the Akropolis of Athens with Kassandra. Along the way, you must defeat enemies and gather information through a series of tasks to foil the Cult of Kosmos's plot. ※ Explore the map and defeat enemies to obtain gear. Equip the gear for your team members. When enough pieces of the same set are equipped, you'll activate a set-bonus effect. ※ You will also encounter [Conquest Battle], where you must defeat multiple waves of enemies to decrease their morale. The battle ends when either side's morale drops to 0. ※ In the mythical world of Ancient Greece, you'll also encounter [Mythical Creatures]. Defeat them to win recognition of Artemis. ※ After the Dionysia, Kassandra will continue tracking Cultists' activities across new regions. Help her uncover these hidden members and eliminate the threat for good.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "APPLe's Collaboration Garment - [The Fruit of Wisdom]",
+          "count": null
+        },
+        {
+          "item": "New 6-Star Psychube [An Epic's End]",
+          "count": null
+        },
+        {
+          "item": "Limited Portrait - [Adventure with Ikaros]",
+          "count": null,
+          "icon": "images/items/icon/173104.png",
+          "rarity": 5
+        },
+        {
+          "item": "Crystal Casket",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        },
+        {
+          "item": "※ [The Fruit of Wisdom] is a collaboration-exclusive garment",
+          "count": null
+        },
+        {
+          "item": "[An Epic's End] is a collaboration-exclusive Psychube",
+          "count": null
+        },
+        {
+          "item": "[Adventure with Ikaros] is a collaboration-exclusive portrait. They will be permanently removed after the event ends",
+          "count": null,
+          "icon": "images/items/icon/173104.png",
+          "rarity": 5
+        },
+        {
+          "item": "with no other way to obtain them again",
+          "count": null
+        }
+      ],
+      "banner": "images/events/vS01_bp_collaboration_story_drama_in_athens.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Time-Limited Challenge",
+      "tag": "Content",
+      "subtitle": "Mane's Bulletin",
+      "start": "2025-08-09T05:00:00-05:00",
+      "end": "2025-09-19T04:59:00-05:00",
+      "duration_text": "2025-08-09 05:00 ▸ 2025-09-19 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "Fortune favors the bold. Fight the arcane creatures posted on the bulletin board to win honor and wealth. For those with courage and insight, Mane's Bulletin is for you. Investigation Targets: [A Miracle Revealed in Lore], [The Terror's Name].",
+      "rewards": [
+        {
+          "item": "Gluttony",
+          "count": null
+        },
+        {
+          "item": "Crystal Casket",
+          "count": null
+        },
+        {
+          "item": "Greed",
+          "count": null
+        },
+        {
+          "item": "Polarization",
+          "count": null
+        },
+        {
+          "item": "Resonance Materials",
+          "count": null
+        },
+        {
+          "item": "Insight Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/vS01_bp_time_limited_challenge.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Euphoria and Lucidity",
+      "tag": "Bonus",
+      "start": "2025-08-07T05:00:00-05:00",
+      "end": "2025-09-19T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-08-07 ▸ 2025-09-19 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "A flash of inspiration in familiar eyes, A moment of epiphany when euphoria flies.",
+      "rewards": [
+        {
+          "item": "Jar of Picrasma Candy",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/vS01_bp_euphoria_and_lucidity.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Double Analysis",
+      "tag": "Bonus",
+      "start": "2025-09-01T05:00:00-05:00",
+      "end": "2025-09-11T04:59:00-05:00",
+      "duration_text": "2025-09-01 05:00 ▸ 2025-09-11 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 2ND-10 [The Chew-Chew Potion].",
+      "description": "During the event, get double rewards from [Pneuma Analysis] stages (up to 4 times per day; 20 times in total). Your two daily [In-depth Analysis] wins are not included.",
+      "rewards": [],
+      "banner": "images/events/vS01_bp_double_analysis.webp"
+    },
+    {
+      "category": "Event Rerun",
+      "title": "Route 77: The Haunted Highway",
+      "tag": "Event Rerun",
+      "subtitle": "Time-Limited Re-Release",
+      "start": "2025-09-06T05:00:00-05:00",
+      "end": "2025-09-16T04:59:00-05:00",
+      "duration_text": "2025-09-06 05:00 ▸ 2025-09-16 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "Stories and challenges of [Route 77: The Haunted Highway] will be available during the event. Complete challenges to obtain [\"Old Keys\"], and exchange them for rewards in the event shop.",
+      "rewards": [
+        {
+          "item": "\"Old Keys\"",
+          "count": null
+        },
+        {
+          "item": "Unilogs",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "times": [
+        {
+          "label": "Event Stages",
+          "text": "2025-09-06 05:00 ▸ 2025-09-16 04:59 (UTC-5)"
+        },
+        {
+          "label": "Event Shop",
+          "text": "2025-09-06 05:00 ▸ 2025-09-19 04:59 (UTC-5)"
+        }
+      ],
+      "banner": "images/events/vS01_bp_route_77_the_haunted_highway.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "[Eligibility]:",
+      "tag": "Mini-Game",
+      "start": "2025-08-07T05:00:00-05:00",
+      "end": "2025-09-19T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-08-07 ▸ 2025-09-19 04:59 (UTC-5)",
+      "description": "During the event, you can invite players who meet the return conditions to come back and complete corresponding tasks to earn Clear Drops.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        }
+      ],
+      "banner": "images/events/vS01_bp_eligibility.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "A Message on the Roaring Wind",
+      "tag": "Mini-Game",
+      "start": "2025-09-12T05:00:00-05:00",
+      "end": "2025-09-19T04:59:00-05:00",
+      "duration_text": "2025-09-12 05:00 ▸ 2025-09-19 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "White and Black clash upon the pale wasteland—reaching either an end, or another beginning. Receive faxes from afar to uncover hidden truths.",
+      "rewards": [
+        {
+          "item": "Clear Drop",
+          "count": 400
+        },
+        {
+          "item": "Picrasma Candies",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/vS01_bp_a_message_on_the_roaring_wind.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Formless Shadow",
+      "tag": "Shop",
+      "subtitle": "Roar Jukebox",
+      "start": "2025-08-07T05:00:00-05:00",
+      "end": "2025-09-15T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-08-07 ▸ 2025-09-15 04:59 (UTC-5)",
+      "description": "During this event, you can increase Decibel Lv. by completing tasks in Roar Jukebox and gain abundant rewards. Unlock [Collector's Edition] to get Eternity's limited garment [The Golden Nurturer], Crystal Casket, and Unilogs! Unlock [Deluxe Edition] to increase your Decibel Lv. by 10, get Exclusive Dynamic Portrait, Sonorous Knell x5, Clear Drops, and Jar of Picrasma Candy x3! Increase your Decibel Lv. to 10 and unlock [Collector's Edition] to get Eternity's limited garment [The Golden Nurturer]. Check out and wear your new garment on the character's garment interface.",
+      "rewards": [],
+      "banner": "images/events/vS01_bp_formless_shadow.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Soaring Over Mount Olympus",
+      "tag": "Shop",
+      "subtitle": "New Garments",
+      "start": "2025-08-07T05:00:00-05:00",
+      "end": "2025-09-19T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-08-07 ▸ 2025-09-19 04:59 (UTC-5)",
+      "description": "During the event, the following new garments will be for sale in [Garment Shop] for a limited time. [Soaring Over Mount Olympus]: [Daughter of the Wine-Dark Sea] - Vila [Soaring Over Mount Olympus]: [Serpentine Primavera] - Hissabeth [Soaring Over Mount Olympus]: [To the Gates of the Underworld] - Marcus During the event, the new collaboration garment for APPLe [The Fruit of Wisdom] can be obtained through [Drama in Athens] for a limited time for FREE! ※ [Soaring Over Mount Olympus] is a collaboration-exclusive series. It will be permanently removed after the event ends, with no other way to obtain it again.",
+      "rewards": [],
+      "packs": [
+        {
+          "name": "Daughter of the Wine-Dark Sea",
+          "character": "Vila",
+          "price": "$9.99 / Crystal Drop x1,080",
+          "start": "2025-08-07T05:00:00-05:00",
+          "end": "2025-09-19T04:59:00-05:00"
+        },
+        {
+          "name": "Serpentine Primavera",
+          "character": "Hissabeth",
+          "price": "$9.99 / Crystal Drop x1,080",
+          "start": "2025-08-07T05:00:00-05:00",
+          "end": "2025-09-19T04:59:00-05:00"
+        },
+        {
+          "name": "To the Gates of the Underworld",
+          "character": "Marcus",
+          "price": "$9.99 / Crystal Drop x1,080",
+          "start": "2025-08-07T05:00:00-05:00",
+          "end": "2025-09-19T04:59:00-05:00"
+        }
+      ],
+      "group": "Formless Shadow",
+      "banner": "images/events/vS01_bp_soaring_over_mount_olympus.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Memories of Florence",
+      "tag": "Shop",
+      "subtitle": "Wilderness Theme Pack",
+      "start": "2025-08-07T05:00:00-05:00",
+      "end": "2025-09-19T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-08-07 ▸ 2025-09-19 04:59 (UTC-5)",
+      "description": "During the event, the [Memories of Florence] theme pack (partial) will be available in [Wilderness Shop] for a limited time! ※ [Memories of Florence] is a collaboration-exclusive Wilderness theme pack. It will be permanently removed after the event ends, with no other way to obtain it again. Also, the [West by Southwest] theme pack (partial) will be for sale again in [Wilderness Shop] from 2025-09-06 05:00 to 2025-09-19 04:59 (UTC-5).",
+      "rewards": [],
+      "group": "Formless Shadow",
+      "banner": "images/events/vS01_bp_memories_of_florence.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "New Packs",
+      "tag": "Shop",
+      "start": "2025-08-07T05:00:00-05:00",
+      "end": "2025-09-19T04:59:00-05:00",
+      "description": "",
+      "isShopPass": true,
+      "rewards": [],
+      "packs": [
+        {
+          "name": "New Packs",
+          "price": "$14.99",
+          "limit": 1,
+          "start": "2025-08-07T05:00:00-05:00",
+          "end": "2025-09-19T04:59:00-05:00",
+          "note": "Clear Drop x1,000, New Suitcase Settings [Eyrie in Suitcase], New Scene in the Frame [What Ikaros Saw]."
+        },
+        {
+          "name": "With the Shadows I",
+          "price": "$6.99",
+          "limit": 1,
+          "start": "2025-08-07T05:00:00-05:00",
+          "end": "2025-09-19T04:59:00-05:00",
+          "note": "Purchase to immediately get Unitone - [A Prophet Guided by Time] x5. After obtaining the character [Ezio], you can additionally get Unitone - [A Prophet Guided by Time] x2 These items can only be used for the [A Prophet Guided by Time] Collaboration Banner and will expire after the banner ends."
+        },
+        {
+          "name": "With the Shadows II",
+          "price": "$14.99",
+          "limit": 1,
+          "start": "2025-08-07T05:00:00-05:00",
+          "end": "2025-09-19T04:59:00-05:00",
+          "note": "Purchase to immediately get Unitone - [A Prophet Guided by Time] x10. After obtaining the character [Ezio], you can additionally get Unitone - [A Prophet Guided by Time] x3 These items can only be used for the [A Prophet Guided by Time] Collaboration Banner and will expire after the banner ends."
+        },
+        {
+          "name": "With the West Wind I",
+          "price": "$6.99",
+          "limit": 1,
+          "start": "2025-08-28T05:00:00-05:00",
+          "end": "2025-09-19T04:59:00-05:00",
+          "note": "Purchase to immediately get Unitone - [Wine-Dark Reflections of the Eagle] x5. After obtaining the character [Kassandra], you can additionally get Unitone - [Wine-Dark Reflections of the Eagle] x2 These items can only be used for the [Wine-Dark Reflections of the Eagle] Collaboration Banner and will expire after the banner ends."
+        },
+        {
+          "name": "With the West Wind II",
+          "price": "$14.99",
+          "limit": 1,
+          "start": "2025-08-07T05:00:00-05:00",
+          "end": "2025-09-19T04:59:00-05:00",
+          "note": "Purchase to immediately get Unitone - [Wine-Dark Reflections of the Eagle] x10. After obtaining the character [Kassandra], you can additionally get Unitone - [Wine-Dark Reflections of the Eagle] x3. [Praise of the Assassin: Special Bargain] Unitone - Legacy of Isu x10, Clear Drop x1300, MF Polarization x5, Delicate Insight Casket x5, Sharpodonty x500,000, Dust x500,000 ※ [Unitone - Legacy of Isu] is exclusive for summoning characters from the [A Prophet Guided by Time] banner and [Wine-Dark Reflections of the Eagle] banner. After the banners end, this item will expire. [Praise of the Assassin: Special Offer] Unitone - Legacy of Isu x15, Clear Drop x1600, HF Polarization x5, Exquisite Insight Casket x15, Sonorous Knell x10 ※ [Unitone - Legacy of Isu] is exclusive for summoning characters from the [A Prophet Guided by Time] banner and [Wine-Dark Reflections of the Eagle] banner. After the banners end, this item will expire. [Praise of the Misthios: Special Offer] Unitone - Legacy of Isu x15, Clear Drop x1600, HF Polarization x5, Exquisite Insight Casket x15, Sonorous Knell x10 ※ [Unitone - Legacy of Isu] is exclusive for summoning characters from the [A Prophet Guided by Time] banner and [Wine-Dark Reflections of the Eagle] banner. After the banners end, this item will expire These items can only be used for the [Wine-Dark Reflections of the Eagle] Collaboration Banner and will expire after the banner ends."
+        },
+        {
+          "name": "Echoes of Eden",
+          "price": "$99.99",
+          "limit": 1,
+          "start": "2025-08-07T05:00:00-05:00",
+          "end": "2025-09-19T04:59:00-05:00",
+          "note": "Unitone - Legacy of Isu x40, Clear Drop x3,000, Decatone - [Ripples on the Water] x1, Cocoon of Myths x1, Mystical Insight Casket x5, Thoughts in Entirety x300, HF Polarization x5 Notes: [Unitone - Legacy of Isu] is exclusive for summoning characters from the [A Prophet Guided by Time] banner and [Wine-Dark Reflections of the Eagle] banner. After the banners end, this item will expire. Notes: Decatone - [Ripples on the Water] is exclusive for summoning characters from the [Ripples on the Water] summoning event. If you use this item while your [Ripples on the Water] first summon discount is still available, your discount will remain. After the time-limited [Ripples on the Water] summoning event ends, this item will expire."
+        },
+        {
+          "name": "Leonardo's Gift",
+          "price": "$1.99",
+          "limit": 2,
+          "start": "2025-08-07T05:00:00-05:00",
+          "end": "2025-09-19T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Unilog",
+              "count": 2
+            },
+            {
+              "item": "Picrasma Candy",
+              "count": 1
+            }
+          ],
+          "note": "Sold in two halves, one purchase each."
+        },
+        {
+          "name": "Brotherhood's Gift",
+          "price": "$4.99",
+          "limit": 2,
+          "start": "2025-08-07T05:00:00-05:00",
+          "end": "2025-09-19T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Unilog",
+              "count": 4
+            },
+            {
+              "item": "Moment of Dissonance",
+              "count": 5
+            },
+            {
+              "item": "Picrasma Candy",
+              "count": 1
+            },
+            {
+              "item": "Sharpodonty",
+              "count": 30000
+            }
+          ],
+          "note": "Sold in two halves, one purchase each."
+        },
+        {
+          "name": "Gift from the Glowhouse",
+          "price": "$14.99",
+          "limit": 2,
+          "start": "2025-08-07T05:00:00-05:00",
+          "end": "2025-09-19T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Unilog",
+              "count": 10
+            },
+            {
+              "item": "Glowing Strand",
+              "count": 600
+            }
+          ],
+          "note": "Sold in two halves, one purchase each."
+        },
+        {
+          "name": "Materials Bonanza",
+          "price": "$4.99",
+          "limit": 1,
+          "start": "2025-08-07T05:00:00-05:00",
+          "end": "2025-09-19T04:59:00-05:00",
+          "note": "There are 3 selectable areas, each containing various consumable options. You can choose one consumable from each area to create a custom bundle for purchase. There are Delicate Insight Casket, Euphoria Materials, Simple Vision Blocks, Brief Cacophony, LF Polarization, Dust, Sharpodonty, and more for you to choose from. ※ Vision Blocks: Can be used to exchange for removed Buildings or Archipelagos in [Wilderness Shop]."
+        },
+        {
+          "name": "Materials Party",
+          "price": "$9.99",
+          "limit": 1,
+          "start": "2025-08-07T05:00:00-05:00",
+          "end": "2025-09-19T04:59:00-05:00",
+          "note": "There are 3 selectable areas, each containing various consumable options. You can choose one consumable from each area to create a custom bundle for purchase. There are Gluttony, Crystal Casket, Euphoria Materials, Delicate Vision Blocks, Exquisite Insight Casket, Sonorous Knell, HF Polarization, and more for you to choose from. ※ Vision Blocks: Can be used to exchange for removed Buildings or Archipelagos in [Wilderness Shop]."
+        },
+        {
+          "name": "Decatone - Ripples on the Water",
+          "price": "$10.99",
+          "limit": 2,
+          "start": "2025-08-07T05:00:00-05:00",
+          "end": "2025-09-19T04:59:00-05:00",
+          "note": "Decatone - Ripples on the Water This item is exclusive for summoning characters from the [Ripples on the Water] summoning event. If you use this item while your [Ripples on the Water] first summon discount is still available, your discount will remain. After the time-limited [Ripples on the Water] summoning event ends, this item will expire."
+        }
+      ]
+    }
+  ],
+  "banners": [
+    {
+      "title": "A Prophet Guided by Time",
+      "type": "Collaboration Banner",
+      "start": "2025-08-07T05:00:00-05:00",
+      "end": "2025-09-19T04:59:00-05:00"
+    },
+    {
+      "title": "Wine-Dark Reflections of the Eagle",
+      "type": "Collaboration Banner",
+      "start": "2025-08-28T05:00:00-05:00",
+      "end": "2025-09-19T04:59:00-05:00"
+    },
+    {
+      "title": "Ripples on the Water",
+      "type": "Time-Limited Event Banner",
+      "start": "2025-08-07T05:00:00-05:00",
+      "end": "2025-09-19T04:59:00-05:00"
+    }
+  ]
+}

@@ -1,0 +1,572 @@
+{
+  "version": "3.6",
+  "title": "Last and First Principles",
+  "server": "global",
+  "meta": {
+    "bluepoch_post": 273
+  },
+  "events": [
+    {
+      "category": "Version Event",
+      "title": "Last and First Principles",
+      "tag": "Event Story",
+      "subtitle": "Main Event",
+      "start": "2026-07-02T05:00:00-05:00",
+      "end": "2026-07-22T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-07-02 ▸ 2026-07-22 04:59 (UTC-5) | 2026-07-09 05:00 ▸ 2026-07-22 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles]",
+      "description": "Stories and challenges of [Last and First Principles] will be available during the event. Complete challenges and event tasks to obtain [Deductive Step], and exchange them for rewards in the event shop.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Deductive Step",
+          "count": null
+        }
+      ],
+      "times": [
+        {
+          "label": "Story Mode",
+          "text": "After the version update on 2026-07-02 ▸ 2026-07-22 04:59 (UTC-5)"
+        },
+        {
+          "label": "Hard Mode",
+          "text": "2026-07-09 05:00 ▸ 2026-07-22 04:59 (UTC-5)"
+        },
+        {
+          "label": "Event Shop",
+          "text": "After the version update on 2026-07-02 ▸ 2026-07-23 04:59 (UTC-5)"
+        }
+      ],
+      "banner": "images/events/v3_6_bp_last_and_first_principles.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "The Observer's Checklist",
+      "tag": "Mini-Game",
+      "start": "2026-07-02T05:00:00-05:00",
+      "end": "2026-07-22T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-07-02 ▸ 2026-07-22 04:59 (UTC-5)",
+      "description": "Complete tasks in [The Observer's Checklist] to obtain rewards during the event.",
+      "rewards": [
+        {
+          "item": "Deductive Step",
+          "count": null
+        }
+      ],
+      "group": "Last and First Principles",
+      "banner": "images/events/v3_6_bp_last_and_first_principles.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Cryptography Team",
+      "tag": "Mini-Game",
+      "start": "2026-07-02T05:00:00-05:00",
+      "end": "2026-07-23T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-07-02 ▸ 2026-07-23 04:59 (UTC-5)",
+      "description": "During the event, you can exchange for rewards in the event shop by consuming [Deductive Step].",
+      "rewards": [
+        {
+          "item": "Immaterial Photoscope",
+          "count": null,
+          "icon": "images/items/icon/793901.png",
+          "rarity": 6
+        },
+        {
+          "item": "New 6-Star Psychube - [The Riddle's Limit]",
+          "count": null
+        },
+        {
+          "item": "Gluttony",
+          "count": null
+        },
+        {
+          "item": "Crystal Casket",
+          "count": null
+        },
+        {
+          "item": "Unilog",
+          "count": null
+        },
+        {
+          "item": "Part of [Parterre of Puzzles] Theme Islands",
+          "count": null
+        },
+        {
+          "item": "Vision Blocks",
+          "count": null
+        },
+        {
+          "item": "Delicate Insight Materials",
+          "count": null
+        },
+        {
+          "item": "Delicate Resonance Materials",
+          "count": null
+        },
+        {
+          "item": "Old Tickets",
+          "count": null
+        },
+        {
+          "item": "Dusts",
+          "count": null
+        },
+        {
+          "item": "Sharpodonties",
+          "count": null
+        }
+      ],
+      "group": "Last and First Principles",
+      "banner": "images/events/v3_6_bp_last_and_first_principles.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Complete Induction",
+      "tag": "Mini-Game",
+      "subtitle": "Enigma's Exclusive Mode",
+      "start": "2026-07-02T05:00:00-05:00",
+      "end": "2026-07-23T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-07-02 ▸ 2026-07-23 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles]",
+      "description": "Play as Enigma and lead a research team to develop inventions. Each researcher has their own expertise and ideas. Choose an invention category and the materials needed to craft a wide variety of inventions. Through your researchers' hard work, you can create inventions with higher stats and ratings. Experiment with different formulas and craft higher-rated inventions to raise your laboratory's level.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "White Rum's garment [Sailing Around the World]",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v3_6_bp_complete_induction.webp"
+    },
+    {
+      "category": "Sign-In",
+      "title": "Last and First Principles: Sign-in Event",
+      "tag": "Freebies",
+      "start": "2026-07-02T05:00:00-05:00",
+      "end": "2026-07-23T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-07-02 ▸ 2026-07-23 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-01 [Wretched Brats]",
+      "description": "During the event, sign in for 7 days in total to get Unilog x7.",
+      "rewards": [],
+      "banner": "images/events/v3_6_bp_last_and_first_principles_sign_in_event.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Euphoria and Lucidity",
+      "tag": "Bonus",
+      "start": "2026-07-02T05:00:00-05:00",
+      "end": "2026-07-23T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-07-02 ▸ 2026-07-23 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles]",
+      "description": "A flash of inspiration in familiar eyes, a moment of epiphany when euphoria flies.",
+      "rewards": [
+        {
+          "item": "Jar of Picrasma Candy",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v3_6_bp_euphoria_and_lucidity.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Focused Flashback",
+      "tag": "Content",
+      "subtitle": "New Regularly Updated Mode",
+      "start": "2026-07-04T05:00:00-05:00",
+      "end": "2026-07-23T04:59:00-05:00",
+      "duration_text": "2026-07-04 05:00 ▸ 2026-07-23 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 3RD-02 [Frog and Toffee]",
+      "description": "No matter the abyss spawned by the soul's darkest storms, hope always finds a way. ※During the event, deploy multiple teams to challenge stages. Complete each stage within a certain number of rounds to collect stars, which can be accumulated to claim rewards. ※[Brainwave Shop] is now available. Complete designated tasks to earn Primordial Pattern, which can be exchanged for rewards in [Brainwave Shop]. Unspent Solidified Myth from Reveries in the Rain will be converted into Primordial Pattern at an equivalent rate.",
+      "rewards": [
+        {
+          "item": "Primordial Pattern",
+          "count": null
+        },
+        {
+          "item": "Unitone - [Ripples on the Water]",
+          "count": null,
+          "icon": "images/items/icon/140120.png",
+          "rarity": 6
+        },
+        {
+          "item": "Banner of Wonder",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v3_6_bp_focused_flashback.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Mane's Bulletin",
+      "tag": "Content",
+      "start": "2026-07-02T05:00:00-05:00",
+      "end": "2026-07-23T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-07-02 ▸ 2026-07-23 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles]",
+      "description": "Investigate the bizarre events behind the rumors and stuff the clues into an airtight pocket. We offer gold and glory for the most groundbreaking news. Investigation Targets: [Captive of Transcendentality Type II], [Distortion of Faith Type II], [Caterpillar of Destruction]. [Captive of Transcendentality Type II] Weakness: Spirit, Intelligence [Distortion of Faith Type II] Weakness: Beast, Intelligence [Caterpillar of Destruction] Weakness: Plant",
+      "rewards": [
+        {
+          "item": "Gluttony",
+          "count": null
+        },
+        {
+          "item": "Crystal Casket",
+          "count": null
+        },
+        {
+          "item": "Sonorous Knell",
+          "count": null
+        },
+        {
+          "item": "Greed",
+          "count": null
+        },
+        {
+          "item": "Polarization",
+          "count": null
+        },
+        {
+          "item": "Resonance Materials",
+          "count": null
+        },
+        {
+          "item": "Insight Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v3_6_bp_mane_s_bulletin.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Double Minting",
+      "tag": "Bonus",
+      "start": "2026-07-13T05:00:00-05:00",
+      "end": "2026-07-23T04:59:00-05:00",
+      "duration_text": "2026-07-13 05:00 ▸ 2026-07-23 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 2ND-10 [The Chew-Chew Potion]",
+      "description": "During the event, get double rewards from [Mintage Aesthetics] stages (up to 4 times per day; 20 times in total).",
+      "rewards": [],
+      "banner": "images/events/v3_6_bp_double_minting.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Roaring Revelry - Growling Party",
+      "tag": "Bonus",
+      "start": "2026-07-02T05:00:00-05:00",
+      "end": "2026-07-22T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-07-02 ▸ 2026-07-22 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-01 [Wretched Brats]",
+      "description": "During the event, complete tasks to earn Roar Decibels for the Roar Jukebox of this version, and increase Decibel Level. Log in for a certain number of days to claim large amounts of Roar Decibels. Decibels earned through this event do not count toward the weekly cap. Weekly tasks refresh every Monday at 05:00 (UTC+8). Once the Decibel Level reaches the cap of the event, you can no longer receive Decibels from the tasks in this event.",
+      "rewards": [],
+      "group": "Roar Jukebox: A Brief History of the Future",
+      "banner": "images/events/v3_6_bp_roaring_revelry_growling_party.webp"
+    },
+    {
+      "category": "Warm Up",
+      "title": "Welcome to the Future",
+      "tag": "Warm Up",
+      "start": "2026-07-16T05:00:00-05:00",
+      "end": "2026-07-23T04:59:00-05:00",
+      "duration_text": "2026-07-16 05:00 ▸ 2026-07-23 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles]",
+      "description": "Complete tasks during the event to claim rewards.",
+      "rewards": [
+        {
+          "item": "Clear Drop",
+          "count": 400
+        },
+        {
+          "item": "Picrasma Candy",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v3_6_bp_welcome_to_the_future.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Roar Jukebox: A Brief History of the Future",
+      "tag": "Shop",
+      "start": "2026-07-02T05:00:00-05:00",
+      "end": "2026-07-22T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-07-02 ▸ 2026-07-22 04:59 (UTC-5)",
+      "description": "During this event, Timekeepers can increase Decibel Level by completing tasks in Roar Jukebox and gain abundant rewards. Unlock [Collector's Edition] to get Recoleta's limited garment [The Weight of Words], Crystal Casket, Unilog, and Lakeside Ripple (open to select either Decatone - Ripples on the Water (Time-Limited) x1 or Immaterial Battery x1)! Unlock [Deluxe Edition] to increase your Decibel Level by 10, get Exclusive Dynamic Portrait, Sonorous Knell x5, Clear Drops, and Jar of Picrasma Candy x3! Increase your Decibel Level to 10 and unlock [Collector's Edition] to get Recoleta's limited garment [The Weight of Words]. Check out and wear the new garment on the character's garment interface.",
+      "rewards": [],
+      "banner": "images/events/v3_6_bp_roar_jukebox_a_brief_history_of_the_future.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Card #0 to #21",
+      "tag": "Shop",
+      "subtitle": "New Garments",
+      "start": "2026-07-02T05:00:00-05:00",
+      "end": "2026-07-23T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-07-02 ▸ 2026-07-23 04:59 (UTC-5)",
+      "description": "During the event, the following new garments will be for sale in [Garment Shop] for a limited time. \"Card #0 to #21\" Series: [The Ever-Burning Embrace] - Marsha",
+      "rewards": [],
+      "packs": [
+        {
+          "name": "The Ever-Burning Embrace",
+          "character": "Marsha",
+          "price": "$9.99 / Crystal Drop x1,080",
+          "start": "2026-07-02T05:00:00-05:00",
+          "end": "2026-07-23T04:59:00-05:00"
+        }
+      ],
+      "banner": "images/events/v3_6_bp_card_0_to_21.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Parterre of Puzzles",
+      "tag": "Shop",
+      "subtitle": "Wilderness Theme Pack",
+      "start": "2026-07-02T05:00:00-05:00",
+      "end": "2026-07-23T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-07-02 ▸ 2026-07-23 04:59 (UTC-5)",
+      "description": "During the event, the [Parterre of Puzzles] theme pack (partial) will be available in [Wilderness Shop] for a limited time! The [Where Auroras Rest] theme pack (partial) will be permanently available in [Wilderness Shop].",
+      "rewards": [],
+      "group": "Card #0 to #21",
+      "banner": "images/events/v3_6_bp_parterre_of_puzzles.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "New Packs",
+      "tag": "Shop",
+      "start": "2026-07-02T05:00:00-05:00",
+      "end": "2026-07-23T04:59:00-05:00",
+      "description": "",
+      "isShopPass": true,
+      "rewards": [],
+      "packs": [
+        {
+          "name": "Gift from the Story",
+          "price": "$1.99",
+          "limit": 1,
+          "start": "2026-07-02T05:00:00-05:00",
+          "end": "2026-07-23T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Unilog",
+              "count": 2
+            },
+            {
+              "item": "Picrasma Candy",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "name": "Gift from the Beginning",
+          "price": "$4.99",
+          "limit": 1,
+          "start": "2026-07-02T05:00:00-05:00",
+          "end": "2026-07-23T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Unilog",
+              "count": 4
+            },
+            {
+              "item": "Moment of Dissonance",
+              "count": 5
+            },
+            {
+              "item": "Picrasma Candy",
+              "count": 1
+            },
+            {
+              "item": "Sharpodonty",
+              "count": 30000
+            }
+          ]
+        },
+        {
+          "name": "Gift from the Reading",
+          "price": "$5.99",
+          "limit": 1,
+          "start": "2026-07-02T05:00:00-05:00",
+          "end": "2026-07-23T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Unilog",
+              "count": 5
+            },
+            {
+              "item": "Delicate Insight Casket",
+              "count": 5
+            },
+            {
+              "item": "Sharpodonty",
+              "count": 50000
+            },
+            {
+              "item": "LF Polarization",
+              "count": 5
+            }
+          ]
+        },
+        {
+          "name": "Gift from the Glowhouse",
+          "price": "$14.99",
+          "limit": 1,
+          "start": "2026-07-02T05:00:00-05:00",
+          "end": "2026-07-23T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Unilog",
+              "count": 10
+            },
+            {
+              "item": "Glowing Strand",
+              "count": 600
+            }
+          ]
+        },
+        {
+          "name": "Souvenir of the Ending",
+          "price": "$29.99",
+          "limit": 1,
+          "start": "2026-07-02T05:00:00-05:00",
+          "end": "2026-07-23T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Clear Drop",
+              "count": 1200
+            },
+            {
+              "item": "Unilog",
+              "count": 12
+            },
+            {
+              "item": "Crystal Casket",
+              "count": 1
+            },
+            {
+              "item": "MF Polarization",
+              "count": 15
+            },
+            {
+              "item": "Brief Cacophony",
+              "count": 10
+            },
+            {
+              "item": "Sprout of Fantasy",
+              "count": 20
+            }
+          ]
+        },
+        {
+          "name": "Souvenir of Knowledge",
+          "price": "$49.99",
+          "limit": 1,
+          "start": "2026-07-02T05:00:00-05:00",
+          "end": "2026-07-23T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Clear Drop",
+              "count": 1500
+            },
+            {
+              "item": "Unilog",
+              "count": 20
+            },
+            {
+              "item": "Gluttony",
+              "count": 1
+            },
+            {
+              "item": "Crystal Casket",
+              "count": 1
+            },
+            {
+              "item": "Delicate Insight Casket",
+              "count": 20
+            },
+            {
+              "item": "Sonorous Knell",
+              "count": 5
+            },
+            {
+              "item": "Key of Thought",
+              "count": 3
+            },
+            {
+              "item": "Sharpodonty",
+              "count": 100000
+            },
+            {
+              "item": "Dust",
+              "count": 150000
+            }
+          ]
+        },
+        {
+          "name": "Materials Bonanza",
+          "price": "$4.99",
+          "limit": 2,
+          "start": "2026-07-02T05:00:00-05:00",
+          "end": "2026-07-23T04:59:00-05:00",
+          "note": "There are 3 selectable areas, each containing various consumable options. You can choose one consumable from each area to create a custom bundle for purchase. There are Delicate Insight Casket, Euphoria Materials, Simple Vision Blocks, Brief Cacophony, LF Polarization, Dust, Sharpodonty, and more for you to choose from."
+        },
+        {
+          "name": "Tides of Arcanum",
+          "price": "$9.99",
+          "limit": 2,
+          "start": "2026-07-02T05:00:00-05:00",
+          "end": "2026-07-23T04:59:00-05:00",
+          "note": "There are five selectable areas, each containing different growth materials. You can choose one area to obtain all items within it. Area 1: Mystical Insight Casket x4, Exquisite Insight Casket x8, Delicate Insight Casket x10 Area 2: Dust x1,000,000, Sharpodonty x1,000,000 Area 3: Crystal Casket x1, Resonance Crystal Set x1, Delicate Insight Casket x15 Area 4: Key of Thought x12, Mystical Insight Casket x2, Exquisite Insight Casket x4 Area 5: Gluttony x1, Polarization Set x1, Enlighten IV x40 Sonorous Knell x5, Brief Cacophony x10, and Moment of Dissonance x20 HF Polarization x5, MF Polarization x5, LF Polarization x5"
+        },
+        {
+          "name": "Decatone - Ripples on the Water",
+          "price": "$10.99",
+          "limit": 2,
+          "start": "2026-07-02T05:00:00-05:00",
+          "end": "2026-07-23T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Decatone - Ripples on the Water",
+              "count": null,
+              "icon": "images/items/icon/140101.png",
+              "rarity": 6
+            }
+          ],
+          "note": "This item is exclusive for summoning characters from the [Ripples on the Water] summoning event. If you use this item while your [Ripples on the Water] first summon discount is still available, your discount will remain. After the time-limited [Ripples on the Water] summoning event ends, this item will expire."
+        }
+      ]
+    }
+  ],
+  "banners": [
+    {
+      "title": "Deciphering Reality",
+      "type": "Time-Limited Character Banner",
+      "start": "2026-07-02T05:00:00-05:00",
+      "end": "2026-07-23T04:59:00-05:00",
+      "rate_up_6": [
+        "Enigma (Intelligence)"
+      ],
+      "rate_up_5": [
+        "Sweetheart (Beast)",
+        "Charlie (Star)"
+      ]
+    },
+    {
+      "title": "Ripples on the Water",
+      "type": "Time-Limited Event Banner",
+      "start": "2026-07-02T05:00:00-05:00",
+      "end": "2026-07-23T04:59:00-05:00"
+    }
+  ]
+}

@@ -1,0 +1,432 @@
+{
+  "version": "2.4",
+  "title": "Last Evenings on Earth",
+  "server": "global",
+  "meta": {
+    "bluepoch_post": 136
+  },
+  "events": [
+    {
+      "category": "Version Event",
+      "title": "Main Event",
+      "tag": "Event Story",
+      "subtitle": "Last Evenings on Earth",
+      "start": "2025-03-27T05:00:00-05:00",
+      "end": "2025-04-24T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-03-27 ▸ 2025-04-23 04:59 (UTC-5) | After the version update on 2025-03-27 ▸ 2025-04-24 04:59 (UTC-5) | After the version update on 2025-03-27 ▸ 2025-04-23 04:59 (UTC-5) | 2025-04-03 05:00 ▸ 2025-04-23 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "Stories and challenges of [Last Evenings on Earth] will be available during the event. Complete challenges and event tasks to obtain [Seagull's Call], and exchange for rewards in the event shop. Complete tasks in [Tales on the Waves] to obtain rewards during the event. During the event, you can exchange for rewards in the event shop by consuming [Seagull's Call].",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Seagull's Call",
+          "count": null
+        },
+        {
+          "item": "Tales on the Waves",
+          "count": null
+        },
+        {
+          "item": "Seagull's Call",
+          "count": null
+        },
+        {
+          "item": "Promenade",
+          "count": null
+        },
+        {
+          "item": "New 6-Star Psychube [Addio Coda]",
+          "count": null
+        },
+        {
+          "item": "Gluttony",
+          "count": null
+        },
+        {
+          "item": "Crystal Casket",
+          "count": null
+        },
+        {
+          "item": "Unilogs",
+          "count": null
+        },
+        {
+          "item": "Part of [The Shelled Isle] Theme Islands and Buildings",
+          "count": null
+        },
+        {
+          "item": "Delicate Insight Materials",
+          "count": null
+        },
+        {
+          "item": "Delicate Resonance Materials",
+          "count": null
+        },
+        {
+          "item": "Dusts",
+          "count": null
+        },
+        {
+          "item": "Sharpodonties",
+          "count": null
+        }
+      ],
+      "times": [
+        {
+          "label": "Duration",
+          "text": "After the version update on 2025-03-27 ▸ 2025-04-23 04:59 (UTC-5) | After the version update on 2025-03-27 ▸ 2025-04-24 04:59 (UTC-5)"
+        },
+        {
+          "label": "Story Mode",
+          "text": "After the version update on 2025-03-27 ▸ 2025-04-23 04:59 (UTC-5)"
+        },
+        {
+          "label": "Hard Mode",
+          "text": "2025-04-03 05:00 ▸ 2025-04-23 04:59 (UTC-5)"
+        },
+        {
+          "label": "Event Shop",
+          "text": "After the version update on 2025-03-27 ▸ 2025-04-24 04:59 (UTC-5)"
+        }
+      ],
+      "banner": "images/events/v2_4_bp_main_event.webp"
+    },
+    {
+      "category": "Character Story",
+      "title": "Character Story",
+      "tag": "Character Story",
+      "start": "2025-03-27T05:00:00-05:00",
+      "end": "2025-04-10T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-03-27 ▸ 2025-04-10 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "On wings of song, To a place far beyond the vast sea, Here she embarks. Sail with Barcarola on a voyage of spectacular melodies.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_4_bp_character_story.webp"
+    },
+    {
+      "category": "Character Story",
+      "title": "Character Story",
+      "tag": "Character Story",
+      "start": "2025-03-27T05:00:00-05:00",
+      "end": "2025-04-24T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-03-27 ▸ 2025-04-24 04:59 (UTC-5)",
+      "eligibility": "Clear event chapter LD. 23 [Finding Home on the Waves]",
+      "description": "Beating signals, resonating thoughts. Reroute signals to solve the puzzles and activate the devices.",
+      "rewards": [
+        {
+          "item": "Euphoria Materials",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_4_bp_character_story.webp"
+    },
+    {
+      "category": "Character Story",
+      "title": "Character Story",
+      "tag": "Character Story",
+      "start": "2025-04-10T05:00:00-05:00",
+      "end": "2025-04-24T04:59:00-05:00",
+      "duration_text": "2025-04-10 05:00 ▸ 2025-04-24 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "Gather trunks, leaves, berries, and rocks. Laugh and chat around the bonfire. Nukutaeao lies beneath our feet! Collect building materials to make Nukutaeao prosperous!",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_4_bp_character_story.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Concerto on the Cruise I",
+      "tag": "Mini-Game",
+      "start": "2025-03-27T05:00:00-05:00",
+      "end": "2025-04-10T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-03-27 ▸ 2025-04-10 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 01",
+      "description": "During the event, sign in for 7 days to get a total of Unilog x7.",
+      "rewards": [],
+      "banner": "images/events/v2_4_bp_concerto_on_the_cruise_i.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Concerto on the Cruise II",
+      "tag": "Mini-Game",
+      "start": "2025-04-10T05:00:00-05:00",
+      "end": "2025-04-24T04:59:00-05:00",
+      "duration_text": "2025-04-10 05:00 ▸ 2025-04-24 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 01",
+      "description": "During the event, sign in for 7 days to get a total of Unilog x7.",
+      "rewards": [],
+      "banner": "images/events/v2_4_bp_concerto_on_the_cruise_ii.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Between Rainy Seasons",
+      "tag": "Mini-Game",
+      "start": "2025-03-27T05:00:00-05:00",
+      "end": "2025-04-24T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-03-27 ▸ 2025-04-24 04:59 (UTC-5)",
+      "description": "Take part in the event to get Jar of Picrasma Candy x15 (time-limited), and abundant growth materials.",
+      "rewards": [],
+      "banner": "images/events/v2_4_bp_between_rainy_seasons.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Phototaxis in Study: Besides the Eclipse",
+      "tag": "Content",
+      "start": "2025-04-10T05:00:00-05:00",
+      "end": "2025-04-24T04:59:00-05:00",
+      "duration_text": "[Memory Palace, Imagination Palace I–III] 2025-04-10 05:00 ▸ 2025-04-24 04:59 (UTC-5) | [Imagination Palace IV–VI] 2025-04-17 05:00 ▸ 2025-04-24 04:59 (UTC-5) | [Moth Code] 2025-04-10 05:00 ▸ 2025-04-24 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [Nouvelles et Textes pour Rien]",
+      "description": "Moths fly across the sea, Bringing signs of chaos and riots.",
+      "rewards": [
+        {
+          "item": "Mondlicht's Garment [Silver Schirm]",
+          "count": null
+        },
+        {
+          "item": "Theme Portrait",
+          "count": null
+        },
+        {
+          "item": "Crystal Casket",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_4_bp_phototaxis_in_study_besides_the_eclipse.webp"
+    },
+    {
+      "category": "Anecdote",
+      "title": "New Anecdote",
+      "tag": "Anecdote",
+      "start": "2025-04-01T05:00:00-05:00",
+      "end": "2025-04-15T04:59:00-05:00",
+      "duration_text": "2025-04-01 05:00 ▸ 2025-04-15 04:59 (UTC-5) | 2025-04-01 05:00 ▸ 2025-04-15 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "Time-worn photos hung in the darkroom. Ripples under a misty basin hold stories of the past, ready to resurface once more. Can you recall those memories? The Anecdote of Regulus is coming soon.",
+      "rewards": [
+        {
+          "item": "5-Star Psychube",
+          "count": null
+        },
+        {
+          "item": "Greed",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_4_bp_new_anecdote.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Mane's Bulletin",
+      "tag": "Content",
+      "start": "2025-03-27T05:00:00-05:00",
+      "end": "2025-04-24T04:59:00-05:00",
+      "duration_text": "2025-03-27 05:00 ▸ 2025-04-24 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "Investigation Targets: [Wind of the Ravages], [Bellows of the Earth], [Echoes of Opera].",
+      "rewards": [
+        {
+          "item": "Gluttony",
+          "count": null
+        },
+        {
+          "item": "Crystal Casket",
+          "count": null
+        },
+        {
+          "item": "Greed",
+          "count": null
+        },
+        {
+          "item": "Polarization",
+          "count": null
+        },
+        {
+          "item": "Resonance Materials",
+          "count": null
+        },
+        {
+          "item": "Insight Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_4_bp_mane_s_bulletin.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Double Analysis",
+      "tag": "Bonus",
+      "start": "2025-04-12T05:00:00-05:00",
+      "end": "2025-04-22T04:59:00-05:00",
+      "duration_text": "2025-04-12 05:00 ▸ 2025-04-22 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 2ND. 10 [The Chew-Chew Potion]",
+      "description": "During the event, get double rewards from [Pneuma Analysis] stages (up to 4 times per day; 20 times in total). Your two daily [In-depth Analysis] wins are not included.",
+      "rewards": [],
+      "banner": "images/events/v2_4_bp_double_analysis.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Early Spring Visitors",
+      "tag": "Mini-Game",
+      "start": "2025-04-05T05:00:00-05:00",
+      "end": "2025-04-10T04:59:00-05:00",
+      "duration_text": "2025-04-05 05:00 ▸ 2025-04-10 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST.01",
+      "description": "Sign in for 3 days during the event to get rewards, including Clear Drops, Wish in a Bottle, and Jar of Picrasma Candy.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Wish in a Bottle",
+          "count": null
+        },
+        {
+          "item": "Jar of Picrasma Candy (time-limited)",
+          "count": null
+        },
+        {
+          "item": "※Wish in a Bottle: Open it to get a 5-star character of your choice",
+          "count": null
+        },
+        {
+          "item": "※Wish in a Bottle expires at 2025-05-10 04:59 (UTC-5)",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_4_bp_early_spring_visitors.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Caller ID Unknown",
+      "tag": "Mini-Game",
+      "start": "2025-04-17T05:00:00-05:00",
+      "end": "2025-04-24T04:59:00-05:00",
+      "duration_text": "2025-04-17 05:00 ▸ 2025-04-24 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Picrasma Candy",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_4_bp_caller_id_unknown.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "[Playing in Rainbow Clef] Time-Limited Character Banner",
+      "tag": "Mini-Game",
+      "start": "2025-03-27T05:00:00-05:00",
+      "end": "2025-04-10T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-03-27 ▸ 2025-04-10 04:59 (UTC-5)",
+      "description": "During the event, the following characters enjoy RATE UP: 6-star [Barcarola (Star)], 5-star [Baby Blue (Star)], 5-star [Necrologist (Mineral)]. ※A 5-star or higher character is guaranteed within the first 10 summons. ※This is a [Time-Limited Character Banner] and shares the same guarantee with summoning events of the same type. ※Please tap the [Details] button in the bottom left corner of the summon page for more information. ※[Barcarola] is a new non-limited character and will be added to the [Standard Pool] after the v2.7 update.",
+      "rewards": [],
+      "banner": "images/events/v2_4_bp_playing_in_rainbow_clef_time_limited_character_banner.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "[A Shell on the Waves] Time-Limited Character Banner",
+      "tag": "Mini-Game",
+      "start": "2025-04-10T05:00:00-05:00",
+      "end": "2025-04-24T04:59:00-05:00",
+      "duration_text": "2025-04-10 05:00 ▸ 2025-04-24 04:59 (UTC-5)",
+      "description": "During the event, the following characters enjoy RATE UP: 6-star [Fatutu (Mineral)], 5-star [Tennant (Beast)], 5-star [Satsuki (Plant)]. ※A 5-star or higher character is guaranteed within the first 10 summons. ※This is a [Time-Limited Character Banner] and shares the same guarantee with summoning events of the same type. ※Please tap the [Details] button in the bottom left corner of the summon page for more information. ※[Fatutu] is a new non-limited character and will be added to the [Standard Pool] after the v2.7 update.",
+      "rewards": [],
+      "banner": "images/events/v2_4_bp_a_shell_on_the_waves_time_limited_character_banner.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Time-Limited Event Banner",
+      "tag": "Mini-Game",
+      "subtitle": "Ripples on the Water",
+      "start": "2025-03-27T05:00:00-05:00",
+      "end": "2025-04-24T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-03-27 ▸ 2025-04-24 04:59 (UTC-5)",
+      "description": "※Players can freely select one 6-star character from the designated range for RATE UP. The chosen character can be changed at any time. ※The first 6-star character obtained during this summon event is guaranteed to be the selected 6-star character (one-time only). Subsequent 6-star character summons have a 50% probability of being the selected character. If a non-selected 6-star character is summoned, the next 6-star summon is guaranteed to be the selected character. ※In this event, the first Summon x10 is only Unilog x7. ※[Ripples on the Water] is a [Time-Limited Event Banner] and does not share guarantee with other types of banners. ※This is a [Ripples on the Water] banner and shares the same guarantee with summoning events of the same type. After the event, the guaranteed count will not be cleared and will carry over to the next [Ripples on the Water] banner. ※Please tap the [Details] button in the bottom left corner of the summon page for more information. Available characters for selection: Voyager, Jessica, Lilya, Ms. NewBabel",
+      "rewards": [],
+      "banner": "images/events/v2_4_bp_time_limited_event_banner.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Yearning of the Water",
+      "tag": "Mini-Game",
+      "start": "2025-04-01T00:00:00-05:00",
+      "end": "2025-04-14T23:59:00-05:00",
+      "duration_text": "2025-04-01 00:00 ▸ 2025-04-14 23:59 (UTC-5)",
+      "description": "During the event, the following characters enjoy RATE UP: 6-star [Tuesday (Spirit)], [J (Beast)]. ※This banner offers a 20% discount for the first 3 Summon x10 (each of the first 3 Summon x10 requires only 8 Unilogs). ※For 6-star summons, there's a 70% chance to get one of the two rate-up 6-star characters. The two rate-up characters share the same rate. If the summoned 6-star is not one of the rate-up 6-star characters, the next 6-star summon will guarantee one of the rate-up 6-star characters. ※This is a [Time-Limited Event Banner] and does not share guarantee count with other types of banners or similar banners. After the event, the guarantee count will be cleared and will NOT carry over to other events.",
+      "rewards": [],
+      "banner": "images/events/v2_4_bp_yearning_of_the_water.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Roar Jukebox: To Distant Shores",
+      "tag": "Shop",
+      "start": "2025-03-27T05:00:00-05:00",
+      "end": "2025-04-23T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-03-27 ▸ 2025-04-23 04:59 (UTC-5)",
+      "description": "During this event, you can increase Decibel Level by completing tasks in Roar Jukebox and gain abundant rewards. Unlock [Collector's Edition] to get Mercuria's limited garment [Midnight Mistmancer], Crystal Casket, and Unilogs. Unlock [Deluxe Edition] to increase your Decibel Level by 10, get Exclusive Dynamic Portrait, Sonorous Knell x5, Clear Drops, and Jars of Picrasma Candy! [Note]: Since [Roar Jukebox: To Distant Shores] lasts shorter compared to some former Roar Jukeboxes, its weekly Decibel gain limit, as well as the Decibel rewards from Daily and Weekly tasks, will be raised. Increase your Decibel Level to 10 and unlock [Collector's Edition] to get Mercuria's limited garment [Midnight Mistmancer]. You can check and put on the new garment on the character's garment interface.",
+      "rewards": [],
+      "banner": "images/events/v2_4_bp_roar_jukebox_to_distant_shores.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "New Garments",
+      "tag": "Shop",
+      "subtitle": "Garment Shop",
+      "start": "2025-03-27T05:00:00-05:00",
+      "end": "2025-04-24T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-03-27 ▸ 2025-04-24 04:59 (UTC-5)",
+      "description": "During the event, the following new garments will be for sale in [Garment Shop] for a limited time. [The Unsinkable] Series: [Seminars on Serenity] - Kakania [The Unsinkable] Series: [A Voyage with No Return] - Necrologist",
+      "rewards": [],
+      "banner": "images/events/v2_4_bp_new_garments.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Wilderness Shop",
+      "tag": "Content",
+      "start": "2025-03-27T05:00:00-05:00",
+      "end": "2025-04-24T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-03-27 ▸ 2025-04-24 04:59 (UTC-5)",
+      "description": "During the event, the [The Shelled Isle] theme pack (partial) will be for sale in [Wilderness Shop] for a limited time! Also, the [Gate to the Ring Road] theme pack (partial) will be permanently available in the [Wilderness Shop].",
+      "rewards": [],
+      "banner": "images/events/v2_4_bp_wilderness_shop.webp"
+    }
+  ]
+}

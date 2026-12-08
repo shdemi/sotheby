@@ -1,0 +1,396 @@
+{
+  "version": "2.6",
+  "title": "Folie et Déraison",
+  "server": "global",
+  "meta": {
+    "bluepoch_post": 168
+  },
+  "events": [
+    {
+      "category": "Version Event",
+      "title": "Main Event",
+      "tag": "Event Story",
+      "start": "2025-05-29T05:00:00-05:00",
+      "end": "2025-06-30T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-05-29 ▸ 2025-06-30 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "The new main story [Folie et Déraison] and battles will be available during the event. Consume Cellular Activity in Main Story, Insight, and Resource stages (excluding Reflections stages) to gain [Wealth Indicator] and possibly gain [Picrasma Gummy]. [Wealth Indicator] can be exchanged for event rewards in the event shop [Behind Bars Book Club]. ※[Picrasma Gummy]: Bear-shaped candies, always the first to sell out. It restores a small amount of Cellular Activity, yet its shelf life is short. Enjoy it before it expires!",
+      "rewards": [
+        {
+          "item": "Clear Drop",
+          "count": null
+        },
+        {
+          "item": "Wealth Indicator",
+          "count": null
+        },
+        {
+          "item": "Picrasma Gummy",
+          "count": null
+        }
+      ],
+      "times": [
+        {
+          "label": "Duration",
+          "text": "After the version update on 2025-05-29 ▸ 2025-06-30 04:59 (UTC-5)"
+        },
+        {
+          "label": "Event Shop",
+          "text": "After the version update on 2025-05-29 ▸ 2025-07-03 04:59 (UTC-5)"
+        }
+      ],
+      "banner": "images/events/v2_6_bp_main_event.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Reaction Table",
+      "tag": "Mini-Game",
+      "start": "2025-05-29T05:00:00-05:00",
+      "end": "2025-06-30T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-05-29 ▸ 2025-06-30 04:59 (UTC-5)",
+      "description": "Complete tasks in [Reaction Table] to obtain rewards during the event.",
+      "rewards": [
+        {
+          "item": "Wealth Indicator",
+          "count": null
+        }
+      ],
+      "group": "Main Event",
+      "banner": "images/events/v2_6_bp_main_event.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Behind Bars Book Club",
+      "tag": "Mini-Game",
+      "start": "2025-05-29T05:00:00-05:00",
+      "end": "2025-07-03T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-05-29 ▸ 2025-07-03 04:59 (UTC-5)",
+      "description": "During the event, you can exchange for rewards in the event shop by consuming [Wealth Indicator]. [Recommendations]: New 6-Star Psychube - [The Final Roll], Gluttony, Crystal Casket, Unilog, part of [Antarctic Elysium] themed Islands and Buildings, Advanced Insight Materials, Advanced Resonance Materials, Old Ticket, Dust, Sharpodonty, etc.",
+      "rewards": [],
+      "group": "Main Event",
+      "banner": "images/events/v2_6_bp_main_event.webp"
+    },
+    {
+      "category": "Character Story",
+      "title": "Recoleta's Character Story",
+      "tag": "Character Story",
+      "subtitle": "Ruinas Gloriosas y Directrices de Metáforas",
+      "start": "2025-05-29T05:00:00-05:00",
+      "end": "2025-06-19T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-05-29 ▸ 2025-06-19 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "Symbols, metaphors, and a literary labyrinth. She wanders through; The adventure never ends. Flip matching pages to obtain literary symbols.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_6_bp_recoleta_s_character_story.webp"
+    },
+    {
+      "category": "Sign-In",
+      "title": "Dialogues Behind Bars",
+      "tag": "Freebies",
+      "subtitle": "Sign-in Event",
+      "start": "2025-05-29T05:00:00-05:00",
+      "end": "2025-06-19T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-05-29 ▸ 2025-06-19 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-01.",
+      "description": "During the event, sign in for 7 days to get a total of Unilog x7.",
+      "rewards": [],
+      "banner": "images/events/v2_6_bp_dialogues_behind_bars.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Dialogues Behind Bars II",
+      "tag": "Mini-Game",
+      "start": "2025-06-19T05:00:00-05:00",
+      "end": "2025-07-03T04:59:00-05:00",
+      "duration_text": "2025-06-19 05:00 ▸ 2025-07-03 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-01.",
+      "description": "During the event, sign in for 7 days to get a total of Unilog x7.",
+      "rewards": [],
+      "banner": "images/events/v2_6_bp_dialogues_behind_bars_ii.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Somnambulism Evolved",
+      "tag": "Mini-Game",
+      "start": "2025-06-01T05:00:00-05:00",
+      "end": "2025-07-03T04:59:00-05:00",
+      "duration_text": "2025-06-01 05:00 ▸ 2025-07-03 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 3RD-02 [Frog and Toffee] and complete [Surface].",
+      "description": "Artificial Somnambulism technology has been upgraded. Volunteer recruitment is now open. Complete designated tasks during the event to claim rewards.",
+      "rewards": [
+        {
+          "item": "Path of Insight",
+          "count": null
+        },
+        {
+          "item": "Picrasma Candy",
+          "count": null
+        },
+        {
+          "item": "Resonance Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_6_bp_somnambulism_evolved.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Phototaxis in Study: Beyond the Boundaries",
+      "tag": "Content",
+      "start": "2025-06-18T05:00:00-05:00",
+      "end": "2025-07-03T04:59:00-05:00",
+      "duration_text": "[Memory Palace, Imagination Palace I–IV]: 2025-06-18 05:00 ▸ 2025-07-02 04:59 (UTC-5) | [Imagination Palace V–VI]: 2025-06-25 05:00 ▸ 2025-07-02 04:59 (UTC-5) | [Moth Code]: 2025-06-18 05:00 ▸ 2025-07-03 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 3RD-15 [The Other Future].",
+      "description": "In this prison of society, the moth that flew away, follows its instincts, searching for the light.",
+      "rewards": [
+        {
+          "item": "Erick's theme garment [Oaths and Bonuses]",
+          "count": null
+        },
+        {
+          "item": "Limited Portrait",
+          "count": null
+        },
+        {
+          "item": "Crystal Casket",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_6_bp_phototaxis_in_study_beyond_the_boundaries.webp"
+    },
+    {
+      "category": "Anecdote",
+      "title": "Bette: The Last Film",
+      "tag": "Anecdote",
+      "start": "2025-06-05T05:00:00-05:00",
+      "end": "2025-06-19T04:59:00-05:00",
+      "duration_text": "[Bette: The Last Film] 2025-06-05 05:00 ▸ 2025-06-19 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "",
+      "rewards": [
+        {
+          "item": "5-Star Psychube",
+          "count": null
+        },
+        {
+          "item": "Greed",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_6_bp_bette_the_last_film.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Mane's Bulletin",
+      "tag": "Content",
+      "subtitle": "Challenge Events",
+      "start": "2025-06-03T05:00:00-05:00",
+      "end": "2025-07-03T04:59:00-05:00",
+      "duration_text": "2025-06-03 05:00 ▸ 2025-07-03 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "Fortune favors the bold. Fight the arcane creatures posted on the bulletin board to win honor and wealth. For those with courage and insight, Mane's Bulletin is the place to go. Investigation Targets: [Gold in the Cave], [Bellows of the Earth], [Fog of War].",
+      "rewards": [
+        {
+          "item": "Gluttony",
+          "count": null
+        },
+        {
+          "item": "Crystal Casket",
+          "count": null
+        },
+        {
+          "item": "Greed",
+          "count": null
+        },
+        {
+          "item": "Polarization",
+          "count": null
+        },
+        {
+          "item": "Resonance Materials",
+          "count": null
+        },
+        {
+          "item": "Insight Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_6_bp_mane_s_bulletin.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Double Analysis",
+      "tag": "Bonus",
+      "start": "2025-06-10T05:00:00-05:00",
+      "end": "2025-06-20T04:59:00-05:00",
+      "duration_text": "2025-06-10 05:00 ▸ 2025-06-20 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 2ND-10 [The Chew-Chew Potion].",
+      "description": "During the event, get double rewards from [Pneuma Analysis] stages (up to 4 times per day; 20 times in total). Your two daily [In-depth Analysis] wins are not included.",
+      "rewards": [],
+      "banner": "images/events/v2_6_bp_double_analysis.webp"
+    },
+    {
+      "category": "Event Rerun",
+      "title": "[Farewell, Rayashki] Time-Limited Re-Release",
+      "tag": "Event Rerun",
+      "start": "2025-06-20T05:00:00-05:00",
+      "end": "2025-07-03T04:59:00-05:00",
+      "duration_text": "2025-06-20 05:00 ▸ 2025-07-03 04:59 (UTC-5) | 2025-06-20 05:00 ▸ 2025-06-30 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time].",
+      "description": "Stories and challenges of [Farewell, Rayashki] will be available during the event. Complete challenges to obtain [Cornerstone], and exchange them for rewards at [In the Permafrost].",
+      "rewards": [
+        {
+          "item": "Cornerstone",
+          "count": null
+        },
+        {
+          "item": "Unilogs",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "times": [
+        {
+          "label": "Duration",
+          "text": "2025-06-20 05:00 ▸ 2025-07-03 04:59 (UTC-5)"
+        },
+        {
+          "label": "Event Stages",
+          "text": "2025-06-20 05:00 ▸ 2025-06-30 04:59 (UTC-5)"
+        },
+        {
+          "label": "Event Shop",
+          "text": "2025-06-20 05:00 ▸ 2025-07-03 04:59 (UTC-5)"
+        }
+      ],
+      "banner": "images/events/v2_6_bp_farewell_rayashki_time_limited_re_release.webp"
+    },
+    {
+      "category": "Warm Up",
+      "title": "Lab Snapshots",
+      "tag": "Warm Up",
+      "start": "2025-06-28T05:00:00-05:00",
+      "end": "2025-07-03T04:59:00-05:00",
+      "duration_text": "2025-06-28 05:00 ▸ 2025-07-03 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "Beneath the silver roar, observations are penned across sheets of calculation paper.",
+      "rewards": [
+        {
+          "item": "Clear Drop",
+          "count": 400
+        },
+        {
+          "item": "Picrasma Candy",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "group": "[Farewell, Rayashki] Time-Limited Re-Release",
+      "banner": "images/events/v2_6_bp_farewell_rayashki_time_limited_re_release.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Yearning of the Water",
+      "tag": "Mini-Game",
+      "start": "2025-06-01T00:00:00-05:00",
+      "end": "2025-06-14T23:59:00-05:00",
+      "duration_text": "2025-06-01 00:00 ▸ 2025-06-14 23:59 (UTC-5)",
+      "description": "During the event, the following characters enjoy RATE UP: 6-star [Willow (Plant)] and [Lopera (Beast)]. ※This banner offers a 20% discount for the first three Summon x10 (each of the first 3 Summon x10 requires only 8 Unilogs). ※For 6-star summons, there's a 70% chance to get one of the two rate-up 6-star characters. The two rate-up characters share the same rate. If the summoned 6-star is not one of the rate-up 6-star characters, the next 6-star summon will guarantee one of the rate-up 6-star characters. ※This is a [Time-Limited Event Banner] and does not share guarantee count with other types of banners or similar banners. After the event, the guarantee count will be cleared and will NOT carry over to other events.",
+      "rewards": [],
+      "banner": "images/events/v2_6_bp_yearning_of_the_water.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Roar Jukebox",
+      "tag": "Shop",
+      "start": "2025-05-29T05:00:00-05:00",
+      "end": "2025-06-30T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-05-29 ▸ 2025-06-30 04:59 (UTC-5)",
+      "description": "During this event, you can increase Decibel Lv. by completing tasks in Roar Jukebox and gain abundant rewards. Unlock [Collector's Edition] to get Melania's limited garment [Red and White], Crystal Casket, and Unilogs! Unlock [Deluxe Edition] to increase your Decibel Lv. by 10, get Exclusive Dynamic Portrait, Sonorous Knell x5, Clear Drops, and Jar of Picrasma Candy x3! [Note]: The Roar Jukebox of this version lasts shorter compared to some former Roar Jukeboxes, you can gain Decibel Lv. via the [Between Rainy Seasons] event. Level up your Decibel Lv. above 10 and unlock [Collector's Edition] to get Melania's limited garment [Red and White]. Check out and wear your new garment on the character's garment interface.",
+      "rewards": [],
+      "banner": "images/events/v2_6_bp_roar_jukebox.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Garment Shop",
+      "tag": "Shop",
+      "start": "2025-05-29T05:00:00-05:00",
+      "end": "2025-07-03T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-05-29 ▸ 2025-07-03 04:59 (UTC-5)",
+      "description": "During the event, the following new garments will be for sale in [Garment Shop] for a limited time. \"Labyrinth of Madness\" Series: [The Last Portent] - Willow \"Labyrinth of Madness\" Series: [Friend of the Splintercat] - Lopera",
+      "rewards": [],
+      "banner": "images/events/v2_6_bp_garment_shop.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Wilderness Shop",
+      "tag": "Content",
+      "start": "2025-05-29T05:00:00-05:00",
+      "end": "2025-07-03T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-05-29 ▸ 2025-07-03 04:59 (UTC-5)",
+      "description": "During the event, the [Antarctic Elysium] theme pack (partial) will be available in [Wilderness Shop] for a limited time! The [A New Day in Old Town] theme pack (partial) will be permanently available in the [Wilderness Shop]. Also, the [Greetings from the Snow] theme pack (partial) will be available in [Wilderness Shop] from 2025-06-20 05:00 to 2025-07-03 04:59.",
+      "rewards": [],
+      "banner": "images/events/v2_6_bp_wilderness_shop.webp"
+    }
+  ],
+  "banners": [
+    {
+      "title": "A Writing Writer Written",
+      "type": "Time-Limited Character Banner",
+      "start": "2025-05-29T05:00:00-05:00",
+      "end": "2025-06-19T04:59:00-05:00",
+      "rate_up_6": [
+        "Recoleta (Mineral)"
+      ],
+      "rate_up_5": [
+        "X (Intelligence)",
+        "Diggers (Plant)"
+      ]
+    },
+    {
+      "title": "The Shattered Product",
+      "type": "Time-Limited Character Banner",
+      "start": "2025-06-19T05:00:00-05:00",
+      "end": "2025-07-03T04:59:00-05:00",
+      "rate_up_6": [
+        "Aleph (Intelligence)"
+      ],
+      "rate_up_5": [
+        "Satsuki (Plant)",
+        "Dikke (Beast)"
+      ]
+    },
+    {
+      "title": "Ripples on the Water",
+      "type": "Time-Limited Event Banner",
+      "start": "2025-05-29T05:00:00-05:00",
+      "end": "2025-06-26T04:59:00-05:00",
+      "designated_group": [
+        "Medicine Pocket",
+        "Melania",
+        "Shamane",
+        "Voyager",
+        "Eternity"
+      ]
+    }
+  ]
+}

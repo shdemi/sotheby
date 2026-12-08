@@ -8,6 +8,7 @@ const TIMELINE_RESET_UTC_HOUR = 10;
 const TIMELINE_STYLE_STORAGE_KEY = "r1999_timeline_style_v2";
 const TIMELINE_DAY_MS = 86400000;
 const TIMELINE_EVENTS_PAST_DAYS = 365;
+const TIMELINE_EVENTS_MIN_VERSION = 3.9;
 const TIMELINE_BAR_H = 38;
 const TIMELINE_BAR_GAP = 7;
 const TIMELINE_HISTORY_TYPES = new Set(["Debut", "Limited", "Rerun", "Collab"]);
@@ -20,7 +21,7 @@ let timelineClock = null;
 
 try {
   const saved = localStorage.getItem(TIMELINE_STYLE_STORAGE_KEY);
-  if (["cards", "events", "history"].includes(saved)) timelineStyle = saved;
+  if (["events", "history"].includes(saved)) timelineStyle = saved;
 } catch {}
 
 const timelineLocale = () => (currentLang === "cn" ? "zh-CN" : currentLang === "vi" ? "vi-VN" : "en-US");
@@ -285,12 +286,17 @@ function timelineShopRank(item) {
 
 function renderTimelineEvents(content, items) {
   const now = Date.now();
-  const first = new Date(now - TIMELINE_EVENTS_PAST_DAYS * TIMELINE_DAY_MS);
-  const origin = new Date(first.getFullYear(), first.getMonth(), 1).getTime();
+  const minTime = now - TIMELINE_EVENTS_PAST_DAYS * TIMELINE_DAY_MS;
   const rows = items
+    .filter((item) => {
+      const v = parseFloat(item.version);
+      return Number.isFinite(v) && v >= TIMELINE_EVENTS_MIN_VERSION;
+    })
     .map((item) => ({ item, ...timelineRun(item, now) }))
-    .filter((r) => r.start !== null && r.end !== null && r.end > origin);
+    .filter((r) => r.start !== null && r.end !== null && r.end > minTime);
   if (!rows.length) return timelineEmpty(content);
+  const earliest = rows.reduce((m, r) => Math.min(m, r.start), now);
+  const origin = Math.max(minTime, earliest);
 
   const dayW = timelineOnPhone() ? 28 : 32;
   const last = Math.max(now, ...rows.map((r) => r.end)) + 7 * TIMELINE_DAY_MS;
@@ -404,7 +410,7 @@ function renderTimelineEvents(content, items) {
   for (let i = 0; i < days; i++) {
     const d = new Date(origin);
     d.setDate(d.getDate() + i);
-    if (d.getDate() === 1) months.push({ i, name: d.toLocaleDateString(timelineLocale(), d.getMonth() === 0 ? { month: "long", year: "numeric" } : { month: "long" }), n: 0 });
+    if (i === 0 || d.getDate() === 1) months.push({ i, name: d.toLocaleDateString(timelineLocale(), d.getMonth() === 0 || i === 0 ? { month: "long", year: "numeric" } : { month: "long" }), n: 0 });
     months[months.length - 1].n++;
     const isToday = d.toDateString() === new Date(now).toDateString();
     dayCells.push(`<span class="tl-day${isToday ? " is-today" : ""}" style="left:${i * dayW}px;width:${dayW}px">${d.getDate()}</span>`);
@@ -703,7 +709,7 @@ function setupTimelineStyle() {
   setupTimelineDone();
   document.getElementById("timeline-style-group")?.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-style]");
-    if (!btn || btn.classList.contains("active")) return;
+    if (!btn || btn.dataset.style === "cards" || btn.classList.contains("active")) return;
     timelineStyle = btn.dataset.style;
     try {
       localStorage.setItem(TIMELINE_STYLE_STORAGE_KEY, timelineStyle);

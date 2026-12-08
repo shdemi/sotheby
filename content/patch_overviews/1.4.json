@@ -1,0 +1,319 @@
+{
+  "version": "1.4",
+  "title": "Version 1.4",
+  "server": "global",
+  "meta": {
+    "bluepoch_post": 40
+  },
+  "events": [
+    {
+      "category": "Sign-In",
+      "title": "Sign-in Event: Treasure in the Suitcase I",
+      "tag": "Freebies",
+      "start": "2024-02-29T05:00:00-05:00",
+      "end": "2024-03-28T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-02-29 ▸ 2024-03-28 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 01",
+      "description": "During the event, sign in for 10 days in total to get Unilog x10.",
+      "rewards": [],
+      "banner": "images/events/v1_4_bp_sign_in_event_treasure_in_the_suitcase_i.webp"
+    },
+    {
+      "category": "Sign-In",
+      "title": "Sign-in Event: Treasure in the Suitcase II",
+      "tag": "Freebies",
+      "start": "2024-03-28T05:00:00-05:00",
+      "end": "2024-04-18T04:59:00-05:00",
+      "duration_text": "2024-03-28 05:00 ▸ 2024-04-18 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 01",
+      "description": "During the event, sign in for 10 days in total to get Unilog x10.",
+      "rewards": [],
+      "group": "Sign-in Event: Treasure in the Suitcase I",
+      "banner": "images/events/v1_4_bp_sign_in_event_treasure_in_the_suitcase_ii.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Mystery Box Carnival: Carnival Invitation",
+      "tag": "Mini-Game",
+      "start": "2024-02-29T05:00:00-05:00",
+      "end": "2024-03-28T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-02-29 ▸ 2024-03-28 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 04",
+      "description": "Log in during the event to get one of the following 5-star characters. A repeated character will be converted into an Artifice or Album of the Lost. [Available Characters] X, Sweetheart, Baby Blue, Charlie, Bkornblume, Dikke, Balloon Party, Necrologist, Satsuki, Tennant, Click, Diggers",
+      "rewards": [],
+      "banner": "images/events/v1_4_bp_mystery_box_carnival_carnival_invitation.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Mystery Box Carnival: Treasure on the Beach",
+      "tag": "Mini-Game",
+      "start": "2024-02-29T05:00:00-05:00",
+      "end": "2024-03-07T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-02-29 ▸ 2024-03-07 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 01",
+      "description": "On this legendary island where the philosophers seek the Truth, treasures can be found everywhere. Live by the school's code and walk on the beach every day to receive the gifts from the island. During the event, daily sign-in grants a rare material. [Attention] The reward for the first day of the event will be sent via mail, while the following ones will be issued by the sign-in system.",
+      "rewards": [],
+      "banner": "images/events/v1_4_bp_mystery_box_carnival_treasure_on_the_beach.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Mystery Box Carnival: Carnival Letter",
+      "tag": "Mini-Game",
+      "start": "2024-02-29T05:00:00-05:00",
+      "end": "2024-03-28T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-02-29 ▸ 2024-03-28 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 08",
+      "description": "Log in during the event to receive limited portrait [Mystery Box Carnival - Roaming in Geometry] via mail.",
+      "rewards": [],
+      "banner": "images/events/v1_4_bp_mystery_box_carnival_carnival_letter.webp"
+    },
+    {
+      "category": "Version Event",
+      "title": "Main Event - The Prisoner in the Cave",
+      "tag": "Event Story",
+      "start": "2024-02-29T05:00:00-05:00",
+      "end": "2024-04-18T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-02-29 ▸ 2024-04-15 04:59 (UTC-5) | After the version update on 2024-02-29 ▸ 2024-04-15 04:59 (UTC-5) | After the version update on 2024-02-29 ▸ 2024-04-15 04:59 (UTC-5) | After the version update on 2024-02-29 ▸ 2024-04-18 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "During the event, you can collect [Eureka] in the following ways: clear Chapter Five [The Prisoner in the Cave] or Special Chapter [The Star], challenge [Inspiration From the Proofs], or complete event tasks. [Eureka] can be used to exchange for rewards in [Black Box of Conjectures]. Complete tasks in [The Restless Floating Points] to obtain rewards during the event. Complete tasks in [Inspiration From the Proofs] to obtain rewards during the event. During the event, you can exchange for rewards in [Black Box of Conjectures] by consuming [Eureka]. [Recommendations] New 6-star Psychube: [Silent and Adoring], Gluttony, Unilog, Part of [Thoughts of the Sand] Islands and Buildings, Advanced Insight Materials, Advanced Resonance Materials, Dust, Sharpodonty, etc.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Eureka",
+          "count": null
+        },
+        {
+          "item": "The Restless Floating Points",
+          "count": null
+        },
+        {
+          "item": "Eureka",
+          "count": null
+        },
+        {
+          "item": "Inspiration From the Proofs",
+          "count": null
+        },
+        {
+          "item": "Eureka",
+          "count": null
+        },
+        {
+          "item": "Black Box of Conjectures",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v1_4_bp_main_event_the_prisoner_in_the_cave.webp"
+    },
+    {
+      "category": "Character Story",
+      "title": "Character Story",
+      "tag": "Character Story",
+      "start": "2024-02-29T05:00:00-05:00",
+      "end": "2024-03-28T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-02-29 ▸ 2024-03-28 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "Neither the sand nor the children's drawings remain against the tide. Yet 37 finds the opposite of \"transience\" on the endless coastline. She picks it up and gives it to her friend. Standing on the sand, she is gleaming like gold.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v1_4_bp_character_story.webp"
+    },
+    {
+      "category": "Character Story",
+      "title": "Character Story",
+      "tag": "Character Story",
+      "start": "2024-03-28T05:00:00-05:00",
+      "end": "2024-04-18T04:59:00-05:00",
+      "duration_text": "2024-03-28 05:00 ▸ 2024-04-18 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "Unlike anyone, his destiny was decided at the very beginning, yet this so-called \"blessing\" traps him in confusion. The story dates back to before the ship set sail and the boy became \"6.\" \"That being the case, what's the point of all the struggles?\" In the long night, he keeps turning the pages, questioning fate itself.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v1_4_bp_character_story.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Set Sail Again",
+      "tag": "Mini-Game",
+      "start": "2024-02-29T05:00:00-05:00",
+      "end": "2024-03-14T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-02-29 ▸ 2024-03-14 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "The sunken ship is about to set sail again. The great captain will repair it with her wisdom and inspiration. Victory goes to Captain Regulus, rock music, and alchemy! Main Rewards Clear Drops, Growth Materials",
+      "rewards": [],
+      "banner": "images/events/v1_4_bp_set_sail_again.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Sealed Records",
+      "tag": "Mini-Game",
+      "start": "2024-03-28T05:00:00-05:00",
+      "end": "2024-04-11T04:59:00-05:00",
+      "duration_text": "2024-03-28 ▸ 2024-04-11 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "The little potionist and the monitor assistant seek knowledge and wisdom in the files. Sealed inside the file folder are stories known to few.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v1_4_bp_sealed_records.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Time-Limited Seasonal Challenge",
+      "tag": "Mini-Game",
+      "start": "2024-03-28T05:00:00-05:00",
+      "end": "2024-04-18T04:59:00-05:00",
+      "duration_text": "2024-03-28 05:00 ▸ 2024-04-11 04:59 (UTC-5) | 2024-04-04 05:00 ▸ 2024-04-11 04:59 (UTC-5) | 2024-03-28 05:00 ▸ 2024-04-18 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [Nouvelles et Textes pour Rien]",
+      "description": "UTTU Flash Gathering, the most popular event among all arcanists, is being held again on the Aegean island. Shoes off and feel the tides on the beach while reading. The travel notes will show you an unexpected view.",
+      "rewards": [
+        {
+          "item": "La Source's Garment [Antinomies]",
+          "count": null
+        },
+        {
+          "item": "Limited Portrait",
+          "count": null
+        },
+        {
+          "item": "Crystal Casket",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v1_4_bp_time_limited_seasonal_challenge.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "New Challenges",
+      "tag": "Content",
+      "subtitle": "Mane's Bulletin - Sailing Record",
+      "start": "2024-03-07T05:00:00-05:00",
+      "end": "2024-04-18T04:59:00-05:00",
+      "duration_text": "2024-03-07 05:00 ▸ 2024-04-18 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "Fortune favors the bold. Fight the arcane creatures on the bulletin to win honor and wealth. For those with courage and insight, Mane's Bulletin is for you.",
+      "rewards": [
+        {
+          "item": "Thoughts in Entirety",
+          "count": null
+        },
+        {
+          "item": "LF Polarization",
+          "count": null
+        },
+        {
+          "item": "Resonance Materials",
+          "count": null
+        },
+        {
+          "item": "Insight Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v1_4_bp_new_challenges.webp"
+    },
+    {
+      "category": "Anecdote",
+      "title": "New Character Stories",
+      "tag": "Anecdote",
+      "subtitle": "Anecdote",
+      "start": "2024-03-11T05:00:00-05:00",
+      "end": "2024-04-15T04:59:00-05:00",
+      "duration_text": "2024-03-11 05:00 ▸ 2024-03-25 04:59 (UTC-5) | 2024-04-01 05:00 ▸ 2024-04-15 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "The timeworn photos in the darkroom. The ripples on the misty sink. All the stories from the past finally resurface. Do you remember them?",
+      "rewards": [
+        {
+          "item": "5-star Psychube",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v1_4_bp_new_character_stories.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Roar Jukebox: Spider Island",
+      "tag": "Shop",
+      "start": "2024-02-29T05:00:00-05:00",
+      "end": "2024-04-15T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-02-29 ▸ 2024-04-15 04:59 (UTC-5)",
+      "description": "During this event, Timekeepers can level up Decibel by completing tasks in ROAR JUKEBOX and gain abundant rewards. Unlock [Collector's Edition] to get Sweetheart's limited garment, [The Preaching of Venus], and Unilogs! Unlock [Deluxe Edition] to level up your Decibel by 10, get limited portrait, Clear Drop, and Picrasma Candy! Level up your Decibel above 30 and unlock [Collector's Edition] to get a limited garment of Sweetheart, [The Preaching of Venus]. Check and wear your new garment on the character's garment interface.",
+      "rewards": [],
+      "banner": "images/events/v1_4_bp_roar_jukebox_spider_island.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "New Garments in Bank",
+      "tag": "Shop",
+      "start": "2024-02-29T05:00:00-05:00",
+      "end": "2024-04-18T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-02-29 ▸ 2024-04-18 04:59c",
+      "description": "During the event, the following new garments will be for sale in [Garment Shop] for a limited time. [Between Lines and Numbers] Series: [The Art of Destreza] - Lilya [Between Lines and Numbers] Series: [Another Assumption] - Diggers Besides, the following garments will be for sale again in [Garment Shop]. [Carnival on the Pitch] Series: [The Universal Star] - Centurion [Carnival on the Pitch] Series: [The Fierce Fan] - Regulus",
+      "rewards": [],
+      "banner": "images/events/v1_4_bp_new_garments_in_bank.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "New Theme Pack for Wilderness",
+      "tag": "Shop",
+      "subtitle": "Thoughts of the Sand",
+      "start": "2024-02-29T05:00:00-05:00",
+      "end": "2024-04-18T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-02-29 ▸ 2024-04-18 04:59 (UTC-5)",
+      "description": "During the event, the [Thoughts of the Sand] theme pack (partial) will be available in the Wilderness shop for a limited time!",
+      "rewards": [],
+      "group": "New Garments in Bank",
+      "banner": "images/events/v1_4_bp_new_theme_pack_for_wilderness.webp"
+    }
+  ],
+  "banners": [
+    {
+      "title": "Summon Event: Beyond the World of Matters",
+      "type": "",
+      "start": "2024-02-29T05:00:00-05:00",
+      "end": "2024-03-28T04:59:00-05:00"
+    },
+    {
+      "title": "Summon Event: Seeker in the Cave",
+      "type": "",
+      "start": "2024-03-28T05:00:00-05:00",
+      "end": "2024-04-18T04:59:00-05:00"
+    },
+    {
+      "title": "Time-limited Banner",
+      "type": "",
+      "start": "2024-03-07T05:00:00-05:00",
+      "end": "2024-04-18T04:59:00-05:00"
+    }
+  ]
+}

@@ -1,0 +1,427 @@
+{
+  "version": "1.8",
+  "title": "Farewell, Rayashki",
+  "server": "global",
+  "meta": {
+    "bluepoch_post": 73
+  },
+  "events": [
+    {
+      "category": "Version Event",
+      "title": "A story about the survival of a town in the far north. A down-and-out ley line researcher, a struggling teacher, and the townsfolk who cannot reach an agreement on the town's future. When the sea swallow speeds through the dark clouds, the sunflower seeds will rise from the soil, and the steel behemoths will roar again. A bright future awaits.",
+      "tag": "Event Story",
+      "subtitle": "Main Event",
+      "start": "2024-08-15T05:00:00-05:00",
+      "end": "2024-09-16T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-08-15 ▸ 2024-09-16 04:59 (UTC-5) | 2024-08-22 05:00 ▸ 2024-09-16 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "Stories and challenges of [Farewell, Rayashki] will be available during the event. Complete challenges and event tasks to obtain [Cornerstone], and exchange for rewards in the Event Shop.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Cornerstone",
+          "count": null
+        }
+      ],
+      "times": [
+        {
+          "label": "Story Mode",
+          "text": "After the version update on 2024-08-15 ▸ 2024-09-16 04:59 (UTC-5)"
+        },
+        {
+          "label": "Hard Mode",
+          "text": "2024-08-22 05:00 ▸ 2024-09-16 04:59 (UTC-5)"
+        }
+      ],
+      "banner": "images/events/v1_8_bp_a_story_about_the_survival_of_a_town_in_the_far_north_a_.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Song of Praise",
+      "tag": "Mini-Game",
+      "start": "2024-08-15T05:00:00-05:00",
+      "end": "2024-09-16T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-08-15 ▸ 2024-09-16 04:59 (UTC-5)",
+      "eligibility": "Complete the Trail of FR. 16 [Marching March] in the main event.",
+      "description": "Complete the Trails on the map to collect [Raw Components]. With enough [Raw Components], you can restore the facilities in the factory. More Trails will become available over time and stages. Complete them to get more [Raw Components]. After restoring the facilities, you can get [Cornerstone], Wilderness Building [Revival Factory], and Collectible [\"Here We Stand\"].",
+      "rewards": [],
+      "group": "A story about the survival of a town in the far north. A down-and-out ley line researcher, a struggling teacher, and the townsfolk who cannot reach an agreement on the town's future. When the sea swallow speeds through the dark clouds, the sunflower seeds will rise from the soil, and the steel behemoths will roar again. A bright future awaits.",
+      "banner": "images/events/v1_8_bp_a_story_about_the_survival_of_a_town_in_the_far_north_a_.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "The Way to Progress",
+      "tag": "Mini-Game",
+      "start": "2024-08-15T05:00:00-05:00",
+      "end": "2024-09-16T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-08-15 ▸ 2024-09-16 04:59 (UTC-5)",
+      "description": "Complete tasks in [The Way to Progress] to obtain rewards during the event.",
+      "rewards": [],
+      "group": "A story about the survival of a town in the far north. A down-and-out ley line researcher, a struggling teacher, and the townsfolk who cannot reach an agreement on the town's future. When the sea swallow speeds through the dark clouds, the sunflower seeds will rise from the soil, and the steel behemoths will roar again. A bright future awaits.",
+      "banner": "images/events/v1_8_bp_a_story_about_the_survival_of_a_town_in_the_far_north_a_.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Cornerstone",
+      "tag": "Mini-Game",
+      "subtitle": "In the Permafrost",
+      "start": "2024-08-15T05:00:00-05:00",
+      "end": "2024-09-19T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-08-15 ▸ 2024-09-19 04:59 (UTC-5)",
+      "description": "During the event, Timekeeper can exchange for rewards in [In the Permafrost] by consuming [Cornerstone].",
+      "rewards": [
+        {
+          "item": "New 6-star Psychube - [Dawn Is Coming]",
+          "count": null
+        },
+        {
+          "item": "Gluttony",
+          "count": null
+        },
+        {
+          "item": "Unilog",
+          "count": null
+        },
+        {
+          "item": "partial [Greetings from the Snow] theme Islands and Buildings",
+          "count": null
+        },
+        {
+          "item": "Delicate Insight materials",
+          "count": null
+        },
+        {
+          "item": "Resonance materials",
+          "count": null
+        },
+        {
+          "item": "Dust",
+          "count": null
+        },
+        {
+          "item": "Sharpodonty",
+          "count": null
+        },
+        {
+          "item": "etc",
+          "count": null
+        }
+      ],
+      "group": "A story about the survival of a town in the far north. A down-and-out ley line researcher, a struggling teacher, and the townsfolk who cannot reach an agreement on the town's future. When the sea swallow speeds through the dark clouds, the sunflower seeds will rise from the soil, and the steel behemoths will roar again. A bright future awaits.",
+      "banner": "images/events/v1_8_bp_a_story_about_the_survival_of_a_town_in_the_far_north_a_.webp"
+    },
+    {
+      "category": "Character Story",
+      "title": "Character Story [Vila - Dawn Arrives as Usual]",
+      "tag": "Character Story",
+      "start": "2024-08-15T05:00:00-05:00",
+      "end": "2024-08-29T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-08-15 ▸ 2024-08-29 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "The paper birds and eternal souls. The greetings that transcend the curtain of rain and gloom. And the sun that endures in defiance of it all.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v1_8_bp_character_story_vila_dawn_arrives_as_usual.webp"
+    },
+    {
+      "category": "Character Story",
+      "title": "Character Story [Windsong - Silver Knot]",
+      "tag": "Character Story",
+      "start": "2024-08-29T05:00:00-05:00",
+      "end": "2024-09-19T04:59:00-05:00",
+      "duration_text": "2024-08-29 05:00 ▸ 2024-09-19 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "Coat on, shake off that snow. Hills and valleys, she has roamed. Every step through high and low.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v1_8_bp_character_story_windsong_silver_knot.webp"
+    },
+    {
+      "category": "Sign-In",
+      "title": "Sign-in Event [Journey to the North I]",
+      "tag": "Freebies",
+      "start": "2024-08-15T05:00:00-05:00",
+      "end": "2024-08-29T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-08-15 ▸ 2024-08-29 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 01",
+      "description": "During the event, sign in for 7 days to get a total of Unilog x7.",
+      "rewards": [],
+      "banner": "images/events/v1_8_bp_sign_in_event_journey_to_the_north_i.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Journey to the North II",
+      "tag": "Mini-Game",
+      "start": "2024-08-29T05:00:00-05:00",
+      "end": "2024-09-19T04:59:00-05:00",
+      "duration_text": "2024-08-29 05:00 ▸ 2024-09-19 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 01",
+      "description": "During the event, sign in for 7 days to get a total of Unilog x7.",
+      "rewards": [],
+      "banner": "images/events/v1_8_bp_journey_to_the_north_ii.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Boons of the Full Moon",
+      "tag": "Mini-Game",
+      "start": "2024-09-13T05:00:00-05:00",
+      "end": "2024-09-20T04:59:00-05:00",
+      "duration_text": "2024-09-13 05:00 ▸ 2024-09-20 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 01",
+      "description": "During the event, sign in for 5 days to get Clear Drops, Collectible, and limited Building.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Limited Building [White Jade Mortar]",
+          "count": null,
+          "icon": "images/items/building/12111.webp",
+          "rarity": 5
+        },
+        {
+          "item": "Collectible",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v1_8_bp_boons_of_the_full_moon.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Mane's Bulletin",
+      "tag": "Content",
+      "subtitle": "New Investigation Target - Echoes of Opera",
+      "start": "2024-08-19T05:00:00-05:00",
+      "end": "2024-09-19T04:59:00-05:00",
+      "duration_text": "2024-08-19 05:00 ▸ 2024-09-19 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "Fortune favors the bold. Fight the arcane creatures posted on the bulletin board to win honor and wealth. For those with courage and insight, Mane's Bulletin is the place to go. Investigation targets: [Echoes of Opera], [Isle Cryptid], [Gold in the Cave].",
+      "rewards": [
+        {
+          "item": "Gluttony",
+          "count": null
+        },
+        {
+          "item": "Greed",
+          "count": null
+        },
+        {
+          "item": "Polarization",
+          "count": null
+        },
+        {
+          "item": "Resonance Materials",
+          "count": null
+        },
+        {
+          "item": "Insight Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v1_8_bp_mane_s_bulletin.webp"
+    },
+    {
+      "category": "Anecdote",
+      "title": "Eternity - To Winnifred",
+      "tag": "Anecdote",
+      "subtitle": "Anecdote",
+      "start": "2024-08-22T05:00:00-05:00",
+      "end": "2024-09-19T04:59:00-05:00",
+      "duration_text": "2024-08-22 05:00 ▸ 2024-09-19 04:59 (UTC-5) | [Eternity - To Winnifred] Duration: 2024-08-22 05:00 ▸ 2024-09-05 04:59 (UTC-5) | [Zeno - The Winds of Juhalerat] Duration: 2024-09-05 05:00 ▸ 2024-09-19 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "Time-worn photos hung in the darkroom. Ripples under a misty basin hold stories of the past, ready to resurface once more. Can you recall those memories?",
+      "rewards": [
+        {
+          "item": "5-star Psychube",
+          "count": null
+        },
+        {
+          "item": "Greed",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v1_8_bp_eternity_to_winnifred.webp"
+    },
+    {
+      "category": "Event Rerun",
+      "title": "[Journey to Mor Pankh] Time-Limited Re-Release",
+      "tag": "Event Rerun",
+      "start": "2024-09-06T05:00:00-05:00",
+      "end": "2024-09-19T04:59:00-05:00",
+      "duration_text": "2024-09-06 05:00 ▸ 2024-09-19 04:59 (UTC-5) | [Event Stage] Duration: 2024-09-06 05:00 ▸ 2024-09-16 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time].",
+      "description": "Stories and challenges of [Journey to Mor Pankh] will be available during the event. Complete challenges and event tasks to obtain [Eternal Astrolabe], and exchange for rewards in the Event Shop [Gift of Kubera].",
+      "rewards": [
+        {
+          "item": "Eternal Astrolabe",
+          "count": null
+        },
+        {
+          "item": "Unilog",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "times": [
+        {
+          "label": "Duration",
+          "text": "2024-09-06 05:00 ▸ 2024-09-19 04:59 (UTC-5) | [Event Stage] Duration: 2024-09-06 05:00 ▸ 2024-09-16 04:59 (UTC-5)"
+        },
+        {
+          "label": "Event Shop",
+          "text": "Duration: 2024-09-06 05:00 ▸ 2024-09-19 04:59 (UTC-5)"
+        }
+      ],
+      "banner": "images/events/v1_8_bp_journey_to_mor_pankh_time_limited_re_release.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Double Analysis",
+      "tag": "Bonus",
+      "start": "2024-08-27T05:00:00-05:00",
+      "end": "2024-09-06T04:59:00-05:00",
+      "duration_text": "2024-08-27 05:00 ▸ 2024-09-06 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 2ND. 10 [The Chew-Chew Potion].",
+      "description": "During the event, get double rewards from [Pneuma Analysis] stages (up to 4 times per day; 20 times in total). Your two daily [In-depth Analysis] wins are not included.",
+      "rewards": [],
+      "banner": "images/events/v1_8_bp_double_analysis.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Just Reports",
+      "tag": "Mini-Game",
+      "start": "2024-09-14T05:00:00-05:00",
+      "end": "2024-09-19T04:59:00-05:00",
+      "duration_text": "2024-09-14 05:00 ▸ 2024-09-19 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time].",
+      "description": "Our future is unknown, so we leave these reports just in case.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Picrasma Candy",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v1_8_bp_just_reports.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Gift of the Stars",
+      "tag": "Mini-Game",
+      "start": "2024-08-15T05:00:00-05:00",
+      "end": "2024-09-19T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-08-15 ▸ 2024-09-19 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 01 before 2024-08-15 04:59 (UTC-5)",
+      "description": "We prepared this gift for you because of the adjustment of the event duration. Please log in during the event to receive Clear Drop x600, Jar of Picrasma Candy x5 (time-limited) in Mail.",
+      "rewards": [],
+      "banner": "images/events/v1_8_bp_gift_of_the_stars.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "[Ode to the Utopia] Event Banner",
+      "tag": "Mini-Game",
+      "start": "2024-08-15T05:00:00-05:00",
+      "end": "2024-08-29T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-08-15 ▸ 2024-08-29 04:59 (UTC-5)",
+      "description": "During the event, the following characters enjoy RATE UP: 6-star [Vila (Plant)], 5-star [Avgust (Plant)]. ※ This is a [Time-Limited Character Banner] and shares the same guarantee with summoning events of the same type. ※ Please tap the [Details] button in the bottom left corner of the summon page for more information. ※ [Vila] is a new non-limited character. She will be added to the permanent character banner after the v2.1 update.",
+      "rewards": [],
+      "banner": "images/events/v1_8_bp_ode_to_the_utopia_event_banner.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "[The Intersecting Lines] Event Banner",
+      "tag": "Mini-Game",
+      "start": "2024-08-29T05:00:00-05:00",
+      "end": "2024-09-19T04:59:00-05:00",
+      "duration_text": "2024-08-29 05:00 ▸ 2024-09-19 04:59 (UTC-5)",
+      "description": "During the event, the following characters enjoy RATE UP: 6-star [Windsong (Star)], 5-star [Sweetheart (Beast)], [Blonney (Star)]. ※ This is a [Time-Limited Character Banner] and shares the same guarantee with summoning events of the same type. ※ Please tap the [Details] button in the bottom left corner of the summon page for more information. ※ [Windsong] is a new non-limited character. She will be added to the permanent character banner after the v2.1 update.",
+      "rewards": [],
+      "banner": "images/events/v1_8_bp_the_intersecting_lines_event_banner.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Yearning of the Water",
+      "tag": "Mini-Game",
+      "start": "2024-09-01T00:00:00-05:00",
+      "end": "2024-09-14T23:59:00-05:00",
+      "duration_text": "2024-09-01 00:00 ▸ 2024-09-14 23:59 (UTC-5)",
+      "description": "During the event, the following characters enjoy RATE UP: 6-star [Spathodea (Beast)], [Shamane (Beast)]. ※ This banner offers a 20% discount for the first 30 summons (each of the first 3 Summon x10 requires only 8 Unilogs). ※ For 6-star summons, there's a 70% chance to get one of the two rate-up 6-star characters. The two rate-up characters share the same rate. If the summoned 6-star is not one of the rate-up 6-star characters, the next 6-star summon will guarantee one of the rate-up 6-star characters. ※ This is a [Time-Limited Event Banner] and doesn't share the guarantee count with other banners. After the event, the guarantee count will be cleared and will not carry over to other events.",
+      "rewards": [],
+      "banner": "images/events/v1_8_bp_yearning_of_the_water.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Roar Jukebox: The Bright Path",
+      "tag": "Shop",
+      "start": "2024-08-15T05:00:00-05:00",
+      "end": "2024-09-16T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-08-15 ▸ 2024-09-16 04:59 (UTC-5)",
+      "description": "During this event, Timekeeper can increase Decibel Level by completing tasks in Roar Jukebox and gain abundant rewards. Unlock [Collector's Edition] to get Baby Blue's limited garment, [On the Sparrow Hills], and Unilogs. Unlock [Deluxe Edition] to increase your Decibel Level by 10, get limited portrait, Clear Drop, and Picrasma Candy! [Note] [Roar Jukebox: The Bright Path] will last a shorter time than the past sessions. Therefore, we will issue [Decibel x10,000] to all Timekeepers after this session starts. Increase your Decibel Level to 30 and unlock [Collector's Edition] to get Baby Blue's limited garment, [On the Sparrow Hills]. You can check and put on the new garment on the character's garment interface.",
+      "rewards": [],
+      "banner": "images/events/v1_8_bp_roar_jukebox_the_bright_path.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "New Garment",
+      "tag": "Shop",
+      "subtitle": "Garment Shop",
+      "start": "2024-08-15T05:00:00-05:00",
+      "end": "2024-09-19T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-08-15 ▸ 2024-09-19 04:59 (UTC-5)",
+      "description": "During the event, the following new garments will be for sale in [Garment Shop] for a limited time.",
+      "rewards": [],
+      "banner": "images/events/v1_8_bp_new_garment.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Wilderness Shop",
+      "tag": "Content",
+      "start": "2024-08-15T05:00:00-05:00",
+      "end": "2024-09-19T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-08-15 ▸ 2024-09-19 04:59 (UTC-5)",
+      "description": "During the event, the [Greetings from the Snow] theme pack (partial) will be for sale in [Wilderness Shop] for a limited time! Also, the [Dīpa Festival] theme pack (partial) will be for sale in [Wilderness Shop] during [2024-09-06 05:00 - 2024-09-19 04:59].",
+      "rewards": [],
+      "banner": "images/events/v1_8_bp_wilderness_shop.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "New Packs",
+      "tag": "Shop",
+      "start": "2024-08-15T05:00:00-05:00",
+      "end": "2024-09-20T04:59:00-05:00",
+      "description": "",
+      "isShopPass": true,
+      "rewards": []
+    }
+  ]
+}

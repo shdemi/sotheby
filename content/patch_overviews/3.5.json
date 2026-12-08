@@ -1,0 +1,867 @@
+{
+  "version": "3.5",
+  "title": "The Turquoise Serpent Club",
+  "server": "global",
+  "meta": {
+    "bluepoch_post": 264
+  },
+  "events": [
+    {
+      "category": "Version Event",
+      "title": "Main Event",
+      "tag": "Event Story",
+      "start": "2026-05-28T05:00:00-05:00",
+      "end": "2026-06-29T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-05-28 ▸ 2026-06-29 04:59 (UTC-5) | 2026-06-04 05:00 ▸ 2026-06-29 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles]",
+      "description": "Stories and challenges of [The Turquoise Serpent Club] will be available during the event. Complete challenges and event tasks to obtain [Mural Fragment], and exchange for rewards in the event shop.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Mural Fragment",
+          "count": null
+        }
+      ],
+      "times": [
+        {
+          "label": "Story Mode",
+          "text": "After the version update on 2026-05-28 ▸ 2026-06-29 04:59 (UTC-5)"
+        },
+        {
+          "label": "Hard Mode",
+          "text": "2026-06-04 05:00 ▸ 2026-06-29 04:59 (UTC-5)"
+        },
+        {
+          "label": "Event Shop",
+          "text": "After the version update on 2026-05-28 ▸ 2026-07-02 04:59 (UTC-5)"
+        }
+      ],
+      "banner": "images/events/v3_5_bp_main_event.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Case File",
+      "tag": "Mini-Game",
+      "start": "2026-05-28T05:00:00-05:00",
+      "end": "2026-06-29T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-05-28 ▸ 2026-06-29 04:59 (UTC-5)",
+      "description": "Complete tasks in [Case File] to obtain rewards during the event.",
+      "rewards": [
+        {
+          "item": "Mural Fragment",
+          "count": null
+        }
+      ],
+      "group": "Main Event",
+      "banner": "images/events/v3_5_bp_main_event.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Amateur Detective Salon",
+      "tag": "Mini-Game",
+      "start": "2026-05-28T05:00:00-05:00",
+      "end": "2026-07-02T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-05-28 ▸ 2026-07-02 04:59 (UTC-5)",
+      "description": "During the event, you can exchange for rewards in the event shop by consuming [Mural Fragment].",
+      "rewards": [
+        {
+          "item": "Immaterial Photoscope",
+          "count": null,
+          "icon": "images/items/icon/793901.png",
+          "rarity": 6
+        },
+        {
+          "item": "New 6-Star Psychube - [The Fluttering Moment]",
+          "count": null
+        },
+        {
+          "item": "Gluttony",
+          "count": null
+        },
+        {
+          "item": "Crystal Casket",
+          "count": null
+        },
+        {
+          "item": "Unilog",
+          "count": null
+        },
+        {
+          "item": "Part of [A Celebration of Two Worlds] Theme Islands",
+          "count": null
+        },
+        {
+          "item": "Vision Blocks",
+          "count": null
+        },
+        {
+          "item": "Delicate Insight Materials",
+          "count": null
+        },
+        {
+          "item": "Delicate Resonance Materials",
+          "count": null
+        },
+        {
+          "item": "Old Tickets",
+          "count": null
+        },
+        {
+          "item": "Dusts",
+          "count": null
+        },
+        {
+          "item": "Sharpodonties",
+          "count": null
+        }
+      ],
+      "group": "Main Event",
+      "banner": "images/events/v3_5_bp_main_event.webp"
+    },
+    {
+      "category": "Character Story",
+      "title": "Counterpoint of Life and Death",
+      "tag": "Character Story",
+      "subtitle": "Lorentz Butterfly's Character Story",
+      "start": "2026-05-28T05:00:00-05:00",
+      "end": "2026-06-18T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-05-28 ▸ 2026-06-18 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles]",
+      "description": "Hidden memories, unfinished journeys. Faces, neither real nor false, rise and fall. From death to life, only a single glance is given. Help Lorentz Butterfly assemble the device she designed.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v3_5_bp_counterpoint_of_life_and_death.webp"
+    },
+    {
+      "category": "Character Story",
+      "title": "Whirling Blooms",
+      "tag": "Character Story",
+      "subtitle": "Ramona's Character Story",
+      "start": "2026-06-18T05:00:00-05:00",
+      "end": "2026-07-02T04:59:00-05:00",
+      "duration_text": "2026-06-18 05:00 ▸ 2026-07-02 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles]",
+      "description": "Smoke sings praises to memory, finding the way back to the grave. Between glass and petals, a dream loses its way. Chase down and purify the ghosts fleeing from Ramona.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v3_5_bp_whirling_blooms.webp"
+    },
+    {
+      "category": "Sign-In",
+      "title": "The Turquoise Serpent Club",
+      "tag": "Freebies",
+      "subtitle": "Sign-in Event",
+      "start": "2026-05-28T05:00:00-05:00",
+      "end": "2026-07-02T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-05-28 ▸ 2026-06-18 04:59 (UTC-5) | 2026-06-18 05:00 ▸ 2026-07-02 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-01 [Wretched Brats]",
+      "description": "[The Turquoise Serpent Club I] During the event, sign in for 7 days in total to get Unilog x7. [The Turquoise Serpent Club II] During the event, sign in for 7 days in total to get Unilog x7.",
+      "rewards": [
+        {
+          "item": "The Sign-in Event [The Turquoise Serpent Club] contains two parts. Players can get Unilog x14 in total",
+          "count": null,
+          "icon": "images/items/icon/221251.png",
+          "rarity": 5
+        }
+      ],
+      "banner": "images/events/v3_5_bp_the_turquoise_serpent_club.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Moonlight Gardening",
+      "tag": "Mini-Game",
+      "start": "2026-05-28T05:00:00-05:00",
+      "end": "2026-06-15T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-05-28 ▸ 2026-06-15 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-01 [Wretched Brats]",
+      "description": "Complete designated tasks during the event to claim [Wheat Seeds]. Plant the seeds to earn various rewards.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Limited Building [Kongming Lantern Ride]",
+          "count": null,
+          "icon": "images/items/building/13414.webp",
+          "rarity": 5
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v3_5_bp_moonlight_gardening.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Critter Crash",
+      "tag": "Mini-Game",
+      "start": "2026-05-28T05:00:00-05:00",
+      "end": "2026-07-02T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-05-28 ▸ 2026-07-02 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles]",
+      "description": "A box of fighting stickers, or a box of chess-playing critters? Join battles to earn [Breach Progress]. Higher [Breach Progress] increases [Security Alertness] and unlocks [Heist Plans] along with additional rewards. Heist Plans: Different plans feature specific players, pieces, and [Acey's Aid]. The possibility of building your favorite team is greatly increased. You may encounter strong security guards during battles. Defeat them to earn [Acey's Aid] and gain universal bonuses. The outcome when challenging security guards does not affect regular battles. Special Player: Unlock it to access the corresponding ability, grant universal bonuses, and serve as your player in battles.",
+      "rewards": [
+        {
+          "item": "Nick Bottom's Garment [\"Bottom's Dream\"]",
+          "count": null
+        },
+        {
+          "item": "Crystal Casket",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v3_5_bp_critter_crash.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Tides of Thought",
+      "tag": "Mini-Game",
+      "subtitle": "Reveries in the Rain New Gameplay",
+      "start": "2026-05-28T05:00:00-05:00",
+      "end": "2026-07-02T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-05-28 (UTC-5) | [Time-Limited Task Time]: After the version update on 2026-05-28 ▸ 2026-07-02 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 5TH-20 [The Truth Seeker]",
+      "description": "",
+      "rewards": [
+        {
+          "item": "Key of Thought",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v3_5_bp_tides_of_thought.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Euphoria and Lucidity",
+      "tag": "Bonus",
+      "start": "2026-05-28T05:00:00-05:00",
+      "end": "2026-07-02T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-05-28 ▸ 2026-07-02 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles]",
+      "description": "A flash of inspiration in familiar eyes, a moment of epiphany when euphoria flies.",
+      "rewards": [
+        {
+          "item": "Jar of Picrasma Candy",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v3_5_bp_euphoria_and_lucidity.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "UTTU Spotlight Edition",
+      "tag": "Content",
+      "subtitle": "Odes to the Spirits",
+      "start": "2026-06-18T05:00:00-05:00",
+      "end": "2026-07-02T04:59:00-05:00",
+      "duration_text": "2026-06-18 05:00 ▸ 2026-07-02 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles]",
+      "description": "New Team FAME Cards. Perform specific actions in battle to upgrade these cards, unlocking powerful enhancements and buffs for your team. Each group of stages has its own distinct Team FAME Cards. In each group of stages, choose from designated characters and pair them with the stage's exclusive FAME Cards to battle. Your rating and rewards are determined by the total number of rounds used to clear the stage.",
+      "rewards": [
+        {
+          "item": "Limited Portrait",
+          "count": null
+        },
+        {
+          "item": "Crystal Casket",
+          "count": null
+        },
+        {
+          "item": "Resonant Brainwave",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v3_5_bp_uttu_spotlight_edition.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Mane's Bulletin",
+      "tag": "Content",
+      "start": "2026-05-28T05:00:00-05:00",
+      "end": "2026-07-02T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-05-28 ▸ 2026-07-02 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles]",
+      "description": "Investigate the bizarre events behind the rumors and stuff the clues into an airtight pocket. We offer gold and glory for the most groundbreaking news. Investigation Targets: [Distortion of Faith Type II], [Insatiable Bloodsucker], [The Cocooned Lament].",
+      "rewards": [
+        {
+          "item": "Gluttony",
+          "count": null
+        },
+        {
+          "item": "Crystal Casket",
+          "count": null
+        },
+        {
+          "item": "Sonorous Knell",
+          "count": null
+        },
+        {
+          "item": "Greed",
+          "count": null
+        },
+        {
+          "item": "Polarization",
+          "count": null
+        },
+        {
+          "item": "Resonance Materials",
+          "count": null
+        },
+        {
+          "item": "Insight Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v3_5_bp_mane_s_bulletin.webp"
+    },
+    {
+      "category": "Anecdote",
+      "title": "Centurion: All the World's a Chip",
+      "tag": "Anecdote",
+      "start": "2026-06-06T05:00:00-05:00",
+      "end": "2026-06-20T04:59:00-05:00",
+      "duration_text": "[Centurion: All the World's a Chip] 2026-06-06 05:00 ▸ 2026-06-20 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles]",
+      "description": "Time-worn photos hang in the darkroom. Ripples under a misty basin hold stories of the past, ready to resurface once more. Can you recall those memories? Centurion's anecdote is about to begin.",
+      "rewards": [
+        {
+          "item": "5-Star Psychube",
+          "count": null
+        },
+        {
+          "item": "Greed",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v3_5_bp_centurion_all_the_world_s_a_chip.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Double Analysis",
+      "tag": "Bonus",
+      "start": "2026-06-12T05:00:00-05:00",
+      "end": "2026-06-22T04:59:00-05:00",
+      "duration_text": "2026-06-12 05:00 ▸ 2026-06-22 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 2ND-10 [The Chew-Chew Potion]",
+      "description": "During the event, get double rewards from [Pneuma Analysis] stages (up to 4 times per day; 20 times in total). Your two daily [In-depth Analysis] wins are not included.",
+      "rewards": [],
+      "banner": "images/events/v3_5_bp_double_analysis.webp"
+    },
+    {
+      "category": "Event Rerun",
+      "title": "1987 Cosmic Overture",
+      "tag": "Event Rerun",
+      "subtitle": "Time-Limited Re-Release",
+      "start": "2026-06-19T05:00:00-05:00",
+      "end": "2026-06-29T04:59:00-05:00",
+      "duration_text": "2026-06-19 05:00 ▸ 2026-06-29 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles]",
+      "description": "Stories and challenges of [1987 Cosmic Overture] will be available during the event. Complete challenges and event tasks to obtain [Cosmic Shard] and exchange for rewards in the event shop.",
+      "rewards": [
+        {
+          "item": "Cosmic Shard",
+          "count": null
+        },
+        {
+          "item": "Unilog",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "times": [
+        {
+          "label": "Event Stages",
+          "text": "2026-06-19 05:00 ▸ 2026-06-29 04:59 (UTC-5)"
+        },
+        {
+          "label": "Event Shop",
+          "text": "2026-06-19 05:00 ▸ 2026-07-02 04:59 (UTC-5)"
+        }
+      ],
+      "banner": "images/events/v3_5_bp_1987_cosmic_overture.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Roaring Revelry",
+      "tag": "Bonus",
+      "start": "2026-06-15T05:00:00-05:00",
+      "end": "2026-07-01T04:59:00-05:00",
+      "duration_text": "2026-06-15 05:00 ▸ 2026-07-01 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-01 [Wretched Brats]",
+      "description": "During the event, complete tasks to earn Roar Decibels for the Roar Jukebox of this version, and increase Decibel Level. Decibels earned through this event do not count toward the weekly cap. Weekly tasks refresh every Monday at 05:00 (UTC+8). Once the Decibel Level reaches the cap of the event, you can no longer receive Decibels from the tasks in this event.",
+      "rewards": [],
+      "banner": "images/events/v3_5_bp_roaring_revelry.webp"
+    },
+    {
+      "category": "Warm Up",
+      "title": "Still Stands the Silver Tower",
+      "tag": "Warm Up",
+      "subtitle": "UTTU Scouting Trip",
+      "start": "2026-06-25T05:00:00-05:00",
+      "end": "2026-07-02T04:59:00-05:00",
+      "duration_text": "2026-06-25 05:00 ▸ 2026-07-02 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles]",
+      "description": "Wandering aimlessly, or a determined search—what kind of journey would you like to hear about?",
+      "rewards": [
+        {
+          "item": "Clear Drop",
+          "count": 400
+        },
+        {
+          "item": "Picrasma Candy",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v3_5_bp_still_stands_the_silver_tower.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Gift of the Stars",
+      "tag": "Mini-Game",
+      "start": "2026-05-28T05:00:00-05:00",
+      "end": "2026-07-02T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-05-28 ▸ 2026-07-02 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-01 [Wretched Brats]",
+      "description": "We prepared this gift for you because of the adjustment to the event duration. Please log in during the event to receive Clear Drop x600, Jar of Picrasma Candy x5 and Roar Decibel for the latest Roar Jukebox x10,000 via Mail.",
+      "rewards": [],
+      "banner": "images/events/v3_5_bp_gift_of_the_stars.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Yearning of the Water",
+      "tag": "Mini-Game",
+      "start": "2026-06-01T00:00:00-05:00",
+      "end": "2026-06-14T23:59:00-05:00",
+      "duration_text": "2026-06-01 00:00 ▸ 2026-06-14 23:59 (UTC-5)",
+      "description": "During the event, the following characters enjoy RATE UP: 6-star [Corvus (Intelligence)], [Brume (Beast)]. ※This banner offers a 20% discount for the first 3 Summon x10 (each of the first 3 Summon x10 requires only 8 Unilogs). ※For 6-star summons, there's a 70% chance to get one of the two rate-up 6-star characters. The two rate-up characters share the same rate. If the summoned 6-star is not one of the rate-up 6-star characters, the next 6-star summon will guarantee one of the rate-up 6-star characters. ※This is a [Time-Limited Event Banner] and does not share guarantee count with other types of banners or similar banners. After the event, the guarantee count will be cleared and will NOT carry over to other events.",
+      "rewards": [],
+      "banner": "images/events/v3_5_bp_yearning_of_the_water.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Where Spirits Rest",
+      "tag": "Shop",
+      "subtitle": "Roar Jukebox",
+      "start": "2026-05-28T05:00:00-05:00",
+      "end": "2026-07-01T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-05-28 ▸ 2026-07-01 04:59 (UTC-5)",
+      "description": "During this event, Timekeepers can increase Decibel Level by completing tasks in Roar Jukebox and gain abundant rewards. Unlock [Collector's Edition] to get Tuesday's limited garment [Cold Cradle], Crystal Casket, Unilogs, and Immaterial Battery! Unlock [Deluxe Edition] to increase your Decibel Level by 10, get Exclusive Dynamic Portrait, Sonorous Knell x5, Clear Drops, and Jar of Picrasma Candy x3! Increase your Decibel Level to 10 and unlock [Collector's Edition] to get Tuesday's limited garment [Cold Cradle]. Check out and wear the new garment on the character's garment interface.",
+      "rewards": [],
+      "banner": "images/events/v3_5_bp_where_spirits_rest.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "The Palette Within",
+      "tag": "Shop",
+      "subtitle": "New Garments",
+      "start": "2026-05-28T05:00:00-05:00",
+      "end": "2026-07-02T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-05-28 ▸ 2026-07-02 04:59 (UTC-5)",
+      "description": "During the event, the following new garments will be for sale in [Garment Shop] for a limited time. [The Palette Within] Series: [Burning Away Tears] - Corvus [The Palette Within] Series: [A Utopia in Painted Glass] - Kiperina",
+      "rewards": [],
+      "packs": [
+        {
+          "name": "Burning Away Tears",
+          "character": "Corvus",
+          "price": "$9.99 / Crystal Drop x1,080",
+          "start": "2026-05-28T05:00:00-05:00",
+          "end": "2026-07-02T04:59:00-05:00"
+        },
+        {
+          "name": "A Utopia in Painted Glass",
+          "character": "Kiperina",
+          "price": "$9.99 / Crystal Drop x1,080",
+          "start": "2026-05-28T05:00:00-05:00",
+          "end": "2026-07-02T04:59:00-05:00"
+        }
+      ],
+      "group": "Where Spirits Rest",
+      "banner": "images/events/v3_5_bp_the_palette_within.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Wilderness Shop",
+      "tag": "Content",
+      "start": "2026-05-28T05:00:00-05:00",
+      "end": "2026-07-02T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-05-28 ▸ 2026-07-02 04:59 (UTC-5)",
+      "description": "During the event, the [A Celebration of Two Worlds] theme pack (partial) will be for sale in [Wilderness Shop] for a limited time! Also, the [Where Auroras Rest] theme pack (partial) will be for sale in [Wilderness Shop] during 2026-06-19 05:00 - 2026-07-02 04:59 (UTC-5). [When Revelries Arrive] and [Antarctic Elysium] theme pack (partial) will be permanently available in [Wilderness Shop].",
+      "rewards": [],
+      "banner": "images/events/v3_5_bp_wilderness_shop.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "New Packs",
+      "tag": "Shop",
+      "start": "2026-05-28T05:00:00-05:00",
+      "end": "2026-07-02T04:59:00-05:00",
+      "description": "",
+      "isShopPass": true,
+      "rewards": [],
+      "packs": [
+        {
+          "name": "Gift of Papercuts",
+          "price": "$1.99",
+          "limit": 2,
+          "start": "2026-05-28T05:00:00-05:00",
+          "end": "2026-07-02T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Unilog",
+              "count": 2
+            },
+            {
+              "item": "Picrasma Candy",
+              "count": 1
+            }
+          ],
+          "note": "Sold in two halves, one purchase each."
+        },
+        {
+          "name": "Gift of Candles",
+          "price": "$4.99",
+          "limit": 2,
+          "start": "2026-05-28T05:00:00-05:00",
+          "end": "2026-07-02T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Unilog",
+              "count": 4
+            },
+            {
+              "item": "Moment of Dissonance",
+              "count": 5
+            },
+            {
+              "item": "Picrasma Candy",
+              "count": 1
+            },
+            {
+              "item": "Sharpodonty",
+              "count": 30000
+            }
+          ],
+          "note": "Sold in two halves, one purchase each."
+        },
+        {
+          "name": "Gift of Flint",
+          "price": "$5.99",
+          "limit": 2,
+          "start": "2026-05-28T05:00:00-05:00",
+          "end": "2026-07-02T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Unilog",
+              "count": 5
+            },
+            {
+              "item": "Delicate Insight Casket",
+              "count": 5
+            },
+            {
+              "item": "Sharpodonty",
+              "count": 50000
+            },
+            {
+              "item": "LF Polarization",
+              "count": 5
+            }
+          ],
+          "note": "Sold in two halves, one purchase each."
+        },
+        {
+          "name": "Gift from the Glowhouse",
+          "price": "$14.99",
+          "limit": 2,
+          "start": "2026-05-28T05:00:00-05:00",
+          "end": "2026-07-02T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Unilog",
+              "count": 10
+            },
+            {
+              "item": "Glowing Strand",
+              "count": 600
+            }
+          ],
+          "note": "Sold in two halves, one purchase each."
+        },
+        {
+          "name": "Souvenir of Brushes",
+          "price": "$29.99",
+          "limit": 1,
+          "start": "2026-05-28T05:00:00-05:00",
+          "end": "2026-07-02T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Clear Drop",
+              "count": 1200
+            },
+            {
+              "item": "Unilog",
+              "count": 12
+            },
+            {
+              "item": "Crystal Casket",
+              "count": 1
+            },
+            {
+              "item": "MF Polarization",
+              "count": 15
+            },
+            {
+              "item": "Brief Cacophony",
+              "count": 10
+            },
+            {
+              "item": "Sprout of Fantasy",
+              "count": 20
+            }
+          ]
+        },
+        {
+          "name": "Souvenir of the Memories",
+          "price": "$49.99",
+          "limit": 1,
+          "start": "2026-05-28T05:00:00-05:00",
+          "end": "2026-07-02T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Clear Drop",
+              "count": 1500
+            },
+            {
+              "item": "Unilog",
+              "count": 20
+            },
+            {
+              "item": "Gluttony",
+              "count": 1
+            },
+            {
+              "item": "Crystal Casket",
+              "count": 1
+            },
+            {
+              "item": "Delicate Insight Casket",
+              "count": 20
+            },
+            {
+              "item": "Sonorous Knell",
+              "count": 5
+            },
+            {
+              "item": "Key of Thought",
+              "count": 3
+            },
+            {
+              "item": "Sharpodonty",
+              "count": 100000
+            },
+            {
+              "item": "Dust",
+              "count": 150000
+            }
+          ]
+        },
+        {
+          "name": "Materials Bonanza",
+          "price": "$4.99",
+          "limit": 4,
+          "start": "2026-05-28T05:00:00-05:00",
+          "end": "2026-07-02T04:59:00-05:00",
+          "note": "There are 3 selectable areas, each containing various consumable options. You can choose one consumable from each area to create a custom bundle for purchase. There are Delicate Insight Casket, Euphoria Materials, Simple Vision Blocks, Brief Cacophony, LF Polarization, Dust, Sharpodonty, and more for you to choose from."
+        },
+        {
+          "name": "Tides of Arcanum",
+          "price": "$9.99",
+          "limit": 4,
+          "start": "2026-05-28T05:00:00-05:00",
+          "end": "2026-07-02T04:59:00-05:00",
+          "note": "There are five selectable areas, each containing different growth materials. You can choose one area to obtain all items within it. Area 1: Mystical Insight Casket x4, Exquisite Insight Casket x8, Delicate Insight Casket x10 Area 2: Dust x1,000,000, Sharpodonty x1,000,000 Area 3: Crystal Casket x1, Resonance Crystal Set x1, Delicate Insight Casket x15 Area 4: Key of Thought x12, Mystical Insight Casket x2, Exquisite Insight Casket x4 Area 5: Gluttony x1, Polarization Set x1, Enlighten IV x40 Sonorous Knell x5, Brief Cacophony x10, and Moment of Dissonance x20 HF Polarization x5, MF Polarization x5, LF Polarization x5"
+        },
+        {
+          "name": "Decatone - Ripples on the Water",
+          "price": "$10.99",
+          "limit": 2,
+          "start": "2026-05-28T05:00:00-05:00",
+          "end": "2026-07-02T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Decatone - Ripples on the Water",
+              "count": null,
+              "icon": "images/items/icon/140101.png",
+              "rarity": 6
+            }
+          ],
+          "note": "This item is exclusive for summoning characters from the [Ripples on the Water] summoning event. If you use this item while your [Ripples on the Water] first summon discount is still available, your discount will remain. After the time-limited [Ripples on the Water] summoning event ends, this item will expire."
+        },
+        {
+          "name": "Decatone - Conduit of the Unseen",
+          "price": "$10.99",
+          "limit": 2,
+          "start": "2026-06-18T05:00:00-05:00",
+          "end": "2026-07-02T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Decatone - Conduit of the Unseen",
+              "count": null,
+              "icon": "images/items/icon/140118.png",
+              "rarity": 6
+            }
+          ],
+          "note": "This item is exclusively for use in the limited-time summoning event [Conduit of the Unseen]. After the [Conduit of the Unseen] summoning event ends, this item will expire."
+        },
+        {
+          "name": "Midsummer Gift Pack",
+          "price": "$24.99",
+          "limit": 1,
+          "start": "2026-06-18T05:00:00-05:00",
+          "end": "2026-07-02T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Clear Drop",
+              "count": 1000
+            },
+            {
+              "item": "Unilog",
+              "count": 10
+            },
+            {
+              "item": "Crystal Casket",
+              "count": 1
+            },
+            {
+              "item": "Thoughts in Entirety",
+              "count": 50
+            },
+            {
+              "item": "Brief Cacophony",
+              "count": 8
+            },
+            {
+              "item": "Sprout of Fantasy",
+              "count": 15
+            }
+          ]
+        },
+        {
+          "name": "Midsummer Offer",
+          "price": "$37.99",
+          "limit": 1,
+          "start": "2026-06-18T05:00:00-05:00",
+          "end": "2026-07-02T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Clear Drop",
+              "count": 2000
+            },
+            {
+              "item": "Unilog",
+              "count": 10
+            },
+            {
+              "item": "Gluttony",
+              "count": 1
+            },
+            {
+              "item": "Thoughts in Entirety",
+              "count": 80
+            },
+            {
+              "item": "Delicate Insight Casket",
+              "count": 15
+            },
+            {
+              "item": "Fine Insight Casket",
+              "count": 15
+            },
+            {
+              "item": "Sonorous Knell",
+              "count": 4
+            },
+            {
+              "item": "Key of Thought",
+              "count": 2
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "banners": [
+    {
+      "title": "The Strange Attractor",
+      "type": "Time-Limited Character Banner",
+      "start": "2026-05-28T05:00:00-05:00",
+      "end": "2026-06-18T04:59:00-05:00",
+      "rate_up_6": [
+        "Lorentz Butterfly (Intelligence)"
+      ],
+      "rate_up_5": [
+        "X (Intelligence)",
+        "Barbara (Spirit)"
+      ]
+    },
+    {
+      "title": "Conduit of the Unseen",
+      "type": "Time-Limited Character Banner",
+      "start": "2026-06-18T05:00:00-05:00",
+      "end": "2026-07-02T04:59:00-05:00",
+      "rate_up_6": [
+        "Ramona (Plant)"
+      ],
+      "rate_up_5": [
+        "Loggerhead (Plant)",
+        "Kanjira (Plant)"
+      ]
+    },
+    {
+      "title": "Ripples on the Water",
+      "type": "Time-Limited Event Banner",
+      "start": "2026-05-28T05:00:00-05:00",
+      "end": "2026-07-02T04:59:00-05:00"
+    }
+  ]
+}

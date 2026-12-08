@@ -1,0 +1,634 @@
+{
+  "version": "3.0",
+  "title": "A Long Long Way",
+  "server": "global",
+  "meta": {
+    "bluepoch_post": 209
+  },
+  "events": [
+    {
+      "category": "Side Event",
+      "title": "A Long Long Way",
+      "tag": "Mini-Game",
+      "subtitle": "New Main Story Chapter",
+      "start": "2025-10-30T05:00:00-05:00",
+      "end": "2025-12-11T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-10-30 ▸ 2025-12-08 04:59 (UTC-5) | After the version update on 2025-10-30 ▸ 2025-12-08 04:59 (UTC-5) | After the version update on 2025-10-30 ▸ 2025-12-11 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [Paradise Regained] Main Event Complete the main story 1ST-16 [Heaven Apostles]",
+      "description": "The new main story [A Long Long Way] and battles will be available during the event. Consume Cellular Activity in main story, Insight, and Resource stages (excluding Reflections stages) to gain [Bullet Casing] and possibly gain [Picrasma Gummy]. [Bullet Casing] can be exchanged for event rewards in the event shop [Ashfield Depot]. ※[Picrasma Gummy]: Bear-shaped candies, always the first to sell out. It restores a small amount of Cellular Activity, yet its shelf life is short. Enjoy it before it expires! Complete tasks in [Quartermaster's Checklist] to obtain rewards during the event. During the event, you can exchange for rewards in [Ashfield Depot] by consuming [Bullet Casing].",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Bullet Casing",
+          "count": null
+        },
+        {
+          "item": "Picrasma Gummy",
+          "count": null
+        },
+        {
+          "item": "Quartermaster's Checklist",
+          "count": null
+        },
+        {
+          "item": "Bullet Casing",
+          "count": null
+        },
+        {
+          "item": "Ashfield Depot",
+          "count": null
+        },
+        {
+          "item": "New 6-Star Psychube - [Homecoming Lament]",
+          "count": null
+        },
+        {
+          "item": "Gluttony",
+          "count": null
+        },
+        {
+          "item": "Crystal Casket",
+          "count": null
+        },
+        {
+          "item": "Unilogs",
+          "count": null
+        },
+        {
+          "item": "Part of [The Pointless Trudge] Theme Islands",
+          "count": null
+        },
+        {
+          "item": "Vision Blocks",
+          "count": null
+        },
+        {
+          "item": "Delicate Insight Materials",
+          "count": null
+        },
+        {
+          "item": "Delicate Resonance Materials",
+          "count": null
+        },
+        {
+          "item": "Old Tickets",
+          "count": null
+        },
+        {
+          "item": "Dusts",
+          "count": null
+        },
+        {
+          "item": "Sharpodonties",
+          "count": null
+        }
+      ],
+      "times": [
+        {
+          "label": "Duration",
+          "text": "After the version update on 2025-10-30 ▸ 2025-12-08 04:59 (UTC-5) | After the version update on 2025-10-30 ▸ 2025-12-08 04:59 (UTC-5) | After the version update on 2025-10-30 ▸ 2025-12-11 04:59 (UTC-5)"
+        },
+        {
+          "label": "Event Shop",
+          "text": "After the version update on 2025-10-30 ▸ 2025-12-11 04:59 (UTC-5)"
+        }
+      ],
+      "banner": "images/events/v3_0_bp_a_long_long_way.webp"
+    },
+    {
+      "category": "Character Story",
+      "title": "Dawn Rises over the Kill Zone",
+      "tag": "Character Story",
+      "subtitle": "Sentinel's Character Story",
+      "start": "2025-10-30T05:00:00-05:00",
+      "end": "2025-11-20T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-10-30 ▸ 2025-11-20 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles]",
+      "description": "At ease, attention, then back to the bloodshed. The gunfire fades into a future cloaked in silence. Deploy soldiers to capture enemy bases.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v3_0_bp_dawn_rises_over_the_kill_zone.webp"
+    },
+    {
+      "category": "Character Story",
+      "title": "Fuga a 3 Soggetti",
+      "tag": "Character Story",
+      "subtitle": "Charon's Character Story",
+      "start": "2025-11-20T05:00:00-05:00",
+      "end": "2025-12-11T04:59:00-05:00",
+      "duration_text": "2025-11-20 05:00 ▸ 2025-12-11 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles]",
+      "description": "A body weightier than a shell, a name lighter than dust. Death moves among them, silent. Its touch granting the same eternal stillness to them both. Plan a route, extinguish the embers, and reach the destination.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v3_0_bp_fuga_a_3_soggetti.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Apothegm for Peace I",
+      "tag": "Mini-Game",
+      "start": "2025-10-30T05:00:00-05:00",
+      "end": "2025-11-20T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-10-30 ▸ 2025-11-20 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-01 [Wretched Brats]",
+      "description": "During the event, sign in for 7 days in total to get Unilog x7.",
+      "rewards": [],
+      "banner": "images/events/v3_0_bp_apothegm_for_peace_i.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Apothegm for Peace II",
+      "tag": "Mini-Game",
+      "start": "2025-11-20T05:00:00-05:00",
+      "end": "2025-12-11T04:59:00-05:00",
+      "duration_text": "2025-11-20 05:00 ▸ 2025-12-11 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-01 [Wretched Brats]",
+      "description": "During the event, sign in for 7 days in total to get Unilog x7.",
+      "rewards": [],
+      "banner": "images/events/v3_0_bp_apothegm_for_peace_ii.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Euphoria and Lucidity",
+      "tag": "Bonus",
+      "start": "2025-10-30T05:00:00-05:00",
+      "end": "2025-12-11T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-10-30 ▸ 2025-12-11 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles]",
+      "description": "A flash of inspiration in familiar eyes, a moment of epiphany when euphoria flies.",
+      "rewards": [
+        {
+          "item": "Jar of Picrasma Candy",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v3_0_bp_euphoria_and_lucidity.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "UTTU Flash Gathering: Ruins and Renewal",
+      "tag": "Content",
+      "start": "2025-11-20T05:00:00-05:00",
+      "end": "2025-12-11T04:59:00-05:00",
+      "duration_text": "[UTTU Market & Special Week 1–5]: 2025-11-20 05:00 ▸ 2025-12-04 04:59 (UTC-5) | [Special Week 6–10]: 2025-11-27 05:00 ▸ 2025-12-04 04:59 (UTC-5) | [UTTU Shop]: 2025-11-20 05:00 ▸ 2025-12-11 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 3RD-15 [The Other Future]",
+      "description": "UTTU Flash Gathering, the most popular event among all arcanists, will make its first appearance in distant Champagne. This land once flourished in the old days. This land will flourish again someday. Then why does it fester in desolation today?",
+      "rewards": [
+        {
+          "item": "Ms. Radio's garment [Lifeline of the Battlefield]",
+          "count": null
+        },
+        {
+          "item": "Limited Portrait",
+          "count": null
+        },
+        {
+          "item": "Crystal Casket",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v3_0_bp_uttu_flash_gathering_ruins_and_renewal.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Mane's Bulletin",
+      "tag": "Content",
+      "start": "2025-11-01T05:00:00-05:00",
+      "end": "2025-12-11T04:59:00-05:00",
+      "duration_text": "2025-11-01 05:00 ▸ 2025-12-11 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles]",
+      "description": "Investigation Targets: [Avatar of Abhorrence], [Marsh Creation], [Wind of the Ravages].",
+      "rewards": [
+        {
+          "item": "Gluttony",
+          "count": null
+        },
+        {
+          "item": "Crystal Casket",
+          "count": null
+        },
+        {
+          "item": "Greed",
+          "count": null
+        },
+        {
+          "item": "Polarization",
+          "count": null
+        },
+        {
+          "item": "Resonance Materials",
+          "count": null
+        },
+        {
+          "item": "Insight Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v3_0_bp_mane_s_bulletin.webp"
+    },
+    {
+      "category": "Anecdote",
+      "title": "New Anecdote",
+      "tag": "Anecdote",
+      "start": "2025-11-06T05:00:00-05:00",
+      "end": "2025-11-20T04:59:00-05:00",
+      "duration_text": "2025-11-06 05:00 ▸ 2025-11-20 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles]",
+      "description": "Time-worn photos hung in the darkroom. Ripples under a misty basin hold stories of the past, ready to resurface once more. Can you recall those memories? Tennant's Anecdote is coming soon.",
+      "rewards": [
+        {
+          "item": "5-Star Psychube",
+          "count": null
+        },
+        {
+          "item": "Greed",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v3_0_bp_new_anecdote.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Double Analysis",
+      "tag": "Bonus",
+      "start": "2025-11-10T05:00:00-05:00",
+      "end": "2025-11-20T04:59:00-05:00",
+      "duration_text": "2025-11-10 05:00 ▸ 2025-11-20 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 2ND-10 [The Chew-Chew Potion]",
+      "description": "During the event, get double rewards from [Pneuma Analysis] stages (up to 4 times per day; 20 times in total). Your two daily [In-depth Analysis] wins are not included.",
+      "rewards": [],
+      "banner": "images/events/v3_0_bp_double_analysis.webp"
+    },
+    {
+      "category": "Event Rerun",
+      "title": "Chronicles of Uluru: London Dawning",
+      "tag": "Event Rerun",
+      "subtitle": "Time-Limited Re-Release",
+      "start": "2025-11-28T05:00:00-05:00",
+      "end": "2025-12-08T04:59:00-05:00",
+      "duration_text": "2025-11-28 05:00 ▸ 2025-12-08 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles]",
+      "description": "Stories and challenges of [Chronicles of Uluru: London Dawning] will be available during the event. Complete challenges and event tasks to obtain [Paper Medallion] and exchange for rewards in the Event Shop.",
+      "rewards": [
+        {
+          "item": "Paper Medallion",
+          "count": null
+        },
+        {
+          "item": "Unilogs",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "times": [
+        {
+          "label": "Event Stages",
+          "text": "2025-11-28 05:00 ▸ 2025-12-08 04:59 (UTC-5)"
+        },
+        {
+          "label": "Event Shop",
+          "text": "2025-11-28 05:00 ▸ 2025-12-11 04:59 (UTC-5)"
+        }
+      ],
+      "banner": "images/events/v3_0_bp_chronicles_of_uluru_london_dawning.webp"
+    },
+    {
+      "category": "Warm Up",
+      "title": "Steam Whistle Prelude",
+      "tag": "Warm Up",
+      "start": "2025-12-04T05:00:00-05:00",
+      "end": "2025-12-11T04:59:00-05:00",
+      "duration_text": "2025-12-04 05:00 ▸ 2025-12-11 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles]",
+      "description": "The whistle blows as if it meant to deliver an eulogy. The man who keeps a diary is actually recording his last words.",
+      "rewards": [
+        {
+          "item": "Clear Drop",
+          "count": 400
+        },
+        {
+          "item": "Picrasma Candy",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v3_0_bp_steam_whistle_prelude.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Yearning of the Water",
+      "tag": "Mini-Game",
+      "start": "2025-11-01T00:00:00-05:00",
+      "end": "2025-11-14T23:59:00-05:00",
+      "duration_text": "2025-11-01 00:00 ▸ 2025-11-14 23:59 (UTC-5)",
+      "description": "During the event, the following characters enjoy RATE UP: 6-star [Recoleta (Mineral)], [Fatutu (Mineral)]. ※This banner offers a 20% discount for the first 3 Summon x10 (each of the first 3 Summon x10 requires only 8 Unilogs). ※For 6-star summons, there's a 70% chance to get one of the two rate-up 6-star characters. The two rate-up characters share the same rate. If the summoned 6-star is not one of the rate-up 6-star characters, the next 6-star summon will guarantee one of the rate-up 6-star characters. ※This is a [Time-Limited Event Banner] and does not share guarantee count with other types of banners or similar banners. After the event, the guarantee count will be cleared and will NOT carry over to other events.",
+      "rewards": [],
+      "banner": "images/events/v3_0_bp_yearning_of_the_water.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Roar Jukebox",
+      "tag": "Shop",
+      "start": "2025-10-30T05:00:00-05:00",
+      "end": "2025-12-08T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-10-30 ▸ 2025-12-08 04:59 (UTC-5)",
+      "description": "During this event, Timekeepers can increase Decibel Level by completing tasks in Roar Jukebox and gain abundant rewards. Unlock [Collector's Edition] to get Semmelweis's limited garment [The Wax and Wane of the Heart], Crystal Casket, and Unilogs. Unlock [Deluxe Edition] to increase Decibel Level by 10, get Exclusive Dynamic Portrait, Sonorous Knell x5, Clear Drops, and Jar of Picrasma Candy x3! Increase your Decibel Level to 10 and unlock [Collector's Edition] to get Semmelweis's limited garment, [The Wax and Wane of the Heart]. Check and wear the new garment on the character's garment interface.",
+      "rewards": [],
+      "banner": "images/events/v3_0_bp_roar_jukebox.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "\"The Peace Front\"",
+      "tag": "Shop",
+      "subtitle": "Series Garments",
+      "start": "2025-10-30T05:00:00-05:00",
+      "end": "2025-12-11T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-10-30 ▸ 2025-12-11 04:59 (UTC-5)",
+      "description": "During the event, the following new garments will be for sale in [Garment Shop] for a limited time. \"The Peace Front\" Series: [The Lone Wolf's Howl] - J \"The Peace Front\" Series: [Gently Comes the Thawing Breeze] - Flutterpage During the event, the new garment for Ms. Radio, [Lifeline of the Battlefield], can be obtained through [UTTU Flash Gathering] for a limited time for FREE!",
+      "rewards": [],
+      "packs": [
+        {
+          "name": "The Lone Wolf's Howl",
+          "character": "J",
+          "price": "$9.99 / Crystal Drop x1,080",
+          "start": "2025-10-30T05:00:00-05:00",
+          "end": "2025-12-11T04:59:00-05:00"
+        },
+        {
+          "name": "Gently Comes the Thawing Breeze",
+          "character": "Flutterpage",
+          "price": "$9.99 / Crystal Drop x1,080",
+          "start": "2025-10-30T05:00:00-05:00",
+          "end": "2025-12-11T04:59:00-05:00"
+        }
+      ],
+      "banner": "images/events/v3_0_bp_the_peace_front.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "The Pointless Trudge",
+      "tag": "Shop",
+      "subtitle": "New Theme Pack for Wilderness",
+      "start": "2025-10-30T05:00:00-05:00",
+      "end": "2025-12-11T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-10-30 ▸ 2025-12-11 04:59 (UTC-5)",
+      "description": "During the event, the [The Pointless Trudge] theme pack (partial) will be for sale in [Wilderness Shop] for a limited time! Also, the [Foggy Town] theme pack (partial) will be for sale in [Wilderness Shop] during [2025-11-28 05:00 - 2025-12-11 04:59 (UTC-5)].",
+      "rewards": [],
+      "group": "\"The Peace Front\"",
+      "banner": "images/events/v3_0_bp_the_pointless_trudge.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "New Packs",
+      "tag": "Shop",
+      "start": "2025-10-30T05:00:00-05:00",
+      "end": "2025-12-11T04:59:00-05:00",
+      "description": "",
+      "isShopPass": true,
+      "rewards": [],
+      "packs": [
+        {
+          "name": "New Packs",
+          "price": "$49.99",
+          "limit": 2,
+          "start": "2025-10-30T05:00:00-05:00",
+          "end": "2025-12-11T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Clear Drop",
+              "count": 1500
+            },
+            {
+              "item": "Unilog",
+              "count": 20
+            },
+            {
+              "item": "Gluttony",
+              "count": 1
+            },
+            {
+              "item": "Crystal Casket",
+              "count": 1
+            },
+            {
+              "item": "Delicate Insight Casket",
+              "count": 20
+            },
+            {
+              "item": "Sonorous Knell",
+              "count": 5
+            },
+            {
+              "item": "Key of Thought",
+              "count": 3
+            },
+            {
+              "item": "Sharpodonty",
+              "count": 100000
+            },
+            {
+              "item": "Dust",
+              "count": 150000
+            }
+          ],
+          "note": "Sold in two halves, one purchase each."
+        },
+        {
+          "name": "Harvest of Resistance",
+          "price": "$29.99",
+          "limit": 2,
+          "start": "2025-10-30T05:00:00-05:00",
+          "end": "2025-12-11T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Clear Drop",
+              "count": 1200
+            },
+            {
+              "item": "Unilog",
+              "count": 12
+            },
+            {
+              "item": "Crystal Casket",
+              "count": 1
+            },
+            {
+              "item": "MF Polarization",
+              "count": 15
+            },
+            {
+              "item": "Brief Cacophony",
+              "count": 10
+            },
+            {
+              "item": "Sprout of Fantasy",
+              "count": 20
+            }
+          ],
+          "note": "Sold in two halves, one purchase each."
+        },
+        {
+          "name": "Gift from the Camps",
+          "price": "$4.99",
+          "limit": 2,
+          "start": "2025-10-30T05:00:00-05:00",
+          "end": "2025-12-11T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Unilog",
+              "count": 4
+            },
+            {
+              "item": "Moment of Dissonance",
+              "count": 5
+            },
+            {
+              "item": "Picrasma Candy",
+              "count": 1
+            },
+            {
+              "item": "Sharpodonty",
+              "count": 30000
+            }
+          ],
+          "note": "Sold in two halves, one purchase each."
+        },
+        {
+          "name": "Gift from the Comrades",
+          "price": "$1.99",
+          "limit": 2,
+          "start": "2025-10-30T05:00:00-05:00",
+          "end": "2025-12-11T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Unilog",
+              "count": 2
+            },
+            {
+              "item": "Picrasma Candy",
+              "count": 1
+            }
+          ],
+          "note": "Sold in two halves, one purchase each."
+        },
+        {
+          "name": "Gift from the Glowhouse",
+          "price": "$14.99",
+          "limit": 2,
+          "start": "2025-10-30T05:00:00-05:00",
+          "end": "2025-12-11T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Unilog",
+              "count": 10
+            },
+            {
+              "item": "Glowing Strand",
+              "count": 600
+            }
+          ],
+          "note": "Sold in two halves, one purchase each."
+        },
+        {
+          "name": "Materials Bonanza",
+          "price": "$4.99",
+          "limit": 1,
+          "start": "2025-10-30T05:00:00-05:00",
+          "end": "2025-12-11T04:59:00-05:00",
+          "note": "There are 3 selectable areas, each containing various consumable options. You can choose one consumable from each area to create a custom bundle for purchase. There are Delicate Insight Casket, Euphoria Materials, Simple Vision Blocks, Brief Cacophony, LF Polarization, Dust, Sharpodonty, and more for you to choose from."
+        },
+        {
+          "name": "Materials Party",
+          "price": "$9.99",
+          "limit": 1,
+          "start": "2025-10-30T05:00:00-05:00",
+          "end": "2025-12-11T04:59:00-05:00",
+          "note": "There are 3 selectable areas, each containing various consumable options. You can choose one consumable from each area to create a custom bundle for purchase. There are Gluttony, Crystal Casket, Euphoria Materials, Delicate Vision Blocks, Exquisite Insight Casket, Sonorous Knell, HF Polarization, and more for you to choose from."
+        },
+        {
+          "name": "Decatone - Ripples on the Water",
+          "price": "$10.99",
+          "limit": 2,
+          "start": "2025-10-30T05:00:00-05:00",
+          "end": "2025-11-27T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Decatone - Ripples on the Water",
+              "count": null,
+              "icon": "images/items/icon/140101.png",
+              "rarity": 6
+            }
+          ],
+          "note": "This item is exclusive for summoning characters from the [Ripples on the Water] summoning event. If you use this item while your [Ripples on the Water] first summon discount is still available, your discount will remain. After the time-limited [Ripples on the Water] summoning event ends, this item will expire."
+        }
+      ]
+    }
+  ],
+  "banners": [
+    {
+      "title": "A Beating Heart Beneath the Stone",
+      "type": "Time-Limited Character Banner",
+      "start": "2025-10-30T05:00:00-05:00",
+      "end": "2025-11-20T04:59:00-05:00",
+      "rate_up_6": [
+        "Sentinel (Mineral)"
+      ],
+      "rate_up_5": [
+        "Mr. Duncan (Beast)",
+        "Dikke (Beast)"
+      ]
+    },
+    {
+      "title": "The Mourner's Eulogy",
+      "type": "Time-Limited Character Banner",
+      "start": "2025-11-20T05:00:00-05:00",
+      "end": "2025-12-11T04:59:00-05:00",
+      "rate_up_6": [
+        "Charon (Spirit)"
+      ],
+      "rate_up_5": [
+        "Tennant (Beast)",
+        "Blonney (Star)"
+      ]
+    },
+    {
+      "title": "Ripples on the Water",
+      "type": "Time-Limited Event Banner",
+      "start": "2025-10-30T05:00:00-05:00",
+      "end": "2025-11-27T04:59:00-05:00"
+    }
+  ]
+}

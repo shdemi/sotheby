@@ -68,7 +68,7 @@ function parseArgs(argv) {
   }
   if (!GAME_IDS[opts.lang]) throw new Error(`--lang must be one of: ${Object.keys(GAME_IDS).join(", ")}`);
   if (opts.post && !/^\d+$/.test(opts.post)) throw new Error("--post needs a numeric post id");
-  if (opts.patch && !/^\d+\.\d+$/.test(opts.patch)) throw new Error("--patch needs a version such as 4.0");
+  if (opts.patch && !/^(\d+\.\d+|S\d{2})$/.test(opts.patch)) throw new Error("--patch needs a version such as 4.0 or S01");
   if (opts.patch && opts.lang !== "en") throw new Error("--patch only merges the English site; use --list or --post for jp");
   return opts;
 }
@@ -166,7 +166,32 @@ const LABELS = [
   "Contents",
 ];
 const LABEL_RE = new RegExp(`^(?:\\[(${LABELS.join("|")})\\]\\s*[:：]?|(${LABELS.join("|")})\\s*[:：])\\s*(.*)$`, "i");
-const DATE_RE = /(\d{4}-\d{2}-\d{2})(?:\s+(\d{1,2}:\d{2}))?/g;
+const DATE_RE = /(?:(\d{4})-(\d{1,2})-(\d{1,2})|(?<![\d/])(\d{1,2})\/(\d{1,2})(?![\d/]))(?:,?\s+(\d{1,2}:\d{2})(?::\d{2})?)?/g;
+
+function extractDates(line, baseDate) {
+  const out = [];
+  for (const m of line.matchAll(DATE_RE)) {
+    const hasYear = Boolean(m[1]);
+    const month = Number(hasYear ? m[2] : m[4]);
+    const day = Number(hasYear ? m[3] : m[5]);
+    if (month < 1 || month > 12 || day < 1 || day > 31) continue;
+    let year = hasYear ? Number(m[1]) : baseDate.year;
+    if (!hasYear && baseDate.month >= 10 && month <= 3) year += 1;
+    if (!hasYear && out.length && month < out[0].month && year <= out[0].year) year = out[0].year + 1;
+    out.push({
+      day: `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`,
+      hour: m[6] ? m[6].padStart(5, "0") : null,
+      month,
+      year,
+    });
+  }
+  return out;
+}
+
+function postBaseDate(post) {
+  const m = String(post?.onlineTime || post?.publishTime || post?.createTime || "").match(/^(\d{4})-(\d{1,2})/);
+  return m ? { year: Number(m[1]), month: Number(m[2]) } : { year: new Date().getFullYear(), month: 1 };
+}
 
 function decodeEntities(s) {
   const named = { nbsp: " ", lt: "<", gt: ">", quot: '"', apos: "'", amp: "&" };
@@ -199,7 +224,7 @@ function parseLabel(line) {
 }
 
 const isTitleLike = (t) =>
-  Boolean(t) && t.length <= 90 && !parseLabel(t) && !/^[※*]/.test(t) && !/[.:：!)]$/.test(t) && !/: /.test(t) && !/\d{4}-\d{2}-\d{2}/.test(t) && !/ x\d/.test(t);
+  Boolean(t) && t.length <= 90 && !parseLabel(t) && !/^[※*]/.test(t) && !/[.:：!)]$/.test(t) && !/: /.test(t) && !/\d{4}-\d{1,2}-\d{1,2}/.test(t) && !/ x\d/.test(t);
 const cleanTitle = (t) => t.replace(/^Event \d+:\s*/i, "").replace(/^New Arrivals in (?=\[)/i, "").replace(/^\[([^\]]+)\]$/, "$1").trim();
 
 /** A mid-row heading: one or two short lines directly above an Eligibility / date label. */
@@ -249,33 +274,33 @@ function parseSections(html) {
  * Sections -> events
  * ------------------------------------------------------------------ */
 
-function readDates(section, hourFor) {
+function readDates(section, hourFor, baseDate) {
   // The shop usually stays open after the event itself, so it only counts when nothing else is dated.
   const names = DATE_LABELS.filter((l) => section.fields[l]);
   const main = names.filter((l) => l !== "Event Shop");
   const lines = (main.length ? main : names)
     .flatMap((l) => section.fields[l])
-    .filter((l) => /\d{4}-\d{2}-\d{2}/.test(l));
+    .filter((l) => extractDates(l, baseDate).length > 0);
   const starts = [];
   const ends = [];
   let assumed = false;
   for (const line of lines) {
-    const found = [...line.matchAll(DATE_RE)];
-    const [s, e] = found;
-    let hour = s[2];
+    const [s, e] = extractDates(line, baseDate);
+    if (!s) continue;
+    let hour = s.hour;
     if (!hour) {
-      hour = hourFor(s[1]);
+      hour = hourFor(s.day);
       assumed = true;
     }
-    starts.push(`${s[1]}T${hour.padStart(5, "0")}:00${UTC_OFFSET}`);
-    if (e) ends.push(`${e[1]}T${(e[2] || "23:59").padStart(5, "0")}:00${UTC_OFFSET}`);
+    starts.push(`${s.day}T${hour}:00${UTC_OFFSET}`);
+    if (e) ends.push(`${e.day}T${e.hour || "23:59"}:00${UTC_OFFSET}`);
   }
   starts.sort();
   ends.sort();
   return {
     start: starts[0] || null,
     end: ends.at(-1) || null,
-    durationText: lines.join(" | ").replace(/ - (?=\d{4}-)/g, " ▸ "),
+    durationText: lines.join(" | ").replace(/ - (?=\d{4}-|\d{1,2}\/\d{1,2})/g, " ▸ "),
     assumed,
     offZone: lines.length > 0 && !lines.some((l) => /UTC-5\b/.test(l)),
   };
@@ -338,10 +363,13 @@ function readPacks(section, dates) {
 }
 
 /** An event with more than one dated line: story, hard mode, shop. */
-function readTimes(section) {
-  const names = DATE_LABELS.filter((l) => (section.fields[l] || []).some((x) => /\d{4}-/.test(x)));
+function readTimes(section, baseDate) {
+  const names = DATE_LABELS.filter((l) => (section.fields[l] || []).some((x) => extractDates(x, baseDate).length > 0));
   if (names.length < 2) return [];
-  return names.map((l) => ({ label: l, text: section.fields[l].filter((x) => /\d{4}-/.test(x)).join(" | ").replace(/ - (?=\d{4}-)/g, " ▸ ") }));
+  return names.map((l) => ({
+    label: l,
+    text: section.fields[l].filter((x) => extractDates(x, baseDate).length > 0).join(" | ").replace(/ - (?=\d{4}-|\d{1,2}\/\d{1,2})/g, " ▸ "),
+  }));
 }
 
 function inferCategory(s) {
@@ -360,8 +388,8 @@ function inferCategory(s) {
   return "Side Event";
 }
 
-function toEntry(section, hourFor) {
-  const dates = readDates(section, hourFor);
+function toEntry(section, hourFor, baseDate) {
+  const dates = readDates(section, hourFor, baseDate);
   const subtitle = section.heads.find((h) => isTitleLike(h)) || "";
   let kind = "event";
   if (section.fields.Price && section.fields.Contents) kind = "pack";
@@ -381,7 +409,7 @@ function toEntry(section, hourFor) {
     eligibility: (section.fields.Eligibility || []).join(" "),
     description: ["Event Intro", "System Intro", "Reward Info", "Garment Intro", "Characters Available", "Reminder"].flatMap((l) => section.fields[l] || []).filter((l) => !/\] Price:/.test(l)).join(" "),
     packs: readPacks(section, dates),
-    times: readTimes(section),
+    times: readTimes(section, baseDate),
     rewards: readRewards(section),
     img: section.img,
     text: section.text,
@@ -389,12 +417,13 @@ function toEntry(section, hourFor) {
 }
 
 function parseEntries(post, hourFor) {
+  const baseDate = postBaseDate(post);
   let packImg = null;
   const seen = new Set();
   const out = [];
   for (const s of parseSections(post.content)) {
     if (/^New Packs$/i.test(s.title)) packImg = s.img;
-    const entry = toEntry(s, hourFor);
+    const entry = toEntry(s, hourFor, baseDate);
     if (packImg && s.img === packImg) entry.kind = "pack";
     // Two sections can share a title: the main event and its sign-in.
     entry.key = seen.has(norm(entry.title)) && entry.subtitle ? `${entry.title}: ${entry.subtitle}` : entry.title;

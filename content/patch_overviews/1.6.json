@@ -1,0 +1,430 @@
+{
+  "version": "1.6",
+  "title": "Notes on Shuori",
+  "server": "global",
+  "meta": {
+    "bluepoch_post": 55
+  },
+  "events": [
+    {
+      "category": "Side Event",
+      "title": "Half-Year Anniversary Version Giveaway",
+      "tag": "Mini-Game",
+      "subtitle": "Decatone - [Till the Last Drop]",
+      "start": "2024-05-30T05:00:00-05:00",
+      "end": "2024-07-11T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-05-30 ▸ 2024-07-11 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 01.",
+      "description": "Log in during the event to get a free Decatone - [Till the Last Drop]. The Decatone can be used to summon 10 times in the banner [Till the Last Drop].",
+      "rewards": [],
+      "banner": "images/events/v1_6_bp_half_year_anniversary_version_giveaway.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Half-Year Anniversary · Treasures in the Ancient City I",
+      "tag": "Mini-Game",
+      "start": "2024-05-30T05:00:00-05:00",
+      "end": "2024-06-20T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-05-30 ▸ 2024-06-20 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 01.",
+      "description": "During the event, sign in for 10 days in total to get Unilog x10.",
+      "rewards": [],
+      "banner": "images/events/v1_6_bp_half_year_anniversary_treasures_in_the_ancient_city_i.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Half-Year Anniversary · Treasures in the Ancient City II",
+      "tag": "Mini-Game",
+      "start": "2024-06-20T05:00:00-05:00",
+      "end": "2024-07-11T04:59:00-05:00",
+      "duration_text": "2024-06-20 05:00 ▸ 2024-07-11 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 01.",
+      "description": "During the event, sign in for 10 days in total to get Unilog x10.",
+      "rewards": [],
+      "banner": "images/events/v1_6_bp_half_year_anniversary_treasures_in_the_ancient_city_ii.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Half-Year Anniversary · The Lost Dream",
+      "tag": "Mini-Game",
+      "start": "2024-05-30T05:00:00-05:00",
+      "end": "2024-07-11T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-05-30 ▸ 2024-07-11 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 01.",
+      "description": "Log in during the event to get An-an Lee's garment for free - [Between Clouds and Pine Trees].",
+      "rewards": [],
+      "banner": "images/events/v1_6_bp_half_year_anniversary_the_lost_dream.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Half-Year Anniversary · Gift of Shuori",
+      "tag": "Mini-Game",
+      "start": "2024-05-30T20:00:00-05:00",
+      "end": "2024-06-06T04:59:00-05:00",
+      "duration_text": "2024-05-30 20:00 ▸ 2024-06-06 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 04.",
+      "description": "Log in during the event to receive blessings and gifts from mysterious characters.",
+      "rewards": [
+        {
+          "item": "Collectibles",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v1_6_bp_half_year_anniversary_gift_of_shuori.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Half-Year Anniversary · Luster of Lights",
+      "tag": "Mini-Game",
+      "start": "2024-06-08T05:00:00-05:00",
+      "end": "2024-06-22T04:59:00-05:00",
+      "duration_text": "2024-06-08 05:00 ▸ 2024-06-22 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 01.",
+      "description": "During the event, sign in for a total of 10 days to get the limited Building - [Peach Garden], Clear Drops, Jars of Picrasma Candy, and Growth Materials.",
+      "rewards": [],
+      "banner": "images/events/v1_6_bp_half_year_anniversary_luster_of_lights.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Half-Year Anniversary · Furnace Store",
+      "tag": "Mini-Game",
+      "start": "2024-05-30T05:00:00-05:00",
+      "end": "2024-06-06T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-05-30 ▸ 2024-06-06 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 04.",
+      "description": "During the event, [Inscribed Pod] can be found via Psychube Shop, Bass Counter, Treble Counter, and Oneiric Shop. It offers rewards including rare materials.",
+      "rewards": [],
+      "banner": "images/events/v1_6_bp_half_year_anniversary_furnace_store.webp"
+    },
+    {
+      "category": "Version Event",
+      "title": "Main Event - Notes on Shuori",
+      "tag": "Event Story",
+      "start": "2024-05-30T05:00:00-05:00",
+      "end": "2024-07-11T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-05-30 ▸ 2024-07-08 04:59 (UTC-5) | After the version update on 2024-05-30 ▸ 2024-07-08 04:59 (UTC-5) | After the version update on 2024-05-30 ▸ 2024-07-08 04:59 (UTC-5) | After the version update on 2024-05-30 ▸ 2024-07-11 04:59 (UTC-5) | After the version update on 2024-05-30 ▸ 2024-07-08 04:59 (UTC-5) | [Prospect Mode]: 2024-06-06 05:00 ▸ 2024-07-08 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]. Clear Notes on Shuori NS. 09. Clear Notes on Shuori NS. 23.",
+      "description": "Stories and challenges of [Notes on Shuori] will be available during the event. Complete challenges and event tasks to obtain [Lucky Coins], and exchange them for rewards in the event shop. Complete tasks in [Coin Hunt] to obtain rewards during the event. The Prayers feature can be unlocked by clearing the event stages. Use [Paper Horses] to activate and enhance prayer effects. After Report Join the [Beast of Niuyang] challenges daily to earn points. The higher the floors, the more points can be earned. The best daily score will be added to the overall progress bar in [Gifts From Niuyang].",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Lucky Coins",
+          "count": null
+        },
+        {
+          "item": "Coin Hunt",
+          "count": null
+        },
+        {
+          "item": "Lucky Coins",
+          "count": null
+        },
+        {
+          "item": "Prayers",
+          "count": null
+        },
+        {
+          "item": "Limited Building - [Auspicious Omens]",
+          "count": null,
+          "icon": "images/items/building/11608.webp",
+          "rarity": 5
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        },
+        {
+          "item": "A Spring Fair",
+          "count": null
+        }
+      ],
+      "times": [
+        {
+          "label": "Event Time",
+          "text": "After the version update on 2024-05-30 ▸ 2024-07-08 04:59 (UTC-5) | After the version update on 2024-05-30 ▸ 2024-07-08 04:59 (UTC-5) | After the version update on 2024-05-30 ▸ 2024-07-08 04:59 (UTC-5) | After the version update on 2024-05-30 ▸ 2024-07-11 04:59 (UTC-5)"
+        },
+        {
+          "label": "Story Mode",
+          "text": "After the version update on 2024-05-30 ▸ 2024-07-08 04:59 (UTC-5) | [Prospect Mode]: 2024-06-06 05:00 ▸ 2024-07-08 04:59 (UTC-5)"
+        }
+      ],
+      "banner": "images/events/v1_6_bp_main_event_notes_on_shuori.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Jiu Niangzi · Light to the Tavern",
+      "tag": "Mini-Game",
+      "subtitle": "What will this unruly girl do in her journey of self-domestication?",
+      "start": "2024-05-30T05:00:00-05:00",
+      "end": "2024-07-11T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-05-30 ▸ 2024-07-11 04:59 (UTC-5)",
+      "eligibility": "Clear Notes on Shuori NS. 19.",
+      "description": "Brew it with a bowl of clean water for twenty-seven days, infused with a drop of worldliness and a hint of empathy. Rumor says this is the method to make the liquor of \"Xiangrui,\" but she has never tried it herself.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v1_6_bp_jiu_niangzi_light_to_the_tavern.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Getian · Flowing in the Wind",
+      "tag": "Mini-Game",
+      "start": "2024-06-20T05:00:00-05:00",
+      "end": "2024-07-11T04:59:00-05:00",
+      "duration_text": "2024-06-20 05:00 ▸ 2024-07-11 04:59 (UTC-5)",
+      "eligibility": "Clear Notes on Shuori NS. 23.",
+      "description": "The bird has been seeking answers from bones. He read the birth and death of so many bones until there was nothing else but silence, until he was given another name, until the village became a bustling city. He finally discovered that the answer could not be found in the mountains.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v1_6_bp_getian_flowing_in_the_wind.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Echoes in the Mountain - An adventure into the unknown.",
+      "tag": "Mini-Game",
+      "start": "2024-06-08T05:00:00-05:00",
+      "end": "2024-07-11T04:59:00-05:00",
+      "duration_text": "2024-06-08 05:00 ▸ 2024-07-11 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [Tender Is the Night].",
+      "description": "In the meanwhile, the Field Agent Squad led by Semmelweis is tasked with investigating a Manus branch. Guided by a faint melody, she ventures deep into enemy territory and finds that the truth is beyond her imagination—even her deepest secrets are known to her foe.",
+      "rewards": [
+        {
+          "item": "Crystal Casket",
+          "count": null
+        },
+        {
+          "item": "Limited Portrait",
+          "count": null
+        },
+        {
+          "item": "Gluttony",
+          "count": null
+        },
+        {
+          "item": "Greed",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v1_6_bp_echoes_in_the_mountain_an_adventure_into_the_unknown.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Mane's Bulletin",
+      "tag": "Content",
+      "subtitle": "New Investigation Target - Projection of Nightmare",
+      "start": "2024-06-06T05:00:00-05:00",
+      "end": "2024-07-11T04:59:00-05:00",
+      "duration_text": "2024-06-06 05:00 ▸ 2024-07-11 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time].",
+      "description": "\"Fortune favors the bold. Fight the arcane creatures posted on the bulletin board to win honor and wealth. For those with courage and insight, Mane's Bulletin is the place to go. Investigation Targets: [Projection of Nightmare], [Hypothesis of Exhibition], and [Marsh Creation]. [Mane's Trust] will also be open with various rewards available.\"",
+      "rewards": [
+        {
+          "item": "Gluttony",
+          "count": null
+        },
+        {
+          "item": "Greed",
+          "count": null
+        },
+        {
+          "item": "Polarization",
+          "count": null
+        },
+        {
+          "item": "Resonance Materials",
+          "count": null
+        },
+        {
+          "item": "Insight Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v1_6_bp_mane_s_bulletin.webp"
+    },
+    {
+      "category": "Anecdote",
+      "title": "New Anecdote",
+      "tag": "Anecdote",
+      "start": "2024-06-10T05:00:00-05:00",
+      "end": "2024-07-08T04:59:00-05:00",
+      "duration_text": "2024-06-10 05:00 ▸ 2024-07-07 04:59 (UTC-5) | 2024-06-10 05:00 ▸ 2024-06-24 04:59 (UTC-5) | 2024-06-24 05:00 ▸ 2024-07-08 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time].",
+      "description": "Time-worn photos hung in the darkroom. Ripples under a misty basin hold stories of the past, ready to resurface once more. Can you recall their memories?",
+      "rewards": [
+        {
+          "item": "5-star Psychube",
+          "count": null
+        },
+        {
+          "item": "Greed",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v1_6_bp_new_anecdote.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "[The Theft of the Rimet Cup] Time-Limited Rerun",
+      "tag": "Mini-Game",
+      "start": "2024-07-01T05:00:00-05:00",
+      "end": "2024-07-11T04:59:00-05:00",
+      "duration_text": "2024-07-01 05:00 ▸ 2024-07-11 04:59 (UTC-5) | 2024-07-01 05:00 ▸ 2024-07-08 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time].",
+      "description": "Stories and challenges of [The Theft of the Rimet Cup] will be available during the event. Complete challenges to obtain [Puppy Coins], and exchange them for rewards in the Souvenir Shop.",
+      "rewards": [
+        {
+          "item": "Puppy Coins",
+          "count": null
+        },
+        {
+          "item": "Unilogs",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "times": [
+        {
+          "label": "Event Time",
+          "text": "2024-07-01 05:00 ▸ 2024-07-11 04:59 (UTC-5)"
+        },
+        {
+          "label": "Event Stages",
+          "text": "2024-07-01 05:00 ▸ 2024-07-08 04:59 (UTC-5)"
+        },
+        {
+          "label": "Event Shop",
+          "text": "2024-07-01 05:00 ▸ 2024-07-11 04:59 (UTC-5)"
+        }
+      ],
+      "banner": "images/events/v1_6_bp_the_theft_of_the_rimet_cup_time_limited_rerun.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Andante of Music and Sound",
+      "tag": "Mini-Game",
+      "start": "2024-07-06T05:00:00-05:00",
+      "end": "2024-07-11T04:59:00-05:00",
+      "duration_text": "2024-07-06 05:00 ▸ 2024-07-11 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time].",
+      "description": "Look back at every footprint along the way.",
+      "rewards": [
+        {
+          "item": "Picrasma Candies",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v1_6_bp_andante_of_music_and_sound.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "[Till the Last Drop] Dushuo Festival Limited Banner",
+      "tag": "Mini-Game",
+      "start": "2024-05-30T05:00:00-05:00",
+      "end": "2024-07-11T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-05-30 ▸ 2024-07-11 04:59 (UTC-5)",
+      "description": "During the event, the following characters enjoy RATE UP: 6-star Jiu Niangzi (Mineral), 5-star Yenisei (Star), Click (Spirit). ※ [Till the Last Drop] is a [Dushuo Festival Limited Banner] and does NOT share guarantee with any other summoning events. ※ After the event, the [Dushuo Festival Limited Banner] guaranteed count will be cleared and will not carry over to other events. ※ Please tap the [Details] button in the bottom left corner of the summon page for more information. ※ The new limited character [Jiu Niangzi] will be exclusive to the [Dushuo Festival Limited Banner]. ※ [Yenisei] is a new non-limited character. She will be added to the permanent character banner after the v1.9 update. [Dushuo Festival Banner Reward] ※ Each summon in the [Dushuo Festival Limited Banner] grants Cassette of the Lost x1. You can consume Cassette of the Lost x200 in the [LIMITED SHOP] to unlock Jiu Niangzi. Yenisei, Click, and Insight Materials are also available. ※ Cassettes of the Lost will expire upon the closing of the [LIMITED SHOP]. Make sure you use your Cassettes of the Lost in time.",
+      "rewards": [],
+      "banner": "images/events/v1_6_bp_till_the_last_drop_dushuo_festival_limited_banner.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Summon Event: Over the New Leaf",
+      "tag": "Mini-Game",
+      "start": "2024-06-20T05:00:00-05:00",
+      "end": "2024-07-11T04:59:00-05:00",
+      "duration_text": "2024-06-20 05:00 ▸ 2024-07-11 04:59 (UTC-5)",
+      "description": "During the event, the following characters enjoy RATE UP: 6-star Getian (Beast), 5-star Bkornblume (Plant), X (Intelligence). ※ This is a [Time-Limited Character Banner] and shares the same guarantee with summoning events of the same type. ※ Please tap the [Details] button in the bottom left corner of the summon page for more information. ※ [Getian] is a new non-limited character. He will be added to the permanent character banner after the v1.9 update.",
+      "rewards": [],
+      "banner": "images/events/v1_6_bp_summon_event_over_the_new_leaf.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Summon Event: Revelation of the Water",
+      "tag": "Mini-Game",
+      "start": "2024-06-08T05:00:00-05:00",
+      "end": "2024-06-22T04:59:00-05:00",
+      "duration_text": "2024-06-08 05:00 ▸ 2024-06-22 04:59 (UTC-5)\"",
+      "description": "※ You can select two 6-star characters from the designated group as rate-up characters. ※ For 6-star summons, there's a 70% chance to get one of the selected 6-star characters. If the summoned 6-star is not one of the selected characters, the next 6-star summon will guarantee a selected rate-up 6-star. ※ [Revelation of the Water] is a [Time-Limited Event Banner] and does NOT share guarantee with any other summoning events. ※ After the event, the [Revelation of the Water Banner] guaranteed count will be cleared and will not carry over to other events. ※ Please tap the [Details] button in the bottom left corner of the summon page for more information.",
+      "rewards": [],
+      "banner": "images/events/v1_6_bp_summon_event_revelation_of_the_water.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Roar Jukebox",
+      "tag": "Shop",
+      "start": "2024-05-30T05:00:00-05:00",
+      "end": "2024-07-08T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-05-30 ▸ 2024-07-08 04:59 (UTC-5)",
+      "description": "During this event, Timekeepers can level up Decibel by completing tasks in ROAR JUKEBOX to gain an abundance of rewards. Unlock [Collector's Edition] to get Balloon Party's limited garment, [Folk Song of the Silver Butterfly], and Unilogs! Unlock [Deluxe Edition] to level up your Decibel by 10, get a limited portrait, Clear Drops, and Picrasma Candy! Level up your Decibel above 30 and unlock [Collector's Edition] to get Balloon Party's limited garment, [Folk Song of the Silver Butterfly]. Check out and wear your new garment on the character's garment interface.",
+      "rewards": [],
+      "banner": "images/events/v1_6_bp_roar_jukebox.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Garment Shop",
+      "tag": "Shop",
+      "start": "2024-05-30T05:00:00-05:00",
+      "end": "2024-07-11T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-05-30 ▸ 2024-07-11 04:59 (UTC-5)",
+      "description": "During the event, the following new garments will be for sale in [Garment Shop] for a limited time. [The Lost Dream] Series: [Galloping Across Time] - A Knight [The Lost Dream] Series: [Lady With Nao'E] - Druvis III Besides, the following garments will be for sale again in [Garment Shop]. [Carnival on the Pitch] Series: [The Universal Star] - Centurion [Carnival on the Pitch] Series: [The Fierce Fan] - Regulus [The Horror Show] Series: [Deep in the Curtains] - Sotheby [The Horror Show] Series: [Breathing in Silence] - X",
+      "rewards": [],
+      "packs": [
+        {
+          "name": "Galloping Across Time",
+          "character": "A Knight",
+          "price": "$9.99 / Crystal Drop x1,080",
+          "start": "2024-05-30T05:00:00-05:00",
+          "end": "2024-07-11T04:59:00-05:00"
+        },
+        {
+          "name": "Lady With Nao'E",
+          "character": "Druvis III",
+          "price": "$9.99 / Crystal Drop x1,080",
+          "start": "2024-05-30T05:00:00-05:00",
+          "end": "2024-07-11T04:59:00-05:00"
+        }
+      ],
+      "banner": "images/events/v1_6_bp_garment_shop.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Wilderness Shop",
+      "tag": "Content",
+      "start": "2024-05-30T05:00:00-05:00",
+      "end": "2024-07-11T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-05-30 ▸ 2024-07-11 04:59 (UTC-5)",
+      "description": "During the event, the [A New Day in Old Town] theme pack (partial) will be available in [Wilderness Shop] for a limited time! Also, the [Where Fog Remains] theme pack (partial) will be available in [Wilderness Shop] from 2024-07-01 05:00 to 2024-07-11 04:59 (UTC-5). [Wilderness New Features] 1. Added a feature that allows you to share your Wilderness layout with fellow Timekeepers. 2. Islands can now be unconnected to the Paleohall. 3. Added lighting and shadow effects. 4. Added nighttime effects to [Encounter the Wild], [Where Fog Remains], and [Forest of Silence] theme packs.",
+      "rewards": [],
+      "banner": "images/events/v1_6_bp_wilderness_shop.webp"
+    }
+  ]
+}

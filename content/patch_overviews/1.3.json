@@ -1,0 +1,282 @@
+{
+  "version": "1.3",
+  "title": "Journey to Mor Pankh",
+  "server": "global",
+  "meta": {
+    "bluepoch_post": 30
+  },
+  "events": [
+    {
+      "category": "Side Event",
+      "title": "[Journey to Mor Pankh] Event Intro",
+      "tag": "Mini-Game",
+      "start": "2024-01-18T05:00:00-05:00",
+      "end": "2024-02-29T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-01-18 ▸ 2024-02-26 04:59 (UTC-5) | After the version update on 2024-01-18 ▸ 2024-02-29 04:59 (UTC-5) | After the version update on 2024-01-18 ▸ 2024-02-26 04:59 (UTC-5) | 2024-01-25 05:00 ▸ 2024-02-26 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "Stories and challenges of [Journey to Mor Pankh] will be available during the event. Complete challenges and event tasks to obtain [Eternal Astrolabe], and exchange for rewards in the Event Shop. Complete tasks in [The Shining Navigators] to obtain rewards during the event. Complete [Stargazing Today] to find [Benefic]. Change its position on the astrolabe to get growth materials. Complete Astrology to get limited Wilderness Buildings and materials. During the event, Timekeeper can exchange for rewards in Shop by consuming [Eternal Astrolabe]. [Recommendations] New 6-star Psychube - [The Carat of a Heart], Unilog, partial event theme Islands and Buildings, Delicate Insight materials, Resonate materials, Dust, Sharpodonty, etc.",
+      "rewards": [
+        {
+          "item": "Clear Drop",
+          "count": null
+        },
+        {
+          "item": "Eternal Astrolabe",
+          "count": null
+        },
+        {
+          "item": "[The Shining Navigators] Event Intro",
+          "count": null
+        },
+        {
+          "item": "Eternal Astrolabe",
+          "count": null
+        },
+        {
+          "item": "[Vedic Astrology] Event Intro",
+          "count": null
+        },
+        {
+          "item": "Wilderness Building [Belated Moon of Victory]",
+          "count": null,
+          "icon": "images/items/building/11303.webp",
+          "rarity": 5
+        },
+        {
+          "item": "growth materials",
+          "count": null
+        },
+        {
+          "item": "Gift of Kubera",
+          "count": null
+        }
+      ],
+      "times": [
+        {
+          "label": "Duration",
+          "text": "After the version update on 2024-01-18 ▸ 2024-02-26 04:59 (UTC-5) | After the version update on 2024-01-18 ▸ 2024-02-29 04:59 (UTC-5)"
+        },
+        {
+          "label": "Story Mode",
+          "text": "After the version update on 2024-01-18 ▸ 2024-02-26 04:59 (UTC-5)"
+        },
+        {
+          "label": "Hard Mode",
+          "text": "2024-01-25 05:00 ▸ 2024-02-26 04:59 (UTC-5)"
+        }
+      ],
+      "banner": "images/events/v1_3_bp_journey_to_mor_pankh_event_intro.webp"
+    },
+    {
+      "category": "Character Story",
+      "title": "Character Story - Kaalaa Baunaa",
+      "tag": "Character Story",
+      "subtitle": "Between Dusts and Stars",
+      "start": "2024-01-18T05:00:00-05:00",
+      "end": "2024-02-08T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-01-18 ▸ 2024-02-08 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "There are always people reaching out for stars thousands of light-years away, even if it takes endless work, excessive coffee, and energy bars, and even if the stars will gradually stop twinkling before your eyes. This is the story of the stargazer. This is the story of Kaalaa Baunaa.",
+      "rewards": [
+        {
+          "item": "Growth materials",
+          "count": null
+        },
+        {
+          "item": "Clear Drop",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v1_3_bp_character_story_kaalaa_baunaa.webp"
+    },
+    {
+      "category": "Character Story",
+      "title": "Character Story - Shamane",
+      "tag": "Character Story",
+      "subtitle": "Bells Echoing in the Valley",
+      "start": "2024-02-08T05:00:00-05:00",
+      "end": "2024-02-29T04:59:00-05:00",
+      "duration_text": "2024-02-08 05:00 ▸ 2024-02-29 04:59 (UTC-5)",
+      "eligibility": "Complete Chapter Eight of the event story [Drown in Tears]",
+      "description": "A story of the past, about farewells, cycles, and renewal. New snow becomes streams, and the life cycle of wolves and deer continues endlessly. He once lost himself here, amid ashes, thorns, and memories. The valley has its own language, and he learned how to listen, how to step into the resounding symphony.",
+      "rewards": [
+        {
+          "item": "Growth materials",
+          "count": null
+        },
+        {
+          "item": "Clear Drop",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v1_3_bp_character_story_shamane.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "During Dīpa Festival I",
+      "tag": "Mini-Game",
+      "start": "2024-01-18T05:00:00-05:00",
+      "end": "2024-02-08T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-01-18 ▸ 2024-02-08 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 01.",
+      "description": "During the event, sign in for 7 days in total to get Unilog x7.",
+      "rewards": [],
+      "banner": "images/events/v1_3_bp_during_dipa_festival_i.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "During Dīpa Festival II",
+      "tag": "Mini-Game",
+      "start": "2024-02-08T05:00:00-05:00",
+      "end": "2024-02-29T04:59:00-05:00",
+      "duration_text": "2024-02-08 05:00 ▸ 2024-02-29 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 01.",
+      "description": "During the event, sign in for 7 days in total to get Unilog x7.",
+      "rewards": [],
+      "banner": "images/events/v1_3_bp_during_dipa_festival_ii.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Shamane's Left Arm",
+      "tag": "Mini-Game",
+      "start": "2024-02-08T05:00:00-05:00",
+      "end": "2024-02-22T04:59:00-05:00",
+      "duration_text": "2024-02-08 05:00 ▸ 2024-02-22 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "Shamane has a cool and practical arm. But something goes wrong with it. Ignite the pine branches, play the divine drum, and listen to the language of beasts. His left arm will once again be as firm as a tree and agile as an ape.",
+      "rewards": [
+        {
+          "item": "Growth materials",
+          "count": null
+        },
+        {
+          "item": "Clear Drop",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v1_3_bp_shamane_s_left_arm.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Mysterious Waves",
+      "tag": "Mini-Game",
+      "start": "2024-02-22T05:00:00-05:00",
+      "end": "2024-02-29T04:59:00-05:00",
+      "duration_text": "2024-02-22 05:00 ▸ 2024-02-29 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "The momentary disturbance in the ionosphere brought about a fortunate encounter. Thus, a greeting spans across time and clouds, reaching towards you. A friend destined to be known sends greetings to you.",
+      "rewards": [
+        {
+          "item": "Picrasma Candy",
+          "count": null
+        },
+        {
+          "item": "growth materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v1_3_bp_mysterious_waves.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Time-Limited Seasonal Challenge - UTTU Flash Gathering: The First Epic",
+      "tag": "Content",
+      "start": "2024-02-08T05:00:00-05:00",
+      "end": "2024-02-29T04:59:00-05:00",
+      "duration_text": "2024-02-08 05:00 ▸ 2024-02-29 04:59 (UTC-5) | 2024-02-08 05:00 ▸ 2024-02-22 04:59 (UTC-5) | 2024-02-15 05:00 ▸ 2024-02-22 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [Nouvelles et Textes pour Rien]",
+      "description": "A new special reading challenge, an invitation from the well-known journal <UTTU> among Arcanists. From copperplate printing to ancient pattra leaves, readers recite poems; myths are not only about ancient times. Let's not forget the popular FAME Card collection activity!",
+      "rewards": [
+        {
+          "item": "Leilani's garment - [The Adventure on The Mountains]",
+          "count": null
+        },
+        {
+          "item": "limited Portrait",
+          "count": null
+        },
+        {
+          "item": "Crystal Casket",
+          "count": null
+        },
+        {
+          "item": "growth materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v1_3_bp_time_limited_seasonal_challenge_uttu_flash_gathering_the.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Roar Jukebox: Caravan Music",
+      "tag": "Shop",
+      "start": "2024-01-18T05:00:00-05:00",
+      "end": "2024-02-26T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-01-18 ▸ 2024-02-26 04:59 (UTC-5)",
+      "description": "During this event, Timekeepers can level up Decibel by completing tasks in ROAR JUKEBOX and gain abundant rewards. Unlock [Collector's Edition] to get Matilda's limited garment, [The Genius's Holiday], and Unilogs. Unlock [Deluxe Edition] to level up your Decibel by 10, get limited portrait, Clear Drop, and Picrasma Candy! Level up your Decibel above 30 and unlock [Collector's Edition] to get a time-limited garment of Matilda, [The Genius's Holiday]. Check and wear your new garment on the character's garment interface.",
+      "rewards": [],
+      "banner": "images/events/v1_3_bp_roar_jukebox_caravan_music.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "New Garments [Visitors to the South]",
+      "tag": "Shop",
+      "start": "2024-01-18T05:00:00-05:00",
+      "end": "2024-02-29T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-01-18 ▸ 2024-02-29 04:59 (UTC-5)",
+      "description": "During the event, the following new garments can be purchased from [Garment Shop] for a limited time. ・\"Visitors to the South\" Series Garments: [The Young Dog and The Sea] - Pickles ・\"Visitors to the South\" Series Garments: [Roaming in Delhi] - Tennant",
+      "rewards": [],
+      "banner": "images/events/v1_3_bp_new_garments_visitors_to_the_south.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "New theme pack for Wilderness [Dīpa Festival]",
+      "tag": "Shop",
+      "start": "2024-01-18T05:00:00-05:00",
+      "end": "2024-02-29T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-01-18 ▸ 2024-02-29 04:59 (UTC-5)",
+      "description": "During the event, the new theme pack (partial) will be available in the Wilderness shop for a limited time.",
+      "rewards": [],
+      "group": "New Garments [Visitors to the South]",
+      "banner": "images/events/v1_3_bp_new_theme_pack_for_wilderness_dipa_festival.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Spring Greetings",
+      "tag": "Mini-Game",
+      "start": "2024-02-09T07:00:00-05:00",
+      "end": "2024-02-16T04:59:00-05:00",
+      "duration_text": "2024-02-09 07:00 – 2024-02-16 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 01.",
+      "description": "",
+      "rewards": [],
+      "banner": "images/events/v1_3_bp_spring_greetings.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Journey to Mor Pankh Gift Pack",
+      "tag": "Mini-Game",
+      "subtitle": "Twinkle of the Stars",
+      "start": "2024-01-18T05:00:00-05:00",
+      "end": "2024-02-29T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-01-18 ▸ 2024-02-29 4:59 (UTC-5) | After the version update on 2024-01-18 ▸ 2024-02-29 4:59 (UTC-5) | After the version update on 2024-01-18 ▸ 2024-02-29 4:59 (UTC-5) | After the version update on 2024-01-18 ▸ 2024-02-29 4:59 (UTC-5) | After the version update on 2024-01-18 ▸ 2024-02-29 4:59 (UTC-5) | After the version update on 2024-01-18 ▸ 2024-02-08 4:59 (UTC-5) | 2024-02-8 5:00 ▸ 2024-02-29 4:59 (UTC-5) | 2024-02-08 5:00 ▸ 2024-02-29 4:59 (UTC-5) | 2024-02-08 5:00 ▸ 2024-02-29 4:59 (UTC-5) | 2024-02-08 5:00 ▸ 2024-02-22 4:59 (UTC-5)",
+      "description": "",
+      "rewards": [],
+      "banner": "images/events/v1_3_bp_journey_to_mor_pankh_gift_pack.webp"
+    }
+  ],
+  "banners": [
+    {
+      "title": "Summon Event [That Steady Evening Star]",
+      "type": "",
+      "start": "2024-01-18T05:00:00-05:00",
+      "end": "2024-02-08T04:59:00-05:00"
+    },
+    {
+      "title": "Summon Event [Back to Where Snow Thaws]",
+      "type": "",
+      "start": "2024-02-08T05:00:00-05:00",
+      "end": "2024-02-29T04:59:00-05:00"
+    }
+  ]
+}

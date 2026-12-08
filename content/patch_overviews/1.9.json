@@ -1,0 +1,469 @@
+{
+  "version": "1.9",
+  "title": "Version 1.9",
+  "server": "global",
+  "meta": {
+    "bluepoch_post": 87
+  },
+  "events": [
+    {
+      "category": "Side Event",
+      "title": "Log in to get a new 6-star character for free",
+      "tag": "Freebies",
+      "start": "2024-09-19T05:00:00-05:00",
+      "end": "2024-10-31T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-09-19 ▸ 2024-10-31 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 01",
+      "description": "Log in during the event and obtain new 6-star character [Semmelweis] for free.",
+      "rewards": [],
+      "banner": "images/events/v1_9_bp_log_in_to_get_a_new_6_star_character_for_free.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "A Path to the Future Log in to obtain Summon x10",
+      "tag": "Freebies",
+      "start": "2024-09-19T05:00:00-05:00",
+      "end": "2024-10-31T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-09-19 ▸ 2024-10-31 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 01",
+      "description": "During the event, log in and obtain Decatone - [Thoughts in Cylinder] for 10 summons in [Thoughts in Cylinder] Banner.",
+      "rewards": [],
+      "banner": "images/events/v1_9_bp_a_path_to_the_future_log_in_to_obtain_summon_x10.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Footprints in the Rain I",
+      "tag": "Mini-Game",
+      "start": "2024-09-19T05:00:00-05:00",
+      "end": "2024-10-10T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-09-19 ▸ 2024-10-10 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 01",
+      "description": "During the event, sign in for 10 days to get a total of Unilog x10.",
+      "rewards": [],
+      "banner": "images/events/v1_9_bp_footprints_in_the_rain_i.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Footprints in the Rain II",
+      "tag": "Mini-Game",
+      "start": "2024-10-10T05:00:00-05:00",
+      "end": "2024-10-31T04:59:00-05:00",
+      "duration_text": "2024-10-10 05:00 ▸ 2024-10-31 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 01",
+      "description": "During the event, sign in for 10 days to get a total of Unilog x10.",
+      "rewards": [],
+      "banner": "images/events/v1_9_bp_footprints_in_the_rain_ii.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Final Exam - Log in to obtain [Matilda]",
+      "tag": "Freebies",
+      "start": "2024-09-19T05:00:00-05:00",
+      "end": "2024-10-31T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-09-19 ▸ 2024-10-31 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 01",
+      "description": "During the event, log in and obtain 5-star character [Matilda] for free.",
+      "rewards": [],
+      "banner": "images/events/v1_9_bp_final_exam_log_in_to_obtain_matilda.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "First Year Monument",
+      "tag": "Mini-Game",
+      "start": "2024-10-21T05:00:00-05:00",
+      "end": "2024-11-11T04:59:00-05:00",
+      "duration_text": "2024-10-21 05:00 ▸ 2024-11-11 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 01",
+      "description": "During the event, sign in for a total of 10 days to get Clear Drop x500, Jar of Picrasma Candy (time-limited) x10, and collectible: \"Dalpo No.1\" Tape Recorder.",
+      "rewards": [],
+      "banner": "images/events/v1_9_bp_first_year_monument.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Dust and Treasure",
+      "tag": "Mini-Game",
+      "start": "2024-09-19T05:00:00-05:00",
+      "end": "2024-09-26T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-09-19 ▸ 2024-09-26 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 04",
+      "description": "Oh, it here! Me thot it gone forevar! During the event, claim advanced materials and other rewards through Wilderness.",
+      "rewards": [],
+      "banner": "images/events/v1_9_bp_dust_and_treasure.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Anniversary Exclusive Pack",
+      "tag": "Mini-Game",
+      "subtitle": "Souvenir of Companionship",
+      "start": "2024-09-19T05:00:00-05:00",
+      "end": "2024-10-31T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-09-19 ▸ 2024-10-31 04:59 (UTC-5)",
+      "description": "",
+      "rewards": [],
+      "banner": "images/events/v1_9_bp_anniversary_exclusive_pack.webp"
+    },
+    {
+      "category": "Version Event",
+      "title": "Complete the main story Chapter 6 [E lucevan le stelle]",
+      "tag": "Event Story",
+      "subtitle": "Main Event",
+      "start": "2024-09-19T05:00:00-05:00",
+      "end": "2024-10-28T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-09-19 ▸ 2024-10-28 04:59 (UTC-5) | After the version update on 2024-09-19 ▸ 2024-10-28 04:59 (UTC-5)",
+      "eligibility": "Complete main story chapter [In Our Time] Beginning of the End: Complete main story 7TH. 21 [A Homage Paid] Final Replay: Complete main story 7TH. 30 [And Now, the Curtain Call]",
+      "description": "New main story chapter [Vereinsamt] and battles will be available during the event. Consume Cellular Activity in main story battles, Insight, and Resource (excluding \"Reflections\" stages) to gain [Daily Meal] and possibly gain [Picrasma Gummy]. [Daily Meal] can be used to exchange for event rewards in event shop [Vending Machines]. ※[Picrasma Gummy]: Bear-shaped candies, always the first to sell out. It restores a small amount of Cellular Activity, yet its shelf life is short. Enjoy it before it expires! ※The battle consists of two stages: [Deployment] and [Breakout]. Capture 3 points in [Deployment] to advance to [Breakout]. Defeat all enemies in [Breakout] to clear the stage. ※During [Deployment], some ally characters will join your team after you capture the corresponding points. Use their support skills strategically to boost your firepower in [Breakout]. ※[Final Replay] has three difficulty levels. Players must complete one level to unlock the next. Entering the battle consumes [Medal Fluid], which can be obtained through consuming Cellular Activity in main story battles, Insight, and Resource (excluding \"Reflections\" stages) until the maximum is reached. ※1st Clearance reward will only be claimed after completing [Breakout].",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Daily Meal",
+          "count": null
+        },
+        {
+          "item": "Picrasma Gummy",
+          "count": null
+        },
+        {
+          "item": "Beginning of the End",
+          "count": null
+        }
+      ],
+      "times": [
+        {
+          "label": "Duration",
+          "text": "After the version update on 2024-09-19 ▸ 2024-10-28 04:59 (UTC-5)"
+        },
+        {
+          "label": "Event Duration",
+          "text": "After the version update on 2024-09-19 ▸ 2024-10-28 04:59 (UTC-5)"
+        },
+        {
+          "label": "Event Shop",
+          "text": "After the version update on 2024-09-19 ▸ 2024-10-31 (UTC-5)"
+        }
+      ],
+      "banner": "images/events/v1_9_bp_complete_the_main_story_chapter_6_e_lucevan_le_stelle.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "24h Before the \"Storm\"",
+      "tag": "Mini-Game",
+      "start": "2024-09-19T05:00:00-05:00",
+      "end": "2024-10-28T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-09-19 ▸ 2024-10-28 04:59 (UTC-5)",
+      "description": "Complete tasks in [24h Before the \"Storm\"] to obtain rewards during the event.",
+      "rewards": [
+        {
+          "item": "Daily Meal",
+          "count": null
+        }
+      ],
+      "group": "Complete the main story Chapter 6 [E lucevan le stelle]",
+      "banner": "images/events/v1_9_bp_complete_the_main_story_chapter_6_e_lucevan_le_stelle.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Vending Machines",
+      "tag": "Mini-Game",
+      "start": "2024-09-19T05:00:00-05:00",
+      "end": "2024-10-28T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-09-19 ▸ 2024-10-28 04:59 (UTC-5)",
+      "eligibility": "Complete main story [Nouvelles et Textes pour Rien] [Availability] After the version update on 2024-09-19 (UTC-5) [Details] ※After completing main story Chapter 3, new difficulty level \"Breezy\" will be unlocked for a more relaxed gameplay experience. ※In \"Breezy\" mode, players can clear the stages without consuming Cellular Activity, but gain reduced Clear Drops and materials. ※Players clearing the stages with [Story] mode will also receive the rewards from [Breezy] mode. ※Players who have already completed stages in [Story] mode before the update of v1.9 will receive the Clear Drops from [Breezy] mode for the stages they've cleared. Find those rewards in [Past Rewards].",
+      "description": "During the event, you can exchange for rewards in [Vending Machines] by consuming [Daily Meal].",
+      "rewards": [
+        {
+          "item": "New 6-star Psychube - [Steps Forward]",
+          "count": null
+        },
+        {
+          "item": "Gluttony",
+          "count": null
+        },
+        {
+          "item": "Crystal Casket",
+          "count": null
+        },
+        {
+          "item": "Unilog",
+          "count": null
+        },
+        {
+          "item": "Islands and Buildings from Wilderness theme pack [Silver Fantasy]",
+          "count": null
+        },
+        {
+          "item": "Delicate Insight materials",
+          "count": null
+        },
+        {
+          "item": "Resonance materials",
+          "count": null
+        },
+        {
+          "item": "Dust",
+          "count": null
+        },
+        {
+          "item": "Sharpodonty",
+          "count": null
+        },
+        {
+          "item": "etc",
+          "count": null
+        },
+        {
+          "item": "New Difficulty Level of Main Story: Breezy",
+          "count": null
+        }
+      ],
+      "group": "Complete the main story Chapter 6 [E lucevan le stelle]",
+      "banner": "images/events/v1_9_bp_complete_the_main_story_chapter_6_e_lucevan_le_stelle.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Lucy - Flying to the Past",
+      "tag": "Mini-Game",
+      "start": "2024-09-19T05:00:00-05:00",
+      "end": "2024-10-31T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-09-19 ▸ 2024-10-31 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "She crosses rivers, boarding small boats, enduring the lengthy voyages of time, without ever looking back, until she merges back into the sea, and the waterbirds take flight.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v1_9_bp_lucy_flying_to_the_past.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Kakania - Through the Glass",
+      "tag": "Mini-Game",
+      "start": "2024-10-10T05:00:00-05:00",
+      "end": "2024-10-31T04:59:00-05:00",
+      "duration_text": "2024-10-10 05:00 ▸ 2024-10-31 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "From a merciless destruction, from the fragments of yesteryears, she sees truth.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v1_9_bp_kakania_through_the_glass.webp"
+    },
+    {
+      "category": "Anecdote",
+      "title": "Semmelweis - The Third Circumstance",
+      "tag": "Anecdote",
+      "start": "2024-09-28T05:00:00-05:00",
+      "end": "2024-10-26T04:59:00-05:00",
+      "duration_text": "2024-09-28 05:00 ▸ 2024-10-12 04:59 (UTC-5) | 2024-10-12 05:00 ▸ 2024-10-26 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "Time-worn photos hung in the darkroom. Ripples under a misty basin hold stories of the past, ready to resurface once more. Can you recall those memories? The Anecdotes of Eagle and Semmelweis are coming soon.",
+      "rewards": [
+        {
+          "item": "5-star Psychubes",
+          "count": null
+        },
+        {
+          "item": "Greed",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v1_9_bp_semmelweis_the_third_circumstance.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Mane's Bulletin - Challenge Events",
+      "tag": "Content",
+      "start": "2024-09-26T05:00:00-05:00",
+      "end": "2024-10-31T04:59:00-05:00",
+      "duration_text": "2024-09-26 05:00 ▸ 2024-10-31 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "Fortune favors the bold. Fight the arcane creatures posted on the bulletin board to win honor and wealth. For those with courage and insight, Mane's Bulletin is the place to go. Investigation targets: [Darkness of the Abyss], [Echoes of Opera], [Projection of Nightmares].",
+      "rewards": [
+        {
+          "item": "Gluttony",
+          "count": null
+        },
+        {
+          "item": "Greed",
+          "count": null
+        },
+        {
+          "item": "Polarization",
+          "count": null
+        },
+        {
+          "item": "Resonance Materials",
+          "count": null
+        },
+        {
+          "item": "Insight Materials",
+          "count": null
+        },
+        {
+          "item": "※Extra rewards: Crystal Casket",
+          "count": null
+        },
+        {
+          "item": "Sonorous Knell",
+          "count": null
+        },
+        {
+          "item": "HF Polarization",
+          "count": null
+        },
+        {
+          "item": "Enlighten Ⅳ",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v1_9_bp_mane_s_bulletin_challenge_events.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Fire Thieves - UTTU Spotlight Edition",
+      "tag": "Content",
+      "start": "2024-10-10T05:00:00-05:00",
+      "end": "2024-10-31T04:59:00-05:00",
+      "duration_text": "[UTTU Joint Sales Outlet: Area 1–5] 2024-10-10 05:00 ▸ 2024-10-24 04:59 (UTC-5) | [UTTU Joint Sales Outlet: Area 6] 2024-10-17 05:00 ▸ 2024-10-24 04:59 (UTC-5) | [UTTU Shop] 2024-10-10 05:00 ▸ 2024-10-31 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [Nouvelles et Textes pour Rien].",
+      "description": "UTTU, one of the most popular events among all arcanists, is returning! Whether it's on a remote island or in a towering research center, the location doesn't matter anymore. The time for knowledge has finally arrived! Why fear a little rain, when the seed has already been sown?",
+      "rewards": [
+        {
+          "item": "Mesmer Jr.'s Garment - [A Day to Rest]",
+          "count": null
+        },
+        {
+          "item": "Limited Portrait",
+          "count": null
+        },
+        {
+          "item": "Crystal Casket",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v1_9_bp_fire_thieves_uttu_spotlight_edition.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Flea Market & Gold Rush",
+      "tag": "Mini-Game",
+      "start": "2024-10-26T05:00:00-05:00",
+      "end": "2024-10-31T04:59:00-05:00",
+      "duration_text": "2024-10-26 05:00 ▸ 2024-10-31 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "Hustle and bustle, rubbing elbows, all for the thrill of cheap little surprises.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Picrasma Candy",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v1_9_bp_flea_market_gold_rush.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Thoughts in Cylinder - Anniversary Limited Banner",
+      "tag": "Mini-Game",
+      "start": "2024-09-19T05:00:00-05:00",
+      "end": "2024-10-31T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-09-19 ▸ 2024-10-31 04:59 (UTC-5)",
+      "description": "During the event, the following characters enjoy RATE UP: 6-star Lucy (Intelligence), 5-star Necrologist (Mineral), and 5-star X (Intelligence). ※The Anniversary Limited Banner [Thoughts in Cylinder] does NOT share guarantee with any other summoning events. ※[Lucy], as a new anniversary limited character, will only appear in the [Anniversary Limited Banner]. ※After the event, the [Anniversary Limited Banner] guaranteed count will be cleared and will not carry over to other events. ※Please tap the [Details] button in the bottom left corner of the summon page for more information. [Anniversary Banner Reward] ※In [Anniversary Limited Banner], each Summon will grant a [Cassette of the Lost]. 200 [Cassette of the Lost] can be exchanged for one Lucy in the Limited Shop. 5-star character Necrologist, X, and Growth Materials are also available in the Limited Shop. ※[Cassette of the Lost] will expire upon the closing of the Limited Shop. Make sure you use your [Cassette of the Lost] in time.",
+      "rewards": [],
+      "banner": "images/events/v1_9_bp_thoughts_in_cylinder_anniversary_limited_banner.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "[Observation into the Mirrors] - Summoning Event",
+      "tag": "Mini-Game",
+      "start": "2024-10-10T05:00:00-05:00",
+      "end": "2024-10-31T04:59:00-05:00",
+      "duration_text": "2024-10-10 05:00 ▸ 2024-10-31 04:59 (UTC-5)",
+      "description": "During the event, the following characters enjoy RATE UP: 6-star Kakania (Plant), 5-star Satsuki (Plant), 5-star Diggers (Plant). ※This is a [Time-Limited Character Banner] and shares the same guarantee with summoning events of the same type. ※[Kakania] is a new non-limited character and will be added to the permanent character banner after the v2.2 update. ※Please tap the [Details] button in the bottom left corner of the summon page for more information.",
+      "rewards": [],
+      "banner": "images/events/v1_9_bp_observation_into_the_mirrors_summoning_event.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Promise of the Water",
+      "tag": "Mini-Game",
+      "start": "2024-09-21T05:00:00-05:00",
+      "end": "2024-10-12T04:59:00-05:00",
+      "duration_text": "2024-09-21 05:00 ▸ 2024-10-12 04:59 (UTC-5)",
+      "description": "※Players may choose one from the designated 6-star characters for Rate-Up. ※This banner offers a 50% discount for the first Summon x10 (the first Summon x10 requires only 5 Unilogs). ※For 6-star summons, there's a 50% chance to get the 6-star character of your choice. If the summoned 6-star isn't the character of your choice, the next 6-star summon will guarantee to be it. ※[Promise of the Water] is a [Time-Limited Event Banner] and doesn't share the guarantee count with other banners. ※After the event, the [Promise of the Water] guaranteed count will be cleared and will not carry over to other events. ※Please tap the [Details] button in the bottom left corner of the summon page for more information. [Designated 6-Star Characters] Sotheby, A Knight, Regulus, Voyager, Eternity, Druvis III, Lilya, An-an Lee, Centurion, Medicine Pocket, Ms. NewBabel, Melania, Pickles, Tooth Fairy, Jessica, Shamane, Kaalaa Baunaa, 37, 6, Spathodea, Ezra, Getian, and Semmelweis. [Note] In v1.9, all Time-Limited Banners are scheduled as below: 2024-09-24 Update: Medicine Pocket, Horropedia, Charlie 2024-10-08 Update: Tooth Fairy, Yenisei, Bkornblume 2024-10-22 Update: Voyager, Kanjira, Baby Blue",
+      "rewards": [],
+      "banner": "images/events/v1_9_bp_promise_of_the_water.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Roar Jukebox: Back to the Beyond",
+      "tag": "Shop",
+      "start": "2024-09-19T05:00:00-05:00",
+      "end": "2024-10-28T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-09-19 ▸ 2024-10-28 04:59 (UTC-5)",
+      "description": "During this event, Timekeeper can increase Decibel Level by completing tasks in Roar Jukebox and gain abundant rewards. Unlock [Collector's Edition] to get Desert Flannel's limited garment, [Call of the Wild], and Unilogs. Unlock [Deluxe Edition] to increase your Decibel Level by 10, get limited portrait, Clear Drops, and Jars of Picrasma Candy! Increase your Decibel Level to 30 and unlock [Collector's Edition] to get Desert Flannel's limited garment, [Call of the Wild]. You can check and put on the new garment on the character's garment interface. [Note] ※Starting with v1.9, players will receive extra Crystal Casket x1 upon purchase of [Collector's Edition]; extra Crystal Casket x1 and Sonorous Knell x5 upon purchase of [Deluxe Edition]. ※Starting with v1.9, unlocking [Deluxe Edition] will provide Jar of Picrasma Candy x3 instead of Picrasma Candy x5.",
+      "rewards": [],
+      "banner": "images/events/v1_9_bp_roar_jukebox_back_to_the_beyond.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Wind of the New World - New Garment Available",
+      "tag": "Shop",
+      "subtitle": "Garment Shop",
+      "start": "2024-09-19T05:00:00-05:00",
+      "end": "2024-10-31T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-09-19 ▸ 2024-10-31 04:59 (UTC-5)",
+      "description": "",
+      "rewards": [],
+      "banner": "images/events/v1_9_bp_wind_of_the_new_world_new_garment_available.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Silver Fantasy - New Wilderness Theme Pack",
+      "tag": "Shop",
+      "start": "2024-09-19T05:00:00-05:00",
+      "end": "2024-10-31T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-09-19 ▸ 2024-10-31 04:59 (UTC-5)",
+      "description": "Being in a silver ocean, we need intuition, prophecy, and fantasy more than ever. [Details] During the event, the [Silver Fantasy] theme pack (partial) will be available in [Wilderness Shop] for a limited time! Besides, the [Where Fog Remains] theme pack (partial) will also be available in [Wilderness Shop] permanently.",
+      "rewards": [],
+      "group": "Wind of the New World - New Garment Available",
+      "banner": "images/events/v1_9_bp_silver_fantasy_new_wilderness_theme_pack.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "New Packs",
+      "tag": "Shop",
+      "start": "2024-09-19T05:00:00-05:00",
+      "end": "2024-10-31T04:59:00-05:00",
+      "description": "",
+      "isShopPass": true,
+      "rewards": []
+    }
+  ]
+}

@@ -1,0 +1,509 @@
+{
+  "version": "2.0",
+  "title": "Floor it! To the Golden City",
+  "server": "global",
+  "meta": {
+    "bluepoch_post": 97
+  },
+  "events": [
+    {
+      "category": "Version Event",
+      "title": "Welcome to the rapidly changing 90s! There's plenty to keep you busy: claim a badge, visit the New Age Market, pick up that blue scarf, or perhaps pray for the Sufferer. THEIR celebration is just around the corner.",
+      "tag": "Event Story",
+      "subtitle": "Main Event",
+      "start": "2024-10-31T05:00:00-05:00",
+      "end": "2024-12-02T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-10-31 ▸ 2024-12-02 04:59 (UTC-5) | 2024-11-07 05:00 ▸ 2024-12-02 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "Stories and challenges of [Floor it! To the Golden City] will be available during the event. Complete challenges and event tasks to obtain [Spiritual Crystal Cluster] and exchange for rewards in the event shop.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Spiritual Crystal Clusters",
+          "count": null
+        }
+      ],
+      "times": [
+        {
+          "label": "Story Mode",
+          "text": "After the version update on 2024-10-31 ▸ 2024-12-02 04:59 (UTC-5)"
+        },
+        {
+          "label": "Hard Mode",
+          "text": "2024-11-07 05:00 ▸ 2024-12-02 04:59 (UTC-5)"
+        }
+      ],
+      "banner": "images/events/v2_0_bp_welcome_to_the_rapidly_changing_90s_there_s_plenty_to_ke.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Alleyway Graffiti",
+      "tag": "Mini-Game",
+      "start": "2024-10-31T05:00:00-05:00",
+      "end": "2024-12-02T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-10-31 ▸ 2024-12-02 04:59 (UTC-5)",
+      "eligibility": "Clear event chapter FT. 22 [Unanswered Door]",
+      "description": "※ Once the mode is open, you can enter via the restaurant icon on the right side of the event map. ※ Come to [Tang's Restaurant], and you'll see graffiti on the wall, recording what has happened here. ※ After recalling the stories of the past, proceed to the event map to complete the challenges or play the story. ※ When you're done, return to the graffiti wall in [Tang's Restaurant] and repaint the unlocked parts to receive rewards.",
+      "rewards": [
+        {
+          "item": "3-star arcanist [Pioneer]",
+          "count": null
+        },
+        {
+          "item": "event building [Tang's Restaurant]",
+          "count": null,
+          "icon": "images/items/building/12021.webp",
+          "rarity": 5
+        }
+      ],
+      "group": "Welcome to the rapidly changing 90s! There's plenty to keep you busy: claim a badge, visit the New Age Market, pick up that blue scarf, or perhaps pray for the Sufferer. THEIR celebration is just around the corner.",
+      "banner": "images/events/v2_0_bp_welcome_to_the_rapidly_changing_90s_there_s_plenty_to_ke.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Disco Calendar",
+      "tag": "Mini-Game",
+      "start": "2024-10-31T05:00:00-05:00",
+      "end": "2024-12-02T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-10-31 ▸ 2024-12-02 04:59 (UTC-5)",
+      "description": "Complete tasks in [Disco Calendar] to obtain rewards during the event.",
+      "rewards": [],
+      "group": "Welcome to the rapidly changing 90s! There's plenty to keep you busy: claim a badge, visit the New Age Market, pick up that blue scarf, or perhaps pray for the Sufferer. THEIR celebration is just around the corner.",
+      "banner": "images/events/v2_0_bp_welcome_to_the_rapidly_changing_90s_there_s_plenty_to_ke.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Spiritual Crystal Cluster",
+      "tag": "Mini-Game",
+      "subtitle": "Convergence of Pneuma",
+      "start": "2024-10-31T05:00:00-05:00",
+      "end": "2024-12-05T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-10-31 ▸ 2024-12-05 04:59 (UTC-5)",
+      "description": "During the event, you can exchange for rewards in the event shop by consuming [Spiritual Crystal Cluster].",
+      "rewards": [
+        {
+          "item": "New 6-star Psychube: [Starlight Wellspring]",
+          "count": null
+        },
+        {
+          "item": "Gluttony",
+          "count": null
+        },
+        {
+          "item": "Crystal Casket",
+          "count": null
+        },
+        {
+          "item": "Unilog",
+          "count": null
+        },
+        {
+          "item": "part of [Neon Twilight] themed Islands and Buildings",
+          "count": null
+        },
+        {
+          "item": "Advanced Insight Materials",
+          "count": null
+        },
+        {
+          "item": "Advanced Resonance Materials",
+          "count": null
+        },
+        {
+          "item": "Dust",
+          "count": null
+        },
+        {
+          "item": "Sharpodonty",
+          "count": null
+        },
+        {
+          "item": "etc",
+          "count": null
+        }
+      ],
+      "group": "Welcome to the rapidly changing 90s! There's plenty to keep you busy: claim a badge, visit the New Age Market, pick up that blue scarf, or perhaps pray for the Sufferer. THEIR celebration is just around the corner.",
+      "banner": "images/events/v2_0_bp_welcome_to_the_rapidly_changing_90s_there_s_plenty_to_ke.webp"
+    },
+    {
+      "category": "Sign-In",
+      "title": "Sign-in Event",
+      "tag": "Freebies",
+      "subtitle": "Bayside Beats I",
+      "start": "2024-10-31T05:00:00-05:00",
+      "end": "2024-11-21T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-10-31 ▸ 2024-11-21 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [1ST. 01]",
+      "description": "During the event, sign in for 7 days in total to get Unilog x7.",
+      "rewards": [],
+      "banner": "images/events/v2_0_bp_sign_in_event.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Bayside Beats II",
+      "tag": "Mini-Game",
+      "start": "2024-11-21T05:00:00-05:00",
+      "end": "2024-12-05T04:59:00-05:00",
+      "duration_text": "2024-11-21 05:00 ▸ 2024-12-05 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [1ST. 01]",
+      "description": "During the event, sign in for 7 days in total to get Unilog x7.",
+      "rewards": [],
+      "banner": "images/events/v2_0_bp_bayside_beats_ii.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Mercuria - On the Thousandth Night",
+      "tag": "Mini-Game",
+      "start": "2024-10-31T05:00:00-05:00",
+      "end": "2024-11-21T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-10-31 ▸ 2024-11-21 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "A stroll on the Golden Gate Bridge, a respite by the sea in Manchester. Her fingers move with fluid grace, mirroring the infinite flow of the universe.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_0_bp_mercuria_on_the_thousandth_night.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "J - The San Francisco Kids",
+      "tag": "Mini-Game",
+      "start": "2024-11-21T05:00:00-05:00",
+      "end": "2024-12-05T04:59:00-05:00",
+      "duration_text": "2024-11-21 05:00 ▸ 2024-12-05 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "A group of friends, a bunch of old pals, a story of San Francisco. For Haight Street, boys! We gotta stake our claim in this crazy world!",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_0_bp_j_the_san_francisco_kids.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Collaboration with Discovery - Discoveries & Adventures",
+      "tag": "Mini-Game",
+      "start": "2024-11-14T05:00:00-05:00",
+      "end": "2024-12-12T04:59:00-05:00",
+      "duration_text": "2024-11-14 05:00 ▸ 2024-12-12 04:59 (UTC-5)",
+      "eligibility": "Complete main story [In Our Time]",
+      "description": "Forests, seas, mountains, and caves—every day on the road is a gift to the wandering soul. Sign in for 3 days during the event to get rewards, including event-limited Buildings and Jar of Picrasma Candy.",
+      "rewards": [
+        {
+          "item": "Event-limited Buildings - [Monoliths of Miracle] and [Temple of Radiance]",
+          "count": null,
+          "icon": "images/items/building/12321.webp",
+          "rarity": 6
+        },
+        {
+          "item": "Jar of Picrasma Candy (time-limited)",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_0_bp_collaboration_with_discovery_discoveries_adventures.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Mane's Bulletin",
+      "tag": "Content",
+      "start": "2024-11-07T05:00:00-05:00",
+      "end": "2024-12-05T04:59:00-05:00",
+      "duration_text": "2024-11-07 05:00 ▸ 2024-12-05 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "Fortune favors the bold. Fight the arcane creatures posted on the bulletin board to win honor and wealth. For those with courage and insight, Mane's Bulletin is the place to go. Investigation Targets: [Bellows of the Earth], [Isle Cryptid], and [Marsh Creation].",
+      "rewards": [
+        {
+          "item": "Gluttony",
+          "count": null
+        },
+        {
+          "item": "Greed",
+          "count": null
+        },
+        {
+          "item": "Polarization",
+          "count": null
+        },
+        {
+          "item": "Resonance Materials",
+          "count": null
+        },
+        {
+          "item": "Insight Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_0_bp_mane_s_bulletin.webp"
+    },
+    {
+      "category": "Anecdote",
+      "title": "Anecdote",
+      "tag": "Anecdote",
+      "start": "2024-11-04T05:00:00-05:00",
+      "end": "2024-12-02T04:59:00-05:00",
+      "duration_text": "2024-11-04 05:00 ▸ 2024-12-02 04:59 (UTC-5) | [Sotheby - The Lady's Etiquette] Open Time: 2024-11-04 05:00 ▸ 2024-11-18 04:59 (UTC-5) | [La Source - Only Water Springs Know] Open Time: 2024-11-18 05:00 ▸ 2024-12-02 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "Time-worn photos hung in the darkroom. Ripples under a misty basin hold stories of the past, ready to resurface once more. Can you recall those memories?",
+      "rewards": [
+        {
+          "item": "5-star Psychube",
+          "count": null
+        },
+        {
+          "item": "Greed",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_0_bp_anecdote.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Double Analysis",
+      "tag": "Bonus",
+      "start": "2024-11-11T05:00:00-05:00",
+      "end": "2024-11-21T04:59:00-05:00",
+      "duration_text": "2024-11-11 05:00 ▸ 2024-11-21 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 2ND. 10 [The Chew-Chew Potion]",
+      "description": "During the event, get double rewards from [Pneuma Analysis] stages (up to 4 times per day; 20 times in total). Your two daily [In-depth Analysis] wins are not included.",
+      "rewards": [],
+      "banner": "images/events/v2_0_bp_double_analysis.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Peek through the Peephole",
+      "tag": "Mini-Game",
+      "start": "2024-11-30T05:00:00-05:00",
+      "end": "2024-12-05T04:59:00-05:00",
+      "duration_text": "2024-11-30 05:00 ▸ 2024-12-05 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "Just hide there and take a peek outside. But don't let anyone see you!",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Picrasma Candy",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_0_bp_peek_through_the_peephole.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Gift of the Stars",
+      "tag": "Mini-Game",
+      "start": "2024-10-31T05:00:00-05:00",
+      "end": "2024-12-05T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-10-31 ▸ 2024-12-05 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [1ST. 01] before 2024-10-31 04:59 (UTC-5)",
+      "description": "We prepared this gift for you because of the adjustment of the event duration. Please log in during the event to receive Clear Drop x600, Jar of Picrasma Candy x5 (time-limited) in Mail.",
+      "rewards": [],
+      "banner": "images/events/v2_0_bp_gift_of_the_stars.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "The Night Beckons",
+      "tag": "Mini-Game",
+      "start": "2024-10-31T05:00:00-05:00",
+      "end": "2024-11-03T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-10-31 ▸ 2024-11-03 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "Log in to claim Clear Drops and Growth Materials via mail during the event.",
+      "rewards": [],
+      "banner": "images/events/v2_0_bp_the_night_beckons.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "[Calming Hues in Frenzied Nights] Summoning Event",
+      "tag": "Mini-Game",
+      "start": "2024-10-31T05:00:00-05:00",
+      "end": "2024-11-21T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-10-31 ▸ 2024-11-21 04:59 (UTC-5)",
+      "description": "During the event, the following characters enjoy RATE UP: 6-star [Mercuria (Spirit)], 5-star [Charlie (Star)] and [Click (Spirit)]. ※ This is a [Time-Limited Character Banner] and shares the same guarantee with summoning events of the same type. ※ Within the first 10 summons, you are guaranteed to obtain a 5-star or higher character. ※ Please tap the [Details] button in the bottom left corner of the summon page for more information. ※ [Mercuria] is a new non-limited character and will be added to the permanent character banner after the v2.3 update.",
+      "rewards": [],
+      "banner": "images/events/v2_0_bp_calming_hues_in_frenzied_nights_summoning_event.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "[Clash 'n' Slash] Summoning Event",
+      "tag": "Mini-Game",
+      "start": "2024-11-21T05:00:00-05:00",
+      "end": "2024-12-05T04:59:00-05:00",
+      "duration_text": "2024-11-21 05:00 ▸ 2024-12-05 04:59 (UTC-5)",
+      "description": "During the event, the following characters enjoy RATE UP: 6-star [J (Beast)], 5-star [Tennant (Beast)] and [Desert Flannel (Beast)]. ※ This is a [Time-Limited Character Banner] and shares the same guarantee with summoning events of the same type. ※ Within the first 10 summons, you are guaranteed to obtain a 5-star or higher character. ※ Please tap the [Details] button in the bottom left corner of the summon page for more information. ※ [J] is a new non-limited character and will be added to the permanent character banner after the v2.3 update.",
+      "rewards": [],
+      "banner": "images/events/v2_0_bp_clash_n_slash_summoning_event.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Yearning of the Water",
+      "tag": "Mini-Game",
+      "start": "2024-11-01T00:00:00-05:00",
+      "end": "2024-11-14T23:59:00-05:00",
+      "duration_text": "2024-11-01 00:00 ▸ 2024-11-14 23:59 (UTC-5)",
+      "description": "During the event, the following characters enjoy RATE UP: 6-star [Isolde (Spirit)] and [6 (Intelligence)]. ※ This banner offers a 20% discount for the first three Summon x10 (each of the first 3 Summon x10 requires only 8 Unilogs). ※ For 6-star summons, there's a 70% chance to get one of the two rate-up 6-star characters. The two rate-up characters share the same rate. If the summoned 6-star is not one of the rate-up 6-star characters, the next 6-star summon will guarantee one of the rate-up 6-star characters. ※ This is a [Time-Limited Event Banner] and doesn't share the guarantee count with other banners. After the event, the guaranteed count will be cleared and will not carry over to other events.",
+      "rewards": [],
+      "banner": "images/events/v2_0_bp_yearning_of_the_water.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Roar Jukebox: Electronic Blitz",
+      "tag": "Shop",
+      "start": "2024-10-31T05:00:00-05:00",
+      "end": "2024-12-02T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-10-31 ▸ 2024-12-02 04:59 (UTC-5)",
+      "description": "During this event, Timekeepers can level up Decibel Lv. by completing tasks in ROAR JUKEBOX to gain an abundance of rewards. Unlock [Collector's Edition] to get Kanjira's limited garment [The Night Visitor] and Unilogs! Unlock [Deluxe Edition] to level up your Decibel Lv. by 10, get a limited portrait, Sonorous Knell x5, Clear Drops, and Jar of Picrasma Candy! [Note] The duration of [Roar Jukebox: Electronic Blitz] is shorter than usual. To make up for this, we'll be giving out [Roar Decibel x10,000] to all players once the current Roar Jukebox event begins. Level up your Decibel Lv. above 30 and unlock [Collector's Edition] to get Kanjira's limited garment [The Night Visitor]. Check out and wear your new garment on the character's garment interface.",
+      "rewards": [],
+      "banner": "images/events/v2_0_bp_roar_jukebox_electronic_blitz.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Garment Shop",
+      "tag": "Shop",
+      "start": "2024-10-31T05:00:00-05:00",
+      "end": "2024-12-05T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-10-31 ▸ 2024-12-05 04:59 (UTC-5)",
+      "description": "During the event, the following new garments will be for sale in [Garment Shop] for a limited time.",
+      "rewards": [],
+      "banner": "images/events/v2_0_bp_garment_shop.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Garment Shop",
+      "tag": "Shop",
+      "start": "2024-11-14T05:00:00-05:00",
+      "end": "2024-12-12T04:59:00-05:00",
+      "duration_text": "2024-11-14 05:00 ▸ 2024-12-12 04:59 (UTC-5)",
+      "description": "During the event, the following new garments will be for sale in [Garment Shop] for a limited time.",
+      "rewards": [],
+      "group": "Garment Shop",
+      "banner": "images/events/v2_0_bp_garment_shop.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Wilderness Shop",
+      "tag": "Content",
+      "start": "2024-10-31T05:00:00-05:00",
+      "end": "2024-12-05T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-10-31 ▸ 2024-12-05 04:59 (UTC-5)",
+      "description": "During the event, the [Neon Twilight] theme pack (partial) will be available in [Wilderness Shop] for a limited time! Besides, the [Forest of Silence] theme pack (partial) will also be available in [Wilderness Shop] permanently.",
+      "rewards": [],
+      "banner": "images/events/v2_0_bp_wilderness_shop.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "New Packs",
+      "tag": "Shop",
+      "start": "2024-10-31T05:00:00-05:00",
+      "end": "2024-12-12T04:59:00-05:00",
+      "description": "",
+      "isShopPass": true,
+      "rewards": [],
+      "packs": [
+        {
+          "name": "Collection of Thoughts",
+          "price": "$14.99",
+          "limit": 2,
+          "start": "2024-10-31T05:00:00-05:00",
+          "end": "2024-12-05T04:59:00-05:00",
+          "items": [
+            {
+              "item": "■ Crystal Drop x980 ■ Unilog x4 ■ Thoughts in Entirety",
+              "count": 30
+            }
+          ],
+          "note": "Sold in two halves, one purchase each."
+        },
+        {
+          "name": "Offer from the Arcade",
+          "price": "$1.99",
+          "limit": 2,
+          "start": "2024-10-31T05:00:00-05:00",
+          "end": "2024-12-05T04:59:00-05:00",
+          "items": [
+            {
+              "item": "■ Unilog x2 ■ Picrasma Candy",
+              "count": 1
+            }
+          ],
+          "note": "time-limited Sold in two halves, one purchase each."
+        },
+        {
+          "name": "Offer from the Disco",
+          "price": "$4.99",
+          "limit": 2,
+          "start": "2024-10-31T05:00:00-05:00",
+          "end": "2024-12-05T04:59:00-05:00",
+          "items": [
+            {
+              "item": "■ Unilog x4 ■ Moment of Dissonance x5 ■ Picrasma Candy x1 ■ Sharpodonty",
+              "count": 30000
+            }
+          ],
+          "note": "time-limited Sold in two halves, one purchase each."
+        },
+        {
+          "name": "Benefits of Meditation",
+          "price": "$29.99",
+          "limit": 2,
+          "start": "2024-10-31T05:00:00-05:00",
+          "end": "2024-12-05T04:59:00-05:00",
+          "items": [
+            {
+              "item": "■ Clear Drop x1,200 ■ Unilog x12 ■ Crystal Casket x1 ■ MF Polarization x15 Brief Cacophony",
+              "count": 10
+            }
+          ],
+          "note": "Sold in two halves, one purchase each."
+        },
+        {
+          "name": "Benefits of the Street",
+          "price": "$49.99",
+          "limit": 2,
+          "start": "2024-10-31T05:00:00-05:00",
+          "end": "2024-12-05T04:59:00-05:00",
+          "items": [
+            {
+              "item": "■ Clear Drop x1,500 ■ Unilog x20 ■ Gluttony x1 ■ Crystal Casket x1 ■ Sharpodonty x100,000 ■ Dust x150,000 ■ Delicate Insight Casket x20 ■ Sonorous Knell",
+              "count": 5
+            }
+          ],
+          "note": "Sold in two halves, one purchase each."
+        },
+        {
+          "name": "Memories of the Blue Planet",
+          "price": "$0.99",
+          "start": "2024-11-14T05:00:00-05:00",
+          "end": "2024-12-12T04:59:00-05:00",
+          "items": [
+            {
+              "item": "■ Collaboration Portrait x1 ■ Clear Drop",
+              "count": 240
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

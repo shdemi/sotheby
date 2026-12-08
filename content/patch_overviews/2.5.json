@@ -1,0 +1,884 @@
+{
+  "version": "2.5",
+  "title": "Version 2.5",
+  "server": "global",
+  "meta": {
+    "bluepoch_post": 159
+  },
+  "events": [
+    {
+      "category": "Time-Limited",
+      "title": "1.5th Anniversary Special Version - Benefits",
+      "tag": "Content",
+      "subtitle": "Old Stories, New Perspectives",
+      "start": "2025-04-24T05:00:00-05:00",
+      "end": "2025-05-29T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-04-24 ▸ 2025-05-29 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 01",
+      "description": "Log in during the event to claim Windsong's garment [Records from the Jade Hunt] for free.",
+      "rewards": [],
+      "banner": "images/events/v2_5_bp_1_5th_anniversary_special_version_benefits.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Mane's Dance",
+      "tag": "Freebies",
+      "subtitle": "Log in to claim various rewards",
+      "start": "2025-04-24T05:00:00-05:00",
+      "end": "2025-05-29T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-04-24 ▸ 2025-05-29 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 01",
+      "description": "Log in during the event to receive the following rewards: [Cut-to-fit Garment]: Grants a 390 Crystal Drop discount when purchasing garments. [Scenery Coupon]: Grants a 50% discount when purchasing Suitcase Settings in Miracle Mart. [Ticket Collection]: Grants Old Tickets that can be exchanged for specific items in Miracle Mart.",
+      "rewards": [],
+      "group": "Behind the Lens",
+      "banner": "images/events/v2_5_bp_mane_s_dance.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Like Spring Thunder",
+      "tag": "Mini-Game",
+      "start": "2025-04-24T05:00:00-05:00",
+      "end": "2025-05-29T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-04-24 ▸ 2025-05-29 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 01",
+      "description": "During the event, log in and obtain Decatone - [Moonbeam Guardian] for 10 summons in [Moonbeam Guardian] Banner.",
+      "rewards": [],
+      "banner": "images/events/v2_5_bp_like_spring_thunder.webp"
+    },
+    {
+      "category": "Sign-In",
+      "title": "Behind the Lens",
+      "tag": "Freebies",
+      "subtitle": "Sign-in Event",
+      "start": "2025-04-24T05:00:00-05:00",
+      "end": "2025-05-08T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-04-24 ▸ 2025-05-08 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 01",
+      "description": "During the event, sign in for 10 days to get a total of Unilog x10.",
+      "rewards": [],
+      "banner": "images/events/v2_5_bp_behind_the_lens.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Behind the Lens II",
+      "tag": "Mini-Game",
+      "start": "2025-05-08T05:00:00-05:00",
+      "end": "2025-05-29T04:59:00-05:00",
+      "duration_text": "2025-05-08 05:00 ▸ 2025-05-29 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 01",
+      "description": "During the event, sign in for 10 days to get a total of Unilog x10.",
+      "rewards": [],
+      "banner": "images/events/v2_5_bp_behind_the_lens_ii.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Han Zhang's Treasury",
+      "tag": "Freebies",
+      "subtitle": "Log in to receive a dynamic portrait",
+      "start": "2025-04-24T05:00:00-05:00",
+      "end": "2025-05-29T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-04-24 ▸ 2025-05-01 04:59 (UTC-5) | 2025-05-01 05:00 ▸ 2025-05-11 04:59 (UTC-5) | 2025-05-11 05:00 ▸ 2025-05-29 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "The event will be unlocked in three phases. During each phase, visit Han Zhang and complete designated tasks or open a [Laisee Bowl] to obtain [Laisee]. Accumulate a certain number of [Laisee] to unlock corresponding rewards.",
+      "rewards": [
+        {
+          "item": "Path of Insight",
+          "count": 1
+        },
+        {
+          "item": "Limited Dynamic Portrait - [Lantern Parade]",
+          "count": null,
+          "icon": "images/items/icon/171504.png",
+          "rarity": 6
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        },
+        {
+          "item": "※Log in between the version update on 2025-04-24 and the end of the version period to receive an extra Clear Drop x500 and the collectible [Fortune Knot Lantern]",
+          "count": null,
+          "icon": "images/items/collectible/251001.webp"
+        }
+      ],
+      "group": "Behind the Lens",
+      "banner": "images/events/v2_5_bp_han_zhang_s_treasury.webp"
+    },
+    {
+      "category": "Sign-In",
+      "title": "Furnace Store",
+      "tag": "Freebies",
+      "subtitle": "Sign-in Event",
+      "start": "2025-04-24T05:00:00-05:00",
+      "end": "2025-05-03T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-04-24 ▸ 2025-05-03 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 04",
+      "description": "During the event, [Han Zhang] can be found via Psychube Shop, Bass Counter, Treble Counter, and Oneiric Shop, offering rewards including Exquisite Growth Materials.",
+      "rewards": [
+        {
+          "item": "Exquisite Growth Materials",
+          "count": null
+        }
+      ],
+      "group": "Behind the Lens",
+      "banner": "images/events/v2_5_bp_furnace_store.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Illuminated Blessings",
+      "tag": "Mini-Game",
+      "start": "2025-05-11T05:00:00-05:00",
+      "end": "2025-05-18T04:59:00-05:00",
+      "duration_text": "2025-05-11 05:00 ▸ 2025-05-18 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 04",
+      "description": "During the event period, log in daily and draw on lanterns to receive blessings from companions inside the suitcase.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Limited Building",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_5_bp_illuminated_blessings.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Greetings from the Suitcase",
+      "tag": "Bonus",
+      "start": "2025-04-24T05:00:00-05:00",
+      "end": "2025-05-29T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-04-24 ▸ 2025-05-29 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 01",
+      "description": "During the event, you can invite players who meet the conditions to complete corresponding tasks to earn up to Clear Drop x1800.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "※Due to adjustments in the version cycle",
+          "count": null
+        },
+        {
+          "item": "an extra reward has been added to this event",
+          "count": null
+        },
+        {
+          "item": "allowing players to earn up to Clear Drop x1800 upon completing the required tasks",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_5_bp_greetings_from_the_suitcase.webp"
+    },
+    {
+      "category": "Sign-In",
+      "title": "Golden Week Sign-in Event",
+      "tag": "Freebies",
+      "subtitle": "A Trip in the Late Spring",
+      "start": "2025-04-30T05:00:00-05:00",
+      "end": "2025-05-10T04:59:00-05:00",
+      "duration_text": "2025-04-30 05:00 ▸ 2025-05-10 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 01",
+      "description": "During the event, sign in for 10 days to get Clear Drop x180 and a Limited Building.",
+      "rewards": [],
+      "group": "Behind the Lens",
+      "banner": "images/events/v2_5_bp_golden_week_sign_in_event.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Shehuo Parade Souvenir Rewards",
+      "tag": "Mini-Game",
+      "start": "2025-04-24T05:00:00-05:00",
+      "end": "2025-05-22T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-04-24 ▸ 2025-05-22 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST. 01",
+      "description": "Log in during the event to receive Decatone - [Ripples on the Water] x1 via in-game mail. ※Decatone - [Ripples on the Water] will expire at 2025-05-22 04:59. Please use it before the expiration.",
+      "rewards": [],
+      "banner": "images/events/v2_5_bp_shehuo_parade_souvenir_rewards.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Between Rainy Seasons",
+      "tag": "Mini-Game",
+      "start": "2025-04-24T05:00:00-05:00",
+      "end": "2025-05-29T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-04-24 ▸ 2025-05-29 04:59 (UTC-5)",
+      "description": "Take part in the event to get various rewards, including growth materials and Roar Jukebox Decibel Lv.",
+      "rewards": [],
+      "banner": "images/events/v2_5_bp_between_rainy_seasons.webp"
+    },
+    {
+      "category": "Version Event",
+      "title": "Showdown in Chinatown",
+      "tag": "Event Story",
+      "subtitle": "Main Event",
+      "start": "2025-04-24T05:00:00-05:00",
+      "end": "2025-05-29T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-04-24 ▸ 2025-05-26 04:59 04:59 (UTC-5) | After the version update on 2025-04-24 ▸ 2025-05-29 04:59 (UTC-5) | After the version update on 2025-04-24 ▸ 2025-05-26 04:59 04:59 (UTC-5) | 2025-05-01 05:00 ▸ 2025-05-26 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "Stories and challenges of [Showdown in Chinatown] will be available during the event. Complete challenges and event tasks to obtain [Gossip Notes], and exchange for rewards in the event shop. Complete tasks in [The Old Theater] to obtain rewards during the event. During the event, you can exchange for rewards in [Neighborhood Party] by consuming [Gossip Notes].",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Gossip Notes",
+          "count": null
+        },
+        {
+          "item": "The Old Theater",
+          "count": null
+        },
+        {
+          "item": "Gossip Notes",
+          "count": null
+        },
+        {
+          "item": "Neighborhood Party",
+          "count": null
+        },
+        {
+          "item": "New 6-star Psychube - [Ready on Call]",
+          "count": null
+        },
+        {
+          "item": "Gluttony",
+          "count": null
+        },
+        {
+          "item": "Crystal Casket",
+          "count": null
+        },
+        {
+          "item": "Unilogs",
+          "count": null
+        },
+        {
+          "item": "Part of [When Revelries Arrive] Theme Islands and Buildings",
+          "count": null
+        },
+        {
+          "item": "Delicate Insight Materials",
+          "count": null
+        },
+        {
+          "item": "Delicate Resonance Materials",
+          "count": null
+        },
+        {
+          "item": "Dusts",
+          "count": null
+        },
+        {
+          "item": "Sharpodonties",
+          "count": null
+        }
+      ],
+      "times": [
+        {
+          "label": "Duration",
+          "text": "After the version update on 2025-04-24 ▸ 2025-05-26 04:59 04:59 (UTC-5) | After the version update on 2025-04-24 ▸ 2025-05-29 04:59 (UTC-5)"
+        },
+        {
+          "label": "Story Mode",
+          "text": "After the version update on 2025-04-24 ▸ 2025-05-26 04:59 04:59 (UTC-5)"
+        },
+        {
+          "label": "Hard Mode",
+          "text": "2025-05-01 05:00 ▸ 2025-05-26 04:59 (UTC-5)"
+        },
+        {
+          "label": "Event Shop",
+          "text": "After the version update on 2025-04-24 ▸ 2025-05-29 04:59 (UTC-5)"
+        }
+      ],
+      "banner": "images/events/v2_5_bp_showdown_in_chinatown.webp"
+    },
+    {
+      "category": "Character Story",
+      "title": "Character Story",
+      "tag": "Character Story",
+      "start": "2025-04-24T05:00:00-05:00",
+      "end": "2025-05-29T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-04-24 ▸ 2025-05-29 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "The moon ascends and descends, The tides ebb and flow. From the distant horizon, Comes a young hero on a mysterious quest. Drag the images, meet the event requirements, and explore the past of Liang Yue and Qiangliang.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_5_bp_character_story.webp"
+    },
+    {
+      "category": "Character Story",
+      "title": "Character Story",
+      "tag": "Character Story",
+      "start": "2025-05-08T05:00:00-05:00",
+      "end": "2025-05-29T04:59:00-05:00",
+      "duration_text": "2025-05-08 05:00 ▸ 2025-05-29 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "The lights are dim, the chairs are soft. Please, take a seat. Forget the popcorn spilled in the corner, and forget yourself. Stories are but well-told lies—this will never change. Change colors to help the puppet overcome obstacles and reach the goal.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_5_bp_character_story.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "When the Alarm Sounds",
+      "tag": "Mini-Game",
+      "subtitle": "Free Challenge Mode",
+      "start": "2025-05-01T05:00:00-05:00",
+      "end": "2025-05-29T04:59:00-05:00",
+      "duration_text": "2025-05-01 05:00 ▸ 2025-05-29 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [Nouvelles et Textes pour Rien]",
+      "description": "We act immediately, before the rain dries up. Participate in various stages of [Rain Hazard Suppression] and conduct [Hazard Suppression] after defeating stage enemies. ・Players can choose one team member from those who have participated in the battle to stay and suppress a rain hazard, removing one rain hazard from subsequent stages. If no team member is chosen, two rain hazards will spread and invade other stages, increasing the challenge. ・After completing four investigation stages, take on the final boss stage, which is unaffected by rain hazards. ・In downtime from security work, take on [Everyday Patrols] stages. Completing these grants [Rain Emblem]. ・Collect more [Rain Emblems] to unlock assist characters and gain advantages in [Rain Hazard Suppression]. ・Complete the corresponding tasks to claim rewards.",
+      "rewards": [
+        {
+          "item": "Gluttony",
+          "count": null
+        },
+        {
+          "item": "Limited Portrait - [Unnatural Hazard]",
+          "count": null,
+          "icon": "images/items/icon/171501.png",
+          "rarity": 5
+        },
+        {
+          "item": "Polarizations",
+          "count": null
+        },
+        {
+          "item": "Insight Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_5_bp_when_the_alarm_sounds.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Critter Crash",
+      "tag": "Mini-Game",
+      "subtitle": "Strategic Formation Mode",
+      "start": "2025-04-24T05:00:00-05:00",
+      "end": "2025-05-29T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-04-24 ▸ 2025-05-29 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "A box of fighting stickers, or a box of chess-playing critters? ・First, choose a player. Each player has a unique ability. ・During battle, spend [Musae Coins] to purchase pieces from the [Monster Dock]. The pieces have placement restrictions. Identical pieces can be merged for higher level and greater power. ・Battle against friends in the suitcase, lasting a set number of rounds or until the player is exhausted. ・Earn points through battles to increase your chess rating and unlock more rewards. ・Join the [Dust Plan], defeat enemies within a set number of rounds, and unlock more players.",
+      "rewards": [
+        {
+          "item": "The Fool's theme garment [The Shadow Play Master]",
+          "count": null
+        },
+        {
+          "item": "Limited Portrait - [Paper Wars]",
+          "count": null,
+          "icon": "images/items/icon/171502.png",
+          "rarity": 5
+        }
+      ],
+      "banner": "images/events/v2_5_bp_critter_crash.webp"
+    },
+    {
+      "category": "Anecdote",
+      "title": "New Anecdote",
+      "tag": "Anecdote",
+      "start": "2025-05-06T05:00:00-05:00",
+      "end": "2025-05-20T04:59:00-05:00",
+      "duration_text": "2025-05-06 05:00 ▸ 2025-05-20 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "",
+      "rewards": [
+        {
+          "item": "5-Star Psychube",
+          "count": null
+        },
+        {
+          "item": "Greed",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_5_bp_new_anecdote.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Mane's Bulletin",
+      "tag": "Content",
+      "start": "2025-04-26T05:00:00-05:00",
+      "end": "2025-05-29T04:59:00-05:00",
+      "duration_text": "2025-04-26 05:00 ▸ 2025-05-29 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "Investigation Targets: [Isle Cryptid], [Wind of the Ravages], [Projection of Nightmare].",
+      "rewards": [
+        {
+          "item": "Gluttony",
+          "count": null
+        },
+        {
+          "item": "Greed",
+          "count": null
+        },
+        {
+          "item": "Polarization",
+          "count": null
+        },
+        {
+          "item": "Resonance Materials",
+          "count": null
+        },
+        {
+          "item": "Insight Materials",
+          "count": null
+        },
+        {
+          "item": "Crystal Casket",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_5_bp_mane_s_bulletin.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Double Analysis",
+      "tag": "Bonus",
+      "start": "2025-05-11T05:00:00-05:00",
+      "end": "2025-05-21T04:59:00-05:00",
+      "duration_text": "2025-05-11 05:00 ▸ 2025-05-21 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 2ND. 10 [The Chew-Chew Potion]",
+      "description": "During the event, get double rewards from [Pneuma Analysis] stages (up to 4 times per day; 20 times in total). Your two daily [In-depth Analysis] wins are not included.",
+      "rewards": [],
+      "banner": "images/events/v2_5_bp_double_analysis.webp"
+    },
+    {
+      "category": "Event Rerun",
+      "title": "[Notes on Shuori] Time-Limited Re-Release",
+      "tag": "Event Rerun",
+      "start": "2025-05-16T05:00:00-05:00",
+      "end": "2025-05-29T04:59:00-05:00",
+      "duration_text": "2025-05-24 05:00 ▸ 2025-05-29 04:59 (UTC-5) | 2025-05-16 05:00 ▸ 2025-05-29 04:59 (UTC-5) | 2025-05-16 05:00 ▸ 2025-05-26 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time] Complete the main story [In Our Time]",
+      "description": "Stories and challenges of [Notes on Shuori] will be available during the event. Complete challenges and event tasks to obtain [Lucky Coins] and exchange for rewards in the Event Shop [A Spring Fair].",
+      "rewards": [
+        {
+          "item": "Lucky Coins",
+          "count": null
+        },
+        {
+          "item": "Unilogs",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        },
+        {
+          "item": "From the End of the Earth",
+          "count": null
+        },
+        {
+          "item": "Clear Drop",
+          "count": 400
+        },
+        {
+          "item": "Picrasma Candy",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "times": [
+        {
+          "label": "Duration",
+          "text": "2025-05-24 05:00 ▸ 2025-05-29 04:59 (UTC-5)"
+        },
+        {
+          "label": "Event Duration",
+          "text": "2025-05-16 05:00 ▸ 2025-05-29 04:59 (UTC-5)"
+        },
+        {
+          "label": "Event Stages",
+          "text": "2025-05-16 05:00 ▸ 2025-05-26 04:59 (UTC-5)"
+        },
+        {
+          "label": "Event Shop",
+          "text": "2025-05-16 05:00 ▸ 2025-05-29 04:59 (UTC-5)"
+        }
+      ],
+      "banner": "images/events/v2_5_bp_notes_on_shuori_time_limited_re_release.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Time-Limited Event Banner",
+      "tag": "Mini-Game",
+      "subtitle": "Ripples on the Water",
+      "start": "2025-04-24T05:00:00-05:00",
+      "end": "2025-05-22T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-04-24 ▸ 2025-05-22 04:59 (UTC-5)",
+      "description": "※Players can freely select one 6-star character from the designated range for RATE UP. The chosen character can be changed at any time. ※The first 6-star character obtained during this summon event is guaranteed to be the selected 6-star character (one-time only). Subsequent 6-star character summons have a 50% probability of being the selected character. If a non-selected 6-star character is summoned, the next 6-star summon is guaranteed to be the selected character. ※In this event, the first Summon x10 is only Unilog x7. ※[Ripples on the Water] is a [Time-Limited Event Banner] and does not share guarantees with other types of banners. ※This is a [Ripples on the Water] banner and shares the same guarantee with summoning events of the same type. After the event, the guaranteed count will not be cleared and will carry over to the next [Ripples on the Water] banner. ※Please tap the [Details] button in the bottom left corner of the summon page for more information. Available characters for selection: Pickles, An-an Lee, Sotheby, Druvis III, Jessica",
+      "rewards": [],
+      "banner": "images/events/v2_5_bp_time_limited_event_banner.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Roar Jukebox: Aces Crack Cases",
+      "tag": "Shop",
+      "start": "2025-04-24T05:00:00-05:00",
+      "end": "2025-05-26T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-04-24 ▸ 2025-05-26 04:59 04:59 (UTC-5)",
+      "description": "During this event, Timekeepers can increase Decibel Level by completing tasks in Roar Jukebox and gain abundant rewards. Unlock [Collector's Edition] to get Druvis III's limited garment [Shrouded in Thorns], Crystal Casket, and Unilog. Unlock [Deluxe Edition] to increase Decibel Level by 10, get Exclusive Dynamic Portrait, Sonorous Knell, Clear Drop, and Jar of Picrasma Candy! Increase your Decibel Level to 10 and unlock [Collector's Edition] to get Druvis III's limited garment, [Shrouded in Thorns]. Check and wear the new garment on the character's garment interface.",
+      "rewards": [],
+      "banner": "images/events/v2_5_bp_roar_jukebox_aces_crack_cases.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Garment Shop",
+      "tag": "Shop",
+      "start": "2025-04-24T05:00:00-05:00",
+      "end": "2025-05-29T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-04-24 ▸ 2025-05-29 04:59 (UTC-5) | After the version update on 2025-04-24 ▸ 2025-05-29 04:59 (UTC-5)",
+      "description": "During the event, the following new garments will be for sale in [Garment Shop] for a limited time. [Old Stories, New Perspectives] Series: [Blossom Spring Fairy] - Jiu Niangzi [Old Stories, New Perspectives] Series: [Story of the Jade Vase] - Tuesday [Old Stories, New Perspectives] Series: [The Red Thread of Fate] - Sotheby Past Garments Back in Store",
+      "rewards": [],
+      "banner": "images/events/v2_5_bp_garment_shop.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "When Revelries Arrive",
+      "tag": "Shop",
+      "subtitle": "New Wilderness Theme Pack",
+      "start": "2025-04-24T05:00:00-05:00",
+      "end": "2025-05-29T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-04-24 ▸ 2025-05-29 04:59 (UTC-5)",
+      "description": "During the event, [When Revelries Arrive] theme pack (partial) will be available in [Wilderness Shop] for a limited time! Also, [A New Day in Old Town] theme pack (partial) will be available in [Wilderness Shop] from 2025-05-16 05:00 - 2025-05-29 04:59.",
+      "rewards": [],
+      "group": "Garment Shop",
+      "banner": "images/events/v2_5_bp_when_revelries_arrive.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "New Packs",
+      "tag": "Shop",
+      "start": "2025-04-24T05:00:00-05:00",
+      "end": "2025-05-29T04:59:00-05:00",
+      "description": "",
+      "isShopPass": true,
+      "rewards": [],
+      "packs": [
+        {
+          "name": "Resurgent Styles",
+          "price": "$10.99",
+          "start": "2025-04-24T05:00:00-05:00",
+          "end": "2025-05-29T04:59:00-05:00",
+          "note": "Purchase to get a random garment of ADVANCED level and a random one of GARMENT level within the specified range. Duplicate garments will be converted into Crystal Drops of equivalent value. ADVANCED: [Galloping Across Time], [Lady With Nao'E], [Swing, Rise, Suspend], [Voyage from Your Bed]. GARMENT: [Happy Bird Catcher], [The Art of Destreza], [Ace Through the Bagel], [A Peaceful Night], [The Cosmos Photographer], [Breathing in Silence], [A Visit to the Arctic], [New Journey]."
+        },
+        {
+          "name": "Roaring Season",
+          "price": "$9.99",
+          "start": "2025-04-24T05:00:00-05:00",
+          "end": "2025-05-29T04:59:00-05:00",
+          "items": [
+            {
+              "item": "\"Roaring Month's validity extended by 90 days",
+              "count": null
+            },
+            {
+              "item": "Crystal Drop",
+              "count": 900
+            },
+            {
+              "item": "Jar of Picrasma Candy x15.\"",
+              "count": null
+            }
+          ],
+          "note": "It can be purchased even if Roaring Month's remaining subscription term is ≥ 180 days"
+        },
+        {
+          "name": "Decatone - Ripples on the Water",
+          "price": "$10.99",
+          "start": "2025-04-24T05:00:00-05:00",
+          "end": "2025-05-22T04:59:00-05:00",
+          "note": "■ Decatone - [Ripples on the Water] x1 ※Decatone - [Ripples on the Water] will expire at 2025-05-22 04:59. Please use it in time UTC-5"
+        },
+        {
+          "name": "Decatone - [Till the Last Drop]",
+          "price": "$10.99",
+          "start": "2025-05-03T05:00:00-05:00",
+          "end": "2025-05-17T04:59:00-05:00",
+          "note": "■ Decatone - [Till the Last Drop] x1 ※Decatone - [Till the Last Drop] will expire at 2025-05-17 04:59. Please use it in time UTC-5"
+        },
+        {
+          "name": "Dushuo's Greetings - [Revelation of the Water]",
+          "price": "$10.99",
+          "start": "2025-05-01T00:00:00-05:00",
+          "end": "2025-05-21T23:59:00-05:00",
+          "note": "■ Decatone - [Revelation of the Water] x1 ※Decatone - [Revelation of the Water] will expire at 2025-05-22 04:59. Please use it in time UTC-5"
+        },
+        {
+          "name": "1.5th Anniversary Sale",
+          "price": "$67.99",
+          "start": "2025-05-01T00:00:00-05:00",
+          "end": "2025-05-21T23:59:00-05:00",
+          "items": [
+            {
+              "item": "■ Clear Drop x5,000 ■ Unilog x15 ■ Exquisite Insight Casket x5 ■ Key of Thought x12 ■ Sprout of Fantasy x120 ■ Seed of Inspiration x2,400 ■ Sharpodonty x150,000 ■ Dust",
+              "count": 200000
+            }
+          ]
+        },
+        {
+          "name": "Bright as Day",
+          "price": "$2.99",
+          "start": "2025-05-01T00:00:00-05:00",
+          "end": "2025-05-21T23:59:00-05:00",
+          "items": [
+            {
+              "item": "■ Unilog x2 ■ Limited Building - [Lantern-Lit Trees]",
+              "count": 1,
+              "icon": "images/items/building/12514.webp",
+              "rarity": 5
+            }
+          ]
+        },
+        {
+          "name": "1.5th Anniversary Bargain",
+          "price": "$24.99",
+          "start": "2025-05-01T00:00:00-05:00",
+          "end": "2025-05-21T23:59:00-05:00",
+          "items": [
+            {
+              "item": "■ Clear Drop x1,000 ■ Unilog x10 ■ Crystal Casket x1 ■ Thoughts in Entirety x50 ■ Brief Cacophony x8 ■ Sprout of Fantasy",
+              "count": 15
+            }
+          ]
+        },
+        {
+          "name": "1.5th Anniversary Offer",
+          "price": "$37.99",
+          "start": "2025-05-01T00:00:00-05:00",
+          "end": "2025-05-21T23:59:00-05:00",
+          "items": [
+            {
+              "item": "■ Clear Drop x2,000 ■ Unilog x10 ■ Gluttony x1 ■ Thoughts in Entirety x80 ■ Delicate Insight Casket x15 ■ Fine Insight Casket x15 ■ Sonorous Knell x4 ■ Key of Thought",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "name": "Souvenirs of the Shehuo",
+          "price": "$49.99",
+          "start": "2025-04-24T05:00:00-05:00",
+          "end": "2025-05-29T04:59:00-05:00",
+          "items": [
+            {
+              "item": "■ Clear Drop x1,500 ■ Unilog x20 ■ Gluttony x1 ■ Crystal Casket x1 ■ Sharpodonty x100,000 ■ Dust x150,000 ■ Delicate Insight Casket x20 ■ Sonorous Knell x5 ■ Key of Thought",
+              "count": 3
+            }
+          ]
+        },
+        {
+          "name": "Souvenirs of the Parade",
+          "price": "$29.99",
+          "start": "2025-04-24T05:00:00-05:00",
+          "end": "2025-05-29T04:59:00-05:00",
+          "items": [
+            {
+              "item": "■ Clear Drop x1,200 ■ Unilog x12 ■ Crystal Casket x1 ■ MF Polarization x15 ■ Brief Cacophony x10 ■ Sprout of Fantasy",
+              "count": 20
+            }
+          ]
+        },
+        {
+          "name": "Gift of the Screen",
+          "price": "$4.99",
+          "limit": 2,
+          "start": "2025-04-24T05:00:00-05:00",
+          "end": "2025-05-29T04:59:00-05:00",
+          "items": [
+            {
+              "item": "■ Unilog x4 ■ Moment of Dissonance x5 ■ Picrasma Candy x1 ■ Sharpodonty",
+              "count": 30000
+            }
+          ],
+          "note": "time-limited Sold in two halves, one purchase each."
+        },
+        {
+          "name": "Gift of the Filmset",
+          "price": "$1.99",
+          "limit": 2,
+          "start": "2025-04-24T05:00:00-05:00",
+          "end": "2025-05-29T04:59:00-05:00",
+          "items": [
+            {
+              "item": "■ Unilog x2 ■ Picrasma Candy",
+              "count": 1
+            }
+          ],
+          "note": "time-limited Sold in two halves, one purchase each."
+        },
+        {
+          "name": "Collection of Thoughts",
+          "price": "$14.99",
+          "limit": 2,
+          "start": "2025-04-24T05:00:00-05:00",
+          "end": "2025-05-29T04:59:00-05:00",
+          "items": [
+            {
+              "item": "■ Crystal Drop x980 ■ Unilog x4 ■ Thoughts in Entirety",
+              "count": 30
+            }
+          ],
+          "note": "Sold in two halves, one purchase each."
+        },
+        {
+          "name": "Impressions of May",
+          "price": "$2.99",
+          "start": "2025-04-30T05:00:00-05:00",
+          "end": "2025-05-10T04:59:00-05:00",
+          "items": [
+            {
+              "item": "■ Unilog x2 ■ Limited Building",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "name": "Solidarity Bargain",
+          "price": "$24.99",
+          "start": "2025-04-30T05:00:00-05:00",
+          "end": "2025-05-10T04:59:00-05:00",
+          "items": [
+            {
+              "item": "■ Clear Drop x1,000 ■ Unilog x10 ■ Crystal Casket x1 ■ Thoughts in Entirety x50 ■ Brief Cacophony x8 ■ Sprout of Fantasy",
+              "count": 15
+            }
+          ]
+        },
+        {
+          "name": "Solidarity Offer",
+          "price": "$37.99",
+          "start": "2025-05-01T00:00:00-05:00",
+          "end": "2025-05-21T23:59:00-05:00",
+          "items": [
+            {
+              "item": "■ Clear Drop x2,000 ■ Unilog x10 ■ Gluttony x1 ■ Thoughts in Entirety x80 ■ Delicate Insight Casket x15 ■ Fine Insight Casket x15 ■ Sonorous Knell x4 ■ Key of Thought",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "name": "Materials Bonanza",
+          "price": "$4.99",
+          "start": "2025-04-24T05:00:00-05:00",
+          "end": "2025-05-29T04:59:00-05:00",
+          "note": "There are 3 selectable areas, each containing various consumable options. You can choose one consumable from each area to create a custom bundle for purchase. There are Delicate Insight Casket, Brief Cacophony, LF Polarization, Dust, Sharpodonty, Sprout of Fantasy, Seed of Inspiration, and more for you to choose from."
+        },
+        {
+          "name": "Materials Party",
+          "price": "$9.99",
+          "start": "2025-04-24T05:00:00-05:00",
+          "end": "2025-05-29T04:59:00-05:00",
+          "note": "There are 3 selectable areas, each containing various consumable options. You can choose one consumable from each area to create a custom bundle for purchase. There are Gluttony, Crystal Casket, Exquisite Insight Casket, Sonorous Knell, HF Polarization, Sprout of Fantasy, Key of Thought, and more for you to choose from."
+        }
+      ]
+    }
+  ],
+  "banners": [
+    {
+      "title": "Moonbeam Guardian",
+      "type": "Dushuo Festival Limited Banner",
+      "start": "2025-04-24T05:00:00-05:00",
+      "end": "2025-05-29T04:59:00-05:00",
+      "rate_up_6": [
+        "Liang Yue (Star)"
+      ],
+      "rate_up_5": [
+        "Loggerhead (Plant)"
+      ]
+    },
+    {
+      "title": "Till the Last Drop",
+      "type": "Dushuo Festival Limited Banner",
+      "start": "2025-05-03T05:00:00-05:00",
+      "end": "2025-05-17T04:59:00-05:00",
+      "rate_up_6": [
+        "Jiu Niangzi (Mineral)"
+      ],
+      "rate_up_5": [
+        "Yenisei (Star)",
+        "Tennant (Beast)"
+      ]
+    },
+    {
+      "title": "A Life in Montage",
+      "type": "Time-Limited Character Banner",
+      "start": "2025-05-08T05:00:00-05:00",
+      "end": "2025-05-29T04:59:00-05:00",
+      "rate_up_6": [
+        "Noire (Plant)"
+      ],
+      "rate_up_5": [
+        "Sweetheart (Beast)",
+        "Charlie (Star)"
+      ]
+    },
+    {
+      "title": "Revelation of the Water",
+      "type": "Time-Limited Event Banner",
+      "start": "2025-05-01T00:00:00-05:00",
+      "end": "2025-05-21T23:59:00-05:00",
+      "designated_group": [
+        "Druvis III",
+        "Lilya",
+        "A Knight",
+        "Sotheby",
+        "Regulus",
+        "Centurion",
+        "An-an Lee",
+        "Medicine Pocket",
+        "Eternity",
+        "Ms NewBabel",
+        "Voyager",
+        "Melania",
+        "Pickles",
+        "Tooth Fairy",
+        "Jessica",
+        "Kaalaa Baunaa",
+        "Shamane",
+        "37",
+        "6",
+        "Spathodea",
+        "Ezra",
+        "Getian",
+        "Semmelweis",
+        "Isolde",
+        "Marcus",
+        "Vila",
+        "Windsong",
+        "Kakania",
+        "J",
+        "Mercuria",
+        "Tuesday",
+        "Argus",
+        "Lopera"
+      ]
+    }
+  ]
+}

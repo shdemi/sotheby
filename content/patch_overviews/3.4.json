@@ -1,0 +1,1035 @@
+{
+  "version": "3.4",
+  "title": "Version 3.4",
+  "server": "global",
+  "meta": {
+    "bluepoch_post": 250
+  },
+  "events": [
+    {
+      "category": "Time-Limited",
+      "title": "New exclusive garment for [Noire]",
+      "tag": "Freebies",
+      "subtitle": "Log in to claim garment for free",
+      "start": "2026-04-16T05:00:00-05:00",
+      "end": "2026-05-28T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-04-16 ▸ 2026-05-28 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-01 [Wretched Brats].",
+      "description": "Log in during the event to get Noire's garment for free - [The Trapped Trapmaster].",
+      "rewards": []
+    },
+    {
+      "category": "Side Event",
+      "title": "Log in to get Selectable Artifice",
+      "tag": "Freebies",
+      "subtitle": "The Album of Myths",
+      "start": "2026-04-16T05:00:00-05:00",
+      "end": "2026-05-28T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-04-16 ▸ 2026-05-28 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-01 [Wretched Brats].",
+      "description": "Log in during the event to claim Immaterial Photoscope - Spring Unending x1 and Immaterial Battery x3! *Immaterial Photoscope: New item. Consume 3 Immaterial Batteries to open. Open to select 1 Artifice of a 6-star character from a designated group. Designated Group for [Immaterial Photoscope - Spring Unending] 6, Tooth Fairy, Willow, Druvis III, Lilya, Sotheby, Eternity, Ms. NewBabel, Jessica, Shamane, Voyager",
+      "rewards": []
+    },
+    {
+      "category": "Side Event",
+      "title": "Log in to get Summon x10 for free",
+      "tag": "Freebies",
+      "subtitle": "Her Heart-Cut Spring",
+      "start": "2026-04-16T05:00:00-05:00",
+      "end": "2026-05-28T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-04-16 ▸ 2026-05-28 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-01 [Wretched Brats].",
+      "description": "Log in during the event to get a free Decatone - [Her Heart-Cut Spring]. The Decatone can be used to summon 10 times in the banner [Her Heart-Cut Spring].",
+      "rewards": []
+    },
+    {
+      "category": "Sign-In",
+      "title": "Sign-in Event",
+      "tag": "Freebies",
+      "subtitle": "Spring Unending",
+      "start": "2026-04-16T05:00:00-05:00",
+      "end": "2026-05-28T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-04-16 ▸ 2026-05-07 04:59 (UTC-5) | 2026-05-07 05:00 ▸ 2026-05-28 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-01 [Wretched Brats].",
+      "description": "[Spring Unending I] During the event, sign in for 10 days in total to get Unilog x10. [Spring Unending II] During the event, sign in for 10 days in total to get Unilog x10. The Sign-in Event [Spring Unending] contains two parts. Players can get Unilog x20 in total.",
+      "rewards": [],
+      "group": "Log in to get Summon x10 for free"
+    },
+    {
+      "category": "Side Event",
+      "title": "Log in to claim various rewards",
+      "tag": "Freebies",
+      "start": "2026-04-16T05:00:00-05:00",
+      "end": "2026-05-28T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-04-16 ▸ 2026-05-28 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-01 [Wretched Brats].",
+      "description": "Log in during the event to claim the following rewards: [Cut-to-fit Garment]: Grants a discount of 450 Crystal Drops when purchasing garments. [Miracle Coupon]: Grants a 50% discount when purchasing in Miracle Mart.",
+      "rewards": []
+    },
+    {
+      "category": "Side Event",
+      "title": "Title Assessment",
+      "tag": "Mini-Game",
+      "start": "2026-04-16T05:00:00-05:00",
+      "end": "2026-05-28T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-04-16 ▸ 2026-05-28 04:59 (UTC-5)",
+      "description": "During the event, collect [Building Blocks of Babel] to unlock higher titles.",
+      "rewards": [
+        {
+          "item": "Dushuo Festival Limited Collectible - [Five-Pillar Bronze Vessel with Cloud Patterns]",
+          "count": null
+        },
+        {
+          "item": "Limited Dynamic Portrait - [Spire of Languages]",
+          "count": null,
+          "icon": "images/items/icon/173502.png",
+          "rarity": 6
+        }
+      ]
+    },
+    {
+      "category": "Side Event",
+      "title": "Observer's Boxes",
+      "tag": "Mini-Game",
+      "start": "2026-04-25T05:00:00-05:00",
+      "end": "2026-05-28T04:59:00-05:00",
+      "duration_text": "2026-04-25 05:00 ▸ 2026-05-28 04:59 (UTC-5)",
+      "description": "Log in daily and complete designated tasks to earn Observation Chances. Consume Observation Chances to claim rewards.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "group": "Title Assessment"
+    },
+    {
+      "category": "Side Event",
+      "title": "Mini Party",
+      "tag": "Mini-Game",
+      "start": "2026-04-16T05:00:00-05:00",
+      "end": "2026-05-28T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-04-16 ▸ 2026-05-28 04:59 (UTC-5)",
+      "description": "Form a 2-player team during the event to complete designated tasks. Progress is shared within the team.",
+      "rewards": [
+        {
+          "item": "Building Blocks of Babel",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "group": "Title Assessment"
+    },
+    {
+      "category": "Side Event",
+      "title": "Semantics Research Laboratory",
+      "tag": "Mini-Game",
+      "start": "2026-04-25T05:00:00-05:00",
+      "end": "2026-05-28T04:59:00-05:00",
+      "duration_text": "2026-04-25 05:00 ▸ 2026-05-28 04:59 (UTC-5)",
+      "description": "Enter the public research laboratory during the event, interact with other players, and join fun quizzes.",
+      "rewards": [
+        {
+          "item": "Building Blocks of Babel",
+          "count": null
+        }
+      ],
+      "group": "Title Assessment"
+    },
+    {
+      "category": "Side Event",
+      "title": "Descent of Fortune",
+      "tag": "Mini-Game",
+      "start": "2026-05-01T05:00:00-05:00",
+      "end": "2026-05-11T04:59:00-05:00",
+      "duration_text": "2026-05-01 05:00 ▸ 2026-05-11 04:59, daily from 06:00 to 21:59 (UTC-5)",
+      "description": "Tap to open the red packets within the time limit to claim rewards.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "group": "Title Assessment"
+    },
+    {
+      "category": "Side Event",
+      "title": "Greetings from the Suitcase",
+      "tag": "Bonus",
+      "start": "2026-04-16T05:00:00-05:00",
+      "end": "2026-05-28T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-04-16 ▸ 2026-05-28 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "During the event, you can invite players who meet the return conditions to come back and complete corresponding tasks to earn up to Clear Drop x1,800.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        }
+      ]
+    },
+    {
+      "category": "Version Event",
+      "title": "Spring Unending",
+      "tag": "Event Story",
+      "subtitle": "Main Event",
+      "start": "2026-04-16T05:00:00-05:00",
+      "end": "2026-05-25T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-04-16 ▸ 2026-05-25 04:59 (UTC-5) | 2026-04-23 05:00 ▸ 2026-05-25 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "Stories and challenges of [Spring Unending] will be available during the event. Complete challenges and event tasks to obtain [Windborne Whisper], and exchange them for rewards in the event shop.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Windborne Whisper",
+          "count": null
+        }
+      ],
+      "times": [
+        {
+          "label": "Story Mode",
+          "text": "After the version update on 2026-04-16 ▸ 2026-05-25 04:59 (UTC-5)"
+        },
+        {
+          "label": "Hard Mode",
+          "text": "2026-04-23 05:00 ▸ 2026-05-25 04:59 (UTC-5)"
+        },
+        {
+          "label": "Event Shop",
+          "text": "After the version update on 2026-04-16 ▸ 2026-05-28 04:59 (UTC-5)"
+        }
+      ]
+    },
+    {
+      "category": "Side Event",
+      "title": "Editor's To-Do List",
+      "tag": "Mini-Game",
+      "start": "2026-04-16T05:00:00-05:00",
+      "end": "2026-05-25T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-04-16 ▸ 2026-05-25 04:59 (UTC-5)",
+      "description": "Complete tasks in [Editor's To-Do List] to obtain rewards during the event.",
+      "rewards": [
+        {
+          "item": "Windborne Whisper",
+          "count": null
+        }
+      ],
+      "group": "Spring Unending"
+    },
+    {
+      "category": "Side Event",
+      "title": "Legacy of the White Horse",
+      "tag": "Mini-Game",
+      "start": "2026-04-16T05:00:00-05:00",
+      "end": "2026-05-28T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-04-16 ▸ 2026-05-28 04:59 (UTC-5)",
+      "description": "During the event, you can exchange for rewards in the event shop by consuming [Windborne Whisper]. [Recommendations]: Immaterial Photoscope, New 6-Star Psychube - [Wayfarer of the Dao], Gluttony, Crystal Casket, Unilog, part of [Spring, Ink on Wilderness] themed Islands, Vision Blocks, Advanced Insight Materials, Advanced Resonance Materials, Old Ticket, Dust, Sharpodonty, etc. ※ Immaterial Photoscope: New item. Consume 3 Immaterial Batteries to open. Open to select 1 Artifice of a 6-star character from a designated group. Designated Group for [Immaterial Photoscope - Spring Unending] 6, Tooth Fairy, Willow, Druvis III, Lilya, Sotheby, Eternity, Ms. NewBabel, Jessica, Shamane, Voyager",
+      "rewards": [],
+      "group": "Spring Unending"
+    },
+    {
+      "category": "Character Story",
+      "title": "Spring Comes Slowly",
+      "tag": "Character Story",
+      "subtitle": "Paper Heron's Character Story",
+      "start": "2026-04-16T05:00:00-05:00",
+      "end": "2026-05-28T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-04-16 ▸ 2026-05-28 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "We meet again in the new year, as Mei blossoms fade and apricot flowers bloom. Let the past drift away on the wind—let it bring us spring. Use the transformation spell to complete the paper cutting.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ]
+    },
+    {
+      "category": "Character Story",
+      "title": "To Slay a Tiger",
+      "tag": "Character Story",
+      "subtitle": "Cheng Heguang's Character Story",
+      "start": "2026-05-07T05:00:00-05:00",
+      "end": "2026-05-28T04:59:00-05:00",
+      "duration_text": "2026-05-07 05:00 ▸ 2026-05-28 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "Saying goodbye to the blue-tiled roofs of his home, he steps onto the road ahead, going forth into the bright world. Control small objects, avoid obstacles, and reach the goal.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ]
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Musae's Arcade",
+      "tag": "Mini-Game",
+      "subtitle": "Multiplayer Party Gameplay",
+      "start": "2026-04-16T05:00:00-05:00",
+      "end": "2026-05-28T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-04-16 ▸ 2026-05-28 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "※ During the event, you can create your own party space and invite friends to join the fun and play various games together. You can also play solo and match with random players. ※ Play the games to gain [Duel Card]. During [Duel Time], use [Duel Card] in battles and earn [Marvelous Marble]. ※ Use [Marvelous Marble] at the [Costume Vending Machine] to draw exchange coupons. The acquired costumes can be equipped in Musae's Dressing Room. ※ You can get many great materials at [Musae's Store] by spending [Marvelous Marble].",
+      "rewards": [
+        {
+          "item": "Horropedia's theme garment [A Daoist's Madness]",
+          "count": null
+        },
+        {
+          "item": "Limited Portrait [Party Mayhem]",
+          "count": null,
+          "icon": "images/items/icon/173504.png",
+          "rarity": 5
+        },
+        {
+          "item": "Crystal Casket",
+          "count": null
+        }
+      ]
+    },
+    {
+      "category": "Side Event",
+      "title": "Pre-Storm Protocol",
+      "tag": "Mini-Game",
+      "subtitle": "Survival & Exploration Gameplay",
+      "start": "2026-05-01T05:00:00-05:00",
+      "end": "2026-05-28T04:59:00-05:00",
+      "duration_text": "2026-05-01 05:00 ▸ 2026-05-28 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "",
+      "rewards": [
+        {
+          "item": "4-star arcanist [Reed]",
+          "count": null
+        }
+      ]
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Mane's Bulletin",
+      "tag": "Content",
+      "start": "2026-04-16T05:00:00-05:00",
+      "end": "2026-05-28T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-04-16 ▸ 2026-05-28 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "Investigate the bizarre events behind the rumors and stuff the clues into an airtight pocket. We offer gold and glory for the most groundbreaking news. Investigation Targets: [Caterpillar of Destruction], [Insatiable Bloodsucker], [Distortion of Faith].",
+      "rewards": [
+        {
+          "item": "Gluttony",
+          "count": null
+        },
+        {
+          "item": "Crystal Casket",
+          "count": null
+        },
+        {
+          "item": "Sonorous Knell",
+          "count": null
+        },
+        {
+          "item": "Greed",
+          "count": null
+        },
+        {
+          "item": "Polarization",
+          "count": null
+        },
+        {
+          "item": "Resonance Materials",
+          "count": null
+        },
+        {
+          "item": "Insight Materials",
+          "count": null
+        }
+      ]
+    },
+    {
+      "category": "Anecdote",
+      "title": "Getian - A Song Once Heard",
+      "tag": "Anecdote",
+      "start": "2026-05-01T05:00:00-05:00",
+      "end": "2026-05-15T04:59:00-05:00",
+      "duration_text": "[Getian - A Song Once Heard] 2026-05-01 05:00 ▸ 2026-05-15 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "",
+      "rewards": [
+        {
+          "item": "5-star Psychube",
+          "count": null
+        },
+        {
+          "item": "Greed",
+          "count": null
+        }
+      ]
+    },
+    {
+      "category": "Event Rerun",
+      "title": "[Showdown in Chinatown] Time-Limited Re-Release",
+      "tag": "Event Rerun",
+      "start": "2026-05-15T05:00:00-05:00",
+      "end": "2026-05-25T04:59:00-05:00",
+      "duration_text": "2026-05-15 05:00 ▸ 2026-05-25 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "Stories and challenges of [Showdown in Chinatown] will be available during the event. Complete challenges to obtain [Gossip Note], and exchange them for rewards in the event shop.",
+      "rewards": [
+        {
+          "item": "Gossip Note",
+          "count": null
+        },
+        {
+          "item": "Unilogs",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "times": [
+        {
+          "label": "Event Stages",
+          "text": "2026-05-15 05:00 ▸ 2026-05-25 04:59 (UTC-5)"
+        },
+        {
+          "label": "Event Shop",
+          "text": "2026-05-15 05:00 ▸ 2026-05-28 04:59 (UTC-5)"
+        }
+      ]
+    },
+    {
+      "category": "Side Event",
+      "title": "Tides of Thought",
+      "tag": "Mini-Game",
+      "subtitle": "Reveries in the Rain New Gameplay",
+      "start": "2026-04-16T05:00:00-05:00",
+      "end": "2026-05-28T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-04-16 (UTC-5) | [Time-Limited Task Time]: After the version update on 2026-04-16 ▸ 2026-05-28 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 5TH-20 [The Truth Seeker].",
+      "description": "",
+      "rewards": [
+        {
+          "item": "Key of Thought",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ]
+    },
+    {
+      "category": "Side Event",
+      "title": "Euphoria and Lucidity",
+      "tag": "Bonus",
+      "start": "2026-04-16T05:00:00-05:00",
+      "end": "2026-05-28T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-04-16 ▸ 2026-05-28 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "A flash of inspiration in familiar eyes, a moment of epiphany when euphoria flies.",
+      "rewards": [
+        {
+          "item": "Jar of Picrasma Candy",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ]
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Double Echoes",
+      "tag": "Bonus",
+      "start": "2026-05-01T05:00:00-05:00",
+      "end": "2026-05-11T04:59:00-05:00",
+      "duration_text": "2026-05-01 05:00 ▸ 2026-05-11 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 2ND-10 [The Chew-Chew Potion].",
+      "description": "During the event, get double rewards from [The Poussiere] stages (up to 4 times per day; 20 times in total).",
+      "rewards": []
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Roaring Revelry",
+      "tag": "Bonus",
+      "start": "2026-05-11T05:00:00-05:00",
+      "end": "2026-05-27T04:59:00-05:00",
+      "duration_text": "2026-05-11 05:00 ▸ 2026-05-27 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-01 [Wretched Brats].",
+      "description": "During the event, complete tasks to earn Roar Decibels for the Roar Jukebox of this version, and increase Decibel Level. Decibels earned through this event do not count toward the weekly cap. Weekly tasks refresh every Monday at 05:00 (UTC-5). Once the Decibel Level reaches the cap of the event, you can no longer receive Decibels from the tasks in this event.",
+      "rewards": [],
+      "group": "Roar Jukebox: Return of the Swallows"
+    },
+    {
+      "category": "Warm Up",
+      "title": "Carvings on the Sun Stone",
+      "tag": "Warm Up",
+      "start": "2026-05-21T05:00:00-05:00",
+      "end": "2026-05-28T04:59:00-05:00",
+      "duration_text": "2026-05-21 05:00 ▸ 2026-05-28 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "",
+      "rewards": [
+        {
+          "item": "Clear Drop",
+          "count": 400
+        },
+        {
+          "item": "Picrasma Candy",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ]
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Roar Jukebox: Return of the Swallows",
+      "tag": "Shop",
+      "start": "2026-04-16T05:00:00-05:00",
+      "end": "2026-05-27T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-04-16 ▸ 2026-05-27 04:59 (UTC-5)",
+      "description": "During this event, Timekeepers can increase Decibel Level by completing tasks in Roar Jukebox and gain abundant rewards. Unlock [Collector's Edition] to get Willow's limited garment [Reborn and Restored], Crystal Casket, Unilogs, and Immaterial Battery! Unlock [Deluxe Edition] to increase your Decibel Lv. by 10, get Exclusive Dynamic Portrait, Sonorous Knell x5, Clear Drops, and Jar of Picrasma Candy x3! Increase your Decibel Lv. to 10 and unlock [Collector's Edition] to get Willow's limited garment [Reborn and Restored]. Check out and wear your new garment on the character's garment interface. Bonus During the Dushuo Event, unlocking [Deluxe Edition] grants an additional Immaterial Battery x1!",
+      "rewards": []
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Garment Shop",
+      "tag": "Shop",
+      "start": "2026-04-16T05:00:00-05:00",
+      "end": "2026-05-28T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-04-16 ▸ 2026-05-28 04:59 (UTC-5)",
+      "description": "During the event, the following new garments will be for sale in [Garment Shop] for a limited time. \"Tales of the Underworld\" Series Garments: [The Moon's Reflection] - Liang Yue \"Tales of the Underworld\" Series Garments: [The Woven Legend] - Tooth Fairy \"Tales of the Underworld\" Series Garments: [Song of the Shadow Dancer] - Rubuska",
+      "rewards": [],
+      "packs": [
+        {
+          "name": "The Moon's Reflection",
+          "character": "Liang Yue",
+          "price": "$14.99 / Crystal Drop x1,680",
+          "start": "2026-04-16T05:00:00-05:00",
+          "end": "2026-05-28T04:59:00-05:00"
+        },
+        {
+          "name": "The Woven Legend",
+          "character": "Tooth Fairy",
+          "price": "$14.99 / Crystal Drop x1,680",
+          "start": "2026-04-16T05:00:00-05:00",
+          "end": "2026-05-28T04:59:00-05:00"
+        },
+        {
+          "name": "Song of the Shadow Dancer",
+          "character": "Rubuska",
+          "price": "$9.99 / Crystal Drop x1,080",
+          "start": "2026-04-16T05:00:00-05:00",
+          "end": "2026-05-28T04:59:00-05:00"
+        }
+      ]
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Garment Shop",
+      "tag": "Shop",
+      "start": "2026-04-16T05:00:00-05:00",
+      "end": "2026-05-28T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-04-16 ▸ 2026-05-28 04:59 (UTC-5)",
+      "description": "During the event, the following new garments will be for sale in [Garment Shop] for a limited time. \"Card #0 to #21\" Series Garments: [A Hymn to Seclusion] - 6",
+      "rewards": [],
+      "packs": [
+        {
+          "name": "A Hymn to Seclusion",
+          "character": "6",
+          "price": "$9.99 / Crystal Drop x1,080",
+          "start": "2026-04-16T05:00:00-05:00",
+          "end": "2026-05-28T04:59:00-05:00"
+        }
+      ],
+      "group": "Garment Shop"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Garment Shop",
+      "tag": "Shop",
+      "start": "2026-04-16T05:00:00-05:00",
+      "end": "2026-05-28T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-04-16 ▸ 2026-05-28 04:59 (UTC-5)",
+      "description": "During the event, the following garments will be for sale again in [Garment Shop]. [Wind of the New World], [Paulistana Heat Wave], [Old Stories, New Perspectives], [Labyrinth of Madness], [1987 Cosmic Circus], [64 in Black and White], [The Peace Front], [A Night of the Bizarre], [Card #0 to #21]",
+      "rewards": [],
+      "group": "Garment Shop"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Wilderness Shop",
+      "tag": "Content",
+      "start": "2026-04-16T05:00:00-05:00",
+      "end": "2026-05-28T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-04-16 ▸ 2026-05-28 04:59 (UTC-5)",
+      "description": "During the event, the [Spring, Ink on Wilderness] theme pack (partial) will be available in [Wilderness Shop] for a limited time! Also, the [When Revelries Arrive] theme pack (partial) will be for sale again in [Wilderness Shop] from 2026-05-15 05:00 to 2026-05-28 04:59 (UTC-5).",
+      "rewards": []
+    },
+    {
+      "category": "Time-Limited",
+      "title": "New Packs",
+      "tag": "Shop",
+      "start": "2026-04-16T05:00:00-05:00",
+      "end": "2026-05-28T04:59:00-05:00",
+      "description": "",
+      "isShopPass": true,
+      "rewards": [],
+      "packs": [
+        {
+          "name": "Souvenir of the Snow",
+          "price": "$14.99",
+          "limit": 1,
+          "start": "2026-04-16T05:00:00-05:00",
+          "end": "2026-05-28T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Polilog - Ripples on the Water",
+              "count": 1,
+              "icon": "images/items/icon/143402.png",
+              "rarity": 6
+            },
+            {
+              "item": "Key of Thought",
+              "count": 12
+            },
+            {
+              "item": "Sprout of Fantasy",
+              "count": 40
+            },
+            {
+              "item": "Seed of Inspiration",
+              "count": 200
+            }
+          ],
+          "note": "This item is exclusive for summoning characters from the [Ripples on the Water] summoning event. After use, you can summon characters for free. The item will disappear once you successfully summon a 6-star character. If your [Ripples on the Water] first summon discount is still available, your discount will remain. After the time-limited [Ripples on the Water] summoning event ends, this item will expire."
+        },
+        {
+          "name": "Gift from the Mei Tree",
+          "price": "$1.99",
+          "limit": 2,
+          "start": "2026-04-16T05:00:00-05:00",
+          "end": "2026-05-28T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Unilog",
+              "count": 2
+            },
+            {
+              "item": "Picrasma Candy",
+              "count": 1
+            }
+          ],
+          "note": "Sold in two halves, one purchase each."
+        },
+        {
+          "name": "Gift from the Phragmite",
+          "price": "$4.99",
+          "limit": 2,
+          "start": "2026-04-16T05:00:00-05:00",
+          "end": "2026-05-28T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Unilog",
+              "count": 4
+            },
+            {
+              "item": "Moment of Dissonance",
+              "count": 5
+            },
+            {
+              "item": "Picrasma Candy",
+              "count": 1
+            },
+            {
+              "item": "Sharpodonty",
+              "count": 30000
+            }
+          ],
+          "note": "Sold in two halves, one purchase each."
+        },
+        {
+          "name": "Gift from the Snow",
+          "price": "$5.99",
+          "limit": 2,
+          "start": "2026-04-16T05:00:00-05:00",
+          "end": "2026-05-28T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Unilog",
+              "count": 5
+            },
+            {
+              "item": "Delicate Insight Casket",
+              "count": 5
+            },
+            {
+              "item": "Sharpodonty",
+              "count": 50000
+            },
+            {
+              "item": "LF Polarization",
+              "count": 5
+            }
+          ],
+          "note": "Sold in two halves, one purchase each."
+        },
+        {
+          "name": "Gift from the Glowhouse",
+          "price": "$14.99",
+          "limit": 2,
+          "start": "2026-04-16T05:00:00-05:00",
+          "end": "2026-05-28T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Unilog",
+              "count": 10
+            },
+            {
+              "item": "Glowing Strand",
+              "count": 600
+            }
+          ],
+          "note": "Sold in two halves, one purchase each."
+        },
+        {
+          "name": "Immaterial Pictures",
+          "price": "$29.99",
+          "limit": 1,
+          "start": "2026-04-16T05:00:00-05:00",
+          "end": "2026-05-28T04:59:00-05:00",
+          "note": "Immaterial Photoscope - Spring Unending x1, Immaterial Battery x3, Cocoon of Myths x1 ※ Immaterial Photoscope: Consume 3 Immaterial Batteries to open. Open to select 1 Artifice of a 6-star character from a designated group. Designated Group for [Immaterial Photoscope - Spring Unending] 6, Tooth Fairy, Willow, Druvis III, Lilya, Sotheby, Eternity, Ms. NewBabel, Jessica, Shamane, Voyager"
+        },
+        {
+          "name": "Harvest of the Rain",
+          "price": "$29.99",
+          "limit": 2,
+          "start": "2026-04-16T05:00:00-05:00",
+          "end": "2026-05-28T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Clear Drop",
+              "count": 1200
+            },
+            {
+              "item": "Unilog",
+              "count": 12
+            },
+            {
+              "item": "Crystal Casket",
+              "count": 1
+            },
+            {
+              "item": "MF Polarization",
+              "count": 15
+            },
+            {
+              "item": "Brief Cacophony",
+              "count": 10
+            },
+            {
+              "item": "Sprout of Fantasy",
+              "count": 20
+            }
+          ]
+        },
+        {
+          "name": "Harvest of the Swallows",
+          "price": "$49.99",
+          "limit": 2,
+          "start": "2026-04-16T05:00:00-05:00",
+          "end": "2026-05-28T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Clear Drop",
+              "count": 1500
+            },
+            {
+              "item": "Unilog",
+              "count": 20
+            },
+            {
+              "item": "Gluttony",
+              "count": 1
+            },
+            {
+              "item": "Crystal Casket",
+              "count": 1
+            },
+            {
+              "item": "Delicate Insight Casket",
+              "count": 20
+            },
+            {
+              "item": "Sonorous Knell",
+              "count": 5
+            },
+            {
+              "item": "Key of Thought",
+              "count": 3
+            },
+            {
+              "item": "Sharpodonty",
+              "count": 100000
+            },
+            {
+              "item": "Dust",
+              "count": 150000
+            }
+          ]
+        },
+        {
+          "name": "Tides of Arcanum",
+          "price": "$9.99",
+          "limit": 4,
+          "start": "2026-04-16T05:00:00-05:00",
+          "end": "2026-05-28T04:59:00-05:00",
+          "note": "There are five selectable areas, each containing different growth materials. You can choose one area to obtain all items within it. Area 1: Mystical Insight Casket x4, Exquisite Insight Casket x8, Delicate Insight Casket x10 Area 2: Dust x1,000,000, Sharpodonty x1,000,000 Area 3: Crystal Casket x1, Resonance Crystal Set x1, Delicate Insight Casket x15 Area 4: Key of Thought x12, Mystical Insight Casket x2, Exquisite Insight Casket x4 Area 5: Gluttony x1, Polarization Set x1, Enlighten IV x40 Sonorous Knell x5, Brief Cacophony x10, and Moment of Dissonance x20 HF Polarization x5, MF Polarization x5, LF Polarization x5"
+        },
+        {
+          "name": "Materials Bonanza",
+          "price": "$4.99",
+          "limit": 4,
+          "start": "2026-04-16T05:00:00-05:00",
+          "end": "2026-05-28T04:59:00-05:00",
+          "note": "There are 3 selectable areas, each containing various consumable options. You can choose one consumable from each area to create a custom bundle for purchase. There are Delicate Insight Casket, Euphoria Materials, Simple Vision Blocks, Brief Cacophony, LF Polarization, Dust, Sharpodonty, and more for you to choose from."
+        },
+        {
+          "name": "Dushuo's Greetings - Revelation of the Water",
+          "price": "$10.99",
+          "limit": 2,
+          "start": "2026-04-16T05:00:00-05:00",
+          "end": "2026-05-18T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Revelation of the Water",
+              "count": null
+            }
+          ],
+          "note": "This item is exclusive for summoning characters from the [Revelation of the Water] summoning event. If you use this item while your [Revelation of the Water] first summon discount is still available, your discount will remain. After the time-limited [Revelation of the Water] summoning event ends, this item will expire."
+        },
+        {
+          "name": "Decatone - Ripples on the Water",
+          "price": "$10.99",
+          "limit": 2,
+          "start": "2026-04-16T05:00:00-05:00",
+          "end": "2026-05-28T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Decatone - Ripples on the Water",
+              "count": null,
+              "icon": "images/items/icon/140101.png",
+              "rarity": 6
+            }
+          ],
+          "note": "This item is exclusive for summoning characters from the [Ripples on the Water] summoning event. If you use this item while your [Ripples on the Water] first summon discount is still available, your discount will remain. After the time-limited [Ripples on the Water] summoning event ends, this item will expire."
+        },
+        {
+          "name": "Decatone - Moonbeam Guardian",
+          "price": "$10.99",
+          "limit": 2,
+          "start": "2026-05-01T05:00:00-05:00",
+          "end": "2026-05-22T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Decatone - Moonbeam Guardian",
+              "count": null,
+              "icon": "images/items/icon/140017.png",
+              "rarity": 6
+            }
+          ],
+          "note": "This item is exclusive for summoning characters from the [Moonbeam Guardian] Dushuo Limited Rerun Banner. After the [Moonbeam Guardian] summoning event ends, this item will expire."
+        },
+        {
+          "name": "Decatone - From the Lake's Heart",
+          "price": "$10.99",
+          "limit": 2,
+          "start": "2026-05-01T05:00:00-05:00",
+          "end": "2026-05-22T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Decatone - From the Lake's Heart",
+              "count": null,
+              "icon": "images/items/icon/140113.png",
+              "rarity": 6
+            }
+          ],
+          "note": "This item is exclusive for summoning characters from the [From the Lake's Heart] Limited Rerun Selectable Summon banner. After the [From the Lake's Heart] summoning event ends, this item will expire."
+        },
+        {
+          "name": "The Shimmering Feast",
+          "price": "$3.99",
+          "start": "2026-05-01T05:00:00-05:00",
+          "end": "2026-05-28T04:59:00-05:00",
+          "items": [
+            {
+              "item": "■ Purchase to immediately get: Crystal Drop x500 Exquisite Insight Casket x2 ■ Within 14 days of purchase",
+              "count": null
+            },
+            {
+              "item": "log in to claim the following rewards each day: Clear Drop x100 Picrasma Candy x1 Claim for 5 days in total",
+              "count": null
+            }
+          ],
+          "note": "including the purchase day"
+        }
+      ]
+    }
+  ],
+  "banners": [
+    {
+      "title": "2.5th Anniversary 100 Free Summons",
+      "type": "The Snow of Dushuo",
+      "start": "2026-04-04T21:00:00-05:00",
+      "end": "2026-05-28T04:59:00-05:00",
+      "designated_group": [
+        "An-an Lee",
+        "Voyager",
+        "Regulus",
+        "Tooth Fairy",
+        "Barcarola",
+        "Isolde",
+        "Eternity",
+        "Semmelweis",
+        "Medicine Pocket",
+        "Marcus",
+        "Getian",
+        "Vila",
+        "Sotheby",
+        "Argus",
+        "Jessica",
+        "Willow",
+        "Noire",
+        "A Knight",
+        "Corvus"
+      ]
+    },
+    {
+      "title": "Her Heart-Cut Spring",
+      "type": "Dushuo Festival Limited Banner",
+      "start": "2026-04-16T05:00:00-05:00",
+      "end": "2026-05-28T04:59:00-05:00"
+    },
+    {
+      "title": "Moonbeam Guardian",
+      "type": "Dushuo Limited Rerun Banner",
+      "start": "2026-05-01T05:00:00-05:00",
+      "end": "2026-05-22T04:59:00-05:00",
+      "rate_up_6": [
+        "Liang Yue (Star)"
+      ],
+      "rate_up_5": [
+        "Bkornblume (Plant)",
+        "Horropedia (Mineral)"
+      ]
+    },
+    {
+      "title": "From the Lake's Heart",
+      "type": "Limited Rerun Selectable Summon Banner",
+      "start": "2026-05-01T05:00:00-05:00",
+      "end": "2026-05-22T04:59:00-05:00",
+      "designated_group": [
+        "Jiu Niangzi",
+        "Lucy",
+        "Anjo Nala"
+      ]
+    },
+    {
+      "title": "Revelation of the Water",
+      "type": "Time-Limited Event Banner",
+      "start": "2026-04-16T05:00:00-05:00",
+      "end": "2026-05-18T04:59:00-05:00",
+      "designated_group": [
+        "All 6-star characters available in Amongst the Lake up to Version 34"
+      ]
+    },
+    {
+      "title": "Soaring Aspirations",
+      "type": "Time-Limited Character Banner",
+      "start": "2026-05-07T05:00:00-05:00",
+      "end": "2026-05-28T04:59:00-05:00",
+      "rate_up_6": [
+        "Cheng Heguang (Star)"
+      ],
+      "rate_up_5": [
+        "Baby Blue (Star)",
+        "Blonney (Star)"
+      ]
+    },
+    {
+      "title": "Ripples on the Water",
+      "type": "Time-Limited Event Banner",
+      "start": "2026-04-16T05:00:00-05:00",
+      "end": "2026-05-28T04:59:00-05:00",
+      "designated_group": [
+        "Tooth Fairy",
+        "6",
+        "Willow",
+        "Voyager",
+        "Regulus",
+        "A Knight",
+        "Sotheby",
+        "An-an Lee"
+      ]
+    }
+  ],
+  "reruns": [
+    {
+      "start": "2026-04-21",
+      "rate_up_6": [
+        "Rubuska"
+      ],
+      "rate_up_5": [
+        "Necrologist",
+        "Name Day"
+      ]
+    },
+    {
+      "start": "2026-05-05",
+      "rate_up_6": [
+        "Noire"
+      ],
+      "rate_up_5": [
+        "Balloon Party",
+        "Diggers"
+      ]
+    },
+    {
+      "start": "2026-05-19",
+      "rate_up_6": [
+        "Kakania"
+      ],
+      "rate_up_5": [
+        "Mr. Duncan",
+        "Yenisei"
+      ]
+    }
+  ]
+}

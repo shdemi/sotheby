@@ -8666,8 +8666,8 @@
           "name": "Yenisei"
         },
         {
-          "id": 3049,
-          "name": "Click"
+          "id": 3043,
+          "name": "Tennant"
         }
       ],
       "rule": {
@@ -10826,12 +10826,12 @@
       ],
       "fiveStar": [
         {
-          "id": 3010,
-          "name": "X"
+          "id": 3106,
+          "name": "Brimley"
         },
         {
-          "id": 3037,
-          "name": "Necrologist"
+          "id": 3071,
+          "name": "Kanjira"
         }
       ],
       "rule": {
@@ -11870,7 +11870,7 @@
       "type": "Ripples",
       "note": "",
       "start": "2025-12-11",
-      "end": "2026-01-20",
+      "end": "2026-01-22",
       "poolId": 23161,
       "banner": "v2a3_selfselectsix",
       "targets": [
@@ -12331,7 +12331,7 @@
       "type": "Debut",
       "note": "",
       "start": "2026-01-01",
-      "end": "2026-01-20",
+      "end": "2026-01-22",
       "poolId": 31161,
       "banner": "v3a1_gaosiniao",
       "targets": [
@@ -14286,12 +14286,12 @@
       ],
       "fiveStar": [
         {
-          "id": 3016,
-          "name": "Baby Blue"
+          "id": 3037,
+          "name": "Necrologist"
         },
         {
-          "id": 3049,
-          "name": "Click"
+          "id": 3118,
+          "name": "Name Day"
         }
       ],
       "rule": {
@@ -14556,8 +14556,12 @@
       ],
       "fiveStar": [
         {
-          "id": 3112,
-          "name": "Loggerhead"
+          "id": 3020,
+          "name": "Bkornblume"
+        },
+        {
+          "id": 3061,
+          "name": "Horropedia"
         }
       ],
       "rule": {
@@ -14594,12 +14598,12 @@
       ],
       "fiveStar": [
         {
-          "id": 3017,
-          "name": "Charlie"
+          "id": 3024,
+          "name": "Balloon Party"
         },
         {
-          "id": 3011,
-          "name": "Sweetheart"
+          "id": 3064,
+          "name": "Diggers"
         }
       ],
       "rule": {
@@ -14748,12 +14752,12 @@
       ],
       "fiveStar": [
         {
-          "id": 3038,
-          "name": "Satsuki"
+          "id": 3103,
+          "name": "Mr. Duncan"
         },
         {
-          "id": 3064,
-          "name": "Diggers"
+          "id": 3082,
+          "name": "Yenisei"
         }
       ],
       "rule": {
@@ -16324,12 +16328,12 @@
       ],
       "fiveStar": [
         {
-          "id": 3043,
-          "name": "Tennant"
+          "id": 3037,
+          "name": "Necrologist"
         },
         {
-          "id": 3038,
-          "name": "Satsuki"
+          "id": 3020,
+          "name": "Bkornblume"
         }
       ],
       "rule": {
@@ -16602,12 +16606,12 @@
       ],
       "fiveStar": [
         {
-          "id": 3043,
-          "name": "Tennant"
+          "id": 3038,
+          "name": "Satsuki"
         },
         {
-          "id": 3060,
-          "name": "Blonney"
+          "id": 3082,
+          "name": "Yenisei"
         }
       ],
       "rule": {
@@ -16686,12 +16690,12 @@
       ],
       "fiveStar": [
         {
-          "id": 3112,
-          "name": "Loggerhead"
+          "id": 3043,
+          "name": "Tennant"
         },
         {
-          "id": 3071,
-          "name": "Kanjira"
+          "id": 3016,
+          "name": "Baby Blue"
         }
       ],
       "rule": {

@@ -1,0 +1,652 @@
+{
+  "version": "3.3",
+  "title": "The Campaign's Tale",
+  "server": "global",
+  "meta": {
+    "bluepoch_post": 246
+  },
+  "events": [
+    {
+      "category": "Version Event",
+      "title": "Main Event",
+      "tag": "Event Story",
+      "start": "2026-03-05T05:00:00-05:00",
+      "end": "2026-04-13T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-03-05 ▸ 2026-04-13 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "The new main story [The Campaign's Tale] and battles will be available during the event. Consume Cellular Activity in main story, Insight, and Resource stages (excluding Reflections stages) to gain [Wartime Coin] and possibly gain [Picrasma Gummy]. [Wartime Coin] can be exchanged for event rewards in the event shop [Safe House Supplies]. ※[Picrasma Gummy]: Bear-shaped candies, always the first to sell out. It restores a small amount of Cellular Activity, yet its shelf life is short. Enjoy it before it expires!",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Wartime Coin",
+          "count": null
+        },
+        {
+          "item": "Picrasma Gummy",
+          "count": null
+        }
+      ],
+      "times": [
+        {
+          "label": "Duration",
+          "text": "After the version update on 2026-03-05 ▸ 2026-04-13 04:59 (UTC-5)"
+        },
+        {
+          "label": "Event Shop",
+          "text": "After the version update on 2026-03-05 ▸ 2026-04-16 04:59 (UTC-5)"
+        }
+      ]
+    },
+    {
+      "category": "Side Event",
+      "title": "From the Quiet Steppe",
+      "tag": "Mini-Game",
+      "start": "2026-03-05T05:00:00-05:00",
+      "end": "2026-04-13T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-03-05 ▸ 2026-04-13 04:59 (UTC-5)",
+      "description": "Complete tasks in [From the Quiet Steppe] to obtain rewards during the event.",
+      "rewards": [
+        {
+          "item": "Wartime Coin",
+          "count": null
+        }
+      ],
+      "group": "Main Event"
+    },
+    {
+      "category": "Side Event",
+      "title": "Safe House Supplies",
+      "tag": "Mini-Game",
+      "start": "2026-03-05T05:00:00-05:00",
+      "end": "2026-04-16T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-03-05 ▸ 2026-04-16 04:59 (UTC-5)",
+      "description": "During the event, you can exchange for rewards in the event shop by consuming [Wartime Coin].",
+      "rewards": [
+        {
+          "item": "New 6-Star Psychube - [Singleness of Heart]",
+          "count": null
+        },
+        {
+          "item": "Gluttony",
+          "count": null
+        },
+        {
+          "item": "Crystal Casket",
+          "count": null
+        },
+        {
+          "item": "Unilogs",
+          "count": null
+        },
+        {
+          "item": "Part of [Along the Don River] Theme Islands",
+          "count": null
+        },
+        {
+          "item": "Vision Blocks",
+          "count": null
+        },
+        {
+          "item": "Delicate Insight Materials",
+          "count": null
+        },
+        {
+          "item": "Delicate Resonance Materials",
+          "count": null
+        },
+        {
+          "item": "Old Tickets",
+          "count": null
+        },
+        {
+          "item": "Dusts",
+          "count": null
+        },
+        {
+          "item": "Sharpodonties",
+          "count": null
+        }
+      ],
+      "group": "Main Event"
+    },
+    {
+      "category": "Character Story",
+      "title": "In the Name of Chivalry",
+      "tag": "Character Story",
+      "subtitle": "Marsha's Character Story",
+      "start": "2026-03-05T05:00:00-05:00",
+      "end": "2026-03-26T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-03-05 ▸ 2026-03-26 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "Old bandages, the scent of blood, a gloom that never fades. Ancient oaths converge with future duty. Bringing light where one can, offering comfort where one may. Control the core's absorption of emotion fragments, keeping negative emotions below the stress threshold.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ]
+    },
+    {
+      "category": "Character Story",
+      "title": "Into the Maelstrom",
+      "tag": "Character Story",
+      "subtitle": "Igor's Character Story",
+      "start": "2026-03-26T05:00:00-05:00",
+      "end": "2026-04-16T04:59:00-05:00",
+      "duration_text": "2026-03-26 05:00 ▸ 2026-04-16 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "\"Soldiers, soldiers,\" the commander orders, \"Face the golden steppe. Don't look back at the hydrangeas.\" Spend resources to deploy different units against the enemy and destroy the enemy's command center.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ]
+    },
+    {
+      "category": "Sign-In",
+      "title": "[The Campaign's Tale I] Sign-in Event",
+      "tag": "Freebies",
+      "start": "2026-03-05T05:00:00-05:00",
+      "end": "2026-03-26T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-03-05 ▸ 2026-03-26 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-01 [Wretched Brats].",
+      "description": "During the event, sign in for 7 days in total to get Unilog x7.",
+      "rewards": []
+    },
+    {
+      "category": "Sign-In",
+      "title": "[The Campaign's Tale II] Sign-in Event",
+      "tag": "Freebies",
+      "start": "2026-03-26T05:00:00-05:00",
+      "end": "2026-04-16T04:59:00-05:00",
+      "duration_text": "2026-03-26 05:00 ▸ 2026-04-16 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-01 [Wretched Brats].",
+      "description": "During the event, sign in for 7 days in total to get Unilog x7.",
+      "rewards": [],
+      "group": "[The Campaign's Tale I] Sign-in Event"
+    },
+    {
+      "category": "Side Event",
+      "title": "Reveries in the Rain",
+      "tag": "Mini-Game",
+      "subtitle": "New Challenge Gameplay - Tides of Thought",
+      "start": "2026-03-05T05:00:00-05:00",
+      "end": "2026-04-16T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-03-05 (UTC-5) | [Time-Limited Task Time]: After the version update on 2026-03-05 ▸ 2026-04-16 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 5TH-20 [The Truth Seeker].",
+      "description": "[Tides of Thought] are consciousness disasters occurring in a localized area of the [Depths of Myth]. Following its detection, further phenomena may be studied through observation. ● Once [Tides of Thought] is open, you can enter via the [Depths of Myth] home page. ● When challenging regular stages with characters in the Suitcase and tryout Euphoria characters, you will collect [Boss Parts], [Modifiers], and [Environment]. In the subsequent boss challenge, you can implant these components into the boss. This alters the boss's appearance and abilities, and increases the [Projection] earned upon victory. Your choice of implanted components affects the [Projection]. ● Your challenge team can include one additional support character from the Suitcase, who grants buffs and casts special incantations. ● When progressing to Stage 3 or Stage 6, the boss [Deceitful Nightmare] can be challenged. This battle can require up to 2 teams. Deploy designated bonus characters of the current session to earn more [Projection]. ● After defeating the boss, you will earn [Philosophical Musing] based on your [Projection] and mission goals. Amplify your team's power through new discoveries. ● Clear the stages for the first time and complete challenge tasks to earn one-time rewards. Complete time-limited tasks to earn [Solidified Myth], which can be used to exchange for rewards in [Harbor of Echoes].",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        },
+        {
+          "item": "[Tips]:",
+          "count": null
+        },
+        {
+          "item": "1. [Voyages of Volatility] and [Bounties of Myth] will close permanently after 2026-03-09 05:00 (UTC-5)",
+          "count": null
+        },
+        {
+          "item": "2. [Harbor of Echoes - Red Sail Exhibition Hall] will be permanently removed after 2026-03-09 05:00 (UTC-5). Please exchange your rewards promptly",
+          "count": null
+        }
+      ]
+    },
+    {
+      "category": "Side Event",
+      "title": "The Syndrome of Silence",
+      "tag": "Mini-Game",
+      "start": "2026-03-05T05:00:00-05:00",
+      "end": "2026-05-28T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-03-05 ▸ 2026-05-28 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "※ Optimized the tutorial and simplified new item descriptions. ※ Added track setup that marks items providing stronger buffs for your tracked team. ※ Adjusted stat enhancement effects and added powerful new abilities. ※ Reduced stage difficulty. Battle stages are now shorter and faster. ※ Added a new instrument [Slapstick] that trains Manus creatures for battle. [Event Rewards]: Crystal Casket, Insight Materials",
+      "rewards": []
+    },
+    {
+      "category": "Side Event",
+      "title": "The Tides Brewing Misfortune",
+      "tag": "Mini-Game",
+      "start": "2026-03-05T05:00:00-05:00",
+      "end": "2026-04-16T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-03-05 ▸ 2026-04-16 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 5TH-20 [The Truth Seeker].",
+      "description": "Reveries in the Rain new challenge gameplay [Tides of Thought] is now available. Complete challenges to claim rewards.",
+      "rewards": [
+        {
+          "item": "Key of Thought",
+          "count": null
+        },
+        {
+          "item": "Exquisite Insight Package",
+          "count": null
+        },
+        {
+          "item": "Sharpodonties",
+          "count": null
+        },
+        {
+          "item": "Dusts",
+          "count": null
+        }
+      ]
+    },
+    {
+      "category": "Side Event",
+      "title": "Euphoria and Lucidity",
+      "tag": "Bonus",
+      "start": "2026-03-05T05:00:00-05:00",
+      "end": "2026-04-16T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-03-05 ▸ 2026-04-16 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "A flash of inspiration in familiar eyes, a moment of epiphany when euphoria flies.",
+      "rewards": [
+        {
+          "item": "Jar of Picrasma Candy",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ]
+    },
+    {
+      "category": "Side Event",
+      "title": "8-Bit Arcade Remix",
+      "tag": "Mini-Game",
+      "subtitle": "New Gameplay",
+      "start": "2026-03-26T05:00:00-05:00",
+      "end": "2026-04-16T04:59:00-05:00",
+      "duration_text": "2026-03-26 05:00 ▸ 2026-04-16 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "Look, there's a pixel Critter on your screen! Enter [Musae's Arcade] through the gameplay entrance. Then tap [Difficulty] to start a game. Before the game begins, select your Player. Each has unique abilities. Once confirmed, your Player will be deployed. Move your Player and attack the enemy with the D-pad. Attacking enemies on adjacent tiles triggers a beep frenzy, granting more scores. Players can cast [Pixel Bomb] to efficiently wipe out groups of enemies. Once the gauge is full, Player can cast a [Super] to instantly turn the tide of battle. Use them wisely to seize victory. Defeating enemies each round triggers random events. Choose one of the following to get prepared: Rest Spot, Treasure Hoard, Gentleman's Trading Stall, and Encounter. You can recover HP, purchase or upgrade powerful weapons and items, or come across surprises. Defeat the final boss to clear the game and obtain Pixel Gems and Cartridges. Pixel Gems can be used to upgrade Players' talents, unlocking greater power. Replay the game to obtain more Cartridges for generous rewards.",
+      "rewards": [
+        {
+          "item": "Bunny Bunny's Theme Garment [Service Fit for Royalty]",
+          "count": null
+        },
+        {
+          "item": "Limited Portrait",
+          "count": null
+        },
+        {
+          "item": "Crystal Caskest",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ]
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Mane's Bulletin",
+      "tag": "Content",
+      "start": "2026-03-07T05:00:00-05:00",
+      "end": "2026-04-16T04:59:00-05:00",
+      "duration_text": "2026-03-07 05:00 ▸ 2026-04-16 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "Investigate the bizarre events behind the rumors and stuff the clues into an airtight pocket. We offer gold and glory for the most groundbreaking news. Investigation Targets: [Insatiable Bloodsucker], [Distortion of Faith], [Captive of Transcendentality].",
+      "rewards": [
+        {
+          "item": "Gluttony",
+          "count": null
+        },
+        {
+          "item": "Crystal Casket",
+          "count": null
+        },
+        {
+          "item": "Sonorous Knell",
+          "count": null
+        },
+        {
+          "item": "Greed",
+          "count": null
+        },
+        {
+          "item": "Polarization",
+          "count": null
+        },
+        {
+          "item": "Resonance Materials",
+          "count": null
+        },
+        {
+          "item": "Insight Materials",
+          "count": null
+        }
+      ]
+    },
+    {
+      "category": "Anecdote",
+      "title": "New Anecdote",
+      "tag": "Anecdote",
+      "start": "2026-03-14T05:00:00-05:00",
+      "end": "2026-03-28T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-03-14 05:00 ▸ 2026-03-28 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "Time-worn photos hung in the darkroom. Ripples under a misty basin hold stories of the past, ready to resurface once more. Can you recall those memories? Moldir's Anecdote is coming soon.",
+      "rewards": [
+        {
+          "item": "5-Star Psychube",
+          "count": null
+        },
+        {
+          "item": "Greed",
+          "count": null
+        }
+      ]
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Roaring Revelry",
+      "tag": "Bonus",
+      "start": "2026-03-30T05:00:00-05:00",
+      "end": "2026-04-15T04:59:00-05:00",
+      "duration_text": "2026-03-30 05:00 ▸ 2026-04-15 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-01 [Wretched Brats].",
+      "description": "During the event, complete tasks to earn Roar Decibels for the Roar Jukebox of this version, and increase Decibel Level. Decibels earned through this event do not count toward the weekly cap. Weekly tasks refresh every Monday at 05:00 (UTC-5). Once the Decibel Level reaches the cap of the event, you can no longer receive Decibels from the tasks in this event.",
+      "rewards": [],
+      "group": "Roar Jukebox: Galloping on the Steppe"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Double Analysis",
+      "tag": "Bonus",
+      "start": "2026-03-28T05:00:00-05:00",
+      "end": "2026-04-07T04:59:00-05:00",
+      "duration_text": "2026-03-28 05:00 ▸ 2026-04-07 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 2ND-10 [The Chew-Chew Potion].",
+      "description": "During the event, get double rewards from [Pneuma Analysis] stages (up to 4 times per day; 20 times in total). Your two daily [In-depth Analysis] wins are not included.",
+      "rewards": []
+    },
+    {
+      "category": "Warm Up",
+      "title": "\"Special Issue on the East: Huanzhou Spring\"",
+      "tag": "Warm Up",
+      "start": "2026-04-09T05:00:00-05:00",
+      "end": "2026-04-16T04:59:00-05:00",
+      "duration_text": "2026-04-09 05:00 ▸ 2026-04-16 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "Striving, struggling, just for a glance at the next spring.",
+      "rewards": [
+        {
+          "item": "Clear Drop",
+          "count": 400
+        },
+        {
+          "item": "Picrasma Candy",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ]
+    },
+    {
+      "category": "Side Event",
+      "title": "Yearning of the Water",
+      "tag": "Mini-Game",
+      "start": "2026-04-01T00:00:00-05:00",
+      "end": "2026-04-14T23:59:00-05:00",
+      "duration_text": "2026-04-01 00:00 ▸ 2026-04-14 23:59 (UTC-5)",
+      "description": "During the event, the following characters enjoy RATE UP: 6-star [Sentinel (Mineral)], [Charon (Spirit)]. ※This banner offers a 20% discount for the first 3 Summon x10 (each of the first 3 Summon x10 requires only 8 Unilogs). ※For 6-star summons, there's a 70% chance to get one of the two rate-up 6-star characters. The two rate-up characters share the same rate. If the summoned 6-star is not one of the rate-up 6-star characters, the next 6-star summon will guarantee one of the rate-up 6-star characters. ※This is a [Time-Limited Event Banner] and does not share guarantee count with other types of banners or similar banners. After the event, the guarantee count will be cleared and will NOT carry over to other events.",
+      "rewards": []
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Roar Jukebox: Galloping on the Steppe",
+      "tag": "Shop",
+      "start": "2026-03-05T05:00:00-05:00",
+      "end": "2026-04-15T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-03-05 ▸ 2026-04-15 04:59 (UTC-5)",
+      "description": "During this event, Timekeepers can increase Decibel Level by completing tasks in Roar Jukebox and gain abundant rewards. Unlock [Collector's Edition] to get Medicine Pocket's limited garment [Forever Is Too Short], Crystal Casket, and Unilogs. Unlock [Deluxe Edition] to increase Decibel Level by 10, get Exclusive Dynamic Portrait, Sonorous Knell x5, Clear Drops, and Jar of Picrasma Candy x3! Increase your Decibel Level to 10 and unlock [Collector's Edition] to get Medicine Pocket's limited garment, [Forever Is Too Short]. Check and wear the new garment on the character's garment interface.",
+      "rewards": []
+    },
+    {
+      "category": "Time-Limited",
+      "title": "\"Ballad of the Iron Fortress\"",
+      "tag": "Shop",
+      "subtitle": "Series Garments",
+      "start": "2026-03-05T05:00:00-05:00",
+      "end": "2026-04-16T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-03-05 ▸ 2026-04-16 04:59 (UTC-5)",
+      "description": "During the event, the following new garments will be for sale in [Garment Shop] for a limited time. \"Ballad of the Iron Fortress\" Series: [By Reflections Witnessed] - Sentinel \"Ballad of the Iron Fortress\" Series: [Idyll of the Luberon] - Moldir During the event, the new garment for Bunny Bunny, [Service Fit for Royalty], can be obtained through [8-Bit Arcade Remix] for a limited time for FREE!",
+      "rewards": [],
+      "packs": [
+        {
+          "name": "By Reflections Witnessed",
+          "character": "Sentinel",
+          "price": "$9.99 / Crystal Drop x1,080",
+          "start": "2026-03-05T05:00:00-05:00",
+          "end": "2026-04-16T04:59:00-05:00"
+        },
+        {
+          "name": "Idyll of the Luberon",
+          "character": "Moldir",
+          "price": "$9.99 / Crystal Drop x1,080",
+          "start": "2026-03-05T05:00:00-05:00",
+          "end": "2026-04-16T04:59:00-05:00"
+        }
+      ]
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Along the Don River",
+      "tag": "Shop",
+      "subtitle": "New Theme Pack for Wilderness",
+      "start": "2026-03-05T05:00:00-05:00",
+      "end": "2026-04-16T04:59:00-05:00",
+      "duration_text": "After the version update on 2026-03-05 ▸ 2026-04-16 04:59 (UTC-5)",
+      "description": "During the event, the [Along the Don River] theme pack (partial) will be for sale in [Wilderness Shop] for a limited time! Also, the [Tropical Splendor] and [Foggy Town] theme pack (partial) will be permanently available in the [Wilderness Shop].",
+      "rewards": [],
+      "group": "\"Ballad of the Iron Fortress\""
+    },
+    {
+      "category": "Time-Limited",
+      "title": "New Packs",
+      "tag": "Shop",
+      "start": "2026-03-05T05:00:00-05:00",
+      "end": "2026-04-16T04:59:00-05:00",
+      "description": "",
+      "isShopPass": true,
+      "rewards": [],
+      "packs": [
+        {
+          "name": "A Gift for Old Friends",
+          "price": "$10.99",
+          "limit": 1,
+          "start": "2026-03-05T05:00:00-05:00",
+          "end": "2026-04-16T04:59:00-05:00",
+          "items": [
+            {
+              "item": "GARMENT-tier Selectable Garment Pack",
+              "count": 1
+            },
+            {
+              "item": "ADVANCED-tier Selectable Garment Pack",
+              "count": 1
+            }
+          ],
+          "note": "Duplicate GARMENT-tier/ADVANCED-tier garment will be converted to 880/1080 Crystal Drops."
+        },
+        {
+          "name": "Gift of the Farmstead",
+          "price": "$1.99",
+          "limit": 2,
+          "start": "2026-03-05T05:00:00-05:00",
+          "end": "2026-04-16T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Unilog",
+              "count": 2
+            },
+            {
+              "item": "Picrasma Candy",
+              "count": 1
+            }
+          ],
+          "note": "Sold in two halves, one purchase each."
+        },
+        {
+          "name": "Gift of the Cavalry",
+          "price": "$4.99",
+          "limit": 2,
+          "start": "2026-03-05T05:00:00-05:00",
+          "end": "2026-04-16T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Unilog",
+              "count": 4
+            },
+            {
+              "item": "Moment of Dissonance",
+              "count": 5
+            },
+            {
+              "item": "Picrasma Candy",
+              "count": 1
+            },
+            {
+              "item": "Sharpodonty",
+              "count": 30000
+            }
+          ],
+          "note": "Sold in two halves, one purchase each."
+        },
+        {
+          "name": "Gift from the Allies",
+          "price": "$5.99",
+          "limit": 2,
+          "start": "2026-03-05T05:00:00-05:00",
+          "end": "2026-04-16T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Unilog",
+              "count": 5
+            },
+            {
+              "item": "Delicate Insight Casket",
+              "count": 5
+            },
+            {
+              "item": "Sharpodonty",
+              "count": 50000
+            },
+            {
+              "item": "LF Polarization",
+              "count": 5
+            }
+          ],
+          "note": "Sold in two halves, one purchase each."
+        },
+        {
+          "name": "Gift from the Glowhouse",
+          "price": "$14.99",
+          "limit": 2,
+          "start": "2026-03-05T05:00:00-05:00",
+          "end": "2026-04-16T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Unilog",
+              "count": 10
+            },
+            {
+              "item": "Glowing Strand",
+              "count": 600
+            }
+          ],
+          "note": "Sold in two halves, one purchase each."
+        },
+        {
+          "name": "Materials Bonanza",
+          "price": "$4.99",
+          "limit": 1,
+          "start": "2026-03-05T05:00:00-05:00",
+          "end": "2026-04-16T04:59:00-05:00",
+          "note": "There are 3 selectable areas, each containing various consumable options. You can choose one consumable from each area to create a custom bundle for purchase. There are Delicate Insight Casket, Euphoria Materials, Simple Vision Blocks, Brief Cacophony, LF Polarization, Dust, Sharpodonty, and more for you to choose from."
+        },
+        {
+          "name": "Tides of Arcanum",
+          "price": "$9.99",
+          "limit": 1,
+          "start": "2026-03-05T05:00:00-05:00",
+          "end": "2026-04-16T04:59:00-05:00",
+          "note": "There are five selectable areas, each containing different growth materials. You can choose one area to obtain all items within it. Area 1: Mystical Insight Casket x4, Exquisite Insight Casket x8, Delicate Insight Casket x10 Area 2: Dust x1,000,000, Sharpodonty x1,000,000 Area 3: Crystal Casket x1, Resonance Crystal Set x1, Delicate Insight Casket x15 Area 4: Key of Thought x12, Mystical Insight Casket x2, Exquisite Insight Casket x4 Area 5: Gluttony x1, Polarization Set x1, Enlighten IV x40 Sonorous Knell x5, Brief Cacophony x10, and Moment of Dissonance x20 HF Polarization x5, MF Polarization x5, LF Polarization x5"
+        },
+        {
+          "name": "Decatone - Ripples on the Water",
+          "price": "$10.99",
+          "limit": 2,
+          "start": "2026-03-05T05:00:00-05:00",
+          "end": "2026-04-16T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Decatone - Ripples on the Water",
+              "count": null,
+              "icon": "images/items/icon/140101.png",
+              "rarity": 6
+            }
+          ],
+          "note": "This item is exclusive for summoning characters from the [Ripples on the Water] summoning event. If you use this item while your [Ripples on the Water] first summon discount is still available, your discount will remain. After the time-limited [Ripples on the Water] summoning event ends, this item will expire."
+        }
+      ]
+    }
+  ],
+  "banners": [
+    {
+      "title": "The Oath Unyielding",
+      "type": "Time-Limited Character Banner",
+      "start": "2026-03-05T05:00:00-05:00",
+      "end": "2026-03-26T04:59:00-05:00",
+      "rate_up_6": [
+        "Marsha (Beast)"
+      ],
+      "rate_up_5": [
+        "Sweetheart (Beast)",
+        "Click (Spirit)"
+      ]
+    },
+    {
+      "title": "Witness of Iron and Blood",
+      "type": "Time-Limited Character Banner",
+      "start": "2026-03-26T05:00:00-05:00",
+      "end": "2026-04-16T04:59:00-05:00",
+      "rate_up_6": [
+        "Igor (Beast)"
+      ],
+      "rate_up_5": [
+        "Horropedia (Mineral)",
+        "Baby Blue (Star)"
+      ]
+    },
+    {
+      "title": "Ripples on the Water",
+      "type": "Time-Limited Event Banner",
+      "start": "2026-03-05T05:00:00-05:00",
+      "end": "2026-04-16T04:59:00-05:00"
+    }
+  ]
+}

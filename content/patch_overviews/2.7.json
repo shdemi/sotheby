@@ -1,0 +1,475 @@
+{
+  "version": "2.7",
+  "title": "1987 Cosmic Overture",
+  "server": "global",
+  "meta": {
+    "bluepoch_post": 180
+  },
+  "events": [
+    {
+      "category": "Version Event",
+      "title": "[1987 Cosmic Overture] Main Event",
+      "tag": "Event Story",
+      "start": "2025-07-03T05:00:00-05:00",
+      "end": "2025-08-04T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-07-03 ▸ 2025-08-04 04:59 (UTC-5) | 2025-07-10 05:00 ▸ 2025-08-04 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "Stories and challenges of [1987 Cosmic Overture] will be available during the event. Complete challenges and event tasks to obtain [Cosmic Shards], and exchange them for rewards in the event shop.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Cosmic Shards",
+          "count": null
+        }
+      ],
+      "times": [
+        {
+          "label": "Story Mode",
+          "text": "After the version update on 2025-07-03 ▸ 2025-08-04 04:59 (UTC-5)"
+        },
+        {
+          "label": "Hard Mode",
+          "text": "2025-07-10 05:00 ▸ 2025-08-04 04:59 (UTC-5)"
+        },
+        {
+          "label": "Event Shop",
+          "text": "After the version update on 2025-07-03 ▸ 2025-08-07 04:59 (UTC-5)"
+        }
+      ],
+      "banner": "images/events/v2_7_bp_1987_cosmic_overture_main_event.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Monument of Space",
+      "tag": "Mini-Game",
+      "start": "2025-07-03T05:00:00-05:00",
+      "end": "2025-08-04T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-07-03 ▸ 2025-08-04 04:59 (UTC-5)",
+      "description": "Complete tasks in [Monument of Space] to obtain rewards during the event.",
+      "rewards": [
+        {
+          "item": "Cosmic Shards",
+          "count": null
+        }
+      ],
+      "group": "[1987 Cosmic Overture] Main Event",
+      "banner": "images/events/v2_7_bp_1987_cosmic_overture_main_event.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Silver Delivery",
+      "tag": "Mini-Game",
+      "start": "2025-07-03T05:00:00-05:00",
+      "end": "2025-08-07T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-07-03 ▸ 2025-08-07 04:59 (UTC-5)",
+      "description": "During the event, you can exchange for rewards in the event shop by consuming [Cosmic Shards]. [Recommendations]: New 6-Star Psychube - [Never-Ending Q&A], Gluttony, Crystal Casket, Unilog, part of [Where Auroras Rest] themed Islands and Buildings, Advanced Insight Materials, Advanced Resonance Materials, Old Ticket, Dust, Sharpodonty, etc.",
+      "rewards": [],
+      "group": "[1987 Cosmic Overture] Main Event",
+      "banner": "images/events/v2_7_bp_1987_cosmic_overture_main_event.webp"
+    },
+    {
+      "category": "Character Story",
+      "title": "Gap Month",
+      "tag": "Character Story",
+      "subtitle": "Hissabeth's Character Story",
+      "start": "2025-07-03T05:00:00-05:00",
+      "end": "2025-07-24T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-07-03 ▸ 2025-07-24 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "A way of life that we strive to hold, Of me, of us, and of our dreams so bold; Yesterday's labor, tomorrow's gold. Try your best to debate and convince the opponents.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_7_bp_gap_month.webp"
+    },
+    {
+      "category": "Character Story",
+      "title": "Doomsday & The Days After",
+      "tag": "Character Story",
+      "subtitle": "Kiperina's Character Story",
+      "start": "2025-07-24T05:00:00-05:00",
+      "end": "2025-08-07T04:59:00-05:00",
+      "duration_text": "2025-07-24 05:00 ▸ 2025-08-07 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "Farewell to a tomorrow swept by rain, Journeying forth on a long campaign, The past whispers of spring's refrain. Guide the ball to its destination while avoiding obstacles.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_7_bp_doomsday_the_days_after.webp"
+    },
+    {
+      "category": "Sign-In",
+      "title": "Echoes in Space",
+      "tag": "Freebies",
+      "subtitle": "Sign-in Event",
+      "start": "2025-07-03T05:00:00-05:00",
+      "end": "2025-07-24T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-07-03 ▸ 2025-07-24 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-01.",
+      "description": "During the event, sign in for 7 days to get a total of Unilog x7.",
+      "rewards": [],
+      "banner": "images/events/v2_7_bp_echoes_in_space.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Echoes in Space II",
+      "tag": "Mini-Game",
+      "start": "2025-07-24T05:00:00-05:00",
+      "end": "2025-08-07T04:59:00-05:00",
+      "duration_text": "2025-07-24 05:00 ▸ 2025-08-07 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-01.",
+      "description": "During the event, sign in for 7 days to get a total of Unilog x7.",
+      "rewards": [],
+      "banner": "images/events/v2_7_bp_echoes_in_space_ii.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Last Days of the Dog Star",
+      "tag": "Mini-Game",
+      "start": "2025-07-12T05:00:00-05:00",
+      "end": "2025-07-22T04:59:00-05:00",
+      "duration_text": "2025-07-12 05:00 ▸ 2025-07-22 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-01 [Wretched Brats].",
+      "description": "Take part in the event to get Clear Drops, growth materials, and event-exclusive building.",
+      "rewards": [],
+      "banner": "images/events/v2_7_bp_last_days_of_the_dog_star.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Between Rainy Seasons",
+      "tag": "Mini-Game",
+      "start": "2025-07-03T05:00:00-05:00",
+      "end": "2025-08-07T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-07-03 ▸ 2025-08-07 04:59 (UTC-5)",
+      "description": "Take part in the event to get various rewards, including growth materials and Roar Jukebox Decibel Lv.",
+      "rewards": [],
+      "banner": "images/events/v2_7_bp_between_rainy_seasons.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "[Bounties of Myth] Time-Limited Event",
+      "tag": "Mini-Game",
+      "start": "2025-07-03T05:00:00-05:00",
+      "end": "2025-10-30T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-07-03 ▸ 2025-10-30 04:59 (UTC-5)",
+      "description": "",
+      "rewards": [
+        {
+          "item": "Euphoria Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_7_bp_bounties_of_myth_time_limited_event.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Maritime Rescue",
+      "tag": "Mini-Game",
+      "start": "2025-07-03T05:00:00-05:00",
+      "end": "2025-10-30T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-07-03 ▸ 2025-10-30 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "Complete designated tasks during the event to claim rewards.",
+      "rewards": [
+        {
+          "item": "Cocoon of Myths",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        },
+        {
+          "item": "※Use Cocoon of Myths to instantly boost any character's Euphoria to max level (expires at 2025-10-30 04:59)",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_7_bp_maritime_rescue.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Puppet Arena - Friendly Match",
+      "tag": "Mini-Game",
+      "start": "2025-07-05T05:00:00-05:00",
+      "end": "2025-08-07T04:59:00-05:00",
+      "duration_text": "2025-07-05 05:00 ▸ 2025-08-07 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "Fair competition and friendly exchanges. The puppets' battle begins again. The all-new [Puppet Arena] is now available. Prepare for new challenges. You will now deploy only 1 team, with the new [Heartfelt Synergy] for characters providing additional battle effects. Battles, supplies, or encounters on the field—you'll face more diverse node types along your path. Manual control is now available. If you select auto mode and win the battle, you will earn lucky rewards.",
+      "rewards": [
+        {
+          "item": "Rabies's theme garment [Space Traveler]",
+          "count": null
+        },
+        {
+          "item": "Limited Portrait",
+          "count": null
+        },
+        {
+          "item": "Crystal Casket",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_7_bp_puppet_arena_friendly_match.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "When the Alarm Sounds",
+      "tag": "Mini-Game",
+      "start": "2025-07-17T05:00:00-05:00",
+      "end": "2025-08-07T04:59:00-05:00",
+      "duration_text": "2025-07-17 05:00 ▸ 2025-08-07 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 3RD-15 [The Other Future].",
+      "description": "We must act without delay, before the rain fades away. The final boss stage will be affected by Rain Hazards, while multiple Bonus Objective Rewards can be activated simultaneously. Character #5 will become the Duty Officer, gaining special buffs. [Mane's Vault] is now available. Completing designated tasks will grant [Duty Certificates], which can be exchanged for rewards at [Mane's Vault]. Unspent Trust Notes from Mane's Bulletin will also be converted into [Duty Certificates] at an equivalent rate.",
+      "rewards": [
+        {
+          "item": "Gluttony",
+          "count": null
+        },
+        {
+          "item": "Crystal Casket",
+          "count": null
+        },
+        {
+          "item": "Greed",
+          "count": null
+        },
+        {
+          "item": "Polarization",
+          "count": null
+        },
+        {
+          "item": "Resonance Materials",
+          "count": null
+        },
+        {
+          "item": "Insight Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_7_bp_when_the_alarm_sounds.webp"
+    },
+    {
+      "category": "Anecdote",
+      "title": "Fatutu - The Sea Breeze Still Whispers",
+      "tag": "Anecdote",
+      "start": "2025-07-08T05:00:00-05:00",
+      "end": "2025-07-22T04:59:00-05:00",
+      "duration_text": "2025-07-08 05:00 ▸ 2025-07-22 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "Time-worn photos hang in the darkroom. Ripples under a misty basin hold stories of the past, ready to resurface once more. Can you recall those memories? Fatutu's anecdote is about to begin.",
+      "rewards": [
+        {
+          "item": "5-Star Psychube",
+          "count": null
+        },
+        {
+          "item": "Greed",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_7_bp_fatutu_the_sea_breeze_still_whispers.webp"
+    },
+    {
+      "category": "Event Rerun",
+      "title": "Floor It! To the Golden City",
+      "tag": "Event Rerun",
+      "subtitle": "Time-Limited Re-Release",
+      "start": "2025-07-25T05:00:00-05:00",
+      "end": "2025-08-04T04:59:00-05:00",
+      "duration_text": "2025-07-25 05:00 ▸ 2025-08-04 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "Stories and challenges of [Floor It! To the Golden City] will be available during the event. Complete challenges to obtain [Spiritual Crystal Clusters], and exchange them for rewards in the event shop.",
+      "rewards": [],
+      "times": [
+        {
+          "label": "Event Stages",
+          "text": "2025-07-25 05:00 ▸ 2025-08-04 04:59 (UTC-5)"
+        },
+        {
+          "label": "Event Shop",
+          "text": "2025-07-25 05:00 ▸ 2025-08-07 04:59 (UTC-5)"
+        }
+      ],
+      "banner": "images/events/v2_7_bp_floor_it_to_the_golden_city.webp"
+    },
+    {
+      "category": "Warm Up",
+      "title": "In the Margins of History",
+      "tag": "Warm Up",
+      "start": "2025-07-31T05:00:00-05:00",
+      "end": "2025-08-07T04:59:00-05:00",
+      "duration_text": "2025-07-31 05:00 ▸ 2025-08-07 04:59 (UTC-5)",
+      "eligibility": "Complete the main story 1ST-16 [Heaven Apostles].",
+      "description": "Take part in the event to claim rewards such as Clear Drops, Picrasma Candy, and growth materials.",
+      "rewards": [
+        {
+          "item": "Clear Drop",
+          "count": 400
+        },
+        {
+          "item": "Picrasma Candy",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v2_7_bp_in_the_margins_of_history.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "[Ripples on the Water] Time-Limited Event Banner",
+      "tag": "Mini-Game",
+      "start": "2025-07-03T05:00:00-05:00",
+      "end": "2025-07-31T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-07-03 ▸ 2025-07-31 04:59 (UTC-5)",
+      "description": "※Players can freely select one 6-star character from the designated range for RATE UP. The chosen character can be changed at any time. ※The first 6-star character obtained during this summon event is guaranteed to be the selected 6-star character (one-time only). Subsequent 6-star character summons have a 50% probability of being the selected character. If a non-selected 6-star character is summoned, the next 6-star summon is guaranteed to be the selected character. ※In this event, the first Summon x10 attempt consumes only Unilog x7. ※[Ripples on the Water] is a [Time-Limited Event Banner] and does not share guarantee with other types of banners. ※This is a [Ripples on the Water] banner and shares the same guarantee with summoning events of the same type. After the event, the guaranteed count will not be cleared and will carry over to the next [Ripples on the Water] banner. ※Please tap the [Details] button in the bottom left corner of the summon page for more information.",
+      "rewards": [],
+      "banner": "images/events/v2_7_bp_ripples_on_the_water_time_limited_event_banner.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "[Yearning of the Water] Time-Limited Event Banner",
+      "tag": "Mini-Game",
+      "start": "2025-08-01T00:00:00-05:00",
+      "end": "2025-08-14T23:59:00-05:00",
+      "duration_text": "2025-08-01 00:00 ▸ 2025-08-14 23:59 (UTC-5)",
+      "description": "During the event, the following characters enjoy RATE UP: 6-star [Barcarola (Star)], [Flutterpage (Star)]. ※This banner offers a 20% discount for the first three Summon x10 (each of the first 3 Summon x10 requires only 8 Unilogs). ※For 6-star summons, there's a 70% chance to get one of the two rate-up 6-star characters. The two rate-up characters share the same rate. If the summoned 6-star is not one of the rate-up 6-star characters, the next 6-star summon will guarantee one of the rate-up 6-star characters. ※This is a [Time-Limited Event Banner] and does not share guarantee count with other types of banners or similar banners. After the event, the guarantee count will be cleared and will NOT carry over to other events.",
+      "rewards": [],
+      "banner": "images/events/v2_7_bp_yearning_of_the_water_time_limited_event_banner.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Roar Jukebox",
+      "tag": "Shop",
+      "start": "2025-07-03T05:00:00-05:00",
+      "end": "2025-08-04T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-07-03 ▸ 2025-08-04 04:59 (UTC-5)",
+      "description": "During this event, you can increase Decibel Lv. by completing tasks in Roar Jukebox and gain abundant rewards. Unlock [Collector's Edition] to get Voyager's limited garment [Choir of the Stars], Crystal Casket, and Unilogs! Unlock [Deluxe Edition] to increase your Decibel Lv. by 10, get Exclusive Dynamic Portrait, Sonorous Knell x5, Clear Drops, and Jar of Picrasma Candy x3! [Note]: The Roar Jukebox of this version lasts shorter compared to some former Roar Jukeboxes. You can gain Decibel Lv. via the [Between Rainy Seasons] event. Increase your Decibel Lv. to 10 and unlock [Collector's Edition] to get Voyager's limited garment [Choir of the Stars]. Check out and wear your new garment on the character's garment interface.",
+      "rewards": [],
+      "banner": "images/events/v2_7_bp_roar_jukebox.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "1987 Cosmic Circus",
+      "tag": "Shop",
+      "subtitle": "New Garments",
+      "start": "2025-07-03T05:00:00-05:00",
+      "end": "2025-08-07T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-07-03 ▸ 2025-08-07 04:59 (UTC-5)",
+      "description": "During the event, the following new garments will be for sale in [Garment Shop] for a limited time. [1987 Cosmic Circus] Series: [Asteroid Allegro] - Barcarola [1987 Cosmic Circus] Series: [Starbound Bounty Hunter] - Argus",
+      "rewards": [],
+      "banner": "images/events/v2_7_bp_1987_cosmic_circus.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Wilderness Shop",
+      "tag": "Content",
+      "start": "2025-07-03T05:00:00-05:00",
+      "end": "2025-08-07T04:59:00-05:00",
+      "duration_text": "After the version update on 2025-07-03 ▸ 2025-08-07 04:59 (UTC-5)",
+      "description": "During the event, the [Where Auroras Rest] theme pack (partial) will be available in [Wilderness Shop] for a limited time! Also, the [Neon Twilight] theme pack (partial) will be for sale again in [Wilderness Shop] from 2025-07-25 05:00 to 2025-08-07 04:59.",
+      "rewards": [],
+      "banner": "images/events/v2_7_bp_wilderness_shop.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "New Packs",
+      "tag": "Shop",
+      "start": "2025-07-12T05:00:00-05:00",
+      "end": "2025-07-22T04:59:00-05:00",
+      "description": "",
+      "isShopPass": true,
+      "rewards": [],
+      "packs": [
+        {
+          "name": "New Packs",
+          "price": "$2.99",
+          "limit": 2,
+          "start": "2025-07-12T05:00:00-05:00",
+          "end": "2025-07-22T04:59:00-05:00",
+          "items": [
+            {
+              "item": "■ Unilog x2 ■ Limited Building",
+              "count": 1
+            }
+          ],
+          "note": "Sold in two halves, one purchase each."
+        },
+        {
+          "name": "Midsummer Gift Pack",
+          "price": "$24.99",
+          "start": "2025-07-12T05:00:00-05:00",
+          "end": "2025-07-22T04:59:00-05:00",
+          "items": [
+            {
+              "item": "■ Clear Drop x1,000 ■ Unilog x10 ■ Crystal Casket x1 ■ Thoughts in Entirety x50 ■ Brief Cacophony x8 ■ Sprout of Fantasy",
+              "count": 15
+            }
+          ]
+        },
+        {
+          "name": "Midsummer Offer",
+          "price": "$37.99",
+          "start": "2025-07-12T05:00:00-05:00",
+          "end": "2025-07-22T04:59:00-05:00",
+          "items": [
+            {
+              "item": "■ Clear Drop x2,000 ■ Unilog x10 ■ Gluttony x1 ■ Thoughts in Entirety x80 ■ Delicate Insight Casket x15 ■ Fine Insight Casket x15 ■ Sonorous Knell x4 ■ Key of Thought",
+              "count": 2
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "banners": [
+    {
+      "title": "Serpentine Century",
+      "type": "Time-Limited Character Banner",
+      "start": "2025-07-03T05:00:00-05:00",
+      "end": "2025-07-24T04:59:00-05:00",
+      "rate_up_6": [
+        "Hissabeth (Plant)"
+      ],
+      "rate_up_5": [
+        "Name Day (Mineral)"
+      ]
+    },
+    {
+      "title": "Wirewalking in Zero Gravity",
+      "type": "Time-Limited Character Banner",
+      "start": "2025-07-24T05:00:00-05:00",
+      "end": "2025-08-07T04:59:00-05:00",
+      "rate_up_6": [
+        "Kiperina (Star)"
+      ],
+      "rate_up_5": [
+        "Charlie (Star)",
+        "Horropedia (Mineral)"
+      ]
+    }
+  ]
+}

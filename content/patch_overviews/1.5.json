@@ -1,0 +1,364 @@
+{
+  "version": "1.5",
+  "title": "Revival! The Uluru Games",
+  "server": "global",
+  "meta": {
+    "bluepoch_post": 46
+  },
+  "events": [
+    {
+      "category": "Side Event",
+      "title": "[Revival! The Uluru Games] Event Intro",
+      "tag": "Mini-Game",
+      "start": "2024-04-18T05:00:00-05:00",
+      "end": "2024-05-30T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-4-18 ▸ 2024-5-27 04:59 (UTC-5) | After the version update on 2024-4-18 ▸ 2024-5-27 04:59 (UTC-5) | After the version update on 2024-4-18 ▸ 2024-5-30 04:59 (UTC-5) | After the version update on 2024-4-18 ▸ 2024-5-27 04:59 (UTC-5) | 2024-4-25 5:00 ▸ 2024-5-27 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "Stories and challenges of [Revival! The Uluru Games] will be available during the event. Complete challenges and event tasks to obtain [Ancient Flame], and exchange for rewards in the event shop. Complete the tasks of [Hotspots Exploration] in the event story, unlock the character logs during Revival Journey, and obtain extra rewards. Complete [RUG. 09] to repair the Fire Totem. You can obtain [Eucalyptus Pod] during the Revival Journey in [Red Land Trace], which can be used to trigger and enhance the Blessing effect. Red Soil Cave During the event, you can exchange for rewards in the event shop by consuming [Ancient Flame]. [Recommendations] New 6-star Psychube: Long Night Talk, Gluttony, Unilog, [Leap Over Red Sands] themed Islands and Buildings, Advanced Insight Materials, Advanced Resonance Materials, Dust, Sharpodonty, etc.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Ancient Flame",
+          "count": null
+        },
+        {
+          "item": "Red Land Trace",
+          "count": null
+        },
+        {
+          "item": "Eucalyptus Pod",
+          "count": null
+        },
+        {
+          "item": "Insight Materials",
+          "count": null
+        },
+        {
+          "item": "Companion's Journey",
+          "count": null
+        }
+      ],
+      "times": [
+        {
+          "label": "Event Time",
+          "text": "After the version update on 2024-4-18 ▸ 2024-5-27 04:59 (UTC-5) | After the version update on 2024-4-18 ▸ 2024-5-27 04:59 (UTC-5) | After the version update on 2024-4-18 ▸ 2024-5-30 04:59 (UTC-5)"
+        },
+        {
+          "label": "Story Mode",
+          "text": "After the version update on 2024-4-18 ▸ 2024-5-27 04:59 (UTC-5)"
+        },
+        {
+          "label": "Hard Mode",
+          "text": "2024-4-25 5:00 ▸ 2024-5-27 04:59 (UTC-5)"
+        }
+      ],
+      "banner": "images/events/v1_5_bp_revival_the_uluru_games_event_intro.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Spathodea - Reunion of Fires",
+      "tag": "Mini-Game",
+      "start": "2024-04-18T05:00:00-05:00",
+      "end": "2024-05-09T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-4-18 ▸ 2024-5-09 04:59 (UTC-5)",
+      "eligibility": "Complete the event story [RUG. 15]",
+      "description": "The flame, a bodiless collection of heat, is held in the hands of this brave child. The story began with a long journey, a call from ancient times, and a cocoa-scented dream ... Back then, both she and she were just a small flame.",
+      "rewards": [
+        {
+          "item": "Growth Materials",
+          "count": null
+        },
+        {
+          "item": "Clear Drops",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v1_5_bp_spathodea_reunion_of_fires.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Ezra - As the Driven Snow Falls",
+      "tag": "Mini-Game",
+      "start": "2024-05-09T05:00:00-05:00",
+      "end": "2024-05-30T04:59:00-05:00",
+      "duration_text": "2024-5-9 5:00 ▸ 2024-5-30 04:59 (UTC-5)",
+      "eligibility": "Complete the event story [RUG. 15]",
+      "description": "Ezra is a model of pure humanity. He is sensible and innocent, a bright sparkle on a snowy mountaintop. During his rare absence, his curious friends piece together stories about him. While Ezra, with a steely gaze, has made up his mind to reach the top of the mountain.",
+      "rewards": [
+        {
+          "item": "Growth Materials",
+          "count": null
+        },
+        {
+          "item": "Clear Drops",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v1_5_bp_ezra_as_the_driven_snow_falls.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Collection of Uluru I",
+      "tag": "Mini-Game",
+      "start": "2024-04-18T05:00:00-05:00",
+      "end": "2024-05-09T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-4-18 ▸ 2024-5-9 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [1ST. 01] During the event, sign in for 7 days to get a total of Unilog x7.",
+      "description": "",
+      "rewards": [],
+      "banner": "images/events/v1_5_bp_collection_of_uluru_i.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Collection of Uluru II",
+      "tag": "Mini-Game",
+      "start": "2024-05-09T05:00:00-05:00",
+      "end": "2024-05-30T04:59:00-05:00",
+      "duration_text": "2024-5-9 05:00 ▸ 2024-5-30 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [1ST. 01]",
+      "description": "During the event, sign in for 7 days to get a total of Unilog x7.",
+      "rewards": [],
+      "banner": "images/events/v1_5_bp_collection_of_uluru_ii.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Harvest Season",
+      "tag": "Mini-Game",
+      "start": "2024-04-30T05:00:00-05:00",
+      "end": "2024-05-10T04:59:00-05:00",
+      "duration_text": "2024-4-30 05:00 ▸ 2024-5-10 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [1ST. 01]",
+      "description": "During the event, sign in for a total of 7 days to get limited Buildings and Clear Drops.",
+      "rewards": [],
+      "banner": "images/events/v1_5_bp_harvest_season.webp"
+    },
+    {
+      "category": "Anecdote",
+      "title": "New Anecdote",
+      "tag": "Anecdote",
+      "start": "2024-04-29T05:00:00-05:00",
+      "end": "2024-05-27T04:59:00-05:00",
+      "duration_text": "2024-4-29 05:00 ▸ 2024-5-27 04:59 (UTC-5) | 2024-4-29 05:00 ▸ 2024-5-13 04:59 (UTC-5) | 2024-5-13 05:00 ▸ 2024-5-27 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "Time-worn photos hung in the darkroom. Ripples under a misty basin hold stories of the past, ready to resurface once more. Can you recall those memories?",
+      "rewards": [
+        {
+          "item": "5-star Psychube",
+          "count": null
+        },
+        {
+          "item": "Greed",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v1_5_bp_new_anecdote.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Challenge Events - Mane's Bulletin",
+      "tag": "Content",
+      "start": "2024-04-25T05:00:00-05:00",
+      "end": "2024-05-30T04:59:00-05:00",
+      "duration_text": "2024-4-25 05:00 ▸ 2024-5-30 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "Fortune favors the bold. Fight the arcane creatures posted on the bulletin board to win honor and wealth. For those with courage and insight, Mane's Bulletin is the place to go.",
+      "rewards": [
+        {
+          "item": "Thoughts in Entirety",
+          "count": null
+        },
+        {
+          "item": "LF Polarization",
+          "count": null
+        },
+        {
+          "item": "Resonance Materials",
+          "count": null
+        },
+        {
+          "item": "Insight Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v1_5_bp_challenge_events_mane_s_bulletin.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Time-Limited Seasonal Challenge",
+      "tag": "Content",
+      "subtitle": "UTTU Market",
+      "start": "2024-05-09T05:00:00-05:00",
+      "end": "2024-05-30T04:59:00-05:00",
+      "duration_text": "2024-5-9 05:00 ▸ 2024-5-23 04:59 (UTC-5) | 2024-5-16 05:00 ▸ 2024-5-23 04:59 (UTC-5) | 2024-5-9 05:00 ▸ 2024-5-30 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [Nouvelles et Textes pour Rien]",
+      "description": "A new reading challenge comes in the form of an invitation from UTTU, the famed journal among arcanists. UTTU Flash Gathering, the most popular event among all arcanists, is being held again on the red land of Australia. Runners will not be short of companions. Sunshine, heat, and sweat will accompany them until that precious moment when they cross the finish line.",
+      "rewards": [
+        {
+          "item": "Darley Clatter's Garment [Dressage]",
+          "count": null
+        },
+        {
+          "item": "Limited Portrait",
+          "count": null
+        },
+        {
+          "item": "Crystal Casket",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v1_5_bp_time_limited_seasonal_challenge.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "The Game News",
+      "tag": "Mini-Game",
+      "start": "2024-04-18T05:00:00-05:00",
+      "end": "2024-05-02T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-4-18 ▸ 2024-5-2 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "Here you will find reliable first-hand news with beautifully worded introductions and ample space reserved for the defending champions. Everyone is vying to get on this paper.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v1_5_bp_the_game_news.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Blazing RPS Arena",
+      "tag": "Mini-Game",
+      "start": "2024-05-09T05:00:00-05:00",
+      "end": "2024-05-23T04:59:00-05:00",
+      "duration_text": "2024-5-9 05:00 ▸ 2024-5-23 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "Rock Paper Scissors—yes, undoubtedly, it's a competitive sport; not to mention the opponent is a flame! Whether you win or fail, the courage to participate deserves to be honored.",
+      "rewards": [
+        {
+          "item": "Clear Drops",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v1_5_bp_blazing_rps_arena.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Letter From the Attic",
+      "tag": "Mini-Game",
+      "start": "2024-05-25T05:00:00-05:00",
+      "end": "2024-05-30T04:59:00-05:00",
+      "duration_text": "2024-5-25 05:00 ▸ 2024-5-30 04:59 (UTC-5)",
+      "eligibility": "Complete the main story [In Our Time]",
+      "description": "According to the contributor, these mysterious, dusty, scratched photos were found in their grandfather's attic. Please feel free to write in if you know anything about the objects in the photos. The Arcanum welcomes all readers, and your knowledge, or even speculation, will be of great help to us.",
+      "rewards": [
+        {
+          "item": "Picrasma Candy",
+          "count": null
+        },
+        {
+          "item": "Growth Materials",
+          "count": null
+        },
+        {
+          "item": "Clear Drops",
+          "count": null
+        }
+      ],
+      "banner": "images/events/v1_5_bp_letter_from_the_attic.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Summon Event: The Chirps of Flame",
+      "tag": "Mini-Game",
+      "start": "2024-04-18T05:00:00-05:00",
+      "end": "2024-05-09T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-4-18 ▸ 2024-5-9 04:59 (UTC-5)",
+      "description": "During the event, the following characters enjoy RATE UP: 6-star Spathodea (Beast), 5-star Ulu (Mineral), Dikke (Beast). ※ This is a [time-limited character summoning event] and shares the same guarantee with summoning events of the same type. ※ [Spathodea] and [Ulu] are new non-limited characters. They will be added to the permanent character banner in Version 1.8. ※ For more info, please check the banner details.",
+      "rewards": [],
+      "banner": "images/events/v1_5_bp_summon_event_the_chirps_of_flame.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Summon Event: The Spores of Peace",
+      "tag": "Mini-Game",
+      "start": "2024-05-09T05:00:00-05:00",
+      "end": "2024-05-30T04:59:00-05:00",
+      "duration_text": "2024-5-9 05:00 ▸ 2024-5-30 04:59 (UTC-5)",
+      "description": "During the event, the following characters enjoy RATE UP: 6-star Ezra (Star), 5-star Desert Flannel (Beast), Satsuki (Plant). ※ This is a [time-limited character summoning event] and shares the same guarantee with summoning events of the same type. ※ [Ezra] and [Desert Flannel] are new non-limited characters. They will be added to the permanent character banner in Version 1.8. ※ For more info, please check the banner details.",
+      "rewards": [],
+      "banner": "images/events/v1_5_bp_summon_event_the_spores_of_peace.webp"
+    },
+    {
+      "category": "Side Event",
+      "title": "Yearning of the Water",
+      "tag": "Mini-Game",
+      "start": "2024-05-01T00:00:00-05:00",
+      "end": "2024-05-14T23:59:00-05:00",
+      "duration_text": "2024-5-1 00:00 ▸ 2024-5-14 23:59 (UTC-5)",
+      "description": "During the event, the following characters get a RATE UP: 6-star Centurion (Beast) and Tooth Fairy (Star). ※ When you summon a 6-star character in this banner, there is a 70% chance that it will be a rate-up character. ※ If the first 6-star character from this banner is not a rate-up character, then the next one is guaranteed to be a rate-up character. ※ This is a [Time-limited Event Banner] and does NOT share guarantee with other similar banners. The guarantee count will be cleared after this event.",
+      "rewards": [],
+      "banner": "images/events/v1_5_bp_yearning_of_the_water.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Roar Jukebox",
+      "tag": "Shop",
+      "start": "2024-04-18T05:00:00-05:00",
+      "end": "2024-05-27T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-4-18 ▸ 2024-5-27 04:59 (UTC-5)",
+      "description": "During this event, Timekeepers can level up Decibel by completing tasks in ROAR JUKEBOX to gain an abundance of rewards. Unlock [Collector's Edition] to get Dikke's limited garment, [The Pointy End Up], and Unilogs! Unlock [Deluxe Edition] to level up your Decibel by 10, get a limited portrait, Clear Drops, and Picrasma Candy! Level up your Decibel above 30 and unlock [Collector's Edition] to get a limited garment for Dikke, [The Pointy End Up]. Check out and wear your new garment on the character's garment interface.",
+      "rewards": [],
+      "banner": "images/events/v1_5_bp_roar_jukebox.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Garment Shop",
+      "tag": "Shop",
+      "start": "2024-04-18T05:00:00-05:00",
+      "end": "2024-05-30T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-4-18 ▸ 2024-5-30 04:59 (UTC-5)",
+      "description": "During the event, the following new garments will be for sale in [Garment Shop] for a limited time. On the Red Land Series Garments: Tooth Fairy - [Ace Through the Bagel] On the Red Land Series Garments: Pavia - [The Leap of a Wolf]",
+      "rewards": [],
+      "banner": "images/events/v1_5_bp_garment_shop.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "Wilderness Shop",
+      "tag": "Shop",
+      "subtitle": "Wilderness Theme Pack",
+      "start": "2024-04-18T05:00:00-05:00",
+      "end": "2024-05-30T04:59:00-05:00",
+      "duration_text": "After the version update on 2024-4-18 ▸ 2024-5-30 04:59 (UTC-5)",
+      "description": "During the event, the [Leap Over Red Sands] theme pack (partial) will be available in [Wilderness Shop] for a limited time!",
+      "rewards": [],
+      "group": "Garment Shop",
+      "banner": "images/events/v1_5_bp_wilderness_shop.webp"
+    },
+    {
+      "category": "Time-Limited",
+      "title": "New Packs",
+      "tag": "Shop",
+      "start": "2024-04-18T05:00:00-05:00",
+      "end": "2024-05-30T04:59:00-05:00",
+      "description": "",
+      "isShopPass": true,
+      "rewards": []
+    }
+  ]
+}
