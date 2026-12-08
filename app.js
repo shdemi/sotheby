@@ -3123,6 +3123,7 @@ function createPsychubeCard(key) {
   const tooltipHtml = `
     <div class="char-tooltip chube-tooltip no-export">
       <div class="ct-head">
+        <img src="${escapeHtml(chube.iconUrl)}" alt="" class="ct-avatar ct-avatar-chube" loading="lazy" />
         <span class="ct-name">${escapeHtml(psychubeName(key))}</span>
       </div>
       <div class="ct-body">
@@ -3470,6 +3471,7 @@ function createCharacterCard(name, char, iconUrl) {
     tooltipHtml = `
       <div class="char-tooltip no-export" style="--pattern-color: ${getPatternColor(patternState.main || DEFAULT_PATTERN)};">
         <div class="ct-head">
+          <img src="${escapeHtml(avatarUrl)}" alt="" class="ct-avatar" loading="lazy" onerror="this.onerror=null;this.src='${escapeHtml(characterDb[name])}'" />
           <span class="ct-name${isItalicNameCharacter(name) ? " is-italic-name" : ""}">${escapeHtml(displayCharName(name))}</span>
         </div>
         <div class="ct-body">

@@ -15,6 +15,10 @@ const FILTER_DROPDOWNS = [
   { group: "timeline-dir-group", title: "timeline.direction", phone: true },
   { group: "roster-filter-rarity-group", title: "field.rarity", multi: true, phone: true },
   { group: "chubes-filter-rarity-group", title: "field.rarity", multi: true, phone: true },
+  { group: "team-filter-rarity-group", title: "field.rarity", multi: true, phone: true },
+  { group: "team-select-char-filter-group", title: "field.rarity", multi: true, phone: true },
+  { group: "team-select-chube-filter-group", title: "field.rarity", multi: true, phone: true },
+  { group: "planner-picker-rarity", title: "field.rarity", multi: true, phone: true },
 ];
 
 function buildFilterDropdown({ group: id, title, multi, none, phone }) {
