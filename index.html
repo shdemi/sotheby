@@ -446,8 +446,8 @@
             </div>
           </div>
           <div class="timeline-filter-done">
-            <label class="archetype-grid-item cn-dropdown-item">
-              <input type="checkbox" id="timeline-hide-old-patches" />
+            <label class="archetype-grid-item cn-dropdown-item" style="display: none;" hidden>
+              <input type="checkbox" id="timeline-hide-old-patches" checked />
               <span class="archetype-diamond"></span>
               <span class="archetype-item-text" data-i18n="timeline.hideOldPatches">Hide old patches</span>
             </label>
@@ -455,11 +455,6 @@
               <input type="checkbox" id="timeline-show-done" />
               <span class="archetype-diamond"></span>
               <span class="archetype-item-text" data-i18n="timeline.showDone">Show done events</span>
-            </label>
-            <label class="archetype-grid-item cn-dropdown-item">
-              <input type="checkbox" id="timeline-hide-shops" />
-              <span class="archetype-diamond"></span>
-              <span class="archetype-item-text" data-i18n="timeline.hideShops">Hide Shops &amp; Pass</span>
             </label>
             <label class="archetype-grid-item cn-dropdown-item">
               <input type="checkbox" id="timeline-events-first" />
@@ -954,9 +949,10 @@
         <div class="planner-scroll" id="planner-sections">
           <!-- Populated dynamically -->
         </div>
+      </div>
 
-        <!-- Quantity slider modal popup -->
-        <div class="planner-slider-modal" id="planner-slider-modal" hidden>
+      <!-- Quantity slider modal popup -->
+      <div class="planner-slider-modal" id="planner-slider-modal" hidden>
           <div class="planner-slider-backdrop" id="planner-slider-backdrop"></div>
           <div class="modal-card archetype-modal-card planner-slider-dialog">
             <div class="archetype-modal-header planner-slider-header">
@@ -1000,7 +996,6 @@
               </div>
             </div>
           </div>
-        </div>
       </div>
     </div>
     </div>

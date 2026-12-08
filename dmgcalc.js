@@ -1332,6 +1332,8 @@ function dmcSheetPortrait(team, p) {
 
 /* ---------------- render: shell ---------------- */
 
+let dmcLastTabAnim = "";
+
 function renderDmgCalcBoard() {
   const host = document.getElementById("dmgcalc-board");
   if (!host) return;
@@ -1343,6 +1345,7 @@ function renderDmgCalcBoard() {
     if (!btn.dataset.bound) {
       btn.dataset.bound = "1";
       btn.addEventListener("click", () => {
+        if (dmcState.tab === tab) return;
         dmcState.tab = tab;
         dmcSave();
         renderDmgCalcBoard();
@@ -1354,9 +1357,17 @@ function renderDmgCalcBoard() {
     dmcEnsureData();
     return;
   }
+  const tabChanged = dmcLastTabAnim && dmcLastTabAnim !== dmcState.tab;
+  dmcLastTabAnim = dmcState.tab;
   if (dmcState.tab === "team") dmcRenderTeam(host);
   else if (dmcState.tab === "formula") dmcRenderFormula(host);
   else dmcRenderLab(host);
+  if (tabChanged && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    host.animate(
+      [{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }],
+      { duration: 210, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+    );
+  }
   dmcRenderPicker();
 }
 
@@ -1541,9 +1552,9 @@ function dmcRenderLab(host) {
         <div class="dmc-hero-fields">
           <div class="dmc-field">
             <span class="dmc-label">${escapeHtml(dmcT("skillType"))}</span>
-            <div class="dmc-seg" role="radiogroup">
-              ${["incant", "ult", "none"].map((s) => `<button type="button" class="dmc-seg-btn${lab.skill === s ? " is-active" : ""}" data-dmc-skill="${s}">${escapeHtml(dmcT("skill." + s))}</button>`).join("")}
-            </div>
+            <select class="dmc-select" data-dmc-skill-select aria-label="${escapeHtml(dmcT("skillType"))}">
+              ${["incant", "ult", "none"].map((s) => `<option value="${s}"${lab.skill === s ? " selected" : ""}>${escapeHtml(dmcT("skill." + s))}</option>`).join("")}
+            </select>
           </div>
           <label class="dmc-field dmc-field-sm">
             <span class="dmc-label">${escapeHtml(dmcT("multiplier"))}</span>
@@ -1612,9 +1623,9 @@ function dmcBuildCardHtml(key, name, shape, res, other) {
       <div class="dmc-row">
         <div class="dmc-field">
           <span class="dmc-label">${escapeHtml(dmcT("insight"))}</span>
-          <div class="dmc-seg dmc-seg-sm">
-            ${[0, 1, 2, 3].filter((i) => i <= base.maxIns).map((i) => `<button type="button" class="dmc-seg-btn${base.insight === i ? " is-active" : ""}" data-dmc-b="${key}.insight" data-val="${i}">I${i}</button>`).join("")}
-          </div>
+          <select class="dmc-select" data-dmc-b="${key}.insight" aria-label="${escapeHtml(dmcT("insight"))}">
+            ${[0, 1, 2, 3].filter((i) => i <= base.maxIns).map((i) => `<option value="${i}"${base.insight === i ? " selected" : ""}>I${i}</option>`).join("")}
+          </select>
         </div>
         <label class="dmc-field dmc-field-sm">
           <span class="dmc-label">${escapeHtml(dmcT("level"))} <em>1–${base.maxLv}</em></span>
@@ -1795,8 +1806,10 @@ function dmcSharedHtml() {
   const buffs = lab.buffs;
   return `
     <header class="dmc-panel-head"><h3>${escapeHtml(dmcT("enemy"))}</h3></header>
-    <div class="dmc-seg dmc-seg-sm">
-      ${["sheet", "afterglow", "none", "custom"].map((p) => `<button type="button" class="dmc-seg-btn${boss.preset === p ? " is-active" : ""}" data-dmc-boss-preset="${p}">${escapeHtml(dmcT("boss." + p))}</button>`).join("")}
+    <div class="dmc-field">
+      <select class="dmc-select" data-dmc-boss-preset-select aria-label="${escapeHtml(dmcT("enemy"))}">
+        ${["sheet", "afterglow", "none", "custom"].map((p) => `<option value="${p}"${boss.preset === p ? " selected" : ""}>${escapeHtml(dmcT("boss." + p))}</option>`).join("")}
+      </select>
     </div>
     <div class="dmc-grid-inputs">
       ${[
@@ -1811,14 +1824,14 @@ function dmcSharedHtml() {
         .join("")}
       <div class="dmc-field dmc-field-wide">
         <span class="dmc-label">${escapeHtml(dmcT("afflatus"))}</span>
-        <div class="dmc-seg dmc-seg-sm">
+        <select class="dmc-select" data-dmc-aff-select aria-label="${escapeHtml(dmcT("afflatus"))}">
           ${[
             [1, "affNeutral"],
             [1.3, "affStrong"],
           ]
-            .map(([v, l]) => `<button type="button" class="dmc-seg-btn${dmcNum(boss.afflatus) === v ? " is-active" : ""}" data-dmc-aff="${v}" title="${escapeHtml(dmcT(l))}">${v}×</button>`)
+            .map(([v, l]) => `<option value="${v}"${dmcNum(boss.afflatus) === v ? " selected" : ""}>${v}× — ${escapeHtml(dmcT(l))}</option>`)
             .join("")}
-        </div>
+        </select>
       </div>
     </div>
     <header class="dmc-panel-head"><h3>${escapeHtml(dmcT("teamBuffs"))}</h3><span class="dmc-hint">${escapeHtml(dmcT("teamBuffsHint"))}</span></header>
@@ -1873,12 +1886,13 @@ function dmcBindLab(host, name) {
       dmcRenderPicker(true);
     })
   );
-  host.querySelectorAll("[data-dmc-skill]").forEach((el) =>
-    el.addEventListener("click", () => {
-      lab.skill = el.dataset.dmcSkill;
+  host.querySelectorAll("[data-dmc-skill-select]").forEach((el) => {
+    if (typeof window.enhanceDiscordSelect === "function") window.enhanceDiscordSelect(el);
+    el.addEventListener("change", () => {
+      lab.skill = el.value;
       rerender();
-    })
-  );
+    });
+  });
   host.querySelectorAll("[data-dmc-lab]").forEach((el) =>
     el.addEventListener("input", () => {
       lab[el.dataset.dmcLab] = dmcNum(el.value, 100);
@@ -1899,6 +1913,19 @@ function dmcBindLab(host, name) {
   host.querySelectorAll("[data-dmc-b]").forEach((el) => {
     const [bk, field, sub] = el.dataset.dmcB.split(".");
     const b = lab.builds[bk];
+    if (el.tagName === "SELECT") {
+      if (typeof window.enhanceDiscordSelect === "function") window.enhanceDiscordSelect(el);
+      el.addEventListener("change", () => {
+        const prev = [b.insight, b.level];
+        b[field] = dmcNum(el.value);
+        if (field === "insight") {
+          b.level = Math.min(dmcNum(b.level, 1), dmcBaseStats(name, b.insight, 999).maxLv);
+          dmcRescaleOverrides(name, b, ...prev);
+        }
+        rerender();
+      });
+      return;
+    }
     if (el.tagName === "BUTTON") {
       el.addEventListener("click", () => {
         const raw = el.dataset.val;
@@ -1939,28 +1966,33 @@ function dmcBindLab(host, name) {
       rerender();
     })
   );
-  host.querySelectorAll("[data-dmc-boss-preset]").forEach((el) =>
-    el.addEventListener("click", () => {
-      const p = el.dataset.dmcBossPreset;
+  host.querySelectorAll("[data-dmc-boss-preset-select]").forEach((el) => {
+    if (typeof window.enhanceDiscordSelect === "function") window.enhanceDiscordSelect(el);
+    el.addEventListener("change", () => {
+      const p = el.value;
       lab.boss.preset = p;
       if (DMC_BOSS_PRESETS[p]) Object.assign(lab.boss, DMC_BOSS_PRESETS[p]);
       rerender();
-    })
-  );
+    });
+  });
   host.querySelectorAll("[data-dmc-boss]").forEach((el) =>
     el.addEventListener("input", () => {
       lab.boss[el.dataset.dmcBoss] = dmcNum(el.value);
       lab.boss.preset = "custom";
-      host.querySelectorAll("[data-dmc-boss-preset]").forEach((b) => b.classList.toggle("is-active", b.dataset.dmcBossPreset === "custom"));
+      host.querySelectorAll("[data-dmc-boss-preset-select]").forEach((sel) => {
+        sel.value = "custom";
+        if (typeof sel._discordSync === "function") sel._discordSync();
+      });
       dmcRefreshLab(host, name);
     })
   );
-  host.querySelectorAll("[data-dmc-aff]").forEach((el) =>
-    el.addEventListener("click", () => {
-      lab.boss.afflatus = dmcNum(el.dataset.dmcAff, 1);
+  host.querySelectorAll("[data-dmc-aff-select]").forEach((el) => {
+    if (typeof window.enhanceDiscordSelect === "function") window.enhanceDiscordSelect(el);
+    el.addEventListener("change", () => {
+      lab.boss.afflatus = dmcNum(el.value, 1);
       rerender();
-    })
-  );
+    });
+  });
   host.querySelectorAll("[data-dmc-buff]").forEach((el) =>
     el.addEventListener("input", () => {
       lab.buffs[el.dataset.dmcBuff] = dmcNum(el.value);

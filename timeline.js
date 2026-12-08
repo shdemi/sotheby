@@ -61,21 +61,15 @@ const timelineArt = (item) => (item.kind === "event" ? item.banner || "" : timel
 // Keyed by name, kind and patch: an event id holds its place in the list, which moves with a sync.
 const TIMELINE_DONE_STORAGE_KEY = "r1999_timeline_done_v1";
 const TIMELINE_SHOW_DONE_STORAGE_KEY = "r1999_timeline_show_done_v1";
-const TIMELINE_HIDE_OLD_PATCHES_STORAGE_KEY = "r1999_timeline_hide_old_patches_v1";
-const TIMELINE_HIDE_SHOPS_STORAGE_KEY = "r1999_timeline_hide_shops_v1";
 const TIMELINE_EVENTS_FIRST_STORAGE_KEY = "r1999_timeline_events_first_v1";
 let timelineDone = new Set();
 let timelineShowDone = false;
 let timelineHideOldPatches = true;
-let timelineHideShops = false;
 let timelineEventsFirst = false;
 try {
   const saved = JSON.parse(localStorage.getItem(TIMELINE_DONE_STORAGE_KEY) || "[]");
   if (Array.isArray(saved)) timelineDone = new Set(saved);
   timelineShowDone = localStorage.getItem(TIMELINE_SHOW_DONE_STORAGE_KEY) === "true";
-  const savedHideOld = localStorage.getItem(TIMELINE_HIDE_OLD_PATCHES_STORAGE_KEY);
-  timelineHideOldPatches = savedHideOld === null ? true : savedHideOld === "true";
-  timelineHideShops = localStorage.getItem(TIMELINE_HIDE_SHOPS_STORAGE_KEY) === "true";
   timelineEventsFirst = localStorage.getItem(TIMELINE_EVENTS_FIRST_STORAGE_KEY) === "true";
 } catch {}
 
@@ -126,30 +120,12 @@ function setupTimelineDone() {
   document.getElementById("timeline-detail-body")?.addEventListener("change", (e) => {
     if (e.target.matches("input[data-done-id]")) timelineSetDone(e.target.dataset.doneId, e.target.checked);
   });
-  const hideOld = document.getElementById("timeline-hide-old-patches");
-  if (hideOld) {
-    hideOld.checked = timelineHideOldPatches;
-    hideOld.addEventListener("change", () => {
-      timelineHideOldPatches = hideOld.checked;
-      try { localStorage.setItem(TIMELINE_HIDE_OLD_PATCHES_STORAGE_KEY, String(timelineHideOldPatches)); } catch {}
-      renderTimelineInPlace();
-    });
-  }
   const show = document.getElementById("timeline-show-done");
   if (show) {
     show.checked = timelineShowDone;
     show.addEventListener("change", () => {
       timelineShowDone = show.checked;
       try { localStorage.setItem(TIMELINE_SHOW_DONE_STORAGE_KEY, String(timelineShowDone)); } catch {}
-      renderTimelineInPlace();
-    });
-  }
-  const hideShops = document.getElementById("timeline-hide-shops");
-  if (hideShops) {
-    hideShops.checked = timelineHideShops;
-    hideShops.addEventListener("change", () => {
-      timelineHideShops = hideShops.checked;
-      try { localStorage.setItem(TIMELINE_HIDE_SHOPS_STORAGE_KEY, String(timelineHideShops)); } catch {}
       renderTimelineInPlace();
     });
   }

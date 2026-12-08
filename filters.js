@@ -13,6 +13,8 @@ const FILTER_DROPDOWNS = [
   { group: "builds-afflatus-group", title: "filter.afflatus", multi: true },
   { group: "timeline-style-group", title: "timeline.view", phone: true },
   { group: "timeline-dir-group", title: "timeline.direction", phone: true },
+  { group: "roster-filter-rarity-group", title: "field.rarity", multi: true, phone: true },
+  { group: "chubes-filter-rarity-group", title: "field.rarity", multi: true, phone: true },
 ];
 
 function buildFilterDropdown({ group: id, title, multi, none, phone }) {

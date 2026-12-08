@@ -754,22 +754,6 @@
         bar.animate([{ transform: "scaleY(0)" }, { transform: "none" }], { duration: 480, delay: 160, easing: ease, fill: "backwards" });
       });
     }
-
-    const card = document.querySelector("#tracker-content .tracker-pool-card.is-active");
-    const end = poolCardBox(card);
-    if (!card || !from || !end || !end.width || from.top === end.top) return;
-    const frame = document.createElement("span");
-    frame.className = "tracker-pool-frame";
-    card.parentElement.appendChild(frame);
-    card.classList.add("is-arriving");
-    const px = (b) => ({ top: `${b.top}px`, left: `${b.left}px`, width: `${b.width}px`, height: `${b.height}px` });
-    const done = () => {
-      frame.remove();
-      card.classList.remove("is-arriving");
-    };
-    const glide = frame.animate([px(from), px(end)], { duration: 300, easing: ease, fill: "both" });
-    glide.onfinish = done;
-    glide.oncancel = done;
   }
 
   function renderEmptyState() {
@@ -1132,7 +1116,7 @@
     const bins6 = Array.from({ length: 70 }, () => []);
     activeChrono.forEach((p) => {
       if (p.rarity === 6 && p.pity6 >= 1 && p.pity6 <= 70) {
-        bins6[p.pity6 - 1].push(`${getArcanistLabel(p.arcanist)}\t${p.banner}`);
+        bins6[p.pity6 - 1].push(`${p.arcanist}\t${getArcanistLabel(p.arcanist)}\t${p.banner}`);
       }
     });
     const max6 = Math.max(1, ...bins6.map((b) => b.length));
@@ -1435,6 +1419,7 @@
         historyPage = 1;
         trackerMobileView = "detail";
         renderTracker();
+        animatePoolSwitch();
       });
     });
 
@@ -1442,14 +1427,28 @@
       selectedBanner = null;
       historyPage = 1;
       renderTracker();
+      animatePoolSwitch();
     });
 
     document.getElementById("tracker-banners-toggle")?.addEventListener("click", () => {
-      categoryBannersOpen[selectedPool] = !categoryBannersOpen[selectedPool];
+      const opening = !categoryBannersOpen[selectedPool];
+      categoryBannersOpen[selectedPool] = opening;
       try {
         localStorage.setItem(CATEGORY_BANNERS_KEY, JSON.stringify(categoryBannersOpen));
       } catch {}
-      renderTracker();
+      if (opening) {
+        renderTracker();
+        const pills = document.querySelector("#tracker-board .tracker-banner-pills");
+        if (pills) pills.classList.add("is-entering");
+      } else {
+        const pills = document.querySelector("#tracker-board .tracker-banner-pills");
+        if (pills) {
+          pills.classList.add("is-leaving");
+          setTimeout(() => renderTracker(), 150);
+        } else {
+          renderTracker();
+        }
+      }
     });
 
     document.getElementById("tracker-compact-toggle")?.addEventListener("click", () => {
@@ -1481,11 +1480,12 @@
         const rawEntries = col.dataset.distEntries || "";
         const entriesHtml =
           rarity === "6" && rawEntries
-            ? `<div style="margin-top:4px;border-top:1px solid rgba(255,255,255,0.08);padding-top:4px;display:flex;flex-direction:column;gap:2px;">${rawEntries
+            ? `<div class="tracker-dist-tip-list">${rawEntries
                 .split("\n")
                 .map((line) => {
-                  const [arc, ban] = line.split("\t");
-                  return `<div style="display:flex;justify-content:space-between;gap:14px;"><span style="color:rgba(244,239,233,0.92);">${escapeHtml(arc)}</span><span style="color:#9a9a9a;">${escapeHtml(ban || "")}</span></div>`;
+                  const [key, label, ban] = line.split("\t");
+                  const icon = getArcanistIcon(key);
+                  return `<div class="tracker-dist-tip-row">${icon ? `<img src="${escapeHtml(icon)}" alt="" class="tracker-dist-tip-avatar" />` : ""}<span class="tracker-dist-tip-name">${escapeHtml(label || key)}</span><span class="tracker-dist-tip-ban">${escapeHtml(ban || "")}</span></div>`;
                 })
                 .join("")}</div>`
             : "";
