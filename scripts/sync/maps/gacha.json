@@ -26,7 +26,8 @@
     "_comment": "Keyed by the spreadsheet's banner name, merged *on top of* the type rule above. The notes below quote its own 'Pity Explained' text, which is the only place these rules are written down.",
     "Boon of the Water": {
       "kind": "inGroup",
-      "choose": 3
+      "choose": 3,
+      "discountFirst10": 5
     },
     "Abundance of the Water: The First Milestone": {
       "kind": "inGroup",

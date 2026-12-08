@@ -1191,13 +1191,14 @@ no hand edit in `app.js`.
 - `language_prefab`'s `p_v<major>a<minor>_storeview_txt_title<N>` names the Nth section
   of that patch's shop (3.9: Divine Treasure / Ceremonial Offering / Regular Reserve).
 - `type` selects the table (see `TYPE_TABLES`): `1` item, `2` currency, `4` character,
-  `5` skin, `9` psychube, **`13` wilderness land block (`block_package`)**. `11` / `24` /
-  `31` are unresolved and ship as `type11 #id` rather than as an invented name.
+  `5` skin, `9` psychube, **`11` wilderness building (`room_building` → `images/items/building/<id>.webp`)**,
+  **`13` wilderness land block (`block_package` → `images/items/block/<id>.webp`)**. `24` /
+  `31` are unresolved and ship as `type24 #id` rather than as an invented name.
 - **`type 13` is not a currency.** `3902`/`3903` exist in *both* tables; reading them out
   of `currency` labelled a wilderness plot "Tamer Badge" / "Perpetual Clef". The real rows
   are `block_package` `3902 Summer Haven Harbor`, `3903 Evergreen Ground I`, `3202 City of
-  Light`, `3203 The Flow of Imagery I`. Myssal ships no per-block art, so every block draws
-  one hand-added icon, `images/items/wilderness_icon.png` (256×256 PNG).
+  Light`, `3203 The Flow of Imagery I`. Per-block art comes from Myssal `propitem/blockpackage/`
+  converted to WebP (`images/items/block/<id>.webp`), with `images/items/wilderness_icon.png` as fallback.
 
 **Which shop is "current".** The client never deletes old shops and `activity107` carries
 no date, so the patch is read from the activity id: `activityId / 100` is
@@ -2530,10 +2531,14 @@ checks their names, dates and characters; they keep our own pictures and data.
 - A summon banner in the post is **confirmed**: the script writes its dates and characters to `banners` in the patch file, and
   `derive/banners.mjs` puts them in `data/banners.json` and drops `predicted`. Banner pictures stay ours.
   The post's "`<date>` Update: A, B, C" lines become `reruns` (the 5-star characters of a rerun banner).
-- **Reward pictures come from the local Myssal checkout** (`scripts/events/icons.mjs`): portraits, buildings, blocks and the
-  tickets of one banner (`Unitone · X`, `Decatone · X`), which must never show the plain Unilog icon. The checkout holds every
-  file of those folders, and the script copies only what an event shows. It writes `icon` and `rarity` on the reward row
+- **Reward pictures come from the local Myssal checkout** (`scripts/events/icons.mjs`): portraits, buildings
+  (`room_building` → `images/items/building/<id>.webp`, all 294 converted), blocks (`block_package` → `images/items/block/<id>.webp`),
+  collectibles (`antique` → `images/items/collectible/<id>.webp`, all 18 converted), and the
+  tickets of one banner (`Unitone · X`, `Decatone · X`), which must never show the plain Unilog icon.
+  `icons.mjs` converts copied building, block and collectible art to WebP (`scripts/images/webp.mjs`); those three folders are
+  `PROTECTED` in `scripts/sync/tools/prune-images.mjs`. It writes `icon` and `rarity` on the reward row
   and prints "Rewards without a picture". A name the global client does not have yet goes in `scripts/sync/maps/event-rewards.json`.
+  Plural/shorthand item names (`Old Tickets` → `Old Ticket`, `Vision Blocks` → `Delicate Vision Blocks`) live in `pluralAliases` in `app.js`.
 - A garment that is free through another event belongs to that event, not to the shop. A garment on sale is listed once, in Prices.
 - **Timeline pictures are WebP** (`scripts/images/webp.mjs`, quality 86, same size in pixels; needs Python with Pillow). The scripts
   that download them write WebP. Pool banner art is `images/banners/pool/<key>.webp`. The old PNG / JPG files are unused and not deployed (`.assetsignore`).
@@ -2547,7 +2552,7 @@ Warm Up = the short event before the next patch (A Glimpse of the Legend, Silhou
 gifts; Mini-Game; Content = combat modes (Mane's Bulletin, Focused Flashback, A Series of Dusks); Bonus = double drops, extra Decibels;
 Shop (shown as Shop & Pass) = packs, garments, Roar Jukebox; Event Rerun.
 
-**The Timeline shows all events on top and all summon banners under them** (bars and cards).
+**The Timeline shows all summon banners on top and all events under them by default** (bars and cards), with an **Events on top** toggle in Filters (`r1999_timeline_events_first_v1`).
 
 **The Timeline card on Home** (`homeTimelineHtml()` in `timeline.js`) shows **events only: no summon banners, no Shop** (owner's rule). The Event Story is a
 picture, the other events are bars in the Timeline's order with softer see-through colours, then up to three that start within 7 days. **No icons on event tags**, here or on the Timeline. Every row opens its pop-up; done events are hidden like on the Timeline.
@@ -2567,5 +2572,6 @@ gifts under the sign-in.
 **The pop-up** (owner's choices):
 - It stays 480px wide with the old list of contents. A bigger one was rejected.
 - Header "B", for events and summon banners: tags and title over the blurred picture, the picture itself below them. Not an edge-to-edge strip.
-- Psychubes are small cards with a name **above** the item tiles: regular, then Gluttony, then Greed. No quantity on them.
+- Visual order in rewards (both `Included` sub-events and `Rewards & Items`): **Garments first** (no extra "Garments" sub-heading), then Psychubes (regular, then Gluttony, then Greed; no quantity on them), then item tiles.
 - An item tile shows its quantity only when it is more than 1.
+- **Included sub-events own their rewards:** when an event has `sub_events` (Included), any reward belonging to a sub-event goes on that sub-event's `rewards` (including its `Decatone · ...` / garment / items) and is **not** repeated in the parent's `Rewards & Items` section (`timelineExtractEventVisuals(ev, { includeSubEvents: false })` skips `subEvents[].details`, deduplicates against `subEvents[].rewards`, and suppresses `generic:decatone`/`generic:unitone` when a sub-event already holds a named ticket). For two-part Sign-in events (Part I & Part II), put each part's Unilogs on its own `sub_event` (e.g. `Unilog x10` on Part I and `Unilog x10` on Part II for a 20-pull patch; `Unilog x7` each for a 14-pull patch).

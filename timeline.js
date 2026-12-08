@@ -62,14 +62,17 @@ const timelineArt = (item) => (item.kind === "event" ? item.banner || "" : timel
 const TIMELINE_DONE_STORAGE_KEY = "r1999_timeline_done_v1";
 const TIMELINE_SHOW_DONE_STORAGE_KEY = "r1999_timeline_show_done_v1";
 const TIMELINE_HIDE_SHOPS_STORAGE_KEY = "r1999_timeline_hide_shops_v1";
+const TIMELINE_EVENTS_FIRST_STORAGE_KEY = "r1999_timeline_events_first_v1";
 let timelineDone = new Set();
 let timelineShowDone = false;
 let timelineHideShops = false;
+let timelineEventsFirst = false;
 try {
   const saved = JSON.parse(localStorage.getItem(TIMELINE_DONE_STORAGE_KEY) || "[]");
   if (Array.isArray(saved)) timelineDone = new Set(saved);
   timelineShowDone = localStorage.getItem(TIMELINE_SHOW_DONE_STORAGE_KEY) === "true";
   timelineHideShops = localStorage.getItem(TIMELINE_HIDE_SHOPS_STORAGE_KEY) === "true";
+  timelineEventsFirst = localStorage.getItem(TIMELINE_EVENTS_FIRST_STORAGE_KEY) === "true";
 } catch {}
 
 function timelineDoneKey(ev) {
@@ -134,6 +137,15 @@ function setupTimelineDone() {
     hideShops.addEventListener("change", () => {
       timelineHideShops = hideShops.checked;
       try { localStorage.setItem(TIMELINE_HIDE_SHOPS_STORAGE_KEY, String(timelineHideShops)); } catch {}
+      renderTimelineInPlace();
+    });
+  }
+  const eventsFirst = document.getElementById("timeline-events-first");
+  if (eventsFirst) {
+    eventsFirst.checked = timelineEventsFirst;
+    eventsFirst.addEventListener("change", () => {
+      timelineEventsFirst = eventsFirst.checked;
+      try { localStorage.setItem(TIMELINE_EVENTS_FIRST_STORAGE_KEY, String(timelineEventsFirst)); } catch {}
       renderTimelineInPlace();
     });
   }
@@ -353,21 +365,31 @@ function renderTimelineEvents(content, items) {
     return top;
   };
   let base = 0;
-  // Events on top, summon banners under them.
-  for (let g = 5; g <= 14; g++) base = fill(g, base, eventSpare);
-  const bannerBase = base;
-  for (let g = 0; g <= 2; g++) base = fill(g, base, bannerSpare);
-  // Under Ripples: Event and Yearning banners, with the ended ones no row above has room for.
-  // Placed from the last to end back to the first, so they take as few rows as they can.
-  const isSide = (r) => groupOf(r) === 3;
-  const sideStarts = [];
-  for (const r of [...bannerSpare, ...rows.filter(isSide)].sort((a, b) => b.end - a.end || a.start - b.start)) {
-    if (!isSide(r) && endedInto(bannerLaneStarts, r, bannerBase)) continue;
-    if (endedInto(sideStarts, r, base)) continue;
-    sideStarts.push(Infinity);
-    endedInto(sideStarts, r, base);
+  const placeEvents = () => {
+    for (let g = 5; g <= 14; g++) base = fill(g, base, eventSpare);
+  };
+  const placeBanners = () => {
+    const bannerBase = base;
+    for (let g = 0; g <= 2; g++) base = fill(g, base, bannerSpare);
+    // Under Ripples: Event and Yearning banners, with the ended ones no row above has room for.
+    // Placed from the last to end back to the first, so they take as few rows as they can.
+    const isSide = (r) => groupOf(r) === 3;
+    const sideStarts = [];
+    for (const r of [...bannerSpare, ...rows.filter(isSide)].sort((a, b) => b.end - a.end || a.start - b.start)) {
+      if (!isSide(r) && endedInto(bannerLaneStarts, r, bannerBase)) continue;
+      if (endedInto(sideStarts, r, base)) continue;
+      sideStarts.push(Infinity);
+      endedInto(sideStarts, r, base);
+    }
+    base += sideStarts.length;
+  };
+  if (timelineEventsFirst) {
+    placeEvents();
+    placeBanners();
+  } else {
+    placeBanners();
+    placeEvents();
   }
-  base += sideStarts.length;
 
   const spareStarts = [];
   for (const r of eventSpare.sort((a, b) => b.end - a.end)) {
@@ -854,9 +876,11 @@ function timelineDetailTopHtml(ev, title) {
 }
 
 /** Item tiles and one line of text: what a part or a pack holds. */
-function timelineContentsHtml(rewards, label) {
+function timelineContentsHtml(rewards, label, { skipSkins } = {}) {
   if (!Array.isArray(rewards) || !rewards.length) return "";
-  return `<div class="tl-ov-sub-desc">${label ? `<strong>${escapeHtml(label)}:</strong> ` : ""}${escapeHtml(rewards.map(timelineRewardText).join(", "))}</div>${timelineStickersHtml(timelineExtractEventVisuals({ rewards }))}`;
+  const visuals = timelineExtractEventVisuals({ rewards }, { includeSubEvents: false });
+  if (skipSkins) visuals.skins = visuals.skins.filter((s) => !skipSkins.has(s.name));
+  return `<div class="tl-ov-sub-desc">${label ? `<strong>${escapeHtml(label)}:</strong> ` : ""}${escapeHtml(rewards.map(timelineRewardText).join(", "))}</div>${typeof timelineSkinCardsHtml === "function" ? timelineSkinCardsHtml(visuals.skins) : ""}${timelineStickersHtml(visuals)}`;
 }
 
 function timelineShortDates(item) {
@@ -869,6 +893,7 @@ function timelineShortDates(item) {
 /** The events that were grouped into this one. */
 function timelinePartsHtml(ev) {
   if (!Array.isArray(ev.subEvents) || !ev.subEvents.length) return "";
+  const onSale = new Set(timelineAllPacks(ev).map((p) => p.name));
   const rows = [...ev.subEvents].sort((a, b) => String(a.start || "").localeCompare(String(b.start || "")));
   return `
     <div>
@@ -877,7 +902,7 @@ function timelinePartsHtml(ev) {
         <div class="tl-ov-sub">
           <div class="tl-ov-sub-top"><span class="tl-ov-sub-name">${escapeHtml(s.name || "")}</span><span class="tl-ov-sub-date">${escapeHtml(s.duration || timelineShortDates(s))}</span></div>
           ${s.details ? `<div class="tl-ov-sub-desc">${escapeHtml(s.details)}</div>` : ""}
-          ${timelineContentsHtml(s.rewards, t("timeline.rewards"))}
+          ${timelineContentsHtml(s.rewards, t("timeline.rewards"), { skipSkins: onSale })}
         </div>`).join("")}</div>
     </div>`;
 }

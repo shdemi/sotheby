@@ -403,11 +403,10 @@ if (eventBlocks.length) {
     eventBlocks.map((row) => row.name).join(", "),
   );
   ok(
-    "event_shop wilderness blocks share the wilderness icon",
-    eventBlocks.every((row) => row.icon === "images/items/wilderness_icon.png"),
+    "event_shop wilderness blocks have an existing icon",
+    eventBlocks.every((row) => row.icon && fs.existsSync(path.join(OUT, "..", ...row.icon.split("/")))),
     eventBlocks.map((row) => `${row.name}: ${row.icon || "(none)"}`).join(", "),
   );
-  ok("the wilderness icon exists", fs.existsSync(path.join(OUT, "..", "images", "items", "wilderness_icon.png")));
 }
 
 // ---- progression levels (per-level Dust + Sharpodonty) ----------------------

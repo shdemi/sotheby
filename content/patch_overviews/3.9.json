@@ -114,7 +114,9 @@
         },
         {
           "item": "Part of [Journey to the Aegean] Theme Islands",
-          "count": null
+          "count": null,
+          "icon": "images/items/block/3902.webp",
+          "rarity": 5
         },
         {
           "item": "Vision Blocks",
@@ -218,7 +220,7 @@
         {
           "item": "Collaboration Building [When the World Was Small]",
           "count": 1,
-          "icon": "images/items/building/13912.png",
+          "icon": "images/items/building/13912.webp",
           "rarity": 5
         },
         {
@@ -657,7 +659,7 @@
             {
               "item": "Limited Building [Aqueous Critterium]",
               "count": null,
-              "icon": "images/items/building/13911.png",
+              "icon": "images/items/building/13911.webp",
               "rarity": 5
             }
           ]

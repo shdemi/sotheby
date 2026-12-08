@@ -238,7 +238,7 @@ const CACHES = [
  * Compare against disk
  * ------------------------------------------------------------------ */
 
-const PROTECTED = ["images/.git", "images/dungeon"];
+const PROTECTED = ["images/.git", "images/dungeon", "images/items/building", "images/items/block", "images/items/collectible"];
 
 const files = walkFiles(IMG, []).map((p) => rel(path.relative(ROOT, p)));
 const under = (prefix, p) => p === prefix || p.startsWith(prefix + "/");

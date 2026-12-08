@@ -64,18 +64,37 @@
           "name": "10 Free Summons",
           "start": "2026-12-17",
           "end": "2027-01-28",
-          "details": "Log in to get [Decatone · The Unswerving Navigator]: 10 summons in that banner."
+          "details": "Log in to get [Decatone · The Unswerving Navigator]: 10 summons in that banner.",
+          "rewards": [
+            {
+              "item": "Decatone · The Unswerving Navigator",
+              "count": 1,
+              "icon": "images/items/icon/140137.png",
+              "rarity": 6
+            }
+          ]
         },
         {
           "name": "Sign-in: Pa gur yv y porthaur? I",
           "start": "2026-12-17",
           "end": "2027-01-07",
-          "details": "Unilog x20 in total over parts I and II."
+          "rewards": [
+            {
+              "item": "Unilog",
+              "count": 10
+            }
+          ]
         },
         {
           "name": "Sign-in: Pa gur yv y porthaur? II",
           "start": "2027-01-07",
-          "end": "2027-01-28"
+          "end": "2027-01-28",
+          "rewards": [
+            {
+              "item": "Unilog",
+              "count": 10
+            }
+          ]
         }
       ],
       "bluepoch": [
@@ -90,18 +109,6 @@
       "description": "Unilog x20 over the two sign-in parts, and a free Decatone for 10 summons.",
       "has_image": true,
       "image_note": null,
-      "rewards": [
-        {
-          "item": "Unilog",
-          "count": 20
-        },
-        {
-          "item": "Decatone · The Unswerving Navigator",
-          "count": 1,
-          "icon": "images/items/icon/140137.png",
-          "rarity": 6
-        }
-      ],
       "banner": "images/events/v4_0_bp_log_in_to_get_10_summons_for_free.webp"
     },
     {
@@ -302,7 +309,9 @@
         },
         {
           "item": "Limited Building: Stage of Stars and Songs",
-          "count": 1
+          "count": 1,
+          "icon": "images/items/building/14013.webp",
+          "rarity": 6
         }
       ],
       "banner": "images/events/v4_0_bp_free_regulus_theme_garment.webp"
@@ -327,7 +336,7 @@
         {
           "item": "Pick-Your-Own Garment Chest (or 880 Crystal Drop Bespoke Voucher)",
           "count": 1,
-          "icon": "images/items/icon/491013.png",
+          "icon": "images/items/icon/713201.png",
           "rarity": 6
         }
       ],
@@ -520,7 +529,9 @@
         },
         {
           "item": "[For Grace and Glory] Theme Islands & Buildings",
-          "count": null
+          "count": null,
+          "icon": "images/items/block/4002.webp",
+          "rarity": 5
         },
         {
           "item": "Vision Blocks",
@@ -799,12 +810,14 @@
       "rewards": [
         {
           "item": "Collectible: 'The Glittering Night' Kaleidoscope",
-          "count": 1
+          "count": 1,
+          "icon": "images/items/collectible/401002.webp",
+          "rarity": 6
         },
         {
           "item": "Limited Building: Moon Rabbit Shrine",
           "count": 1,
-          "icon": "images/items/building/14012.png",
+          "icon": "images/items/building/14012.webp",
           "rarity": 5
         },
         {
@@ -892,6 +905,14 @@
           "limit": 1,
           "start": "2026-12-17T05:00:00-05:00",
           "end": "2027-01-28T04:59:00-05:00",
+          "items": [
+            {
+              "item": "Deluxe Collection Chest",
+              "count": 1,
+              "icon": "images/items/icon/491013.png",
+              "rarity": 6
+            }
+          ],
           "note": "Open it to get a random garment within the specified range: 30% chance to get a Unique garment, 70% chance to get an Advanced garment. Each garment within the same tier has an equal chance of being selected. Duplicate Unique garments will be converted into Crystal Drop x1,680. Duplicate Advanced garments will be converted into Crystal Drop x1,080. This item expires on 2027-01-28 04:59. Check the range of possible random garments in-game."
         },
         {
@@ -1210,7 +1231,9 @@
             },
             {
               "item": "Limited Building [Auspicious Pink Moon]",
-              "count": null
+              "count": null,
+              "icon": "images/items/building/14011.webp",
+              "rarity": 5
             }
           ]
         },

@@ -24152,8 +24152,11 @@ const TIMELINE_TYPE_ORDER = {
 function timelineSortBanners(a, b) {
   const ka = a._itemKind === "event" ? a.tag : a.type;
   const kb = b._itemKind === "event" ? b.tag : b.type;
-  // Events first, then summon banners.
-  if (a._itemKind !== b._itemKind && (a._itemKind === "event" || b._itemKind === "event")) return a._itemKind === "event" ? -1 : 1;
+  // Summon banners first by default, or events first when Events on top is enabled.
+  if (a._itemKind !== b._itemKind && (a._itemKind === "event" || b._itemKind === "event")) {
+    const eventFirst = typeof timelineEventsFirst !== "undefined" && timelineEventsFirst;
+    return (a._itemKind === "event") === eventFirst ? -1 : 1;
+  }
   const oa = TIMELINE_TYPE_ORDER[ka] || 99;
   const ob = TIMELINE_TYPE_ORDER[kb] || 99;
   if (oa !== ob) return oa - ob;
@@ -24702,6 +24705,8 @@ function timelineVisualCatalog() {
     ["Unilogs", "Unilog"],
     ["Dusts", "Dust"],
     ["Sharpodonties", "Sharpodonty"],
+    ["Old Tickets", "Old Ticket"],
+    ["Vision Blocks", "Delicate Vision Blocks"],
   ];
   for (const [plural, singular] of pluralAliases) {
     const base = entries.find((e) => e.kind === "item" && e.norm === singular.toLowerCase());
@@ -24733,7 +24738,7 @@ function timelineRewardText(r) {
   return Number(cnt) > 1 ? `${label} x${cnt}` : label;
 }
 
-function timelineExtractEventVisuals(ev) {
+function timelineExtractEventVisuals(ev, { includeSubEvents = true } = {}) {
   const catalog = timelineVisualCatalog();
   const foundItems = new Map();
   const foundChubes = new Map();
@@ -24742,7 +24747,7 @@ function timelineExtractEventVisuals(ev) {
     if (entry.kind === "item") {
       const prev = foundItems.get(entry.key);
       if (!prev || (qty && (!prev.qty || qty > prev.qty))) {
-        foundItems.set(entry.key, { item: entry.obj, qty });
+        foundItems.set(entry.key, { key: entry.key, item: entry.obj, qty });
       }
     } else if (entry.kind === "skin") {
       if (!foundSkins.has(entry.key)) {
@@ -24790,7 +24795,7 @@ function timelineExtractEventVisuals(ev) {
     ev.mainRewards,
     ev.details,
     ev.notes,
-    ...((ev.subEvents || []).map((s) => s.details)),
+    ...(includeSubEvents ? (ev.subEvents || []).map((s) => s.details) : []),
   ].filter(Boolean);
   if (extraTexts.length) scanText(extraTexts.join("\n"), null);
 
@@ -24820,8 +24825,30 @@ function timelineStickersHtml(visuals) {
       return `<div class="tl-ov-skin-card is-chube" title="${escapeHtml(name)}"><img src="${escapeHtml(src)}" alt="" loading="lazy" onerror="this.remove()" /><span class="tl-ov-chube-name">${escapeHtml(name)}</span></div>`;
     })
     .join("");
-  const itemHtml = visuals.items.map((v) => renderItemStickerHtml(v.item, v.qty > 1 ? v.qty : null)).join("");
+  const isPlayerPortrait = (it) =>
+    /\/17\d{4}\./.test(it?.icon || "") || /\b(?:limited|collaboration|dynamic|exclusive)\s+(?:dynamic\s+)?portrait\b/i.test(it?.name || "");
+  const itemHtml = visuals.items
+    .map((v) => {
+      if (isPlayerPortrait(v.item)) {
+        const isR6 = /\/6\.webp$/i.test(v.item.border || "");
+        return renderItemStickerHtml({ ...v.item, border: "" }, v.qty > 1 ? v.qty : null, `is-portrait${isR6 ? " is-r6" : " is-r5"}`);
+      }
+      return renderItemStickerHtml(v.item, v.qty > 1 ? v.qty : null);
+    })
+    .join("");
   return `${chubeHtml ? `<div class="tl-ov-skins is-chubes">${chubeHtml}</div>` : ""}${itemHtml ? `<div class="tl-ov-stickers">${itemHtml}</div>` : ""}`;
+}
+
+function timelineSkinCardsHtml(skins) {
+  if (!Array.isArray(skins) || !skins.length) return "";
+  return `<div class="tl-ov-skins">${skins.map((s) => `
+    <div class="tl-ov-skin-card" title="${escapeHtml(`${s.character} — ${s.name}`)}">
+      <img src="${escapeHtml(s.iconUrl)}" alt="${escapeHtml(s.name)}" loading="lazy" />
+      <div class="tl-ov-chube-caption">
+        <span class="tl-ov-chube-name">${escapeHtml(s.name)}</span>
+        <span class="tl-ov-skin-char">${escapeHtml(timelineCharDisplay({ name: s.character }))}</span>
+      </div>
+    </div>`).join("")}</div>`;
 }
 
 function openTimelineEventDetail(eventId) {
@@ -24837,24 +24864,39 @@ function openTimelineEventDetail(eventId) {
     ? `<p class="calc-note">${escapeHtml(t("planner.calcPredictedNote", { date: ev.cnStart, n: ev.lagDays }))}</p>`
     : "";
 
-  const visuals = timelineExtractEventVisuals(ev);
+  const visuals = timelineExtractEventVisuals(ev, { includeSubEvents: false });
+  // Anything already listed inside an included sub-event stays there rather than repeating in Rewards & Items.
+  if (Array.isArray(ev.subEvents) && ev.subEvents.length) {
+    const own = timelineExtractEventVisuals({ rewards: ev.rewards }, { includeSubEvents: false });
+    const ownItemKeys = new Set(own.items.map((v) => v.key));
+    const ownItemIcons = new Set(own.items.map((v) => v.item.icon).filter(Boolean));
+    const ownChubeKeys = new Set(own.psychubes.map((v) => v.key));
+    const ownSkins = new Set(own.skins.map((s) => s.name));
+    const subItemKeys = new Set();
+    const subItemIcons = new Set();
+    const subChubeKeys = new Set();
+    const subSkins = new Set();
+    for (const s of ev.subEvents) {
+      if (!Array.isArray(s.rewards) || !s.rewards.length) continue;
+      const sv = timelineExtractEventVisuals({ rewards: s.rewards }, { includeSubEvents: false });
+      for (const v of sv.items) {
+        subItemKeys.add(v.key);
+        if (v.item.icon) subItemIcons.add(v.item.icon);
+        if (/^decatone\b/i.test(v.item.name || "")) subItemKeys.add("generic:decatone");
+        if (/^unitone\b/i.test(v.item.name || "")) subItemKeys.add("generic:unitone");
+      }
+      for (const v of sv.psychubes) subChubeKeys.add(v.key);
+      for (const sk of sv.skins) subSkins.add(sk.name);
+    }
+    visuals.items = visuals.items.filter((v) => ownItemKeys.has(v.key) || (v.item.icon && ownItemIcons.has(v.item.icon)) || (!subItemKeys.has(v.key) && (!v.item.icon || !subItemIcons.has(v.item.icon))));
+    visuals.psychubes = visuals.psychubes.filter((v) => ownChubeKeys.has(v.key) || !subChubeKeys.has(v.key));
+    visuals.skins = visuals.skins.filter((s) => ownSkins.has(s.name) || !subSkins.has(s.name));
+  }
   // A garment on sale is already in the price list.
   const onSale = new Set(timelineAllPacks(ev).map((p) => p.name));
   visuals.skins = visuals.skins.filter((s) => !onSale.has(s.name));
   const visualItemsHtml = timelineStickersHtml(visuals);
-  const visualSkinsHtml = visuals.skins.length
-    ? `<div class="tl-ov-chube-section">
-        <div class="timeline-detail-section-title">Garments</div>
-        <div class="tl-ov-skins">${visuals.skins.map((s) => `
-          <div class="tl-ov-skin-card" title="${escapeHtml(`${s.character} — ${s.name}`)}">
-            <img src="${escapeHtml(s.iconUrl)}" alt="${escapeHtml(s.name)}" loading="lazy" />
-            <div class="tl-ov-chube-caption">
-              <span class="tl-ov-chube-name">${escapeHtml(s.name)}</span>
-              <span class="tl-ov-skin-char">${escapeHtml(timelineCharDisplay({ name: s.character }))}</span>
-            </div>
-          </div>`).join("")}</div>
-      </div>`
-    : "";
+  const visualSkinsHtml = timelineSkinCardsHtml(visuals.skins);
   const visualChubesHtml = "";
 
   const sections = [];
@@ -24937,11 +24979,11 @@ function openTimelineEventDetail(eventId) {
     sections.push(`
       <div>
         <div class="timeline-detail-section-title">Rewards & Items</div>
+        ${visualSkinsHtml}
         ${visualItemsHtml}
         ${rewardListHtml}
         ${ev.mainRewards ? `<p class="tl-ov-text">${escapeHtml(ev.mainRewards)}</p>` : ""}
         ${visualChubesHtml}
-        ${visualSkinsHtml}
       </div>`);
   }
   if (ev.notes) {

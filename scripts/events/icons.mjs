@@ -7,6 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { MAPS, RARITY_OFFSET, ROOT, SRC } from "../sync/config.mjs";
 import { lookup, table } from "../sync/sources.mjs";
+import { toWebp } from "../images/webp.mjs";
 
 const ART = path.join(SRC.assets, "singlebg");
 const TICKETS = { unitone: "独一调", unilog: "独一调", decatone: "十全调", polilog: "兔之环" };
@@ -18,6 +19,7 @@ const SOURCES = [
   ["power_item", ["propitem/prop"], "images/items/icon"],
   ["room_building", ["propitem/building"], "images/items/building"],
   ["block_package", ["propitem/blockpackage"], "images/items/block"],
+  ["antique", ["propitem/prop"], "images/items/collectible"],
 ];
 
 const key = (s) => String(s || "").toLowerCase().replace(/[‘’]/g, "'").replace(/[^\p{L}\p{N}']+/gu, " ").trim();
@@ -39,6 +41,10 @@ function rewardIcons() {
         if (!byId.has(`${name}:${row.id}`)) byId.set(`${name}:${row.id}`, hit);
         for (const lang of server === "global" ? ["en", "zh"] : ["zh"]) {
           const k = key(lookup(lang, row.name).value);
+          if (k && !byName.has(k)) byName.set(k, hit);
+        }
+        for (const raw of [row.nameen, row.titleen]) {
+          const k = key(raw);
           if (k && !byName.has(k)) byName.set(k, hit);
         }
       }
@@ -90,12 +96,14 @@ export function iconFiller(dryRun) {
         missing.add(r.item);
         continue;
       }
-      const rel = `${hit.dest}/${hit.row.id}.png`;
+      const useWebp = hit.dest === "images/items/building" || hit.dest === "images/items/block" || hit.dest === "images/items/collectible";
+      const rel = `${hit.dest}/${hit.row.id}.${useWebp ? "webp" : "png"}`;
       r.icon = rel;
       if (Number(hit.row.rare) >= 1) r.rarity = Number(hit.row.rare) + RARITY_OFFSET;
       if (!dryRun && !fs.existsSync(path.join(ROOT, rel))) {
         fs.mkdirSync(path.join(ROOT, hit.dest), { recursive: true });
-        fs.copyFileSync(file, path.join(ROOT, rel));
+        if (useWebp) toWebp([[file, path.join(ROOT, rel)]]);
+        else fs.copyFileSync(file, path.join(ROOT, rel));
       }
     }
   };

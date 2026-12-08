@@ -9,7 +9,13 @@
   "Wondrous Invitation": "item:401001",
   "Friendship in Suitcase · Kindred Spirit": "item:520011",
   "Album of Wanderings": "item:520012",
-  "Pick-Your-Own Garment Chest": "item:491013",
+  "Pick-Your-Own Garment Chest": "item:713201",
+  "Deluxe Collection Chest": "item:491013",
   "'Utopia Aglow' Garment Voucher": "item:622212",
-  "Moon Rabbit Shrine": "room_building:14012"
+  "Auspicious Pink Moon": "room_building:14011",
+  "Moon Rabbit Shrine": "room_building:14012",
+  "Stage of Stars and Songs": "room_building:14013",
+  "'The Glittering Night' Kaleidoscope": "antique:401002",
+  "Journey to the Aegean": "block_package:3902",
+  "For Grace and Glory": "block_package:4002"
 }

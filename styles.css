@@ -25243,6 +25243,23 @@ html[lang="vi"] .credits-board-title { font-family: var(--georgia); }
 .tl-ov-text { margin: 0; font-size: 0.82rem; line-height: 1.5; color: rgba(236, 229, 217, 0.88); }
 .tl-ov-stickers { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
 .tl-ov-stickers .item-sticker { width: 48px; height: 48px; }
+.tl-ov-stickers .item-sticker.is-portrait {
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid #e6c670;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+  background: rgba(0, 0, 0, 0.35);
+}
+.tl-ov-stickers .item-sticker.is-portrait.is-r6 {
+  border-color: #e69d45;
+  box-shadow: 0 2px 10px rgba(230, 157, 69, 0.35), inset 0 0 0 1px rgba(255, 232, 180, 0.25);
+}
+.tl-ov-stickers .item-sticker.is-portrait .item-sticker-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
 .tl-ov-chube-section { margin-top: 10px; }
 .tl-ov-chubes { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
 .tl-ov-chube-card { display: flex; flex-direction: column; width: 168px; overflow: hidden; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(0, 0, 0, calc(0.24 * var(--ink-a))); }

@@ -72,6 +72,7 @@ const TYPE_TABLES = {
   4: "character",
   5: "skin",
   9: "equip",
+  11: "room_building",
   13: "block_package",
 };
 
@@ -79,6 +80,8 @@ const ITEM_ART = path.join(SRC.assets, "singlebg", "propitem", "prop");
 const CURRENCY_ART = path.join(SRC.assets, "singlebg", "currencyitem");
 const EQUIP_ART = path.join(SRC.assets, "singlebg", "equipment", "icon");
 const HEAD_ART = path.join(SRC.assets, "singlebg", "headicon_small");
+const BUILDING_ART = path.join(SRC.assets, "singlebg", "propitem", "building");
+const BLOCK_ART = path.join(SRC.assets, "singlebg", "propitem", "blockpackage");
 
 /** One shared icon for every wilderness land block sold in a shop. */
 const WILDERNESS_ICON = "images/items/wilderness_icon.png";
@@ -155,6 +158,7 @@ export function eventShopData() {
     equip: indexBy(table("global", "equip"), "id"),
     skin: indexBy(table("global", "skin"), "id"),
     character: indexBy(table("global", "character"), "id"),
+    room_building: indexBy(table("global", "room_building"), "id"),
     block_package: indexBy(table("global", "block_package"), "id"),
   };
 
@@ -174,9 +178,15 @@ export function eventShopData() {
     if (product.type === 9 && source) {
       const rel = `images/psychube_icon/${rarity}/${product.id}.png`;
       if (shipped(rel) || probe(EQUIP_ART, [source.icon, product.id])) icon = rel;
+    } else if (product.type === 11 && source) {
+      const artId = source.icon || product.id;
+      const rel = `images/items/building/${artId}.webp`;
+      if (shipped(rel) || probe(BUILDING_ART, [source.icon, product.id])) icon = rel;
     } else if (product.type === 13) {
-      // Wilderness land blocks share one icon; Myssal has no per-block art.
-      if (shipped(WILDERNESS_ICON)) icon = WILDERNESS_ICON;
+      const artId = source?.icon || product.id;
+      const rel = `images/items/block/${artId}.webp`;
+      if (shipped(rel) || probe(BLOCK_ART, [source?.icon, product.id])) icon = rel;
+      else if (shipped(WILDERNESS_ICON)) icon = WILDERNESS_ICON;
     } else if (product.type === 1 || product.type === 2) {
       const rel = `images/items/icon/${product.id}.png`;
       if (shipped(rel) || probe(ITEM_ART, [source?.icon, product.id]) || probe(CURRENCY_ART, [source?.icon, product.id])) {
