@@ -62,6 +62,8 @@ data manifest. Do not start that refactor unless the owner asks for it again.
 7. **`sources`/raw checkouts are not committed.** See §2.
 8. Do not delete `content/` material because it "isn't in the game data" — it is editorial
    by design.
+9. **Every commit message follows `Area(type): Description`**, commits made by Claude or any
+   other agent included. See §9, "Commit messages".
 
 ---
 
@@ -505,6 +507,44 @@ node scripts/sync/derive/farm.mjs
 
 - Must be served over HTTP; `file://` breaks `fetch()`.
 - All user state is in `localStorage` under `r1999_*`. Preserve schema compatibility.
+
+### Commit messages
+
+Owner's rule, 2026-12-08: every commit subject is **`Area(type): Description`**. This is
+mandatory for every commit, **including the ones Claude or any other agent makes**.
+
+```
+InfoBook(feat): Add character Evelyn
+Planner(fix): [Calculator] Pay the summary in purse order
+```
+
+- **Area** is the part of the site the visitor sees, spelled like this: `InfoBook`, `Planner`,
+  `Pull Tracker`, `Rotations`, `Timeline`, `Home`, `Suitcase`, `Teams`, `Tierlist`, `DMG Calc`,
+  `Appearance`, `Editor`, `UI` (looks shared by several parts), `News` (a large new feature).
+  Behind the site: `Data` (sync and game data), `Analytics`, `Hosting`, `Tests`, `Docs`.
+  A new board gets its own name.
+- **Type** is lowercase: `feat` (something new), `fix` (a bug), `change` (a new look, text or
+  behaviour of something that exists; replaces the old `changes`, `ui` and `style`), `perf`
+  (faster), `test`, `chore` (clean-up, config).
+- **Description** is English, starts with a capital letter, has no full stop and says what changed
+  ("Add changes" is not enough). A tab or a smaller part goes first, in square brackets:
+  `[Calculator]`, `[Event]`, `[Character]`, `[Shop]`, `[Codes]`.
+- No space before `(`, one space after `:`. Not `feat(timeline): ...`, not `Timeline: ...`.
+- **One commit, one thing.** Two areas are two commits; a change that cannot be split takes the
+  main area.
+- Git's own `Merge ...` and `Revert "..."` subjects stay as they are. A longer explanation and
+  `Co-Authored-By` lines go in the body, after a blank line.
+
+Real ones from the history:
+
+```
+InfoBook(fix): Perception panel head + new skill icons
+InfoBook(feat): Tooth Fairy portrait line graph & psychube bonus stats
+Planner(feat): [Character] Slider pairs for Level, Resonance and Mastery
+Planner(feat): [Pull Calculator] Freebies on by default, kind tag wears the rail colour
+InfoBook(style): Switch Tooth Fairy portrait chart to interactive bar chart   (now `change`)
+Editor(feat): [Rotations] Export one plan to a file, import one back
+```
 
 ---
 
