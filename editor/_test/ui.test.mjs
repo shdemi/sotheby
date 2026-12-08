@@ -1787,9 +1787,11 @@ try {
     );
     // A recurring banner has to arrive once per patch: Ripples on the Water for 4.0 was
     // swallowed by the 3.9 run being "close enough", so both patches are pinned here.
+    // Bluepoch may confirm the run (`run`) or not yet (`pred`); once it ends it leaves the picker.
     check(
       "Ripples on the Water is listed for every patch, 4.0 included",
-      calcPickList.ripples.some((row) => row === "4.0|Ripples on the Water|2026-12-17|pred"),
+      Date.now() >= Date.parse("2027-01-28") ||
+        calcPickList.ripples.some((row) => row.startsWith("4.0|Ripples on the Water|2026-12-17|")),
       JSON.stringify(calcPickList.ripples)
     );
     check(
@@ -3078,11 +3080,11 @@ try {
       return {
         count: imgs.length,
         broken: imgs.filter((i) => i.naturalWidth === 0).map((i) => i.getAttribute("src")),
-        wild: imgs.filter((i) => i.getAttribute("src").includes("wilderness_icon")).length,
+        wild: imgs.filter((i) => i.getAttribute("src").includes("images/items/block/")).length,
       };
     });
     check("every card draws its item art", art.count > 0 && art.broken.length === 0, JSON.stringify(art));
-    check("the wilderness plots share the wilderness icon", art.wild > 0, JSON.stringify(art));
+    check("the wilderness plots draw their own block art", art.wild > 0, JSON.stringify(art));
 
     // The art carries its own frame in the game, so the card draws none: no box
     // behind the icon and no border, which lets the icon itself be big.
