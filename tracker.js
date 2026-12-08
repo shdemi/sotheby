@@ -1088,17 +1088,21 @@
     });
     const showBannersToggleBtn = !selectedBanner && categoryBanners.length > 0;
     const isPoolBannersOpen = Boolean(categoryBannersOpen[selectedPool]);
-    const categoryBannersHtml = showBannersToggleBtn && isPoolBannersOpen
-      ? `<div class="tracker-banner-pills">${categoryBanners
-          .map(
-            (b) => `
-              <button type="button" class="tracker-banner-pill ${b.count === 0 ? "is-unpulled" : ""}" data-select-banner="${escapeHtml(b.name)}">
-                <span>${escapeHtml(b.name)}</span>
-                <span class="tracker-banner-pill-meta">${b.count}</span>
-                <span class="tracker-banner-pill-six ${b.sixCount === 0 ? "is-zero" : ""}">${b.sixCount} 6✦</span>
-              </button>`
-          )
-          .join("")}</div>`
+    const categoryBannersHtml = showBannersToggleBtn
+      ? `<div class="tracker-banner-collapse${isPoolBannersOpen ? " is-open" : ""}" id="tracker-banner-collapse" aria-hidden="${isPoolBannersOpen ? "false" : "true"}">
+          <div class="tracker-banner-collapse-inner">
+            <div class="tracker-banner-pills">${categoryBanners
+              .map(
+                (b) => `
+                  <button type="button" class="tracker-banner-pill ${b.count === 0 ? "is-unpulled" : ""}" data-select-banner="${escapeHtml(b.name)}">
+                    <span>${escapeHtml(b.name)}</span>
+                    <span class="tracker-banner-pill-meta">${b.count}</span>
+                    <span class="tracker-banner-pill-six ${b.sixCount === 0 ? "is-zero" : ""}">${b.sixCount} 6✦</span>
+                  </button>`
+              )
+              .join("")}</div>
+          </div>
+        </div>`
       : "";
 
     const historyData = buildHistoryView(activeDesc, localNumMap, anomalies);
@@ -1430,24 +1434,23 @@
       animatePoolSwitch();
     });
 
-    document.getElementById("tracker-banners-toggle")?.addEventListener("click", () => {
+    document.getElementById("tracker-banners-toggle")?.addEventListener("click", (e) => {
       const opening = !categoryBannersOpen[selectedPool];
       categoryBannersOpen[selectedPool] = opening;
       try {
         localStorage.setItem(CATEGORY_BANNERS_KEY, JSON.stringify(categoryBannersOpen));
       } catch {}
-      if (opening) {
-        renderTracker();
-        const pills = document.querySelector("#tracker-board .tracker-banner-pills");
-        if (pills) pills.classList.add("is-entering");
-      } else {
-        const pills = document.querySelector("#tracker-board .tracker-banner-pills");
-        if (pills) {
-          pills.classList.add("is-leaving");
-          setTimeout(() => renderTracker(), 150);
-        } else {
-          renderTracker();
+      const collapse = document.getElementById("tracker-banner-collapse");
+      const btn = e.currentTarget;
+      if (collapse) {
+        collapse.classList.toggle("is-open", opening);
+        collapse.setAttribute("aria-hidden", opening ? "false" : "true");
+        if (btn) {
+          btn.setAttribute("aria-expanded", opening ? "true" : "false");
+          btn.textContent = btn.textContent.replace(/[▾▴]/, opening ? "▴" : "▾");
         }
+      } else {
+        renderTracker();
       }
     });
 

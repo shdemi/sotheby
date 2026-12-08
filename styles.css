@@ -20418,26 +20418,26 @@ span.planner-char-tile-img {
   animation: dropdownPopIn 0.15s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.tracker-banner-pills.is-entering {
-  animation: trackerBannersIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.tracker-banner-pills.is-leaving {
+.tracker-banner-collapse {
+  flex: none;
+  display: grid;
+  grid-template-rows: 0fr;
   opacity: 0;
-  transform: translateY(-6px);
-  transition: opacity 0.15s ease, transform 0.15s ease;
+  margin-bottom: -18px;
   pointer-events: none;
+  transition: grid-template-rows 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, margin-bottom 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@keyframes trackerBannersIn {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.tracker-banner-collapse.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin-bottom: 0;
+  pointer-events: auto;
+}
+
+.tracker-banner-collapse-inner {
+  overflow: hidden;
+  min-height: 0;
 }
 
 .tracker-combo-item {
