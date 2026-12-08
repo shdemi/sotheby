@@ -635,6 +635,11 @@ function timelineEmpty(content) {
 function renderTimelineStyle(content, items) {
   const wrapper = document.getElementById("timeline-wrapper");
   if (wrapper) wrapper.dataset.style = timelineStyle;
+  const filterWrap = document.getElementById("timeline-filter-wrap");
+  if (filterWrap) {
+    filterWrap.style.display = timelineStyle === "history" ? "none" : "";
+    if (timelineStyle === "history") filterWrap.classList.remove("open");
+  }
   document.querySelectorAll("#timeline-style-group [data-style]").forEach((el) => el.classList.toggle("active", el.dataset.style === timelineStyle));
   if (timelineStyle === "cards") return false;
   const before = document.getElementById("tl-scroll");
@@ -901,7 +906,7 @@ function timelinePartsHtml(ev) {
       <div class="tl-ov-sublist">${rows.map((s) => `
         <div class="tl-ov-sub">
           <div class="tl-ov-sub-top"><span class="tl-ov-sub-name">${escapeHtml(s.name || "")}</span><span class="tl-ov-sub-date">${escapeHtml(s.duration || timelineShortDates(s))}</span></div>
-          ${s.details ? `<div class="tl-ov-sub-desc">${escapeHtml(s.details)}</div>` : ""}
+          ${(currentLang === "vi" && s.details_vi) || (currentLang === "cn" && s.details_zh) || s.details ? `<div class="tl-ov-sub-desc">${escapeHtml((currentLang === "vi" && s.details_vi) || (currentLang === "cn" && s.details_zh) || s.details)}</div>` : ""}
           ${timelineContentsHtml(s.rewards, t("timeline.rewards"), { skipSkins: onSale })}
         </div>`).join("")}</div>
     </div>`;

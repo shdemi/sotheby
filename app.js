@@ -24085,20 +24085,22 @@ function timelineFilteredBanners() {
   const all = [...banners, ...events];
   const q = timelineQuery.trim().toLowerCase();
   const filtered = all.filter((item) => {
-    const isEv = item._itemKind === "event";
-    if (isEv) {
-      if (!timelineEnabledEventTypes.has(item.tag)) return false;
-      if (typeof timelineHideShops !== "undefined" && timelineHideShops && item.isShopPass) return false;
-      if (!timelineShowDone && timelineIsDone(item)) return false;
-    } else {
-      const bType = item.type || "Standard";
-      if (timelineEnabledBannerTypes.size === 0) return false;
-      if (bType === "Standard" || bType === "Beginner") {
-        if (timelineEnabledBannerTypes.size < 6) return false;
+    if (typeof timelineStyle === "undefined" || timelineStyle !== "history") {
+      const isEv = item._itemKind === "event";
+      if (isEv) {
+        if (!timelineEnabledEventTypes.has(item.tag)) return false;
+        if (typeof timelineHideShops !== "undefined" && timelineHideShops && item.isShopPass) return false;
+        if (!timelineShowDone && timelineIsDone(item)) return false;
       } else {
-        const filterKey = bType === "Collab" ? "Limited" : bType;
-        if (["Debut", "Limited", "Rerun", "Ripples", "Event", "Yearning"].includes(filterKey) && !timelineEnabledBannerTypes.has(filterKey)) {
-          return false;
+        const bType = item.type || "Standard";
+        if (timelineEnabledBannerTypes.size === 0) return false;
+        if (bType === "Standard" || bType === "Beginner") {
+          if (timelineEnabledBannerTypes.size < 6) return false;
+        } else {
+          const filterKey = bType === "Collab" ? "Limited" : bType;
+          if (["Debut", "Limited", "Rerun", "Ripples", "Event", "Yearning"].includes(filterKey) && !timelineEnabledBannerTypes.has(filterKey)) {
+            return false;
+          }
         }
       }
     }
@@ -24124,6 +24126,7 @@ function timelineFilteredBanners() {
 
 function timelineBannerTitle(b) {
   if (currentLang === "cn" && b.nameZh) return b.nameZh;
+  if (currentLang === "vi" && b.vi?.title) return b.vi.title;
   return b.name || b.nameZh || "";
 }
 
@@ -24196,7 +24199,7 @@ function timelineEventCardHtml(ev) {
           <span>${escapeHtml(dateText)}</span>
           ${timelineDoneTickHtml(ev)}
         </div>
-        ${(ev.subEvents || []).length ? `<div class="timeline-card-parts">${ev.subEvents.map((s) => `<span>${escapeHtml(s.name)}</span>`).join("")}</div>` : ""}
+        ${(ev.subEvents || []).length ? `<div class="timeline-card-parts">${ev.subEvents.map((s) => `<span>${escapeHtml((currentLang === "vi" && s.name_vi) || s.name)}</span>`).join("")}</div>` : ""}
       </div>
     </article>`;
 }
@@ -24900,15 +24903,41 @@ function openTimelineEventDetail(eventId) {
   const visualChubesHtml = "";
 
   const sections = [];
-  if (ev.subtitle && ev.subtitle !== title) {
-    sections.push(`<p class="tl-ov-subtitle">${escapeHtml(ev.subtitle)}</p>`);
+  const evSubtitle = (currentLang === "vi" && ev.vi?.subtitle) || (currentLang === "cn" && ev.zh?.subtitle) || ev.subtitle;
+  const rawEligibility = (currentLang === "vi" && ev.vi?.eligibility) || (currentLang === "cn" && ev.zh?.eligibility) || ev.eligibility;
+  const evEligibility = rawEligibility
+    ? (currentLang === "vi"
+      ? String(rawEligibility).replace(/^Complete (?:the )?main story\s+/i, "Hoàn thành cốt truyện chính ")
+      : currentLang === "cn"
+        ? String(rawEligibility).replace(/^Complete (?:the )?main story\s+/i, "通关主线剧情 ")
+        : rawEligibility)
+    : rawEligibility;
+  const evDetails = (currentLang === "vi" && ev.vi?.details) || (currentLang === "cn" && ev.zh?.details) || ev.details;
+  if (evSubtitle && evSubtitle !== title) {
+    sections.push(`<p class="tl-ov-subtitle">${escapeHtml(evSubtitle)}</p>`);
   }
-  if (ev.durationText || ev.eventShopDuration || ev.eligibility) {
+  if (ev.durationText || ev.eventShopDuration || evEligibility) {
     const metaRows = [];
-    if ((ev.times || []).length > 1) metaRows.push(...ev.times.map((x) => `<div><strong>${escapeHtml(x.label)}:</strong> ${escapeHtml(x.text)}</div>`));
-    else if (ev.durationText) metaRows.push(`<div><strong>Duration:</strong> ${escapeHtml(ev.durationText)}</div>`);
-    if (ev.eventShopDuration) metaRows.push(`<div><strong>Event Shop:</strong> ${escapeHtml(ev.eventShopDuration)}</div>`);
-    if (ev.eligibility) metaRows.push(`<div><strong>Eligibility:</strong> ${escapeHtml(ev.eligibility)}</div>`);
+    const viLabel = (lbl) => {
+      if (currentLang === "vi") {
+        const map = { "Duration": "Thời gian", "Event Shop": "Cửa hàng sự kiện", "Story Mode": "Chế độ Cốt truyện", "Hard Mode": "Chế độ Khó", "Eligibility": "Điều kiện" };
+        return map[lbl] || lbl;
+      }
+      if (currentLang === "cn") {
+        const map = { "Duration": "活动时间", "Event Shop": "活动商店", "Story Mode": "故事模式", "Hard Mode": "困难模式", "Eligibility": "参与条件" };
+        return map[lbl] || lbl;
+      }
+      return lbl;
+    };
+    const viTimeText = (txt) => (currentLang === "vi"
+      ? String(txt).replace(/After the version update on\s*/gi, "Sau cập nhật phiên bản ")
+      : currentLang === "cn"
+        ? String(txt).replace(/After the version update on\s*/gi, "版本更新后 ")
+        : txt);
+    if ((ev.times || []).length > 1) metaRows.push(...ev.times.map((x) => `<div><strong>${escapeHtml(viLabel(x.label))}:</strong> ${escapeHtml(viTimeText(x.text))}</div>`));
+    else if (ev.durationText) metaRows.push(`<div><strong>${escapeHtml(viLabel("Duration"))}:</strong> ${escapeHtml(viTimeText(ev.durationText))}</div>`);
+    if (ev.eventShopDuration) metaRows.push(`<div><strong>${escapeHtml(viLabel("Event Shop"))}:</strong> ${escapeHtml(viTimeText(ev.eventShopDuration))}</div>`);
+    if (evEligibility) metaRows.push(`<div><strong>${escapeHtml(viLabel("Eligibility"))}:</strong> ${escapeHtml(evEligibility)}</div>`);
     sections.push(`<div class="tl-ov-meta">${metaRows.join("")}</div>`);
   }
   if (Array.isArray(ev.chapters) && ev.chapters.length) {
@@ -24918,8 +24947,8 @@ function openTimelineEventDetail(eventId) {
         <ul class="calc-info-notes">${ev.chapters.map((c) => `<li class="calc-info-note">${escapeHtml(c)}</li>`).join("")}</ul>
       </div>`);
   }
-  if (ev.details) {
-    sections.push(`<p class="tl-ov-text">${escapeHtml(ev.details)}</p>`);
+  if (evDetails) {
+    sections.push(`<p class="tl-ov-text">${escapeHtml(evDetails)}</p>`);
   }
   sections.push(timelinePartsHtml(ev), timelinePacksHtml(ev));
   if (ev.targets) {
@@ -24978,7 +25007,7 @@ function openTimelineEventDetail(eventId) {
       : "";
     sections.push(`
       <div>
-        <div class="timeline-detail-section-title">Rewards & Items</div>
+        <div class="timeline-detail-section-title">${escapeHtml(t("timeline.rewardsItems") || "Rewards & Items")}</div>
         ${visualSkinsHtml}
         ${visualItemsHtml}
         ${rewardListHtml}

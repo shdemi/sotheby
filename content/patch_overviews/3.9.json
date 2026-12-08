@@ -40,7 +40,17 @@
           "text": "After the version update on 2026-11-05 ▸ 2026-12-17 04:59 (UTC-5)"
         }
       ],
-      "banner": "images/events/v3_9_bp_rekindled_games_of_the_summer_gold_sea.webp"
+      "banner": "images/events/v3_9_bp_rekindled_games_of_the_summer_gold_sea.webp",
+      "vi": {
+        "subtitle": "Sự Kiện Chính",
+        "eligibility": "Hoàn thành cốt truyện chính 1ST-16 [Heaven Apostles].",
+        "details": "Cốt truyện và thử thách của [Thắp Lại Ngọn Lửa! Thế Vận Hội Biển Vàng Hạ] sẽ mở trong thời gian sự kiện. Hoàn thành thử thách và nhiệm vụ sự kiện để nhận [Confetti Strip] và đổi thưởng trong cửa hàng sự kiện."
+      },
+      "zh": {
+        "subtitle": "主线活动",
+        "eligibility": "通关主线剧情 1ST-16「天堂使徒」",
+        "details": "活动期间将开放「Rekindled! Games of the Summer-Gold Sea」剧情与挑战关卡。完成挑战与活动任务可获得「Confetti Strip」，并在活动商店兑换奖励。"
+      }
     },
     {
       "category": "Side Event",
@@ -62,7 +72,15 @@
         }
       ],
       "group": "Rekindled! Games of the Summer-Gold Sea",
-      "banner": "images/events/v3_9_bp_rekindled_games_of_the_summer_gold_sea.webp"
+      "banner": "images/events/v3_9_bp_rekindled_games_of_the_summer_gold_sea.webp",
+      "vi": {
+        "eligibility": "Hoàn thành sự kiện chính RGS-15 [With Best Wishes].",
+        "details": "Sau khi hoàn thành sự kiện chính, bạn có thể tham gia [Flappy Steeplechase] và [Whitewater Racing] để trải nghiệm thêm sức hấp dẫn của Thế Vận Hội Dưới Nước."
+      },
+      "zh": {
+        "eligibility": "通关主线活动 RGS-15「With Best Wishes」",
+        "details": "通关主线活动后，可体验「Flappy Steeplechase」与「Whitewater Racing」等水上运动会趣味玩法。"
+      }
     },
     {
       "category": "Side Event",
@@ -79,7 +97,13 @@
         }
       ],
       "group": "Rekindled! Games of the Summer-Gold Sea",
-      "banner": "images/events/v3_9_bp_rekindled_games_of_the_summer_gold_sea.webp"
+      "banner": "images/events/v3_9_bp_rekindled_games_of_the_summer_gold_sea.webp",
+      "vi": {
+        "details": "Hoàn thành nhiệm vụ trong [Sổ Tay Khán Giả] để nhận thưởng trong thời gian sự kiện."
+      },
+      "zh": {
+        "details": "活动期间完成「Spectator Handbook」中的任务即可领取奖励。"
+      }
     },
     {
       "category": "Side Event",
@@ -144,7 +168,13 @@
         }
       ],
       "group": "Rekindled! Games of the Summer-Gold Sea",
-      "banner": "images/events/v3_9_bp_rekindled_games_of_the_summer_gold_sea.webp"
+      "banner": "images/events/v3_9_bp_rekindled_games_of_the_summer_gold_sea.webp",
+      "vi": {
+        "details": "Trong thời gian sự kiện, bạn có thể dùng [Confetti Strip] để đổi thưởng trong cửa hàng sự kiện."
+      },
+      "zh": {
+        "details": "活动期间可使用「Confetti Strip」在活动商店兑换丰厚奖励。"
+      }
     },
     {
       "category": "Character Story",
@@ -166,7 +196,17 @@
           "count": null
         }
       ],
-      "banner": "images/events/v3_9_bp_of_mortals_and_immortality.webp"
+      "banner": "images/events/v3_9_bp_of_mortals_and_immortality.webp",
+      "vi": {
+        "subtitle": "Cốt Truyện Nhân Vật Hedone",
+        "eligibility": "Hoàn thành cốt truyện chính 1ST-16 [Heaven Apostles].",
+        "details": "Trải nghiệm cốt truyện nhân vật của Hedone trong thời gian sự kiện."
+      },
+      "zh": {
+        "subtitle": "Hedone 角色剧情",
+        "eligibility": "通关主线剧情 1ST-16「天堂使徒」",
+        "details": "活动期间可体验 Hedone 的专属角色剧情。"
+      }
     },
     {
       "category": "Character Story",
@@ -188,7 +228,17 @@
           "count": null
         }
       ],
-      "banner": "images/events/v3_9_bp_of_all_ripples_the_quietest.webp"
+      "banner": "images/events/v3_9_bp_of_all_ripples_the_quietest.webp",
+      "vi": {
+        "subtitle": "Cốt Truyện Nhân Vật Narcissus",
+        "eligibility": "Hoàn thành cốt truyện chính 1ST-16 [Heaven Apostles].",
+        "details": "Trải nghiệm cốt truyện nhân vật của Narcissus trong thời gian sự kiện."
+      },
+      "zh": {
+        "subtitle": "Narcissus 角色剧情",
+        "eligibility": "通关主线剧情 1ST-16「天堂使徒」",
+        "details": "活动期间可体验 Narcissus 的专属角色剧情。"
+      }
     },
     {
       "category": "Sign-In",
@@ -205,7 +255,13 @@
           "count": 14
         }
       ],
-      "banner": "images/events/v3_9_bp_rekindled_games_of_the_summer_gold_sea_sign_in_event.webp"
+      "banner": "images/events/v3_9_bp_rekindled_games_of_the_summer_gold_sea_sign_in_event.webp",
+      "vi": {
+        "details": "Đăng nhập đủ số ngày yêu cầu trong thời gian sự kiện để nhận Unilog và thưởng điểm danh."
+      },
+      "zh": {
+        "details": "活动期间累计登录指定天数即可领取独一律（Unilog）与签到奖励。"
+      }
     },
     {
       "category": "Side Event",
@@ -229,7 +285,13 @@
         }
       ],
       "group": "Rekindled! Games of the Summer-Gold Sea: Sign-in Event",
-      "banner": "images/events/v3_9_bp_ducks_in_the_suitcase.webp"
+      "banner": "images/events/v3_9_bp_ducks_in_the_suitcase.webp",
+      "vi": {
+        "details": "Sự kiện đặc biệt trong thời gian phiên bản 3.9."
+      },
+      "zh": {
+        "details": "3.9 版本期间的特别活动。"
+      }
     },
     {
       "category": "Side Event",
@@ -256,7 +318,13 @@
           "count": null
         }
       ],
-      "banner": "images/events/v3_9_bp_a_series_of_dusks_chamber_of_sounds.webp"
+      "banner": "images/events/v3_9_bp_a_series_of_dusks_chamber_of_sounds.webp",
+      "vi": {
+        "details": "Cập nhật nội dung mới cho chế độ Chuỗi Hoàng Hôn."
+      },
+      "zh": {
+        "details": "黄昏的音序玩法全新内容更新。"
+      }
     },
     {
       "category": "Time-Limited",
@@ -282,7 +350,15 @@
           "count": null
         }
       ],
-      "banner": "images/events/v3_9_bp_focused_flashback.webp"
+      "banner": "images/events/v3_9_bp_focused_flashback.webp",
+      "vi": {
+        "subtitle": "Chế Độ Cập Nhật Định Kỳ Mới",
+        "details": "Chế độ thử thách cập nhật định kỳ mới với các màn chơi luân phiên."
+      },
+      "zh": {
+        "subtitle": "全新常驻轮替玩法",
+        "details": "全新定期更新的轮替挑战玩法。"
+      }
     },
     {
       "category": "Side Event",
@@ -303,7 +379,13 @@
           "count": null
         }
       ],
-      "banner": "images/events/v3_9_bp_euphoria_and_lucidity.webp"
+      "banner": "images/events/v3_9_bp_euphoria_and_lucidity.webp",
+      "vi": {
+        "details": "Sự kiện dùng thử Euphoria và nhận nguyên liệu nâng cấp."
+      },
+      "zh": {
+        "details": "狂想（Euphoria）试用与养成材料获取活动。"
+      }
     },
     {
       "category": "Time-Limited",
@@ -329,7 +411,15 @@
           "count": null
         }
       ],
-      "banner": "images/events/v3_9_bp_musae_s_arcade.webp"
+      "banner": "images/events/v3_9_bp_musae_s_arcade.webp",
+      "vi": {
+        "subtitle": "Lối Chơi Tổ Đội Nhiều Người",
+        "details": "Tham gia lối chơi tổ đội nhiều người cùng bạn bè trong thời gian sự kiện."
+      },
+      "zh": {
+        "subtitle": "多人组队玩法",
+        "details": "活动期间可与好友一起参与多人组队趣味玩法。"
+      }
     },
     {
       "category": "Time-Limited",
@@ -370,7 +460,13 @@
           "count": null
         }
       ],
-      "banner": "images/events/v3_9_bp_mane_s_bulletin_featured_observations.webp"
+      "banner": "images/events/v3_9_bp_mane_s_bulletin_featured_observations.webp",
+      "vi": {
+        "details": "Thử thách boss Mane's Bulletin kỳ mới để nhận điểm và phần thưởng."
+      },
+      "zh": {
+        "details": "新一期鬃毛邮报（Mane's Bulletin）高难首领挑战，赢取积分与奖励。"
+      }
     },
     {
       "category": "Anecdote",
@@ -391,7 +487,13 @@
           "count": null
         }
       ],
-      "banner": "images/events/v3_9_bp_onion_broadcast_to_the_world.webp"
+      "banner": "images/events/v3_9_bp_onion_broadcast_to_the_world.webp",
+      "vi": {
+        "details": "Sự kiện phát sóng đặc biệt của ONiON."
+      },
+      "zh": {
+        "details": "ONiON 特别广播活动。"
+      }
     },
     {
       "category": "Time-Limited",
@@ -403,7 +505,13 @@
       "eligibility": "Complete the main story 2ND-10 [The Chew-Chew Potion].",
       "description": "During the event, get double rewards from [The Poussiere] stages (up to 4 times per day; 20 times in total).",
       "rewards": [],
-      "banner": "images/events/v3_9_bp_double_echoes.webp"
+      "banner": "images/events/v3_9_bp_double_echoes.webp",
+      "vi": {
+        "details": "Nhân đôi phần thưởng khi tham gia các màn chơi tương ứng trong thời gian sự kiện."
+      },
+      "zh": {
+        "details": "活动期间参与指定关卡可获得双倍掉落奖励。"
+      }
     },
     {
       "category": "Event Rerun",
@@ -439,7 +547,15 @@
           "text": "2026-12-04 05:00 ▸ 2026-12-17 04:59 (UTC-5)"
         }
       ],
-      "banner": "images/events/v3_9_bp_a_flowing_feast.webp"
+      "banner": "images/events/v3_9_bp_a_flowing_feast.webp",
+      "vi": {
+        "subtitle": "Mở Lại Giới Hạn Thời Gian",
+        "details": "Sự kiện mở lại giới hạn thời gian."
+      },
+      "zh": {
+        "subtitle": "限时复刻",
+        "details": "限时复刻活动。"
+      }
     },
     {
       "category": "Time-Limited",
@@ -452,7 +568,13 @@
       "description": "During the event, complete tasks to earn Roar Decibels for the Roar Jukebox of this version, and increase Decibel Level. Decibels earned through this event do not count toward the weekly cap. Weekly tasks refresh every Monday at 05:00 (UTC-5). Once the Decibel Level reaches the cap of the event, you can no longer receive Decibels from the tasks in this event.",
       "rewards": [],
       "group": "Roar Jukebox: Where Fire Meets the Sea",
-      "banner": "images/events/v3_9_bp_roaring_revelry.webp"
+      "banner": "images/events/v3_9_bp_roaring_revelry.webp",
+      "vi": {
+        "details": "Hoàn thành nhiệm vụ để nhận thêm điểm Roar Decibel."
+      },
+      "zh": {
+        "details": "完成任务可获得额外 Roar Decibel 积分。"
+      }
     },
     {
       "category": "Warm Up",
@@ -477,7 +599,13 @@
           "count": null
         }
       ],
-      "banner": "images/events/v3_9_bp_a_glimpse_of_the_legend.webp"
+      "banner": "images/events/v3_9_bp_a_glimpse_of_the_legend.webp",
+      "vi": {
+        "details": "Sự kiện đặc biệt trong phiên bản 3.9."
+      },
+      "zh": {
+        "details": "3.9 版本期间的特别活动。"
+      }
     },
     {
       "category": "Time-Limited",
@@ -521,7 +649,13 @@
           "count": 3
         }
       ],
-      "banner": "images/events/v3_9_bp_roar_jukebox_where_fire_meets_the_sea.webp"
+      "banner": "images/events/v3_9_bp_roar_jukebox_where_fire_meets_the_sea.webp",
+      "vi": {
+        "details": "Battle Pass phiên bản 3.9 với trang phục và nhiều tài nguyên nâng cấp."
+      },
+      "zh": {
+        "details": "3.9 版本吼吼点唱机（Battle Pass），含限定衣着与丰厚养成资源。"
+      }
     },
     {
       "category": "Time-Limited",
@@ -549,7 +683,15 @@
           "end": "2026-12-17T04:59:00-05:00"
         }
       ],
-      "banner": "images/events/v3_9_bp_the_sun_warmed_winds_of_meltemi.webp"
+      "banner": "images/events/v3_9_bp_the_sun_warmed_winds_of_meltemi.webp",
+      "vi": {
+        "subtitle": "Trang Phục Mới",
+        "details": "Trang phục mới mở bán giới hạn trong cửa hàng."
+      },
+      "zh": {
+        "subtitle": "全新衣着",
+        "details": "全新限定衣着限时上架商店。"
+      }
     },
     {
       "category": "Time-Limited",
@@ -571,7 +713,15 @@
         }
       ],
       "group": "The Sun-Warmed Winds of Meltemi",
-      "banner": "images/events/v3_9_bp_another_stage.webp"
+      "banner": "images/events/v3_9_bp_another_stage.webp",
+      "vi": {
+        "subtitle": "Trang Phục Mới",
+        "details": "Trang phục mới mở bán giới hạn trong cửa hàng."
+      },
+      "zh": {
+        "subtitle": "全新衣着",
+        "details": "全新限定衣着限时上架商店。"
+      }
     },
     {
       "category": "Time-Limited",
@@ -584,7 +734,15 @@
       "description": "During the event, the [Journey to the Aegean] theme pack (partial) will be available in [Wilderness Shop] for a limited time! Also, the [Echoes of the Seine] theme pack (partial) will be for sale in [Wilderness Shop] during 2026-12-04 05:00 - 2026-12-17 04:59 (UTC-5).",
       "rewards": [],
       "group": "The Sun-Warmed Winds of Meltemi",
-      "banner": "images/events/v3_9_bp_journey_to_the_aegean.webp"
+      "banner": "images/events/v3_9_bp_journey_to_the_aegean.webp",
+      "vi": {
+        "subtitle": "Gói Chủ Đề Wilderness",
+        "details": "Bộ chủ đề Wilderness mới mở bán trong thời gian sự kiện."
+      },
+      "zh": {
+        "subtitle": "荒原主题套装",
+        "details": "全新荒原（Wilderness）主题套装限时上架。"
+      }
     },
     {
       "category": "Time-Limited",
@@ -954,7 +1112,13 @@
           ],
           "note": "This item is exclusive for summoning characters from the [Ripples on the Water] summoning event. If you use this item while your [Ripples on the Water] first summon discount is still available, your discount will remain. After the time-limited [Ripples on the Water] summoning event ends, this item will expire."
         }
-      ]
+      ],
+      "vi": {
+        "details": "Các gói nạp giới hạn mới trong cửa hàng phiên bản 3.9."
+      },
+      "zh": {
+        "details": "3.9 版本商店限时上架全新礼包。"
+      }
     }
   ],
   "banners": [

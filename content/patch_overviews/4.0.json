@@ -53,7 +53,17 @@
           "label": "Event Shop",
           "text": "After the version update on 2026-12-17 ▸ 2027-01-28 04:59 (UTC-5)"
         }
-      ]
+      ],
+      "vi": {
+        "subtitle": "Sự Kiện Chính & Chương Cốt Truyện Chính 14 Mới",
+        "eligibility": "Hoàn thành cốt truyện chính 1ST-16 [Heaven Apostles] (Sự kiện) / [On Another's Sorrow] (Chương 14 & Chương Đặc Biệt: Ship of State).",
+        "details": "Trải nghiệm Chương Cốt Truyện Chính 14 [Pa gur yv y porthaur?], Chương Đặc Biệt [Ship of State] và các màn chơi sự kiện để nhận [Jubilee Ticket] và [Picrasma Musical Candy]. Tiêu Cellular Activity ở Cốt Truyện Chính, Insight và Resource (trừ Reflections) để nhận vé."
+      },
+      "zh": {
+        "subtitle": "主线活动 & 全新主线第14章",
+        "eligibility": "通关主线剧情 1ST-16「天堂使徒」（活动）/「On Another's Sorrow」（第14章 & 特别篇：Ship of State）",
+        "details": "体验全新主线第14章「Pa gur yv y porthaur?」、特别篇「Ship of State」及活动关卡，赢取「Jubilee Ticket」与「Picrasma Musical Candy」。在主线、洞悉及资源关卡（不含映像）消耗活性即可获得门票。"
+      }
     },
     {
       "category": "Sign-In",
@@ -65,6 +75,7 @@
           "start": "2026-12-17",
           "end": "2027-01-28",
           "details": "Log in to get [Decatone · The Unswerving Navigator]: 10 summons in that banner.",
+          "details_vi": "Đăng nhập để nhận [Decatone · The Unswerving Navigator]: 10 lượt triệu hồi trong banner đó.",
           "rewards": [
             {
               "item": "Decatone · The Unswerving Navigator",
@@ -72,7 +83,8 @@
               "icon": "images/items/icon/140137.png",
               "rarity": 6
             }
-          ]
+          ],
+          "details_zh": "登录即可领取「Decatone · The Unswerving Navigator」：可在对应卡池进行10次征集。"
         },
         {
           "name": "Sign-in: Pa gur yv y porthaur? I",
@@ -109,7 +121,15 @@
       "description": "Unilog x20 over the two sign-in parts, and a free Decatone for 10 summons.",
       "has_image": true,
       "image_note": null,
-      "banner": "images/events/v4_0_bp_log_in_to_get_10_summons_for_free.webp"
+      "banner": "images/events/v4_0_bp_log_in_to_get_10_summons_for_free.webp",
+      "vi": {
+        "subtitle": "Tổng Cộng 30 Lượt Triệu Hồi Miễn Phí",
+        "details": "Đăng nhập trong thời gian sự kiện để nhận tổng cộng 30 lượt triệu hồi miễn phí."
+      },
+      "zh": {
+        "subtitle": "累计赠送30抽",
+        "details": "活动期间登录游戏即可累计领取30次免费征集。"
+      }
     },
     {
       "category": "Character Story",
@@ -133,7 +153,15 @@
           "count": null
         }
       ],
-      "banner": "images/events/v4_0_bp_to_the_sky_once_young.webp"
+      "banner": "images/events/v4_0_bp_to_the_sky_once_young.webp",
+      "vi": {
+        "subtitle": "Cốt Truyện Nhân Vật Huntsworn Lilya",
+        "details": "Trải nghiệm cốt truyện nhân vật của Huntsworn Lilya."
+      },
+      "zh": {
+        "subtitle": "Huntsworn Lilya 角色剧情",
+        "details": "体验 Huntsworn Lilya 的专属角色剧情。"
+      }
     },
     {
       "category": "Character Story",
@@ -157,7 +185,15 @@
           "count": null
         }
       ],
-      "banner": "images/events/v4_0_bp_the_unsworn.webp"
+      "banner": "images/events/v4_0_bp_the_unsworn.webp",
+      "vi": {
+        "subtitle": "Cốt Truyện Nhân Vật Drake",
+        "details": "Trải nghiệm cốt truyện nhân vật của Drake."
+      },
+      "zh": {
+        "subtitle": "Drake 角色剧情",
+        "details": "体验 Drake 的专属角色剧情。"
+      }
     },
     {
       "category": "Anecdote",
@@ -181,7 +217,15 @@
           "count": null
         }
       ],
-      "banner": "images/events/v4_0_bp_auguries_of_innocence.webp"
+      "banner": "images/events/v4_0_bp_auguries_of_innocence.webp",
+      "vi": {
+        "subtitle": "Giai Thoại Beryl",
+        "details": "Khám phá giai thoại của nhân vật Beryl."
+      },
+      "zh": {
+        "subtitle": "Beryl 轶事",
+        "details": "探索 Beryl 的角色轶事。"
+      }
     },
     {
       "category": "Side Event",
@@ -248,7 +292,15 @@
           "count": 500
         }
       ],
-      "banner": "images/events/v4_0_bp_night_of_endless_melodies.webp"
+      "banner": "images/events/v4_0_bp_night_of_endless_melodies.webp",
+      "vi": {
+        "subtitle": "Nhận 6★ Chưa Sở Hữu Miễn Phí & Chọn 6★ Euphoria",
+        "details": "Trung tâm sự kiện Lễ Hội Hộp Bí Ẩn với quà tặng 6★ chưa sở hữu miễn phí và 6★ Euphoria tự chọn."
+      },
+      "zh": {
+        "subtitle": "赠送未拥有6★ & 自选狂想6★",
+        "details": "盲盒狂欢节活动中心，包含免费未拥有6★角色与自选狂想6★角色福利。"
+      }
     },
     {
       "category": "Side Event",
@@ -285,7 +337,15 @@
           "rarity": 6
         }
       ],
-      "banner": "images/events/v4_0_bp_log_in_to_claim_37_s_exclusive_cocoon_of_myths.webp"
+      "banner": "images/events/v4_0_bp_log_in_to_claim_37_s_exclusive_cocoon_of_myths.webp",
+      "vi": {
+        "subtitle": "Quà Đăng Nhập Euphoria Miễn Phí Của 37 & Phiếu Trang Phục",
+        "details": "Đăng nhập để nhận Euphoria miễn phí cho 37 và phiếu đổi trang phục."
+      },
+      "zh": {
+        "subtitle": "37 免费狂想 & 衣着代金券登录礼",
+        "details": "登录即可领取 37 免费狂想道具及衣着折扣代金券。"
+      }
     },
     {
       "category": "Side Event",
@@ -314,7 +374,13 @@
           "rarity": 6
         }
       ],
-      "banner": "images/events/v4_0_bp_free_regulus_theme_garment.webp"
+      "banner": "images/events/v4_0_bp_free_regulus_theme_garment.webp",
+      "vi": {
+        "details": "Hoàn thành điều kiện sự kiện để nhận miễn phí trang phục chủ đề của Regulus."
+      },
+      "zh": {
+        "details": "达成活动条件即可免费领取 Regulus 主题衣着「The Greatest Chord」。"
+      }
     },
     {
       "category": "Side Event",
@@ -340,7 +406,15 @@
           "rarity": 6
         }
       ],
-      "banner": "images/events/v4_0_bp_free_festival_version_roar_jukebox.webp"
+      "banner": "images/events/v4_0_bp_free_festival_version_roar_jukebox.webp",
+      "vi": {
+        "subtitle": "Roar Jukebox Phiên Bản Lễ Hội Miễn Phí",
+        "details": "Roar Jukebox phiên bản lễ hội miễn phí với nhiều phần thưởng hấp dẫn."
+      },
+      "zh": {
+        "subtitle": "免费节日版吼吼点唱机",
+        "details": "免费节日版吼吼点唱机，解锁丰厚奖励。"
+      }
     },
     {
       "category": "Side Event",
@@ -372,7 +446,15 @@
           "count": null
         }
       ],
-      "banner": "images/events/v4_0_bp_critters_fry_day.webp"
+      "banner": "images/events/v4_0_bp_critters_fry_day.webp",
+      "vi": {
+        "subtitle": "Mini-Game Xếp Hình Match-3",
+        "details": "Tham gia mini-game xếp hình match-3 để nhận phần thưởng."
+      },
+      "zh": {
+        "subtitle": "三消小游戏",
+        "details": "参与三消小游戏赢取奖励。"
+      }
     },
     {
       "category": "Side Event",
@@ -398,7 +480,15 @@
           "count": null
         }
       ],
-      "banner": "images/events/v4_0_bp_critter_crash.webp"
+      "banner": "images/events/v4_0_bp_critter_crash.webp",
+      "vi": {
+        "subtitle": "Du Hành Tại Mor Pankh",
+        "details": "Tham gia chế độ Critter Crash tại Mor Pankh."
+      },
+      "zh": {
+        "subtitle": "Mor Pankh 漫游",
+        "details": "在 Mor Pankh 体验 Critter Crash 玩法。"
+      }
     },
     {
       "category": "Side Event",
@@ -422,7 +512,15 @@
           "count": null
         }
       ],
-      "banner": "images/events/v4_0_bp_euphoria_and_lucidity.webp"
+      "banner": "images/events/v4_0_bp_euphoria_and_lucidity.webp",
+      "vi": {
+        "subtitle": "Sự Kiện Dùng Thử Euphoria & Nhận Nguyên Liệu",
+        "details": "Sự kiện dùng thử Euphoria và nhận nguyên liệu nâng cấp."
+      },
+      "zh": {
+        "subtitle": "狂想试用与材料活动",
+        "details": "狂想（Euphoria）试用与养成材料获取活动。"
+      }
     },
     {
       "category": "Side Event",
@@ -442,7 +540,15 @@
           "count": null
         }
       ],
-      "banner": "images/events/v4_0_bp_greetings_from_the_suitcase.webp"
+      "banner": "images/events/v4_0_bp_greetings_from_the_suitcase.webp",
+      "vi": {
+        "subtitle": "Sự Kiện Mời Người Chơi Trở Lại",
+        "details": "Mời người chơi cũ quay trở lại để cùng nhận phần thưởng."
+      },
+      "zh": {
+        "subtitle": "回归邀请活动",
+        "details": "邀请回归玩家共同领取奖励。"
+      }
     },
     {
       "category": "Side Event",
@@ -456,7 +562,13 @@
       "has_image": true,
       "image_note": null,
       "rewards": [],
-      "banner": "images/events/v4_0_bp_a_snowflake_like_no_other.webp"
+      "banner": "images/events/v4_0_bp_a_snowflake_like_no_other.webp",
+      "vi": {
+        "details": "Sự kiện đặc biệt trong phiên bản 4.0."
+      },
+      "zh": {
+        "details": "4.0 版本期间的特别活动。"
+      }
     },
     {
       "category": "Side Event",
@@ -485,7 +597,15 @@
           "rarity": 5
         }
       ],
-      "banner": "images/events/v4_0_bp_portrait_of_the_past.webp"
+      "banner": "images/events/v4_0_bp_portrait_of_the_past.webp",
+      "vi": {
+        "subtitle": "Tái Hiện Ký Ức Xưa",
+        "details": "Tái hiện lại những khoảnh khắc quá khứ để nhận thưởng."
+      },
+      "zh": {
+        "subtitle": "往昔再现",
+        "details": "重温往昔瞬间并领取纪念奖励。"
+      }
     },
     {
       "category": "Time-Limited",
@@ -546,7 +666,15 @@
           "count": null
         }
       ],
-      "banner": "images/events/v4_0_bp_pa_gur_yv_y_porthaur.webp"
+      "banner": "images/events/v4_0_bp_pa_gur_yv_y_porthaur.webp",
+      "vi": {
+        "subtitle": "Cửa Hàng Sự Kiện Chính & Tiến Trình Nhiệm Vụ",
+        "details": "Hoàn thành nhiệm vụ trong Sách Chiến Công và đổi thưởng tại cửa hàng sự kiện chính."
+      },
+      "zh": {
+        "subtitle": "主线活动商店 & 任务进度",
+        "details": "完成「Book of Deeds」任务并在主线活动商店兑换奖励。"
+      }
     },
     {
       "category": "Time-Limited",
@@ -590,7 +718,15 @@
           "count": null
         }
       ],
-      "banner": "images/events/v4_0_bp_mane_s_bulletin.webp"
+      "banner": "images/events/v4_0_bp_mane_s_bulletin.webp",
+      "vi": {
+        "subtitle": "Quan Sát Raid Tiêu Điểm",
+        "details": "Thử thách boss Mane's Bulletin kỳ mới để nhận điểm và phần thưởng."
+      },
+      "zh": {
+        "subtitle": "精选首领观测",
+        "details": "新一期鬃毛邮报（Mane's Bulletin）高难首领挑战，赢取积分与奖励。"
+      }
     },
     {
       "category": "Time-Limited",
@@ -618,7 +754,15 @@
           "count": null
         }
       ],
-      "banner": "images/events/v4_0_bp_focused_flashback.webp"
+      "banner": "images/events/v4_0_bp_focused_flashback.webp",
+      "vi": {
+        "subtitle": "Chế Độ Cập Nhật Định Kỳ Mới",
+        "details": "Chế độ thử thách cập nhật định kỳ mới với các màn chơi luân phiên."
+      },
+      "zh": {
+        "subtitle": "全新常驻轮替玩法",
+        "details": "全新定期更新的轮替挑战玩法。"
+      }
     },
     {
       "category": "Time-Limited",
@@ -638,7 +782,15 @@
           "count": 20
         }
       ],
-      "banner": "images/events/v4_0_bp_double_analysis.webp"
+      "banner": "images/events/v4_0_bp_double_analysis.webp",
+      "vi": {
+        "subtitle": "Nhân Đôi Rơi Đồ Pneuma Analysis",
+        "details": "Nhân đôi phần thưởng khi hoàn thành màn chơi Pneuma Analysis."
+      },
+      "zh": {
+        "subtitle": "心相解析双倍掉落",
+        "details": "活动期间通关「心相解析（Pneuma Analysis）」可获得双倍掉落奖励。"
+      }
     },
     {
       "category": "Time-Limited",
@@ -659,7 +811,15 @@
           "count": null
         }
       ],
-      "banner": "images/events/v4_0_bp_roaring_revelry.webp"
+      "banner": "images/events/v4_0_bp_roaring_revelry.webp",
+      "vi": {
+        "subtitle": "Nhiệm Vụ Thưởng Roar Decibel",
+        "details": "Hoàn thành nhiệm vụ để nhận thêm điểm Roar Decibel."
+      },
+      "zh": {
+        "subtitle": "额外 Roar Decibel 任务",
+        "details": "完成任务可获得额外 Roar Decibel 积分。"
+      }
     },
     {
       "category": "Warm Up",
@@ -687,7 +847,15 @@
           "count": null
         }
       ],
-      "banner": "images/events/v4_0_bp_silhouettes_along_the_thames.webp"
+      "banner": "images/events/v4_0_bp_silhouettes_along_the_thames.webp",
+      "vi": {
+        "subtitle": "Chuyến Thám Hiểm UTTU",
+        "details": "Tham gia sự kiện UTTU mới dọc sông Thames."
+      },
+      "zh": {
+        "subtitle": "UTTU 闪烁集会",
+        "details": "参与泰晤士河畔的全新 UTTU 活动。"
+      }
     },
     {
       "category": "Time-Limited",
@@ -741,7 +909,15 @@
           "count": null
         }
       ],
-      "banner": "images/events/v4_0_bp_roar_jukebox_the_empty_seat.webp"
+      "banner": "images/events/v4_0_bp_roar_jukebox_the_empty_seat.webp",
+      "vi": {
+        "subtitle": "Battle Pass Phiên Bản 4.0",
+        "details": "Battle Pass phiên bản 4.0 với trang phục và nhiều tài nguyên nâng cấp."
+      },
+      "zh": {
+        "subtitle": "4.0 版本吼吼点唱机",
+        "details": "4.0 版本吼吼点唱机（Battle Pass），含限定衣着与丰厚养成资源。"
+      }
     },
     {
       "category": "Time-Limited",
@@ -796,7 +972,15 @@
           "start": "2026-12-17T05:00:00-05:00",
           "end": "2027-01-28T04:59:00-05:00"
         }
-      ]
+      ],
+      "vi": {
+        "subtitle": "Utopia Aglow, Thẻ #0 Đến #21 & Trang Phục Cũ",
+        "details": "Trang phục mới, trang phục mở bán lại và gói chủ đề Wilderness mới."
+      },
+      "zh": {
+        "subtitle": "Utopia Aglow、Card #0 至 #21 & 往期衣着复刻",
+        "details": "全新衣着、往期衣着限时复刻及全新荒原主题套装上架。"
+      }
     },
     {
       "category": "Side Event",
@@ -825,7 +1009,13 @@
           "count": null
         }
       ],
-      "banner": "images/events/v4_0_bp_night_of_endless_melodies.webp"
+      "banner": "images/events/v4_0_bp_night_of_endless_melodies.webp",
+      "vi": {
+        "details": "Sự kiện đặc biệt trong phiên bản 4.0."
+      },
+      "zh": {
+        "details": "4.0 版本期间的特别活动。"
+      }
     },
     {
       "category": "Side Event",
@@ -848,7 +1038,13 @@
           "count": null
         }
       ],
-      "banner": "images/events/v4_0_bp_night_of_endless_melodies.webp"
+      "banner": "images/events/v4_0_bp_night_of_endless_melodies.webp",
+      "vi": {
+        "details": "Sự kiện đặc biệt trong phiên bản 4.0."
+      },
+      "zh": {
+        "details": "4.0 版本期间的特别活动。"
+      }
     },
     {
       "category": "Time-Limited",
@@ -1479,7 +1675,13 @@
           ],
           "note": "Unlocks after claiming all the rewards from [Devotion of the Golden Thread Ⅲ]"
         }
-      ]
+      ],
+      "vi": {
+        "details": "Các gói nạp giới hạn mới trong cửa hàng phiên bản 4.0."
+      },
+      "zh": {
+        "details": "4.0 版本商店限时上架全新礼包。"
+      }
     }
   ],
   "systems": [

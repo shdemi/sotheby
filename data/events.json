@@ -5316,6 +5316,12 @@
         }
       ],
       "tag": "Bonus",
+      "vi": {
+        "details": "Sự kiện dùng thử Euphoria và nhận nguyên liệu nâng cấp."
+      },
+      "zh": {
+        "details": "狂想（Euphoria）试用与养成材料获取活动。"
+      },
       "priority": 45
     },
     {
@@ -5364,6 +5370,12 @@
         }
       ],
       "tag": "Content",
+      "vi": {
+        "details": "Thử thách boss Mane's Bulletin kỳ mới để nhận điểm và phần thưởng."
+      },
+      "zh": {
+        "details": "新一期鬃毛邮报（Mane's Bulletin）高难首领挑战，赢取积分与奖励。"
+      },
       "priority": 75
     },
     {
@@ -5739,6 +5751,12 @@
           "note": "This item is exclusive for summoning characters from the [Ripples on the Water] summoning event. If you use this item while your [Ripples on the Water] first summon discount is still available, your discount will remain. After the time-limited [Ripples on the Water] summoning event ends, this item will expire."
         }
       ],
+      "vi": {
+        "details": "Các gói nạp giới hạn mới trong cửa hàng phiên bản 3.9."
+      },
+      "zh": {
+        "details": "3.9 版本商店限时上架全新礼包。"
+      },
       "priority": 10,
       "isShopPass": true
     },
@@ -5769,6 +5787,16 @@
         }
       ],
       "tag": "Character Story",
+      "vi": {
+        "subtitle": "Cốt Truyện Nhân Vật Hedone",
+        "eligibility": "Hoàn thành cốt truyện chính 1ST-16 [Heaven Apostles].",
+        "details": "Trải nghiệm cốt truyện nhân vật của Hedone trong thời gian sự kiện."
+      },
+      "zh": {
+        "subtitle": "Hedone 角色剧情",
+        "eligibility": "通关主线剧情 1ST-16「天堂使徒」",
+        "details": "活动期间可体验 Hedone 的专属角色剧情。"
+      },
       "priority": 70
     },
     {
@@ -5812,6 +5840,16 @@
           "text": "After the version update on 2026-11-05 ▸ 2026-12-17 04:59 (UTC-5)"
         }
       ],
+      "vi": {
+        "subtitle": "Sự Kiện Chính",
+        "eligibility": "Hoàn thành cốt truyện chính 1ST-16 [Heaven Apostles].",
+        "details": "Cốt truyện và thử thách của [Thắp Lại Ngọn Lửa! Thế Vận Hội Biển Vàng Hạ] sẽ mở trong thời gian sự kiện. Hoàn thành thử thách và nhiệm vụ sự kiện để nhận [Confetti Strip] và đổi thưởng trong cửa hàng sự kiện."
+      },
+      "zh": {
+        "subtitle": "主线活动",
+        "eligibility": "通关主线剧情 1ST-16「天堂使徒」",
+        "details": "活动期间将开放「Rekindled! Games of the Summer-Gold Sea」剧情与挑战关卡。完成挑战与活动任务可获得「Confetti Strip」，并在活动商店兑换奖励。"
+      },
       "priority": 100,
       "subEvents": [
         {
@@ -5819,6 +5857,8 @@
           "start": "2026-11-05",
           "end": "2026-12-14",
           "details": "After completing the main event, you can dive into [Flappy Steeplechase] and [Whitewater Racing] for more of the Aquatic Games' charm.",
+          "details_vi": "Sau khi hoàn thành sự kiện chính, bạn có thể tham gia [Flappy Steeplechase] và [Whitewater Racing] để trải nghiệm thêm sức hấp dẫn của Thế Vận Hội Dưới Nước.",
+          "details_zh": "通关主线活动后，可体验「Flappy Steeplechase」与「Whitewater Racing」等水上运动会趣味玩法。",
           "rewards": [
             {
               "item": "Confetti Strip",
@@ -5835,6 +5875,8 @@
           "start": "2026-11-05",
           "end": "2026-12-14",
           "details": "Complete tasks in [Spectator Handbook] to obtain rewards during the event.",
+          "details_vi": "Hoàn thành nhiệm vụ trong [Sổ Tay Khán Giả] để nhận thưởng trong thời gian sự kiện.",
+          "details_zh": "活动期间完成「Spectator Handbook」中的任务即可领取奖励。",
           "rewards": [
             {
               "item": "Confetti Strip",
@@ -5847,6 +5889,8 @@
           "start": "2026-11-05",
           "end": "2026-12-17",
           "details": "During the event, you can exchange for rewards in the event shop by consuming [Confetti Strip].",
+          "details_vi": "Trong thời gian sự kiện, bạn có thể dùng [Confetti Strip] để đổi thưởng trong cửa hàng sự kiện.",
+          "details_zh": "活动期间可使用「Confetti Strip」在活动商店兑换丰厚奖励。",
           "rewards": [
             {
               "item": "Immaterial Photoscope",
@@ -5926,6 +5970,12 @@
         }
       ],
       "tag": "Freebies",
+      "vi": {
+        "details": "Đăng nhập đủ số ngày yêu cầu trong thời gian sự kiện để nhận Unilog và thưởng điểm danh."
+      },
+      "zh": {
+        "details": "活动期间累计登录指定天数即可领取独一律（Unilog）与签到奖励。"
+      },
       "priority": 90,
       "subEvents": [
         {
@@ -5934,6 +5984,8 @@
           "end": "2026-12-17",
           "banner": "images/events/v3_9_bp_ducks_in_the_suitcase.webp",
           "details": "During the event, log in for 3 days to claim Collaboration Building [When the World Was Small], Delicate Insight Package, and more.",
+          "details_vi": "Sự kiện đặc biệt trong thời gian phiên bản 3.9.",
+          "details_zh": "3.9 版本期间的特别活动。",
           "rewards": [
             {
               "item": "Collaboration Building [When the World Was Small]",
@@ -5998,6 +6050,12 @@
         }
       ],
       "tag": "Shop",
+      "vi": {
+        "details": "Battle Pass phiên bản 3.9 với trang phục và nhiều tài nguyên nâng cấp."
+      },
+      "zh": {
+        "details": "3.9 版本吼吼点唱机（Battle Pass），含限定衣着与丰厚养成资源。"
+      },
       "priority": 10,
       "isShopPass": true,
       "subEvents": [
@@ -6006,7 +6064,9 @@
           "start": "2026-11-30",
           "end": "2026-12-16",
           "banner": "images/events/v3_9_bp_roaring_revelry.webp",
-          "details": "During the event, complete tasks to earn Roar Decibels for the Roar Jukebox of this version, and increase Decibel Level. Decibels earned through this event do not count toward the weekly cap. Weekly tasks refresh every Monday at 05:00 (UTC-5). Once the Decibel Level reaches the cap of the event, you can no longer receive Decibels from the tasks in this event."
+          "details": "During the event, complete tasks to earn Roar Decibels for the Roar Jukebox of this version, and increase Decibel Level. Decibels earned through this event do not count toward the weekly cap. Weekly tasks refresh every Monday at 05:00 (UTC-5). Once the Decibel Level reaches the cap of the event, you can no longer receive Decibels from the tasks in this event.",
+          "details_vi": "Hoàn thành nhiệm vụ để nhận thêm điểm Roar Decibel.",
+          "details_zh": "完成任务可获得额外 Roar Decibel 积分。"
         }
       ]
     },
@@ -6042,6 +6102,14 @@
           "end": "2026-12-17T04:59:00-05:00"
         }
       ],
+      "vi": {
+        "subtitle": "Trang Phục Mới",
+        "details": "Trang phục mới mở bán giới hạn trong cửa hàng."
+      },
+      "zh": {
+        "subtitle": "全新衣着",
+        "details": "全新限定衣着限时上架商店。"
+      },
       "priority": 50,
       "subEvents": [
         {
@@ -6050,6 +6118,8 @@
           "end": "2026-12-17",
           "banner": "images/events/v3_9_bp_another_stage.webp",
           "details": "During the event, the following new garments will be for sale in [Garment Shop] for a limited time. \"Another Stage\" Series: [Full Quack Ahead] - Brume",
+          "details_vi": "Trang phục mới mở bán giới hạn trong cửa hàng.",
+          "details_zh": "全新限定衣着限时上架商店。",
           "packs": [
             {
               "name": "Full Quack Ahead",
@@ -6065,7 +6135,9 @@
           "start": "2026-11-05",
           "end": "2026-12-17",
           "banner": "images/events/v3_9_bp_journey_to_the_aegean.webp",
-          "details": "During the event, the [Journey to the Aegean] theme pack (partial) will be available in [Wilderness Shop] for a limited time! Also, the [Echoes of the Seine] theme pack (partial) will be for sale in [Wilderness Shop] during 2026-12-04 05:00 - 2026-12-17 04:59 (UTC-5)."
+          "details": "During the event, the [Journey to the Aegean] theme pack (partial) will be available in [Wilderness Shop] for a limited time! Also, the [Echoes of the Seine] theme pack (partial) will be for sale in [Wilderness Shop] during 2026-12-04 05:00 - 2026-12-17 04:59 (UTC-5).",
+          "details_vi": "Bộ chủ đề Wilderness mới mở bán trong thời gian sự kiện.",
+          "details_zh": "全新荒原（Wilderness）主题套装限时上架。"
         }
       ]
     },
@@ -6114,6 +6186,14 @@
         }
       ],
       "tag": "Content",
+      "vi": {
+        "subtitle": "Chế Độ Cập Nhật Định Kỳ Mới",
+        "details": "Chế độ thử thách cập nhật định kỳ mới với các màn chơi luân phiên."
+      },
+      "zh": {
+        "subtitle": "全新常驻轮替玩法",
+        "details": "全新定期更新的轮替挑战玩法。"
+      },
       "priority": 75
     },
     {
@@ -6147,6 +6227,14 @@
         }
       ],
       "tag": "Mini-Game",
+      "vi": {
+        "subtitle": "Lối Chơi Tổ Đội Nhiều Người",
+        "details": "Tham gia lối chơi tổ đội nhiều người cùng bạn bè trong thời gian sự kiện."
+      },
+      "zh": {
+        "subtitle": "多人组队玩法",
+        "details": "活动期间可与好友一起参与多人组队趣味玩法。"
+      },
       "priority": 50
     },
     {
@@ -6175,6 +6263,12 @@
         }
       ],
       "tag": "Anecdote",
+      "vi": {
+        "details": "Sự kiện phát sóng đặc biệt của ONiON."
+      },
+      "zh": {
+        "details": "ONiON 特别广播活动。"
+      },
       "priority": 70
     },
     {
@@ -6193,6 +6287,12 @@
       "durationText": "2026-11-20 05:00 ▸ 2026-11-30 04:59 (UTC-5)",
       "details": "During the event, get double rewards from [The Poussiere] stages (up to 4 times per day; 20 times in total).",
       "tag": "Bonus",
+      "vi": {
+        "details": "Nhân đôi phần thưởng khi tham gia các màn chơi tương ứng trong thời gian sự kiện."
+      },
+      "zh": {
+        "details": "活动期间参与指定关卡可获得双倍掉落奖励。"
+      },
       "priority": 50
     },
     {
@@ -6241,6 +6341,12 @@
         }
       ],
       "tag": "Content",
+      "vi": {
+        "details": "Cập nhật nội dung mới cho chế độ Chuỗi Hoàng Hôn."
+      },
+      "zh": {
+        "details": "黄昏的音序玩法全新内容更新。"
+      },
       "priority": 50
     },
     {
@@ -6270,6 +6376,16 @@
         }
       ],
       "tag": "Character Story",
+      "vi": {
+        "subtitle": "Cốt Truyện Nhân Vật Narcissus",
+        "eligibility": "Hoàn thành cốt truyện chính 1ST-16 [Heaven Apostles].",
+        "details": "Trải nghiệm cốt truyện nhân vật của Narcissus trong thời gian sự kiện."
+      },
+      "zh": {
+        "subtitle": "Narcissus 角色剧情",
+        "eligibility": "通关主线剧情 1ST-16「天堂使徒」",
+        "details": "活动期间可体验 Narcissus 的专属角色剧情。"
+      },
       "priority": 70
     },
     {
@@ -6313,6 +6429,14 @@
           "text": "2026-12-04 05:00 ▸ 2026-12-17 04:59 (UTC-5)"
         }
       ],
+      "vi": {
+        "subtitle": "Mở Lại Giới Hạn Thời Gian",
+        "details": "Sự kiện mở lại giới hạn thời gian."
+      },
+      "zh": {
+        "subtitle": "限时复刻",
+        "details": "限时复刻活动。"
+      },
       "priority": 50
     },
     {
@@ -6345,6 +6469,12 @@
         }
       ],
       "tag": "Warm Up",
+      "vi": {
+        "details": "Sự kiện đặc biệt trong phiên bản 3.9."
+      },
+      "zh": {
+        "details": "3.9 版本期间的特别活动。"
+      },
       "priority": 50
     },
     {
@@ -6382,6 +6512,14 @@
         }
       ],
       "tag": "Mini-Game",
+      "vi": {
+        "subtitle": "Mini-Game Xếp Hình Match-3",
+        "details": "Tham gia mini-game xếp hình match-3 để nhận phần thưởng."
+      },
+      "zh": {
+        "subtitle": "三消小游戏",
+        "details": "参与三消小游戏赢取奖励。"
+      },
       "priority": 55
     },
     {
@@ -6411,6 +6549,14 @@
         }
       ],
       "tag": "Bonus",
+      "vi": {
+        "subtitle": "Sự Kiện Dùng Thử Euphoria & Nhận Nguyên Liệu",
+        "details": "Sự kiện dùng thử Euphoria và nhận nguyên liệu nâng cấp."
+      },
+      "zh": {
+        "subtitle": "狂想试用与材料活动",
+        "details": "狂想（Euphoria）试用与养成材料获取活动。"
+      },
       "priority": 45
     },
     {
@@ -6436,6 +6582,14 @@
         }
       ],
       "tag": "Bonus",
+      "vi": {
+        "subtitle": "Sự Kiện Mời Người Chơi Trở Lại",
+        "details": "Mời người chơi cũ quay trở lại để cùng nhận phần thưởng."
+      },
+      "zh": {
+        "subtitle": "回归邀请活动",
+        "details": "邀请回归玩家共同领取奖励。"
+      },
       "priority": 30
     },
     {
@@ -6485,6 +6639,14 @@
         }
       ],
       "tag": "Content",
+      "vi": {
+        "subtitle": "Quan Sát Raid Tiêu Điểm",
+        "details": "Thử thách boss Mane's Bulletin kỳ mới để nhận điểm và phần thưởng."
+      },
+      "zh": {
+        "subtitle": "精选首领观测",
+        "details": "新一期鬃毛邮报（Mane's Bulletin）高难首领挑战，赢取积分与奖励。"
+      },
       "priority": 75
     },
     {
@@ -7121,6 +7283,12 @@
           "note": "Unlocks after claiming all the rewards from [Devotion of the Golden Thread Ⅲ]"
         }
       ],
+      "vi": {
+        "details": "Các gói nạp giới hạn mới trong cửa hàng phiên bản 4.0."
+      },
+      "zh": {
+        "details": "4.0 版本商店限时上架全新礼包。"
+      },
       "priority": 10,
       "isShopPass": true
     },
@@ -7191,6 +7359,14 @@
         }
       ],
       "tag": "Freebies",
+      "vi": {
+        "subtitle": "Nhận 6★ Chưa Sở Hữu Miễn Phí & Chọn 6★ Euphoria",
+        "details": "Trung tâm sự kiện Lễ Hội Hộp Bí Ẩn với quà tặng 6★ chưa sở hữu miễn phí và 6★ Euphoria tự chọn."
+      },
+      "zh": {
+        "subtitle": "赠送未拥有6★ & 自选狂想6★",
+        "details": "盲盒狂欢节活动中心，包含免费未拥有6★角色与自选狂想6★角色福利。"
+      },
       "priority": 85,
       "subEvents": [
         {
@@ -7198,6 +7374,8 @@
           "start": "2026-12-24",
           "end": "2027-01-28",
           "details": "Complete tasks for \"Fractured Light\" to draw rewards.",
+          "details_vi": "Sự kiện đặc biệt trong phiên bản 4.0.",
+          "details_zh": "4.0 版本期间的特别活动。",
           "rewards": [
             {
               "item": "Collectible: 'The Glittering Night' Kaleidoscope",
@@ -7222,6 +7400,8 @@
           "start": "2026-12-24",
           "end": "2027-01-07",
           "details": "Connect the notes from low to high to make a song. Score Progress gives milestone rewards.",
+          "details_vi": "Sự kiện đặc biệt trong phiên bản 4.0.",
+          "details_zh": "4.0 版本期间的特别活动。",
           "rewards": [
             {
               "item": "Limited Dynamic Portrait: Lost in Camelot",
@@ -7280,6 +7460,16 @@
           "text": "After the version update on 2026-12-17 ▸ 2027-01-28 04:59 (UTC-5)"
         }
       ],
+      "vi": {
+        "subtitle": "Sự Kiện Chính & Chương Cốt Truyện Chính 14 Mới",
+        "eligibility": "Hoàn thành cốt truyện chính 1ST-16 [Heaven Apostles] (Sự kiện) / [On Another's Sorrow] (Chương 14 & Chương Đặc Biệt: Ship of State).",
+        "details": "Trải nghiệm Chương Cốt Truyện Chính 14 [Pa gur yv y porthaur?], Chương Đặc Biệt [Ship of State] và các màn chơi sự kiện để nhận [Jubilee Ticket] và [Picrasma Musical Candy]. Tiêu Cellular Activity ở Cốt Truyện Chính, Insight và Resource (trừ Reflections) để nhận vé."
+      },
+      "zh": {
+        "subtitle": "主线活动 & 全新主线第14章",
+        "eligibility": "通关主线剧情 1ST-16「天堂使徒」（活动）/「On Another's Sorrow」（第14章 & 特别篇：Ship of State）",
+        "details": "体验全新主线第14章「Pa gur yv y porthaur?」、特别篇「Ship of State」及活动关卡，赢取「Jubilee Ticket」与「Picrasma Musical Candy」。在主线、洞悉及资源关卡（不含映像）消耗活性即可获得门票。"
+      },
       "priority": 100,
       "subEvents": [
         {
@@ -7287,6 +7477,8 @@
           "start": "2026-12-17",
           "end": "2027-01-28",
           "details": "Complete [Book of Deeds] tasks and farm stages for [Jubilee Ticket] to exchange in [The Silver Jubilee] event shop.",
+          "details_vi": "Hoàn thành nhiệm vụ trong Sách Chiến Công và đổi thưởng tại cửa hàng sự kiện chính.",
+          "details_zh": "完成「Book of Deeds」任务并在主线活动商店兑换奖励。",
           "rewards": [
             {
               "item": "New 6-Star Psychube: Atop the Tempest",
@@ -7387,6 +7579,14 @@
         }
       ],
       "tag": "Shop",
+      "vi": {
+        "subtitle": "Battle Pass Phiên Bản 4.0",
+        "details": "Battle Pass phiên bản 4.0 với trang phục và nhiều tài nguyên nâng cấp."
+      },
+      "zh": {
+        "subtitle": "4.0 版本吼吼点唱机",
+        "details": "4.0 版本吼吼点唱机（Battle Pass），含限定衣着与丰厚养成资源。"
+      },
       "priority": 10,
       "subEvents": [
         {
@@ -7395,6 +7595,8 @@
           "end": "2027-01-27",
           "banner": "images/events/v4_0_bp_free_festival_version_roar_jukebox.webp",
           "details": "The [Collector's Edition] is free on log-in. It shares its tasks and Decibel Level with the current Roar Jukebox. At Decibel Lv. 10, choose one: Satsuki [Silver Rose], Baby Blue [On the Sparrow Hills], Desert Flannel [Call of the Wild], or a Bespoke Garment (880 Crystal Drops off a garment).",
+          "details_vi": "Roar Jukebox phiên bản lễ hội miễn phí với nhiều phần thưởng hấp dẫn.",
+          "details_zh": "免费节日版吼吼点唱机，解锁丰厚奖励。",
           "rewards": [
             {
               "item": "Pick-Your-Own Garment Chest (or 880 Crystal Drop Bespoke Voucher)",
@@ -7410,6 +7612,8 @@
           "end": "2027-01-27",
           "banner": "images/events/v4_0_bp_roaring_revelry.webp",
           "details": "Complete tasks to earn extra Roar Decibels that do not count toward the weekly cap (refreshes Monday 05:00 UTC-5).",
+          "details_vi": "Hoàn thành nhiệm vụ để nhận thêm điểm Roar Decibel.",
+          "details_zh": "完成任务可获得额外 Roar Decibel 积分。",
           "rewards": [
             {
               "item": "Roar Decibels",
@@ -7448,6 +7652,14 @@
         }
       ],
       "tag": "Character Story",
+      "vi": {
+        "subtitle": "Cốt Truyện Nhân Vật Huntsworn Lilya",
+        "details": "Trải nghiệm cốt truyện nhân vật của Huntsworn Lilya."
+      },
+      "zh": {
+        "subtitle": "Huntsworn Lilya 角色剧情",
+        "details": "体验 Huntsworn Lilya 的专属角色剧情。"
+      },
       "priority": 70
     },
     {
@@ -7501,6 +7713,14 @@
           "end": "2027-01-28T04:59:00-05:00"
         }
       ],
+      "vi": {
+        "subtitle": "Utopia Aglow, Thẻ #0 Đến #21 & Trang Phục Cũ",
+        "details": "Trang phục mới, trang phục mở bán lại và gói chủ đề Wilderness mới."
+      },
+      "zh": {
+        "subtitle": "Utopia Aglow、Card #0 至 #21 & 往期衣着复刻",
+        "details": "全新衣着、往期衣着限时复刻及全新荒原主题套装上架。"
+      },
       "priority": 10,
       "isShopPass": true
     },
@@ -7528,6 +7748,7 @@
           "start": "2026-12-17",
           "end": "2027-01-28",
           "details": "Log in to get [Decatone · The Unswerving Navigator]: 10 summons in that banner.",
+          "details_vi": "Đăng nhập để nhận [Decatone · The Unswerving Navigator]: 10 lượt triệu hồi trong banner đó.",
           "rewards": [
             {
               "item": "Decatone · The Unswerving Navigator",
@@ -7535,7 +7756,8 @@
               "icon": "images/items/icon/140137.png",
               "rarity": 6
             }
-          ]
+          ],
+          "details_zh": "登录即可领取「Decatone · The Unswerving Navigator」：可在对应卡池进行10次征集。"
         },
         {
           "name": "Sign-in: Pa gur yv y porthaur? I",
@@ -7565,6 +7787,8 @@
           "end": "2027-01-28",
           "banner": "images/events/v4_0_bp_log_in_to_claim_37_s_exclusive_cocoon_of_myths.webp",
           "details": "Log in during the event to claim [Cocoon of Myths · 37] (instantly unlocks & maxes 37's Euphoria), 37's new 6★ Psychube [Flows in All Things Alike], and a 390 Crystal Drops discount voucher for 'Utopia Aglow' Series Garments. The voucher can be used together with [Bespoke Garment].",
+          "details_vi": "Đăng nhập để nhận Euphoria miễn phí cho 37 và phiếu đổi trang phục.",
+          "details_zh": "登录即可领取 37 免费狂想道具及衣着折扣代金券。",
           "rewards": [
             {
               "item": "Cocoon of Myths · 37",
@@ -7590,6 +7814,8 @@
           "end": "2027-01-28",
           "banner": "images/events/v4_0_bp_free_regulus_theme_garment.webp",
           "details": "Log in to claim Regulus's theme garment [The Greatest Chord] and the Limited Building [Stage of Stars and Songs].",
+          "details_vi": "Hoàn thành điều kiện sự kiện để nhận miễn phí trang phục chủ đề của Regulus.",
+          "details_zh": "达成活动条件即可免费领取 Regulus 主题衣着「The Greatest Chord」。",
           "rewards": [
             {
               "item": "Regulus Theme Garment: The Greatest Chord",
@@ -7609,6 +7835,8 @@
           "end": null,
           "banner": "images/events/v4_0_bp_portrait_of_the_past.webp",
           "details": "Claim [37 of the Past] and [Semmelweis of the Past] for free to change the appearance of your Home Character.",
+          "details_vi": "Tái hiện lại những khoảnh khắc quá khứ để nhận thưởng.",
+          "details_zh": "重温往昔瞬间并领取纪念奖励。",
           "rewards": [
             {
               "item": "Portrait of the Past: 37 of the Past",
@@ -7626,6 +7854,14 @@
         }
       ],
       "tag": "Freebies",
+      "vi": {
+        "subtitle": "Tổng Cộng 30 Lượt Triệu Hồi Miễn Phí",
+        "details": "Đăng nhập trong thời gian sự kiện để nhận tổng cộng 30 lượt triệu hồi miễn phí."
+      },
+      "zh": {
+        "subtitle": "累计赠送30抽",
+        "details": "活动期间登录游戏即可累计领取30次免费征集。"
+      },
       "priority": 90
     },
     {
@@ -7659,6 +7895,14 @@
         }
       ],
       "tag": "Content",
+      "vi": {
+        "subtitle": "Chế Độ Cập Nhật Định Kỳ Mới",
+        "details": "Chế độ thử thách cập nhật định kỳ mới với các màn chơi luân phiên."
+      },
+      "zh": {
+        "subtitle": "全新常驻轮替玩法",
+        "details": "全新定期更新的轮替挑战玩法。"
+      },
       "priority": 75
     },
     {
@@ -7677,6 +7921,12 @@
       "durationText": "2026-12-24 05:00 ▸ 2027-01-07 04:59 (UTC-5)",
       "details": "Participate in the event to earn various rewards.",
       "tag": "Bonus",
+      "vi": {
+        "details": "Sự kiện đặc biệt trong phiên bản 4.0."
+      },
+      "zh": {
+        "details": "4.0 版本期间的特别活动。"
+      },
       "priority": 55
     },
     {
@@ -7706,6 +7956,14 @@
         }
       ],
       "tag": "Anecdote",
+      "vi": {
+        "subtitle": "Giai Thoại Beryl",
+        "details": "Khám phá giai thoại của nhân vật Beryl."
+      },
+      "zh": {
+        "subtitle": "Beryl 轶事",
+        "details": "探索 Beryl 的角色轶事。"
+      },
       "priority": 70
     },
     {
@@ -7733,6 +7991,14 @@
         }
       ],
       "tag": "Bonus",
+      "vi": {
+        "subtitle": "Nhân Đôi Rơi Đồ Pneuma Analysis",
+        "details": "Nhân đôi phần thưởng khi hoàn thành màn chơi Pneuma Analysis."
+      },
+      "zh": {
+        "subtitle": "心相解析双倍掉落",
+        "details": "活动期间通关「心相解析（Pneuma Analysis）」可获得双倍掉落奖励。"
+      },
       "priority": 75
     },
     {
@@ -7764,6 +8030,14 @@
         }
       ],
       "tag": "Mini-Game",
+      "vi": {
+        "subtitle": "Du Hành Tại Mor Pankh",
+        "details": "Tham gia chế độ Critter Crash tại Mor Pankh."
+      },
+      "zh": {
+        "subtitle": "Mor Pankh 漫游",
+        "details": "在 Mor Pankh 体验 Critter Crash 玩法。"
+      },
       "priority": 55
     },
     {
@@ -7795,6 +8069,14 @@
         }
       ],
       "tag": "Character Story",
+      "vi": {
+        "subtitle": "Cốt Truyện Nhân Vật Drake",
+        "details": "Trải nghiệm cốt truyện nhân vật của Drake."
+      },
+      "zh": {
+        "subtitle": "Drake 角色剧情",
+        "details": "体验 Drake 的专属角色剧情。"
+      },
       "priority": 70
     },
     {
@@ -7828,6 +8110,14 @@
         }
       ],
       "tag": "Warm Up",
+      "vi": {
+        "subtitle": "Chuyến Thám Hiểm UTTU",
+        "details": "Tham gia sự kiện UTTU mới dọc sông Thames."
+      },
+      "zh": {
+        "subtitle": "UTTU 闪烁集会",
+        "details": "参与泰晤士河畔的全新 UTTU 活动。"
+      },
       "priority": 75
     },
     {

@@ -149,6 +149,8 @@ function buildOverviewPayload(ev, category) {
   if (ev.group) out.group = ev.group;
   if (Array.isArray(ev.packs) && ev.packs.length) out.packs = ev.packs;
   if (Array.isArray(ev.times) && ev.times.length) out.times = ev.times;
+  if (ev.vi && typeof ev.vi === "object") out.vi = ev.vi;
+  if (ev.zh && typeof ev.zh === "object") out.zh = ev.zh;
   out.priority = inferEventPriority(ev, category);
   if (isShopOrPassEvent(ev)) out.isShopPass = true;
   return out;
@@ -384,6 +386,8 @@ function foldGroups(events) {
         end: e.end,
         ...(e.banner && e.banner !== target.banner ? { banner: e.banner } : {}),
         ...(e.details ? { details: e.details } : {}),
+        ...(e.vi?.details ? { details_vi: e.vi.details } : {}),
+        ...(e.zh?.details ? { details_zh: e.zh.details } : {}),
         ...(e.rewards ? { rewards: e.rewards } : {}),
         ...(e.packs ? { packs: e.packs } : {}),
       },
