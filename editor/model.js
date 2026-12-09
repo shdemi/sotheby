@@ -1468,6 +1468,8 @@ export class Model {
     }
 
     const rotation = { id, name, archetypes, tuning, members, notes: normalizeNoteText(source.notes), rounds };
+    const plaqueColor = String(source.plaqueColor || "").trim().toUpperCase();
+    if (/^#[0-9A-F]{6}$/.test(plaqueColor)) rotation.plaqueColor = plaqueColor;
     if (roundNotes.length) rotation.roundNotes = roundNotes;
     return rotation;
   }

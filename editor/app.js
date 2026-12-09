@@ -4084,8 +4084,10 @@ function renderRotationDetail() {
     ? String(rotation.plaqueColor).trim().toUpperCase()
     : "";
 
-  /* Title colours are the six afflatus colours only (AGENTS.md §16.14). A colour
-     saved earlier that is not one of them still renders; it is only flagged here. */
+  /* Title colours are the six afflatus colours only (AGENTS.md §16.14), always picked
+     by hand: there is no Auto mode. A rotation that saved none shows its archetype's
+     default (same table as app.js ROTATION_PLAQUE_COLORS); a colour saved earlier
+     that is not one of the six still renders and is only flagged here. */
   const ROTATION_TITLE_COLORS = [
     ["Mineral", "#5E4524"],
     ["Spirit", "#29415A"],
@@ -4094,12 +4096,31 @@ function renderRotationDetail() {
     ["Star", "#6D3C71"],
     ["Intellect", "#86783C"],
   ];
+  const ROTATION_TITLE_DEFAULTS = {
+    Dynamo: "#5E4524", // Mineral
+    Poison: "#286638", // Plant
+    Ritual: "#286638", // Plant
+    Bloodtithe: "#6D3C71", // Star
+    Burn: "#823838", // Beast
+    "Lingering Glow": "#86783C", // Intellect
+    Inspiration: "#29415A", // Spirit
+    "HP Sacrifice": "#823838", // Beast
+    "Rank Up": "#86783C", // Intellect
+    "Extra Action": "#823838", // Beast
+    Shift: "#29415A", // Spirit
+    Conduit: "#5E4524", // Mineral
+    Pursuit: "#5E4524", // Mineral
+    "Focused Flashback": "#29415A", // Spirit
+    Raid: "#5E4524", // Mineral
+  };
+  const primaryArch = archetypes.find((t) => !EXCLUSIVE_ARCHETYPES.includes(t)) || archetypes[0] || "";
+  const effectivePlaque = customPlaque || ROTATION_TITLE_DEFAULTS[primaryArch] || "#5E4524";
   const plaqueRow = el("div", { class: "plaque-color-row" });
   for (const [label, hex] of ROTATION_TITLE_COLORS) {
     plaqueRow.appendChild(
       el("button", {
         type: "button",
-        class: `plaque-swatch${customPlaque === hex ? " on" : ""}`,
+        class: `plaque-swatch${effectivePlaque === hex ? " on" : ""}`,
         title: `${label} ${hex}`,
         "aria-label": label,
         onclick: () => {
@@ -4117,18 +4138,6 @@ function renderRotationDetail() {
       el("span", { class: "plaque-color-legacy", title: customPlaque, text: `Old colour ${customPlaque}` })
     );
   }
-  plaqueRow.appendChild(
-    el("button", {
-      type: "button",
-      class: `btn btn-sm${customPlaque ? "" : " is-muted"}`,
-      text: customPlaque ? "Reset to archetype" : "Auto (archetype)",
-      disabled: !customPlaque,
-      onclick: () => {
-        model.setGuideRotationField(id, "plaqueColor", "");
-        afterEdit({ list: false });
-      },
-    })
-  );
 
   host.appendChild(
     el("div", { class: "card" }, [
