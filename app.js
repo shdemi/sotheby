@@ -7550,17 +7550,17 @@ const ROTATION_PLAQUE_COLORS = {
   Dynamo: "#5E4524", // Mineral
   Poison: "#286638", // Plant
   Ritual: "#286638", // Plant
-  Bloodtithe: "#6D3C71", // Star
+  Bloodtithe: "#6D3C71", // Spirit
   Burn: "#823838", // Beast
   "Lingering Glow": "#86783C", // Intellect
-  Inspiration: "#29415A", // Spirit
+  Inspiration: "#29415A", // Star
   "HP Sacrifice": "#823838", // Beast
   "Rank Up": "#86783C", // Intellect
   "Extra Action": "#823838", // Beast
-  Shift: "#29415A", // Spirit
+  Shift: "#29415A", // Star
   Conduit: "#5E4524", // Mineral
   Pursuit: "#5E4524", // Mineral
-  "Focused Flashback": "#29415A", // Spirit
+  "Focused Flashback": "#29415A", // Star
   Raid: "#5E4524", // Mineral
 };
 

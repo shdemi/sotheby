@@ -4090,27 +4090,27 @@ function renderRotationDetail() {
      that is not one of the six still renders and is only flagged here. */
   const ROTATION_TITLE_COLORS = [
     ["Mineral", "#5E4524"],
-    ["Spirit", "#29415A"],
+    ["Spirit", "#6D3C71"],
     ["Plant", "#286638"],
     ["Beast", "#823838"],
-    ["Star", "#6D3C71"],
+    ["Star", "#29415A"],
     ["Intellect", "#86783C"],
   ];
   const ROTATION_TITLE_DEFAULTS = {
     Dynamo: "#5E4524", // Mineral
     Poison: "#286638", // Plant
     Ritual: "#286638", // Plant
-    Bloodtithe: "#6D3C71", // Star
+    Bloodtithe: "#6D3C71", // Spirit
     Burn: "#823838", // Beast
     "Lingering Glow": "#86783C", // Intellect
-    Inspiration: "#29415A", // Spirit
+    Inspiration: "#29415A", // Star
     "HP Sacrifice": "#823838", // Beast
     "Rank Up": "#86783C", // Intellect
     "Extra Action": "#823838", // Beast
-    Shift: "#29415A", // Spirit
+    Shift: "#29415A", // Star
     Conduit: "#5E4524", // Mineral
     Pursuit: "#5E4524", // Mineral
-    "Focused Flashback": "#29415A", // Spirit
+    "Focused Flashback": "#29415A", // Star
     Raid: "#5E4524", // Mineral
   };
   const primaryArch = archetypes.find((t) => !EXCLUSIVE_ARCHETYPES.includes(t)) || archetypes[0] || "";
