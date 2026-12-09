@@ -610,14 +610,14 @@
     const centre = topArch
       ? `<span class="lb-donut-pct">${pct(topArch)}<small>%</small></span>
          <span class="lb-donut-name">${esc(topArch.name)}</span>
-         <span class="lb-donut-count">${topArch.count} / ${total} ${esc(tr("lb.runsShown", "runs"))}</span>`
+         <span class="lb-donut-count">${topArch.count} / ${total} ${esc(tr("lb.entries", "entries"))}</span>`
       : `<span class="lb-donut-pct">—</span>`;
     const keys = archStats
       .map((a) => `<template data-arch-centre="${esc(a.name)}" data-pct="${pct(a)}" data-count="${a.count}"></template>`)
       .join("");
 
     return `
-      <div class="lb-donut" data-total="${total}" data-runs-label="${esc(tr("lb.runsShown", "runs"))}" data-default-arch="${esc(topArch ? topArch.name : "")}">
+      <div class="lb-donut" data-total="${total}" data-runs-label="${esc(tr("lb.entries", "entries"))}" data-default-arch="${esc(topArch ? topArch.name : "")}">
         <svg class="lb-donut-svg" viewBox="0 0 ${size} ${size}" role="img" aria-label="Archetype share">
           <circle class="lb-donut-track" cx="${cx}" cy="${cy}" r="${(rOut + rIn) / 2}" fill="none" stroke-width="${rOut - rIn}" />
           <g class="lb-donut-ring">${slices}</g>
@@ -1075,7 +1075,7 @@
             <div class="lb-arch-legend">
               <div class="lb-arch-col-head">
                 <span>Archetype</span>
-                <span class="lb-arch-figs"><span class="lb-arch-count">${esc(tr("lb.runsShown", "runs"))}</span><span>%</span></span>
+                <span class="lb-arch-figs"><span class="lb-arch-count">${esc(tr("lb.entries", "entries"))}</span><span>%</span></span>
               </div>
               <div class="lb-arch-list">${archRowsHtml}</div>
             </div>

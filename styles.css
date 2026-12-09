@@ -30350,12 +30350,11 @@ body.dmc-dragging * {
   color: rgb(var(--t-f4efe9));
 }
 
-/* Archetype Donut + Rows: ring on the left, its legend on the right */
+/* Archetype Donut + Rows: ring on top, its legend under it */
 .lb-arch-body {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 .lb-donut-wrap {
   display: flex;
@@ -30460,14 +30459,8 @@ body.dmc-dragging * {
   border-color: rgba(255, 255, 255, 0.08);
 }
 @media (max-width: 560px) {
-  .lb-arch-body { gap: 12px; }
-  .lb-donut { width: 132px; height: 132px; }
-  .lb-donut-pct { font-size: 1.4rem; }
-  .lb-donut-name { font-size: 0.66rem; }
-  .lb-donut-count { display: none; }
-}
-@media (max-width: 380px) {
-  .lb-arch-body { grid-template-columns: minmax(0, 1fr); }
+  .lb-donut { width: 148px; height: 148px; }
+  .lb-donut-pct { font-size: 1.5rem; }
 }
 .lb-arch-col-head {
   display: flex;
