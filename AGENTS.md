@@ -2525,6 +2525,12 @@ The board restyle tried on 2026-12-05 was dropped; it is kept on the branch
    modal must be themed too**). White was tried and rejected. `themes.css` is generated; never edit it.
    - Write plain colours in `styles.css`, then run `npm run theme`: it turns the dark surfaces and
      muted text into variables and fills in every theme. Dark (2026-12-08) maps them onto a slightly lifted neutral black.
+   - **Dark's look** (owner's call, 2026-12-08): neutral black, no blue tint, over the uncovered old wallpaper
+     (`--wall: transparent`). A uma.moe-like blue slate was rejected; the old black was too dark. Change lightness only.
+     Layers go lighter step by step: panel `#1A1A1A` (written `#111111`), card `#212121` (written `#161616`),
+     raised / modal header `#2B2B2B` (written `#212121`), strong border `#3C3C3C` and up (written `#323232` and up).
+     Write the old colour; the Dark ramp in `scripts/theme/build.mjs` lifts it. Text that the script themes (oranges aside)
+     gets at least 4.6:1 contrast on a card (`floor`).
    - Inline colours in `app.js` / `tracker.js` / `index.html` templates are not converted: use a class,
      or `rgb(var(--t-8f8a83))`.
    - A modal frame uses `rgb(var(--frame))`, its header line `rgb(var(--frame-line))`, its glow
