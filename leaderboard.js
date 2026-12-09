@@ -548,40 +548,83 @@
   /* ---------------- SVG Graph Builders ---------------- */
 
   // 1. SVG Donut Chart for Archetype Distribution
+  // Slices are real annulus paths with a fixed gap between them. A slice under
+  // DONUT_MIN_SHARE of the ring is drawn at that floor (the big ones give the
+  // room back), so a 0.5% archetype is still a visible, hoverable sliver; the
+  // printed numbers stay the real shares. The centre reads the top archetype
+  // and follows whichever slice or legend row is hovered (wireArchDonut()).
+  const DONUT_MIN_SHARE = 0.025;
+  function donutVisualShares(archStats, total) {
+    const raw = archStats.map((a) => a.count / Math.max(1, total));
+    if (raw.length < 2) return raw;
+    const small = raw.map((v) => v < DONUT_MIN_SHARE);
+    const floorSum = small.reduce((s, isSmall) => s + (isSmall ? DONUT_MIN_SHARE : 0), 0);
+    const bigSum = raw.reduce((s, v, i) => s + (small[i] ? 0 : v), 0);
+    if (!bigSum || floorSum >= 1) return raw.map(() => 1 / raw.length);
+    return raw.map((v, i) => (small[i] ? DONUT_MIN_SHARE : (v / bigSum) * (1 - floorSum)));
+  }
+
+  function donutArcPath(cx, cy, rOut, rIn, a0, a1) {
+    const pt = (r, a) => `${(cx + r * Math.sin(a)).toFixed(2)} ${(cy - r * Math.cos(a)).toFixed(2)}`;
+    const large = a1 - a0 > Math.PI ? 1 : 0;
+    return `M${pt(rOut, a0)}A${rOut} ${rOut} 0 ${large} 1 ${pt(rOut, a1)}L${pt(rIn, a1)}A${rIn} ${rIn} 0 ${large} 0 ${pt(rIn, a0)}Z`;
+  }
+
   function renderArchetypeDonutSvg(archStats, total) {
-    const size = 132;
+    const size = 160;
     const cx = size / 2;
     const cy = size / 2;
-    const r = 48;
-    const strokeW = 16;
-    const C = 2 * Math.PI * r;
-    let offset = 0;
+    const rOut = 78;
+    const rIn = 54;
+    const gapPx = archStats.length > 1 ? 2.4 : 0;
+    const shares = donutVisualShares(archStats, total);
+    const TAU = Math.PI * 2;
+    let start = 0;
 
     const slices = archStats
-      .map((a) => {
-        const len = (a.count / Math.max(1, total)) * C;
-        const gap = archStats.length > 1 ? Math.min(1.5, len * 0.2) : 0;
-        const dash = `${Math.max(0.5, len - gap).toFixed(2)} ${(C - Math.max(0.5, len - gap)).toFixed(2)}`;
-        const dashOffset = (-offset).toFixed(2);
-        offset += len;
+      .map((a, i) => {
+        const span = shares[i] * TAU;
+        const a0 = start;
+        start += span;
+        if (archStats.length === 1) {
+          // A full ring cannot be one arc: draw it as two halves with no gap.
+          return `<g class="lb-donut-slice" data-arch-key="${esc(a.name)}" style="--i:0;">
+            <path d="${donutArcPath(cx, cy, rOut, rIn, 0, Math.PI)}" fill="${a.color}"></path>
+            <path d="${donutArcPath(cx, cy, rOut, rIn, Math.PI, TAU - 0.0001)}" fill="${a.color}"></path>
+          </g>`;
+        }
+        // The gap is a fixed width at the inner edge, so thin slices keep a body.
+        const pad = Math.min(span * 0.3, gapPx / 2 / rIn);
         const tipHtml = `<div class="lb-tip-head"><span class="lb-arch-dot-inline" style="background:${a.color};"></span>${esc(a.name)}</div>${renderTipRows([
           [tr("lb.colUsage", "Share"), `${a.share.toFixed(1)}% (${a.count})`, "is-accent"],
           [tr("lb.colPeak", "Peak"), formatScore(a.peakScore)],
           [tr("lb.colAvgScore", "Avg"), formatScore(a.avgScore)],
           ["Avg Portray", `P${a.avgPortray}`],
         ])}`;
-        return `<circle class="lb-svg-tip lb-donut-slice" cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${a.color}" stroke-width="${strokeW}" stroke-dasharray="${dash}" stroke-dashoffset="${dashOffset}" transform="rotate(-90 ${cx} ${cy})" data-tip-html="${esc(tipHtml)}"></circle>`;
+        return `<path class="lb-svg-tip lb-donut-slice" style="--i:${i};" d="${donutArcPath(cx, cy, rOut, rIn, a0 + pad, start - pad)}" fill="${a.color}" data-arch-key="${esc(a.name)}" data-tip-html="${esc(tipHtml)}"></path>`;
       })
       .join("");
 
     const topArch = archStats[0];
+    const pct = (a) => (a.share >= 10 || a.share === 0 ? a.share.toFixed(0) : a.share.toFixed(1));
+    const centre = topArch
+      ? `<span class="lb-donut-pct">${pct(topArch)}<small>%</small></span>
+         <span class="lb-donut-name">${esc(topArch.name)}</span>
+         <span class="lb-donut-count">${topArch.count} / ${total} ${esc(tr("lb.runsShown", "runs"))}</span>`
+      : `<span class="lb-donut-pct">—</span>`;
+    const keys = archStats
+      .map((a) => `<template data-arch-centre="${esc(a.name)}" data-pct="${pct(a)}" data-count="${a.count}"></template>`)
+      .join("");
+
     return `
-      <svg class="lb-donut-svg" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" role="img" aria-label="Archetype share">
-        <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="${strokeW}" />
-        ${slices}
-        <text x="${cx}" y="${cy - 3}" text-anchor="middle" fill="#F4EFE9" font-size="16" font-weight="700">${topArch ? `${topArch.share.toFixed(0)}%` : "—"}</text>
-        <text x="${cx}" y="${cy + 12}" text-anchor="middle" fill="#8f8a83" font-size="9">${esc(topArch ? topArch.name.split(" ")[0] : "")}</text>
-      </svg>`;
+      <div class="lb-donut" data-total="${total}" data-runs-label="${esc(tr("lb.runsShown", "runs"))}" data-default-arch="${esc(topArch ? topArch.name : "")}">
+        <svg class="lb-donut-svg" viewBox="0 0 ${size} ${size}" role="img" aria-label="Archetype share">
+          <circle class="lb-donut-track" cx="${cx}" cy="${cy}" r="${(rOut + rIn) / 2}" fill="none" stroke-width="${rOut - rIn}" />
+          <g class="lb-donut-ring">${slices}</g>
+        </svg>
+        <div class="lb-donut-centre" aria-hidden="true">${centre}</div>
+        ${keys}
+      </div>`;
   }
 
   // 2. SVG Score Distribution Histogram (inspired by uma.moe's Matching field)
@@ -946,10 +989,10 @@
           ["Avg Portray", `P${a.avgPortray}`],
         ])}`;
         return `
-        <button type="button" class="lb-arch-row" data-jump-arch="${esc(a.name)}" data-tip-html="${esc(tipHtml)}">
+        <button type="button" class="lb-arch-row" data-jump-arch="${esc(a.name)}" data-arch-key="${esc(a.name)}" data-tip-html="${esc(tipHtml)}">
           <div class="lb-arch-row-top">
-            <span class="lb-arch-name"><span class="lb-arch-dot" style="background:${a.color};"></span>${esc(a.name)}</span>
-            <span class="lb-ov-pct">${a.share.toFixed(1)}%</span>
+            <span class="lb-arch-name"><span class="lb-arch-dot" style="background:${a.color};"></span><span class="lb-arch-name-text">${esc(a.name)}</span></span>
+            <span class="lb-arch-figs"><span class="lb-arch-count">${a.count}</span><span class="lb-ov-pct">${a.share.toFixed(1)}%</span></span>
           </div>
           <div class="lb-arch-bar-track"><span class="lb-arch-bar-fill" style="width:${Math.max(2, Math.min(100, a.share)).toFixed(1)}%; background:${a.color};"></span></div>
         </button>`;
@@ -1029,11 +1072,13 @@
           </div>
           <div class="lb-arch-body">
             <div class="lb-donut-wrap">${renderArchetypeDonutSvg(archStats, entries.length)}</div>
-            <div class="lb-arch-col-head">
-              <span>Archetype</span>
-              <span>%</span>
+            <div class="lb-arch-legend">
+              <div class="lb-arch-col-head">
+                <span>Archetype</span>
+                <span class="lb-arch-figs"><span class="lb-arch-count">${esc(tr("lb.runsShown", "runs"))}</span><span>%</span></span>
+              </div>
+              <div class="lb-arch-list">${archRowsHtml}</div>
             </div>
-            <div class="lb-arch-list">${archRowsHtml}</div>
           </div>
         </section>
 
@@ -1976,6 +2021,40 @@
             renderAll();
           }
         }
+      });
+
+      // Archetype donut: a hovered (or tapped) slice or legend row lights its
+      // twin, dims the rest and takes over the centre figure.
+      const setArchFocus = (body, key) => {
+        if (!body || body.dataset.archFocus === (key || "")) return;
+        body.dataset.archFocus = key || "";
+        body.classList.toggle("has-focus", !!key);
+        body.querySelectorAll("[data-arch-key]").forEach((el) => el.classList.toggle("is-focus", !!key && el.dataset.archKey === key));
+        const donut = body.querySelector(".lb-donut");
+        const centre = donut && donut.querySelector(".lb-donut-centre");
+        if (!centre) return;
+        const shown = key || donut.dataset.defaultArch || "";
+        const rec = [...donut.querySelectorAll("template[data-arch-centre]")].find((t) => t.dataset.archCentre === shown);
+        if (!rec) return;
+        centre.querySelector(".lb-donut-pct").innerHTML = `${esc(rec.dataset.pct)}<small>%</small>`;
+        const nameEl = centre.querySelector(".lb-donut-name");
+        if (nameEl) nameEl.textContent = shown;
+        const countEl = centre.querySelector(".lb-donut-count");
+        if (countEl) countEl.textContent = `${rec.dataset.count} / ${donut.dataset.total} ${donut.dataset.runsLabel}`;
+      };
+      root.addEventListener("mouseover", (e) => {
+        const body = e.target.closest(".lb-arch-body");
+        if (!body) return;
+        const hit = e.target.closest("[data-arch-key]");
+        setArchFocus(body, hit ? hit.dataset.archKey : "");
+      });
+      root.addEventListener("mouseout", (e) => {
+        const body = e.target.closest(".lb-arch-body");
+        if (body && !body.contains(e.relatedTarget)) setArchFocus(body, "");
+      });
+      root.addEventListener("focusin", (e) => {
+        const row = e.target.closest(".lb-arch-body [data-arch-key]");
+        if (row) setArchFocus(row.closest(".lb-arch-body"), row.dataset.archKey);
       });
 
       if (tipEl) {
