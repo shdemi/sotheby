@@ -26039,7 +26039,7 @@ html[lang="vi"] .credits-board-title { font-family: var(--georgia); }
 #theme-dropdown-btn svg { width: 20px; height: 20px; display: block; }
 .theme-item { display: flex; align-items: center; gap: 9px; }
 .theme-swatch { width: 14px; height: 14px; border-radius: 50%; border: 1px solid #9a9a9a; flex: none; }
-.theme-swatch[data-swatch="dark"] { background: #14181f; }
+.theme-swatch[data-swatch="dark"] { background: #1a1a1a; }
 .theme-swatch[data-swatch="gray"] { background: #4a4a4a; }
 .theme-swatch[data-swatch="blue"] { background: #27406f; }
 

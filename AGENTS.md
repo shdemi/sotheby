@@ -2524,7 +2524,7 @@ The board restyle tried on 2026-12-05 was dropped; it is kept on the branch
 12. **Themes: Dark (default), Gray, Blue** (owner's rule, 2026-12-07: **every new function, board or
    modal must be themed too**). White was tried and rejected. `themes.css` is generated; never edit it.
    - Write plain colours in `styles.css`, then run `npm run theme`: it turns the dark surfaces and
-     muted text into variables and fills in every theme. Dark (2026-12-08) maps them onto a slate ramp too.
+     muted text into variables and fills in every theme. Dark (2026-12-08) maps them onto a slightly lifted neutral black.
    - Inline colours in `app.js` / `tracker.js` / `index.html` templates are not converted: use a class,
      or `rgb(var(--t-8f8a83))`.
    - A modal frame uses `rgb(var(--frame))`, its header line `rgb(var(--frame-line))`, its glow

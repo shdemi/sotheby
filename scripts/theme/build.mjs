@@ -57,12 +57,12 @@ const ramp = (stops, g) => {
 
 /* ---------- the themes ---------- */
 const THEMES = {
-  // Slate layers: wallpaper < panel < card < control < border, each a visible step lighter.
+  // Neutral black, lifted a little: panel < card < control < border, each a visible step lighter.
   dark: {
-    stops: [[0, [11, 13, 18]], [12, [19, 23, 31]], [17, [23, 28, 37]], [22, [30, 36, 47]], [33, [39, 46, 59]], [50, [54, 63, 79]], [88, [88, 98, 118]]],
-    raised: [30, 36, 47],
+    stops: [[0, [12, 12, 12]], [12, [22, 22, 22]], [17, [26, 26, 26]], [22, [33, 33, 33]], [33, [43, 43, 43]], [50, [60, 60, 60]], [88, [96, 96, 96]]],
+    raised: [33, 33, 33],
     floor: 4.6, // no muted text under this contrast on a card
-    vars: { "--wall": "rgba(10, 12, 17, 0.84)", "--wall-modal": "rgba(19, 23, 31, 0.93)", "--frame": "181, 88, 41", "--frame-line": "208, 81, 38", "--glow": "0, 0, 0", "--ink-a": 0.6, "--shadow-a": 0.9 },
+    vars: { "--wall": "transparent", "--wall-modal": "transparent", "--frame": "181, 88, 41", "--frame-line": "208, 81, 38", "--glow": "181, 88, 41", "--ink-a": 0.75, "--shadow-a": 1 },
   },
   gray: {
     stops: [[0, [34, 34, 34]], [12, [42, 42, 42]], [17, [50, 50, 50]], [22, [54, 54, 54]], [33, [66, 66, 66]], [50, [84, 84, 84]], [88, [112, 112, 112]]],
