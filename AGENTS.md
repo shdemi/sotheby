@@ -2547,6 +2547,20 @@ The board restyle tried on 2026-12-05 was dropped; it is kept on the branch
      (an event `id` moves with a sync); they are hidden unless Filters > Show done events is on.
    - Events / Banners History is the default style. A bar takes its colour from its own art (`timelineTint()`),
      not from its kind, and avoids the hues of the bars around it.
+14. **Afflatus colours** (owner's rule, 2026-12-09). These are the canonical colours of the six
+   afflatus types. New UI that colours by type uses them; do not invent other shades.
+
+   | Afflatus | Colour |
+   |---|---|
+   | Mineral | `#5E4524` |
+   | Spirit | `#29415A` |
+   | Plant | `#286638` |
+   | Beast | `#823838` |
+   | Star | `#6D3C71` |
+   | Intellect | `#86783C` |
+
+   They are dark tones (rails, bars, gradients); a tag still follows rule 8. Older code has its own bright text shades:
+   the DMG Calc formula tokens (`.dmc-tok-aff-*` in `styles.css`) predate this rule and were left as they are.
 
 ---
 
