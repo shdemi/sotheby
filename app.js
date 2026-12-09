@@ -13361,43 +13361,54 @@ function drawRotationConnectors(root = document) {
     const slots = [...round.querySelectorAll(".rot-round-slots > .rot-slot")];
     const artOf = (slot) => slot.querySelector(".rot-slot-body") || slot;
 
-    // Measure first: an absolutely positioned note keeps its size even at top 0,
-    // which is what the lane heights are read from.
-    const laneHeight = [];
-    for (const note of notes) {
-      const lane = Number(note.dataset.lane) || 0;
-      const height = note.getBoundingClientRect().height;
-      laneHeight[lane] = Math.max(laneHeight[lane] || 0, height);
-    }
-    const laneTop = [];
-    let y = 0;
-    for (let i = 0; i < laneHeight.length; i++) {
-      laneTop[i] = y;
-      y += (laneHeight[i] || 0) + GAP;
-    }
-
+    // Measure first: an absolutely positioned note keeps its size even at top 0.
+    // Each note is centred on its span, then packed into the first lane where
+    // its box clears every other box. Lanes are picked from the measured boxes,
+    // not from the card indices, because a note is often wider than the cards
+    // it explains and two "separate" notes would otherwise sit on each other.
     const base = box.getBoundingClientRect();
     box.style.position = "relative";
-    box.style.height = `${Math.max(0, y - GAP)}px`;
     rail.replaceChildren();
-
-    notes.forEach((note) => {
-      const lane = Number(note.dataset.lane) || 0;
+    const placed = [];
+    for (const note of notes) {
       const from = slots[Number(note.dataset.from)];
       const to = slots[Number(note.dataset.to)] || from;
-      if (!from || !to) return;
-
-      // Centre the note on its span, then drop it into its lane.
-      note.style.top = `${laneTop[lane]}px`;
+      if (!from || !to) continue;
+      note.style.top = "0px";
       note.style.marginLeft = "0px";
-      const width = note.getBoundingClientRect().width;
+      const rect = note.getBoundingClientRect();
       const a = artOf(from).getBoundingClientRect();
       const b = artOf(to).getBoundingClientRect();
       const left = Math.min(a.left, b.left) - base.left;
       const right = Math.max(a.right, b.right) - base.left;
       const mid = (left + right) / 2;
-      const limit = Math.max(0, box.clientWidth - width);
-      note.style.marginLeft = `${Math.max(0, Math.min(limit, mid - width / 2))}px`;
+      const limit = Math.max(0, box.clientWidth - rect.width);
+      const x = Math.max(0, Math.min(limit, mid - rect.width / 2));
+      placed.push({ note, a, b, left, right, mid, x, width: rect.width, height: rect.height });
+    }
+    const lanes = [];
+    for (const item of placed) {
+      const clear = (other) => item.x + item.width + GAP <= other.x || other.x + other.width + GAP <= item.x;
+      let lane = lanes.findIndex((members) => members.every(clear));
+      if (lane === -1) {
+        lanes.push([]);
+        lane = lanes.length - 1;
+      }
+      lanes[lane].push(item);
+      item.lane = lane;
+    }
+    const laneTop = [];
+    let y = 0;
+    for (const members of lanes) {
+      laneTop.push(y);
+      y += Math.max(...members.map((m) => m.height)) + GAP;
+    }
+    box.style.height = `${Math.max(0, y - GAP)}px`;
+
+    placed.forEach(({ note, a, b, left, right, mid, x, lane }) => {
+      note.dataset.lane = String(lane);
+      note.style.top = `${laneTop[lane]}px`;
+      note.style.marginLeft = `${x}px`;
 
       // The stem starts a hair under the cards and lands on the note's top edge.
       const gap = 3;
