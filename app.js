@@ -464,7 +464,88 @@ function isCnEnabled(scope) {
 }
 window.isCnEnabled = isCnEnabled;
 
-let customBoardBgImageUrl = null; // Session-only uploaded background image DataURL
+let customBoardBgImageUrl = null; // Uploaded board background image DataURL (persisted as Blob in IndexedDB)
+let boardBgChangeSeq = 0;
+
+const BOARD_BG_IDB_NAME = "r1999_media_v1";
+const BOARD_BG_IDB_STORE = "assets";
+const BOARD_BG_IDB_KEY = "board_bg";
+
+function openBoardBgDb() {
+  return new Promise((resolve, reject) => {
+    if (typeof indexedDB === "undefined") {
+      reject(new Error("IndexedDB unavailable"));
+      return;
+    }
+    const req = indexedDB.open(BOARD_BG_IDB_NAME, 1);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(BOARD_BG_IDB_STORE)) {
+        db.createObjectStore(BOARD_BG_IDB_STORE);
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error || new Error("Failed to open IndexedDB"));
+  });
+}
+
+async function saveBoardBgImageBlob(blob) {
+  try {
+    const db = await openBoardBgDb();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(BOARD_BG_IDB_STORE, "readwrite");
+      tx.objectStore(BOARD_BG_IDB_STORE).put(blob, BOARD_BG_IDB_KEY);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+    db.close();
+  } catch (err) {
+    console.warn("Could not persist board background image:", err);
+  }
+}
+
+async function deleteBoardBgImageBlob() {
+  try {
+    const db = await openBoardBgDb();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(BOARD_BG_IDB_STORE, "readwrite");
+      tx.objectStore(BOARD_BG_IDB_STORE).delete(BOARD_BG_IDB_KEY);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+    db.close();
+  } catch (err) {
+    console.warn("Could not delete saved board background image:", err);
+  }
+}
+
+async function loadSavedBoardBgImage() {
+  const seq = boardBgChangeSeq;
+  try {
+    const db = await openBoardBgDb();
+    const blob = await new Promise((resolve, reject) => {
+      const tx = db.transaction(BOARD_BG_IDB_STORE, "readonly");
+      const req = tx.objectStore(BOARD_BG_IDB_STORE).get(BOARD_BG_IDB_KEY);
+      req.onsuccess = () => resolve(req.result || null);
+      req.onerror = () => reject(req.error);
+    });
+    db.close();
+    if (!blob || seq !== boardBgChangeSeq) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      if (seq !== boardBgChangeSeq) return;
+      customBoardBgImageUrl = ev.target.result;
+      const status = document.getElementById("board-bg-image-status");
+      if (status) {
+        setButtonLabel(status, t("styling.bgActive"), "styling.bgActive");
+      }
+      applyCustomAppearance();
+    };
+    reader.readAsDataURL(blob);
+  } catch (err) {
+    console.warn("Could not load saved board background image:", err);
+  }
+}
 
 let characterSkinsMap = {}; // { "Druvis III": [ { id: 300301, name: "Default", isDefault: true, iconUrl: "images/headicon_small/300301.png" }, ... ] }
 
@@ -1718,6 +1799,7 @@ async function initApp() {
     loadDisplayOptions();
     loadFilterState();
     applyCustomAppearance();
+    loadSavedBoardBgImage();
     loadRoster();
     loadPsychubes();
     loadTeams();
@@ -22316,8 +22398,11 @@ function setupEventListeners() {
     inputBoardBgImage.addEventListener("change", (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
+      const seq = ++boardBgChangeSeq;
+      saveBoardBgImageBlob(file);
       const reader = new FileReader();
       reader.onload = (uploadEvt) => {
+        if (seq !== boardBgChangeSeq) return;
         customBoardBgImageUrl = uploadEvt.target.result;
         if (boardBgImageStatus) {
           boardBgImageStatus.textContent = t("styling.bgLoaded");
@@ -22330,7 +22415,9 @@ function setupEventListeners() {
 
   if (btnClearBoardBgImage) {
     btnClearBoardBgImage.addEventListener("click", () => {
+      boardBgChangeSeq++;
       customBoardBgImageUrl = null;
+      deleteBoardBgImageBlob();
       if (inputBoardBgImage) inputBoardBgImage.value = "";
       if (boardBgImageStatus) {
         boardBgImageStatus.textContent = t("styling.noImage");
@@ -22633,7 +22720,12 @@ function setupEventListeners() {
       t("confirm.resetDefaultsTitle"),
       t("confirm.resetDefaultsMsg"),
       () => {
+        boardBgChangeSeq++;
+        customBoardBgImageUrl = null;
+        deleteBoardBgImageBlob();
+        if (inputBoardBgImage) inputBoardBgImage.value = "";
         syncAppearanceFormWithState(DEFAULT_THEME_APPEARANCE);
+        applyCustomAppearance();
         const fontValue = getBoardFontFamily(DEFAULT_THEME_APPEARANCE.boardFont);
         document.documentElement.style.setProperty("--board-font", fontValue);
         const showcaseBoard = document.getElementById("showcase-board");

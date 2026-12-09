@@ -24412,21 +24412,7 @@ body.modal-open {
     top: auto !important;
   }
   .home-widget[data-widget="events"] { order: 1; }
-  .home-widget[data-widget="banners"] {
-    order: 2;
-    padding: 10px 12px 12px;
-  }
-  .home-widget[data-widget="banners"] .home-banner-carousel {
-    max-width: 344px;
-    margin: 0 auto;
-    background: rgb(var(--s-0c0c0c));
-    border: 1px solid rgba(255, 255, 255, 0.06);
-  }
-  .home-widget[data-widget="banners"] .home-banner-nav {
-    opacity: 0.85;
-    pointer-events: auto;
-    transform: translateY(-50%) scale(1);
-  }
+  .home-widget[data-widget="banners"] { display: none; }
   .home-widget[data-widget="codes"] { order: 3; }
   .home-widget[data-widget="about"] { order: 4; }
   .home-widget[data-widget="credits"] { order: 5; }
