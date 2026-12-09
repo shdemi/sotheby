@@ -30,7 +30,7 @@
     } catch {}
   </script>
   <link rel="stylesheet" href="themes.css?v=20261208b" />
-  <link rel="stylesheet" href="styles.css?v=20261209n" />
+  <link rel="stylesheet" href="styles.css?v=20261209p" />
   <!-- html2canvas for exporting high quality screenshot -->
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <!-- Vercel Web Analytics. This page is plain HTML with no Next.js build step, so it
@@ -83,33 +83,33 @@
             <img src="images/random_icon/timeline_icon.png" alt="" class="nav-icon" />
             <span data-i18n="toolbar.timeline">Timeline</span>
           </button>
-          <button type="button" class="nav-link" id="btn-rotations" title="Skill Rotations" data-i18n-title="rotations.title" aria-pressed="false">
-            <img src="images/random_icon/Rotation_icon.png" alt="" class="nav-icon" />
-            <span data-i18n="toolbar.rotations">Rotations</span>
+          <button type="button" class="nav-link" id="btn-tracker" title="Summon" data-i18n-title="tracker.title" aria-pressed="false">
+            <img src="images/random_icon/wheel.png" alt="" class="nav-icon" />
+            <span data-i18n="toolbar.tracker">Summon</span>
           </button>
           <button type="button" class="nav-link" id="btn-planner" title="Planner" data-i18n-title="toolbar.planner" aria-pressed="false">
             <img src="images/random_icon/planner.png" alt="" class="nav-icon" />
             <span data-i18n="toolbar.planner">Planner</span>
           </button>
-          <button type="button" class="nav-link" id="btn-tracker" title="Summon" data-i18n-title="tracker.title" aria-pressed="false">
-            <img src="images/random_icon/wheel.png" alt="" class="nav-icon" />
-            <span data-i18n="toolbar.tracker">Summon</span>
-          </button>
           <button type="button" class="nav-link" id="btn-builds" title="InfoBook" data-i18n-title="builds.title" aria-pressed="false">
             <img src="images/random_icon/Guide_icon.png" alt="" class="nav-icon" />
             <span data-i18n="toolbar.builds">InfoBook</span>
+          </button>
+          <button type="button" class="nav-link" id="btn-rotations" title="Skill Rotations" data-i18n-title="rotations.title" aria-pressed="false">
+            <img src="images/random_icon/Rotation_icon.png" alt="" class="nav-icon" />
+            <span data-i18n="toolbar.rotations">Rotations</span>
           </button>
           <button type="button" class="nav-link" id="btn-tierlist" title="Tierlist" data-i18n-title="builds.tabTierlist" aria-pressed="false">
             <img src="images/random_icon/tiers.png" alt="" class="nav-icon" />
             <span data-i18n="builds.tabTierlist">Tierlist</span>
           </button>
-          <button type="button" class="nav-link" id="btn-leaderboard" title="Leaderboard" data-i18n-title="toolbar.leaderboard" aria-pressed="false">
-            <img src="images/random_icon/leaderboard_icon.png" alt="" class="nav-icon" />
-            <span data-i18n="toolbar.leaderboard">Leaderboard</span>
-          </button>
           <button type="button" class="nav-link" id="btn-dmgcalc" title="DMG Calc" data-i18n-title="toolbar.dmgcalc" aria-pressed="false">
             <img src="images/random_icon/dmg_calc_icon.png" alt="" class="nav-icon" />
             <span data-i18n="toolbar.dmgcalc">DMG Calc</span>
+          </button>
+          <button type="button" class="nav-link" id="btn-leaderboard" title="Leaderboard" data-i18n-title="toolbar.leaderboard" aria-pressed="false">
+            <img src="images/random_icon/leaderboard_icon.png?v=2" alt="" class="nav-icon" />
+            <span data-i18n="toolbar.leaderboard">Leaderboard</span>
           </button>
         </nav>
       </div>
@@ -222,33 +222,33 @@
                 <img src="images/random_icon/timeline_icon.png" alt="" class="nav-icon" />
                 <span data-i18n="toolbar.timeline">Timeline</span>
               </button>
-              <button type="button" class="navbar-menu-item" id="drawer-nav-rotations" role="menuitem">
-                <img src="images/random_icon/Rotation_icon.png" alt="" class="nav-icon" />
-                <span data-i18n="toolbar.rotations">Rotations</span>
+              <button type="button" class="navbar-menu-item" id="drawer-nav-tracker" role="menuitem">
+                <img src="images/random_icon/wheel.png" alt="" class="nav-icon" />
+                <span data-i18n="toolbar.tracker">Summon</span>
               </button>
               <button type="button" class="navbar-menu-item" id="drawer-nav-planner" role="menuitem">
                 <img src="images/random_icon/planner.png" alt="" class="nav-icon" />
                 <span data-i18n="toolbar.planner">Planner</span>
               </button>
-              <button type="button" class="navbar-menu-item" id="drawer-nav-tracker" role="menuitem">
-                <img src="images/random_icon/wheel.png" alt="" class="nav-icon" />
-                <span data-i18n="toolbar.tracker">Summon</span>
-              </button>
               <button type="button" class="navbar-menu-item" id="drawer-nav-builds" role="menuitem">
                 <img src="images/random_icon/Guide_icon.png" alt="" class="nav-icon" />
                 <span data-i18n="toolbar.builds">InfoBook</span>
+              </button>
+              <button type="button" class="navbar-menu-item" id="drawer-nav-rotations" role="menuitem">
+                <img src="images/random_icon/Rotation_icon.png" alt="" class="nav-icon" />
+                <span data-i18n="toolbar.rotations">Rotations</span>
               </button>
               <button type="button" class="navbar-menu-item" id="drawer-nav-tierlist" role="menuitem">
                 <img src="images/random_icon/tiers.png" alt="" class="nav-icon" />
                 <span data-i18n="builds.tabTierlist">Tierlist</span>
               </button>
-              <button type="button" class="navbar-menu-item" id="drawer-nav-leaderboard" role="menuitem">
-                <img src="images/random_icon/leaderboard_icon.png" alt="" class="nav-icon" />
-                <span data-i18n="toolbar.leaderboard">Leaderboard</span>
-              </button>
               <button type="button" class="navbar-menu-item" id="drawer-nav-dmgcalc" role="menuitem">
                 <img src="images/random_icon/dmg_calc_icon.png" alt="" class="nav-icon" />
                 <span data-i18n="toolbar.dmgcalc">DMG Calc</span>
+              </button>
+              <button type="button" class="navbar-menu-item" id="drawer-nav-leaderboard" role="menuitem">
+                <img src="images/random_icon/leaderboard_icon.png?v=2" alt="" class="nav-icon" />
+                <span data-i18n="toolbar.leaderboard">Leaderboard</span>
               </button>
             </div>
           </div>
@@ -2842,7 +2842,7 @@
 
   <div id="bgm-yt-host" class="bgm-yt-host" aria-hidden="true"></div>
 
-  <script src="app.js?v=20261209a"></script>
+  <script src="app.js?v=20261209b"></script>
   <script src="timeline.js?v=20261207e"></script>
   <script src="filters.js?v=20261208b"></script>
   <script src="tracker.js?v=20261206b"></script>

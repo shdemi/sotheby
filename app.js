@@ -26537,11 +26537,14 @@ function setupHomeCanvasDrag(canvas) {
   }
 }
 
-/** The time tag on the running banner, the same one the Timeline card's rows have. */
+/** The countdown pill on the Homeboard running banner. */
 function homeBannerTimeHtml(b) {
   const now = Date.now();
   const { start, end, status } = timelineRun(b, now);
-  return `<span class="tl-bar-left home-time-tag">${escapeHtml(timelineSpan((status === "upcoming" ? start : end) - now))}</span>`;
+  const remainingMs = (status === "upcoming" ? start : end) - now;
+  const isUrgent = status !== "upcoming" && remainingMs > 0 && remainingMs <= 48 * 3600 * 1000;
+  const cls = `home-time-tag${isUrgent ? " is-urgent" : ""}`;
+  return `<span class="${cls}"><svg class="home-time-tag-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6" /><path d="M8 4.6v3.6l2.3 1.4" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="home-time-tag-text">${escapeHtml(timelineSpan(remainingMs))}</span></span>`;
 }
 
 function renderHomeBoard() {
@@ -26700,7 +26703,7 @@ function renderHomeBoard() {
         </div>
         <p class="home-about-body">${escapeHtml(
           t("home.aboutBody1") ||
-            "Sotheby's Mansion started out as a joke, evolving from a fanfic site to a light novel simulator before becoming a way to visualize our suitcase spreadsheet, with more features added along the way."
+            "Sotheby's Mansion started out as a joke. I originally bought the domain to share a peak Sotheby light novel, before it turned into a way to visualize our suitcase spreadsheet, with more features added along the way."
         )}</p>
       </section>
 

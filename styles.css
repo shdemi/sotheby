@@ -23537,7 +23537,42 @@ body.modal-open {
   text-overflow: ellipsis;
 }
 
-.tl-bar-left.home-time-tag { position: static; transform: none; }
+.home-time-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px 3px 6px;
+  border-radius: 5px;
+  background: rgba(var(--s-0c0c0c), 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, calc(0.45 * var(--shadow-a)));
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #F4EFE9;
+  font-family: 'gg sans', 'Noto Sans', 'Segoe UI', Arial, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.home-time-tag-icon {
+  width: 11px;
+  height: 11px;
+  flex: none;
+  color: #D9B66C;
+}
+
+.home-time-tag.is-urgent {
+  border-color: rgba(237, 125, 49, 0.45);
+  color: #F8D3B4;
+}
+
+.home-time-tag.is-urgent .home-time-tag-icon {
+  color: #ED7D31;
+}
 
 /* --- Active Events Compact Strips (goyfield-inspired) --- */
 .home-events-panel .home-section-head {
@@ -24377,7 +24412,21 @@ body.modal-open {
     top: auto !important;
   }
   .home-widget[data-widget="events"] { order: 1; }
-  .home-widget[data-widget="banners"] { display: none; }
+  .home-widget[data-widget="banners"] {
+    order: 2;
+    padding: 10px 12px 12px;
+  }
+  .home-widget[data-widget="banners"] .home-banner-carousel {
+    max-width: 344px;
+    margin: 0 auto;
+    background: rgb(var(--s-0c0c0c));
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .home-widget[data-widget="banners"] .home-banner-nav {
+    opacity: 0.85;
+    pointer-events: auto;
+    transform: translateY(-50%) scale(1);
+  }
   .home-widget[data-widget="codes"] { order: 3; }
   .home-widget[data-widget="about"] { order: 4; }
   .home-widget[data-widget="credits"] { order: 5; }
@@ -29838,6 +29887,7 @@ body.dmc-dragging * {
   flex-direction: column;
   align-items: flex-end;
   gap: 2px;
+  white-space: nowrap;
 }
 
 /* Shared Run list (Top 5 Runs & Rankings — aligned like Team Comps + Player & Date) */
@@ -30556,21 +30606,98 @@ body.dmc-dragging * {
   .lb-md-sidebar { min-height: 0; }
   .lb-md-list { flex: none; contain: none; max-height: 440px; }
   .lb-kpi-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lb-run-list-head,
+  .lb-run-row {
+    grid-template-columns: 38px minmax(0, 1fr) 116px 86px 82px 118px;
+    gap: 10px;
+  }
+  .lb-comp-list-head,
+  .lb-comp-row {
+    grid-template-columns: 38px minmax(0, 1fr) 130px 96px 128px;
+    gap: 10px;
+  }
+}
+@media (max-width: 860px) {
+  .lb-comp-list-head,
+  .lb-run-list-head { display: none; }
+
+  .lb-comp-row {
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "rank main  main"
+      ".    usage usage"
+      ".    stat  score";
+    gap: 8px 10px;
+    align-items: center;
+    padding: 12px 6px;
+  }
+  .lb-comp-row > .lb-rank-num { grid-area: rank; width: 100%; }
+  .lb-comp-row > .lb-comp-row-main { grid-area: main; min-width: 0; }
+  .lb-comp-row > .lb-comp-row-usage { grid-area: usage; min-width: 0; }
+  .lb-comp-row > .lb-comp-row-stat {
+    grid-area: stat;
+    align-items: flex-start;
+    text-align: left;
+  }
+  .lb-comp-row > .lb-comp-row-score {
+    grid-area: score;
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .lb-run-row {
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "rank main   main"
+      ".    player score"
+      ".    date   rounds";
+    gap: 5px 10px;
+    align-items: center;
+    padding: 12px 6px;
+  }
+  .lb-run-row > .lb-rank-num { grid-area: rank; width: 100%; }
+  .lb-run-row > .lb-comp-row-main { grid-area: main; min-width: 0; margin-bottom: 2px; }
+  .lb-run-row > .lb-run-row-player { grid-area: player; text-align: left; min-width: 0; }
+  .lb-run-row > .lb-run-row-date { grid-area: date; text-align: left; }
+  .lb-run-row > .lb-run-row-rounds { grid-area: rounds; text-align: right; }
+  .lb-run-row > .lb-comp-row-score {
+    grid-area: score;
+    align-items: flex-end;
+    text-align: right;
+  }
 }
 @media (max-width: 768px) {
   .lb-bento-3 { grid-template-columns: minmax(0, 1fr); }
-  .lb-comp-list-head,
-  .lb-run-list-head { display: none; }
-  .lb-comp-row,
-  .lb-run-row {
-    grid-template-columns: 34px 1fr auto;
-    gap: 8px 10px;
+  .lb-nav-bar {
+    flex-direction: column;
+    align-items: stretch;
   }
-  .lb-comp-row-usage,
-  .lb-comp-row-stat,
-  .lb-run-row-player,
-  .lb-run-row-date,
-  .lb-run-row-rounds { grid-column: 2 / -1; text-align: left; }
+  .lb-tab-strip {
+    display: flex;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .lb-tab-btn {
+    flex: 1 1 auto;
+    padding: 0 10px;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .lb-search-input {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .lb-filter-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .lb-md-detail-head {
+    flex-wrap: wrap;
+  }
+  .lb-pagination {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
   .lb-rank-item,
   .lb-ov-run-row {
     grid-template-columns: 36px 1fr auto;
@@ -30580,4 +30707,46 @@ body.dmc-dragging * {
     grid-column: 1 / -1;
   }
   .lb-rank-rounds { display: none; }
+}
+@media (max-width: 540px) {
+  .lb-card {
+    padding: 12px;
+  }
+  .lb-comp-list-card {
+    padding: 8px 10px;
+  }
+  .lb-banner-kpis {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .lb-kpi {
+    min-width: 0;
+  }
+  .lb-comp-row,
+  .lb-run-row {
+    grid-template-columns: 26px minmax(0, 1fr) auto;
+    gap: 6px 8px;
+    padding: 10px 2px;
+  }
+  .lb-comp-row > .lb-rank-num,
+  .lb-run-row > .lb-rank-num {
+    align-self: start;
+    padding-top: 8px;
+  }
+  .lb-comp-row-main {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .lb-comp-row-meta {
+    width: 100%;
+  }
+  .lb-stat-tile.is-compact {
+    width: 38px;
+  }
+  .lb-score-val {
+    font-size: 0.86rem;
+  }
 }
