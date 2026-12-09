@@ -5,7 +5,7 @@
   "name": "Huntsman Lilya w/ Rhiannon",
   "archetypes": ["Pursuit"],
   "tuning": "First Melody",
-  "plaqueColor": "#5E4524",
+  "plaqueColor": "#29415A",
   "members": [
   {
     "character": "Perchta",
@@ -695,484 +695,6 @@
   }
 ]
 }
-      ]
-    }
-  ]
-},
-    {
-  "id": "ramona-w-willow-2",
-  "name": "Ramona w/ Perchta",
-  "archetypes": ["Poison"],
-  "tuning": "First Melody",
-  "plaqueColor": "#286638",
-  "members": [
-    {
-      "character": "Ramona",
-      "psychube": "Falling for a Sweet Phenomenon"
-    },
-    {
-      "character": "Willow",
-      "psychube": "Offbeat Strides"
-    },
-    {
-      "character": "Tuesday",
-      "psychube": "And the Maid Says"
-    },
-    {
-      "character": "Perchta",
-      "psychube": "The Coffin of Purity"
-    }
-  ],
-  "notes": "",
-  "rounds": [
-    {
-      "note": "",
-      "slots": [
-        {
-          "type": "normal",
-          "cards": [
-            {
-              "character": "Tuesday",
-              "skill": 2,
-              "icon": "images/skills/30980121.png"
-            }
-          ]
-        },
-        {
-          "type": "normal",
-          "cards": [
-            {
-              "character": "Perchta",
-              "skill": 1,
-              "icon": "images/skills/31590111.png"
-            }
-          ]
-        },
-        {
-          "type": "normal",
-          "cards": [
-            {
-              "character": "Ramona",
-              "skill": 1,
-              "icon": "images/skills/31420111.png"
-            }
-          ]
-        },
-        {
-          "type": "normal",
-          "cards": [
-            {
-              "character": "Ramona",
-              "skill": 2,
-              "icon": "images/skills/31420121.png"
-            }
-          ]
-        },
-        {
-          "type": "normal",
-          "cards": [
-            {
-              "character": "Willow",
-              "skill": 1,
-              "icon": "images/skills/31040111.png"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "note": "",
-      "slots": [
-        {
-          "type": "normal",
-          "cards": [
-            {
-              "special": "images/card_modulo/Any.png",
-              "surface": "ramona"
-            }
-          ]
-        },
-        {
-          "type": "normal",
-          "cards": [
-            {
-              "character": "Perchta",
-              "skill": 2,
-              "icon": "images/skills/31590121.png"
-            }
-          ]
-        },
-        {
-          "type": "normal",
-          "cards": [
-            {
-              "character": "Tuesday",
-              "skill": 3,
-              "icon": "images/skills/30980131.png"
-            }
-          ]
-        },
-        {
-          "type": "normal",
-          "cards": [
-            {
-              "character": "Ramona",
-              "skill": 3,
-              "icon": "images/skills/31420131.png"
-            }
-          ]
-        },
-        {
-          "type": "normal",
-          "cards": [
-            {
-              "character": "Willow",
-              "skill": 1,
-              "icon": "images/skills/31040111.png"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "note": "",
-      "slots": [
-        {
-          "type": "normal",
-          "cards": [
-            {
-              "character": "Perchta",
-              "skill": 3,
-              "icon": "images/skills/31590131.png"
-            }
-          ]
-        },
-        {
-          "type": "normal",
-          "cards": [
-            {
-              "character": "Willow",
-              "skill": 3,
-              "icon": "images/skills/31040131.png"
-            }
-          ]
-        },
-        {
-          "type": "normal",
-          "cards": [
-            {
-              "special": "images/card_modulo/Any.png",
-              "surface": "ramona"
-            }
-          ]
-        },
-        {
-          "type": "or",
-          "cards": [
-            {
-              "character": "Ramona",
-              "skill": 2,
-              "icon": "images/skills/31420121.png",
-              "surface": "ramona"
-            },
-            {
-              "character": "Ramona",
-              "skill": 1,
-              "icon": "images/skills/31420111.png",
-              "surface": "ramona"
-            }
-          ]
-        },
-        {
-          "type": "normal",
-          "tags": ["precast"],
-          "cards": [
-            {
-              "character": "Ramona",
-              "skill": 2,
-              "icon": "images/skills/31420121.png",
-              "surface": "ramona"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "note": "",
-      "slots": [
-        {
-          "type": "normal",
-          "cards": [
-            {
-              "special": "images/card_modulo/Any.png",
-              "surface": "ramona"
-            }
-          ]
-        },
-        {
-          "type": "normal",
-          "cards": [
-            {
-              "character": "Willow",
-              "skill": 1,
-              "icon": "images/skills/31040111.png"
-            }
-          ]
-        },
-        {
-          "type": "normal",
-          "cards": [
-            {
-              "character": "Ramona",
-              "skill": 2,
-              "icon": "images/skills/31420121.png"
-            }
-          ]
-        },
-        {
-          "type": "normal",
-          "tags": ["precast"],
-          "cards": [
-            {
-              "character": "Ramona",
-              "skill": 2,
-              "icon": "images/skills/31420121.png",
-              "surface": "ramona"
-            }
-          ]
-        },
-        {
-          "type": "normal",
-          "cards": [
-            {
-              "character": "Willow",
-              "skill": 2,
-              "icon": "images/skills/31040121.png"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "note": "",
-      "slots": [
-        {
-          "type": "normal",
-          "cards": [
-            {
-              "character": "Tuesday",
-              "skill": 2,
-              "icon": "images/skills/30980121.png"
-            }
-          ]
-        },
-        {
-          "type": "normal",
-          "cards": [
-            {
-              "character": "Perchta",
-              "skill": 3,
-              "icon": "images/skills/31590131.png"
-            }
-          ]
-        },
-        {
-          "type": "normal",
-          "cards": [
-            {
-              "special": "images/card_modulo/Any.png",
-              "surface": "ramona"
-            }
-          ]
-        },
-        {
-          "type": "normal",
-          "cards": [
-            {
-              "character": "Ramona",
-              "skill": 3,
-              "icon": "images/skills/31420131.png"
-            }
-          ]
-        },
-        {
-          "type": "normal",
-          "cards": [
-            {
-              "character": "Willow",
-              "skill": 1,
-              "icon": "images/skills/31040111.png"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "note": "",
-      "slots": [
-        {
-          "type": "normal",
-          "cards": [
-            {
-              "special": "images/card_modulo/Any.png",
-              "surface": "ramona"
-            }
-          ]
-        },
-        {
-          "type": "normal",
-          "cards": [
-            {
-              "character": "Ramona",
-              "skill": 1,
-              "icon": "images/skills/31420111.png"
-            }
-          ]
-        },
-        {
-          "type": "normal",
-          "cards": [
-            {
-              "character": "Tuesday",
-              "skill": 3,
-              "icon": "images/skills/30980131.png"
-            }
-          ]
-        },
-        {
-          "type": "normal",
-          "cards": [
-            {
-              "character": "Ramona",
-              "skill": 3,
-              "icon": "images/skills/31420131.png"
-            }
-          ]
-        },
-        {
-          "type": "normal",
-          "cards": [
-            {
-              "character": "Willow",
-              "skill": 1,
-              "icon": "images/skills/31040111.png"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "note": "",
-      "slots": [
-        {
-          "type": "normal",
-          "cards": [
-            {
-              "character": "Perchta",
-              "skill": 2,
-              "icon": "images/skills/31590121.png"
-            }
-          ]
-        },
-        {
-          "type": "normal",
-          "cards": [
-            {
-              "special": "images/card_modulo/Any.png",
-              "surface": "ramona"
-            }
-          ]
-        },
-        {
-          "type": "normal",
-          "cards": [
-            {
-              "character": "Ramona",
-              "skill": 2,
-              "icon": "images/skills/31420121.png",
-              "surface": "ramona"
-            }
-          ]
-        },
-        {
-          "type": "normal",
-          "tags": ["precast"],
-          "cards": [
-            {
-              "character": "Ramona",
-              "skill": 2,
-              "icon": "images/skills/31420121.png",
-              "surface": "ramona"
-            }
-          ]
-        },
-        {
-          "type": "normal",
-          "cards": [
-            {
-              "character": "Willow",
-              "skill": 2,
-              "icon": "images/skills/31040121.png"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "note": "",
-      "slots": [
-        {
-          "type": "normal",
-          "cards": [
-            {
-              "character": "Perchta",
-              "skill": 3,
-              "icon": "images/skills/31590131.png"
-            }
-          ]
-        },
-        {
-          "type": "normal",
-          "cards": [
-            {
-              "character": "Ramona",
-              "skill": 1,
-              "icon": "images/skills/31420111.png"
-            }
-          ]
-        },
-        {
-          "type": "normal",
-          "cards": [
-            {
-              "character": "Ramona",
-              "skill": 2,
-              "icon": "images/skills/31420121.png"
-            }
-          ]
-        },
-        {
-          "type": "normal",
-          "tags": ["precast"],
-          "cards": [
-            {
-              "character": "Ramona",
-              "skill": 2,
-              "icon": "images/skills/31420121.png",
-              "surface": "ramona"
-            }
-          ]
-        },
-        {
-          "type": "normal",
-          "cards": [
-            {
-              "character": "Willow",
-              "skill": 2,
-              "icon": "images/skills/31040121.png"
-            }
-          ]
-        }
       ]
     }
   ]
@@ -2354,7 +1876,7 @@
 },
     {
   "id": "beryl-w-isolde-p0-r10-2",
-  "name": "Beryl w/ matinda",
+  "name": "Beryl w/ Matilda",
   "archetypes": ["Lingering Glow"],
   "tuning": "Unfinished Tune",
   "members": [
@@ -3249,6 +2771,802 @@
   ]
 },
     {
+  "id": "noire-2",
+  "name": "Noire w/ 6",
+  "archetypes": ["Ritual"],
+  "tuning": "First Melody",
+  "members": [
+    {
+      "character": "Noire",
+      "psychube": "Rehearsal of Dreams"
+    },
+    {
+      "character": "6",
+      "psychube": "Melodies Old and New"
+    },
+    {
+      "character": "Moldir",
+      "psychube": "Family Mentor"
+    },
+    {
+      "character": "Narcissus",
+      "psychube": "Tides Held Within"
+    }
+  ],
+  "notes": "",
+  "rounds": [
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Moldir",
+              "skill": 2,
+              "icon": "images/skills/31210121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Noire",
+              "skill": 2,
+              "icon": "images/skills/31110121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Narcissus",
+              "skill": 1,
+              "icon": "images/skills/31570111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "6",
+              "skill": 1,
+              "icon": "images/skills/30790111.png"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "from": 0,
+          "to": 0,
+          "style": "bracket",
+          "text": "Use Moldir's Counter every 2 rounds."
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Narcissus",
+              "skill": 3,
+              "icon": "images/skills/31570131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Noire",
+              "skill": 2,
+              "icon": "images/skills/31110121.png"
+            }
+          ]
+        },
+        {
+          "type": "or",
+          "cards": [
+            {
+              "character": "Moldir",
+              "skill": 1,
+              "icon": "images/skills/31210111.png"
+            },
+            {
+              "character": "Moldir",
+              "skill": 2,
+              "icon": "images/skills/31210121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Narcissus",
+              "skill": 1,
+              "icon": "images/skills/31570111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "tags": ["custom"],
+          "tagText": "Noire",
+          "cards": [
+            {
+              "character": "6",
+              "skill": 2,
+              "icon": "images/skills/30790121.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Moldir",
+              "skill": 3,
+              "icon": "images/skills/31210131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "6",
+              "skill": 3,
+              "icon": "images/skills/30790131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Narcissus",
+              "skill": 1,
+              "icon": "images/skills/31570111.png"
+            }
+          ]
+        },
+        {
+          "type": "or",
+          "cards": [
+            {
+              "character": "Noire",
+              "skill": 1,
+              "icon": "images/skills/31110111.png"
+            },
+            {
+              "character": "Noire",
+              "skill": 2,
+              "icon": "images/skills/31110121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "tags": ["ap-free"],
+          "cards": [
+            {
+              "character": "Noire",
+              "skill": 3,
+              "icon": "images/skills/31110131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Moldir",
+              "skill": 2,
+              "icon": "images/skills/31210121.png"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "from": 0,
+          "to": 1,
+          "style": "bracket",
+          "text": "Use these Ultimates every 2 rounds."
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Narcissus",
+              "skill": 3,
+              "icon": "images/skills/31570131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Moldir",
+              "skill": 1,
+              "icon": "images/skills/31210111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Noire",
+              "skill": 1,
+              "icon": "images/skills/31110111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "6",
+              "skill": 1,
+              "icon": "images/skills/30790111.png"
+            }
+          ]
+        },
+        {
+          "type": "or",
+          "cards": [
+            {
+              "character": "Narcissus",
+              "skill": 1,
+              "icon": "images/skills/31570111.png"
+            },
+            {
+              "character": "Narcissus",
+              "skill": 2,
+              "icon": "images/skills/31570121.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Moldir",
+              "skill": 3,
+              "icon": "images/skills/31210131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "6",
+              "skill": 3,
+              "icon": "images/skills/30790131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "tags": ["custom"],
+          "tagText": "Noire",
+          "cards": [
+            {
+              "character": "6",
+              "skill": 2,
+              "icon": "images/skills/30790121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Noire",
+              "skill": 2,
+              "icon": "images/skills/31110121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Moldir",
+              "skill": 2,
+              "icon": "images/skills/31210121.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Noire",
+              "skill": 2,
+              "icon": "images/skills/31110121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "6",
+              "skill": 1,
+              "icon": "images/skills/30790111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Narcissus",
+              "skill": 1,
+              "icon": "images/skills/31570111.png"
+            }
+          ]
+        },
+        {
+          "type": "or",
+          "cards": [
+            {
+              "character": "Noire",
+              "skill": 1,
+              "icon": "images/skills/31110111.png"
+            },
+            {
+              "character": "Noire",
+              "skill": 2,
+              "icon": "images/skills/31110121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "tags": ["ap-free"],
+          "cards": [
+            {
+              "character": "Noire",
+              "skill": 3,
+              "icon": "images/skills/31110131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Moldir",
+              "skill": 1,
+              "icon": "images/skills/31210111.png"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "from": 4,
+          "to": 4,
+          "style": "bracket",
+          "text": "Use Noire's Ultimate every 3 rounds."
+        }
+      ]
+    }
+  ],
+  "plaqueColor": "#286638"
+},
+    {
+  "id": "igor-w-narcissus",
+  "name": "Igor w/Narcissus",
+  "archetypes": ["Ritual"],
+  "tuning": "First Melody",
+  "members": [
+    {
+      "character": "Igor",
+      "psychube": "Across the Acheron"
+    },
+    {
+      "character": "Lopera",
+      "psychube": "The Third Commitment"
+    },
+    {
+      "character": "Moldir",
+      "psychube": "Family Mentor"
+    },
+    {
+      "character": "Narcissus",
+      "psychube": "Tides Held Within"
+    }
+  ],
+  "notes": "",
+  "rounds": [
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Lopera",
+              "skill": 2,
+              "icon": "images/skills/31020121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Moldir",
+              "skill": 2,
+              "icon": "images/skills/31210121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Igor",
+              "skill": 2,
+              "icon": "images/skills/30920121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Narcissus",
+              "skill": 1,
+              "icon": "images/skills/31570111.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Narcissus",
+              "skill": 3,
+              "icon": "images/skills/31570131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Lopera",
+              "skill": 3,
+              "icon": "images/skills/31020131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Igor",
+              "skill": 2,
+              "icon": "images/skills/30920121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Igor",
+              "skill": 1,
+              "icon": "images/skills/30920111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Moldir",
+              "skill": 1,
+              "icon": "images/skills/31210111.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Narcissus",
+              "skill": 1,
+              "icon": "images/skills/31570111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Moldir",
+              "skill": 3,
+              "icon": "images/skills/31210131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Moldir",
+              "skill": 2,
+              "icon": "images/skills/31210121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Igor",
+              "skill": 2,
+              "icon": "images/skills/30920121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Igor",
+              "skill": 1,
+              "icon": "images/skills/30920111.png"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "from": 2,
+          "to": 2,
+          "style": "bracket",
+          "text": "Use Moldir's Counter every 2 rounds."
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Narcissus",
+              "skill": 3,
+              "icon": "images/skills/31570131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Moldir",
+              "skill": 3,
+              "icon": "images/skills/31210131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Lopera",
+              "skill": 1,
+              "icon": "images/skills/31020111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Igor",
+              "skill": 2,
+              "icon": "images/skills/30920121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Igor",
+              "skill": 1,
+              "icon": "images/skills/30920111.png"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "from": 0,
+          "to": 0,
+          "style": "bracket",
+          "text": "Use Narcissus' Ultimate every 2 rounds."
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Moldir",
+              "skill": 2,
+              "icon": "images/skills/31210121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Lopera",
+              "skill": 3,
+              "icon": "images/skills/31020131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Moldir",
+              "skill": 3,
+              "icon": "images/skills/31210131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Igor",
+              "skill": 2,
+              "icon": "images/skills/30920121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Narcissus",
+              "skill": 1,
+              "icon": "images/skills/31570111.png"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "from": 1,
+          "to": 2,
+          "style": "bracket",
+          "text": "Use Moldir's Ultimate every 2 rounds."
+        },
+        {
+          "from": 1,
+          "to": 1,
+          "style": "bracket",
+          "text": "Upkeep Lopera's [Crucible Arsenal]."
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Moldir",
+              "skill": 3,
+              "icon": "images/skills/31210131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Igor",
+              "skill": 2,
+              "icon": "images/skills/30920121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Igor",
+              "skill": 1,
+              "icon": "images/skills/30920111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Moldir",
+              "skill": 1,
+              "icon": "images/skills/31210111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Lopera",
+              "skill": 1,
+              "icon": "images/skills/31020111.png"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "plaqueColor": "#823838"
+},
+    {
   "id": "ms-stranger-w-recoleta",
   "name": "Ms. Stranger w/Recoleta (P0/P1)",
   "tuning": "Unfinished Tune",
@@ -3701,6 +4019,1710 @@
     }
   ],
   "archetypes": ["Ritual"]
+},
+    {
+  "id": "ms-stranger-w-recoleta-2",
+  "name": "Recoleta DPS",
+  "archetypes": ["Ritual"],
+  "tuning": "Unfinished Tune",
+  "members": [
+    {
+      "character": "Recoleta",
+      "psychube": "The Final Roll"
+    },
+    {
+      "character": "Rhiannon",
+      "psychube": "The Soft Rain of Yesterday"
+    },
+    {
+      "character": "Moldir",
+      "psychube": "Family Mentor"
+    },
+    {
+      "character": "Narcissus",
+      "psychube": "Arrow of Verdict"
+    }
+  ],
+  "notes": {
+    "en": "Any = use card to the right of the Moth card, prioritize Ms. Stranger > Recoleta > Narcissus",
+    "vi": "Thẻ Any = Sử dụng thẻ nằm bên phải của thẻ Moth, ưu tiên card của Ms. Stranger, Attack Recoleta rồi Narcissus"
+  },
+  "rounds": [
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Rhiannon",
+              "skill": 2,
+              "icon": "images/skills/31460121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Narcissus",
+              "skill": 1,
+              "icon": "images/skills/31570111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Recoleta",
+              "skill": 1,
+              "icon": "images/skills/31140111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "tags": ["precast"],
+          "cards": [
+            {
+              "character": "Recoleta",
+              "skill": 5,
+              "icon": "images/skills/31140151.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Moldir",
+              "skill": 2,
+              "icon": "images/skills/31210121.png"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "from": 2,
+          "to": 2,
+          "style": "bracket",
+          "text": "Use Recoleta's [Literary Imagery] instead if you are certain the enemies will attack on round 2."
+        },
+        {
+          "from": 3,
+          "to": 3,
+          "style": "bracket",
+          "text": "Cast Moldir's Ultimate."
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Recoleta",
+              "skill": 1,
+              "icon": "images/skills/31140111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Recoleta",
+              "skill": 2,
+              "icon": "images/skills/31140121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Narcissus",
+              "skill": 3,
+              "icon": "images/skills/31570131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Rhiannon",
+              "skill": 4,
+              "icon": "images/skills/31460141.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Recoleta",
+              "skill": 3,
+              "icon": "images/skills/31140131.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Recoleta",
+              "skill": 1,
+              "icon": "images/skills/31140111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Recoleta",
+              "skill": 2,
+              "icon": "images/skills/31140121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Narcissus",
+              "skill": 3,
+              "icon": "images/skills/31570131.png"
+            }
+          ]
+        },
+        {
+          "type": "or",
+          "tags": ["ap-free"],
+          "cards": [
+            {
+              "character": "Rhiannon",
+              "skill": 1,
+              "icon": "images/skills/31460112.png"
+            },
+            {
+              "character": "Rhiannon",
+              "skill": 2,
+              "icon": "images/skills/31460122.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "tags": ["precast"],
+          "cards": [
+            {
+              "character": "Recoleta",
+              "skill": 5,
+              "icon": "images/skills/31140151.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Moldir",
+              "skill": 3,
+              "icon": "images/skills/31210131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Moldir",
+              "skill": 2,
+              "icon": "images/skills/31210121.png"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "from": 4,
+          "to": 4,
+          "style": "bracket",
+          "text": "Cast Moldir's Ultimate."
+        },
+        {
+          "from": 5,
+          "to": 5,
+          "style": "bracket",
+          "text": "Use Moldir's Counter every 2 rounds."
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Rhiannon",
+              "skill": 5,
+              "icon": "images/skills/31460151.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Recoleta",
+              "skill": 3,
+              "icon": "images/skills/31140131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Narcissus",
+              "skill": 1,
+              "icon": "images/skills/31570111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Recoleta",
+              "skill": 1,
+              "icon": "images/skills/31140111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Recoleta",
+              "skill": 2,
+              "icon": "images/skills/31140121.png"
+            }
+          ]
+        },
+        {
+          "type": "or",
+          "tags": ["ap-free"],
+          "cards": [
+            {
+              "character": "Rhiannon",
+              "skill": 1,
+              "icon": "images/skills/31460112.png"
+            },
+            {
+              "character": "Rhiannon",
+              "skill": 2,
+              "icon": "images/skills/31460122.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Moldir",
+              "skill": 1,
+              "icon": "images/skills/31210111.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Recoleta",
+              "skill": 1,
+              "icon": "images/skills/31140111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Recoleta",
+              "skill": 2,
+              "icon": "images/skills/31140121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Narcissus",
+              "skill": 3,
+              "icon": "images/skills/31570131.png"
+            }
+          ]
+        },
+        {
+          "type": "double_or",
+          "tags": ["ap-free"],
+          "cards": [
+            {
+              "character": "Rhiannon",
+              "skill": 1,
+              "icon": "images/skills/31460112.png"
+            },
+            {
+              "character": "Rhiannon",
+              "skill": 2,
+              "icon": "images/skills/31460122.png"
+            },
+            {
+              "character": "Rhiannon",
+              "skill": 4,
+              "icon": "images/skills/31460141.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "tags": ["precast"],
+          "cards": [
+            {
+              "character": "Recoleta",
+              "skill": 5,
+              "icon": "images/skills/31140151.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Moldir",
+              "skill": 3,
+              "icon": "images/skills/31210131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Moldir",
+              "skill": 2,
+              "icon": "images/skills/31210121.png"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "from": 4,
+          "to": 4,
+          "style": "bracket",
+          "text": "Cast Moldir's Ultimate."
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Recoleta",
+              "skill": 3,
+              "icon": "images/skills/31140131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Narcissus",
+              "skill": 1,
+              "icon": "images/skills/31570111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Recoleta",
+              "skill": 1,
+              "icon": "images/skills/31140111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Recoleta",
+              "skill": 2,
+              "icon": "images/skills/31140121.png"
+            }
+          ]
+        },
+        {
+          "type": "double_or",
+          "tags": ["ap-free"],
+          "cards": [
+            {
+              "character": "Rhiannon",
+              "skill": 1,
+              "icon": "images/skills/31460112.png"
+            },
+            {
+              "character": "Rhiannon",
+              "skill": 2,
+              "icon": "images/skills/31460122.png"
+            },
+            {
+              "character": "Rhiannon",
+              "skill": 4,
+              "icon": "images/skills/31460141.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Moldir",
+              "skill": 3,
+              "icon": "images/skills/31210131.png"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "from": 0,
+          "to": 0,
+          "style": "bracket",
+          "text": "Use Recoleta's Ultimate when she has at least 10 Moxie and 10 (20 at P1) [Narrative] stacks of any kind."
+        }
+      ]
+    }
+  ],
+  "plaqueColor": "#5E4524"
+},
+    {
+  "id": "windsong-w-lopera-2",
+  "name": "Windsong w/ Marsha",
+  "archetypes": ["Extra Action"],
+  "tuning": "Unfinished Tune",
+  "members": [
+    {
+      "character": "Windsong",
+      "psychube": "Outside the City"
+    },
+    {
+      "character": "Flutterpage",
+      "psychube": "In Their Figures"
+    },
+    {
+      "character": "Marsha",
+      "psychube": "Family Mentor"
+    },
+    {
+      "character": "6",
+      "psychube": "Mental Cage"
+    }
+  ],
+  "notes": "",
+  "rounds": [
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "normal",
+          "tags": ["custom"],
+          "tagText": "windsong",
+          "cards": [
+            {
+              "character": "6",
+              "skill": 2,
+              "icon": "images/skills/30790121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Windsong",
+              "skill": 2,
+              "icon": "images/skills/30770121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Flutterpage",
+              "skill": 2,
+              "icon": "images/skills/31050121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "6",
+              "skill": 1,
+              "icon": "images/skills/30790111.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Flutterpage",
+              "skill": 2,
+              "icon": "images/skills/31050121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Flutterpage",
+              "skill": 1,
+              "icon": "images/skills/31050111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "tags": ["precast"],
+          "cards": [
+            {
+              "character": "Windsong",
+              "skill": 2,
+              "icon": "images/skills/30770121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Windsong",
+              "skill": 2,
+              "icon": "images/skills/30770121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "special": "images/card_modulo/Any.png"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "from": 2,
+          "to": 2,
+          "style": "bracket",
+          "text": "Use Tuning"
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Flutterpage",
+              "skill": 3,
+              "icon": "images/skills/31050131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "6",
+              "skill": 3,
+              "icon": "images/skills/30790131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "tags": ["custom"],
+          "tagText": "windsong",
+          "cards": [
+            {
+              "character": "6",
+              "skill": 2,
+              "icon": "images/skills/30790121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "special": "images/card_modulo/Any.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Windsong",
+              "skill": 2,
+              "icon": "images/skills/30770121.png"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "from": 3,
+          "to": 3,
+          "style": "bracket",
+          "text": "Any card preferably flutterpage"
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Marsha",
+              "skill": 3,
+              "icon": "images/skills/31270131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Flutterpage",
+              "skill": 2,
+              "icon": "images/skills/31050121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "6",
+              "skill": 1,
+              "icon": "images/skills/30790111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "tags": ["precast"],
+          "cards": [
+            {
+              "character": "Windsong",
+              "skill": 2,
+              "icon": "images/skills/30770121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Windsong",
+              "skill": 2,
+              "icon": "images/skills/30770121.png"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "from": 3,
+          "to": 3,
+          "style": "bracket",
+          "text": "Use Tuning"
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "6",
+              "skill": 3,
+              "icon": "images/skills/30790131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "tags": ["custom"],
+          "tagText": "windsong",
+          "cards": [
+            {
+              "character": "6",
+              "skill": 2,
+              "icon": "images/skills/30790121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "6",
+              "skill": 1,
+              "icon": "images/skills/30790111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Windsong",
+              "skill": 2,
+              "icon": "images/skills/30770121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "special": "images/card_modulo/Any.png"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "from": 4,
+          "to": 4,
+          "style": "bracket",
+          "text": "Any card preferably flutterpage"
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "tuning",
+          "text": "Cast Windsong before using your ultimate",
+          "cards": [
+            {
+              "special": "images/skills/Tuning_S1.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "tags": ["custom"],
+          "tagText": "windsong",
+          "cards": [
+            {
+              "character": "6",
+              "skill": 2,
+              "icon": "images/skills/30790121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "6",
+              "skill": 1,
+              "icon": "images/skills/30790111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "special": "images/card_modulo/Any.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Windsong",
+              "skill": 3,
+              "icon": "images/skills/30770131.png"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "from": 3,
+          "to": 3,
+          "style": "bracket",
+          "text": "Any card preferably flutterpage"
+        }
+      ]
+    }
+  ],
+  "plaqueColor": "#29415A"
+},
+    {
+  "id": "copp-lia-dps",
+  "name": "Coppélia DPS",
+  "archetypes": ["Conduit"],
+  "tuning": "Atonal Sequence",
+  "members": [
+    {
+      "character": "Coppélia",
+      "psychube": "Long Night Talk"
+    },
+    {
+      "character": "Hedone",
+      "psychube": "The Silent Anthem"
+    },
+    {
+      "character": "Everecho",
+      "psychube": "A Dream Beyond Light"
+    },
+    {
+      "character": "Rhiannon",
+      "psychube": "The Soft Rain of Yesterday"
+    }
+  ],
+  "notes": "Remember to activate [Sensory Bond].\nLight's Might: Use this Chaotic Energy card if you need to heal.",
+  "rounds": [
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Rhiannon",
+              "skill": 1,
+              "icon": "images/skills/31460111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "tags": ["custom"],
+          "tagText": "x3",
+          "cards": [
+            {
+              "special": "images/skills/780011.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Everecho",
+              "skill": 1,
+              "icon": "images/skills/31450111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Coppélia",
+              "skill": 2,
+              "icon": "images/skills/31440121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Hedone",
+              "skill": 2,
+              "icon": "images/skills/31560121.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Rhiannon",
+              "skill": 4,
+              "icon": "images/skills/31460141.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "tags": ["custom"],
+          "tagText": "x3",
+          "cards": [
+            {
+              "special": "images/skills/780011.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Everecho",
+              "skill": 1,
+              "icon": "images/skills/31450111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Coppélia",
+              "skill": 2,
+              "icon": "images/skills/31440121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Hedone",
+              "skill": 2,
+              "icon": "images/skills/31560121.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "or",
+          "tags": ["ap-free"],
+          "cards": [
+            {
+              "character": "Rhiannon",
+              "skill": 2,
+              "icon": "images/skills/31460122.png"
+            },
+            {
+              "character": "Rhiannon",
+              "skill": 1,
+              "icon": "images/skills/31460112.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "tags": ["precast", "custom"],
+          "tagText": "x1",
+          "cards": [
+            {
+              "special": "images/skills/780092.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "tags": ["custom"],
+          "tagText": "x3",
+          "cards": [
+            {
+              "special": "images/skills/780012.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "tags": ["custom"],
+          "tagText": "x1",
+          "cards": [
+            {
+              "special": "images/skills/780011.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Hedone",
+              "skill": 4,
+              "icon": "images/skills/31560144.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Everecho",
+              "skill": 3,
+              "icon": "images/skills/31450131.png",
+              "frame": "ultimate"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Hedone",
+              "skill": 1,
+              "icon": "images/skills/31560111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Coppélia",
+              "skill": 3,
+              "icon": "images/skills/31440131.png",
+              "frame": "ultimate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "or",
+          "tags": ["ap-free"],
+          "cards": [
+            {
+              "character": "Rhiannon",
+              "skill": 2,
+              "icon": "images/skills/31460122.png"
+            },
+            {
+              "character": "Rhiannon",
+              "skill": 1,
+              "icon": "images/skills/31460112.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "tags": ["custom"],
+          "tagText": "x4",
+          "cards": [
+            {
+              "special": "images/skills/780012.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Everecho",
+              "skill": 1,
+              "icon": "images/skills/31450111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Coppélia",
+              "skill": 2,
+              "icon": "images/skills/31440121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Hedone",
+              "skill": 3,
+              "icon": "images/skills/31560131.png",
+              "frame": "ultimate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "double_or",
+          "tags": ["ap-free"],
+          "cards": [
+            {
+              "character": "Rhiannon",
+              "skill": 4,
+              "icon": "images/skills/31460141.png"
+            },
+            {
+              "character": "Rhiannon",
+              "skill": 2,
+              "icon": "images/skills/31460122.png"
+            },
+            {
+              "character": "Rhiannon",
+              "skill": 1,
+              "icon": "images/skills/31460112.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "tags": ["custom", "precast"],
+          "tagText": "x1",
+          "cards": [
+            {
+              "special": "images/skills/780092.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "tags": ["custom"],
+          "tagText": "x3",
+          "cards": [
+            {
+              "special": "images/skills/780012.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "tags": ["custom"],
+          "tagText": "x1",
+          "cards": [
+            {
+              "special": "images/skills/780011.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Everecho",
+              "skill": 1,
+              "icon": "images/skills/31450111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Hedone",
+              "skill": 1,
+              "icon": "images/skills/31560111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Coppélia",
+              "skill": 3,
+              "icon": "images/skills/31440131.png",
+              "frame": "ultimate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "double_or",
+          "tags": ["ap-free"],
+          "cards": [
+            {
+              "character": "Rhiannon",
+              "skill": 4,
+              "icon": "images/skills/31460141.png"
+            },
+            {
+              "character": "Rhiannon",
+              "skill": 2,
+              "icon": "images/skills/31460122.png"
+            },
+            {
+              "character": "Rhiannon",
+              "skill": 1,
+              "icon": "images/skills/31460112.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "tags": ["custom", "precast"],
+          "tagText": "x1",
+          "cards": [
+            {
+              "special": "images/skills/780092.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "tags": ["custom"],
+          "tagText": "x3",
+          "cards": [
+            {
+              "special": "images/skills/780012.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "tags": ["custom"],
+          "tagText": "x1",
+          "cards": [
+            {
+              "special": "images/skills/780011.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Hedone",
+              "skill": 4,
+              "icon": "images/skills/31560144.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Everecho",
+              "skill": 3,
+              "icon": "images/skills/31450131.png",
+              "frame": "ultimate"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Hedone",
+              "skill": 1,
+              "icon": "images/skills/31560111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Coppélia",
+              "skill": 3,
+              "icon": "images/skills/31440131.png",
+              "frame": "ultimate"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+},
+    {
+  "id": "windsong-w-lopera",
+  "name": "Windsong w/ Lopera",
+  "archetypes": ["Extra Action"],
+  "tuning": "Unfinished Tune",
+  "members": [
+    {
+      "character": "Windsong",
+      "psychube": "On the Hand of Time"
+    },
+    {
+      "character": "Flutterpage",
+      "psychube": "In Their Figures"
+    },
+    {
+      "character": "Lopera",
+      "psychube": "The Third Commitment"
+    },
+    {
+      "character": "6",
+      "psychube": "Mental Cage"
+    }
+  ],
+  "notes": "",
+  "rounds": [
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Windsong",
+              "skill": 2,
+              "icon": "images/skills/30770121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Flutterpage",
+              "skill": 2,
+              "icon": "images/skills/31050121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Flutterpage",
+              "skill": 1,
+              "icon": "images/skills/31050111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Lopera",
+              "skill": 2,
+              "icon": "images/skills/31020121.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "normal",
+          "tags": ["custom"],
+          "tagText": "windsong",
+          "cards": [
+            {
+              "character": "6",
+              "skill": 2,
+              "icon": "images/skills/30790121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Flutterpage",
+              "skill": 2,
+              "icon": "images/skills/31050121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Flutterpage",
+              "skill": 1,
+              "icon": "images/skills/31050111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "tags": ["precast"],
+          "cards": [
+            {
+              "character": "Windsong",
+              "skill": 2,
+              "icon": "images/skills/30770121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Windsong",
+              "skill": 2,
+              "icon": "images/skills/30770121.png"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "from": 3,
+          "to": 3,
+          "style": "bracket",
+          "text": "tuning"
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Lopera",
+              "skill": 3,
+              "icon": "images/skills/31020131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Flutterpage",
+              "skill": 3,
+              "icon": "images/skills/31050131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "tags": ["custom"],
+          "tagText": "windsong",
+          "cards": [
+            {
+              "character": "6",
+              "skill": 2,
+              "icon": "images/skills/30790121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Flutterpage",
+              "skill": 1,
+              "icon": "images/skills/31050111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Windsong",
+              "skill": 2,
+              "icon": "images/skills/30770121.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Lopera",
+              "skill": 1,
+              "icon": "images/skills/31020111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "6",
+              "skill": 3,
+              "icon": "images/skills/30790131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Flutterpage",
+              "skill": 2,
+              "icon": "images/skills/31050121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "tags": ["precast"],
+          "cards": [
+            {
+              "character": "Windsong",
+              "skill": 2,
+              "icon": "images/skills/30770121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Windsong",
+              "skill": 2,
+              "icon": "images/skills/30770121.png"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "from": 3,
+          "to": 3,
+          "style": "bracket",
+          "text": "tuning"
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "tuning",
+          "text": "cast Windsong before using your ultimate",
+          "cards": [
+            {
+              "special": "images/skills/Tuning_S1.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Lopera",
+              "skill": 3,
+              "icon": "images/skills/31020131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Lopera",
+              "skill": 1,
+              "icon": "images/skills/31020111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "tags": ["custom"],
+          "tagText": "windsong",
+          "cards": [
+            {
+              "character": "6",
+              "skill": 2,
+              "icon": "images/skills/30790121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "6",
+              "skill": 1,
+              "icon": "images/skills/30790111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Windsong",
+              "skill": 3,
+              "icon": "images/skills/30770131.png"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "plaqueColor": "#29415A"
 },
     {
   "id": "the-twins-w-copp-lia",
@@ -4908,9 +6930,567 @@
   ]
 },
     {
+  "id": "bloodtithe-2",
+  "name": "Nautika w/ Rhiannon",
+  "archetypes": ["Bloodtithe"],
+  "tuning": "Atonal Sequence",
+  "members": [
+    {
+      "character": "Nautika",
+      "psychube": "Embrace the Past"
+    },
+    {
+      "character": "Rhiannon",
+      "psychube": "The Soft Rain of Yesterday"
+    },
+    {
+      "character": "Semmelweis",
+      "psychube": "The Third Commitment"
+    },
+    {
+      "character": "Rubuska",
+      "psychube": "The Wandering Improviser"
+    }
+  ],
+  "notes": "",
+  "rounds": [
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Rhiannon",
+              "skill": 2,
+              "icon": "images/skills/31460121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "tags": ["custom"],
+          "tagText": "Nautika",
+          "cards": [
+            {
+              "character": "Semmelweis",
+              "skill": 2,
+              "icon": "images/skills/30880121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Nautika",
+              "skill": 2,
+              "icon": "images/skills/31200222.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Nautika",
+              "skill": 1,
+              "icon": "images/skills/31200211.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Rhiannon",
+              "skill": 4,
+              "icon": "images/skills/31460141.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Semmelweis",
+              "skill": 3,
+              "icon": "images/skills/30880131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Rubuska",
+              "skill": 2,
+              "icon": "images/skills/31250121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Nautika",
+              "skill": 2,
+              "icon": "images/skills/31200223.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "or",
+          "tags": ["ap-free"],
+          "cards": [
+            {
+              "character": "Rhiannon",
+              "skill": 2,
+              "icon": "images/skills/31460122.png"
+            },
+            {
+              "character": "Rhiannon",
+              "skill": 1,
+              "icon": "images/skills/31460112.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "tags": ["custom"],
+          "tagText": "Nautika",
+          "cards": [
+            {
+              "character": "Rubuska",
+              "skill": 3,
+              "icon": "images/skills/31250131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Rubuska",
+              "skill": 2,
+              "icon": "images/skills/31250121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Nautika",
+              "skill": 2,
+              "icon": "images/skills/31200223.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Nautika",
+              "skill": 3,
+              "icon": "images/skills/31200231.png"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "from": 1,
+          "to": 1,
+          "style": "bracket",
+          "text": "Use Rubuska's Ultimate on the same round as Nautika's Ultimate."
+        },
+        {
+          "from": 4,
+          "to": 4,
+          "style": "bracket",
+          "text": "Use Nautika's Ultimate every 3 rounds."
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Rhiannon",
+              "skill": 5,
+              "icon": "images/skills/31460151.png"
+            }
+          ]
+        },
+        {
+          "type": "or",
+          "tags": ["ap-free"],
+          "cards": [
+            {
+              "character": "Rhiannon",
+              "skill": 2,
+              "icon": "images/skills/31460122.png"
+            },
+            {
+              "character": "Rhiannon",
+              "skill": 1,
+              "icon": "images/skills/31460112.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "tags": ["custom"],
+          "tagText": "Nautika",
+          "cards": [
+            {
+              "character": "Semmelweis",
+              "skill": 2,
+              "icon": "images/skills/30880121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Nautika",
+              "skill": 2,
+              "icon": "images/skills/31200222.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Rubuska",
+              "skill": 2,
+              "icon": "images/skills/31250121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Semmelweis",
+              "skill": 3,
+              "icon": "images/skills/30880131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Rhiannon",
+              "skill": 3,
+              "icon": "images/skills/31460131.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "or",
+          "tags": ["ap-free"],
+          "cards": [
+            {
+              "character": "Rhiannon",
+              "skill": 2,
+              "icon": "images/skills/31460122.png"
+            },
+            {
+              "character": "Rhiannon",
+              "skill": 1,
+              "icon": "images/skills/31460112.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Rubuska",
+              "skill": 2,
+              "icon": "images/skills/31250121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Nautika",
+              "skill": 2,
+              "icon": "images/skills/31200223.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Nautika",
+              "skill": 1,
+              "icon": "images/skills/31200211.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Rubuska",
+              "skill": 1,
+              "icon": "images/skills/31250111.png"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "from": 4,
+          "to": 4,
+          "style": "bracket",
+          "text": "Can be substituted with the other Rubuska card/move."
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "double_or",
+          "tags": ["ap-free"],
+          "cards": [
+            {
+              "character": "Rhiannon",
+              "skill": 2,
+              "icon": "images/skills/31460122.png"
+            },
+            {
+              "character": "Rhiannon",
+              "skill": 1,
+              "icon": "images/skills/31460112.png"
+            },
+            {
+              "character": "Rhiannon",
+              "skill": 4,
+              "icon": "images/skills/31460141.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "tags": ["custom"],
+          "tagText": "Nautika",
+          "cards": [
+            {
+              "character": "Rubuska",
+              "skill": 3,
+              "icon": "images/skills/31250131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Semmelweis",
+              "skill": 3,
+              "icon": "images/skills/30880131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Nautika",
+              "skill": 2,
+              "icon": "images/skills/31200223.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Nautika",
+              "skill": 3,
+              "icon": "images/skills/31200231.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "double_or",
+          "tags": ["ap-free"],
+          "cards": [
+            {
+              "character": "Rhiannon",
+              "skill": 2,
+              "icon": "images/skills/31460122.png"
+            },
+            {
+              "character": "Rhiannon",
+              "skill": 1,
+              "icon": "images/skills/31460112.png"
+            },
+            {
+              "character": "Rhiannon",
+              "skill": 4,
+              "icon": "images/skills/31460141.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "tags": ["custom"],
+          "tagText": "Nautika",
+          "cards": [
+            {
+              "character": "Semmelweis",
+              "skill": 2,
+              "icon": "images/skills/30880121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Nautika",
+              "skill": 2,
+              "icon": "images/skills/31200222.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Rubuska",
+              "skill": 2,
+              "icon": "images/skills/31250121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Rubuska",
+              "skill": 1,
+              "icon": "images/skills/31250111.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "double_or",
+          "tags": ["ap-free"],
+          "cards": [
+            {
+              "character": "Rhiannon",
+              "skill": 2,
+              "icon": "images/skills/31460122.png"
+            },
+            {
+              "character": "Rhiannon",
+              "skill": 1,
+              "icon": "images/skills/31460112.png"
+            },
+            {
+              "character": "Rhiannon",
+              "skill": 4,
+              "icon": "images/skills/31460141.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Semmelweis",
+              "skill": 3,
+              "icon": "images/skills/30880131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Rubuska",
+              "skill": 2,
+              "icon": "images/skills/31250121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Nautika",
+              "skill": 2,
+              "icon": "images/skills/31200223.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Nautika",
+              "skill": 1,
+              "icon": "images/skills/31200211.png"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "from": 0,
+          "to": 4,
+          "style": "bracket"
+        }
+      ]
+    }
+  ],
+  "plaqueColor": "#6D3C71"
+},
+    {
   "id": "ramona-w-willow-marsha",
   "name": "Ramona w/ Marsha",
-  "tuning": "",
+  "tuning": "Unfinished Tune",
   "plaqueColor": "#286638",
   "members": [
     {
@@ -5316,11 +7896,516 @@
   "archetypes": ["Poison"]
 },
     {
+  "id": "lucy-dynamo",
+  "name": "Lucy Dynamo",
+  "archetypes": ["Dynamo"],
+  "tuning": "Unfinished Tune",
+  "members": [
+    {
+      "character": "Lucy",
+      "psychube": "Steps Forward"
+    },
+    {
+      "character": "Ulrich",
+      "psychube": "On the Hand of Time"
+    },
+    {
+      "character": "Enigma",
+      "psychube": "The Third Commitment"
+    },
+    {
+      "character": "Charon",
+      "psychube": "Buds Yet to Bloom"
+    }
+  ],
+  "notes": "",
+  "rounds": [
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Charon",
+              "skill": 2,
+              "icon": "images/skills/31280121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Ulrich",
+              "skill": 2,
+              "icon": "images/skills/31070121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Ulrich",
+              "skill": 1,
+              "icon": "images/skills/31070111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Lucy",
+              "skill": 1,
+              "icon": "images/skills/30860111.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "normal",
+          "tags": ["ap-free"],
+          "cards": [
+            {
+              "character": "Charon",
+              "skill": 3,
+              "icon": "images/skills/31280131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "tags": ["ap-free"],
+          "cards": [
+            {
+              "character": "Enigma",
+              "skill": 3,
+              "icon": "images/skills/31430131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Ulrich",
+              "skill": 3,
+              "icon": "images/skills/31070131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Lucy",
+              "skill": 1,
+              "icon": "images/skills/30860111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "special": "images/card_modulo/Move.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Lucy",
+              "skill": 2,
+              "icon": "images/skills/30860121.png"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "from": 4,
+          "to": 4,
+          "style": "bracket",
+          "text": "Generate, then move and MERGE Lucy's cards, she needs 5 Moxie before next round."
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Lucy",
+              "skill": 3,
+              "icon": "images/skills/30860131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Lucy",
+              "skill": 1,
+              "icon": "images/skills/30860111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "special": "images/card_modulo/Move.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Lucy",
+              "skill": 2,
+              "icon": "images/skills/30860121.png"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "from": 2,
+          "to": 2,
+          "style": "bracket",
+          "text": "Move or use any of Lacy's curds -she needs 3 Moxie before next round."
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Enigma",
+              "skill": 1,
+              "icon": "images/skills/31430111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Lucy",
+              "skill": 1,
+              "icon": "images/skills/30860111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Lucy",
+              "skill": 2,
+              "icon": "images/skills/30860121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "special": "images/card_modulo/Any.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "normal",
+          "tags": ["ap-free"],
+          "cards": [
+            {
+              "character": "Enigma",
+              "skill": 3,
+              "icon": "images/skills/31430131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Ulrich",
+              "skill": 2,
+              "icon": "images/skills/31070121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Ulrich",
+              "skill": 1,
+              "icon": "images/skills/31070111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Lucy",
+              "skill": 3,
+              "icon": "images/skills/30860131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Lucy",
+              "skill": 1,
+              "icon": "images/skills/30860111.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "normal",
+          "tags": ["ap-free"],
+          "cards": [
+            {
+              "character": "Charon",
+              "skill": 3,
+              "icon": "images/skills/31280131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Lucy",
+              "skill": 1,
+              "icon": "images/skills/30860111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Lucy",
+              "skill": 2,
+              "icon": "images/skills/30860121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Ulrich",
+              "skill": 3,
+              "icon": "images/skills/31070131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "special": "images/card_modulo/Any.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Enigma",
+              "skill": 1,
+              "icon": "images/skills/31430111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Ulrich",
+              "skill": 2,
+              "icon": "images/skills/31070121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Ulrich",
+              "skill": 1,
+              "icon": "images/skills/31070111.png"
+            }
+          ]
+        },
+        {
+          "type": "or",
+          "cards": [
+            {
+              "character": "Lucy",
+              "skill": 1,
+              "icon": "images/skills/30860111.png"
+            },
+            {
+              "character": "Lucy",
+              "skill": 2,
+              "icon": "images/skills/30860121.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Ulrich",
+              "skill": 3,
+              "icon": "images/skills/31070131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "tags": ["ap-free"],
+          "cards": [
+            {
+              "character": "Enigma",
+              "skill": 3,
+              "icon": "images/skills/31430131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Lucy",
+              "skill": 3,
+              "icon": "images/skills/30860131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Lucy",
+              "skill": 1,
+              "icon": "images/skills/30860111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Lucy",
+              "skill": 2,
+              "icon": "images/skills/30860121.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Lucy",
+              "skill": 1,
+              "icon": "images/skills/30860111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Lucy",
+              "skill": 2,
+              "icon": "images/skills/30860121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "special": "images/card_modulo/Any.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "special": "images/card_modulo/Any.png"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "from": 2,
+          "to": 3,
+          "style": "bracket",
+          "text": "Any 2 cards, preferably Lucy's."
+        }
+      ]
+    }
+  ],
+  "plaqueColor": "#86783C"
+},
+    {
   "id": "brume-dynamo",
   "name": "Brume w/ Ulrich",
   "archetypes": ["Dynamo"],
   "tuning": "Unfinished Tune",
-  "plaqueColor": "#5E4524",
+  "plaqueColor": "#823838",
   "members": [
   {
     "character": "Ulrich",
