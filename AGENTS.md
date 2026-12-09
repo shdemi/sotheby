@@ -2553,10 +2553,10 @@ The board restyle tried on 2026-12-05 was dropped; it is kept on the branch
    | Afflatus | Colour |
    |---|---|
    | Mineral | `#5E4524` |
-   | Spirit | `#29415A` |
+   | Spirit | `#6D3C71` |
    | Plant | `#286638` |
    | Beast | `#823838` |
-   | Star | `#6D3C71` |
+   | Star | `#29415A` |
    | Intellect | `#86783C` |
 
    They are dark tones (rails, bars, gradients); a tag still follows rule 8. Older code has its own bright text shades:
