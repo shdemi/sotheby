@@ -7544,23 +7544,24 @@ const ARCHETYPE_COLORS = {
   "Focused Flashback": "#A5B9E7",
 };
 
-/** Matte banner plaque colours per combat archetype (inspired by R1999 UI plaques). */
+/** Default title colour per archetype for a rotation that saved none: always one of the
+ *  six afflatus colours (AGENTS.md §16.14). The editor writes plaqueColor explicitly. */
 const ROTATION_PLAQUE_COLORS = {
-  Dynamo: "#5D421C",
-  Poison: "#1C523D",
-  Ritual: "#235340",
-  Bloodtithe: "#532C5E",
-  Burn: "#6B341E",
-  "Lingering Glow": "#63481B",
-  Inspiration: "#1E4D5C",
-  "HP Sacrifice": "#5E2432",
-  "Rank Up": "#57481D",
-  "Extra Action": "#612F27",
-  Shift: "#25455E",
-  Conduit: "#583D22",
-  Pursuit: "#5E3820",
-  "Focused Flashback": "#2C3E5E",
-  Raid: "#564733",
+  Dynamo: "#5E4524", // Mineral
+  Poison: "#286638", // Plant
+  Ritual: "#286638", // Plant
+  Bloodtithe: "#6D3C71", // Star
+  Burn: "#823838", // Beast
+  "Lingering Glow": "#86783C", // Intellect
+  Inspiration: "#29415A", // Spirit
+  "HP Sacrifice": "#823838", // Beast
+  "Rank Up": "#86783C", // Intellect
+  "Extra Action": "#823838", // Beast
+  Shift: "#29415A", // Spirit
+  Conduit: "#5E4524", // Mineral
+  Pursuit: "#5E4524", // Mineral
+  "Focused Flashback": "#29415A", // Spirit
+  Raid: "#5E4524", // Mineral
 };
 
 function rotationPlaqueColor(rotationOrArchetypes) {
@@ -7573,7 +7574,7 @@ function rotationPlaqueColor(rotationOrArchetypes) {
     ? rotationOrArchetypes
     : rotationArchetypes(rotationOrArchetypes || {});
   const primary = list.find((tag) => !EXCLUSIVE_ARCHETYPES.includes(tag)) || list[0] || "";
-  return ROTATION_PLAQUE_COLORS[primary] || "#5D421C";
+  return ROTATION_PLAQUE_COLORS[primary] || "#5E4524";
 }
 
 function brightenPlaqueToTagColor(hex) {

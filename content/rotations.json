@@ -5,6 +5,7 @@
   "name": "Huntsman Lilya w/ Rhiannon",
   "archetypes": ["Pursuit"],
   "tuning": "First Melody",
+  "plaqueColor": "#5E4524",
   "members": [
   {
     "character": "Perchta",
@@ -703,6 +704,7 @@
   "name": "Ramona w/ Perchta",
   "archetypes": ["Poison"],
   "tuning": "First Melody",
+  "plaqueColor": "#286638",
   "members": [
     {
       "character": "Ramona",
@@ -1180,6 +1182,7 @@
   "name": "Beryl w/ Drake (P0 LB)",
   "archetypes": ["Lingering Glow"],
   "tuning": "First Melody",
+  "plaqueColor": "#86783C",
   "members": [
   {
     "character": "Marsha",
@@ -1744,6 +1747,7 @@
   "name": "Beryl w/ Drake (P1+ LB)",
   "archetypes": ["Lingering Glow"],
   "tuning": "First Melody",
+  "plaqueColor": "#86783C",
   "members": [
   {
     "character": "Marsha",
@@ -2353,6 +2357,7 @@
   "name": "Noire w/ Hissabeth",
   "archetypes": ["Ritual"],
   "tuning": "First Melody",
+  "plaqueColor": "#286638",
   "members": [
   {
     "character": "Noire",
@@ -2807,6 +2812,7 @@
   "id": "ms-stranger-w-recoleta",
   "name": "Ms. Stranger w/Recoleta (P0/P1)",
   "tuning": "Unfinished Tune",
+  "plaqueColor": "#286638",
   "members": [
   {
     "character": "Ms. Stranger",
@@ -3261,6 +3267,7 @@
   "name": "The Twins w/ Coppélia",
   "archetypes": ["Conduit"],
   "tuning": "Atonal Sequence",
+  "plaqueColor": "#5E4524",
   "members": [
     {
       "character": "The Twins",
@@ -3843,6 +3850,7 @@
   "name": "Cornerstone w/ Full Comp",
   "archetypes": ["Extra Action"],
   "tuning": "Unfinished Tune",
+  "plaqueColor": "#823838",
   "members": [
     {
       "character": "Cornerstone",
@@ -4463,6 +4471,7 @@
   "id": "ramona-w-willow-marsha",
   "name": "Ramona w/ Marsha",
   "tuning": "",
+  "plaqueColor": "#286638",
   "members": [
     {
       "character": "Ramona",
@@ -4871,6 +4880,7 @@
   "name": "Brume w/ Ulrich",
   "archetypes": ["Dynamo"],
   "tuning": "Unfinished Tune",
+  "plaqueColor": "#5E4524",
   "members": [
   {
     "character": "Ulrich",
@@ -5186,6 +5196,7 @@
   "name": "Beryl w/ Isolde",
   "archetypes": ["Lingering Glow"],
   "tuning": "First Melody",
+  "plaqueColor": "#86783C",
   "members": [
   {
     "character": "Beryl",
@@ -5671,6 +5682,7 @@
   "name": "Recoleta w/ Dynamo",
   "archetypes": ["Dynamo"],
   "tuning": "Unfinished Tune",
+  "plaqueColor": "#5E4524",
   "members": [
     {
       "character": "Recoleta",
@@ -6162,6 +6174,7 @@
   "name": "Nautika w/ Sentinel",
   "archetypes": ["Bloodtithe"],
   "tuning": "Unfinished Tune",
+  "plaqueColor": "#6D3C71",
   "members": [
   {
     "character": "Nautika",
