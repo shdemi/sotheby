@@ -26,8 +26,8 @@ self_extract_data
 self_extract_data/**
 docs
 docs/**
-editor
-editor/**
+editor/_test
+editor/_test/**
 scripts
 scripts/**
 api
