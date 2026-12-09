@@ -1040,24 +1040,68 @@ function loadDisplayOptions() {
   }
 }
 
+const BOARD_FONTS = [
+  // Classic & Serif
+  { key: "default",     name: "Default (R1999 Serif)", cat: "serif",       family: "var(--primary-font)" },
+  { key: "serif",       name: "Noto Serif TC",         cat: "serif",       family: "var(--serif-font)" },
+  { key: "georgia",     name: "Georgia",               cat: "serif",       family: 'Georgia, "Noto Serif TC", serif' },
+  { key: "amiri",       name: "Amiri",                 cat: "serif",       family: '"Amiri", "Noto Serif TC", serif' },
+  { key: "cinzel",      name: "Cinzel",                cat: "serif",       family: '"Cinzel", "Noto Serif TC", serif',                 gfont: "Cinzel:wght@600;700" },
+  { key: "playfair",    name: "Playfair Display",      cat: "serif",       family: '"Playfair Display", "Noto Serif TC", serif',       gfont: "Playfair+Display:wght@600;700" },
+  { key: "unifraktur",  name: "UnifrakturMaguntia",    cat: "serif",       family: '"UnifrakturMaguntia", Georgia, serif',             gfont: "UnifrakturMaguntia" },
+  // Arcade & Pixel
+  { key: "arcade",      name: "Press Start 2P",        cat: "arcade",      family: '"Press Start 2P", monospace',                      gfont: "Press+Start+2P" },
+  { key: "silkscreen",  name: "Silkscreen",            cat: "arcade",      family: '"Silkscreen", monospace',                          gfont: "Silkscreen:wght@400;700" },
+  { key: "vt323",       name: "VT323",                 cat: "arcade",      family: '"VT323", monospace',                               gfont: "VT323" },
+  { key: "bungee",      name: "Bungee",                cat: "arcade",      family: '"Bungee", sans-serif',                             gfont: "Bungee" },
+  { key: "orbitron",    name: "Orbitron",              cat: "arcade",      family: '"Orbitron", sans-serif',                           gfont: "Orbitron:wght@600;700" },
+  // Display & Stylized
+  { key: "bebas",       name: "Bebas Neue",            cat: "display",     family: '"Bebas Neue", sans-serif',                         gfont: "Bebas+Neue" },
+  { key: "righteous",   name: "Righteous",             cat: "display",     family: '"Righteous", sans-serif',                          gfont: "Righteous" },
+  { key: "abril",       name: "Abril Fatface",         cat: "display",     family: '"Abril Fatface", serif',                           gfont: "Abril+Fatface" },
+  { key: "creepster",   name: "Creepster",             cat: "display",     family: '"Creepster", cursive',                             gfont: "Creepster" },
+  // Handwriting & Script
+  { key: "pacifico",    name: "Pacifico",              cat: "handwriting", family: '"Pacifico", cursive',                              gfont: "Pacifico" },
+  { key: "caveat",      name: "Caveat",                cat: "handwriting", family: '"Caveat", cursive',                                gfont: "Caveat:wght@600;700" },
+  { key: "dancing",     name: "Dancing Script",        cat: "handwriting", family: '"Dancing Script", cursive',                        gfont: "Dancing+Script:wght@600;700" },
+  // Sans & Mono
+  { key: "sans",        name: "Segoe UI / System Sans",cat: "sans",        family: 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' },
+  { key: "arial",       name: "Arial",                 cat: "sans",        family: 'Arial, "Helvetica Neue", Helvetica, sans-serif' },
+  { key: "spacegrotesk",name: "Space Grotesk",         cat: "sans",        family: '"Space Grotesk", sans-serif',                      gfont: "Space+Grotesk:wght@500;700" },
+  { key: "mono",        name: "JetBrains Mono",        cat: "sans",        family: "var(--mono-font)" },
+  { key: "courier",     name: "Courier New",           cat: "sans",        family: '"Courier New", Courier, monospace' },
+];
+
+const _loadedBoardFonts = new Set();
+let _allBoardFontsLoaded = false;
+
+function getBoardFontMeta(fontKey) {
+  return BOARD_FONTS.find((f) => f.key === fontKey) || BOARD_FONTS[0];
+}
+
+function ensureBoardFontLoaded(fontKey) {
+  const meta = getBoardFontMeta(fontKey);
+  if (!meta.gfont || _allBoardFontsLoaded || _loadedBoardFonts.has(meta.key)) return;
+  _loadedBoardFonts.add(meta.key);
+  const link = document.createElement("link");
+  link.rel = "stylesheet";
+  link.href = `https://fonts.googleapis.com/css2?family=${meta.gfont}&display=swap`;
+  document.head.appendChild(link);
+}
+
+function ensureAllBoardFontsLoaded() {
+  if (_allBoardFontsLoaded) return;
+  _allBoardFontsLoaded = true;
+  const families = BOARD_FONTS.filter((f) => f.gfont && !_loadedBoardFonts.has(f.key)).map((f) => `family=${f.gfont}`);
+  if (!families.length) return;
+  const link = document.createElement("link");
+  link.rel = "stylesheet";
+  link.href = `https://fonts.googleapis.com/css2?${families.join("&")}&display=swap`;
+  document.head.appendChild(link);
+}
+
 function getBoardFontFamily(fontKey) {
-  switch (fontKey) {
-    case "mono":
-      return "var(--mono-font)";
-    case "serif":
-      return "var(--serif-font)";
-    case "sans":
-      return 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
-    case "arial":
-      return 'Arial, "Helvetica Neue", Helvetica, sans-serif';
-    case "georgia":
-      return 'Georgia, "Noto Serif TC", serif';
-    case "courier":
-      return '"Courier New", Courier, monospace';
-    case "default":
-    default:
-      return "var(--board-font)";
-  }
+  return getBoardFontMeta(fontKey).family;
 }
 
 function hexToRgba(color, alpha) {
@@ -1113,6 +1157,7 @@ function syncThemeMenu() {
 function applyCustomAppearance() {
   const app = displayOptions.appearance || DEFAULT_THEME_APPEARANCE;
   const showcaseBoard = document.getElementById("showcase-board");
+  ensureBoardFontLoaded(app.boardFont);
   const fontValue = getBoardFontFamily(app.boardFont);
 
   document.documentElement.style.setProperty("--board-font", fontValue);
@@ -1444,7 +1489,7 @@ async function initApp() {
       fetch("data/characters_by_afflatus.json").catch(() => null),
       fetch("data/character_reso_shape.json").catch(() => null),
       fetch("data/shape_patterns.json").catch(() => null),
-      fetch("content/i18n.json?v=20261207p").catch(() => null),
+      fetch("content/i18n.json?v=20261209b").catch(() => null),
       fetch("data/name_map.json").catch(() => null),
       fetch("data/psychube_id.json").catch(() => null),
       fetch("data/collab_character.json").catch(() => null),
@@ -20623,6 +20668,10 @@ function setupGuideListeners() {
   if (tierlistBtn && tierlistBoard) {
     tierlistBtn.addEventListener("click", () => switchBoard("tierlist"));
   }
+  const leaderboardBtn = document.getElementById("btn-leaderboard");
+  if (leaderboardBtn) {
+    leaderboardBtn.addEventListener("click", () => switchBoard("leaderboard"));
+  }
 
   const dmgcalcBtn = document.getElementById("btn-dmgcalc");
   if (dmgcalcBtn) {
@@ -21397,6 +21446,7 @@ function setupEventListeners() {
       row.appendChild(checkWrap);
       row.appendChild(labelInsight);
       row.appendChild(selInsight);
+      window.buildSelectDropdown?.(selInsight, "setting.insight");
       row.appendChild(labelLvl);
       row.appendChild(inputLvl);
       row.appendChild(btnDel);
@@ -21474,6 +21524,7 @@ function setupEventListeners() {
       row.appendChild(checkWrap);
       row.appendChild(labelRes);
       row.appendChild(selRes);
+      window.buildSelectDropdown?.(selRes, "setting.resonanceShort");
       row.appendChild(btnDel);
 
       customResHideRulesList.appendChild(row);
@@ -21547,6 +21598,7 @@ function setupEventListeners() {
     row.appendChild(checkWrap);
     row.appendChild(labelEl);
     row.appendChild(sel);
+    window.buildSelectDropdown?.(sel, opts.labelKey || "");
     row.appendChild(btnDel);
     return row;
   }
@@ -21718,6 +21770,38 @@ function setupEventListeners() {
   const customizeBtnClose = document.getElementById("customize-btn-close");
   const customizeBtnDone = document.getElementById("customize-btn-done");
   const selectBoardFont = document.getElementById("select-board-font");
+  const btnBoardFontPicker = document.getElementById("btn-board-font-picker");
+  const boardFontTriggerLabel = document.getElementById("board-font-trigger-label");
+  const boardFontModal = document.getElementById("board-font-modal");
+  const boardFontBtnClose = document.getElementById("board-font-btn-close");
+  const boardFontBtnDone = document.getElementById("board-font-btn-done");
+  const boardFontSearch = document.getElementById("board-font-search");
+  const boardFontCats = document.getElementById("board-font-cats");
+  const boardFontGrid = document.getElementById("board-font-grid");
+  const boardFontCount = document.getElementById("board-font-count");
+  const boardFontPreviewName = document.getElementById("board-font-preview-name");
+  const boardFontPreviewCat = document.getElementById("board-font-preview-cat");
+  const boardFontLiveTitle = document.getElementById("board-font-live-title");
+  const boardFontLiveSub = document.getElementById("board-font-live-sub");
+
+  if (selectBoardFont) {
+    selectBoardFont.innerHTML = "";
+    BOARD_FONTS.forEach((f) => {
+      const opt = document.createElement("option");
+      opt.value = f.key;
+      opt.textContent = f.name;
+      selectBoardFont.appendChild(opt);
+    });
+  }
+
+  function syncBoardFontTrigger(fontKey) {
+    const meta = getBoardFontMeta(fontKey || (selectBoardFont ? selectBoardFont.value : "default"));
+    ensureBoardFontLoaded(meta.key);
+    if (boardFontTriggerLabel) {
+      boardFontTriggerLabel.textContent = meta.name;
+      boardFontTriggerLabel.style.fontFamily = meta.family;
+    }
+  }
   const checkBoardUppercase = document.getElementById("check-board-uppercase");
   const inputBoardTitleSize = document.getElementById("input-board-title-size");
   const displayBoardTitleSize = document.getElementById("display-board-title-size");
@@ -21936,6 +22020,7 @@ function setupEventListeners() {
       inputBoardTitle.value = localStorage.getItem(TITLE_STORAGE_KEY) || "";
     }
     selectBoardFont.value = app.boardFont || "default";
+    syncBoardFontTrigger(selectBoardFont.value);
     if (checkBoardUppercase) {
       checkBoardUppercase.checked = app.boardUppercase !== false;
     }
@@ -22077,6 +22162,7 @@ function setupEventListeners() {
     }
     if (selectChessPiecesPosition) {
       selectChessPiecesPosition.value = app.chessPiecesPosition || "top";
+      window.syncSelectDropdown?.(selectChessPiecesPosition);
     }
     const pieceSize = app.chessPiecesSize !== undefined ? app.chessPiecesSize : 20;
     if (inputChessPieceSize) inputChessPieceSize.value = pieceSize;
@@ -22379,8 +22465,9 @@ function setupEventListeners() {
     });
   }
 
-  selectBoardFont.addEventListener("change", (e) => {
-    const fontValue = getBoardFontFamily(e.target.value);
+  function applyLiveBoardFont(fontKey) {
+    ensureBoardFontLoaded(fontKey);
+    const fontValue = getBoardFontFamily(fontKey);
     document.documentElement.style.setProperty("--board-font", fontValue);
     const showcaseBoard = document.getElementById("showcase-board");
     if (showcaseBoard) {
@@ -22393,6 +22480,152 @@ function setupEventListeners() {
     document.querySelectorAll(".tier-label").forEach((el) => {
       el.style.fontFamily = fontValue;
     });
+    syncBoardFontTrigger(fontKey);
+    updateCustomizePreviews();
+  }
+
+  selectBoardFont.addEventListener("change", (e) => {
+    applyLiveBoardFont(e.target.value);
+  });
+
+  let boardFontActiveCat = "all";
+
+  function boardFontCatLabel(cat) {
+    const map = {
+      serif: "font.cat.serif",
+      arcade: "font.cat.arcade",
+      display: "font.cat.display",
+      handwriting: "font.cat.handwriting",
+      sans: "font.cat.sans",
+    };
+    return map[cat] ? t(map[cat]) : cat;
+  }
+
+  function updateBoardFontModalPreview(fontKey) {
+    const meta = getBoardFontMeta(fontKey);
+    ensureBoardFontLoaded(meta.key);
+    const titleText = (inputBoardTitle && inputBoardTitle.value.trim()) || "SUITCASE";
+    const upper = checkBoardUppercase && checkBoardUppercase.checked ? "uppercase" : "none";
+    if (boardFontPreviewName) boardFontPreviewName.textContent = meta.name;
+    if (boardFontPreviewCat) boardFontPreviewCat.textContent = boardFontCatLabel(meta.cat);
+    if (boardFontLiveTitle) {
+      boardFontLiveTitle.textContent = titleText;
+      boardFontLiveTitle.style.fontFamily = meta.family;
+      boardFontLiveTitle.style.textTransform = upper;
+    }
+    if (boardFontLiveSub) {
+      boardFontLiveSub.style.fontFamily = meta.family;
+      boardFontLiveSub.style.textTransform = upper;
+    }
+  }
+
+  function renderBoardFontGrid() {
+    if (!boardFontGrid) return;
+    const query = (boardFontSearch ? boardFontSearch.value : "").trim().toLowerCase();
+    const curKey = selectBoardFont ? selectBoardFont.value : "default";
+    const sampleTitle = (inputBoardTitle && inputBoardTitle.value.trim()) || "SUITCASE";
+    const upper = checkBoardUppercase && checkBoardUppercase.checked ? "uppercase" : "none";
+
+    const filtered = BOARD_FONTS.filter((f) => {
+      if (boardFontActiveCat !== "all" && f.cat !== boardFontActiveCat) return false;
+      if (query && !f.name.toLowerCase().includes(query) && !f.cat.toLowerCase().includes(query) && !f.key.toLowerCase().includes(query)) {
+        return false;
+      }
+      return true;
+    });
+
+    boardFontGrid.innerHTML = "";
+    filtered.forEach((f) => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = `board-font-card${f.key === curKey ? " is-active" : ""}`;
+      card.dataset.fontKey = f.key;
+      card.innerHTML = `
+        <div class="board-font-card-head">
+          <span class="board-font-card-name">${escapeHtml(f.name)}</span>
+          <span class="board-font-card-cat">${escapeHtml(boardFontCatLabel(f.cat))}</span>
+        </div>
+        <div class="board-font-card-sample" style="font-family: ${escapeHtml(f.family)}; text-transform: ${upper};">${escapeHtml(sampleTitle)} · 1999</div>
+      `;
+      card.addEventListener("mouseenter", () => updateBoardFontModalPreview(f.key));
+      card.addEventListener("focus", () => updateBoardFontModalPreview(f.key));
+      card.addEventListener("click", () => {
+        if (selectBoardFont) selectBoardFont.value = f.key;
+        applyLiveBoardFont(f.key);
+        updateBoardFontModalPreview(f.key);
+        boardFontGrid.querySelectorAll(".board-font-card").forEach((c) => {
+          c.classList.toggle("is-active", c.dataset.fontKey === f.key);
+        });
+      });
+      boardFontGrid.appendChild(card);
+    });
+
+    if (!filtered.length) {
+      const empty = document.createElement("div");
+      empty.className = "board-font-empty";
+      empty.textContent = t("styling.noFontsMatch") || "No fonts match your search.";
+      boardFontGrid.appendChild(empty);
+    }
+
+    if (boardFontCount) {
+      boardFontCount.textContent = `${filtered.length} / ${BOARD_FONTS.length}`;
+    }
+  }
+
+  function openBoardFontModal() {
+    if (!boardFontModal) return;
+    ensureAllBoardFontsLoaded();
+    if (boardFontSearch) boardFontSearch.value = "";
+    boardFontActiveCat = "all";
+    if (boardFontCats) {
+      boardFontCats.querySelectorAll(".board-font-cat-btn").forEach((b) => {
+        b.classList.toggle("is-active", b.dataset.cat === "all");
+      });
+    }
+    updateBoardFontModalPreview(selectBoardFont ? selectBoardFont.value : "default");
+    renderBoardFontGrid();
+    boardFontModal.style.display = "flex";
+    const activeCard = boardFontGrid?.querySelector(".board-font-card.is-active");
+    if (activeCard) activeCard.scrollIntoView({ block: "nearest" });
+  }
+
+  function closeBoardFontModal() {
+    if (!boardFontModal) return;
+    boardFontModal.style.display = "none";
+  }
+
+  if (btnBoardFontPicker) btnBoardFontPicker.addEventListener("click", openBoardFontModal);
+  if (boardFontBtnClose) boardFontBtnClose.addEventListener("click", closeBoardFontModal);
+  if (boardFontBtnDone) boardFontBtnDone.addEventListener("click", closeBoardFontModal);
+  if (boardFontModal) {
+    boardFontModal.addEventListener("click", (e) => {
+      if (e.target === boardFontModal) closeBoardFontModal();
+    });
+  }
+  if (boardFontGrid) {
+    boardFontGrid.addEventListener("mouseleave", () => {
+      updateBoardFontModalPreview(selectBoardFont ? selectBoardFont.value : "default");
+    });
+  }
+  if (boardFontSearch) {
+    boardFontSearch.addEventListener("input", renderBoardFontGrid);
+  }
+  if (boardFontCats) {
+    boardFontCats.addEventListener("click", (e) => {
+      const btn = e.target.closest(".board-font-cat-btn");
+      if (!btn) return;
+      boardFontActiveCat = btn.dataset.cat || "all";
+      boardFontCats.querySelectorAll(".board-font-cat-btn").forEach((b) => {
+        b.classList.toggle("is-active", b === btn);
+      });
+      renderBoardFontGrid();
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && boardFontModal && boardFontModal.style.display !== "none") {
+      e.stopPropagation();
+      closeBoardFontModal();
+    }
   });
 
   btnResetCustomAppearance.addEventListener("click", () => {
@@ -23255,6 +23488,14 @@ function setupEventListeners() {
     });
   }
 
+  const navMenuLeaderboard = document.getElementById("drawer-nav-leaderboard");
+  if (navMenuLeaderboard) {
+    navMenuLeaderboard.addEventListener("click", () => {
+      closeNavMenu();
+      switchBoard("leaderboard");
+    });
+  }
+
   const navMenuDmgcalc = document.getElementById("drawer-nav-dmgcalc");
   if (navMenuDmgcalc) {
     navMenuDmgcalc.addEventListener("click", () => {
@@ -23343,6 +23584,7 @@ function setupEventListeners() {
       } else if (scope === "infobook") {
         if (typeof activeBoard !== "undefined" && activeBoard === "builds") renderBuilds();
         if (typeof activeBoard !== "undefined" && activeBoard === "tierlist") renderTierlistView();
+    if (typeof activeBoard !== "undefined" && activeBoard === "leaderboard" && typeof window.renderLeaderboardView === "function") window.renderLeaderboardView();
       }
     });
   });
@@ -26078,6 +26320,7 @@ const BOARD_CONFIG = {
   tracker: { wrapperId: "tracker-wrapper", btnId: "btn-tracker", drawerId: "drawer-nav-tracker" },
   builds: { wrapperId: "builds-wrapper", btnId: "btn-builds", drawerId: "drawer-nav-builds" },
   tierlist: { wrapperId: "tierlist-wrapper", btnId: "btn-tierlist", drawerId: "drawer-nav-tierlist" },
+  leaderboard: { wrapperId: "leaderboard-wrapper", btnId: "btn-leaderboard", drawerId: "drawer-nav-leaderboard" },
   dmgcalc: { wrapperId: "dmgcalc-wrapper", btnId: "btn-dmgcalc", drawerId: "drawer-nav-dmgcalc" },
 };
 
@@ -26698,6 +26941,8 @@ function switchBoard(boardName, opts = {}) {
     openBuildsModal();
   } else if (activeBoard === "tierlist") {
     renderTierlistView();
+  } else if (activeBoard === "leaderboard" && typeof window.renderLeaderboardView === "function") {
+    window.renderLeaderboardView();
   } else if (activeBoard === "dmgcalc" && typeof renderDmgCalcBoard === "function") {
     renderDmgCalcBoard();
   }

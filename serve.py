@@ -13,10 +13,14 @@ images be cached, since those are large and rarely change.
 from __future__ import annotations
 
 import functools
+import gzip
 import http.server
+import json
 import os
 import socketserver
 import sys
+import urllib.parse
+import urllib.request
 
 NO_CACHE_EXT = {".html", ".js", ".mjs", ".css", ".json"}
 
@@ -30,6 +34,62 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             self.send_header("Pragma", "no-cache")
             self.send_header("Expires", "0")
         super().end_headers()
+
+    def do_GET(self):
+        parsed = urllib.parse.urlsplit(self.path)
+        if parsed.path == "/api/leaderboard":
+            self._proxy_leaderboard(parsed.query)
+            return
+        return super().do_GET()
+
+    def _proxy_leaderboard(self, query_str: str) -> None:
+        qs = urllib.parse.parse_qs(query_str)
+        action = (qs.get("action") or ["actInfo"])[0]
+        lang = "ja_JP" if (qs.get("lang") or ["en"])[0] == "ja_JP" else "en"
+        if action == "actInfo":
+            url = "https://community-en.sl916.com/community/discord/ranking/actInfo"
+            payload = {}
+        elif action == "list":
+            url = "https://community-en.sl916.com/community/discord/ranking/list"
+            try:
+                payload = {
+                    "activityId": int((qs.get("activityId") or [""])[0]),
+                    "bossId": int((qs.get("bossId") or [""])[0]),
+                    "rankType": int((qs.get("rankType") or [""])[0]),
+                }
+            except ValueError:
+                self.send_response(400)
+                self.send_header("Content-Type", "application/json")
+                self.end_headers()
+                self.wfile.write(b'{"error":"invalid_params"}')
+                return
+        else:
+            self.send_response(400)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(b'{"error":"unknown_action"}')
+            return
+        try:
+            req = urllib.request.Request(
+                url,
+                data=json.dumps(payload).encode("utf-8"),
+                headers={"Content-Type": "application/json", "lang": lang, "Accept-Encoding": "gzip"},
+                method="POST",
+            )
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                raw = resp.read()
+                if resp.headers.get("Content-Encoding") == "gzip" or raw[:2] == b"\x1f\x8b":
+                    raw = gzip.decompress(raw)
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Access-Control-Allow-Origin", "*")
+            self.end_headers()
+            self.wfile.write(raw)
+        except Exception as exc:
+            self.send_response(502)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(json.dumps({"error": "leaderboard_unavailable", "detail": str(exc)}).encode("utf-8"))
 
     def send_head(self):
         # Strip the query string so a cache-busting ?v= still resolves to a file.

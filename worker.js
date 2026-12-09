@@ -14,6 +14,8 @@ setRotations(rotationsData);
 const CODES_CACHE_OK = "public, s-maxage=21600, stale-while-revalidate=86400";
 const CODES_CACHE_STALE = "public, s-maxage=300, stale-while-revalidate=60";
 const SIM_CACHE = "public, s-maxage=300, stale-while-revalidate=3600";
+const LB_API_ORIGIN = "https://community-en.sl916.com";
+const LB_CACHE_HEADER = "public, max-age=300, s-maxage=900, stale-while-revalidate=1800";
 
 const esc = (value) =>
   String(value ?? "")
@@ -160,12 +162,128 @@ async function handleSim(request, env, url) {
   });
 }
 
+async function handleLeaderboard(request, ctx, url) {
+  const baseHeaders = {
+    "Access-Control-Allow-Origin": "*",
+    "X-Content-Type-Options": "nosniff",
+  };
+
+  if (request.method === "OPTIONS") {
+    return new Response(null, {
+      status: 204,
+      headers: {
+        ...baseHeaders,
+        "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type",
+      },
+    });
+  }
+
+  if (!["GET", "HEAD"].includes(request.method)) {
+    return Response.json(
+      { error: "method_not_allowed" },
+      { status: 405, headers: { ...baseHeaders, Allow: "GET, HEAD" } },
+    );
+  }
+
+  const action = url.searchParams.get("action") || "actInfo";
+  const lang = url.searchParams.get("lang") === "ja_JP" ? "ja_JP" : "en";
+  let upstreamPath = "";
+  let upstreamBody = {};
+  let cacheKeyUrl = "";
+
+  if (action === "actInfo") {
+    upstreamPath = "/community/discord/ranking/actInfo";
+    upstreamBody = {};
+    cacheKeyUrl = `${url.origin}/api/leaderboard?action=actInfo&lang=${lang}`;
+  } else if (action === "list") {
+    const activityId = Number(url.searchParams.get("activityId"));
+    const bossId = Number(url.searchParams.get("bossId"));
+    const rankType = Number(url.searchParams.get("rankType"));
+    if (!Number.isInteger(activityId) || !Number.isInteger(bossId) || ![0, 1].includes(rankType)) {
+      return Response.json(
+        { error: "invalid_params" },
+        { status: 400, headers: { ...baseHeaders, "Cache-Control": "no-store" } },
+      );
+    }
+    upstreamPath = "/community/discord/ranking/list";
+    upstreamBody = { activityId, bossId, rankType };
+    cacheKeyUrl = `${url.origin}/api/leaderboard?action=list&activityId=${activityId}&bossId=${bossId}&rankType=${rankType}&lang=${lang}`;
+  } else {
+    return Response.json(
+      { error: "unknown_action" },
+      { status: 400, headers: { ...baseHeaders, "Cache-Control": "no-store" } },
+    );
+  }
+
+  const cache = typeof caches !== "undefined" ? caches.default : null;
+  const cacheKey = cache ? new Request(cacheKeyUrl, { method: "GET" }) : null;
+  if (cache && cacheKey && url.searchParams.get("refresh") !== "1") {
+    const cached = await cache.match(cacheKey);
+    if (cached) {
+      const hitHeaders = new Headers(cached.headers);
+      hitHeaders.set("X-Leaderboard-Cache", "HIT");
+      return new Response(request.method === "HEAD" ? null : cached.body, {
+        status: cached.status,
+        headers: hitHeaders,
+      });
+    }
+  }
+
+  try {
+    const upstreamRes = await fetch(`${LB_API_ORIGIN}${upstreamPath}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        lang,
+      },
+      body: JSON.stringify(upstreamBody),
+    });
+    if (!upstreamRes.ok) {
+      throw new Error(`upstream_${upstreamRes.status}`);
+    }
+    const json = await upstreamRes.json();
+    const body = JSON.stringify({
+      ...json,
+      fetchedAt: new Date().toISOString(),
+    });
+    const resHeaders = {
+      ...baseHeaders,
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": LB_CACHE_HEADER,
+      "X-Leaderboard-Cache": "MISS",
+    };
+    const response = new Response(request.method === "HEAD" ? null : body, {
+      status: 200,
+      headers: resHeaders,
+    });
+    if (cache && cacheKey && json && json.code === 200) {
+      const toCache = new Response(body, { status: 200, headers: resHeaders });
+      if (ctx && typeof ctx.waitUntil === "function") {
+        ctx.waitUntil(cache.put(cacheKey, toCache));
+      } else {
+        await cache.put(cacheKey, toCache);
+      }
+    }
+    return response;
+  } catch (error) {
+    return Response.json(
+      { error: "leaderboard_unavailable", detail: String(error?.message || error) },
+      { status: 502, headers: { ...baseHeaders, "Cache-Control": "no-store" } },
+    );
+  }
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
     if (url.pathname === "/api/codes") {
       return handleCodes(request, env);
+    }
+
+    if (url.pathname === "/api/leaderboard") {
+      return handleLeaderboard(request, ctx, url);
     }
 
     if (url.pathname === "/sim") {

@@ -126,3 +126,148 @@ function buildFilterDropdown({ group: id, title, multi, none, phone }) {
 }
 
 FILTER_DROPDOWNS.forEach(buildFilterDropdown);
+
+/*
+ * Native <select> controls shown as the same popover dropdown (used in Appearance > Options & Styling).
+ * The <select> stays in the DOM as the source of truth (hidden via .is-dropdown), so existing
+ * change listeners and `.value` reads/writes continue to work seamlessly.
+ */
+let _selectDropdownSeq = 0;
+
+function buildSelectDropdown(selectOrId, titleKey) {
+  const select = typeof selectOrId === "string" ? document.getElementById(selectOrId) : selectOrId;
+  if (!select || select.dataset.dropdownUpgraded) return null;
+  select.dataset.dropdownUpgraded = "1";
+
+  const uid = select.id || `select-dd-${++_selectDropdownSeq}`;
+  const menuId = `${uid}-menu`;
+  const wrap = document.createElement("div");
+  wrap.id = `${uid}-dropdown`;
+  wrap.className = "filter-dropdown select-dropdown on-phone";
+  wrap.innerHTML = `
+    <button type="button" class="btn btn-secondary lang-dropdown-btn select-dropdown-btn" popovertarget="${menuId}" aria-haspopup="listbox" aria-expanded="false">
+      <span class="filter-dropdown-label"></span><span class="dropdown-caret" aria-hidden="true">▾</span>
+    </button>
+    <div class="lang-dropdown-menu filter-dropdown-menu select-dropdown-menu" id="${menuId}" popover role="listbox">
+      ${titleKey ? `<div class="nav-dropdown-head" data-i18n="${titleKey}">${escapeHtml(t(titleKey))}</div>` : ""}
+      <div class="nav-dropdown-body"></div>
+    </div>`;
+
+  const trigger = wrap.querySelector(".lang-dropdown-btn");
+  const label = wrap.querySelector(".filter-dropdown-label");
+  const menu = wrap.querySelector(".filter-dropdown-menu");
+  const head = wrap.querySelector(".nav-dropdown-head");
+  const body = wrap.querySelector(".nav-dropdown-body");
+
+  const optionLabel = (opt) => {
+    const i18nEl = opt.querySelector?.("[data-i18n]");
+    if (i18nEl) return t(i18nEl.dataset.i18n);
+    if (opt.dataset?.i18n) return t(opt.dataset.i18n);
+    return opt.textContent.trim();
+  };
+
+  let rows = [];
+  function rebuildRows() {
+    body.innerHTML = "";
+    rows = [...select.options].map((opt) => {
+      const row = document.createElement("button");
+      row.type = "button";
+      row.className = "lang-dropdown-item";
+      row.setAttribute("role", "option");
+      row.dataset.value = opt.value;
+      row.innerHTML = `<span class="filter-dropdown-text"></span>`;
+      row.addEventListener("click", () => {
+        if (select.value !== opt.value) {
+          select.value = opt.value;
+          select.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        sync();
+        menu.hidePopover();
+      });
+      body.append(row);
+      return row;
+    });
+  }
+
+  function sync() {
+    if (!wrap.isConnected) return;
+    if (rows.length !== select.options.length) rebuildRows();
+    const curVal = select.value;
+    let activeText = "";
+    [...select.options].forEach((opt, i) => {
+      const text = optionLabel(opt);
+      const on = opt.value === curVal;
+      const row = rows[i];
+      if (!row) return;
+      const el = row.querySelector(".filter-dropdown-text");
+      if (el && el.textContent !== text) el.textContent = text;
+      row.classList.toggle("active", on);
+      row.setAttribute("aria-selected", String(on));
+      if (on) activeText = text;
+    });
+    if (label.textContent !== activeText) label.textContent = activeText;
+    if (titleKey) trigger.title = t(titleKey);
+  }
+
+  const place = (e) => {
+    if (!wrap.isConnected) {
+      window.removeEventListener("resize", place);
+      window.removeEventListener("scroll", place, true);
+      watch.disconnect();
+      return;
+    }
+    if (e && e.type === "scroll" && (e.target === menu || menu.contains(e.target))) return;
+    if (!menu.matches(":popover-open")) return;
+    const at = trigger.getBoundingClientRect();
+    const menuW = Math.max(menu.offsetWidth, at.width);
+    const menuH = menu.offsetHeight;
+    const spaceBelow = window.innerHeight - at.bottom - 10;
+    const top = spaceBelow >= Math.min(menuH, 180) || at.top < menuH
+      ? at.bottom + 6
+      : Math.max(8, at.top - menuH - 6);
+    menu.style.minWidth = `${Math.max(110, Math.round(at.width))}px`;
+    menu.style.top = `${top}px`;
+    menu.style.left = `${Math.max(8, Math.min(at.left, document.documentElement.clientWidth - menuW - 8))}px`;
+  };
+
+  menu.addEventListener("beforetoggle", (e) => {
+    const open = e.newState === "open";
+    wrap.classList.toggle("open", open);
+    trigger.setAttribute("aria-expanded", String(open));
+    if (open) sync();
+  });
+  menu.addEventListener("toggle", () => {
+    place();
+    if (menu.matches(":popover-open")) {
+      const activeRow = body.querySelector(".lang-dropdown-item.active");
+      if (activeRow) activeRow.scrollIntoView({ block: "nearest" });
+    }
+  });
+  window.addEventListener("resize", place);
+  window.addEventListener("scroll", place, { capture: true, passive: true });
+
+  select.addEventListener("change", sync);
+  select._syncDropdown = sync;
+
+  const watch = new MutationObserver(() => wrap.isConnected && sync());
+  select.before(wrap);
+  select.classList.add("is-dropdown");
+  rebuildRows();
+  watch.observe(select, { subtree: true, childList: true, characterData: true, attributes: true });
+  if (head) watch.observe(head, { childList: true });
+  sync();
+  return wrap;
+}
+
+function syncSelectDropdown(selectOrId) {
+  const select = typeof selectOrId === "string" ? document.getElementById(selectOrId) : selectOrId;
+  if (select && typeof select._syncDropdown === "function") select._syncDropdown();
+}
+
+window.buildSelectDropdown = buildSelectDropdown;
+window.syncSelectDropdown = syncSelectDropdown;
+
+const SELECT_DROPDOWNS = [
+  { select: "select-chess-pieces-position", title: "styling.position" },
+];
+SELECT_DROPDOWNS.forEach(({ select, title }) => buildSelectDropdown(select, title));

@@ -30,7 +30,7 @@
     } catch {}
   </script>
   <link rel="stylesheet" href="themes.css?v=20261207p" />
-  <link rel="stylesheet" href="styles.css?v=20261207p" />
+  <link rel="stylesheet" href="styles.css?v=20261209l" />
   <!-- html2canvas for exporting high quality screenshot -->
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <!-- Vercel Web Analytics. This page is plain HTML with no Next.js build step, so it
@@ -102,6 +102,10 @@
           <button type="button" class="nav-link" id="btn-tierlist" title="Tierlist" data-i18n-title="builds.tabTierlist" aria-pressed="false">
             <img src="images/random_icon/tiers.png" alt="" class="nav-icon" />
             <span data-i18n="builds.tabTierlist">Tierlist</span>
+          </button>
+          <button type="button" class="nav-link" id="btn-leaderboard" title="Leaderboard" data-i18n-title="toolbar.leaderboard" aria-pressed="false">
+            <img src="images/random_icon/leaderboard_icon.png" alt="" class="nav-icon" />
+            <span data-i18n="toolbar.leaderboard">Leaderboard</span>
           </button>
           <button type="button" class="nav-link" id="btn-dmgcalc" title="DMG Calc" data-i18n-title="toolbar.dmgcalc" aria-pressed="false">
             <img src="images/random_icon/dmg_calc_icon.png" alt="" class="nav-icon" />
@@ -237,6 +241,10 @@
               <button type="button" class="navbar-menu-item" id="drawer-nav-tierlist" role="menuitem">
                 <img src="images/random_icon/tiers.png" alt="" class="nav-icon" />
                 <span data-i18n="builds.tabTierlist">Tierlist</span>
+              </button>
+              <button type="button" class="navbar-menu-item" id="drawer-nav-leaderboard" role="menuitem">
+                <img src="images/random_icon/leaderboard_icon.png" alt="" class="nav-icon" />
+                <span data-i18n="toolbar.leaderboard">Leaderboard</span>
               </button>
               <button type="button" class="navbar-menu-item" id="drawer-nav-dmgcalc" role="menuitem">
                 <img src="images/random_icon/dmg_calc_icon.png" alt="" class="nav-icon" />
@@ -1126,6 +1134,26 @@
     </div>
   </section>
 
+  <!-- Leaderboard Board (Home-board floating card layout) -->
+  <section class="showcase-wrapper home-wrapper leaderboard-wrapper" id="leaderboard-wrapper" style="display: none;">
+    <div id="leaderboard-board" class="home-board lb-home-board">
+      <div class="lb-page" id="lb-view-root">
+        <div id="lb-banner"></div>
+        <div class="lb-nav-bar" id="lb-nav-bar">
+          <div class="lb-tab-strip" role="tablist" aria-label="Leaderboard">
+            <button type="button" class="lb-tab-btn is-active" role="tab" data-lb-tab="overview" data-i18n="lb.tab.overview">Overview</button>
+            <button type="button" class="lb-tab-btn" role="tab" data-lb-tab="characters" data-i18n="lb.tab.characters">Characters</button>
+            <button type="button" class="lb-tab-btn" role="tab" data-lb-tab="comps" data-i18n="lb.tab.comps">Team Comps</button>
+            <button type="button" class="lb-tab-btn" role="tab" data-lb-tab="rankings" data-i18n="lb.tab.rankings">Rankings</button>
+          </div>
+          <input type="text" id="lb-search" class="search-input lb-search-input" data-i18n-placeholder="lb.search" placeholder="Search player or character..." autocomplete="off" />
+        </div>
+        <div class="lb-content" id="lb-content"></div>
+        <div class="tierlist-card-tooltip" id="lb-card-tooltip"></div>
+      </div>
+    </div>
+  </section>
+
   <!-- DMG Calc Board & Sub-toolbar -->
   <section class="showcase-wrapper dmgcalc-wrapper" id="dmgcalc-wrapper" style="display: none;">
     <div class="mainboard-toolbar dmgcalc-board-toolbar" id="dmgcalc-board-toolbar">
@@ -1674,17 +1702,13 @@
               </div>
 
               <!-- Board Font -->
-              <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
                 <span style="font-size: 0.72rem; font-family: var(--mono-font);"><span data-i18n="styling.boardFont">Board Font</span></span>
-                <select id="select-board-font" class="listing-tier-select" style="max-width: 190px;">
-                  <option value="default">Default (Regular / R1999 Serif)</option>
-                  <option value="mono">JetBrains Mono</option>
-                  <option value="serif">Noto Serif TC</option>
-                  <option value="sans">Segoe UI / System Sans</option>
-                  <option value="arial">Arial</option>
-                  <option value="georgia">Georgia</option>
-                  <option value="courier">Courier New</option>
-                </select>
+                <button type="button" id="btn-board-font-picker" class="btn btn-secondary lang-dropdown-btn board-font-trigger" aria-haspopup="dialog">
+                  <span id="board-font-trigger-label" class="board-font-trigger-label">Default (R1999 Serif)</span>
+                  <span class="dropdown-caret" aria-hidden="true">▾</span>
+                </button>
+                <select id="select-board-font" class="listing-tier-select" style="display: none;" aria-hidden="true"></select>
               </div>
 
               <!-- Uppercase Text for Board Title & Tier Label -->
@@ -1871,8 +1895,8 @@
                 <div class="custom-style-row">
                   <span><span data-i18n="styling.position">Position</span></span>
                   <select id="select-chess-pieces-position" class="listing-tier-select" style="max-width: 170px;">
-                    <option value="top"><span data-i18n="styling.topOfBoard">Top of Board</span></option>
-                    <option value="bottom"><span data-i18n="styling.bottomOfBoard">Bottom of Board</span></option>
+                    <option value="top" data-i18n="styling.topOfBoard">Top of Board</option>
+                    <option value="bottom" data-i18n="styling.bottomOfBoard">Bottom of Board</option>
                   </select>
                 </div>
 
@@ -2751,6 +2775,44 @@
     </div>
   </div>
 
+  <!-- Board Font Picker Modal (nested over Appearance > Styling) -->
+  <div id="board-font-modal" class="modal-backdrop team-nested-backdrop" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="board-font-modal-title">
+    <div class="modal-card archetype-modal-card board-font-modal-card">
+      <div class="archetype-modal-header">
+        <h2 class="archetype-modal-title" id="board-font-modal-title"><span data-i18n="styling.boardFont">Board Font</span></h2>
+        <button type="button" class="modal-close" id="board-font-btn-close"><img src="images/random_icon/cross.png" alt="Close" class="modal-close-img" /></button>
+      </div>
+      <div class="modal-body archetype-modal-body board-font-modal-body">
+        <div class="board-font-live-preview">
+          <div class="board-font-live-meta">
+            <span class="board-font-live-badge" id="board-font-preview-name">Default (R1999 Serif)</span>
+            <span class="board-font-live-cat" id="board-font-preview-cat">Serif</span>
+          </div>
+          <div class="board-font-live-stage" id="board-font-live-stage">
+            <div class="board-font-live-title" id="board-font-live-title">SUITCASE</div>
+            <div class="board-font-live-sub" id="board-font-live-sub">TIER S · INSIGHT III · Lv.60 · 1999</div>
+          </div>
+        </div>
+        <div class="board-font-toolbar">
+          <input type="text" id="board-font-search" class="search-input board-font-search" data-i18n-placeholder="styling.searchFonts" placeholder="Search fonts..." autocomplete="off" />
+          <div class="board-font-cats" id="board-font-cats" role="tablist">
+            <button type="button" class="board-font-cat-btn is-active" data-cat="all" data-i18n="filter.all">All</button>
+            <button type="button" class="board-font-cat-btn" data-cat="serif" data-i18n="font.cat.serif">Serif</button>
+            <button type="button" class="board-font-cat-btn" data-cat="arcade" data-i18n="font.cat.arcade">Arcade &amp; Pixel</button>
+            <button type="button" class="board-font-cat-btn" data-cat="display" data-i18n="font.cat.display">Display</button>
+            <button type="button" class="board-font-cat-btn" data-cat="handwriting" data-i18n="font.cat.handwriting">Handwriting</button>
+            <button type="button" class="board-font-cat-btn" data-cat="sans" data-i18n="font.cat.sans">Sans &amp; Mono</button>
+          </div>
+        </div>
+        <div class="board-font-grid" id="board-font-grid"></div>
+      </div>
+      <div class="modal-footer appear-footer">
+        <span class="board-font-count" id="board-font-count"></span>
+        <button type="button" class="btn btn-primary" id="board-font-btn-done"><span data-i18n="action.done">Done</span></button>
+      </div>
+    </div>
+  </div>
+
   <!-- Confirm Action Modal (Cancel vs Yes) -->
   <div id="confirm-modal" class="modal-backdrop" style="display: none;">
     <div class="modal-card archetype-modal-card" style="max-width: 360px;">
@@ -2780,10 +2842,11 @@
 
   <div id="bgm-yt-host" class="bgm-yt-host" aria-hidden="true"></div>
 
-  <script src="app.js?v=20261207p"></script>
+  <script src="app.js?v=20261209a"></script>
   <script src="timeline.js?v=20261207e"></script>
-  <script src="filters.js?v=20261206b"></script>
+  <script src="filters.js?v=20261208b"></script>
   <script src="tracker.js?v=20261206b"></script>
   <script src="dmgcalc.js?v=20261207k"></script>
+  <script src="leaderboard.js?v=20261209o"></script>
 </body>
 </html>
