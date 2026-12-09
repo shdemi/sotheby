@@ -2353,6 +2353,446 @@
 ]
 },
     {
+  "id": "beryl-w-isolde-p0-r10-2",
+  "name": "Beryl w/ matinda",
+  "archetypes": ["Lingering Glow"],
+  "tuning": "Unfinished Tune",
+  "members": [
+    {
+      "character": "Beryl",
+      "psychube": "Long Night Talk"
+    },
+    {
+      "character": "Matilda",
+      "psychube": "Shadows in the Subconscious"
+    },
+    {
+      "character": "Flutterpage",
+      "psychube": "Aurora After Winter"
+    },
+    {
+      "character": "Marsha",
+      "psychube": "Singleness of Heart"
+    }
+  ],
+  "notes": "",
+  "rounds": [
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Beryl",
+              "skill": 6,
+              "icon": "images/skills/Beryl_Purple_Crystal.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Beryl",
+              "skill": 6,
+              "icon": "images/skills/Beryl_Purple_Crystal.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Beryl",
+              "skill": 2,
+              "icon": "images/skills/31340121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Matilda",
+              "skill": 2,
+              "icon": "images/skills/30410121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Flutterpage",
+              "skill": 1,
+              "icon": "images/skills/31050111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Marsha",
+              "skill": 1,
+              "icon": "images/skills/31270111.png"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "from": 0,
+          "to": 1,
+          "style": "bracket",
+          "text": "If Beryl has any Portrait, select one additional Blue Crystal."
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Beryl",
+              "skill": 6,
+              "icon": "images/skills/31340164.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Flutterpage",
+              "skill": 2,
+              "icon": "images/skills/31050121.png"
+            }
+          ]
+        },
+        {
+          "type": "or",
+          "cards": [
+            {
+              "character": "Flutterpage",
+              "skill": 2,
+              "icon": "images/skills/31050121.png"
+            },
+            {
+              "character": "Flutterpage",
+              "skill": 1,
+              "icon": "images/skills/31050111.png"
+            }
+          ]
+        },
+        {
+          "type": "or",
+          "cards": [
+            {
+              "character": "Marsha",
+              "skill": 1,
+              "icon": "images/skills/31270111.png"
+            },
+            {
+              "character": "Marsha",
+              "skill": 2,
+              "icon": "images/skills/31270121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Beryl",
+              "skill": 1,
+              "icon": "images/skills/31340111.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Beryl",
+              "skill": 6,
+              "icon": "images/skills/31340164.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Marsha",
+              "skill": 3,
+              "icon": "images/skills/31270131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Flutterpage",
+              "skill": 3,
+              "icon": "images/skills/31050131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Beryl",
+              "skill": 3,
+              "icon": "images/skills/31340131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "tags": ["custom"],
+          "tagText": "Beryl",
+          "cards": [
+            {
+              "special": "images/card_modulo/Move.png"
+            }
+          ]
+        },
+        {
+          "type": "or",
+          "cards": [
+            {
+              "character": "Beryl",
+              "skill": 1,
+              "icon": "images/skills/31340111.png"
+            },
+            {
+              "character": "Beryl",
+              "skill": 2,
+              "icon": "images/skills/31340121.png"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "from": 5,
+          "to": 5,
+          "style": "bracket",
+          "text": "Alternate between Beryl's incantations so that Matilda's Buffs are always active."
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Beryl",
+              "skill": 6,
+              "icon": "images/skills/31340164.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Marsha",
+              "skill": 1,
+              "icon": "images/skills/31270111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Beryl",
+              "skill": 3,
+              "icon": "images/skills/31340131.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "tags": ["custom"],
+          "tagText": "Beryl",
+          "cards": [
+            {
+              "special": "images/card_modulo/Move.png"
+            }
+          ]
+        },
+        {
+          "type": "or",
+          "cards": [
+            {
+              "character": "Beryl",
+              "skill": 2,
+              "icon": "images/skills/31340121.png"
+            },
+            {
+              "character": "Beryl",
+              "skill": 1,
+              "icon": "images/skills/31340111.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Beryl",
+              "skill": 6,
+              "icon": "images/skills/31340164.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Marsha",
+              "skill": 3,
+              "icon": "images/skills/31270131.png"
+            }
+          ]
+        },
+        {
+          "type": "or",
+          "cards": [
+            {
+              "character": "Marsha",
+              "skill": 1,
+              "icon": "images/skills/31270111.png"
+            },
+            {
+              "character": "Marsha",
+              "skill": 2,
+              "icon": "images/skills/31270121.png"
+            }
+          ]
+        },
+        {
+          "type": "or",
+          "cards": [
+            {
+              "character": "Matilda",
+              "skill": 2,
+              "icon": "images/skills/30410121.png"
+            },
+            {
+              "character": "Matilda",
+              "skill": 1,
+              "icon": "images/skills/30410111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Beryl",
+              "skill": 3,
+              "icon": "images/skills/31340131.png"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "from": 3,
+          "to": 3,
+          "style": "bracket",
+          "text": "Use Matilda's Ultimate here if you need to free up the Incantation Draw slot occupied by that card."
+        }
+      ]
+    },
+    {
+      "note": "",
+      "slots": [
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Beryl",
+              "skill": 6,
+              "icon": "images/skills/31340164.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Flutterpage",
+              "skill": 1,
+              "icon": "images/skills/31050111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Flutterpage",
+              "skill": 2,
+              "icon": "images/skills/31050121.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Marsha",
+              "skill": 1,
+              "icon": "images/skills/31270111.png"
+            }
+          ]
+        },
+        {
+          "type": "normal",
+          "cards": [
+            {
+              "character": "Beryl",
+              "skill": 1,
+              "icon": "images/skills/31340111.png"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "from": 1,
+          "to": 2,
+          "style": "bracket",
+          "text": "Prepare Flutterpage's Ultimate again immediately after her channel ends."
+        }
+      ]
+    }
+  ],
+  "plaqueColor": "#86783C"
+},
+    {
   "id": "noire",
   "name": "Noire w/ Hissabeth",
   "archetypes": ["Ritual"],
