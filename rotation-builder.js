@@ -282,8 +282,10 @@ function rbRender() {
   if (!host || !rotation) return;
 
   host.classList.add("is-building");
-  host.style.removeProperty("--rot-plaque-bg");
-  host.style.removeProperty("--rot-tag-color");
+  // The round numbers take the title colour, as they do in the plan view.
+  const plaqueBg = rotationPlaqueColor(rotation);
+  host.style.setProperty("--rot-plaque-bg", plaqueBg);
+  host.style.setProperty("--rot-tag-color", brightenPlaqueToTagColor(plaqueBg));
 
   let root = host.querySelector(":scope > .rb");
   if (!root || root.dataset.uid !== rb.uid) {
@@ -294,7 +296,7 @@ function rbRender() {
     setTimeout(() => root.classList.remove("is-opening"), 900);
   }
 
-  const trayScroll = root.querySelector(".rb-tray-cards")?.scrollLeft || 0;
+  const trayScroll = root.querySelector(".rb-tray-cards")?.scrollTop || 0;
   const parts = [
     ["head", rbHeadHtml],
     ["team", rbTeamHtml],
@@ -321,7 +323,7 @@ function rbRender() {
     prev = node;
   }
   const tray = root.querySelector(".rb-tray-cards");
-  if (tray && tray.scrollLeft !== trayScroll) tray.scrollLeft = trayScroll;
+  if (tray && tray.scrollTop !== trayScroll) tray.scrollTop = trayScroll;
 }
 
 /** Re-draws the rotation list without replaying the cards' entrance animation. */

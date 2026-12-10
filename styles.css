@@ -12105,8 +12105,10 @@ body.guide-rail-resizing * {
   bottom: 0;
   width: var(--rot-corner);
   height: var(--rot-corner);
-  border-right: calc(2px * var(--rot-scale, 1)) solid #E09532;
-  border-bottom: calc(2px * var(--rot-scale, 1)) solid #E09532;
+  border-right: calc(2px * var(--rot-scale, 1)) solid var(--rot-plaque-bg, #E09532);
+  border-bottom: calc(2px * var(--rot-scale, 1)) solid var(--rot-plaque-bg, #E09532);
+  /* Rounded corner in the title plaque's colour (owner's call, 2026-12-10). */
+  border-bottom-right-radius: calc(6px * var(--rot-scale, 1));
   pointer-events: none;
 }
 
@@ -31339,12 +31341,20 @@ body.dmc-dragging * {
   color: #ED7D31;
 }
 
+/* The cards wrap into rows and scroll up and down inside a fixed height, so every
+   card is reachable with the wheel, a drag of the scrollbar or a finger. */
 .rb-tray-cards {
   display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding: 4px 2px 2px;
+  flex-wrap: wrap;
+  gap: 6px 8px;
   align-items: flex-end;
+  max-height: 196px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 6px 4px 4px 2px;
+  scrollbar-width: thin;
 }
 
 .rb-tray-card {
@@ -31438,23 +31448,18 @@ body.dmc-dragging * {
 }
 
 .rb-tray-group {
-  flex: none;
-  align-self: stretch;
-  display: flex;
-  align-items: center;
-  padding: 0 4px 0 10px;
-  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  flex: 0 0 100%;
+  padding-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
   font-size: 0.6rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: rgb(var(--t-8f8a83));
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
 }
 
 .rb-tray-group:first-child {
-  border-left: none;
-  padding-left: 0;
+  padding-top: 0;
+  border-top: none;
 }
 
 .rb-seg {
@@ -31585,6 +31590,9 @@ body.dmc-dragging * {
   }
   .rb-tray {
     padding: 8px 0 10px;
+  }
+  .rb-tray-cards {
+    max-height: 150px;
   }
   .rb-round {
     grid-template-columns: auto minmax(0, 1fr);

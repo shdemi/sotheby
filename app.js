@@ -24965,10 +24965,14 @@ function setupSimBuildListeners(view) {
  * stays, because it only changes how the cards are drawn.
  */
 function simRotationHtml(rotation) {
+  // The round numbers take the title colour, as in the board.
+  const plaqueBg = rotationPlaqueColor(rotation);
   return `
     <div class="modal-card archetype-modal-card rotations-modal-card sim-rotation-card">
       <div class="rotations-body sim-rotations-body">
-        <div class="rotations-detail sim-rotations-detail">${rotationPlanHtml(rotation, {
+        <div class="rotations-detail sim-rotations-detail" style="--rot-plaque-bg: ${escapeHtml(plaqueBg)}; --rot-tag-color: ${escapeHtml(
+          brightenPlaqueToTagColor(plaqueBg)
+        )}">${rotationPlanHtml(rotation, {
           share: false,
         })}</div>
       </div>
