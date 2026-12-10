@@ -1503,6 +1503,10 @@
     "rotations.apLimit": "每回合 AP",
     "rotations.apLimitOff": "不设",
     "rotations.apLimitHint": "超过该值的回合会被标出。每回合可用 AP 取决于队伍与关卡，请自行设定。",
+    "rotations.compare": "对比",
+    "rotations.compareBack": "返回",
+    "rotations.compareWith": "对比对象",
+    "rotations.compareNone": "再添加一个循环才能对比",
     "rotations.cardPanelHint": "把卡牌栏放到右侧面板",
     "rotations.cardDock": "底部栏"
   },
@@ -3010,6 +3014,10 @@
     "rotations.apLimit": "AP per round",
     "rotations.apLimitOff": "Off",
     "rotations.apLimitHint": "Rounds above this number are marked. AP per round depends on your team and the stage, so you set it.",
+    "rotations.compare": "Compare",
+    "rotations.compareBack": "Back",
+    "rotations.compareWith": "Compare with",
+    "rotations.compareNone": "Add another rotation to compare",
     "rotations.cardPanelHint": "Move the card tray into a side panel",
     "rotations.cardDock": "Bottom bar"
   },
@@ -4517,6 +4525,10 @@
     "rotations.apLimit": "AP mỗi lượt",
     "rotations.apLimitOff": "Tắt",
     "rotations.apLimitHint": "Lượt vượt quá số này sẽ được đánh dấu. AP mỗi lượt tuỳ đội hình và màn chơi nên bạn tự đặt.",
+    "rotations.compare": "So sánh",
+    "rotations.compareBack": "Quay lại",
+    "rotations.compareWith": "So với",
+    "rotations.compareNone": "Thêm một vận hành khác để so sánh",
     "rotations.cardPanelHint": "Đưa khay thẻ thành bảng bên phải",
     "rotations.cardDock": "Thanh dưới"
   }

@@ -1570,7 +1570,7 @@ async function initApp() {
       fetch("data/characters_by_afflatus.json").catch(() => null),
       fetch("data/character_reso_shape.json").catch(() => null),
       fetch("data/shape_patterns.json").catch(() => null),
-      fetch("content/i18n.json?v=20261210q").catch(() => null),
+      fetch("content/i18n.json?v=20261210r").catch(() => null),
       fetch("data/name_map.json").catch(() => null),
       fetch("data/psychube_id.json").catch(() => null),
       fetch("data/collab_character.json").catch(() => null),

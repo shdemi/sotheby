@@ -610,3 +610,63 @@ function rtWireApLimit(host) {
     });
   });
 }
+
+/* ---------------------------------------------------------------------------
+ * 7. Compare two rotations
+ *
+ * The plan pane splits in two: the open rotation on the left, any other one
+ * from the list on the right (stacked on a phone). Each side is a read-only
+ * plan at a smaller card size, with the AP count per round, so two teams or two
+ * versions of one team can be read round by round. Nothing is stored. */
+
+const RT_COMPARE_SCALE = 0.62;
+
+function rtCompareFill(col, rotation) {
+  const plaqueBg = rotationPlaqueColor(rotation);
+  col.style.setProperty("--rot-plaque-bg", plaqueBg);
+  col.style.setProperty("--rot-tag-color", brightenPlaqueToTagColor(plaqueBg));
+  col.innerHTML = rotationPlanHtml(rotation, { share: false });
+  col.querySelectorAll(".rot-scale-control, .rt-ap-limit").forEach((el) => el.remove());
+  const rounds = col.querySelector(".rot-rounds-body") || col.querySelector(".rot-rounds-column");
+  if (rounds) rounds.style.setProperty("--rot-scale", String(RT_COMPARE_SCALE));
+  const fit = () => {
+    fitRotationTuningNotes(col);
+    fitRotationTagPlates(col);
+    drawRotationConnectors(col);
+    if (typeof drawRoundNoteRail === "function") drawRoundNoteRail(col);
+  };
+  requestAnimationFrame(fit);
+  Promise.resolve(waitForExportImages(col)).then(() => requestAnimationFrame(fit));
+}
+
+function rtOpenCompare(host, rotation) {
+  const others = rotationEntries().filter((r) => r.uid !== rotation.uid);
+  const options = others.length
+    ? others.map((r) => `<option value="${escapeHtml(r.uid)}">${escapeHtml(r.name || r.id || "")}</option>`).join("")
+    : `<option value="" disabled selected>${escapeHtml(t("rotations.compareNone"))}</option>`;
+  host.innerHTML = `<div class="rt-compare">
+      <div class="rt-compare-bar">
+        <button type="button" class="btn btn-secondary btn-sm" data-rt-compare-close>‹ ${escapeHtml(t("rotations.compareBack"))}</button>
+        <label class="rt-compare-with">
+          <span>${escapeHtml(t("rotations.compareWith"))}</span>
+          <select class="rt-compare-pick"${others.length ? "" : " disabled"}>${options}</select>
+        </label>
+      </div>
+      <div class="rt-compare-grid">
+        <div class="rt-compare-col" data-side="a"></div>
+        <div class="rt-compare-col" data-side="b"></div>
+      </div>
+    </div>`;
+  host.scrollTop = 0;
+  const [colA, colB] = host.querySelectorAll(".rt-compare-col");
+  rtCompareFill(colA, rotation);
+  const pick = host.querySelector(".rt-compare-pick");
+  const showB = () => {
+    const other = pick.value ? rotationEntry(pick.value) : null;
+    if (other) rtCompareFill(colB, other);
+    else colB.innerHTML = guideEmptyState("rotations.compareNone");
+  };
+  showB();
+  pick.addEventListener("change", showB);
+  host.querySelector("[data-rt-compare-close]").addEventListener("click", () => renderRotationsDetail());
+}
