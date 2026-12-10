@@ -1570,7 +1570,7 @@ async function initApp() {
       fetch("data/characters_by_afflatus.json").catch(() => null),
       fetch("data/character_reso_shape.json").catch(() => null),
       fetch("data/shape_patterns.json").catch(() => null),
-      fetch("content/i18n.json?v=20261210l").catch(() => null),
+      fetch("content/i18n.json?v=20261210m").catch(() => null),
       fetch("data/name_map.json").catch(() => null),
       fetch("data/psychube_id.json").catch(() => null),
       fetch("data/collab_character.json").catch(() => null),
@@ -12609,9 +12609,12 @@ function rotationArchetypes(rotation) {
 function rotationsVisible() {
   const input = document.getElementById("rotations-search");
   const query = (input ? input.value : "").trim().toLowerCase();
-  return rotationEntries().filter((rotation) => {
+  const matches = rotationEntries().filter((rotation) => {
     const archetypes = rotationArchetypes(rotation);
-    if (rotationArchetypeFilter.size > 0 && !archetypes.some((a) => rotationArchetypeFilter.has(a))) return false;
+    // rotation-tools.js adds title colours and characters to the same filter set.
+    if (typeof rtFilterMatch === "function") {
+      if (!rtFilterMatch(rotation, rotationArchetypeFilter)) return false;
+    } else if (rotationArchetypeFilter.size > 0 && !archetypes.some((a) => rotationArchetypeFilter.has(a))) return false;
     if (!query) return true;
     const notesStr =
       typeof rotation.notes === "object" && rotation.notes !== null
@@ -12628,6 +12631,7 @@ function rotationsVisible() {
       .toLowerCase();
     return haystack.includes(query);
   });
+  return typeof rtSortRotations === "function" ? rtSortRotations(matches) : matches;
 }
 
 /**
@@ -12901,6 +12905,7 @@ function renderRotationPresets() {
 
 function renderRotations() {
   renderRotationFilters();
+  if (typeof rtDecorateRotationFilters === "function") rtDecorateRotationFilters();
 
   const list = document.getElementById("rotations-list");
   if (!list) return;

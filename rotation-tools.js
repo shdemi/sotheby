@@ -123,3 +123,163 @@ async function rtCopyShareLink(button, rotation) {
     button.classList.remove("is-done");
   }, 1600);
 }
+
+/* ---------------- 2. search, filters and sort ----------------
+ * The toolbar filter keeps one Set (rotationArchetypeFilter). Team types go in as
+ * they are; the extra rows added here put title colours in as "h:#HEX" and
+ * characters as "c:<name>", so the menu's own Clear and count cover them too. */
+
+const RT_SORT_KEY = "r1999_rotation_sort_v1";
+const RT_SORTS = ["default", "newest", "name"];
+let rtSort = (() => {
+  try {
+    return localStorage.getItem(RT_SORT_KEY) || "default";
+  } catch (e) {
+    return "default";
+  }
+})();
+
+/** Does a rotation pass the toolbar filter? Any ticked team type, any ticked colour, every ticked character. */
+function rtFilterMatch(rotation, active) {
+  if (!active || !active.size) return true;
+  const types = [];
+  const hues = [];
+  const chars = [];
+  active.forEach((value) => {
+    if (value.startsWith("h:")) hues.push(value.slice(2));
+    else if (value.startsWith("c:")) chars.push(value.slice(2));
+    else types.push(value);
+  });
+  if (types.length && !rotationArchetypes(rotation).some((tag) => types.includes(tag))) return false;
+  if (hues.length && !hues.includes(rotationPlaqueColor(rotation).toUpperCase())) return false;
+  if (chars.length) {
+    const names = rotationMembers(rotation).map((m) => m.character);
+    if (!chars.every((name) => names.includes(name))) return false;
+  }
+  return true;
+}
+
+/** When an entry joined the list, read off its uid (both kinds carry a base-36 Date.now()). */
+function rtEntryTime(rotation) {
+  const uid = String((rotation && rotation.uid) || "");
+  let m = /^preset-.*-([0-9a-z]{6,})$/.exec(uid);
+  if (m) return parseInt(m[1], 36) || 0;
+  m = /my-([0-9a-z]{8})/.exec(uid);
+  return m ? parseInt(m[1], 36) || 0 : 0;
+}
+
+/** The list in the chosen order. "default" is the user's own list order. */
+function rtSortRotations(list) {
+  const rows = list.map((rotation, index) => ({ rotation, index }));
+  const byName = (a, b) =>
+    String(a.rotation.name || a.rotation.id || "").localeCompare(String(b.rotation.name || b.rotation.id || ""), undefined, { sensitivity: "base" });
+  rows.sort((a, b) => {
+    const pin = typeof rtPinRank === "function" ? rtPinRank(a.rotation) - rtPinRank(b.rotation) : 0;
+    if (pin) return pin;
+    if (rtSort === "newest") return rtEntryTime(b.rotation) - rtEntryTime(a.rotation) || a.index - b.index;
+    if (rtSort === "name") return byName(a, b) || a.index - b.index;
+    if (rtSort === "fav" && typeof rtIsFavourite === "function") {
+      return Number(rtIsFavourite(b.rotation)) - Number(rtIsFavourite(a.rotation)) || a.index - b.index;
+    }
+    return a.index - b.index;
+  });
+  return rows.map((row) => row.rotation);
+}
+
+/** The sort menu in the list head; its labels follow the language. */
+function rtSyncSort() {
+  const select = document.getElementById("rotations-sort");
+  if (!select) return;
+  const sorts = typeof rtIsFavourite === "function" ? [...RT_SORTS, "fav"] : RT_SORTS;
+  if (!sorts.includes(rtSort)) rtSort = "default";
+  const keys = { default: "rotations.sortDefault", newest: "rotations.sortNewest", name: "rotations.sortName", fav: "rotations.sortFav" };
+  const html = sorts.map((key) => `<option value="${key}"${key === rtSort ? " selected" : ""}>${escapeHtml(t(keys[key]))}</option>`).join("");
+  if (select.dataset.html !== html) {
+    select.innerHTML = html;
+    select.dataset.html = html;
+  }
+  select.value = rtSort;
+  select.title = t("rotations.sort");
+  select.setAttribute("aria-label", t("rotations.sort"));
+  if (!select.dataset.wired) {
+    select.dataset.wired = "1";
+    select.addEventListener("change", () => {
+      rtSort = select.value;
+      try {
+        localStorage.setItem(RT_SORT_KEY, rtSort);
+      } catch (e) {}
+      const list = document.getElementById("rotations-list");
+      if (list) list.classList.add("is-quiet");
+      renderRotations();
+    });
+  }
+}
+
+/** Title colour and character rows under the team types in the toolbar filter. */
+function rtDecorateRotationFilters() {
+  rtSyncSort();
+  const host = document.getElementById("rotations-filters");
+  const menu = host && host.querySelector(".timeline-filter-menu");
+  if (!menu) return;
+  const active = rotationArchetypeFilter;
+
+  const names = [];
+  rotationEntries().forEach((rotation) =>
+    rotationMembers(rotation).forEach((m) => {
+      if (m.character && !names.includes(m.character)) names.push(m.character);
+    })
+  );
+  names.sort((a, b) => displayCharName(a).localeCompare(displayCharName(b)));
+  // A ticked character that left the list can no longer be unticked, so drop it.
+  [...active].forEach((value) => {
+    if (value.startsWith("c:") && !names.includes(value.slice(2))) active.delete(value);
+  });
+
+  const colours = (typeof RB_TITLE_COLORS !== "undefined" ? RB_TITLE_COLORS : [])
+    .map(
+      ([key, hex]) => `<label class="rt-filter-hue" title="${escapeHtml(t(`afflatus.${key}`))}">
+        <input type="checkbox" value="h:${hex}" />
+        <span class="rt-filter-swatch" style="background:${hex}"></span><span>${escapeHtml(t(`afflatus.${key}`))}</span>
+      </label>`
+    )
+    .join("");
+  const faces = names
+    .map(
+      (name) => `<label class="rt-filter-face" title="${escapeHtml(displayCharName(name))}">
+        <input type="checkbox" value="c:${escapeHtml(name)}" />
+        <img src="${escapeHtml(characterDb[name] || "")}" alt="${escapeHtml(displayCharName(name))}" loading="lazy" />
+      </label>`
+    )
+    .join("");
+  const html = `
+    <div class="rt-filter-row">
+      <div class="cn-dropdown-title nav-dropdown-head">${escapeHtml(t("rotations.titleColor"))}</div>
+      <div class="rt-filter-hues">${colours}</div>
+    </div>
+    ${
+      names.length
+        ? `<div class="rt-filter-row">
+             <div class="cn-dropdown-title nav-dropdown-head">${escapeHtml(t("rotations.filterChars"))}</div>
+             <div class="rt-filter-faces">${faces}</div>
+           </div>`
+        : ""
+    }`;
+
+  let extra = menu.querySelector(".rt-filter-extra");
+  if (!extra) {
+    extra = document.createElement("div");
+    extra.className = "rt-filter-extra";
+    menu.insertBefore(extra, menu.querySelector(".rotations-clear"));
+  }
+  if (extra.dataset.html !== html) {
+    extra.innerHTML = html;
+    extra.dataset.html = html;
+  }
+  extra.querySelectorAll("input").forEach((box) => {
+    box.checked = active.has(box.value);
+  });
+  const clear = menu.querySelector(".rotations-clear");
+  if (clear) clear.disabled = active.size === 0;
+  const label = host.querySelector(".rotation-filter-label");
+  if (label) label.textContent = t("rotations.filters") + (active.size ? ` (${active.size})` : "");
+}
