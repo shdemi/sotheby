@@ -328,6 +328,7 @@ before sanitising state, and merges duplicate targets with `mergePsychubeState()
   styles.css                 all styling (~283 KB, one file)
   themes.css                 GENERATED theme colours (`npm run theme`, scripts/theme/build.mjs, §16.12)
   rotation-export.js         rotation export helper
+  rotation-builder.js        visitors build their own rotations in the Rotations board (§16.15)
   filters.js                 filter groups as dropdowns (§16.9)
   serve.py                   dev server (HTTP, not file://)
   AGENTS.md                  this file
@@ -2561,6 +2562,14 @@ The board restyle tried on 2026-12-05 was dropped; it is kept on the branch
 
    They are dark tones (rails, bars, gradients); a tag still follows rule 8. Older code has its own bright text shades:
    the DMG Calc formula tokens (`.dmc-tok-aff-*` in `styles.css`) predate this rule and were left as they are.
+15. **Rotation builder** (`rotation-builder.js`, 2026-12-10, first version for the owner to test). Visitors make
+   their own rotations in the Rotations board: `+ New`, or `Copy & edit` on a preset. A custom rotation is a
+   `{ uid, custom }` entry in `localStorage["r1999_rotation_list_v1"]`, next to the `{ uid, presetId }` presets, and
+   is saved on every change. Building is tap-only (tap a card in the tray, then a slot or `+`), so it works on a
+   phone; Undo / Redo (Ctrl+Z / Ctrl+Y) last for the visit. Rounds are drawn by the plan's own `rotationSlotHtml`.
+   Rotations travel as the editor's `.rotation.json` (Export file / Import); an import is cleaned against our data
+   (unknown characters dropped, art paths must be `images/...`). Custom rotations have no share link (`/sim` takes a
+   preset id). Not edited in the builder yet: callouts, round notes, title colour, custom tag text.
 
 ---
 

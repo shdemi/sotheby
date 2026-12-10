@@ -569,6 +569,13 @@
         <button type="button" class="btn btn-secondary btn-sm rotations-presets-btn" id="rotations-presets-btn">
           <span data-i18n="rotations.presets">Presets</span>
         </button>
+        <button type="button" class="btn btn-secondary btn-sm rotations-create-btn" id="rotations-create-btn">
+          <span data-i18n="rotations.create">+ New</span>
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm rotations-import-btn" id="rotations-import-btn" data-i18n-title="rotations.importHint" title="Open a .rotation.json file">
+          <span data-i18n="rotations.import">Import</span>
+        </button>
+        <input type="file" id="rotations-import-input" accept=".json,application/json" multiple hidden />
         <div class="timeline-filter-wrap rotation-filter-wrap" id="rotations-filters"></div>
       </div>
       <div class="rotations-header-tools">
@@ -2428,6 +2435,20 @@
     </div>
   </div>
 
+  <!-- Rotation builder: character / psychube picker (rotation-builder.js) -->
+  <div id="rb-picker-modal" class="modal-backdrop rb-picker-backdrop" style="display: none;">
+    <div class="modal-card archetype-modal-card rb-picker-card">
+      <div class="archetype-modal-header">
+        <h2 class="archetype-modal-title"><span id="rb-picker-title">Choose a character</span></h2>
+        <button class="modal-close" id="rb-picker-close"><img src="images/random_icon/cross.png" alt="Close" class="modal-close-img" /></button>
+      </div>
+      <div class="modal-body archetype-modal-body rb-picker-body">
+        <input type="text" id="rb-picker-search" class="search-input rb-picker-search" autocomplete="off" />
+        <div class="rb-picker-grid" id="rb-picker-grid"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- Team Export PNG Modal -->
   <div id="team-export-modal" class="modal-backdrop team-nested-backdrop" style="display: none;">
     <div class="modal-card archetype-modal-card" style="max-width: 400px;">
@@ -2848,5 +2869,6 @@
   <script src="tracker.js?v=20261206b"></script>
   <script src="dmgcalc.js?v=20261207k"></script>
   <script src="leaderboard.js?v=20261209q"></script>
+  <script src="rotation-builder.js?v=20261210a"></script>
 </body>
 </html>

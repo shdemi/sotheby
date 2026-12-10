@@ -7505,7 +7505,7 @@ function setupTierCountTooltip() {
 // { name: { tags: [string], psychubes: [string], resonance: {label: code}, pattern, notes } }
 let buildsData = {};
 let rotationPresets = [];    // Bundled, read-only rotations shipped with the site
-let rotationList = [];       // The user's list: [{ uid, presetId }]
+let rotationList = [];       // The user's list: [{ uid, presetId }] or [{ uid, custom }] (rotation-builder.js)
 let guideSkills = {};        // { name: [{ skill, icon }] }
 let guideProgressions = {};  // { name: [{ badge, val }] }
 let specialCards = [];       // ["images/skills/760001.png", ...]
@@ -7656,7 +7656,12 @@ function loadRotationList() {
     const raw = localStorage.getItem(ROTATION_LIST_STORAGE_KEY);
     const parsed = raw ? JSON.parse(raw) : [];
     rotationList = Array.isArray(parsed)
-      ? parsed.filter((entry) => entry && typeof entry.uid === "string" && typeof entry.presetId === "string")
+      ? parsed.filter(
+          (entry) =>
+            entry &&
+            typeof entry.uid === "string" &&
+            (typeof entry.presetId === "string" || (entry.custom && typeof entry.custom === "object"))
+        )
       : [];
   } catch (e) {
     rotationList = [];
@@ -7679,6 +7684,8 @@ function rotationPresetById(presetId) {
 function rotationEntry(uid) {
   const entry = rotationList.find((item) => item.uid === uid);
   if (!entry) return null;
+  // A rotation the user built (rotation-builder.js) carries its own plan.
+  if (entry.custom) return { ...entry.custom, uid: entry.uid, presetId: null, isCustom: true };
   const preset = rotationPresetById(entry.presetId);
   if (!preset) return null;
   return { ...preset, uid: entry.uid, presetId: preset.id, isPreset: true };
@@ -7689,7 +7696,7 @@ function rotationEntries() {
 }
 
 function rotationPresetAdded(presetId) {
-  return rotationList.some((entry) => entry.presetId === presetId);
+  return rotationList.some((entry) => entry.presetId && entry.presetId === presetId);
 }
 
 /** Copies a preset into the user's list and returns the new entry's uid. */
@@ -12927,9 +12934,10 @@ function renderRotations() {
                   .join("")}
               </span>
               ${
-                rotation.isPreset || archetypes.length
+                rotation.isPreset || rotation.isCustom || archetypes.length
                   ? `<span class="rotation-card-tags">
                       ${rotation.isPreset ? `<span class="rotation-card-tag is-preset">${escapeHtml(t("rotations.preset"))}</span>` : ""}
+                      ${rotation.isCustom ? `<span class="rotation-card-tag is-mine">${escapeHtml(t("rotations.mine"))}</span>` : ""}
                       ${archetypes
                         .map((tag) => `<span class="rotation-card-tag">${escapeHtml(tag)}</span>`)
                         .join("")}
@@ -13681,6 +13689,12 @@ function renderRotationsDetail() {
   if (!host) return;
 
   const rotation = rotationEntry(rotationsSelected);
+  // The builder takes the pane while the user edits their own rotation.
+  if (rotation && rotation.isCustom && typeof rbIsBuilding === "function" && rbIsBuilding(rotation.uid)) {
+    renderRotationBuilder(host);
+    return;
+  }
+  host.classList.remove("is-building");
   if (!rotation) {
     host.style.removeProperty("--rot-plaque-bg");
     host.style.removeProperty("--rot-tag-color");
@@ -13691,8 +13705,10 @@ function renderRotationsDetail() {
   const plaqueBg = rotationPlaqueColor(rotation);
   host.style.setProperty("--rot-plaque-bg", plaqueBg);
   host.style.setProperty("--rot-tag-color", brightenPlaqueToTagColor(plaqueBg));
-  host.innerHTML = rotationPlanHtml(rotation);
+  // A share link names a preset, so the user's own rotations leave as a file instead.
+  host.innerHTML = rotationPlanHtml(rotation, { share: !rotation.isCustom });
   wireRotationPlan(host, rotation);
+  if (typeof rbDecoratePlan === "function") rbDecoratePlan(host, rotation);
 }
 
 /**

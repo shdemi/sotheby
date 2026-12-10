@@ -30839,3 +30839,673 @@ body.dmc-dragging * {
     font-size: 0.86rem;
   }
 }
+
+/* ================= Rotation builder (rotation-builder.js) =================
+   The user's own rotations, built inside the Rotations plan pane. Cards and
+   slots are the plan's own `.rot-*` markup; these rules only lay out the
+   builder around them. Tap-only: no drag and drop. */
+.rb-plan-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-bottom: -12px;
+}
+
+.rotations-detail.is-building {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.rb {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 100%;
+}
+
+.rb-head {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  background: rgb(var(--s-161616));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.rb-name {
+  flex: 1 1 220px;
+  min-width: 0;
+  height: 34px;
+  box-sizing: border-box;
+  padding: 0 12px;
+  background: rgba(17, 15, 12, 0.04);
+  border: 1px solid #D05126;
+  border-radius: 4px;
+  color: #ECE5D9;
+  font-family: var(--primary-font);
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.rb-name:focus {
+  border-color: #ED7D31;
+}
+
+.rb-head-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rb-btn {
+  white-space: nowrap;
+}
+
+.rb-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.rb-btn.is-danger {
+  color: rgb(var(--t-e07a6a));
+  border-color: #8A3B30;
+}
+
+.rb-saved {
+  font-size: 0.7rem;
+  color: rgb(var(--t-8f8a83));
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+
+.rb-saved.is-flash {
+  color: #ED7D31;
+}
+
+.rb-done {
+  min-width: 72px;
+}
+
+/* --- team --- */
+.rb-team {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.rb-member {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 8px;
+  background: rgb(var(--s-161616));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  min-width: 0;
+}
+
+.rb-member-face {
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: rgb(var(--s-111111));
+  border: 1px solid rgb(var(--s-3a3a3a));
+  cursor: pointer;
+}
+
+.rb-member-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rb-member.is-empty .rb-member-face {
+  border-style: dashed;
+  border-color: #6B665F;
+}
+
+.rb-member-face:hover {
+  border-color: #ED7D31;
+}
+
+.rb-plus {
+  font-size: 1.6rem;
+  color: rgb(var(--t-8f8a83));
+  line-height: 1;
+}
+
+.rb-member-clear {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: rgb(var(--t-8f8a83));
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.rb-member-clear:hover {
+  color: #ED7D31;
+}
+
+.rb-member-name {
+  max-width: 100%;
+  font-size: 0.74rem;
+  color: #ECE5D9;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rb-member.is-empty .rb-member-name {
+  color: rgb(var(--t-8f8a83));
+}
+
+.rb-member-chube {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  padding: 3px 6px;
+  background: transparent;
+  border: 1px solid rgb(var(--s-323232));
+  border-radius: 4px;
+  color: #B5B5B3;
+  font-size: 0.66rem;
+  cursor: pointer;
+}
+
+.rb-member-chube img {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.rb-member-chube span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rb-member-chube.is-empty {
+  border-style: dashed;
+  color: rgb(var(--t-8f8a83));
+}
+
+.rb-member-chube:hover {
+  border-color: #ED7D31;
+}
+
+.rb-portrait {
+  background: rgb(var(--s-111111));
+  color: #B5B5B3;
+  border: 1px solid rgb(var(--s-323232));
+  border-radius: 4px;
+  font-size: 0.66rem;
+  padding: 2px 4px;
+}
+
+/* --- details --- */
+.rb-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.rb-label {
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(var(--t-8f8a83));
+}
+
+.rb-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rb-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  background: transparent;
+  border: 1px solid rgb(var(--s-3a3a3a));
+  border-radius: 4px;
+  color: #B5B5B3;
+  font-size: 0.7rem;
+  font-family: var(--primary-font);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.rb-chip img {
+  width: 18px;
+  height: 18px;
+}
+
+.rb-chip:hover {
+  border-color: #B5B5B3;
+  color: #ECE5D9;
+}
+
+/* Rule 8: a chip's colour goes on its border and text, not its background. */
+.rb-chip.is-on {
+  border-color: #ED7D31;
+  color: #ED7D31;
+}
+
+.rb-notes {
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  min-height: 52px;
+  padding: 8px 10px;
+  background: rgb(var(--s-111111));
+  border: 1px solid rgb(var(--s-323232));
+  border-radius: 4px;
+  color: #ECE5D9;
+  font-family: var(--primary-font);
+  font-size: 0.78rem;
+}
+
+.rb-notes:focus {
+  outline: none;
+  border-color: #D05126;
+}
+
+/* --- rounds --- */
+.rb-rounds {
+  display: flex;
+  flex-direction: column;
+  gap: calc(10px * var(--rot-scale, 1));
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.rb-round {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 12px;
+  width: max-content;
+  min-width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  background: rgb(var(--s-161616));
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 2px;
+}
+
+.rb-round > .rot-round-no {
+  margin-top: 0;
+  grid-row: auto;
+}
+
+.rb-round-slots.rot-round-slots {
+  grid-column: auto;
+  grid-row: auto;
+  align-items: flex-end;
+  padding-top: calc(26px * var(--rot-scale, 1));
+}
+
+.rb-slot {
+  padding: 2px;
+  margin: -2px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+
+.rb-slot:hover {
+  border-color: #6B665F;
+}
+
+.rb-slot.is-selected {
+  border-color: #ED7D31;
+  box-shadow: 0 0 0 1px #ED7D31;
+}
+
+.rb-rounds.is-armed .rb-slot {
+  border-color: #6B665F;
+  border-style: dashed;
+}
+
+.rb-rounds.is-armed .rb-slot:hover {
+  border-color: #ED7D31;
+}
+
+.rb-add {
+  align-self: center;
+  width: calc(54px * var(--rot-scale, 1));
+  height: calc(80px * var(--rot-scale, 1));
+  min-width: 34px;
+  min-height: 48px;
+  padding: 0;
+  background: transparent;
+  border: 1px dashed #6B665F;
+  border-radius: 4px;
+  color: rgb(var(--t-8f8a83));
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+.rb-add:hover,
+.rb-add.is-target {
+  border-color: #ED7D31;
+  color: #ED7D31;
+}
+
+.rb-round-tools {
+  display: flex;
+  gap: 2px;
+}
+
+.rb-icon {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid rgb(var(--s-323232));
+  border-radius: 4px;
+  color: #B5B5B3;
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+
+.rb-icon:hover:not(:disabled) {
+  border-color: #B5B5B3;
+  color: #ECE5D9;
+}
+
+.rb-icon:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.rb-icon.is-danger:hover {
+  border-color: #E07A6A;
+  color: rgb(var(--t-e07a6a));
+}
+
+.rb-add-round {
+  align-self: flex-start;
+  margin-top: 10px;
+}
+
+/* --- tray: the cards to place, or the selected slot's tools --- */
+.rb-tray {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  margin-top: auto;
+  padding: 10px 0 12px;
+  background: rgb(var(--s-111111));
+  border-top: 1px solid #ED7D31;
+  box-shadow: 0 -8px 18px rgba(0, 0, 0, calc(0.35 * var(--shadow-a)));
+}
+
+.rb-tray-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.rb-tray-tabs {
+  display: flex;
+  gap: 6px;
+}
+
+.rb-tray-tab {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  overflow: hidden;
+  background: rgb(var(--s-161616));
+  border: 1px solid rgb(var(--s-323232));
+  border-radius: 4px;
+  cursor: pointer;
+  opacity: 0.6;
+}
+
+.rb-tray-tab img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rb-tray-tab.is-text {
+  width: auto;
+  padding: 0 10px;
+  color: #B5B5B3;
+  font-size: 0.7rem;
+  font-family: var(--primary-font);
+}
+
+.rb-tray-tab.is-on {
+  border-color: #ED7D31;
+  opacity: 1;
+}
+
+.rb-tray-msg {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.rb-tray-hint {
+  margin: 0;
+  font-size: 0.72rem;
+  color: rgb(var(--t-8f8a83));
+}
+
+.rb-tray-hint.is-armed {
+  color: #ED7D31;
+}
+
+.rb-tray-cards {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 2px 2px;
+  align-items: flex-end;
+}
+
+.rb-tray-card {
+  flex: none;
+  padding: 3px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.rb-tray-card:hover {
+  border-color: #6B665F;
+}
+
+.rb-tray-card.is-armed {
+  border-color: #ED7D31;
+  box-shadow: 0 0 0 1px #ED7D31;
+  transform: translateY(-3px);
+}
+
+.rb-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.rb-tools-gap {
+  flex: 1;
+}
+
+.rb-seg {
+  display: inline-flex;
+  border: 1px solid rgb(var(--s-3a3a3a));
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.rb-seg-btn {
+  padding: 4px 10px;
+  background: transparent;
+  border: none;
+  border-right: 1px solid rgb(var(--s-3a3a3a));
+  color: #B5B5B3;
+  font-size: 0.7rem;
+  font-family: var(--primary-font);
+  cursor: pointer;
+}
+
+.rb-seg-btn:last-child {
+  border-right: none;
+}
+
+/* A switch keeps its filled selected state (rule 8). */
+.rb-seg-btn.is-on {
+  background: #ED7D31;
+  color: #111111;
+}
+
+/* --- picker modal --- */
+.rb-picker-card {
+  width: min(720px, 94vw);
+  max-height: 86vh;
+}
+
+.rb-picker-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+}
+
+.rb-picker-search.search-input {
+  width: 100%;
+}
+
+.rb-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 8px;
+  overflow-y: auto;
+  max-height: 62vh;
+  padding: 2px;
+}
+
+.rb-pick {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 4px;
+  background: rgb(var(--s-161616));
+  border: 1px solid rgb(var(--s-323232));
+  border-radius: 4px;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.rb-pick:hover {
+  border-color: #ED7D31;
+}
+
+.rb-pick-img {
+  width: 60px;
+  height: 60px;
+  display: block;
+  border-bottom: 2px solid var(--rb-rarity, rgb(var(--s-3a3a3a)));
+  overflow: hidden;
+}
+
+.rb-pick-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rb-pick.is-none .rb-pick-img {
+  border: 1px dashed #6B665F;
+  box-sizing: border-box;
+}
+
+.rb-pick-name {
+  max-width: 100%;
+  font-size: 0.64rem;
+  color: #ECE5D9;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rotation-card-tag.is-mine {
+  border-color: rgba(40, 102, 56, 0.6);
+  color: #1F4F2B;
+}
+
+@media (max-width: 768px) {
+  .rb-head-tools {
+    width: 100%;
+  }
+  .rb-head-tools .rb-btn span {
+    display: none;
+  }
+  .rb-done {
+    margin-left: auto;
+  }
+  .rb-team {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rb-tray {
+    padding: 8px 0 10px;
+  }
+  .rb-round {
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: 6px;
+  }
+  .rb-round-tools {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+  }
+  .rb-picker-grid {
+    grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+  }
+  .rb-pick-img {
+    width: 50px;
+    height: 50px;
+  }
+}
