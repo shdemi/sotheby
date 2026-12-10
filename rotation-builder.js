@@ -40,6 +40,9 @@ const RB_TAGS = [
 const RB_CARD_KEYS = ["character", "skill", "icon", "special", "frame", "preferred", "surface"];
 const RB_ART_PATH = /^images\/[\w\-./ ]+\.(png|webp|jpg)$/i;
 
+/** "1" when the user moved the card tray into a side panel (wide screens only). */
+const RB_PANEL_KEY = "r1999_rotation_builder_panel_v1";
+
 /** Builder state for the open rotation. `uid` null means the builder is closed. */
 const rb = {
   uid: null,
@@ -51,6 +54,13 @@ const rb = {
   picker: null, // { kind: "character" | "psychube", slot }
   note: null, // { r, i } the card callout being edited
   notePick: 0, // 1 = waiting for the first card, 2 = for the last card
+  panel: (() => {
+    try {
+      return localStorage.getItem(RB_PANEL_KEY) === "1";
+    } catch (err) {
+      return false;
+    }
+  })(), // the card tray shows as a side panel on wide screens
 };
 
 /* ---------------- list entries ---------------- */
@@ -306,6 +316,9 @@ function rbRender() {
     setTimeout(() => root.classList.remove("is-opening"), 900);
   }
 
+  // Wide screens can show the card tray as a side panel (the toggle sits by the size slider).
+  root.classList.toggle("is-panel", !!rb.panel);
+  rbFitPanel();
   const trayScroll = root.querySelector(".rb-tray-cards")?.scrollTop || 0;
   const parts = [
     ["head", rbHeadHtml],
@@ -339,6 +352,13 @@ function rbRender() {
   }
   const tray = root.querySelector(".rb-tray-cards");
   if (tray && tray.scrollTop !== trayScroll) tray.scrollTop = trayScroll;
+}
+
+/** The side panel fills the pane's height under the sticky name bar (72px), minus a small gap. */
+function rbFitPanel() {
+  const host = document.getElementById("rotations-detail");
+  if (!host || !rb.panel) return;
+  host.style.setProperty("--rb-panel-h", `${Math.max(280, host.clientHeight - 72 - 16)}px`);
 }
 
 /** Re-draws the rotation list without replaying the cards' entrance animation. */
@@ -480,7 +500,13 @@ function rbRoundsHtml(rotation) {
            <span class="rot-scale-label">${escapeHtml(t("rotations.size"))}:</span>
            <input type="range" class="rot-scale-slider rb-scale" min="0.4" max="1.2" step="0.05" value="${rotationRoundsScale}" aria-label="${escapeHtml(t("rotations.size"))}" />
            <span class="rot-scale-val rb-scale-val">${Math.round(rotationRoundsScale * 100)}%</span>
-         </div>`
+         </div>
+         <button type="button" class="rb-panel-toggle${rb.panel ? " is-on" : ""}" data-rb="panel" aria-pressed="${rb.panel ? "true" : "false"}" title="${escapeHtml(t("rotations.cardPanelHint"))}">
+           <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5" fill="none" stroke="currentColor"/>${
+             rb.panel ? `<rect x="2" y="10" width="12" height="3" fill="currentColor"/>` : `<rect x="10" y="3" width="4" height="10" fill="currentColor"/>`
+           }</svg>
+           <span>${escapeHtml(t(rb.panel ? "rotations.cardDock" : "rotations.cardPanel"))}</span>
+         </button>`
       )}
       <div class="rb-rounds${armed ? " is-armed" : ""}" style="--rot-scale: ${rotationRoundsScale}">
         ${roundsHtml}
@@ -925,6 +951,12 @@ function rbAction(name) {
     case "disarm":
       rb.armed = null;
       return rbRender();
+    case "panel":
+      rb.panel = !rb.panel;
+      try {
+        localStorage.setItem(RB_PANEL_KEY, rb.panel ? "1" : "0");
+      } catch (err) {}
+      return rbRender();
     case "deselect":
       rb.sel = null;
       return rbRender();
@@ -1350,6 +1382,7 @@ function rbDecoratePlan(host, rotation) {
 function setupRotationBuilder() {
   const create = document.getElementById("rotations-create-btn");
   if (create) create.addEventListener("click", rbCreate);
+  window.addEventListener("resize", rbFitPanel);
 
   const importBtn = document.getElementById("rotations-import-btn");
   const importInput = document.getElementById("rotations-import-input");

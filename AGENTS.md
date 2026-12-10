@@ -2574,7 +2574,11 @@ The board restyle tried on 2026-12-05 was dropped; it is kept on the branch
    Card callouts (`round.annotations`, bracket / box / fork) are edited in the builder (✎ on a round, tap the
    first and last card) and drawn by the plan's own `drawRotationConnectors`. Not edited yet: round notes, title
    colour. Hover / selection use the team colour (`--rot-tag-color`) and never move a card.
-   `images/card_modulo/Move.png` is the owner's Figma Move card (node 939:20131), scaled to 164×217.
+   `images/card_modulo/Move.png` is the owner's Figma Move card (node 939:20131), scaled to 164×217;
+   `Any.png` is drawn from it (same frame, "Any" + dashed ring). Both are redrawn under old paths, so
+   `ROT_ART_VERSION` in app.js adds `?v=` to their src: bump it when you redraw one of them.
+   Wide screens (≥1200px) get a "Card panel" toggle by the size slider: the tray moves into a sticky 340px
+   side panel (`.rb.is-panel`, height from `rbFitPanel`); the choice is kept in `r1999_rotation_builder_panel_v1`.
 
 ---
 

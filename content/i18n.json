@@ -1476,7 +1476,10 @@
     "rotations.pickLast": "再点最后一张卡（或再点同一张）。",
     "rotations.noteRange": "第 {a}–{b} 张卡",
     "rotations.deleteNote": "删除注释",
-    "rotations.size": "大小"
+    "rotations.size": "大小",
+    "rotations.cardPanel": "卡牌面板",
+    "rotations.cardPanelHint": "把卡牌栏放到右侧面板",
+    "rotations.cardDock": "底部栏"
   },
   "en": {
     "timeline.view": "View",
@@ -2955,7 +2958,10 @@
     "rotations.pickLast": "Now tap the last card (or the same one again).",
     "rotations.noteRange": "Cards {a}–{b}",
     "rotations.deleteNote": "Delete note",
-    "rotations.size": "Size"
+    "rotations.size": "Size",
+    "rotations.cardPanel": "Card panel",
+    "rotations.cardPanelHint": "Move the card tray into a side panel",
+    "rotations.cardDock": "Bottom bar"
   },
   "vi": {
     "timeline.view": "Kiểu xem",
@@ -4434,6 +4440,9 @@
     "rotations.pickLast": "Giờ bấm thẻ cuối (hoặc bấm lại thẻ đó).",
     "rotations.noteRange": "Thẻ {a}–{b}",
     "rotations.deleteNote": "Xoá ghi chú",
-    "rotations.size": "Cỡ"
+    "rotations.size": "Cỡ",
+    "rotations.cardPanel": "Bảng thẻ",
+    "rotations.cardPanelHint": "Đưa khay thẻ thành bảng bên phải",
+    "rotations.cardDock": "Thanh dưới"
   }
 }

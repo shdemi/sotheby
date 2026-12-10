@@ -13078,10 +13078,16 @@ function rotationCardIsEnergy(card) {
   return !!(card && typeof card.special === "string" && /\/780\d+\.png$/i.test(card.special));
 }
 
+/** Special card art that was redrawn under the same path: the query makes browsers fetch it again. */
+const ROT_ART_VERSION = {
+  "images/card_modulo/Move.png": "20261210",
+  "images/card_modulo/Any.png": "20261210",
+};
+
 /** A card's art: a special card is its own image, else the pinned icon wins. */
 function rotationCardArtSrc(card) {
   if (!card) return "";
-  if (card.special) return card.special;
+  if (card.special) return ROT_ART_VERSION[card.special] ? `${card.special}?v=${ROT_ART_VERSION[card.special]}` : card.special;
   return card.icon || guideSkillIcon(resolveCharacterName(card.character) || card.character, card.skill);
 }
 

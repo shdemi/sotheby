@@ -31683,3 +31683,86 @@ body.dmc-dragging * {
     height: 50px;
   }
 }
+
+/* --- card panel: on wide screens the tray can leave the bottom and sit beside the rounds --- */
+.rb-panel-toggle {
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  .rb-panel-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 26px;
+    margin-left: 14px;
+    padding: 0 10px;
+    background: transparent;
+    border: 1px solid rgb(var(--s-3a3a3a));
+    border-radius: 4px;
+    color: #B5B5B3;
+    font-family: var(--primary-font);
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .rb-panel-toggle:hover,
+  .rb-panel-toggle.is-on {
+    border-color: #ED7D31;
+    color: #ED7D31;
+  }
+  /* The tray keeps its place in the column (right after the name bar) but moves into a
+     340px gutter on the right; its negative bottom margin takes it out of the flow, so the
+     rounds start under the name bar, and sticky keeps it in view while they scroll. */
+  .rb.is-panel {
+    /* --rb-panel-h is set on the pane by rbFitPanel(); the fallback is only for the first frame. */
+    padding-right: 360px;
+  }
+  .rb.is-panel > [data-rb-part="head"] {
+    order: -2;
+    margin-right: -360px;
+  }
+  .rb.is-panel > [data-rb-part="tray"] {
+    order: -1;
+    position: sticky;
+    top: 72px; /* below the sticky name bar */
+    bottom: auto;
+    align-self: flex-end;
+    flex: none;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    width: 340px;
+    height: var(--rb-panel-h, calc(100vh - 270px));
+    margin: 0 -360px calc(-1 * var(--rb-panel-h, calc(100vh - 270px)) - 20px) 0;
+    overflow-y: auto;
+    border-bottom: 1px solid #ED7D31;
+    border-radius: 4px;
+    box-shadow: none;
+  }
+  .rb.is-panel .rb-tray-msg {
+    flex: 1 0 100%;
+  }
+  .rb.is-panel .rb-tray-cards {
+    --rot-scale: 0.7 !important; /* a little larger than in the bar: the panel has room */
+    align-content: flex-start;
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+  }
+  .rb.is-panel .rb-tools {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .rb.is-panel .rb-tools-group + .rb-tools-group {
+    padding-top: 10px;
+    padding-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-left: none;
+  }
+  .rb.is-panel .rb-tools-end {
+    margin-left: 0;
+    justify-content: flex-end;
+  }
+}
