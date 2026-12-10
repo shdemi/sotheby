@@ -2569,7 +2569,9 @@ The board restyle tried on 2026-12-05 was dropped; it is kept on the branch
    phone; Undo / Redo (Ctrl+Z / Ctrl+Y) last for the visit. Rounds are drawn by the plan's own `rotationSlotHtml`.
    Rotations travel as the editor's `.rotation.json` (Export file / Import); an import is cleaned against our data
    (unknown characters dropped, art paths must be `images/...`). Custom rotations have no share link (`/sim` takes a
-   preset id). Not edited in the builder yet: callouts, round notes, title colour, custom tag text.
+   preset id). Slot tags: AP Free, Precast, Custom (with text); card: Ultimate, Ramona surface; the tray's
+   Other tab has the editor's action cards (Any, Move, Generate, Remove, Refresh, Merge) and 15 Energy cards.
+   Not edited in the builder yet: callouts, round notes, title colour.
 
 ---
 
