@@ -1394,10 +1394,12 @@ function rbDecoratePlan(host, rotation) {
         ["edit", "✎ " + t("rotations.edit"), "btn-primary"],
         ["duplicate", t("rotations.duplicate"), "btn-secondary"],
         ["share", "🔗 " + t("rotations.shareLink"), "btn-secondary"],
+        ["png", "⤓ " + t("rotations.exportPng"), "btn-secondary"],
         ["export", "⤓ " + t("rotations.exportFile"), "btn-secondary"],
       ]
     : [
         ["copy", "✎ " + t("rotations.copyToEdit"), "btn-secondary"],
+        ["png", "⤓ " + t("rotations.exportPng"), "btn-secondary"],
         ["export", "⤓ " + t("rotations.exportFile"), "btn-secondary"],
       ];
   bar.innerHTML = buttons
@@ -1412,6 +1414,7 @@ function rbDecoratePlan(host, rotation) {
     else if (key === "copy") rbDuplicate(rotation, { edit: true });
     else if (key === "export") rbExport(rotation);
     else if (key === "share" && typeof rtCopyShareLink === "function") rtCopyShareLink(btn, rotation);
+    else if (key === "png" && typeof rtExportPng === "function") rtExportPng(rotation, btn);
   });
   host.insertBefore(bar, host.firstChild);
 }

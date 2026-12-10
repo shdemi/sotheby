@@ -389,3 +389,88 @@ function setupRotationTools() {
 
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setupRotationTools);
 else setupRotationTools();
+
+/* ---------------- 4. PNG export ----------------
+ * The plan is drawn offscreen at a fixed desktop width with the app's own markup
+ * and CSS, then html2canvas takes it. The picture is always the Gray theme: the
+ * clone html2canvas renders gets data-theme="gray", so the live page never
+ * switches theme. */
+
+const RT_EXPORT_WIDTH = 1100;
+
+function rtSlug(text) {
+  return (
+    String(text || "rotation")
+      .normalize("NFKD")
+      .replace(/[̀-ͯ]/g, "")
+      .replace(/[^\p{L}\p{N}]+/gu, "_")
+      .replace(/^_+|_+$/g, "")
+      .slice(0, 60) || "rotation"
+  );
+}
+
+async function rtExportPng(rotation, button) {
+  if (!rotation || typeof html2canvas !== "function") {
+    if (button) button.textContent = t("rotations.exportFailed");
+    return;
+  }
+  const label = button ? button.textContent : "";
+  if (button) {
+    button.disabled = true;
+    button.textContent = t("rotations.exporting");
+  }
+  const stage = document.createElement("div");
+  stage.className = "rotations-detail rt-export-stage";
+  const plaqueBg = rotationPlaqueColor(rotation);
+  stage.style.setProperty("--rot-plaque-bg", plaqueBg);
+  stage.style.setProperty("--rot-tag-color", brightenPlaqueToTagColor(plaqueBg));
+  stage.style.width = `${RT_EXPORT_WIDTH}px`;
+  stage.innerHTML = `${rotationPlanHtml(rotation, { share: false })}
+    <div class="rt-export-foot">sothebymansion.com</div>`;
+  // The plan prints at 100% whatever the reader's size slider says.
+  stage.querySelectorAll(".rot-scale-control").forEach((el) => el.remove());
+  const rounds = stage.querySelector(".rot-rounds-body") || stage.querySelector(".rot-rounds-column");
+  if (rounds) rounds.style.setProperty("--rot-scale", "1");
+  document.body.appendChild(stage);
+
+  try {
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    await waitForExportImages(stage);
+    fitRotationTuningNotes(stage);
+    fitRotationTagPlates(stage);
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    drawRotationConnectors(stage);
+    if (typeof drawRoundNoteRail === "function") drawRoundNoteRail(stage);
+
+    const maxDim = Math.max(stage.offsetWidth, stage.offsetHeight);
+    const scale = maxDim * 2 > 8000 ? Math.max(1, Math.floor((8000 / maxDim) * 100) / 100) : 2;
+    const canvas = await html2canvas(stage, {
+      backgroundColor: null,
+      scale,
+      useCORS: true,
+      logging: false,
+      scrollX: 0,
+      scrollY: 0,
+      windowWidth: Math.max(window.innerWidth, RT_EXPORT_WIDTH + 100),
+      onclone: (clonedDoc) => {
+        clonedDoc.documentElement.setAttribute("data-theme", "gray"); // the PNG is always Gray
+        clonedDoc.querySelectorAll(".rt-export-stage img").forEach((img) => img.removeAttribute("loading"));
+      },
+    });
+    let blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+    if (!blob) blob = await (await fetch(canvas.toDataURL("image/png"))).blob();
+    deliverExportBlob(blob, `${rtSlug(rotation.name || rotation.id)}.png`);
+    if (button) button.textContent = t("rotations.exportSaved");
+  } catch (error) {
+    console.error("Rotation PNG export failed", error);
+    if (button) button.textContent = t("rotations.exportFailed");
+  } finally {
+    stage.remove();
+    if (button) {
+      setTimeout(() => {
+        button.textContent = label;
+        button.disabled = false;
+      }, 1600);
+    }
+  }
+}

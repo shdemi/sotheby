@@ -31924,3 +31924,26 @@ body.dmc-dragging * {
 .rt-mark.is-pin.is-on {
   color: #a84e2a;
 }
+
+/* --- PNG export stage (rotation-tools.js): offscreen, full height, flat ground --- */
+.rotations-detail.rt-export-stage {
+  position: fixed;
+  top: 0;
+  left: -20000px;
+  flex: none;
+  height: auto;
+  max-height: none;
+  overflow: visible;
+  padding: 28px 32px 20px;
+  background: rgb(var(--s-1b1613));
+  pointer-events: none;
+  z-index: -1;
+}
+
+.rt-export-foot {
+  align-self: flex-end;
+  font-family: var(--primary-font);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: rgb(var(--t-8f8a83));
+}
