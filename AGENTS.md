@@ -329,6 +329,7 @@ before sanitising state, and merges duplicate targets with `mergePsychubeState()
   themes.css                 GENERATED theme colours (`npm run theme`, scripts/theme/build.mjs, §16.12)
   rotation-export.js         rotation export helper
   rotation-builder.js        visitors build their own rotations in the Rotations board (§16.15)
+  rotation-tools.js          share codes, sort/filter, marks, PNG export, AP count, compare for rotations (§16.15)
   filters.js                 filter groups as dropdowns (§16.9)
   serve.py                   dev server (HTTP, not file://)
   AGENTS.md                  this file
@@ -2568,8 +2569,7 @@ The board restyle tried on 2026-12-05 was dropped; it is kept on the branch
    is saved on every change. Building is tap-only (tap a card in the tray, then a slot or `+`), so it works on a
    phone; Undo / Redo (Ctrl+Z / Ctrl+Y) last for the visit. Rounds are drawn by the plan's own `rotationSlotHtml`.
    Rotations travel as the editor's `.rotation.json` (Export file / Import); an import is cleaned against our data
-   (unknown characters dropped, art paths must be `images/...`). Custom rotations have no share link (`/sim` takes a
-   preset id). Slot tags: AP Free, Precast, Custom (with text); card: Ultimate, Ramona surface; the tray's
+   (unknown characters dropped, art paths must be `images/...`). Custom rotations share through the `#rc=` code below. Slot tags: AP Free, Precast, Custom (with text); card: Ultimate, Ramona surface; the tray's
    Other tab has the editor's action cards (Any, Move, Generate, Remove, Refresh, Merge) and 15 Energy cards.
    Card callouts (`round.annotations`, bracket / box / fork) are edited in the builder (✎ on a round, tap the
    first and last card) and drawn by the plan's own `drawRotationConnectors`. Title colour: the Editor's six afflatus swatches (`RB_TITLE_COLORS`, saved as `plaqueColor`; unsaved
@@ -2582,6 +2582,20 @@ The board restyle tried on 2026-12-05 was dropped; it is kept on the branch
    Empty slots and the builder's + are exactly a card's box (84px × 288/376, same `.rot-slot.is-empty` markup), so
    they share the cards' top and bottom; only Ultimate cards stand taller. `guideSkillsFor` falls back to
    `data/character_skills.json` for a character `content/guide_skills.json` does not list yet.
+   **`rotation-tools.js`** (loaded after rotation-builder.js, same globals) adds, for presets and custom rotations:
+   - Share link: `/sim?lang=xx#rc=<code>`, code = `z` + base64url(deflate-raw JSON) or `j` + base64url(JSON), no
+     server. The sim page shows "Save to my rotations"; the saved copy opens through
+     `sessionStorage["r1999_rotation_open_v1"]`. `isSimPage` also accepts a `#rc=` hash.
+   - Sort (`#rotations-sort`, kept in `r1999_rotation_sort_v1`) and extra filter rows in the Filters menu: my
+     characters (`o:owned`), title colour (`h:#HEX`), characters (`c:name`, all must match); plain values stay team types.
+   - Favourite / pin marks (`r1999_rotation_marks_v1` = `{fav:[], pin:[]}`, keys `p:<presetId>` / `u:<uid>`); pins sort first.
+   - PNG export (`rtExportPng`): an offscreen 1100px plan drawn by html2canvas, always in the Gray theme (set on the
+     cloned document only).
+   - Owned characters: from the Suitcase (`userRoster[name].owned`); missing members are greyed with a "missing N" tag.
+   - AP per round under each round number: AP slot (normal / OR) = 1, 1/4 AP = ¼; AP Free, Precast, Energy cards,
+     text and tuning = 0. AP per round depends on team and stage, so there is no fixed rule: the user may set a
+     limit (`r1999_rotation_ap_limit_v1`, off by default) and rounds above it are marked.
+   - Compare: the plan pane splits into two read-only plans (stacked under 900px).
 
 ---
 
