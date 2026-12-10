@@ -1570,7 +1570,7 @@ async function initApp() {
       fetch("data/characters_by_afflatus.json").catch(() => null),
       fetch("data/character_reso_shape.json").catch(() => null),
       fetch("data/shape_patterns.json").catch(() => null),
-      fetch("content/i18n.json?v=20261210m").catch(() => null),
+      fetch("content/i18n.json?v=20261210n").catch(() => null),
       fetch("data/name_map.json").catch(() => null),
       fetch("data/psychube_id.json").catch(() => null),
       fetch("data/collab_character.json").catch(() => null),
@@ -12848,7 +12848,7 @@ function renderRotationPresets() {
   host.innerHTML = rotationPresets.length === 0
     ? guideEmptyState("rotations.presetsEmpty")
     : filtered.length
-      ? filtered
+      ? (typeof rtSortPresets === "function" ? rtSortPresets(filtered) : filtered)
           .map((preset) => {
             const added = rotationPresetAdded(preset.id);
             const members = rotationMembers(preset);
@@ -12865,6 +12865,7 @@ function renderRotationPresets() {
                         )}.png" alt="" title="${escapeHtml(tuning)}" />`
                       : ""
                   }
+                  ${typeof rtMarksHtml === "function" ? rtMarksHtml(preset) : ""}
                 </span>
                 <span class="rotation-card-team">
                   ${members
@@ -12941,6 +12942,7 @@ function renderRotations() {
                       )}.png" alt="" title="${escapeHtml(tuning)}" />`
                     : ""
                 }
+                ${typeof rtMarksHtml === "function" ? rtMarksHtml(rotation) : ""}
                 <button type="button" class="rotation-card-remove" data-remove="${escapeHtml(
                   rotation.uid
                 )}" title="${escapeHtml(t("rotations.remove"))}" aria-label="${escapeHtml(t("rotations.remove"))}">×</button>
@@ -12976,7 +12978,7 @@ function renderRotations() {
   list.querySelectorAll(".rotation-card").forEach((card) => {
     const open = () => openRotationDetail(card.dataset.uid);
     card.addEventListener("click", (e) => {
-      if (e.target.closest(".rotation-card-remove")) return;
+      if (e.target.closest(".rotation-card-remove, .rt-mark")) return;
       open();
     });
     card.addEventListener("keydown", (e) => {

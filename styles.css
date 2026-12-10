@@ -31890,3 +31890,37 @@ body.dmc-dragging * {
   color: #ED7D31;
   opacity: 1;
 }
+
+/* --- star and pin on list and preset cards (parchment, so dark ink) --- */
+.rt-marks {
+  display: inline-flex;
+  gap: 2px;
+  flex: none;
+}
+
+.rt-mark {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid transparent;
+  color: rgba(58, 51, 44, 0.35);
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.rt-mark:hover {
+  color: #3a332c;
+  border-color: rgba(var(--s-3a332c), 0.3);
+}
+
+.rt-mark.is-fav.is-on {
+  color: rgb(var(--t-c4892b));
+}
+
+.rt-mark.is-pin.is-on {
+  color: #a84e2a;
+}

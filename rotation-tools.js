@@ -283,3 +283,109 @@ function rtDecorateRotationFilters() {
   const label = host.querySelector(".rotation-filter-label");
   if (label) label.textContent = t("rotations.filters") + (active.size ? ` (${active.size})` : "");
 }
+
+/* ---------------- 3. favourites and pins ----------------
+ * One key per rotation: "p:<presetId>" for a site preset (so a star given in the
+ * Presets window follows it into the list), "u:<uid>" for the user's own. Pinned
+ * rotations always lead the list and the Presets window, whatever the sort. */
+
+const RT_MARKS_KEY = "r1999_rotation_marks_v1";
+const rtMarks = (() => {
+  try {
+    const raw = JSON.parse(localStorage.getItem(RT_MARKS_KEY) || "{}");
+    return {
+      fav: new Set(Array.isArray(raw.fav) ? raw.fav.filter((k) => typeof k === "string") : []),
+      pin: new Set(Array.isArray(raw.pin) ? raw.pin.filter((k) => typeof k === "string") : []),
+    };
+  } catch (e) {
+    return { fav: new Set(), pin: new Set() };
+  }
+})();
+
+function rtSaveMarks() {
+  try {
+    localStorage.setItem(RT_MARKS_KEY, JSON.stringify({ fav: [...rtMarks.fav], pin: [...rtMarks.pin] }));
+  } catch (e) {}
+}
+
+function rtMarkKey(rotation) {
+  if (!rotation) return "";
+  if (rotation.isCustom) return `u:${rotation.uid}`;
+  const presetId = rotation.presetId || rotation.id;
+  return presetId ? `p:${presetId}` : "";
+}
+
+function rtIsFavourite(rotation) {
+  return rtMarks.fav.has(rtMarkKey(rotation));
+}
+
+function rtIsPinned(rotation) {
+  return rtMarks.pin.has(rtMarkKey(rotation));
+}
+
+/** 0 for a pinned rotation, 1 for the rest: the sorts compare this first. */
+function rtPinRank(rotation) {
+  return rtIsPinned(rotation) ? 0 : 1;
+}
+
+const RT_STAR_SVG = `<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 1.6l1.9 4 4.4.5-3.3 3 .9 4.3L8 11.2l-3.9 2.2.9-4.3-3.3-3 4.4-.5z" fill="currentColor"/></svg>`;
+const RT_PIN_SVG = `<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M10.6 1.5l3.9 3.9-1.4.5-2.4 2.4.3 3.1-1.3 1.3-2.6-2.6-3.6 3.6-.8-.8 3.6-3.6-2.6-2.6 1.3-1.3 3.1.3 2.4-2.4z" fill="currentColor"/></svg>`;
+
+/** The star and pin buttons on a list or preset card. */
+function rtMarksHtml(rotation) {
+  const key = rtMarkKey(rotation);
+  if (!key) return "";
+  const fav = rtMarks.fav.has(key);
+  const pin = rtMarks.pin.has(key);
+  const favLabel = t(fav ? "rotations.unfavourite" : "rotations.favourite");
+  const pinLabel = t(pin ? "rotations.unpin" : "rotations.pin");
+  return `<span class="rt-marks">
+      <button type="button" class="rt-mark is-pin${pin ? " is-on" : ""}" data-rt-mark="pin" data-rt-key="${escapeHtml(key)}" aria-pressed="${pin}" title="${escapeHtml(pinLabel)}" aria-label="${escapeHtml(pinLabel)}">${RT_PIN_SVG}</button>
+      <button type="button" class="rt-mark is-fav${fav ? " is-on" : ""}" data-rt-mark="fav" data-rt-key="${escapeHtml(key)}" aria-pressed="${fav}" title="${escapeHtml(favLabel)}" aria-label="${escapeHtml(favLabel)}">${RT_STAR_SVG}</button>
+    </span>`;
+}
+
+/** One listener per list: a mark never opens the card it sits on. */
+function rtWireMarks(host, rerender) {
+  if (!host || host.dataset.rtMarks) return;
+  host.dataset.rtMarks = "1";
+  host.addEventListener(
+    "click",
+    (e) => {
+      const btn = e.target.closest("[data-rt-mark]");
+      if (!btn || !host.contains(btn)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const set = btn.dataset.rtMark === "pin" ? rtMarks.pin : rtMarks.fav;
+      const key = btn.dataset.rtKey;
+      if (set.has(key)) set.delete(key);
+      else set.add(key);
+      rtSaveMarks();
+      rerender();
+    },
+    true
+  );
+}
+
+/** Presets window: pinned presets first, the rest in the site's order. */
+function rtSortPresets(list) {
+  return list
+    .map((preset, index) => ({ preset, index }))
+    .sort((a, b) => rtPinRank(a.preset) - rtPinRank(b.preset) || a.index - b.index)
+    .map((row) => row.preset);
+}
+
+function rtQuietRenderRotations() {
+  const list = document.getElementById("rotations-list");
+  if (list) list.classList.add("is-quiet");
+  renderRotations();
+  renderRotationPresets();
+}
+
+function setupRotationTools() {
+  rtWireMarks(document.getElementById("rotations-list"), rtQuietRenderRotations);
+  rtWireMarks(document.getElementById("rotation-presets-list"), rtQuietRenderRotations);
+}
+
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setupRotationTools);
+else setupRotationTools();
