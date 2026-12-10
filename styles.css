@@ -31366,16 +31366,95 @@ body.dmc-dragging * {
   transform: translateY(-3px);
 }
 
+/* The selected slot's tools: labelled groups on one line (wrapping on narrow panes). */
 .rb-tools {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 6px;
+  gap: 10px 18px;
 }
 
-.rb-tools-gap {
-  flex: 1;
+.rb-tools-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.rb-tools-group + .rb-tools-group {
+  padding-left: 18px;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.rb-tools-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgb(var(--t-8f8a83));
+}
+
+.rb-tools-end {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.rb-tools .rb-chip,
+.rb-tools .rb-seg-btn,
+.rb-tools .rb-icon {
+  height: 28px;
+  box-sizing: border-box;
+}
+
+.rb-tools .rb-icon {
+  width: 28px;
+}
+
+.rb-tools-done {
+  height: 28px;
+  padding: 0 14px;
+}
+
+.rb-tagtext {
+  width: 120px;
+  height: 28px;
+  box-sizing: border-box;
+  padding: 0 8px;
+  background: rgb(var(--s-111111));
+  border: 1px solid #ED7D31;
+  border-radius: 4px;
+  color: #ECE5D9;
+  font-family: var(--primary-font);
+  font-size: 0.7rem;
+  outline: none;
+}
+
+.rb-tools-note {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.66rem;
+  color: rgb(var(--t-8f8a83));
+}
+
+.rb-tray-group {
+  flex: none;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  padding: 0 4px 0 10px;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgb(var(--t-8f8a83));
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.rb-tray-group:first-child {
+  border-left: none;
+  padding-left: 0;
 }
 
 .rb-seg {
@@ -31484,6 +31563,14 @@ body.dmc-dragging * {
 }
 
 @media (max-width: 768px) {
+  .rb-tools-group + .rb-tools-group {
+    padding-left: 0;
+    border-left: none;
+  }
+  .rb-tools-end {
+    width: 100%;
+    justify-content: flex-end;
+  }
   .rb-head-tools {
     width: 100%;
   }

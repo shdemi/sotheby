@@ -1452,10 +1452,18 @@
     "rotations.moveLeft": "左移",
     "rotations.moveRight": "右移",
     "rotations.deleteSlot": "删除卡位",
-    "rotations.toolsHint": "「或」可放两张卡：点卡牌再点此卡位即可放入第二张。",
     "rotations.imported": "已导入 {n} 个循环。",
     "rotations.importDropped": "{n} 个未知角色已略过。",
-    "rotations.importFailed": "该文件不是循环文件。"
+    "rotations.importFailed": "该文件不是循环文件。",
+    "rotations.slotGroup": "卡位",
+    "rotations.tagGroup": "标签",
+    "rotations.cardGroup": "卡牌",
+    "rotations.customTag": "自定义",
+    "rotations.tagTextPh": "标签文字",
+    "rotations.surfaceHint": "在此卡上叠加 Ramona 牌面",
+    "rotations.orHint": "点卡牌再点此卡位，放入第二张。",
+    "rotations.actionCards": "行动",
+    "rotations.energyCards": "能量"
   },
   "en": {
     "timeline.view": "View",
@@ -2910,10 +2918,18 @@
     "rotations.moveLeft": "Move left",
     "rotations.moveRight": "Move right",
     "rotations.deleteSlot": "Delete slot",
-    "rotations.toolsHint": "OR holds two cards: tap a card, then this slot, to fill the second one.",
     "rotations.imported": "Imported {n} rotation(s).",
     "rotations.importDropped": "{n} unknown character(s) were left out.",
-    "rotations.importFailed": "That file is not a rotation."
+    "rotations.importFailed": "That file is not a rotation.",
+    "rotations.slotGroup": "Slot",
+    "rotations.tagGroup": "Tag",
+    "rotations.cardGroup": "Card",
+    "rotations.customTag": "Custom",
+    "rotations.tagTextPh": "Tag text",
+    "rotations.surfaceHint": "Lay the Ramona surface over this card",
+    "rotations.orHint": "Tap a card, then this slot, for the 2nd card.",
+    "rotations.actionCards": "Actions",
+    "rotations.energyCards": "Energy"
   },
   "vi": {
     "timeline.view": "Kiểu xem",
@@ -4368,9 +4384,17 @@
     "rotations.moveLeft": "Sang trái",
     "rotations.moveRight": "Sang phải",
     "rotations.deleteSlot": "Xoá ô",
-    "rotations.toolsHint": "Ô OR chứa hai thẻ: bấm thẻ rồi bấm ô này để thêm thẻ thứ hai.",
     "rotations.imported": "Đã nhập {n} vận hành.",
     "rotations.importDropped": "Đã bỏ qua {n} nhân vật không xác định.",
-    "rotations.importFailed": "File này không phải vận hành."
+    "rotations.importFailed": "File này không phải vận hành.",
+    "rotations.slotGroup": "Ô",
+    "rotations.tagGroup": "Tag",
+    "rotations.cardGroup": "Thẻ",
+    "rotations.customTag": "Tuỳ chỉnh",
+    "rotations.tagTextPh": "Chữ trên tag",
+    "rotations.surfaceHint": "Phủ mặt thẻ Ramona lên thẻ này",
+    "rotations.orHint": "Bấm thẻ rồi bấm ô này để thêm thẻ thứ 2.",
+    "rotations.actionCards": "Thao tác",
+    "rotations.energyCards": "Năng lượng"
   }
 }

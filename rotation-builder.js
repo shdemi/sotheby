@@ -26,6 +26,17 @@ const RB_SLOT_TYPES = [
   { key: "or", label: "OR" },
   { key: "lb", label: "1/4 AP" },
 ];
+/** Ownerless step cards, as the data editor offers them (`GUIDE_OTHER_CARDS`). */
+const RB_ACTION_CARDS = ["Any", "Move", "Generate", "Remove", "Refresh", "Merge"].map((name) => `images/card_modulo/${name}.png`);
+/** The 15 Energy cards (`SPECIAL_CARD_IDS` in the editor); drawn with the Energy frame. */
+const RB_ENERGY_CARDS = ["780011", "780012", "780013", "780014", "780015", "780021", "780022", "780023", "780024", "780025", "780091", "780092", "780093", "780094", "780095"].map(
+  (id) => `images/skills/${id}.png`
+);
+const RB_TAGS = [
+  { key: "ap-free", label: "AP Free" },
+  { key: "precast", label: "Precast" },
+  { key: "custom", label: null },
+];
 const RB_CARD_KEYS = ["character", "skill", "icon", "special", "frame", "preferred", "surface"];
 const RB_ART_PATH = /^images\/[\w\-./ ]+\.(png|webp|jpg)$/i;
 
@@ -468,13 +479,14 @@ function rbTrayHtml(rotation) {
         </button>`
     )
     .join("");
-  const otherTab = specialCards.length
-    ? `<button type="button" class="rb-tray-tab is-text${rb.trayTab === "other" ? " is-on" : ""}" data-rb-tab="other">${escapeHtml(t("rotations.other"))}</button>`
-    : "";
+  const otherTab = `<button type="button" class="rb-tray-tab is-text${rb.trayTab === "other" ? " is-on" : ""}" data-rb-tab="other">${escapeHtml(t("rotations.other"))}</button>`;
 
   let cards = [];
+  const groupAt = {};
   if (rb.trayTab === "other") {
-    cards = specialCards.map((src) => ({ special: src }));
+    groupAt[0] = t("rotations.actionCards");
+    groupAt[RB_ACTION_CARDS.length] = t("rotations.energyCards");
+    cards = [...RB_ACTION_CARDS, ...RB_ENERGY_CARDS].map((src) => ({ special: src }));
   } else {
     const m = members[rb.trayTab];
     cards = guideSkillsFor(m.character).map((skill) => rbCardFor(resolveCharacterName(m.character) || m.character, skill));
@@ -482,7 +494,8 @@ function rbTrayHtml(rotation) {
   const cardsHtml = cards
     .map((card, i) => {
       const on = rb.armed && rbSameCard(rb.armed, card);
-      return `<button type="button" class="rb-tray-card${on ? " is-armed" : ""}" data-rb-card="${i}">${rotationCardHtml(card, "")}</button>`;
+      const group = groupAt[i] ? `<span class="rb-tray-group">${escapeHtml(groupAt[i])}</span>` : "";
+      return `${group}<button type="button" class="rb-tray-card${on ? " is-armed" : ""}" data-rb-card="${i}">${rotationCardHtml(card, "")}</button>`;
     })
     .join("");
   rb.trayCards = cards;
@@ -518,26 +531,57 @@ function rbSlotToolsHtml(slot) {
   const tags = rotationSlotTags(slot);
   const cards = Array.isArray(slot.cards) ? slot.cards.filter(Boolean) : [];
   const first = cards[0];
-  const canUlt = first && !first.special;
-  const ult = canUlt && rotationCardIsUltimate(first);
+  const isSkill = first && !first.special;
+  const ult = isSkill && rotationCardIsUltimate(first);
+  const chip = (attrs, label, on, title = "") =>
+    `<button type="button" class="rb-chip${on ? " is-on" : ""}" ${attrs}${title ? ` title="${escapeHtml(title)}"` : ""} aria-pressed="${on ? "true" : "false"}">${label}</button>`;
   const seg = RB_SLOT_TYPES.map(
     (opt) => `<button type="button" class="rb-seg-btn${type === opt.key ? " is-on" : ""}" data-rb-type="${opt.key}">${opt.label}</button>`
   ).join("");
+  const tagChips = RB_TAGS.map((tag) =>
+    chip(`data-rb-tag="${tag.key}"`, escapeHtml(tag.label || t("rotations.customTag")), tags.includes(tag.key))
+  ).join("");
+  const tagText = tags.includes("custom")
+    ? `<input type="text" class="rb-tagtext" maxlength="24" value="${escapeHtml(slot.tagText || "")}" placeholder="${escapeHtml(t("rotations.tagTextPh"))}" aria-label="${escapeHtml(t("rotations.tagTextPh"))}" />`
+    : "";
+  const cardChips = [
+    isSkill ? chip(`data-rb="ultimate"`, escapeHtml(t("rotations.ultimate")), ult) : "",
+    // Ramona is the one surface the editor's card panel offers (Ramona Ultimate is hidden there).
+    first ? chip(`data-rb-surface="ramona"`, "Ramona", first.surface === "ramona", t("rotations.surfaceHint")) : "",
+    type === "or" && cards.length > 1 ? chip(`data-rb="swap"`, `⇄ ${escapeHtml(t("rotations.swap"))}`, false) : "",
+    cards.length ? chip(`data-rb="empty"`, escapeHtml(t("rotations.emptySlot")), false) : "",
+  ].join("");
+  const note = type === "or" && cards.length < 2 ? `<span class="rb-tools-note">${escapeHtml(t("rotations.orHint"))}</span>` : "";
+  const icon = (action, label, glyph, extra = "") =>
+    `<button type="button" class="rb-icon${extra}" data-rb="${action}" title="${escapeHtml(label)}" aria-label="${escapeHtml(label)}">${glyph}</button>`;
+  const trash = `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>`;
   return `
     <div class="rb-tray is-tools">
       <div class="rb-tools">
-        <div class="rb-seg" role="group" aria-label="AP">${seg}</div>
-        <button type="button" class="rb-chip${tags.includes("ap-free") ? " is-on" : ""}" data-rb="ap-free">AP Free</button>
-        ${canUlt ? `<button type="button" class="rb-chip${ult ? " is-on" : ""}" data-rb="ultimate">${escapeHtml(t("rotations.ultimate"))}</button>` : ""}
-        ${type === "or" && cards.length > 1 ? rbBtn(`data-rb="swap"`, escapeHtml(t("rotations.swap"))) : ""}
-        ${cards.length ? rbBtn(`data-rb="empty"`, escapeHtml(t("rotations.emptySlot"))) : ""}
-        <span class="rb-tools-gap"></span>
-        <button type="button" class="rb-icon" data-rb="left" title="${escapeHtml(t("rotations.moveLeft"))}" aria-label="${escapeHtml(t("rotations.moveLeft"))}">◀</button>
-        <button type="button" class="rb-icon" data-rb="right" title="${escapeHtml(t("rotations.moveRight"))}" aria-label="${escapeHtml(t("rotations.moveRight"))}">▶</button>
-        ${rbBtn(`data-rb="delete-slot"`, escapeHtml(t("rotations.deleteSlot")), "is-danger")}
-        <button type="button" class="rb-icon" data-rb="deselect" title="${escapeHtml(t("action.close"))}" aria-label="${escapeHtml(t("action.close"))}">✓</button>
+        <div class="rb-tools-group">
+          <span class="rb-tools-label">${escapeHtml(t("rotations.slotGroup"))}</span>
+          <div class="rb-seg" role="group">${seg}</div>
+        </div>
+        <div class="rb-tools-group">
+          <span class="rb-tools-label">${escapeHtml(t("rotations.tagGroup"))}</span>
+          <div class="rb-chips">${tagChips}${tagText}</div>
+        </div>
+        ${
+          cardChips
+            ? `<div class="rb-tools-group">
+                 <span class="rb-tools-label">${escapeHtml(t("rotations.cardGroup"))}</span>
+                 <div class="rb-chips">${cardChips}</div>
+               </div>`
+            : ""
+        }
+        <div class="rb-tools-end">
+          ${icon("left", t("rotations.moveLeft"), "◀")}
+          ${icon("right", t("rotations.moveRight"), "▶")}
+          ${icon("delete-slot", t("rotations.deleteSlot"), trash, " is-danger")}
+          <button type="button" class="btn btn-primary btn-sm rb-tools-done" data-rb="deselect">${escapeHtml(t("action.done"))}</button>
+        </div>
       </div>
-      <p class="rb-tray-hint">${escapeHtml(t("rotations.toolsHint"))}</p>
+      ${note}
     </div>`;
 }
 
@@ -552,6 +596,15 @@ function rbWire(root) {
       rbEdit((rot) => (rot.name = value), { list: true });
     } else if (el.classList.contains("rb-notes")) {
       rbEdit((rot) => (rot.notes = el.value.trim()));
+    } else if (el.classList.contains("rb-tagtext") && rb.sel) {
+      const { r, s } = rb.sel;
+      const text = el.value.trim().slice(0, 24);
+      rbEdit((rot) => {
+        const slot = rbSlots(rbRounds(rot)[r])[s];
+        if (!slot) return;
+        if (text) slot.tagText = text;
+        else delete slot.tagText;
+      });
     } else if (el.dataset.rbPortrait !== undefined) {
       const i = Number(el.dataset.rbPortrait);
       rbEdit((rot) => {
@@ -613,6 +666,17 @@ function rbOnClick(e) {
     });
   }
   if (d.rbRound) return rbRoundAction(d.rbRound, Number(d.r));
+  if (d.rbTag && rb.sel) return rbToggleTag(d.rbTag);
+  if (d.rbSurface && rb.sel) {
+    const key = d.rbSurface;
+    const { r, s } = rb.sel;
+    return rbEdit((rot) => {
+      const card = rbSlots(rbRounds(rot)[r])[s]?.cards?.[0];
+      if (!card) return;
+      if (card.surface === key) delete card.surface;
+      else card.surface = key;
+    });
+  }
   if (target.classList.contains("rb-slot")) {
     const r = Number(d.r);
     const s = Number(d.s);
@@ -649,14 +713,6 @@ function rbAction(name) {
   const withSlot = (fn) => rbEdit((rot) => fn(rbSlots(rbRounds(rot)[r]), rbSlots(rbRounds(rot)[r])[s]));
 
   switch (name) {
-    case "ap-free":
-      return withSlot((slots, slot) => {
-        const tags = rotationSlotTags(slot);
-        const next = tags.includes("ap-free") ? tags.filter((x) => x !== "ap-free") : [...tags, "ap-free"];
-        if (slot.type === "free" || slot.type === "precast") slot.type = "normal";
-        if (next.length) slot.tags = next;
-        else delete slot.tags;
-      });
     case "ultimate":
       return withSlot((slots, slot) => {
         const card = slot.cards && slot.cards[0];
@@ -687,6 +743,24 @@ function rbAction(name) {
       return rbEdit((rot) => rbSlots(rbRounds(rot)[r]).splice(s, 1));
   }
 
+}
+
+/** Adds or removes a slot tag; the tag lives on the slot, so one slot can carry several. */
+function rbToggleTag(key) {
+  const { r, s } = rb.sel;
+  rbEdit((rot) => {
+    const slot = rbSlots(rbRounds(rot)[r])[s];
+    if (!slot) return;
+    const tags = rotationSlotTags(slot); // folds a legacy "free" / "precast" type into tags
+    const next = tags.includes(key) ? tags.filter((x) => x !== key) : [...tags, key];
+    if (slot.type === "free" || slot.type === "precast") delete slot.type;
+    if (next.length) slot.tags = next;
+    else delete slot.tags;
+    if (!next.includes("custom")) delete slot.tagText;
+  });
+  if (key === "custom") {
+    requestAnimationFrame(() => document.querySelector("#rotations-detail .rb-tagtext")?.focus());
+  }
 }
 
 function rbRoundAction(name, r) {
@@ -895,7 +969,7 @@ function rbCleanCard(card) {
   }
   if (out.frame !== undefined && !["normal", "ultimate"].includes(out.frame)) delete out.frame;
   if (out.preferred !== undefined) out.preferred = !!out.preferred;
-  if (out.surface !== undefined && typeof out.surface !== "string") delete out.surface;
+  if (out.surface !== undefined && !(typeof out.surface === "string" && rotationCardSurface(out.surface))) delete out.surface;
   return out;
 }
 
