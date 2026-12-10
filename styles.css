@@ -12201,6 +12201,17 @@ body.guide-rail-resizing * {
    ink, so every slot stays on the same baseline. */
 .rot-slot-type.is-plain { visibility: hidden; }
 
+/* An empty slot has no caption, so it gets an invisible one of the same size and
+   sits on the same baseline as its neighbours instead of dropping below them. */
+.rot-slot.is-empty::after {
+  content: "AP";
+  visibility: hidden;
+  font-family: 'gg sans', 'Noto Sans', 'Segoe UI', Arial, Helvetica, sans-serif;
+  font-size: calc(0.46rem * var(--rot-scale, 1));
+  letter-spacing: 0.16em;
+  line-height: 1;
+}
+
 /* The placeholder an empty slot shows: the plate face, dimmed, so it reads as
    "no card yet" rather than as art. */
 .rot-slot.is-empty .rot-slot-body {
@@ -31273,9 +31284,12 @@ body.dmc-dragging * {
   bottom: 0;
   z-index: 5;
   margin-top: auto;
-  padding: 10px 0 12px;
+  padding: 10px 14px 12px;
   background: rgb(var(--s-111111));
-  border-top: 1px solid #ED7D31;
+  /* A box on three sides; the bottom sits on the pane's edge. */
+  border: 1px solid #ED7D31;
+  border-bottom: none;
+  border-radius: 4px 4px 0 0;
   box-shadow: 0 -8px 18px rgba(0, 0, 0, calc(0.35 * var(--shadow-a)));
 }
 
@@ -31589,7 +31603,7 @@ body.dmc-dragging * {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .rb-tray {
-    padding: 8px 0 10px;
+    padding: 8px 10px 10px;
   }
   .rb-tray-cards {
     max-height: 150px;
