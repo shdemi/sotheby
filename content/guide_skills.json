@@ -812,6 +812,23 @@
       "icon": "images/skills/31450191.png"
     }
   ],
+  "Evelyn": [
+    {
+      "skill": 1,
+      "variant": 1,
+      "icon": "images/skills/31600111.png"
+    },
+    {
+      "skill": 2,
+      "variant": 1,
+      "icon": "images/skills/31600121.png"
+    },
+    {
+      "skill": 3,
+      "variant": 1,
+      "icon": "images/skills/31600131.png"
+    }
+  ],
   "Ezio Auditore": [
     {
       "skill": 1,

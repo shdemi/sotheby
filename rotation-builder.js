@@ -479,7 +479,7 @@ function rbRoundsHtml(rotation) {
             ${slotsHtml}
             <button type="button" class="rb-add${armed ? " is-target" : ""}" data-rb-add="${r}"
               title="${escapeHtml(armed ? t("rotations.placeHere") : t("rotations.addSlot"))}"
-              aria-label="${escapeHtml(armed ? t("rotations.placeHere") : t("rotations.addSlot"))}">+</button>
+              aria-label="${escapeHtml(armed ? t("rotations.placeHere") : t("rotations.addSlot"))}"><span class="rot-slot is-empty"><span class="rot-slot-body">+</span></span></button>
           </div>
           <div class="rb-round-tools">
             <button type="button" class="rb-icon" data-rb-round="note" data-r="${r}" ${slots.length ? "" : "disabled"} title="${escapeHtml(t("rotations.addNote"))}" aria-label="${escapeHtml(t("rotations.addNote"))}">✎</button>

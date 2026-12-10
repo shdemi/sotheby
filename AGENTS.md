@@ -2579,6 +2579,9 @@ The board restyle tried on 2026-12-05 was dropped; it is kept on the branch
    `ROT_ART_VERSION` in app.js adds `?v=` to their src: bump it when you redraw one of them.
    Wide screens (≥1200px) get a "Card panel" toggle by the size slider: the tray moves into a sticky 340px
    side panel (`.rb.is-panel`, height from `rbFitPanel`); the choice is kept in `r1999_rotation_builder_panel_v1`.
+   Empty slots and the builder's + are exactly a card's box (84px × 288/376, same `.rot-slot.is-empty` markup), so
+   they share the cards' top and bottom; only Ultimate cards stand taller. `guideSkillsFor` falls back to
+   `data/character_skills.json` for a character `content/guide_skills.json` does not list yet.
 
 ---
 

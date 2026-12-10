@@ -12215,8 +12215,10 @@ body.guide-rail-resizing * {
 /* The placeholder an empty slot shows: the plate face, dimmed, so it reads as
    "no card yet" rather than as art. */
 .rot-slot.is-empty .rot-slot-body {
-  width: calc(62px * var(--rot-scale, 1));
-  height: calc(82px * var(--rot-scale, 1));
+  /* Exactly a card's box (.rot-card), so its top and bottom line up with the cards beside it. */
+  width: auto;
+  height: calc(84px * var(--rot-scale, 1));
+  aspect-ratio: 288 / 376;
   padding-top: 0;
   border: 1px dashed rgba(181, 181, 179, 0.16);
   box-sizing: border-box;
@@ -31277,23 +31279,30 @@ body.dmc-dragging * {
   color: var(--rot-tag-color, #ED7D31);
 }
 
+/* The + is an empty slot of its own (same markup), so it sits on the cards' baseline
+   at exactly a card's size; only its dashed outline and the + mark differ. */
 .rb-add {
-  align-self: center;
-  width: calc(54px * var(--rot-scale, 1));
-  height: calc(80px * var(--rot-scale, 1));
-  min-width: 34px;
-  min-height: 48px;
-  padding: 0;
+  flex: none;
+  padding: 2px;
+  margin: -2px;
   background: transparent;
-  border: 1px dashed #6B665F;
+  border: 1px solid transparent;
   border-radius: 4px;
   color: rgb(var(--t-8f8a83));
-  font-size: 1.3rem;
+  font: inherit;
   cursor: pointer;
 }
 
-.rb-add:hover,
-.rb-add.is-target {
+.rb-add .rot-slot-body {
+  align-items: center;
+  border: 1px dashed #6B665F;
+  border-radius: 4px;
+  font-size: calc(1.3rem * var(--rot-scale, 1));
+  line-height: 1;
+}
+
+.rb-add:hover .rot-slot-body,
+.rb-add.is-target .rot-slot-body {
   border-color: #ED7D31;
   color: #ED7D31;
 }

@@ -1578,7 +1578,7 @@ async function initApp() {
       fetch("content/teams.json").catch(() => null),
       fetch("content/builds.json").catch(() => null),
       fetch("content/rotations.json").catch(() => null),
-      fetch("content/guide_skills.json").catch(() => null),
+      fetch("content/guide_skills.json?v=20261210").catch(() => null),
       fetch("content/progressions.json").catch(() => null),
       fetch("content/credits.json").catch(() => null),
       fetch("data/items.json").catch(() => null),
@@ -9743,8 +9743,25 @@ function setupCreditsListeners() {
 }
 
 /** Skill cards for a character, as `{ skill, icon }`. */
+const guideSkillsFallback = {};
+
 function guideSkillsFor(name) {
-  return guideSkills[resolveCharacterName(name)] || [];
+  const key = resolveCharacterName(name);
+  if (guideSkills[key]) return guideSkills[key];
+  // A character content/guide_skills.json doesn't list yet: build the cards from the generated skill data.
+  if (guideSkillsFallback[key]) return guideSkillsFallback[key];
+  const data = typeof characterSkillsData === "object" && characterSkillsData ? characterSkillsData[key] : null;
+  if (!data || !Array.isArray(data.skills)) return [];
+  const count = {};
+  const out = [];
+  for (const s of data.skills) {
+    const slot = Number(s && s.slot);
+    if (!(slot >= 1 && slot <= 3) || !s.icon) continue;
+    count[slot] = (count[slot] || 0) + 1;
+    out.push({ skill: slot, variant: count[slot], icon: s.icon });
+  }
+  if (out.length) guideSkillsFallback[key] = out;
+  return out;
 }
 
 function guideSkillIcon(name, skill) {
