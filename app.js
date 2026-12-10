@@ -1570,7 +1570,7 @@ async function initApp() {
       fetch("data/characters_by_afflatus.json").catch(() => null),
       fetch("data/character_reso_shape.json").catch(() => null),
       fetch("data/shape_patterns.json").catch(() => null),
-      fetch("content/i18n.json?v=20261209c").catch(() => null),
+      fetch("content/i18n.json?v=20261210l").catch(() => null),
       fetch("data/name_map.json").catch(() => null),
       fetch("data/psychube_id.json").catch(() => null),
       fetch("data/collab_character.json").catch(() => null),
@@ -24481,6 +24481,8 @@ const SIM_MAX_MEMBERS = 4;
  */
 function isSimPage() {
   if (window.__SIM__ && typeof window.__SIM__ === "object") return true;
+  // A shared rotation of the user's own travels in the hash (rotation-tools.js).
+  if (/^#rc=/.test(window.location.hash || "")) return true;
   const params = new URLSearchParams(window.location.search);
   return (
     params.has("t") ||
@@ -25088,6 +25090,7 @@ function renderSimView(sim) {
                 )
                 .join("")}
             </div>
+            ${sim.shared ? `<button type="button" class="btn btn-secondary" data-sim-save>${escapeHtml(t("sim.saveMine"))}</button>` : ""}
             <button type="button" class="btn btn-secondary" data-sim-copy>${escapeHtml(t("sim.copy"))}</button>
             <a class="btn btn-primary sim-open" href="./">${escapeHtml(t("sim.open"))}</a>
           </div>
@@ -25116,6 +25119,16 @@ function renderSimView(sim) {
       renderSimView(sim);
     });
   });
+
+  const saveButton = view.querySelector("[data-sim-save]");
+  if (saveButton && sim.shared && typeof rtSaveSharedRotation === "function") {
+    saveButton.addEventListener("click", () => {
+      rtSaveSharedRotation(sim.rotation);
+      saveButton.textContent = t("sim.savedMine");
+      saveButton.disabled = true;
+      window.location.href = "./";
+    });
+  }
 
   const copyButton = view.querySelector("[data-sim-copy]");
   if (copyButton) {
@@ -27321,12 +27334,14 @@ function setupTimelineListeners() {
 
 // Start
 initModalScrollLock();
-initApp().then(() => {
+initApp().then(async () => {
   if (!isSimPage()) {
     initBackgroundMusic();
+    if (typeof rtOpenSavedRotation === "function") rtOpenSavedRotation();
     return;
   }
-  const sim = readSimParams();
+  let sim = readSimParams();
+  if (typeof rtApplySharedRotation === "function") sim = await rtApplySharedRotation(sim);
   if (sim.lang && sim.lang !== currentLang) {
     setLanguage(sim.lang).then(() => renderSimView(sim));
     return;

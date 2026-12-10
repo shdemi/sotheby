@@ -1393,6 +1393,7 @@ function rbDecoratePlan(host, rotation) {
     ? [
         ["edit", "✎ " + t("rotations.edit"), "btn-primary"],
         ["duplicate", t("rotations.duplicate"), "btn-secondary"],
+        ["share", "🔗 " + t("rotations.shareLink"), "btn-secondary"],
         ["export", "⤓ " + t("rotations.exportFile"), "btn-secondary"],
       ]
     : [
@@ -1410,6 +1411,7 @@ function rbDecoratePlan(host, rotation) {
     else if (key === "duplicate") rbDuplicate(rotation, { edit: false });
     else if (key === "copy") rbDuplicate(rotation, { edit: true });
     else if (key === "export") rbExport(rotation);
+    else if (key === "share" && typeof rtCopyShareLink === "function") rtCopyShareLink(btn, rotation);
   });
   host.insertBefore(bar, host.firstChild);
 }
