@@ -12105,9 +12105,9 @@ body.guide-rail-resizing * {
   bottom: 0;
   width: var(--rot-corner);
   height: var(--rot-corner);
-  border-right: calc(2px * var(--rot-scale, 1)) solid var(--rot-plaque-bg, #E09532);
-  border-bottom: calc(2px * var(--rot-scale, 1)) solid var(--rot-plaque-bg, #E09532);
-  /* Rounded corner in the title plaque's colour (owner's call, 2026-12-10). */
+  border-right: max(2px, calc(3px * var(--rot-scale, 1))) solid var(--rot-tag-color, #E09532);
+  border-bottom: max(2px, calc(3px * var(--rot-scale, 1))) solid var(--rot-tag-color, #E09532);
+  /* Rounded corner in the section headers' title colour (--rot-tag-color) (owner's call, 2026-12-10). */
   border-bottom-right-radius: calc(6px * var(--rot-scale, 1));
   pointer-events: none;
 }
