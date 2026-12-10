@@ -1570,7 +1570,7 @@ async function initApp() {
       fetch("data/characters_by_afflatus.json").catch(() => null),
       fetch("data/character_reso_shape.json").catch(() => null),
       fetch("data/shape_patterns.json").catch(() => null),
-      fetch("content/i18n.json?v=20261210p").catch(() => null),
+      fetch("content/i18n.json?v=20261210q").catch(() => null),
       fetch("data/name_map.json").catch(() => null),
       fetch("data/psychube_id.json").catch(() => null),
       fetch("data/collab_character.json").catch(() => null),
@@ -13615,7 +13615,7 @@ function rotationPlanHtml(rotation, { share = true } = {}) {
             <div class="rot-round" role="group" data-round="${index + 1}" aria-label="${escapeHtml(
               t("rotations.round", { n: String(index + 1).padStart(2, "0") })
             )}">
-              <span class="rot-round-no">${String(index + 1).padStart(2, "0")}</span>
+              <span class="rot-round-no">${String(index + 1).padStart(2, "0")}${rtRoundApHtml(round)}</span>
               ${
                 round.note
                   ? `<div class="rot-round-head"><span class="rot-round-note">${escapeHtml(localizeText(round.note))}</span></div>`
@@ -13664,7 +13664,8 @@ function rotationPlanHtml(rotation, { share = true } = {}) {
        <input type="range" class="rot-scale-slider" id="rot-rounds-scale-slider" min="0.4" max="1.2" step="0.05" value="${rotationRoundsScale}" title="Rounds scale" />
        <span class="rot-scale-val" id="rot-rounds-scale-val">${Math.round(rotationRoundsScale * 100)}%</span>
        <button type="button" class="rot-scale-reset" id="rot-rounds-scale-reset" title="Reset scale">100%</button>
-     </div>`
+     </div>
+     ${rtApLimitHtml()}`
   );
 
   const plaqueBg = rotationPlaqueColor(rotation);
@@ -13767,6 +13768,8 @@ function wireRotationPlan(host, rotation) {
       copyShareLink(shareBtn, simShareUrlForRotation(rotation), t("rotations.share")),
     );
   }
+
+  rtWireApLimit(host);
 
   const slider = host.querySelector("#rot-rounds-scale-slider");
   const scaleVal = host.querySelector("#rot-rounds-scale-val");

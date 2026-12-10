@@ -31973,3 +31973,63 @@ body.dmc-dragging * {
 .rotations-browse-head .rotations-browse-count {
   white-space: nowrap;
 }
+
+/* AP per round (rotation-tools.js §6): a small count under the round number,
+   marked when it goes over the user's AP-per-round limit. */
+.rot-round-ap {
+  position: absolute;
+  top: calc(100% + 5px * var(--rot-scale, 1));
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: 'gg sans', 'Noto Sans', 'Segoe UI', Arial, Helvetica, sans-serif;
+  font-size: max(9px, calc(0.62rem * var(--rot-scale, 1)));
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: rgb(var(--t-9a948a));
+}
+
+.rot-round-ap.is-over {
+  padding: 2px 4px;
+  border-radius: 3px;
+  background: rgba(214, 84, 52, 0.18);
+  color: #F08A64;
+}
+
+.rt-ap-limit {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 14px;
+  font-family: 'gg sans', 'Noto Sans', 'Segoe UI', Arial, Helvetica, sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ECE5D9;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.rt-ap-limit-select {
+  height: 20px;
+  padding: 0 4px;
+  background: rgb(var(--s-111111));
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #F0E6D2;
+  font: inherit;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+
+.rt-ap-limit-select:hover,
+.rt-ap-limit-select:focus {
+  border-color: #E8A33D;
+  outline: none;
+}
+
+@media (max-width: 700px) {
+  .rt-ap-limit { margin-left: 8px; }
+  .rt-ap-limit > span { display: none; }
+}

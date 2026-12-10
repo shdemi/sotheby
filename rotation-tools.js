@@ -443,7 +443,7 @@ async function rtExportPng(rotation, button) {
   stage.innerHTML = `${rotationPlanHtml(rotation, { share: false })}
     <div class="rt-export-foot">sothebymansion.com</div>`;
   // The plan prints at 100% whatever the reader's size slider says.
-  stage.querySelectorAll(".rot-scale-control").forEach((el) => el.remove());
+  stage.querySelectorAll(".rot-scale-control, .rt-ap-limit").forEach((el) => el.remove());
   const rounds = stage.querySelector(".rot-rounds-body") || stage.querySelector(".rot-rounds-column");
   if (rounds) rounds.style.setProperty("--rot-scale", "1");
   document.body.appendChild(stage);
@@ -520,4 +520,93 @@ function rtMissingTagHtml(rotation) {
   return `<span class="rotation-card-tag is-missing" title="${escapeHtml(t("rotations.missingWho", { names }))}">${escapeHtml(
     t("rotations.missing", { n: missing.length })
   )}</span>`;
+}
+
+/* ---------------------------------------------------------------------------
+ * 6. AP per round
+ *
+ * Only what a guide already says is counted, using the slot captions the plan
+ * draws: an AP slot (normal or OR) costs 1, a "1/4 AP" slot costs 1/4, and a
+ * slot tagged AP Free or Precast, an Energy card, a text box or a tuning box
+ * costs nothing. How many AP a round gives depends on the team and the stage,
+ * so the site claims no fixed number: the user can set a limit, and a round
+ * that goes over it is marked. With no limit, the count is just shown. */
+
+const RT_AP_LIMIT_KEY = "r1999_rotation_ap_limit_v1";
+const RT_AP_LIMITS = [3, 4, 5, 6, 7, 8];
+
+function rtSlotAp(slot) {
+  if (!slot) return 0;
+  const type = rotationSlotLayout(slot);
+  if (type === "text" || type === "tuning") return 0;
+  const tags = rotationSlotTags(slot);
+  if (tags.includes("ap-free") || tags.includes("precast")) return 0;
+  const cards = Array.isArray(slot.cards) ? slot.cards.filter(Boolean) : [];
+  if (cards.length && cards.every((card) => rotationCardIsEnergy(card))) return 0;
+  return type === "lb" ? 0.25 : 1;
+}
+
+function rtRoundAp(round) {
+  const slots = Array.isArray(round && round.slots) ? round.slots : [];
+  return slots.reduce((sum, slot) => sum + rtSlotAp(slot), 0);
+}
+
+function rtApText(ap) {
+  const whole = Math.floor(ap);
+  const quarters = Math.round((ap - whole) * 4);
+  const frac = quarters ? ["", "¼", "½", "¾"][quarters] : "";
+  return whole || !frac ? `${whole}${frac}` : frac;
+}
+
+function rtApLimit() {
+  try {
+    const n = Number(localStorage.getItem(RT_AP_LIMIT_KEY));
+    return RT_AP_LIMITS.includes(n) ? n : 0;
+  } catch (e) {
+    return 0;
+  }
+}
+
+/** The small "N AP" line under a round's number. */
+function rtRoundApHtml(round) {
+  const ap = rtRoundAp(round);
+  const limit = rtApLimit();
+  const over = limit && ap > limit;
+  return `<span class="rot-round-ap${over ? " is-over" : ""}" data-ap="${ap}" title="${escapeHtml(
+    t("rotations.apTitle")
+  )}">${escapeHtml(rtApText(ap))} AP</span>`;
+}
+
+/** The AP-per-round picker in the rounds header. */
+function rtApLimitHtml() {
+  const limit = rtApLimit();
+  const options = [`<option value="0">${escapeHtml(t("rotations.apLimitOff"))}</option>`]
+    .concat(RT_AP_LIMITS.map((n) => `<option value="${n}"${n === limit ? " selected" : ""}>${n} AP</option>`))
+    .join("");
+  return `<label class="rt-ap-limit" title="${escapeHtml(t("rotations.apLimitHint"))}">
+      <span>${escapeHtml(t("rotations.apLimit"))}</span>
+      <select class="rt-ap-limit-select">${options}</select>
+    </label>`;
+}
+
+/** Re-marks every round on the page when the limit changes; nothing re-renders. */
+function rtApplyApLimit(root = document) {
+  const limit = rtApLimit();
+  root.querySelectorAll(".rot-round-ap").forEach((el) => {
+    el.classList.toggle("is-over", !!limit && Number(el.dataset.ap) > limit);
+  });
+  root.querySelectorAll(".rt-ap-limit-select").forEach((sel) => {
+    sel.value = String(limit);
+  });
+}
+
+function rtWireApLimit(host) {
+  host.querySelectorAll(".rt-ap-limit-select").forEach((sel) => {
+    sel.addEventListener("change", () => {
+      try {
+        localStorage.setItem(RT_AP_LIMIT_KEY, sel.value);
+      } catch (e) {}
+      rtApplyApLimit(document);
+    });
+  });
 }

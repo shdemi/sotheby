@@ -1499,6 +1499,10 @@
     "sim.savedMine": "已保存",
     "rotations.titleColor": "标题颜色",
     "rotations.oldColor": "旧颜色",
+    "rotations.apTitle": "本回合指南卡牌的 AP（AP 卡 1，1/4 AP 卡 ¼；AP Free、预载、能量卡不计）",
+    "rotations.apLimit": "每回合 AP",
+    "rotations.apLimitOff": "不设",
+    "rotations.apLimitHint": "超过该值的回合会被标出。每回合可用 AP 取决于队伍与关卡，请自行设定。",
     "rotations.cardPanelHint": "把卡牌栏放到右侧面板",
     "rotations.cardDock": "底部栏"
   },
@@ -3002,6 +3006,10 @@
     "sim.savedMine": "Saved",
     "rotations.titleColor": "Title colour",
     "rotations.oldColor": "Old colour",
+    "rotations.apTitle": "AP the guide's cards use this round (AP card 1, 1/4 AP card ¼; AP Free, Precast and Energy cards are free)",
+    "rotations.apLimit": "AP per round",
+    "rotations.apLimitOff": "Off",
+    "rotations.apLimitHint": "Rounds above this number are marked. AP per round depends on your team and the stage, so you set it.",
     "rotations.cardPanelHint": "Move the card tray into a side panel",
     "rotations.cardDock": "Bottom bar"
   },
@@ -4505,6 +4513,10 @@
     "sim.savedMine": "Đã lưu",
     "rotations.titleColor": "Màu tiêu đề",
     "rotations.oldColor": "Màu cũ",
+    "rotations.apTitle": "AP các thẻ trong lượt này dùng (thẻ AP tính 1, thẻ 1/4 AP tính ¼; AP Free, Precast, thẻ Energy không tính)",
+    "rotations.apLimit": "AP mỗi lượt",
+    "rotations.apLimitOff": "Tắt",
+    "rotations.apLimitHint": "Lượt vượt quá số này sẽ được đánh dấu. AP mỗi lượt tuỳ đội hình và màn chơi nên bạn tự đặt.",
     "rotations.cardPanelHint": "Đưa khay thẻ thành bảng bên phải",
     "rotations.cardDock": "Thanh dưới"
   }

@@ -506,7 +506,7 @@ function rbRoundsHtml(rotation) {
         .join("");
       return `
         <div class="rb-round" data-r="${r}">
-          <span class="rot-round-no">${String(r + 1).padStart(2, "0")}</span>
+          <span class="rot-round-no">${String(r + 1).padStart(2, "0")}${rtRoundApHtml(round)}</span>
           <div class="rb-round-slots rot-round-slots">
             ${slotsHtml}
             <button type="button" class="rb-add${armed ? " is-target" : ""}" data-rb-add="${r}"
