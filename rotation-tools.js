@@ -1,6 +1,6 @@
 /**
  * Rotation tools (the Rotations board): share links for the user's own rotations,
- * favourites and pins, the PNG export, the "my characters" filter, the AP count and
+ * pins, the PNG export, the "my characters" filter, the AP count and
  * the side-by-side compare. Loaded after app.js and rotation-builder.js; classic
  * script, shares their globals.
  */
@@ -129,16 +129,7 @@ async function rtCopyShareLink(button, rotation) {
  * they are; the extra rows added here put title colours in as "h:#HEX" and
  * characters as "c:<name>", so the menu's own Clear and count cover them too. */
 
-const RT_SORT_KEY = "r1999_rotation_sort_v1";
 const RT_OWNED_VALUE = "o:owned";
-const RT_SORTS = ["default", "newest", "name"];
-let rtSort = (() => {
-  try {
-    return localStorage.getItem(RT_SORT_KEY) || "default";
-  } catch (e) {
-    return "default";
-  }
-})();
 
 /** Does a rotation pass the toolbar filter? Any ticked team type, any ticked colour, every ticked character. */
 function rtFilterMatch(rotation, active) {
@@ -162,69 +153,16 @@ function rtFilterMatch(rotation, active) {
   return true;
 }
 
-/** When an entry joined the list, read off its uid (both kinds carry a base-36 Date.now()). */
-function rtEntryTime(rotation) {
-  const uid = String((rotation && rotation.uid) || "");
-  let m = /^preset-.*-([0-9a-z]{6,})$/.exec(uid);
-  if (m) return parseInt(m[1], 36) || 0;
-  m = /my-([0-9a-z]{8})/.exec(uid);
-  return m ? parseInt(m[1], 36) || 0 : 0;
-}
-
-/** The list in the chosen order. "default" is the user's own list order. */
+/** The user's own list order, with pinned rotations first. */
 function rtSortRotations(list) {
-  const rows = list.map((rotation, index) => ({ rotation, index }));
-  const byName = (a, b) =>
-    String(a.rotation.name || a.rotation.id || "").localeCompare(String(b.rotation.name || b.rotation.id || ""), undefined, { sensitivity: "base" });
-  rows.sort((a, b) => {
-    const pin = typeof rtPinRank === "function" ? rtPinRank(a.rotation) - rtPinRank(b.rotation) : 0;
-    if (pin) return pin;
-    if (rtSort === "newest") return rtEntryTime(b.rotation) - rtEntryTime(a.rotation) || a.index - b.index;
-    if (rtSort === "name") return byName(a, b) || a.index - b.index;
-    if (rtSort === "fav" && typeof rtIsFavourite === "function") {
-      return Number(rtIsFavourite(b.rotation)) - Number(rtIsFavourite(a.rotation)) || a.index - b.index;
-    }
-    return a.index - b.index;
-  });
-  return rows.map((row) => row.rotation);
-}
-
-/** The sort menu in the list head; its labels follow the language. */
-function rtSyncSort() {
-  const select = document.getElementById("rotations-sort");
-  if (!select) return;
-  const sorts = typeof rtIsFavourite === "function" ? [...RT_SORTS, "fav"] : RT_SORTS;
-  if (!sorts.includes(rtSort)) rtSort = "default";
-  const keys = { default: "rotations.sortDefault", newest: "rotations.sortNewest", name: "rotations.sortName", fav: "rotations.sortFav" };
-  const html = sorts.map((key) => `<option value="${key}"${key === rtSort ? " selected" : ""}>${escapeHtml(t(keys[key]))}</option>`).join("");
-  if (select.dataset.html !== html) {
-    select.innerHTML = html;
-    select.dataset.html = html;
-  }
-  select.value = rtSort;
-  select.title = t("rotations.sort");
-  select.setAttribute("aria-label", t("rotations.sort"));
-  if (!select.dataset.wired) {
-    select.dataset.wired = "1";
-    select.addEventListener("change", () => {
-      rtSort = select.value;
-      try {
-        localStorage.setItem(RT_SORT_KEY, rtSort);
-      } catch (e) {}
-      const list = document.getElementById("rotations-list");
-      if (list) list.classList.add("is-quiet");
-      renderRotations();
-    });
-  }
-  // Shown as the site's own dropdown (the language menu's look), like every
-  // other select; the <select> stays the source of truth underneath.
-  if (typeof buildSelectDropdown === "function" && !select.dataset.dropdownUpgraded) buildSelectDropdown(select, "rotations.sort");
-  if (typeof select._syncDropdown === "function") select._syncDropdown();
+  return list
+    .map((rotation, index) => ({ rotation, index }))
+    .sort((a, b) => rtPinRank(a.rotation) - rtPinRank(b.rotation) || a.index - b.index)
+    .map((row) => row.rotation);
 }
 
 /** Title colour and character rows under the team types in the toolbar filter. */
 function rtDecorateRotationFilters() {
-  rtSyncSort();
   const host = document.getElementById("rotations-filters");
   const menu = host && host.querySelector(".timeline-filter-menu");
   if (!menu) return;
@@ -280,27 +218,25 @@ function rtDecorateRotationFilters() {
   if (label) label.textContent = t("rotations.filters") + (active.size ? ` (${active.size})` : "");
 }
 
-/* ---------------- 3. favourites and pins ----------------
- * One key per rotation: "p:<presetId>" for a site preset (so a star given in the
+/* ---------------- 3. pins ----------------
+ * One key per rotation: "p:<presetId>" for a site preset (so a pin given in the
  * Presets window follows it into the list), "u:<uid>" for the user's own. Pinned
- * rotations always lead the list and the Presets window, whatever the sort. */
+ * rotations lead the list and the Presets window. (Favourites and the sort menu
+ * were removed at the owner's request, 2026-12-10.) */
 
 const RT_MARKS_KEY = "r1999_rotation_marks_v1";
 const rtMarks = (() => {
   try {
     const raw = JSON.parse(localStorage.getItem(RT_MARKS_KEY) || "{}");
-    return {
-      fav: new Set(Array.isArray(raw.fav) ? raw.fav.filter((k) => typeof k === "string") : []),
-      pin: new Set(Array.isArray(raw.pin) ? raw.pin.filter((k) => typeof k === "string") : []),
-    };
+    return { pin: new Set(Array.isArray(raw.pin) ? raw.pin.filter((k) => typeof k === "string") : []) };
   } catch (e) {
-    return { fav: new Set(), pin: new Set() };
+    return { pin: new Set() };
   }
 })();
 
 function rtSaveMarks() {
   try {
-    localStorage.setItem(RT_MARKS_KEY, JSON.stringify({ fav: [...rtMarks.fav], pin: [...rtMarks.pin] }));
+    localStorage.setItem(RT_MARKS_KEY, JSON.stringify({ pin: [...rtMarks.pin] }));
   } catch (e) {}
 }
 
@@ -311,33 +247,25 @@ function rtMarkKey(rotation) {
   return presetId ? `p:${presetId}` : "";
 }
 
-function rtIsFavourite(rotation) {
-  return rtMarks.fav.has(rtMarkKey(rotation));
-}
-
 function rtIsPinned(rotation) {
   return rtMarks.pin.has(rtMarkKey(rotation));
 }
 
-/** 0 for a pinned rotation, 1 for the rest: the sorts compare this first. */
+/** 0 for a pinned rotation, 1 for the rest: lists compare this first. */
 function rtPinRank(rotation) {
   return rtIsPinned(rotation) ? 0 : 1;
 }
 
-const RT_STAR_SVG = `<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 1.6l1.9 4 4.4.5-3.3 3 .9 4.3L8 11.2l-3.9 2.2.9-4.3-3.3-3 4.4-.5z" fill="currentColor"/></svg>`;
 const RT_PIN_SVG = `<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M10.6 1.5l3.9 3.9-1.4.5-2.4 2.4.3 3.1-1.3 1.3-2.6-2.6-3.6 3.6-.8-.8 3.6-3.6-2.6-2.6 1.3-1.3 3.1.3 2.4-2.4z" fill="currentColor"/></svg>`;
 
-/** The star and pin buttons on a list or preset card. */
+/** The pin button on a list or preset card. */
 function rtMarksHtml(rotation) {
   const key = rtMarkKey(rotation);
   if (!key) return "";
-  const fav = rtMarks.fav.has(key);
   const pin = rtMarks.pin.has(key);
-  const favLabel = t(fav ? "rotations.unfavourite" : "rotations.favourite");
   const pinLabel = t(pin ? "rotations.unpin" : "rotations.pin");
   return `<span class="rt-marks">
       <button type="button" class="rt-mark is-pin${pin ? " is-on" : ""}" data-rt-mark="pin" data-rt-key="${escapeHtml(key)}" aria-pressed="${pin}" title="${escapeHtml(pinLabel)}" aria-label="${escapeHtml(pinLabel)}">${RT_PIN_SVG}</button>
-      <button type="button" class="rt-mark is-fav${fav ? " is-on" : ""}" data-rt-mark="fav" data-rt-key="${escapeHtml(key)}" aria-pressed="${fav}" title="${escapeHtml(favLabel)}" aria-label="${escapeHtml(favLabel)}">${RT_STAR_SVG}</button>
     </span>`;
 }
 
@@ -352,7 +280,7 @@ function rtWireMarks(host, rerender) {
       if (!btn || !host.contains(btn)) return;
       e.preventDefault();
       e.stopPropagation();
-      const set = btn.dataset.rtMark === "pin" ? rtMarks.pin : rtMarks.fav;
+      const set = rtMarks.pin;
       const key = btn.dataset.rtKey;
       if (set.has(key)) set.delete(key);
       else set.add(key);

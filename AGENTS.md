@@ -329,7 +329,7 @@ before sanitising state, and merges duplicate targets with `mergePsychubeState()
   themes.css                 GENERATED theme colours (`npm run theme`, scripts/theme/build.mjs, §16.12)
   rotation-export.js         rotation export helper
   rotation-builder.js        visitors build their own rotations in the Rotations board (§16.15)
-  rotation-tools.js          share codes, sort/filter, marks, PNG export, compare for rotations (§16.15)
+  rotation-tools.js          share codes, filters, pins, PNG export, compare for rotations (§16.15)
   filters.js                 filter groups as dropdowns (§16.9)
   serve.py                   dev server (HTTP, not file://)
   AGENTS.md                  this file
@@ -2586,9 +2586,9 @@ The board restyle tried on 2026-12-05 was dropped; it is kept on the branch
    - Share link: `/sim?lang=xx#rc=<code>`, code = `z` + base64url(deflate-raw JSON) or `j` + base64url(JSON), no
      server. The sim page shows "Save to my rotations"; the saved copy opens through
      `sessionStorage["r1999_rotation_open_v1"]`. `isSimPage` also accepts a `#rc=` hash.
-   - Sort (`#rotations-sort`, kept in `r1999_rotation_sort_v1`) and extra filter rows in the Filters menu: my
+   - Extra filter rows in the Filters menu (no sort menu: the owner removed it): my
      characters (`o:owned`), Afflatus = title colour (`h:#HEX`); plain values stay team types. (The characters row was removed.)
-   - Favourite / pin marks (`r1999_rotation_marks_v1` = `{fav:[], pin:[]}`, keys `p:<presetId>` / `u:<uid>`); pins sort first.
+   - Pins (`r1999_rotation_marks_v1` = `{pin:[]}`, keys `p:<presetId>` / `u:<uid>`); pinned rotations come first. No favourites (owner removed them).
    - PNG export (`rtExportPng`): an offscreen 1100px plan drawn by html2canvas, always in the Gray theme (set on the
      cloned document only).
    - Owned characters: from the Suitcase (`userRoster[name].owned`); missing members are greyed with a "missing N" tag.

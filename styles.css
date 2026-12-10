@@ -13110,7 +13110,10 @@ body.sim-mode {
   white-space: nowrap;
 }
 
-.sim-rot-board {
+/* `.sim-view` raises the specificity: the shared `.rotations-board` rule comes
+   later in this file and would put back its fixed height and overflow: hidden,
+   which cut the plan off and stopped the page from scrolling. */
+.sim-view .sim-rot-board {
   height: auto;
   min-height: 0;
   overflow: visible;
@@ -31837,26 +31840,6 @@ body.dmc-dragging * {
 }
 
 /* --- Rotations list: sort menu and the extra filter rows (rotation-tools.js) --- */
-.rotations-sort {
-  margin-left: auto;
-  max-width: 140px;
-  height: 24px;
-  padding: 0 6px;
-  background: rgb(var(--s-111111));
-  border: 1px solid rgb(var(--s-3a3a3a));
-  border-radius: 4px;
-  color: #B5B5B3;
-  font-family: var(--primary-font);
-  font-size: 0.68rem;
-  cursor: pointer;
-}
-
-.rotations-sort:hover,
-.rotations-sort:focus {
-  border-color: #ED7D31;
-  outline: none;
-}
-
 .rt-filter-extra {
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -31930,10 +31913,6 @@ body.dmc-dragging * {
 .rt-mark:hover {
   color: #3a332c;
   border-color: rgba(var(--s-3a332c), 0.3);
-}
-
-.rt-mark.is-fav.is-on {
-  color: rgb(var(--t-c4892b));
 }
 
 .rt-mark.is-pin.is-on {
@@ -32040,14 +32019,8 @@ body.dmc-dragging * {
   .rt-compare-col + .rt-compare-col { padding-left: 4px; border-left: none; margin-top: 10px; }
 }
 
-/* The sort and compare selects are drawn by buildSelectDropdown (filters.js),
+/* The compare select is drawn by buildSelectDropdown (filters.js),
    the same dropdown as the language menu. */
-.rotations-browse-head > .select-dropdown {
-  margin-left: auto;
-  min-width: 0;
-}
-
-.rotations-browse-head > .select-dropdown > .btn.lang-dropdown-btn.select-dropdown-btn,
 .rt-compare-with > .select-dropdown > .btn.lang-dropdown-btn.select-dropdown-btn {
   max-width: 170px;
 }
