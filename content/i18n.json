@@ -1478,6 +1478,8 @@
     "rotations.deleteNote": "删除注释",
     "rotations.size": "大小",
     "rotations.cardPanel": "卡牌面板",
+    "rotations.titleColor": "标题颜色",
+    "rotations.oldColor": "旧颜色",
     "rotations.cardPanelHint": "把卡牌栏放到右侧面板",
     "rotations.cardDock": "底部栏"
   },
@@ -2960,6 +2962,8 @@
     "rotations.deleteNote": "Delete note",
     "rotations.size": "Size",
     "rotations.cardPanel": "Card panel",
+    "rotations.titleColor": "Title colour",
+    "rotations.oldColor": "Old colour",
     "rotations.cardPanelHint": "Move the card tray into a side panel",
     "rotations.cardDock": "Bottom bar"
   },
@@ -4442,6 +4446,8 @@
     "rotations.deleteNote": "Xoá ghi chú",
     "rotations.size": "Cỡ",
     "rotations.cardPanel": "Bảng thẻ",
+    "rotations.titleColor": "Màu tiêu đề",
+    "rotations.oldColor": "Màu cũ",
     "rotations.cardPanelHint": "Đưa khay thẻ thành bảng bên phải",
     "rotations.cardDock": "Thanh dưới"
   }

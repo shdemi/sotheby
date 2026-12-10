@@ -31775,3 +31775,27 @@ body.dmc-dragging * {
     justify-content: flex-end;
   }
 }
+
+/* --- title colour: the six afflatus swatches (same list as the Editor) --- */
+.rb-plaque-swatch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+.rb-chip .rb-plaque-swatch img {
+  width: 14px;
+  height: 14px;
+}
+
+.rb-plaque.is-on .rb-plaque-swatch {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45), 0 0 0 2px var(--rot-tag-color, #ED7D31);
+}
+
+.rb-plaque.is-legacy {
+  cursor: default;
+}

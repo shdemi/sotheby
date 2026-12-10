@@ -450,11 +450,43 @@ function rbDetailsHtml(rotation) {
           ).join("")}
         </div>
       </div>
+      ${rbTitleColorHtml(rotation)}
       <div class="rb-field">
         <span class="rb-label">${escapeHtml(t("rotations.notes"))}</span>
         <textarea class="rb-notes" rows="2" maxlength="2000" placeholder="${escapeHtml(t("rotations.notesPh"))}">${escapeHtml(notes)}</textarea>
       </div>
     </section>`;
+}
+
+/** The six afflatus title colours, the same list as the Editor (AGENTS.md §16.14). No Auto, no free colour. */
+const RB_TITLE_COLORS = [
+  ["Mineral", "#5E4524"],
+  ["Spirit", "#6D3C71"],
+  ["Plant", "#286638"],
+  ["Beast", "#823838"],
+  ["Star", "#29415A"],
+  ["Intellect", "#86783C"],
+];
+
+/** Title colour swatches. One is always on: the saved colour, else the team type's default
+ *  (rotationPlaqueColor). A colour saved earlier that is not one of the six shows as "Old colour". */
+function rbTitleColorHtml(rotation) {
+  const current = rotationPlaqueColor(rotation).toUpperCase();
+  const known = RB_TITLE_COLORS.some(([, hex]) => hex === current);
+  const swatches = RB_TITLE_COLORS.map(([key, hex]) => {
+    const icon = guideAfflatusIcon(key);
+    return `<button type="button" class="rb-chip rb-plaque${hex === current ? " is-on" : ""}" data-rb-plaque="${hex}" aria-pressed="${hex === current ? "true" : "false"}" title="${escapeHtml(t(`afflatus.${key}`))} ${hex}">
+        <span class="rb-plaque-swatch" style="background:${hex}">${icon ? `<img src="${escapeHtml(icon)}" alt="" />` : ""}</span><span>${escapeHtml(t(`afflatus.${key}`))}</span>
+      </button>`;
+  }).join("");
+  const legacy = known
+    ? ""
+    : `<span class="rb-chip rb-plaque is-on is-legacy" title="${escapeHtml(current)}"><span class="rb-plaque-swatch" style="background:${escapeHtml(current)}"></span><span>${escapeHtml(t("rotations.oldColor"))}</span></span>`;
+  return `
+      <div class="rb-field">
+        <span class="rb-label">${escapeHtml(t("rotations.titleColor"))}</span>
+        <div class="rb-chips">${swatches}${legacy}</div>
+      </div>`;
 }
 
 function rbRoundsHtml(rotation) {
@@ -861,6 +893,11 @@ function rbOnClick(e) {
   if (d.rbTuning) {
     const name = d.rbTuning;
     return rbEdit((rot) => (rot.tuning = rot.tuning === name ? "" : name), { list: true });
+  }
+  if (d.rbPlaque) {
+    const hex = d.rbPlaque;
+    if (!RB_TITLE_COLORS.some(([, h]) => h === hex)) return;
+    return rbEdit((rot) => (rot.plaqueColor = hex), { list: true });
   }
   if (d.rbArch) {
     const tag = d.rbArch;

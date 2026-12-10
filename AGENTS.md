@@ -2572,8 +2572,8 @@ The board restyle tried on 2026-12-05 was dropped; it is kept on the branch
    preset id). Slot tags: AP Free, Precast, Custom (with text); card: Ultimate, Ramona surface; the tray's
    Other tab has the editor's action cards (Any, Move, Generate, Remove, Refresh, Merge) and 15 Energy cards.
    Card callouts (`round.annotations`, bracket / box / fork) are edited in the builder (✎ on a round, tap the
-   first and last card) and drawn by the plan's own `drawRotationConnectors`. Not edited yet: round notes, title
-   colour. Hover / selection use the team colour (`--rot-tag-color`) and never move a card.
+   first and last card) and drawn by the plan's own `drawRotationConnectors`. Title colour: the Editor's six afflatus swatches (`RB_TITLE_COLORS`, saved as `plaqueColor`; unsaved
+   = the team type's default, a non-six colour shows as "Old colour"). Not edited yet: round notes. Hover / selection use the team colour (`--rot-tag-color`) and never move a card.
    `images/card_modulo/Move.png` is the owner's Figma Move card (node 939:20131), scaled to 164×217;
    `Any.png` is drawn from it (same frame, "Any" + dashed ring). Both are redrawn under old paths, so
    `ROT_ART_VERSION` in app.js adds `?v=` to their src: bump it when you redraw one of them.
