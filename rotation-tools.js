@@ -216,6 +216,10 @@ function rtSyncSort() {
       renderRotations();
     });
   }
+  // Shown as the site's own dropdown (the language menu's look), like every
+  // other select; the <select> stays the source of truth underneath.
+  if (typeof buildSelectDropdown === "function" && !select.dataset.dropdownUpgraded) buildSelectDropdown(select, "rotations.sort");
+  if (typeof select._syncDropdown === "function") select._syncDropdown();
 }
 
 /** Title colour and character rows under the team types in the toolbar filter. */
@@ -607,5 +611,6 @@ function rtOpenCompare(host, rotation) {
   };
   showB();
   pick.addEventListener("change", showB);
+  if (typeof buildSelectDropdown === "function") buildSelectDropdown(pick, "rotations.compareWith");
   host.querySelector("[data-rt-compare-close]").addEventListener("click", () => renderRotationsDetail());
 }

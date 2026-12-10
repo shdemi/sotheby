@@ -32003,32 +32003,14 @@ body.dmc-dragging * {
   display: flex;
   align-items: center;
   gap: 8px;
+  color: #ECE5D9;
+}
+
+.rt-compare-with > span {
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #ECE5D9;
-}
-
-.rt-compare-pick {
-  max-width: 260px;
-  height: 28px;
-  padding: 0 6px;
-  background: rgb(var(--s-111111));
-  border: 1px solid rgb(var(--s-3a3a3a));
-  border-radius: 4px;
-  color: #F0E6D2;
-  font-family: var(--primary-font);
-  font-size: 0.75rem;
-  letter-spacing: 0;
-  text-transform: none;
-  cursor: pointer;
-}
-
-.rt-compare-pick:hover,
-.rt-compare-pick:focus {
-  border-color: #ED7D31;
-  outline: none;
 }
 
 .rt-compare-grid {
@@ -32057,3 +32039,27 @@ body.dmc-dragging * {
   .rt-compare-grid { grid-template-columns: minmax(0, 1fr); }
   .rt-compare-col + .rt-compare-col { padding-left: 4px; border-left: none; margin-top: 10px; }
 }
+
+/* The sort and compare selects are drawn by buildSelectDropdown (filters.js),
+   the same dropdown as the language menu. */
+.rotations-browse-head > .select-dropdown {
+  margin-left: auto;
+  min-width: 0;
+}
+
+.rotations-browse-head > .select-dropdown > .btn.lang-dropdown-btn.select-dropdown-btn,
+.rt-compare-with > .select-dropdown > .btn.lang-dropdown-btn.select-dropdown-btn {
+  max-width: 170px;
+}
+
+.rt-compare-with > .select-dropdown > .btn.lang-dropdown-btn.select-dropdown-btn {
+  max-width: 280px;
+}
+
+.select-dropdown-btn .filter-dropdown-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
