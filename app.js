@@ -13098,7 +13098,11 @@ function rotationCardIsEnergy(card) {
 /** Special card art that was redrawn under the same path: the query makes browsers fetch it again. */
 const ROT_ART_VERSION = {
   "images/card_modulo/Move.png": "20261210",
-  "images/card_modulo/Any.png": "20261210",
+  "images/card_modulo/Any.png": "20261210b",
+  "images/card_modulo/Generate.png": "20261210b",
+  "images/card_modulo/Remove.png": "20261210b",
+  "images/card_modulo/Refresh.png": "20261210b",
+  "images/card_modulo/Merge.png": "20261210b",
 };
 
 /** A card's art: a special card is its own image, else the pinned icon wins. */
