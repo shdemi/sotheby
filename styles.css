@@ -11829,7 +11829,7 @@ body.guide-rail-resizing * {
 }
 
 /* The plan's own headers (Team, Notes, Rounds) match the rotation's title colour. */
-#rotations-board .rot-block > .archetype-section-header {
+.rot-block > .archetype-section-header {
   border-left-color: var(--rot-tag-color, #D05126);
   background: rgb(var(--s-161616));
 }
@@ -13055,39 +13055,75 @@ body.sim-mode {
 }
 
 /* Rotation plan --------------------------------------------------------
-   `.sim-rotation-card` is the rotations modal's own frame around a single plan.
-   It releases the modal's fixed height so the page scrolls as a whole, and it
-   keeps the detail pane visible at phone width (the modal hides it until its
-   body carries `.is-detail`, which a rail-less share page never sets). */
+   A shared rotation is laid out like the Rotations board: the board's toolbar
+   (`.mainboard-toolbar.rotations-toolbar`, here with the logo, the language
+   buttons and the page's actions) over the board's own surface
+   (`.rotations-board`), with the plan in its `.rotations-detail` pane. Only the
+   board's fixed height is released, so the page scrolls as a whole. */
 
-.sim-rotation-card {
-  width: 100%;
-  max-width: 1180px;
-  height: auto;
-  max-height: none;
-  margin: 0 auto;
-  /* The page already paints the wallpaper behind everything (`.sim-view::before`), so
-     the frame keeps its border but adds no surface of its own: the plan sits straight on
-     the page. The rows inside carry their own translucent bands, which is what keeps them
-     readable. Border, corner radius and glow still come from `.archetype-modal-card`. */
-  background: none !important;
+.sim-shell-rotation {
+  width: min(1232px, 100%);
+  padding-top: 18px;
+  gap: 0;
 }
 
-.sim-rotation-card .rotations-body,
-.sim-rotation-card .rotations-detail {
+.sim-rot-toolbar .rotations-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.sim-rot-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.sim-rot-brand-icon {
+  width: 31px;
+  height: 31px;
+  border: 1px solid #D05126;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.sim-rot-brand-logo {
+  height: 30px;
+  width: auto;
+}
+
+.sim-rot-langs .filter-btn:last-child {
+  border-right: none;
+}
+
+.sim-rot-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sim-rot-tools .btn {
+  flex: none;
+  white-space: nowrap;
+}
+
+.sim-rot-board {
+  height: auto;
+  min-height: 0;
   overflow: visible;
 }
 
-.sim-rotation-card .rotations-detail {
-  display: flex;
-  flex: 1 1 auto;
+.sim-rot-board .rotations-body,
+.sim-rot-board .rotations-detail {
+  overflow: visible;
 }
 
-/* The modal's orange section spine; the share page has no `#rotations-card`. */
-.sim-rotation-card .rot-block > .archetype-section-header {
-  border-left-color: #E09532;
-  background:
-    linear-gradient(90deg, rgba(94, 69, 36, 0.4) 0%, rgba(0, 0, 0, calc(0.4 * var(--ink-a))) 45%, rgba(0, 0, 0, calc(0.4 * var(--ink-a))) 100%);
+.sim-rot-board .rotations-detail {
+  display: flex;
+  flex: 1 1 auto;
 }
 
 /* Small screens ------------------------------------------------------- */
@@ -31829,8 +31865,7 @@ body.dmc-dragging * {
   padding-bottom: 8px;
 }
 
-.rt-filter-hues,
-.rt-filter-faces {
+.rt-filter-hues {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
@@ -31856,36 +31891,16 @@ body.dmc-dragging * {
   border-radius: 2px;
 }
 
-.rt-filter-face {
-  width: 34px;
-  height: 34px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 4px;
-  overflow: hidden;
-  cursor: pointer;
-  opacity: 0.6;
-}
-
-.rt-filter-face img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.rt-filter-hue input,
-.rt-filter-face input {
+.rt-filter-hue input {
   display: none;
 }
 
-.rt-filter-hue:hover,
-.rt-filter-face:hover {
+.rt-filter-hue:hover {
   border-color: rgba(208, 81, 38, 0.6);
   opacity: 1;
 }
 
-.rt-filter-hue:has(input:checked),
-.rt-filter-face:has(input:checked) {
+.rt-filter-hue:has(input:checked) {
   border-color: #ED7D31;
   color: #ED7D31;
   opacity: 1;
@@ -31935,7 +31950,7 @@ body.dmc-dragging * {
   max-height: none;
   overflow: visible;
   padding: 28px 32px 20px;
-  background: rgb(var(--s-1b1613));
+  background: rgb(var(--s-0f0f0f)); /* the Rotations board's own surface */
   pointer-events: none;
   z-index: -1;
 }
@@ -31974,67 +31989,7 @@ body.dmc-dragging * {
   white-space: nowrap;
 }
 
-/* AP per round (rotation-tools.js §6): a small count under the round number,
-   marked when it goes over the user's AP-per-round limit. */
-.rot-round-ap {
-  position: absolute;
-  top: calc(100% + 5px * var(--rot-scale, 1));
-  left: 50%;
-  transform: translateX(-50%);
-  white-space: nowrap;
-  font-family: 'gg sans', 'Noto Sans', 'Segoe UI', Arial, Helvetica, sans-serif;
-  font-size: max(9px, calc(0.62rem * var(--rot-scale, 1)));
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  line-height: 1;
-  color: rgb(var(--t-9a948a));
-}
-
-.rot-round-ap.is-over {
-  padding: 2px 4px;
-  border-radius: 3px;
-  background: rgba(214, 84, 52, 0.18);
-  color: #F08A64;
-}
-
-.rt-ap-limit {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-left: 14px;
-  font-family: 'gg sans', 'Noto Sans', 'Segoe UI', Arial, Helvetica, sans-serif;
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #ECE5D9;
-  white-space: nowrap;
-  user-select: none;
-}
-
-.rt-ap-limit-select {
-  height: 20px;
-  padding: 0 4px;
-  background: rgb(var(--s-111111));
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #F0E6D2;
-  font: inherit;
-  letter-spacing: 0;
-  cursor: pointer;
-}
-
-.rt-ap-limit-select:hover,
-.rt-ap-limit-select:focus {
-  border-color: #E8A33D;
-  outline: none;
-}
-
-@media (max-width: 700px) {
-  .rt-ap-limit { margin-left: 8px; }
-  .rt-ap-limit > span { display: none; }
-}
-
-/* Compare two rotations (rotation-tools.js §7): two read-only plans side by
+/* Compare two rotations (rotation-tools.js §6): two read-only plans side by
    side, stacked on a phone; each side scrolls sideways on its own. */
 .rt-compare-bar {
   display: flex;

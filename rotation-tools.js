@@ -226,16 +226,9 @@ function rtDecorateRotationFilters() {
   if (!menu) return;
   const active = rotationArchetypeFilter;
 
-  const names = [];
-  rotationEntries().forEach((rotation) =>
-    rotationMembers(rotation).forEach((m) => {
-      if (m.character && !names.includes(m.character)) names.push(m.character);
-    })
-  );
-  names.sort((a, b) => displayCharName(a).localeCompare(displayCharName(b)));
-  // A ticked character that left the list can no longer be unticked, so drop it.
+  // Characters are no longer a filter row (owner, 2026-12-10); drop old ticks.
   [...active].forEach((value) => {
-    if (value.startsWith("c:") && !names.includes(value.slice(2))) active.delete(value);
+    if (value.startsWith("c:")) active.delete(value);
   });
 
   const colours = (typeof RB_TITLE_COLORS !== "undefined" ? RB_TITLE_COLORS : [])
@@ -243,14 +236,6 @@ function rtDecorateRotationFilters() {
       ([key, hex]) => `<label class="rt-filter-hue" title="${escapeHtml(t(`afflatus.${key}`))}">
         <input type="checkbox" value="h:${hex}" />
         <span class="rt-filter-swatch" style="background:${hex}"></span><span>${escapeHtml(t(`afflatus.${key}`))}</span>
-      </label>`
-    )
-    .join("");
-  const faces = names
-    .map(
-      (name) => `<label class="rt-filter-face" title="${escapeHtml(displayCharName(name))}">
-        <input type="checkbox" value="c:${escapeHtml(name)}" />
-        <img src="${escapeHtml(characterDb[name] || "")}" alt="${escapeHtml(displayCharName(name))}" loading="lazy" />
       </label>`
     )
     .join("");
@@ -268,17 +253,9 @@ function rtDecorateRotationFilters() {
       </div>
     </div>
     <div class="rt-filter-row">
-      <div class="cn-dropdown-title nav-dropdown-head">${escapeHtml(t("rotations.titleColor"))}</div>
+      <div class="cn-dropdown-title nav-dropdown-head">${escapeHtml(t("filter.afflatus"))}</div>
       <div class="rt-filter-hues">${colours}</div>
-    </div>
-    ${
-      names.length
-        ? `<div class="rt-filter-row">
-             <div class="cn-dropdown-title nav-dropdown-head">${escapeHtml(t("rotations.filterChars"))}</div>
-             <div class="rt-filter-faces">${faces}</div>
-           </div>`
-        : ""
-    }`;
+    </div>`;
 
   let extra = menu.querySelector(".rt-filter-extra");
   if (!extra) {
@@ -443,7 +420,7 @@ async function rtExportPng(rotation, button) {
   stage.innerHTML = `${rotationPlanHtml(rotation, { share: false })}
     <div class="rt-export-foot">sothebymansion.com</div>`;
   // The plan prints at 100% whatever the reader's size slider says.
-  stage.querySelectorAll(".rot-scale-control, .rt-ap-limit").forEach((el) => el.remove());
+  stage.querySelectorAll(".rot-scale-control").forEach((el) => el.remove());
   const rounds = stage.querySelector(".rot-rounds-body") || stage.querySelector(".rot-rounds-column");
   if (rounds) rounds.style.setProperty("--rot-scale", "1");
   document.body.appendChild(stage);
@@ -470,6 +447,57 @@ async function rtExportPng(rotation, button) {
       onclone: (clonedDoc) => {
         clonedDoc.documentElement.setAttribute("data-theme", "gray"); // the PNG is always Gray
         clonedDoc.querySelectorAll(".rt-export-stage img").forEach((img) => img.removeAttribute("loading"));
+        // html2canvas skips shadows written with calc() and draws no font
+        // ligatures, so hand it resolved shadows and the arrows the site's font
+        // turns "->" into.
+        const win = clonedDoc.defaultView;
+        clonedDoc.querySelectorAll(".rt-export-stage *").forEach((el) => {
+          const shadow = win.getComputedStyle(el).boxShadow;
+          if (!shadow || shadow === "none") return;
+          // html2canvas fills an inset highlight across the whole box, which
+          // washes the title plaque out, so only outer shadows are kept.
+          const outer = shadow.split(/,(?![^(]*\))/).filter((part) => !/\binset\b/.test(part));
+          el.style.boxShadow = outer.length ? outer.join(",") : "none";
+        });
+        // An SVG is drawn as a picture of its own markup, so class styles
+        // (the callout brackets' stroke) must be written onto each shape.
+        clonedDoc.querySelectorAll(".rt-export-stage svg *").forEach((el) => {
+          const cs = win.getComputedStyle(el);
+          ["fill", "stroke", "stroke-width", "stroke-linecap", "stroke-linejoin", "stroke-dasharray", "opacity"].forEach((prop) => {
+            const value = cs.getPropertyValue(prop);
+            if (value) el.setAttribute(prop, value);
+          });
+        });
+        // Callout brackets are drawn above their SVG's box (overflow: visible),
+        // which a picture of the SVG would cut off: grow each box to fit.
+        clonedDoc.querySelectorAll(".rt-export-stage svg").forEach((svg) => {
+          let box;
+          try {
+            box = svg.getBBox();
+          } catch (e) {
+            return;
+          }
+          if (!box || (!box.width && !box.height)) return;
+          const rect = svg.getBoundingClientRect();
+          const pad = 3;
+          const minX = Math.min(0, box.x - pad);
+          const minY = Math.min(0, box.y - pad);
+          const width = Math.max(rect.width, box.x + box.width + pad) - minX;
+          const height = Math.max(rect.height, box.y + box.height + pad) - minY;
+          if (minX === 0 && minY === 0 && width === rect.width && height === rect.height) return;
+          const cs = win.getComputedStyle(svg);
+          svg.setAttribute("viewBox", `${minX} ${minY} ${width} ${height}`);
+          svg.setAttribute("width", width);
+          svg.setAttribute("height", height);
+          svg.style.width = `${width}px`;
+          svg.style.height = `${height}px`;
+          svg.style.marginLeft = `${parseFloat(cs.marginLeft) + minX}px`;
+          svg.style.marginTop = `${parseFloat(cs.marginTop) + minY}px`;
+        });
+        const walker = clonedDoc.createTreeWalker(clonedDoc.querySelector(".rt-export-stage"), 4);
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+          if (node.nodeValue.includes("->")) node.nodeValue = node.nodeValue.replace(/->/g, "→");
+        }
       },
     });
     let blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
@@ -523,100 +551,11 @@ function rtMissingTagHtml(rotation) {
 }
 
 /* ---------------------------------------------------------------------------
- * 6. AP per round
- *
- * Only what a guide already says is counted, using the slot captions the plan
- * draws: an AP slot (normal or OR) costs 1, a "1/4 AP" slot costs 1/4, and a
- * slot tagged AP Free or Precast, an Energy card, a text box or a tuning box
- * costs nothing. How many AP a round gives depends on the team and the stage,
- * so the site claims no fixed number: the user can set a limit, and a round
- * that goes over it is marked. With no limit, the count is just shown. */
-
-const RT_AP_LIMIT_KEY = "r1999_rotation_ap_limit_v1";
-const RT_AP_LIMITS = [3, 4, 5, 6, 7, 8];
-
-function rtSlotAp(slot) {
-  if (!slot) return 0;
-  const type = rotationSlotLayout(slot);
-  if (type === "text" || type === "tuning") return 0;
-  const tags = rotationSlotTags(slot);
-  if (tags.includes("ap-free") || tags.includes("precast")) return 0;
-  const cards = Array.isArray(slot.cards) ? slot.cards.filter(Boolean) : [];
-  if (cards.length && cards.every((card) => rotationCardIsEnergy(card))) return 0;
-  return type === "lb" ? 0.25 : 1;
-}
-
-function rtRoundAp(round) {
-  const slots = Array.isArray(round && round.slots) ? round.slots : [];
-  return slots.reduce((sum, slot) => sum + rtSlotAp(slot), 0);
-}
-
-function rtApText(ap) {
-  const whole = Math.floor(ap);
-  const quarters = Math.round((ap - whole) * 4);
-  const frac = quarters ? ["", "¼", "½", "¾"][quarters] : "";
-  return whole || !frac ? `${whole}${frac}` : frac;
-}
-
-function rtApLimit() {
-  try {
-    const n = Number(localStorage.getItem(RT_AP_LIMIT_KEY));
-    return RT_AP_LIMITS.includes(n) ? n : 0;
-  } catch (e) {
-    return 0;
-  }
-}
-
-/** The small "N AP" line under a round's number. */
-function rtRoundApHtml(round) {
-  const ap = rtRoundAp(round);
-  const limit = rtApLimit();
-  const over = limit && ap > limit;
-  return `<span class="rot-round-ap${over ? " is-over" : ""}" data-ap="${ap}" title="${escapeHtml(
-    t("rotations.apTitle")
-  )}">${escapeHtml(rtApText(ap))} AP</span>`;
-}
-
-/** The AP-per-round picker in the rounds header. */
-function rtApLimitHtml() {
-  const limit = rtApLimit();
-  const options = [`<option value="0">${escapeHtml(t("rotations.apLimitOff"))}</option>`]
-    .concat(RT_AP_LIMITS.map((n) => `<option value="${n}"${n === limit ? " selected" : ""}>${n} AP</option>`))
-    .join("");
-  return `<label class="rt-ap-limit" title="${escapeHtml(t("rotations.apLimitHint"))}">
-      <span>${escapeHtml(t("rotations.apLimit"))}</span>
-      <select class="rt-ap-limit-select">${options}</select>
-    </label>`;
-}
-
-/** Re-marks every round on the page when the limit changes; nothing re-renders. */
-function rtApplyApLimit(root = document) {
-  const limit = rtApLimit();
-  root.querySelectorAll(".rot-round-ap").forEach((el) => {
-    el.classList.toggle("is-over", !!limit && Number(el.dataset.ap) > limit);
-  });
-  root.querySelectorAll(".rt-ap-limit-select").forEach((sel) => {
-    sel.value = String(limit);
-  });
-}
-
-function rtWireApLimit(host) {
-  host.querySelectorAll(".rt-ap-limit-select").forEach((sel) => {
-    sel.addEventListener("change", () => {
-      try {
-        localStorage.setItem(RT_AP_LIMIT_KEY, sel.value);
-      } catch (e) {}
-      rtApplyApLimit(document);
-    });
-  });
-}
-
-/* ---------------------------------------------------------------------------
- * 7. Compare two rotations
+ * 6. Compare two rotations
  *
  * The plan pane splits in two: the open rotation on the left, any other one
  * from the list on the right (stacked on a phone). Each side is a read-only
- * plan at a smaller card size, with the AP count per round, so two teams or two
+ * plan at a smaller card size so two teams or two
  * versions of one team can be read round by round. Nothing is stored. */
 
 const RT_COMPARE_SCALE = 0.62;
@@ -626,7 +565,7 @@ function rtCompareFill(col, rotation) {
   col.style.setProperty("--rot-plaque-bg", plaqueBg);
   col.style.setProperty("--rot-tag-color", brightenPlaqueToTagColor(plaqueBg));
   col.innerHTML = rotationPlanHtml(rotation, { share: false });
-  col.querySelectorAll(".rot-scale-control, .rt-ap-limit").forEach((el) => el.remove());
+  col.querySelectorAll(".rot-scale-control").forEach((el) => el.remove());
   const rounds = col.querySelector(".rot-rounds-body") || col.querySelector(".rot-rounds-column");
   if (rounds) rounds.style.setProperty("--rot-scale", String(RT_COMPARE_SCALE));
   const fit = () => {

@@ -1570,7 +1570,7 @@ async function initApp() {
       fetch("data/characters_by_afflatus.json").catch(() => null),
       fetch("data/character_reso_shape.json").catch(() => null),
       fetch("data/shape_patterns.json").catch(() => null),
-      fetch("content/i18n.json?v=20261210r").catch(() => null),
+      fetch("content/i18n.json?v=20261210s").catch(() => null),
       fetch("data/name_map.json").catch(() => null),
       fetch("data/psychube_id.json").catch(() => null),
       fetch("data/collab_character.json").catch(() => null),
@@ -13615,7 +13615,7 @@ function rotationPlanHtml(rotation, { share = true } = {}) {
             <div class="rot-round" role="group" data-round="${index + 1}" aria-label="${escapeHtml(
               t("rotations.round", { n: String(index + 1).padStart(2, "0") })
             )}">
-              <span class="rot-round-no">${String(index + 1).padStart(2, "0")}${rtRoundApHtml(round)}</span>
+              <span class="rot-round-no">${String(index + 1).padStart(2, "0")}</span>
               ${
                 round.note
                   ? `<div class="rot-round-head"><span class="rot-round-note">${escapeHtml(localizeText(round.note))}</span></div>`
@@ -13664,8 +13664,7 @@ function rotationPlanHtml(rotation, { share = true } = {}) {
        <input type="range" class="rot-scale-slider" id="rot-rounds-scale-slider" min="0.4" max="1.2" step="0.05" value="${rotationRoundsScale}" title="Rounds scale" />
        <span class="rot-scale-val" id="rot-rounds-scale-val">${Math.round(rotationRoundsScale * 100)}%</span>
        <button type="button" class="rot-scale-reset" id="rot-rounds-scale-reset" title="Reset scale">100%</button>
-     </div>
-     ${rtApLimitHtml()}`
+     </div>`
   );
 
   const plaqueBg = rotationPlaqueColor(rotation);
@@ -13768,8 +13767,6 @@ function wireRotationPlan(host, rotation) {
       copyShareLink(shareBtn, simShareUrlForRotation(rotation), t("rotations.share")),
     );
   }
-
-  rtWireApLimit(host);
 
   const slider = host.querySelector("#rot-rounds-scale-slider");
   const scaleVal = host.querySelector("#rot-rounds-scale-val");
@@ -25008,10 +25005,11 @@ function setupSimBuildListeners(view) {
  * stays, because it only changes how the cards are drawn.
  */
 function simRotationHtml(rotation) {
-  // The round numbers take the title colour, as in the board.
+  // The plan sits on the Rotations board's own surface, under the toolbar the
+  // page builds in renderSimView, so it reads exactly like the board.
   const plaqueBg = rotationPlaqueColor(rotation);
   return `
-    <div class="modal-card archetype-modal-card rotations-modal-card sim-rotation-card">
+    <div class="rotations-board sim-rot-board">
       <div class="rotations-body sim-rotations-body">
         <div class="rotations-detail sim-rotations-detail" style="--rot-plaque-bg: ${escapeHtml(plaqueBg)}; --rot-tag-color: ${escapeHtml(
           brightenPlaqueToTagColor(plaqueBg)
@@ -25024,7 +25022,7 @@ function simRotationHtml(rotation) {
 
 /** Same wiring as the modal, minus the share button the page does not render. */
 function setupSimRotationListeners(view) {
-  const host = view.querySelector(".sim-rotation-card");
+  const host = view.querySelector(".sim-rot-board");
   if (!host) return;
   wireRotationPlan(host, null);
 }
@@ -25083,7 +25081,32 @@ function renderSimView(sim) {
       : currentLang === "vi"
         ? "images/dinhthusotheby.png"
         : "images/sotheby_mansion.webp";
-  view.innerHTML = `
+  // A rotation gets the Rotations board's toolbar instead of the app header.
+  const rotationToolbar = `
+    <div class="mainboard-toolbar rotations-toolbar sim-rot-toolbar">
+      <div class="rotations-toolbar-left">
+        <a class="sim-rot-brand" href="./" title="Sotheby's Mansion">
+          <img src="images/web_icon.png" alt="" class="sim-rot-brand-icon" />
+          <img src="${logo}" alt="Sotheby's Mansion" class="sim-rot-brand-logo" />
+        </a>
+        <div class="filter-btn-group sim-rot-langs" role="group" aria-label="Language">
+          ${["cn", "vi", "en"]
+            .map(
+              (lang) =>
+                `<button type="button" class="filter-btn${lang === currentLang ? " active" : ""}" data-sim-lang="${lang}">${lang === "cn" ? "CN" : lang.toUpperCase()}</button>`,
+            )
+            .join("")}
+        </div>
+      </div>
+      <div class="rotations-header-tools sim-rot-tools">
+        ${sim.shared ? `<button type="button" class="btn btn-primary btn-sm" data-sim-save>${escapeHtml(t("sim.saveMine"))}</button>` : ""}
+        <button type="button" class="btn btn-secondary btn-sm" data-sim-copy>${escapeHtml(t("sim.copy"))}</button>
+        <a class="btn btn-secondary btn-sm sim-open" href="./">${escapeHtml(t("sim.open"))}</a>
+      </div>
+    </div>`;
+  view.innerHTML = sim.mode === "rotation"
+    ? `<div class="sim-shell sim-shell-rotation">${rotationToolbar}${body}</div>`
+    : `
     <div class="sim-shell">
       <header class="top-controls sim-head">
         <div class="header-primary-bar">
