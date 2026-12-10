@@ -1570,7 +1570,7 @@ async function initApp() {
       fetch("data/characters_by_afflatus.json").catch(() => null),
       fetch("data/character_reso_shape.json").catch(() => null),
       fetch("data/shape_patterns.json").catch(() => null),
-      fetch("content/i18n.json?v=20261210n").catch(() => null),
+      fetch("content/i18n.json?v=20261210p").catch(() => null),
       fetch("data/name_map.json").catch(() => null),
       fetch("data/psychube_id.json").catch(() => null),
       fetch("data/collab_character.json").catch(() => null),
@@ -12951,7 +12951,9 @@ function renderRotations() {
                 ${members
                   .map(
                     (member) =>
-                      `<span class="rotation-card-face" title="${escapeHtml(displayCharName(member.character))}"><img src="${escapeHtml(
+                      `<span class="rotation-card-face${
+                        typeof rtIsMissingChar === "function" && rtIsMissingChar(member.character) ? " is-missing" : ""
+                      }" title="${escapeHtml(displayCharName(member.character))}"><img src="${escapeHtml(
                         characterDb[member.character] || ""
                       )}" alt="" /></span>`
                   )
@@ -12962,6 +12964,7 @@ function renderRotations() {
                   ? `<span class="rotation-card-tags">
                       ${rotation.isPreset ? `<span class="rotation-card-tag is-preset">${escapeHtml(t("rotations.preset"))}</span>` : ""}
                       ${rotation.isCustom ? `<span class="rotation-card-tag is-mine">${escapeHtml(t("rotations.mine"))}</span>` : ""}
+                      ${typeof rtMissingTagHtml === "function" ? rtMissingTagHtml(rotation) : ""}
                       ${archetypes
                         .map((tag) => `<span class="rotation-card-tag">${escapeHtml(tag)}</span>`)
                         .join("")}

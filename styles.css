@@ -31947,3 +31947,29 @@ body.dmc-dragging * {
   letter-spacing: 0.12em;
   color: rgb(var(--t-8f8a83));
 }
+
+/* --- characters I own: unowned faces fade, the card says how many are missing --- */
+.rotation-card-face.is-missing img {
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+
+.rotation-card-tag.is-missing {
+  color: #a84e2a;
+  border-color: rgba(168, 78, 42, 0.55);
+}
+
+.rt-filter-owned.is-disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.rt-filter-hint {
+  align-self: center;
+  font-size: 0.64rem;
+  color: rgb(var(--t-8f8a83));
+}
+
+.rotations-browse-head .rotations-browse-count {
+  white-space: nowrap;
+}

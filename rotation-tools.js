@@ -130,6 +130,7 @@ async function rtCopyShareLink(button, rotation) {
  * characters as "c:<name>", so the menu's own Clear and count cover them too. */
 
 const RT_SORT_KEY = "r1999_rotation_sort_v1";
+const RT_OWNED_VALUE = "o:owned";
 const RT_SORTS = ["default", "newest", "name"];
 let rtSort = (() => {
   try {
@@ -146,6 +147,7 @@ function rtFilterMatch(rotation, active) {
   const hues = [];
   const chars = [];
   active.forEach((value) => {
+    if (value === RT_OWNED_VALUE) return;
     if (value.startsWith("h:")) hues.push(value.slice(2));
     else if (value.startsWith("c:")) chars.push(value.slice(2));
     else types.push(value);
@@ -156,6 +158,7 @@ function rtFilterMatch(rotation, active) {
     const names = rotationMembers(rotation).map((m) => m.character);
     if (!chars.every((name) => names.includes(name))) return false;
   }
+  if (active.has(RT_OWNED_VALUE) && rtOwnedReady() && rtMissing(rotation).length) return false;
   return true;
 }
 
@@ -251,7 +254,19 @@ function rtDecorateRotationFilters() {
       </label>`
     )
     .join("");
+  const ownedReady = rtOwnedReady();
+  if (!ownedReady) active.delete(RT_OWNED_VALUE);
   const html = `
+    <div class="rt-filter-row">
+      <div class="cn-dropdown-title nav-dropdown-head">${escapeHtml(t("rotations.ownedTitle"))}</div>
+      <div class="rt-filter-hues">
+        <label class="rt-filter-hue rt-filter-owned${ownedReady ? "" : " is-disabled"}">
+          <input type="checkbox" value="${RT_OWNED_VALUE}"${ownedReady ? "" : " disabled"} />
+          <span>${escapeHtml(t("rotations.ownedOnly"))}</span>
+        </label>
+        ${ownedReady ? "" : `<span class="rt-filter-hint">${escapeHtml(t("rotations.ownedHint"))}</span>`}
+      </div>
+    </div>
     <div class="rt-filter-row">
       <div class="cn-dropdown-title nav-dropdown-head">${escapeHtml(t("rotations.titleColor"))}</div>
       <div class="rt-filter-hues">${colours}</div>
@@ -473,4 +488,36 @@ async function rtExportPng(rotation, button) {
       }, 1600);
     }
   }
+}
+
+/* ---------------- 5. characters I own ----------------
+ * Ownership is the Suitcase roster (userRoster[name].owned), the same data the
+ * Planner and Team tabs use, so nothing new is stored. Until the user owns at
+ * least one character there is nothing to compare against, so nothing is dimmed
+ * and the filter stays off. */
+
+function rtOwnedReady() {
+  return typeof userRoster === "object" && !!userRoster && Object.values(userRoster).some((c) => c && c.owned);
+}
+
+function rtIsMissingChar(name) {
+  return rtOwnedReady() && !(userRoster[name] && userRoster[name].owned);
+}
+
+/** Team members the user does not own yet (empty while the roster is unused). */
+function rtMissing(rotation) {
+  if (!rtOwnedReady()) return [];
+  return rotationMembers(rotation)
+    .map((m) => m.character)
+    .filter((name) => name && rtIsMissingChar(name));
+}
+
+/** The "missing N" tag on a list card; its title names who. */
+function rtMissingTagHtml(rotation) {
+  const missing = rtMissing(rotation);
+  if (!missing.length) return "";
+  const names = missing.map((name) => displayCharName(name)).join(", ");
+  return `<span class="rotation-card-tag is-missing" title="${escapeHtml(t("rotations.missingWho", { names }))}">${escapeHtml(
+    t("rotations.missing", { n: missing.length })
+  )}</span>`;
 }
