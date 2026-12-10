@@ -13362,12 +13362,13 @@ function drawRotationConnectors(root = document) {
   const GAP = 7;
 
   for (const box of root.querySelectorAll(".rot-annotations")) {
-    const round = box.closest(".rot-round");
+    // `.rb-round` is the rotation builder's round, whose slots sit inside buttons.
+    const round = box.closest(".rot-round, .rb-round");
     const rail = box.querySelector(".rot-annotation-rail");
     const notes = [...box.querySelectorAll(".rot-annotation")];
     if (!round || !rail || notes.length === 0) continue;
 
-    const slots = [...round.querySelectorAll(".rot-round-slots > .rot-slot")];
+    const slots = [...round.querySelectorAll(".rot-round-slots > .rot-slot, .rot-round-slots > .rb-slot > .rot-slot")];
     const artOf = (slot) => slot.querySelector(".rot-slot-body") || slot;
 
     // Measure first: an absolutely positioned note keeps its size even at top 0.

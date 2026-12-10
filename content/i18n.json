@@ -1463,7 +1463,20 @@
     "rotations.surfaceHint": "在此卡上叠加 Ramona 牌面",
     "rotations.orHint": "点卡牌再点此卡位，放入第二张。",
     "rotations.actionCards": "行动",
-    "rotations.energyCards": "能量"
+    "rotations.energyCards": "能量",
+    "rotations.addNote": "在卡牌下添加注释",
+    "rotations.noteGroup": "注释",
+    "rotations.notePh": "注释文字",
+    "rotations.noteStyle": "样式",
+    "rotations.styleBracket": "括号",
+    "rotations.styleBox": "方框",
+    "rotations.styleFork": "分叉",
+    "rotations.pickCards": "选择卡牌",
+    "rotations.pickFirst": "点注释覆盖的第一张卡。",
+    "rotations.pickLast": "再点最后一张卡（或再点同一张）。",
+    "rotations.noteRange": "第 {a}–{b} 张卡",
+    "rotations.deleteNote": "删除注释",
+    "rotations.size": "大小"
   },
   "en": {
     "timeline.view": "View",
@@ -2929,7 +2942,20 @@
     "rotations.surfaceHint": "Lay the Ramona surface over this card",
     "rotations.orHint": "Tap a card, then this slot, for the 2nd card.",
     "rotations.actionCards": "Actions",
-    "rotations.energyCards": "Energy"
+    "rotations.energyCards": "Energy",
+    "rotations.addNote": "Add a note under these cards",
+    "rotations.noteGroup": "Note",
+    "rotations.notePh": "Note text",
+    "rotations.noteStyle": "Style",
+    "rotations.styleBracket": "Bracket",
+    "rotations.styleBox": "Box",
+    "rotations.styleFork": "Fork",
+    "rotations.pickCards": "Pick cards",
+    "rotations.pickFirst": "Tap the first card the note covers.",
+    "rotations.pickLast": "Now tap the last card (or the same one again).",
+    "rotations.noteRange": "Cards {a}–{b}",
+    "rotations.deleteNote": "Delete note",
+    "rotations.size": "Size"
   },
   "vi": {
     "timeline.view": "Kiểu xem",
@@ -4395,6 +4421,19 @@
     "rotations.surfaceHint": "Phủ mặt thẻ Ramona lên thẻ này",
     "rotations.orHint": "Bấm thẻ rồi bấm ô này để thêm thẻ thứ 2.",
     "rotations.actionCards": "Thao tác",
-    "rotations.energyCards": "Năng lượng"
+    "rotations.energyCards": "Năng lượng",
+    "rotations.addNote": "Thêm ghi chú dưới thẻ",
+    "rotations.noteGroup": "Ghi chú",
+    "rotations.notePh": "Nội dung ghi chú",
+    "rotations.noteStyle": "Kiểu",
+    "rotations.styleBracket": "Ngoặc",
+    "rotations.styleBox": "Hộp",
+    "rotations.styleFork": "Nhánh",
+    "rotations.pickCards": "Chọn thẻ",
+    "rotations.pickFirst": "Bấm thẻ đầu tiên mà ghi chú nói tới.",
+    "rotations.pickLast": "Giờ bấm thẻ cuối (hoặc bấm lại thẻ đó).",
+    "rotations.noteRange": "Thẻ {a}–{b}",
+    "rotations.deleteNote": "Xoá ghi chú",
+    "rotations.size": "Cỡ"
   }
 }

@@ -2571,7 +2571,10 @@ The board restyle tried on 2026-12-05 was dropped; it is kept on the branch
    (unknown characters dropped, art paths must be `images/...`). Custom rotations have no share link (`/sim` takes a
    preset id). Slot tags: AP Free, Precast, Custom (with text); card: Ultimate, Ramona surface; the tray's
    Other tab has the editor's action cards (Any, Move, Generate, Remove, Refresh, Merge) and 15 Energy cards.
-   Not edited in the builder yet: callouts, round notes, title colour.
+   Card callouts (`round.annotations`, bracket / box / fork) are edited in the builder (✎ on a round, tap the
+   first and last card) and drawn by the plan's own `drawRotationConnectors`. Not edited yet: round notes, title
+   colour. Hover / selection use the team colour (`--rot-tag-color`) and never move a card.
+   `images/card_modulo/Move.png` is the owner's Figma Move card (node 939:20131), scaled to 164×217.
 
 ---
 

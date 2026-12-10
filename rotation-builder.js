@@ -14,8 +14,8 @@
  * - A rotation leaves and comes back as `<id>.rotation.json`, the same file the
  *   data editor exports (`kind: "sothebys-mansion.rotation"`).
  *
- * Round callouts, round notes, title colours and custom tag text are not edited
- * here (first version); an imported rotation that has them keeps them.
+ * Card callouts (`round.annotations`) are edited here; round notes and title
+ * colours are not, and an imported rotation that has them keeps them.
  */
 
 const RB_FILE_KIND = "sothebys-mansion.rotation";
@@ -49,6 +49,8 @@ const rb = {
   sel: null, // { r, s } the slot whose tools are showing
   trayTab: 0, // member index, or "other"
   picker: null, // { kind: "character" | "psychube", slot }
+  note: null, // { r, i } the card callout being edited
+  notePick: 0, // 1 = waiting for the first card, 2 = for the last card
 };
 
 /* ---------------- list entries ---------------- */
@@ -126,6 +128,8 @@ function rbOpen(uid) {
   rb.uid = uid;
   rb.armed = null;
   rb.sel = null;
+  rb.note = null;
+  rb.notePick = 0;
   rb.trayTab = 0;
   openRotationDetail(uid);
   rbRenderList();
@@ -161,7 +165,9 @@ function rbEdit(fn, { list = false } = {}) {
   if (!entry) return;
   const before = JSON.stringify(entry.custom);
   fn(entry.custom);
-  if (JSON.stringify(entry.custom) === before) return;
+  // Nothing changed (e.g. a span picked as it already was): still redraw, since
+  // the builder's own state (pick mode, selection) may have moved on.
+  if (JSON.stringify(entry.custom) === before) return rbRender();
   rb.undo.push(before);
   if (rb.undo.length > RB_UNDO_LIMIT) rb.undo.shift();
   rb.redo = [];
@@ -181,6 +187,8 @@ function rbUndo() {
   rb.redo.push(JSON.stringify(entry.custom));
   entry.custom = JSON.parse(rb.undo.pop());
   rb.sel = null;
+  rb.note = null;
+  rb.notePick = 0;
   rbCommit(true);
 }
 
@@ -190,6 +198,8 @@ function rbRedo() {
   rb.undo.push(JSON.stringify(entry.custom));
   entry.custom = JSON.parse(rb.redo.pop());
   rb.sel = null;
+  rb.note = null;
+  rb.notePick = 0;
   rbCommit(true);
 }
 
@@ -318,7 +328,12 @@ function rbRender() {
       else root.prepend(next);
       node = next;
       rb.parts[key] = html;
-      if (key === "rounds") requestAnimationFrame(() => fitRotationTagPlates(next));
+      if (key === "rounds") {
+        requestAnimationFrame(() => {
+          fitRotationTagPlates(next);
+          drawRotationConnectors(next);
+        });
+      }
     }
     prev = node;
   }
@@ -428,10 +443,12 @@ function rbRoundsHtml(rotation) {
   const roundsHtml = rounds
     .map((round, r) => {
       const slots = Array.isArray(round.slots) ? round.slots : [];
+      const editing = rb.note && rb.note.r === r ? rb.note : null;
+      const span = editing ? rbNoteSpan(round, editing.i) : null;
       const slotsHtml = slots
         .map((slot, s) => {
-          const on = rb.sel && rb.sel.r === r && rb.sel.s === s;
-          return `<button type="button" class="rb-slot${on ? " is-selected" : ""}" data-r="${r}" data-s="${s}"
+          const on = (rb.sel && rb.sel.r === r && rb.sel.s === s) || (span && s >= span.from && s <= span.to);
+          return `<button type="button" class="rb-slot${on ? " is-selected" : ""}${span && rb.notePick ? " is-pick" : ""}" data-r="${r}" data-s="${s}"
               aria-label="${escapeHtml(t("rotations.round", { n: r + 1 }))} · ${s + 1}">${rotationSlotHtml(slot)}</button>`;
         })
         .join("");
@@ -445,18 +462,27 @@ function rbRoundsHtml(rotation) {
               aria-label="${escapeHtml(armed ? t("rotations.placeHere") : t("rotations.addSlot"))}">+</button>
           </div>
           <div class="rb-round-tools">
+            <button type="button" class="rb-icon" data-rb-round="note" data-r="${r}" ${slots.length ? "" : "disabled"} title="${escapeHtml(t("rotations.addNote"))}" aria-label="${escapeHtml(t("rotations.addNote"))}">✎</button>
             <button type="button" class="rb-icon" data-rb-round="up" data-r="${r}" ${r === 0 ? "disabled" : ""} title="${escapeHtml(t("rotations.roundUp"))}" aria-label="${escapeHtml(t("rotations.roundUp"))}">▲</button>
             <button type="button" class="rb-icon" data-rb-round="down" data-r="${r}" ${r === rounds.length - 1 ? "disabled" : ""} title="${escapeHtml(t("rotations.roundDown"))}" aria-label="${escapeHtml(t("rotations.roundDown"))}">▼</button>
             <button type="button" class="rb-icon" data-rb-round="copy" data-r="${r}" title="${escapeHtml(t("rotations.roundCopy"))}" aria-label="${escapeHtml(t("rotations.roundCopy"))}">⧉</button>
             <button type="button" class="rb-icon is-danger" data-rb-round="delete" data-r="${r}" title="${escapeHtml(t("rotations.roundDelete"))}" aria-label="${escapeHtml(t("rotations.roundDelete"))}">×</button>
           </div>
+          ${rbNotesHtml(round, r)}
         </div>`;
     })
     .join("");
   return `
     <section class="rot-block rb-block">
-      ${guideSectionHeader("rotations.rounds")}
-      <div class="rb-rounds${armed ? " is-armed" : ""}" style="--rot-scale: ${guideIsStacked() ? 0.62 : 0.72}">
+      ${guideSectionHeader(
+        "rotations.rounds",
+        `<div class="rot-scale-control">
+           <span class="rot-scale-label">${escapeHtml(t("rotations.size"))}:</span>
+           <input type="range" class="rot-scale-slider rb-scale" min="0.4" max="1.2" step="0.05" value="${rotationRoundsScale}" aria-label="${escapeHtml(t("rotations.size"))}" />
+           <span class="rot-scale-val rb-scale-val">${Math.round(rotationRoundsScale * 100)}%</span>
+         </div>`
+      )}
+      <div class="rb-rounds${armed ? " is-armed" : ""}" style="--rot-scale: ${rotationRoundsScale}">
         ${roundsHtml}
       </div>
       <button type="button" class="btn btn-secondary btn-sm rb-add-round" data-rb="add-round">${escapeHtml(t("rotations.addRound"))}</button>
@@ -465,6 +491,13 @@ function rbRoundsHtml(rotation) {
 
 function rbTrayHtml(rotation) {
   const members = rbMembers(rotation).filter((m) => m.character);
+  if (rb.note) {
+    const round = rotationRounds(rotation)[rb.note.r];
+    const notes = round && Array.isArray(round.annotations) ? round.annotations : [];
+    if (notes[rb.note.i]) return rbNoteToolsHtml(round, rb.note.i);
+    rb.note = null;
+    rb.notePick = 0;
+  }
   const sel = rb.sel ? rbSelectedSlot(rotation) : null;
 
   if (sel) return rbSlotToolsHtml(sel.slot);
@@ -587,6 +620,132 @@ function rbSlotToolsHtml(slot) {
     </div>`;
 }
 
+/* ---------------- card callouts (round.annotations) ---------------- */
+
+const RB_NOTE_STYLES = [
+  { key: "bracket", label: "rotations.styleBracket" },
+  { key: "box", label: "rotations.styleBox" },
+  { key: "fork", label: "rotations.styleFork" },
+];
+
+/** A callout's card span, clamped to the round's slots. */
+function rbNoteSpan(round, i) {
+  const notes = Array.isArray(round && round.annotations) ? round.annotations : [];
+  const note = notes[i];
+  if (!note) return null;
+  const last = Math.max(0, (Array.isArray(round.slots) ? round.slots.length : 1) - 1);
+  const from = Math.max(0, Math.min(last, Number(note.from) || 0));
+  const to = Math.max(from, Math.min(last, Number(note.to) || 0));
+  return { from, to };
+}
+
+/** The text a callout shows in the current language (callouts may be a plain string or { en, cn, vi }). */
+function rbNoteText(note) {
+  return String(localizeText(note && note.text) || "");
+}
+
+/** The callouts under a round, in the plan view's own markup so its connector drawing applies. */
+function rbNotesHtml(round, r) {
+  const notes = Array.isArray(round.annotations) ? round.annotations : [];
+  if (!notes.length) return "";
+  return `<div class="rot-annotations rb-notes-box">
+      <svg class="rot-annotation-rail" aria-hidden="true"></svg>
+      ${notes
+        .map((note, i) => {
+          const span = rbNoteSpan(round, i);
+          const style = ["bracket", "box", "fork"].includes(note.style) ? note.style : "bracket";
+          const text = rbNoteText(note).trim();
+          const on = rb.note && rb.note.r === r && rb.note.i === i;
+          return `<div class="rot-annotation is-${style}${on ? " is-editing" : ""}${text ? "" : " is-blank"}" data-from="${span.from}" data-to="${span.to}" data-style="${style}" data-rb-note="${i}" data-r="${r}" role="button" tabindex="0">
+              <span class="rot-annotation-text">${escapeHtml(text || t("rotations.notePh"))}</span>
+            </div>`;
+        })
+        .join("")}
+    </div>`;
+}
+
+function rbNoteToolsHtml(round, i) {
+  const note = round.annotations[i];
+  const span = rbNoteSpan(round, i);
+  const style = ["bracket", "box", "fork"].includes(note.style) ? note.style : "bracket";
+  const seg = RB_NOTE_STYLES.map(
+    (opt) => `<button type="button" class="rb-seg-btn${style === opt.key ? " is-on" : ""}" data-rb-note-style="${opt.key}">${escapeHtml(t(opt.label))}</button>`
+  ).join("");
+  const pickHint = rb.notePick === 1 ? t("rotations.pickFirst") : rb.notePick === 2 ? t("rotations.pickLast") : "";
+  const trash = `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>`;
+  return `
+    <div class="rb-tray is-tools">
+      <div class="rb-tools">
+        <div class="rb-tools-group rb-note-group">
+          <span class="rb-tools-label">${escapeHtml(t("rotations.noteGroup"))}</span>
+          <input type="text" class="rb-note-text" maxlength="160" value="${escapeHtml(rbNoteText(note))}" placeholder="${escapeHtml(t("rotations.notePh"))}" aria-label="${escapeHtml(t("rotations.notePh"))}" />
+        </div>
+        <div class="rb-tools-group">
+          <span class="rb-tools-label">${escapeHtml(t("rotations.noteStyle"))}</span>
+          <div class="rb-seg" role="group">${seg}</div>
+        </div>
+        <div class="rb-tools-group">
+          <span class="rb-tools-label">${escapeHtml(t("rotations.noteRange", { a: span.from + 1, b: span.to + 1 }))}</span>
+          <div class="rb-chips">
+            <button type="button" class="rb-chip${rb.notePick ? " is-on" : ""}" data-rb="note-pick" aria-pressed="${rb.notePick ? "true" : "false"}">${escapeHtml(t("rotations.pickCards"))}</button>
+          </div>
+        </div>
+        <div class="rb-tools-end">
+          <button type="button" class="rb-icon is-danger" data-rb="note-delete" title="${escapeHtml(t("rotations.deleteNote"))}" aria-label="${escapeHtml(t("rotations.deleteNote"))}">${trash}</button>
+          <button type="button" class="btn btn-primary btn-sm rb-tools-done" data-rb="note-done">${escapeHtml(t("action.done"))}</button>
+        </div>
+      </div>
+      ${pickHint ? `<span class="rb-tools-note is-pick">${escapeHtml(pickHint)}</span>` : ""}
+    </div>`;
+}
+
+/** Adds a callout under round `r`: over the selected slot if it is in this round, else over the whole round. */
+function rbAddNote(r) {
+  const rotation = rbRotation();
+  const round = rotationRounds(rotation)[r];
+  const count = round && Array.isArray(round.slots) ? round.slots.length : 0;
+  if (!count) return;
+  const from = rb.sel && rb.sel.r === r ? rb.sel.s : 0;
+  const to = rb.sel && rb.sel.r === r ? rb.sel.s : count - 1;
+  const i = Array.isArray(round.annotations) ? round.annotations.length : 0;
+  rb.sel = null;
+  rb.armed = null;
+  rb.note = { r, i };
+  rb.notePick = 0;
+  rbEdit((rot) => {
+    const target = rbRounds(rot)[r];
+    if (!Array.isArray(target.annotations)) target.annotations = [];
+    target.annotations.push({ from, to, text: "", style: "bracket" });
+  });
+  requestAnimationFrame(() => document.querySelector("#rotations-detail .rb-note-text")?.focus());
+}
+
+function rbEditNote(fn) {
+  if (!rb.note) return;
+  const { r, i } = rb.note;
+  rbEdit((rot) => {
+    const round = rbRounds(rot)[r];
+    const note = round && Array.isArray(round.annotations) ? round.annotations[i] : null;
+    if (note) fn(note, round);
+  });
+}
+
+/** Keeps callouts on the right cards after slot `s` of a round is deleted. */
+function rbShiftNotes(round, s) {
+  if (!Array.isArray(round.annotations)) return;
+  const count = Array.isArray(round.slots) ? round.slots.length : 0;
+  if (!count) {
+    delete round.annotations;
+    return;
+  }
+  for (const note of round.annotations) {
+    const from = Number(note.from) || 0;
+    const to = Number(note.to) || 0;
+    note.from = Math.min(count - 1, from > s ? from - 1 : from);
+    note.to = Math.max(note.from, Math.min(count - 1, to >= s && to > 0 ? to - 1 : to));
+  }
+}
+
 /* ---------------- wiring ---------------- */
 
 /** One set of delegated listeners on the builder root: its parts are swapped, the root stays. */
@@ -598,6 +757,13 @@ function rbWire(root) {
       rbEdit((rot) => (rot.name = value), { list: true });
     } else if (el.classList.contains("rb-notes")) {
       rbEdit((rot) => (rot.notes = el.value.trim()));
+    } else if (el.classList.contains("rb-note-text") && rb.note) {
+      const text = el.value.trim().slice(0, 160);
+      rbEditNote((note) => {
+        // A callout written in three languages keeps the others; a plain one stays a string.
+        if (note.text && typeof note.text === "object") note.text = { ...note.text, [currentLang]: text };
+        else note.text = text;
+      });
     } else if (el.classList.contains("rb-tagtext") && rb.sel) {
       const { r, s } = rb.sel;
       const text = el.value.trim().slice(0, 24);
@@ -617,9 +783,41 @@ function rbWire(root) {
     }
   });
   root.addEventListener("click", rbOnClick);
+  // The size slider is shared with the plan view (same stored scale).
+  root.addEventListener("input", (e) => {
+    if (!e.target.classList.contains("rb-scale")) return;
+    const value = parseFloat(e.target.value);
+    if (!Number.isFinite(value)) return;
+    rotationRoundsScale = value;
+    try {
+      localStorage.setItem(ROTATION_SCALE_STORAGE_KEY, String(value));
+    } catch (err) {}
+    const box = root.querySelector(".rb-rounds");
+    if (box) box.style.setProperty("--rot-scale", String(value));
+    const label = root.querySelector(".rb-scale-val");
+    if (label) label.textContent = `${Math.round(value * 100)}%`;
+    rb.parts.rounds = null; // the cached markup carries the old scale
+    fitRotationTagPlates(root);
+    drawRotationConnectors(root);
+  });
+  root.addEventListener("keydown", (e) => {
+    const noteEl = e.target.closest && e.target.closest("[data-rb-note]");
+    if (noteEl && (e.key === "Enter" || e.key === " ")) {
+      e.preventDefault();
+      noteEl.click();
+    }
+  });
 }
 
 function rbOnClick(e) {
+  const noteEl = e.target.closest("[data-rb-note]");
+  if (noteEl) {
+    rb.note = { r: Number(noteEl.dataset.r), i: Number(noteEl.dataset.rbNote) };
+    rb.notePick = 0;
+    rb.sel = null;
+    rb.armed = null;
+    return rbRender();
+  }
   const target = e.target.closest("button");
   if (!target || target.disabled) return;
   const d = target.dataset;
@@ -653,6 +851,8 @@ function rbOnClick(e) {
     return rbRender();
   }
   if (d.rbCard !== undefined) {
+    rb.note = null;
+    rb.notePick = 0;
     const card = rb.trayCards && rb.trayCards[Number(d.rbCard)];
     rb.armed = card && !rbSameCard(rb.armed, card) ? card : null;
     return rbRender();
@@ -667,7 +867,12 @@ function rbOnClick(e) {
       slots.push(card ? { cards: [rbClone(card)] } : { cards: [] });
     });
   }
+  if (d.rbRound === "note") return rbAddNote(Number(d.r));
   if (d.rbRound) return rbRoundAction(d.rbRound, Number(d.r));
+  if (d.rbNoteStyle) {
+    const style = d.rbNoteStyle;
+    return rbEditNote((note) => (note.style = style));
+  }
   if (d.rbTag && rb.sel) return rbToggleTag(d.rbTag);
   if (d.rbSurface && rb.sel) {
     const key = d.rbSurface;
@@ -682,6 +887,23 @@ function rbOnClick(e) {
   if (target.classList.contains("rb-slot")) {
     const r = Number(d.r);
     const s = Number(d.s);
+    if (rb.note) {
+      // While a callout is open, tapping cards sets its span (first, then last).
+      if (rb.note.r !== r) return;
+      if (rb.notePick === 2) {
+        rb.notePick = 0;
+        return rbEditNote((note) => {
+          const a = Number(note.from) || 0;
+          note.from = Math.min(a, s);
+          note.to = Math.max(a, s);
+        });
+      }
+      rb.notePick = 2;
+      return rbEditNote((note) => {
+        note.from = s;
+        note.to = s;
+      });
+    }
     if (rb.armed) {
       const card = rb.armed;
       rb.armed = null;
@@ -708,6 +930,25 @@ function rbAction(name) {
       return rbRender();
     case "add-round":
       return rbEdit((rot) => rbRounds(rot).push({ note: "", slots: [] }));
+    case "note-pick":
+      rb.notePick = rb.notePick ? 0 : 1;
+      return rbRender();
+    case "note-done":
+      rb.note = null;
+      rb.notePick = 0;
+      return rbRender();
+    case "note-delete": {
+      const at = rb.note;
+      rb.note = null;
+      rb.notePick = 0;
+      if (!at) return rbRender();
+      return rbEdit((rot) => {
+        const round = rbRounds(rot)[at.r];
+        if (!round || !Array.isArray(round.annotations)) return;
+        round.annotations.splice(at.i, 1);
+        if (!round.annotations.length) delete round.annotations;
+      });
+    }
   }
 
   if (!rb.sel) return;
@@ -742,7 +983,11 @@ function rbAction(name) {
     }
     case "delete-slot":
       rb.sel = null;
-      return rbEdit((rot) => rbSlots(rbRounds(rot)[r]).splice(s, 1));
+      return rbEdit((rot) => {
+        const round = rbRounds(rot)[r];
+        rbSlots(round).splice(s, 1);
+        rbShiftNotes(round, s);
+      });
   }
 
 }
@@ -767,6 +1012,8 @@ function rbToggleTag(key) {
 
 function rbRoundAction(name, r) {
   rb.sel = null;
+  rb.note = null;
+  rb.notePick = 0;
   rbEdit((rot) => {
     const rounds = rbRounds(rot);
     if (name === "up" && r > 0) rounds.splice(r - 1, 0, rounds.splice(r, 1)[0]);
@@ -808,9 +1055,11 @@ document.addEventListener("keydown", (e) => {
   } else if ((e.ctrlKey || e.metaKey) && (key === "y" || (key === "z" && e.shiftKey))) {
     e.preventDefault();
     rbRedo();
-  } else if (e.key === "Escape" && (rb.armed || rb.sel)) {
+  } else if (e.key === "Escape" && (rb.armed || rb.sel || rb.note)) {
     rb.armed = null;
     rb.sel = null;
+    rb.note = null;
+    rb.notePick = 0;
     rbRender();
   } else if ((e.key === "Delete" || e.key === "Backspace") && rb.sel) {
     e.preventDefault();

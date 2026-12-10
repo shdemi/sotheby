@@ -31199,13 +31199,20 @@ body.dmc-dragging * {
   color: inherit;
 }
 
+/* Hover and selection use the team's title colour (--rot-tag-color, set on the pane)
+   and never move or resize a card, so the row stays on one baseline. */
 .rb-slot:hover {
-  border-color: #6B665F;
+  border-color: var(--rot-tag-color, #ED7D31);
 }
 
 .rb-slot.is-selected {
-  border-color: #ED7D31;
-  box-shadow: 0 0 0 1px #ED7D31;
+  border-color: var(--rot-tag-color, #ED7D31);
+  box-shadow: 0 0 0 1px var(--rot-tag-color, #ED7D31), 0 0 12px color-mix(in srgb, var(--rot-tag-color, #ED7D31) 40%, transparent);
+}
+
+.rb-slot.is-pick {
+  border-style: dashed;
+  border-color: var(--rot-tag-color, #ED7D31);
 }
 
 .rb-rounds.is-armed .rb-slot {
@@ -31214,7 +31221,60 @@ body.dmc-dragging * {
 }
 
 .rb-rounds.is-armed .rb-slot:hover {
-  border-color: #ED7D31;
+  border-color: var(--rot-tag-color, #ED7D31);
+  border-style: solid;
+}
+
+/* While a card waits to be placed, each round gets a faint wash of the team colour. */
+.rb-rounds.is-armed .rb-round {
+  background-image: linear-gradient(90deg, color-mix(in srgb, var(--rot-tag-color, #ED7D31) 10%, transparent), transparent 70%);
+}
+
+/* An empty slot reads as a place for a card, not as a faint smudge. */
+.rb-slot .rot-slot.is-empty .rot-slot-body {
+  border-color: rgba(181, 181, 179, 0.45);
+}
+
+/* Callouts in the builder: the plan view's own boxes, tappable to edit. */
+.rb-notes-box {
+  grid-column: 2;
+  grid-row: auto;
+}
+
+.rb-round .rot-annotation {
+  cursor: pointer;
+}
+
+.rb-round .rot-annotation.is-blank .rot-annotation-text {
+  color: rgb(var(--t-8f8a83));
+  font-style: italic;
+}
+
+.rb-round .rot-annotation:hover .rot-annotation-text,
+.rb-round .rot-annotation.is-editing .rot-annotation-text {
+  border-color: var(--rot-tag-color, #ED7D31);
+}
+
+.rb-note-group {
+  flex: 1 1 240px;
+}
+
+.rb-note-text {
+  width: 100%;
+  height: 28px;
+  box-sizing: border-box;
+  padding: 0 10px;
+  background: rgb(var(--s-111111));
+  border: 1px solid #ED7D31;
+  border-radius: 4px;
+  color: #ECE5D9;
+  font-family: var(--primary-font);
+  font-size: 0.74rem;
+  outline: none;
+}
+
+.rb-tools-note.is-pick {
+  color: var(--rot-tag-color, #ED7D31);
 }
 
 .rb-add {
@@ -31381,13 +31441,12 @@ body.dmc-dragging * {
 }
 
 .rb-tray-card:hover {
-  border-color: #6B665F;
+  border-color: var(--rot-tag-color, #ED7D31);
 }
 
 .rb-tray-card.is-armed {
-  border-color: #ED7D31;
-  box-shadow: 0 0 0 1px #ED7D31;
-  transform: translateY(-3px);
+  border-color: var(--rot-tag-color, #ED7D31);
+  box-shadow: 0 0 0 1px var(--rot-tag-color, #ED7D31), 0 0 12px color-mix(in srgb, var(--rot-tag-color, #ED7D31) 40%, transparent);
 }
 
 /* The selected slot's tools: labelled groups on one line (wrapping on narrow panes). */
