@@ -89,7 +89,7 @@ function rbDuplicate(rotation, { edit = true } = {}) {
   if (edit) rbOpen(uid);
   else {
     openRotationDetail(uid);
-    renderRotations();
+    rbRenderList();
   }
   return uid;
 }
@@ -117,7 +117,7 @@ function rbOpen(uid) {
   rb.sel = null;
   rb.trayTab = 0;
   openRotationDetail(uid);
-  renderRotations();
+  rbRenderList();
 }
 
 function rbClose() {
@@ -128,7 +128,7 @@ function rbClose() {
   rbClosePicker();
   if (uid && rbEntry(uid)) {
     openRotationDetail(uid);
-    renderRotations();
+    rbRenderList();
   } else {
     renderRotationsDetail();
   }
@@ -160,7 +160,7 @@ function rbEdit(fn, { list = false } = {}) {
 function rbCommit(list) {
   saveRotationList();
   rbFlashSaved();
-  if (list) renderRotations();
+  if (list) rbRenderList();
   else rbRender();
 }
 
@@ -260,29 +260,64 @@ function renderRotationBuilder() {
   rbRender();
 }
 
+/**
+ * Draws the builder. The first draw for a rotation builds it whole (and lets the
+ * blocks slide in once); every later draw only swaps the parts whose markup
+ * changed, so picking a character or placing a card does not flash the pane.
+ */
 function rbRender() {
   const host = document.getElementById("rotations-detail");
   const rotation = rbRotation();
   if (!host || !rotation) return;
-  const keep = host.scrollTop;
-  const trayScroll = host.querySelector(".rb-tray-cards")?.scrollLeft || 0;
 
   host.classList.add("is-building");
   host.style.removeProperty("--rot-plaque-bg");
   host.style.removeProperty("--rot-tag-color");
-  host.innerHTML = `
-    <div class="rb">
-      ${rbHeadHtml(rotation)}
-      ${rbTeamHtml(rotation)}
-      ${rbDetailsHtml(rotation)}
-      ${rbRoundsHtml(rotation)}
-      ${rbTrayHtml(rotation)}
-    </div>`;
-  rbWire(host);
-  host.scrollTop = keep;
-  const tray = host.querySelector(".rb-tray-cards");
-  if (tray) tray.scrollLeft = trayScroll;
-  requestAnimationFrame(() => fitRotationTagPlates(host));
+
+  let root = host.querySelector(":scope > .rb");
+  if (!root || root.dataset.uid !== rb.uid) {
+    host.innerHTML = `<div class="rb is-opening" data-uid="${escapeHtml(rb.uid)}"></div>`;
+    root = host.firstElementChild;
+    rb.parts = {};
+    rbWire(root);
+    setTimeout(() => root.classList.remove("is-opening"), 900);
+  }
+
+  const trayScroll = root.querySelector(".rb-tray-cards")?.scrollLeft || 0;
+  const parts = [
+    ["head", rbHeadHtml],
+    ["team", rbTeamHtml],
+    ["details", rbDetailsHtml],
+    ["rounds", rbRoundsHtml],
+    ["tray", rbTrayHtml],
+  ];
+  let prev = null;
+  for (const [key, draw] of parts) {
+    const html = draw(rotation).trim();
+    let node = root.querySelector(`:scope > [data-rb-part="${key}"]`);
+    if (!node || rb.parts[key] !== html) {
+      const tpl = document.createElement("template");
+      tpl.innerHTML = html;
+      const next = tpl.content.firstElementChild;
+      next.dataset.rbPart = key;
+      if (node) node.replaceWith(next);
+      else if (prev) prev.after(next);
+      else root.prepend(next);
+      node = next;
+      rb.parts[key] = html;
+      if (key === "rounds") requestAnimationFrame(() => fitRotationTagPlates(next));
+    }
+    prev = node;
+  }
+  const tray = root.querySelector(".rb-tray-cards");
+  if (tray && tray.scrollLeft !== trayScroll) tray.scrollLeft = trayScroll;
+}
+
+/** Re-draws the rotation list without replaying the cards' entrance animation. */
+function rbRenderList() {
+  const list = document.getElementById("rotations-list");
+  if (list) list.classList.add("is-quiet");
+  renderRotations();
 }
 
 function rbBtn(attrs, label, extraClass = "") {
@@ -508,29 +543,25 @@ function rbSlotToolsHtml(slot) {
 
 /* ---------------- wiring ---------------- */
 
-function rbWire(host) {
-  const nameInput = host.querySelector(".rb-name");
-  if (nameInput) {
-    nameInput.addEventListener("change", () => {
-      const value = nameInput.value.trim() || t("rotations.newName");
+/** One set of delegated listeners on the builder root: its parts are swapped, the root stays. */
+function rbWire(root) {
+  root.addEventListener("change", (e) => {
+    const el = e.target;
+    if (el.classList.contains("rb-name")) {
+      const value = el.value.trim() || t("rotations.newName");
       rbEdit((rot) => (rot.name = value), { list: true });
-    });
-  }
-  const notes = host.querySelector(".rb-notes");
-  if (notes) notes.addEventListener("change", () => rbEdit((rot) => (rot.notes = notes.value.trim())));
-
-  host.querySelectorAll("[data-rb-portrait]").forEach((select) => {
-    select.addEventListener("change", () => {
-      const i = Number(select.dataset.rbPortrait);
+    } else if (el.classList.contains("rb-notes")) {
+      rbEdit((rot) => (rot.notes = el.value.trim()));
+    } else if (el.dataset.rbPortrait !== undefined) {
+      const i = Number(el.dataset.rbPortrait);
       rbEdit((rot) => {
         const members = rbMembers(rot);
-        members[i].portrait = Number(select.value) || 0;
+        members[i].portrait = Number(el.value) || 0;
         rbSetMembers(rot, members);
       });
-    });
+    }
   });
-
-  host.querySelector(".rb").addEventListener("click", rbOnClick);
+  root.addEventListener("click", rbOnClick);
 }
 
 function rbOnClick(e) {
@@ -948,7 +979,7 @@ async function rbImportFiles(files) {
     if (dropped) message += ` ${t("rotations.importDropped", { n: dropped })}`;
     showToast(message);
     openRotationDetail(lastUid);
-    renderRotations();
+    rbRenderList();
   } else if (failed) {
     showToast(t("rotations.importFailed"));
   }
@@ -1013,6 +1044,15 @@ function setupRotationBuilder() {
       if (pick) rbPickValue(pick.dataset.value || "");
     });
   }
+  // Searching or adding presets is a fresh list again, so its cards may animate.
+  document.addEventListener(
+    "input",
+    (e) => {
+      if (e.target && e.target.id === "rotations-search") document.getElementById("rotations-list")?.classList.remove("is-quiet");
+    },
+    true
+  );
+
   const close = document.getElementById("rb-picker-close");
   if (close) close.addEventListener("click", rbClosePicker);
   const search = document.getElementById("rb-picker-search");

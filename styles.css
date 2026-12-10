@@ -30857,6 +30857,12 @@ body.dmc-dragging * {
   padding-bottom: 0;
 }
 
+/* The builder's blocks slide in once, when it opens; later edits swap parts in place. */
+#rotations-board.is-detail .rb:not(.is-opening) .rot-block,
+#rotations-list.is-quiet .rotation-card {
+  animation: none;
+}
+
 .rb {
   display: flex;
   flex-direction: column;
