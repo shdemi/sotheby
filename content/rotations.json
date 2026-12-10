@@ -3570,7 +3570,7 @@
   "id": "ms-stranger-w-recoleta",
   "name": "Ms. Stranger w/Recoleta (P0/P1)",
   "tuning": "Unfinished Tune",
-  "plaqueColor": "#286638",
+  "plaqueColor": "#5E4524",
   "members": [
   {
     "character": "Ms. Stranger",
@@ -4563,7 +4563,7 @@
         {
           "type": "normal",
           "tags": ["custom"],
-          "tagText": "windsong",
+          "tagText": "Windsong",
           "cards": [
             {
               "character": "6",
@@ -4692,7 +4692,7 @@
         {
           "type": "normal",
           "tags": ["custom"],
-          "tagText": "windsong",
+          "tagText": "Windsong",
           "cards": [
             {
               "character": "6",
@@ -4809,7 +4809,7 @@
         {
           "type": "normal",
           "tags": ["custom"],
-          "tagText": "windsong",
+          "tagText": "Windsong",
           "cards": [
             {
               "character": "6",
@@ -4871,7 +4871,7 @@
         {
           "type": "normal",
           "tags": ["custom"],
-          "tagText": "windsong",
+          "tagText": "Windsong",
           "cards": [
             {
               "character": "6",
@@ -5474,7 +5474,7 @@
         {
           "type": "normal",
           "tags": ["custom"],
-          "tagText": "windsong",
+          "tagText": "Windsong",
           "cards": [
             {
               "character": "6",
@@ -5560,7 +5560,7 @@
         {
           "type": "normal",
           "tags": ["custom"],
-          "tagText": "windsong",
+          "tagText": "Windsong",
           "cards": [
             {
               "character": "6",
@@ -5660,7 +5660,7 @@
       "slots": [
         {
           "type": "tuning",
-          "text": "cast Windsong before using your ultimate",
+          "text": "Cast Windsong before using your ultimate",
           "cards": [
             {
               "special": "images/skills/Tuning_S1.png"
@@ -5690,7 +5690,7 @@
         {
           "type": "normal",
           "tags": ["custom"],
-          "tagText": "windsong",
+          "tagText": "Windsong",
           "cards": [
             {
               "character": "6",
@@ -6312,7 +6312,7 @@
   "name": "Cornerstone w/ Full Comp",
   "archetypes": ["Extra Action"],
   "tuning": "Unfinished Tune",
-  "plaqueColor": "#823838",
+  "plaqueColor": "#5E4524",
   "members": [
     {
       "character": "Cornerstone",
@@ -6933,7 +6933,7 @@
   "id": "bloodtithe-2",
   "name": "Nautika w/ Rhiannon",
   "archetypes": ["Bloodtithe"],
-  "tuning": "Atonal Sequence",
+  "tuning": "First Melody",
   "members": [
     {
       "character": "Nautika",
