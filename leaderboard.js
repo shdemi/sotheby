@@ -693,7 +693,7 @@
           }
           const archBreakdown = [...archCnt.entries()].sort((x, y) => y[1] - x[1]);
           archDistHtml = `<div class="lb-tip-section">
-            <div class="lb-tip-section-title">Archetype Distribution</div>
+            <div class="lb-tip-section-title">${esc(tr("lb.archDistribution", "Archetype Distribution"))}</div>
             <div class="lb-tip-rows">${archBreakdown
               .map(([archName, cnt]) => {
                 const apct = Math.round((cnt / b.entries.length) * 100);
@@ -1074,7 +1074,7 @@
             <div class="lb-donut-wrap">${renderArchetypeDonutSvg(archStats, entries.length)}</div>
             <div class="lb-arch-legend">
               <div class="lb-arch-col-head">
-                <span>Archetype</span>
+                <span>${esc(tr("lb.archetype", "Archetype"))}</span>
                 <span class="lb-arch-figs"><span class="lb-arch-count">${esc(tr("lb.entries", "entries"))}</span><span>%</span></span>
               </div>
               <div class="lb-arch-list">${archRowsHtml}</div>
@@ -1112,9 +1112,9 @@
             <div class="lb-dist-row"><span>Top 50</span><strong>${formatScore(top50)}</strong></div>
             ${entries.length >= 100 ? `<div class="lb-dist-row"><span>Top 100</span><strong>${formatScore(top100)}</strong></div>` : ""}
             <div class="lb-dist-row"><span>${esc(tr("lb.colAvgScore", "Avg Score"))}</span><strong>${formatScore(avgScoreAll)}</strong></div>
-            <div class="lb-dist-row"><span>Avg Team Portray</span><strong>P${avgPortrayAll}</strong></div>
-            <div class="lb-dist-row"><span>Lowest Portray</span><strong>${minPortrayEntry ? `P${totalPortrayOf(minPortrayEntry)} (${formatScoreCompact(minPortrayEntry.score)})` : "—"}</strong></div>
-            <div class="lb-dist-row"><span>Common Pace</span><strong>${esc(commonRoundText)}</strong></div>
+            <div class="lb-dist-row"><span>${esc(tr("lb.avgTeamPortray", "Avg Team Portray"))}</span><strong>P${avgPortrayAll}</strong></div>
+            <div class="lb-dist-row"><span>${esc(tr("lb.lowestPortray", "Lowest Portray"))}</span><strong>${minPortrayEntry ? `P${totalPortrayOf(minPortrayEntry)} (${formatScoreCompact(minPortrayEntry.score)})` : "—"}</strong></div>
+            <div class="lb-dist-row"><span>${esc(tr("lb.commonPace", "Common Pace"))}</span><strong>${esc(commonRoundText)}</strong></div>
           </div>
         </section>
       </div>
@@ -1334,7 +1334,7 @@
             <text x="${W - padR - 4}" y="${(crossY - 5).toFixed(1)}" text-anchor="end" fill="#8f8a83" font-size="9.5">Median ${formatScoreCompact(medianScore)}</text>
             ${nodesHtml}
           </g>
-          <text x="${padL + plotW / 2}" y="${H - 5}" text-anchor="middle" fill="#8f8a83" font-size="10">Avg Portray</text>
+          <text x="${padL + plotW / 2}" y="${H - 5}" text-anchor="middle" fill="#8f8a83" font-size="10">${esc(tr("lb.avgPortray", "Avg Portray"))}</text>
         </svg>
       </section>`;
   }
