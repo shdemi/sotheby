@@ -29,8 +29,8 @@
       if (["gray", "blue"].includes(theme)) document.documentElement.dataset.theme = theme;
     } catch {}
   </script>
-  <link rel="stylesheet" href="themes.css?v=20261210u" />
-  <link rel="stylesheet" href="styles.css?v=20261210v" />
+  <link rel="stylesheet" href="themes.css?v=20261214a" />
+  <link rel="stylesheet" href="styles.css?v=20261214f" />
   <!-- html2canvas for exporting high quality screenshot -->
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <!-- Vercel Web Analytics. This page is plain HTML with no Next.js build step, so it
@@ -1181,6 +1181,32 @@
         <button type="button" class="modal-close" id="timeline-detail-close"><img src="images/random_icon/cross.png" alt="Close" class="modal-close-img" /></button>
       </div>
       <div class="archetype-modal-body timeline-detail-body" id="timeline-detail-body"></div>
+    </div>
+  </div>
+
+  <!-- Guide reader: the Home board's Guides card opens it -->
+  <div id="guide-reader-modal" class="modal-backdrop" style="display: none;">
+    <div class="modal-card archetype-modal-card guide-reader-card">
+      <div class="archetype-modal-header">
+        <h2 class="archetype-modal-title" id="guide-reader-title">Guide</h2>
+        <button type="button" class="modal-close" id="guide-reader-close"><img src="images/random_icon/cross.png" alt="Close" class="modal-close-img" /></button>
+      </div>
+      <div class="guide-reader-bar">
+        <button type="button" class="btn btn-secondary guide-reader-step" id="guide-reader-prev" aria-label="Previous page">‹</button>
+        <span class="guide-reader-page" id="guide-reader-page"></span>
+        <button type="button" class="btn btn-secondary guide-reader-step" id="guide-reader-next" aria-label="Next page">›</button>
+        <span class="guide-reader-hint" id="guide-reader-hint"></span>
+      </div>
+      <div class="guide-reader-pages" id="guide-reader-pages"></div>
+    </div>
+    <div class="guide-viewer" id="guide-viewer" hidden>
+      <div class="guide-viewer-stage" id="guide-viewer-stage"><img id="guide-viewer-img" alt="" draggable="false" /></div>
+      <div class="guide-viewer-top">
+        <span class="guide-viewer-count" id="guide-viewer-count"></span>
+        <button type="button" class="guide-viewer-btn guide-viewer-close" id="guide-viewer-close" aria-label="Close">✕</button>
+      </div>
+      <button type="button" class="guide-viewer-btn guide-viewer-nav is-prev" id="guide-viewer-prev" aria-label="Previous page">‹</button>
+      <button type="button" class="guide-viewer-btn guide-viewer-nav is-next" id="guide-viewer-next" aria-label="Next page">›</button>
     </div>
   </div>
 
@@ -2863,12 +2889,12 @@
 
   <div id="bgm-yt-host" class="bgm-yt-host" aria-hidden="true"></div>
 
-  <script src="app.js?v=20261210u"></script>
-  <script src="timeline.js?v=20261207e"></script>
+  <script src="app.js?v=20261214i"></script>
+  <script src="timeline.js?v=20261213a"></script>
   <script src="filters.js?v=20261208b"></script>
-  <script src="tracker.js?v=20261206b"></script>
+  <script src="tracker.js?v=20261213b"></script>
   <script src="dmgcalc.js?v=20261207k"></script>
-  <script src="leaderboard.js?v=20261209q"></script>
+  <script src="leaderboard.js?v=20261214a"></script>
   <script src="rotation-builder.js?v=20261210s"></script>
   <script src="rotation-tools.js?v=20261210u"></script>
 </body>

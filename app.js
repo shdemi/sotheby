@@ -151,11 +151,48 @@ function loadLanguage() {
   if (SUPPORTED_LANGS.includes(saved)) currentLang = saved;
 }
 
+/**
+ * Runs `update` (which must change the page synchronously) inside a View
+ * Transition, so the old and new page crossfade instead of snapping. `kind`
+ * lands on <html> as `data-vt` for the length of the transition, which is how
+ * styles.css gives the theme and the language their own motion. Falls back to
+ * a plain call where the API is missing or the reader asked for less motion.
+ */
+function withPageTransition(kind, update, { x, y } = {}) {
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || typeof document.startViewTransition !== "function" || document.hidden) {
+    update();
+    return null;
+  }
+  const root = document.documentElement;
+  root.dataset.vt = kind;
+  if (Number.isFinite(x) && Number.isFinite(y)) {
+    root.style.setProperty("--vt-x", `${x}px`);
+    root.style.setProperty("--vt-y", `${y}px`);
+  }
+  let vt;
+  try {
+    vt = document.startViewTransition(update);
+  } catch {
+    delete root.dataset.vt;
+    update();
+    return null;
+  }
+  // A second switch while one runs skips the first: that is expected, not an error.
+  vt.ready.catch(() => {});
+  vt.finished
+    .finally(() => {
+      if (root.dataset.vt === kind) delete root.dataset.vt;
+    })
+    .catch(() => {});
+  return vt;
+}
+
+let languageRequest = 0;
 async function setLanguage(lang) {
   if (!SUPPORTED_LANGS.includes(lang)) return;
-  currentLang = lang;
-  localStorage.setItem(LANG_STORAGE_KEY, lang);
-  document.documentElement.setAttribute("lang", lang === "cn" ? "zh-Hans" : lang);
+  const request = ++languageRequest; // the newest pick wins if the reader switches again
+  // Fetch first, so the crossfade only covers the swap itself.
   if (!i18nStrings[lang]) {
     try {
       const res = await fetch(`locales/${lang}.json`);
@@ -166,6 +203,23 @@ async function setLanguage(lang) {
       console.warn(`Could not load locales/${lang}.json`, e);
     }
   }
+  if (request !== languageRequest) return;
+  const changed = lang !== currentLang;
+  const apply = () => {
+    if (request === languageRequest) applyLanguageNow(lang);
+  };
+  if (changed) {
+    const vt = withPageTransition("lang", apply);
+    if (vt) await vt.updateCallbackDone.catch(() => {});
+  } else {
+    apply();
+  }
+}
+
+function applyLanguageNow(lang) {
+  currentLang = lang;
+  localStorage.setItem(LANG_STORAGE_KEY, lang);
+  document.documentElement.setAttribute("lang", lang === "cn" ? "zh-Hans" : lang);
   applyTranslations();
   refreshDynamicTranslations();
   renderShowcase();
@@ -191,7 +245,23 @@ async function setLanguage(lang) {
 
   if (typeof activeBoard !== "undefined" && activeBoard === "home") renderHomeBoard();
   if (typeof activeBoard !== "undefined" && activeBoard === "stats") renderStatsModal();
+  // These boards build their own text in JS, so applyTranslations() alone left them half
+  // in the old language until the reader left and came back.
+  if (typeof activeBoard !== "undefined" && activeBoard === "leaderboard" && typeof window.renderLeaderboardView === "function") window.renderLeaderboardView();
+  if (typeof activeBoard !== "undefined" && activeBoard === "planner" && typeof renderPlanner === "function") renderPlanner();
+  if (typeof activeBoard !== "undefined" && activeBoard === "tracker" && typeof window.renderTrackerModal === "function") window.renderTrackerModal();
+  if (typeof activeBoard !== "undefined" && activeBoard === "team" && typeof renderTeamModal === "function") renderTeamModal();
   if (typeof timelineOpen !== "undefined" && timelineOpen) renderTimeline();
+  // A board that is not on screen redraws in the new language the next time it opens.
+  else if (typeof timelineDirty !== "undefined") timelineDirty = true;
+  const guideModal = document.getElementById("guide-reader-modal");
+  if (guideModal && guideModal.style.display === "flex") renderGuideReader();
+  // The event / banner pop-up is built in JS too: redraw the one that is open.
+  const tlDetail = document.getElementById("timeline-detail-modal");
+  if (tlDetail && tlDetail.style.display === "flex" && tlDetail.dataset.openId) {
+    if (tlDetail.dataset.openKind === "banner") openTimelineDetail(tlDetail.dataset.openId);
+    else openTimelineEventDetail(tlDetail.dataset.openId);
+  }
 
   // Slide the highlight to the language that was just picked.
   syncSlidingThumbs({ animate: true });
@@ -1216,6 +1286,19 @@ function themedColor(value, defaults, themeValue) {
 /* ---------------- Site theme ---------------- */
 
 const THEME_STORAGE_KEY = "r1999_theme_v1";
+
+/** Switches the theme with a soft crossfade. (x, y) is the press point, kept as --vt-x/--vt-y for styles.css. */
+let themeRequest = 0;
+function setSiteThemeAnimated(theme, x, y) {
+  // A crossfade applies its theme a frame later: the newest pick must win, even when
+  // the reader switches again before the previous one has landed.
+  const request = ++themeRequest;
+  const current = document.documentElement.dataset.theme || "dark";
+  if (theme === current) return setSiteTheme(theme);
+  withPageTransition("theme", () => {
+    if (request === themeRequest) setSiteTheme(theme);
+  }, { x, y });
+}
 
 function setSiteTheme(theme) {
   if (theme === "dark") delete document.documentElement.dataset.theme;
@@ -2963,8 +3046,216 @@ function renderChessPieces() {
 }
 
 // Render Showcase Board
+/* ---------------- Micro-motion: cards that move between renders ----------------
+ * The board and the Manage grid rebuild their cards from scratch, so a card
+ * that changes place (owned <-> unowned, a filter, a search) used to jump.
+ * `snapshotCards()` measures the old cards by key before the rebuild and
+ * `playCardMotion()` runs after it (FLIP): a card that stayed glides from its
+ * old spot, a new one fades in, a gone one fades out as a ghost, and a card
+ * whose owned state flipped gets a pop and a one-beat glow. Only cards on
+ * screen animate, so a long roster costs no more than a short one.
+ */
+const CARD_MOTION_EASE = "cubic-bezier(0.25, 0.8, 0.25, 1)";
+const CARD_MOTION_MAX = 160;
+let cardMotionGhosts = [];
+
+function cardMotionAllowed(container) {
+  if (!container || !container.isConnected || !container.getClientRects().length) return false;
+  return !window.matchMedia("(prefers-reduced-motion: reduce)").matches && !document.hidden;
+}
+
+function cardMotionKey(el) {
+  if (el.dataset.charName) return `c:${el.dataset.charName}`;
+  if (el.dataset.chubeKey) return `p:${el.dataset.chubeKey}`;
+  if (el.dataset.name) return `n:${el.dataset.name}`;
+  if (el.dataset.eventId) return `e:${el.dataset.eventId}`;
+  if (el.dataset.char) return `pc:${el.dataset.char}`;
+  if (el.dataset.bannerId) return `b:${el.dataset.bannerId}`;
+  return null;
+}
+
+function cardOnScreen(r) {
+  return r.width > 0 && r.bottom > 0 && r.right > 0 && r.top < window.innerHeight && r.left < window.innerWidth;
+}
+
+/** Old positions by key, or null when nothing should animate. */
+function snapshotCards(container, selector, ownedClass) {
+  if (!cardMotionAllowed(container)) return null;
+  const map = new Map();
+  container.querySelectorAll(selector).forEach((el) => {
+    const key = cardMotionKey(el);
+    if (!key || map.has(key)) return;
+    map.set(key, { el, rect: el.getBoundingClientRect(), owned: ownedClass ? el.classList.contains(ownedClass) : null });
+  });
+  return map;
+}
+
+function playCardMotion(container, selector, before, ownedClass) {
+  if (!before || !cardMotionAllowed(container)) return;
+  // Ghosts from a previous run (fast typing) go at once.
+  cardMotionGhosts.forEach((g) => g.remove());
+  cardMotionGhosts = [];
+
+  const seen = new Set();
+  let budget = CARD_MOTION_MAX;
+  container.querySelectorAll(selector).forEach((el) => {
+    const key = cardMotionKey(el);
+    if (!key || seen.has(key)) return;
+    seen.add(key);
+    const now = el.getBoundingClientRect();
+    if (!cardOnScreen(now) || budget <= 0) return;
+    const old = before.get(key);
+    budget--;
+    const flipped = old && ownedClass && old.owned !== el.classList.contains(ownedClass);
+    if (old && cardOnScreen(old.rect)) {
+      const dx = old.rect.left - now.left;
+      const dy = old.rect.top - now.top;
+      if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) {
+        el.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }], { duration: 340, easing: CARD_MOTION_EASE });
+      }
+    } else {
+      el.animate(
+        [{ opacity: 0, transform: "scale(0.9)" }, { opacity: 1, transform: "none" }],
+        { duration: 280, delay: 60, easing: CARD_MOTION_EASE, fill: "backwards" }
+      );
+    }
+    if (flipped) popCard(el);
+  });
+
+  // A ghost is fixed to the viewport, so inside a modal it must sit above the modal.
+  const host = container.closest(".modal-backdrop");
+  const ghostZ = host ? String((parseInt(getComputedStyle(host).zIndex, 10) || 1000) + 1) : "5";
+  let ghosts = 0;
+  before.forEach((old, key) => {
+    if (seen.has(key) || ghosts >= 40 || !cardOnScreen(old.rect) || old.el.dataset.noGhost) return;
+    ghosts++;
+    const ghost = old.el.cloneNode(true);
+    ghost.classList.add("card-motion-ghost");
+    Object.assign(ghost.style, {
+      position: "fixed",
+      left: `${old.rect.left}px`,
+      top: `${old.rect.top}px`,
+      width: `${old.rect.width}px`,
+      height: `${old.rect.height}px`,
+      margin: "0",
+      pointerEvents: "none",
+      zIndex: ghostZ,
+    });
+    document.body.appendChild(ghost);
+    cardMotionGhosts.push(ghost);
+    ghost
+      .animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(0.85)" }], { duration: 220, easing: "ease-in", fill: "forwards" })
+      .finished.catch(() => {})
+      .finally(() => ghost.remove());
+    setTimeout(() => ghost.remove(), 400); // in case the animation never runs (background tab)
+  });
+}
+
+/** One soft pop (no border glow, owner's call), for a card whose owned state just changed. */
+function popCard(el) {
+  if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  el.classList.remove("card-owned-pop");
+  void el.offsetWidth;
+  el.classList.add("card-owned-pop");
+  el.addEventListener("animationend", () => el.classList.remove("card-owned-pop"), { once: true });
+}
+
+/** Counts up or down to `to` over 0.4s, writing into `el`. */
+const tickingNumbers = new WeakMap();
+function tickNumber(el, from, to, format = (n) => String(n)) {
+  if (!el) return;
+  const prev = tickingNumbers.get(el);
+  if (prev) cancelAnimationFrame(prev);
+  if (from === to || !Number.isFinite(from) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    el.textContent = format(to);
+    return;
+  }
+  const t0 = performance.now();
+  const DUR = 420;
+  const step = (now) => {
+    const p = Math.min(1, (now - t0) / DUR);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = format(Math.round(from + (to - from) * eased));
+    if (p < 1) tickingNumbers.set(el, requestAnimationFrame(step));
+    else tickingNumbers.delete(el);
+  };
+  tickingNumbers.set(el, requestAnimationFrame(step));
+  el.classList.remove("count-tick");
+  void el.offsetWidth;
+  el.classList.add("count-tick");
+}
+
+let crewCountShown = null;
+
+/** A figure that changed lifts a hair and flashes orange for a beat (Planner totals). */
+function bumpFigure(el) {
+  if (!el || !cardMotionAllowed(el)) return;
+  el.classList.remove("value-bump");
+  void el.offsetWidth;
+  el.classList.add("value-bump");
+  el.addEventListener("animationend", () => el.classList.remove("value-bump"), { once: true });
+}
+
+/** Sets an element's HTML and bumps it when its visible text moved. */
+function setFigureHtml(el, html) {
+  if (!el) return;
+  const before = el.textContent;
+  el.innerHTML = html;
+  if (before && before !== el.textContent) bumpFigure(el);
+}
+
+/** Bumps each `selector` inside `host` whose text differs from the same slot before. */
+function bumpChangedIn(host, selector, beforeTexts) {
+  if (!host || !beforeTexts || !beforeTexts.length) return;
+  host.querySelectorAll(selector).forEach((el, i) => {
+    if (beforeTexts[i] !== undefined && beforeTexts[i] !== el.textContent) bumpFigure(el);
+  });
+}
+
+/** Elements that are new since `beforeKeys` ease in (a banner added, an arcanist added). */
+function enterNewIn(host, selector, keyOf, beforeKeys) {
+  if (!host || !beforeKeys || !cardMotionAllowed(host)) return;
+  let i = 0;
+  host.querySelectorAll(selector).forEach((el) => {
+    if (beforeKeys.has(keyOf(el))) return;
+    el.animate(
+      [{ opacity: 0, transform: "translateY(8px) scale(0.97)" }, { opacity: 1, transform: "none" }],
+      { duration: 320, delay: Math.min(i++, 4) * 40, easing: CARD_MOTION_EASE, fill: "backwards" }
+    );
+  });
+}
+
+/** Copy button feedback: a pop, the tick drawing itself and a small "Copied" chip; a shake when the copy failed. */
+function playCopyMotion(btn, row, ok, opts = {}) {
+  if (!btn) return;
+  btn.classList.remove("copy-pop", "copy-shake");
+  void btn.offsetWidth;
+  btn.classList.add(ok ? "copy-pop" : "copy-shake");
+  btn.addEventListener("animationend", () => btn.classList.remove("copy-pop", "copy-shake"), { once: true });
+  if (!ok) return;
+  const line = btn.querySelector("polyline");
+  if (line) line.classList.add("copy-check-draw");
+  if (opts.chip === false) return;
+  if (row) {
+    row.classList.remove("copy-flash");
+    void row.offsetWidth;
+    row.classList.add("copy-flash");
+    setTimeout(() => row.classList.remove("copy-flash"), 700);
+  }
+  const chip = document.createElement("span");
+  chip.className = "copy-chip";
+  chip.textContent = t("codes.copied");
+  const r = btn.getBoundingClientRect();
+  chip.style.left = `${r.left + r.width / 2}px`;
+  chip.style.top = `${r.top}px`;
+  document.body.appendChild(chip);
+  setTimeout(() => chip.remove(), 900);
+}
+
+
 function renderShowcase() {
   const query = filterSearch.value.trim().toLowerCase();
+  const cardMotionBefore = snapshotCards(tierRowsContainer, ".char-card", "is-unowned");
 
   tierRowsContainer.innerHTML = "";
 
@@ -3189,9 +3480,16 @@ function renderShowcase() {
     }
   });
 
-  rosterStat.innerHTML = `<span data-i18n="toolbar.crew">${t("toolbar.crew")}</span> ${ownedCount}/${totalCount} <img src="images/random_icon/vertin_crew_icon.png" alt="Crew" class="roster-stat-icon" />`;
+  rosterStat.innerHTML = `<span data-i18n="toolbar.crew">${t("toolbar.crew")}</span> <span class="crew-count"><span class="crew-count-owned">${ownedCount}</span>/<span class="crew-count-total">${totalCount}</span></span> <img src="images/random_icon/vertin_crew_icon.png" alt="Crew" class="roster-stat-icon" />`;
+  // The counter runs to its new figures instead of snapping.
+  if (crewCountShown) {
+    tickNumber(rosterStat.querySelector(".crew-count-owned"), crewCountShown.owned, ownedCount);
+    tickNumber(rosterStat.querySelector(".crew-count-total"), crewCountShown.total, totalCount);
+  }
+  crewCountShown = { owned: ownedCount, total: totalCount };
 
   renderChessPieces();
+  playCardMotion(tierRowsContainer, ".char-card", cardMotionBefore, "is-unowned");
 }
 
 // Create Psychube Card Element (mirrors the character card)
@@ -3408,6 +3706,7 @@ function togglePatternSelection(name, patternName) {
 function createCharacterCard(name, char, iconUrl) {
   const card = document.createElement("div");
   card.className = `char-card ${!char.owned ? "is-unowned" : ""}`;
+  card.dataset.charName = name;
   const insightVal = char.insight !== undefined ? char.insight : 3;
   const levelVal = char.level !== undefined ? char.level : 60;
   const rarityVal = getCharacterRarity(name);
@@ -4430,6 +4729,7 @@ function applyBulkSpec() {
 
 function renderRosterManager() {
   const query = rosterSearch.value.trim().toLowerCase();
+  const cardMotionBefore = snapshotCards(rosterGridList, ".roster-char-item", "is-owned");
   rosterGridList.innerHTML = "";
 
   // Sort characters strictly by: Rarity > Release Date Order (ArcanistMap ID descending)
@@ -4470,6 +4770,7 @@ function renderRosterManager() {
       // Update just this tile instead of rebuilding the whole grid (much cheaper)
       item.classList.toggle("is-owned", !!char.owned);
       item.classList.toggle("not-owned", !char.owned);
+      popCard(item);
       rosterNeedsShowcaseRefresh = true;
     });
 
@@ -4477,6 +4778,7 @@ function renderRosterManager() {
   });
 
   updateRosterSelectionUI();
+  playCardMotion(rosterGridList, ".roster-char-item", cardMotionBefore, "is-owned");
 }
 
 /* ---------------- Chubes Manager ---------------- */
@@ -4511,6 +4813,7 @@ function renderChubesManager() {
   const grid = document.getElementById("chubes-grid-list");
   if (!grid) return;
   const query = (document.getElementById("chubes-search").value || "").trim().toLowerCase();
+  const cardMotionBefore = snapshotCards(grid, ".roster-char-item", "is-owned");
   grid.innerHTML = "";
 
   const keys = chubesVisibleKeys().filter((key) => psychubeMatchesQuery(key, query));
@@ -4545,6 +4848,7 @@ function renderChubesManager() {
       savePsychubes();
       item.classList.toggle("is-owned", !!s.owned);
       item.classList.toggle("not-owned", !s.owned);
+      popCard(item);
       renderShowcase();
     });
 
@@ -4552,6 +4856,7 @@ function renderChubesManager() {
   });
 
   updateChubesSelectionUI();
+  playCardMotion(grid, ".roster-char-item", cardMotionBefore, "is-owned");
 }
 
 function updateChubesSelectionUI() {
@@ -10034,11 +10339,24 @@ let lastInfoBookTabAnim = "";
 let lastFarmShopSubTabAnim = "";
 let lastFarmShopShopAnim = "";
 
+/**
+ * A tab's content easing in when the tab changes (owner's pick: the gentle rise
+ * and fade, not a sideways slide). Longer and softer than the first version.
+ */
+function fadeTabIn(el) {
+  animateInfoBookEl(el, { y: 6, duration: 320 });
+}
+
 function animateInfoBookEl(el, { y = 8, x = 0, duration = 200 } = {}) {
   if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  // Opacity settles a little after the movement, so the content never pops in.
   el.animate(
-    [{ opacity: 0, transform: `translate(${x}px, ${y}px)` }, { opacity: 1, transform: "none" }],
-    { duration, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+    [
+      { opacity: 0, transform: `translate(${x}px, ${y}px)` },
+      { opacity: 0.85, offset: 0.55 },
+      { opacity: 1, transform: "none" },
+    ],
+    { duration, easing: "cubic-bezier(0.25, 0.8, 0.25, 1)" }
   );
 }
 
@@ -10052,7 +10370,7 @@ function renderBuilds() {
   if (buildsBody) {
     buildsBody.classList.toggle("is-tierlist-mode", infoBookActiveTab === "farmshop");
     if (lastInfoBookTabAnim && lastInfoBookTabAnim !== infoBookActiveTab) {
-      animateInfoBookEl(buildsBody, { y: 7, duration: 210 });
+      fadeTabIn(buildsBody);
     }
     lastInfoBookTabAnim = infoBookActiveTab;
   }
@@ -11149,8 +11467,8 @@ function renderManeBulletinTable() {
   const patchBarHtml = `
     <div class="mane-patch-bar">
       <div class="mane-patch-select-wrap">
-        <label class="mane-patch-label" for="mane-patch-select">Patch</label>
-        <select id="mane-patch-select" class="mane-patch-select" aria-label="Patch">
+        <label class="mane-patch-label" for="mane-patch-select">${escapeHtml(t("tierlist.archPatch"))}</label>
+        <select id="mane-patch-select" class="mane-patch-select" aria-label="${escapeHtml(t("tierlist.archPatch"))}">
           ${patches
             .map(
               (p) => `<option value="${escapeHtml(p.id)}"${p.id === patch.id ? " selected" : ""}>${escapeHtml(p.label || `Patch ${p.id}`)}</option>`,
@@ -11271,10 +11589,30 @@ function renderManeBulletinTable() {
       maneBulletinPatchId = patchSelect.value || "";
       saveInfoBookState();
       renderManeBulletinTable();
+      playManePatchSwitch();
     });
   }
 
   wireTierlistCardClicks(container);
+}
+
+/** A new patch: the table and its sources settle in softly, the rows a beat apart
+ *  (a short cascade, capped, so a long table never waits on itself). */
+function playManePatchSwitch() {
+  const root = document.querySelector(".mane-bulletin-root");
+  if (!root || !cardMotionAllowed(root)) return;
+  const ease = "cubic-bezier(0.25, 0.8, 0.25, 1)";
+  root.querySelectorAll(".mane-patch-sources, .mane-table thead").forEach((el) => {
+    el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: "ease-out" });
+  });
+  [...root.querySelectorAll(".mane-table tbody > tr")].forEach((row, i) => {
+    row.animate([{ opacity: 0, transform: "translateY(5px)" }, { opacity: 1, transform: "none" }], {
+      duration: 300,
+      delay: Math.min(i, 10) * 25,
+      easing: ease,
+      fill: "backwards",
+    });
+  });
 }
 
 /** The small Rules & Mechanics button of a tier list bar; its panel slides down under the bar. */
@@ -11663,7 +12001,7 @@ function renderTierlistView() {
         if (searchInput) searchInput.value = "";
         saveInfoBookState();
         renderTierlistActiveSubTab();
-        animateInfoBookEl(document.getElementById("tierlist-table"), { y: 8, duration: 210 });
+        fadeTabIn(document.getElementById("tierlist-table"));
       });
     });
   }
@@ -11955,7 +12293,7 @@ function renderFarmShopActiveSubTab() {
     : renderFarmShopStagesBody(q);
 
   if (prevSub && prevSub !== farmShopSubTab) {
-    animateInfoBookEl(bodyEl, { y: 8, duration: 210 });
+    fadeTabIn(bodyEl);
   }
   lastFarmShopSubTabAnim = farmShopSubTab;
   lastFarmShopShopAnim = farmShopSelectedShopId;
@@ -12482,6 +12820,7 @@ function renderBuildsDetail() {
       const ok = await guideCopyText(btn.dataset.code || "");
       btn.textContent = ok ? t("builds.copied") : t("builds.copyFailed");
       btn.classList.toggle("is-copied", ok);
+      playCopyMotion(btn, null, ok, { chip: false });
       setTimeout(() => {
         btn.textContent = original;
         btn.classList.remove("is-copied");
@@ -12494,6 +12833,60 @@ function renderBuildsDetail() {
 
 /** Sections that are always open: no toggle, and an old saved collapse is ignored. */
 const BUILDS_FIXED_SECTIONS = new Set(["portrait", "psychubes", "resonance"]);
+
+/** Opens or folds an InfoBook section (Skills & Insight Details, …): its height eases
+ *  between the two states while the body fades, instead of jumping. */
+const buildSectionAnims = new WeakMap();
+function animateBuildSectionToggle(section, collapse) {
+  const running = buildSectionAnims.get(section);
+  if (running) running.forEach((anim) => anim.cancel());
+  buildSectionAnims.delete(section);
+  section.style.overflow = "";
+  section.style.flexShrink = "";
+  delete section.dataset.folding;
+  const body = [...section.children].filter((el) => !el.classList.contains("build-section-title"));
+  if (!cardMotionAllowed(section)) {
+    section.classList.toggle("is-collapsed", collapse);
+    return;
+  }
+  const from = section.getBoundingClientRect().height;
+  section.classList.toggle("is-collapsed", collapse);
+  const to = section.getBoundingClientRect().height;
+  // Closing: keep the body on screen until the fold has finished.
+  if (collapse) {
+    section.classList.remove("is-collapsed");
+    section.dataset.folding = "1";
+  }
+  const ease = "cubic-bezier(0.25, 0.8, 0.25, 1)";
+  // Hidden overflow lets a flex parent squeeze the section; it must keep its own height.
+  section.style.overflow = "hidden";
+  section.style.flexShrink = "0";
+  const anims = [section.animate([{ height: `${from}px` }, { height: `${to}px` }], { duration: collapse ? 280 : 340, easing: ease })];
+  body.forEach((el) => {
+    anims.push(
+      el.animate(
+        collapse
+          ? [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-4px)" }]
+          : [{ opacity: 0, transform: "translateY(-6px)" }, { opacity: 1, transform: "none" }],
+        { duration: collapse ? 200 : 320, delay: collapse ? 0 : 60, easing: ease, fill: collapse ? "forwards" : "backwards" }
+      )
+    );
+  });
+  buildSectionAnims.set(section, anims);
+  let done = false;
+  const finish = () => {
+    if (done || buildSectionAnims.get(section) !== anims) return;
+    done = true;
+    buildSectionAnims.delete(section);
+    delete section.dataset.folding;
+    if (collapse) section.classList.add("is-collapsed");
+    anims.forEach((anim) => anim.cancel());
+    section.style.overflow = "";
+    section.style.flexShrink = "";
+  };
+  anims[0].finished.then(finish, () => {});
+  setTimeout(finish, 420);
+}
 
 function wireBuildsSectionToggles(host) {
   if (!host) return;
@@ -12521,8 +12914,8 @@ function wireBuildsSectionToggles(host) {
     if (title.dataset.toggleWired !== "1") {
       title.dataset.toggleWired = "1";
       title.addEventListener("click", () => {
-        const nextCollapsed = !section.classList.contains("is-collapsed");
-        section.classList.toggle("is-collapsed", nextCollapsed);
+        const nextCollapsed = !(section.classList.contains("is-collapsed") || section.dataset.folding === "1");
+        animateBuildSectionToggle(section, nextCollapsed);
         if (nextCollapsed) buildsCollapsedSections.add(key);
         else buildsCollapsedSections.delete(key);
         toggleBtn.setAttribute("aria-expanded", String(!nextCollapsed));
@@ -13168,7 +13561,11 @@ function rotationCardHtml(card, variant, plates = "", hasBadge = false) {
     ? ""
     : ` title="${escapeHtml(displayCharName(resolveCharacterName(card.character) || card.character))}"`;
 
-  return `<span class="${className}"${title}>
+  // A skill card knows whose skill it is, so the plan can open its description on a press.
+  const skillAttrs = !card.special && card.character
+    ? ` data-rot-char="${escapeHtml(card.character)}" data-rot-skill="${escapeHtml(String(card.skill ?? ""))}" data-rot-icon="${escapeHtml(card.icon || "")}"`
+    : "";
+  return `<span class="${className}"${title}${skillAttrs}>
       <img class="rot-card-art" src="${art}" alt="" />
       ${ultimate && !(surface && surface.replacesFrame) ? `<img class="rot-card-frame" src="${ROT_ULTIMATE_FRAME.image}" alt="" />` : ""}
       ${energy ? `<img class="rot-card-frame" src="${ROT_ENERGY_FRAME.image}" alt="" />` : ""}
@@ -13754,6 +14151,212 @@ function renderRotationsDetail() {
  * re-fit passes. The modal hands in its rotation so the button can build a link; the
  * `/sim` page renders with `share: false` and passes `null`.
  */
+/* ---- Rotation skill card: hover hint + press for the description ---------------- */
+
+/** The skill a rotation card stands for, read from data/character_skills.json (the InfoBook's own table). */
+function rotationCardSkill(charName, slot, icon) {
+  const key = resolveCharacterName(charName) || charName;
+  const data = characterSkillsData && characterSkillsData[key];
+  if (!data || !Array.isArray(data.skills)) return null;
+  const leaf = (path) => String(path || "").split("/").pop().replace(/\.\w+$/, "");
+  const id = leaf(icon);
+  const skills = data.skills;
+  let rank = 1;
+  let hit = id ? skills.find((s) => leaf(s.icon) === id) : null;
+  if (!hit && id) {
+    for (const s of skills) {
+      const found = s.ranks && Object.entries(s.ranks).find(([, r]) => String(r && r.id) === id);
+      if (found) { hit = s; rank = Number(found[0]) || 1; break; }
+      if (String(s.id) === id) { hit = s; break; }
+    }
+  }
+  if (!hit) {
+    const n = Number(slot);
+    hit = skills.find((s) => Number(s.slot) === n && !s.subSlot) || skills.find((s) => Number(s.slot) === n);
+  }
+  return hit ? { key, data, skill: hit, rank } : null;
+}
+
+function rotationSkillName(sk) {
+  if (currentLang === "cn") return sk.nameZh || sk.nameEn || "";
+  if (currentLang === "vi") return sk.nameVi || sk.nameEn || "";
+  return sk.nameEn || sk.nameZh || "";
+}
+
+/** A read-only plan card: the plan view, the share page and Compare, never the builder. */
+function rotationPlanCardAt(target) {
+  const card = target && target.closest ? target.closest(".rot-card[data-rot-char]") : null;
+  if (!card || card.closest(".rb, button, .rot-export-stage")) return null;
+  if (!card.closest(".rot-rounds-body, .rot-rounds-column")) return null;
+  return card;
+}
+
+let rotSkillHintEl = null;
+let rotSkillPopEl = null;
+let rotSkillPopCard = null;
+
+/** The highest layer the card sits in (a modal, the share page's overlay), so a pop can sit above it. */
+function rotationLayerAbove(card) {
+  let top = 3000;
+  for (let node = card; node && node !== document.body; node = node.parentElement) {
+    const z = parseInt(getComputedStyle(node).zIndex, 10);
+    if (Number.isFinite(z) && z >= top) top = z + 1;
+  }
+  return top;
+}
+
+function rotationPlaceNear(el, card, gap = 8) {
+  const at = card.getBoundingClientRect();
+  const w = el.offsetWidth;
+  const h = el.offsetHeight;
+  const vw = document.documentElement.clientWidth;
+  const vh = document.documentElement.clientHeight;
+  let top = at.top - h - gap;
+  let below = false;
+  if (top < 8) { top = Math.min(vh - h - 8, at.bottom + gap); below = true; }
+  const left = Math.max(8, Math.min(at.left + at.width / 2 - w / 2, vw - w - 8));
+  el.style.top = `${Math.max(8, top)}px`;
+  el.style.left = `${left}px`;
+  el.classList.toggle("is-below", below);
+  el.style.setProperty("--rot-pop-arrow", `${Math.max(12, Math.min(w - 12, at.left + at.width / 2 - left))}px`);
+}
+
+function showRotationCardHint(card) {
+  if (rotSkillPopCard === card) return;
+  const info = rotationCardSkill(card.dataset.rotChar, card.dataset.rotSkill, card.dataset.rotIcon);
+  if (!info) return;
+  if (!rotSkillHintEl) {
+    rotSkillHintEl = document.createElement("div");
+    rotSkillHintEl.className = "rot-card-hint";
+    rotSkillHintEl.setAttribute("aria-hidden", "true");
+    document.body.appendChild(rotSkillHintEl);
+  }
+  rotSkillHintEl.innerHTML = `<span class="rot-card-hint-name">${escapeHtml(rotationSkillName(info.skill))}</span><span class="rot-card-hint-sub">${escapeHtml(t("rotations.cardHint"))}</span>`;
+  rotSkillHintEl.classList.remove("is-visible");
+  rotSkillHintEl.style.zIndex = String(rotationLayerAbove(card) + 1);
+  rotationPlaceNear(rotSkillHintEl, card, 6);
+  void rotSkillHintEl.offsetWidth;
+  rotSkillHintEl.classList.add("is-visible");
+}
+
+function hideRotationCardHint() {
+  if (rotSkillHintEl) rotSkillHintEl.classList.remove("is-visible");
+}
+
+function rotationSkillPopHtml(info, rank) {
+  const sk = info.skill;
+  const isCn = currentLang === "cn";
+  const ranks = sk.ranks ? Object.keys(sk.ranks).sort((a, b) => Number(a) - Number(b)) : [];
+  const rankKey = ranks.includes(String(rank)) ? String(rank) : ranks[0];
+  const rankObj = rankKey ? sk.ranks[rankKey] : sk;
+  const desc = pickLocalizedDesc(rankObj) || pickLocalizedDesc(sk);
+  const type = getSkillBadgeText(sk, isCn, Number(rankKey) || 1);
+  const icon = sk.icon || "";
+  const charLabel = displayCharName(info.key);
+  const tabs = ranks.length > 1
+    ? `<div class="rot-skill-pop-ranks" role="tablist">${ranks
+        .map((r) => `<button type="button" class="rot-skill-pop-rank${r === rankKey ? " is-active" : ""}" data-rot-rank="${r}" role="tab" aria-selected="${r === rankKey}">${"✦".repeat(Number(r) || 1)}</button>`)
+        .join("")}</div>`
+    : "";
+  return `
+    <div class="rot-skill-pop-head">
+      ${icon ? `<img class="rot-skill-pop-icon" src="${escapeHtml(icon)}" alt="" />` : ""}
+      <div class="rot-skill-pop-title">
+        <span class="rot-skill-pop-name">${escapeHtml(rotationSkillName(sk))}</span>
+        <span class="rot-skill-pop-meta">${escapeHtml(charLabel)}${type ? ` · ${escapeHtml(type)}` : ""}</span>
+      </div>
+      <button type="button" class="rot-skill-pop-close" data-rot-pop-close aria-label="${escapeHtml(t("action.close"))}">×</button>
+    </div>
+    ${tabs}
+    <div class="rot-skill-pop-desc">${desc ? formatSkillKeywords(desc, { charName: info.key }) : "—"}</div>`;
+}
+
+function openRotationSkillPop(card) {
+  const info = rotationCardSkill(card.dataset.rotChar, card.dataset.rotSkill, card.dataset.rotIcon);
+  if (!info) return;
+  hideRotationCardHint();
+  if (rotSkillPopCard === card) { closeRotationSkillPop(); return; }
+  if (!rotSkillPopEl) {
+    rotSkillPopEl = document.createElement("div");
+    rotSkillPopEl.className = "rot-skill-pop";
+    rotSkillPopEl.setAttribute("role", "dialog");
+    document.body.appendChild(rotSkillPopEl);
+    rotSkillPopEl.addEventListener("click", (e) => {
+      if (e.target.closest("[data-rot-pop-close]")) { closeRotationSkillPop(); return; }
+      // A keyword opens the InfoBook's own glossary popover, above this one.
+      const kw = e.target.closest(".skill-kw-bracket, .skill-kw-stat");
+      if (kw && rotSkillPopEl._info) {
+        e.stopPropagation();
+        showTermPopover(kw, kw.dataset.term, rotSkillPopEl._info.key);
+        const pop = activeTermPopovers[activeTermPopovers.length - 1];
+        if (pop) pop.style.zIndex = String(Math.max(Number(getComputedStyle(pop).zIndex) || 0, (Number(rotSkillPopEl.style.zIndex) || 3000) + 1));
+        return;
+      }
+      const tab = e.target.closest("[data-rot-rank]");
+      if (tab && rotSkillPopCard) {
+        const desc = rotSkillPopEl.querySelector(".rot-skill-pop-desc");
+        rotSkillPopEl.innerHTML = rotationSkillPopHtml(rotSkillPopEl._info, Number(tab.dataset.rotRank));
+        const fresh = rotSkillPopEl.querySelector(".rot-skill-pop-desc");
+        if (desc && fresh) fresh.animate([{ opacity: 0.25 }, { opacity: 1 }], { duration: 200, easing: "ease-out" });
+        rotationPlaceNear(rotSkillPopEl, rotSkillPopCard);
+      }
+    });
+  }
+  if (rotSkillPopCard) rotSkillPopCard.classList.remove("is-pop-open");
+  rotSkillPopCard = card;
+  card.classList.add("is-pop-open");
+  rotSkillPopEl._info = info;
+  rotSkillPopEl.innerHTML = rotationSkillPopHtml(info, info.rank);
+  rotSkillPopEl.style.zIndex = String(rotationLayerAbove(card) + 2);
+  rotSkillPopEl.classList.remove("is-open");
+  rotSkillPopEl.style.display = "block";
+  rotationPlaceNear(rotSkillPopEl, card);
+  void rotSkillPopEl.offsetWidth;
+  rotSkillPopEl.classList.add("is-open");
+}
+
+function closeRotationSkillPop() {
+  if (!rotSkillPopEl || !rotSkillPopCard) return;
+  closeAllTermPopovers();
+  rotSkillPopCard.classList.remove("is-pop-open");
+  rotSkillPopCard = null;
+  const el = rotSkillPopEl;
+  el.classList.remove("is-open");
+  const done = () => { if (!rotSkillPopCard) el.style.display = "none"; };
+  setTimeout(done, 160);
+}
+
+document.addEventListener("pointerover", (e) => {
+  if (e.pointerType === "touch") return;
+  const card = rotationPlanCardAt(e.target);
+  if (card) {
+    if (card.hasAttribute("title")) card.removeAttribute("title");
+    showRotationCardHint(card);
+  }
+});
+document.addEventListener("pointerout", (e) => {
+  const card = rotationPlanCardAt(e.target);
+  if (card && !card.contains(e.relatedTarget)) hideRotationCardHint();
+});
+document.addEventListener("click", (e) => {
+  const card = rotationPlanCardAt(e.target);
+  if (card) { openRotationSkillPop(card); return; }
+  if (!rotSkillPopEl || !rotSkillPopCard) return;
+  // The rank tabs re-render the pop, so the pressed node is gone by now: read the path, not contains().
+  const path = e.composedPath ? e.composedPath() : [];
+  if (path.includes(rotSkillPopEl) || rotSkillPopEl.contains(e.target)) return;
+  if (e.target.closest && e.target.closest(".uttu-term-popover")) return;
+  closeRotationSkillPop();
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && rotSkillPopCard) closeRotationSkillPop(); });
+window.addEventListener("scroll", (e) => {
+  if (rotSkillPopEl && e.target instanceof Node && rotSkillPopEl.contains(e.target)) return;
+  if (e.target instanceof Element && e.target.closest(".uttu-term-popover")) return;
+  hideRotationCardHint();
+  if (rotSkillPopCard) closeRotationSkillPop();
+}, { capture: true, passive: true });
+window.addEventListener("resize", () => { if (rotSkillPopCard) closeRotationSkillPop(); });
+
 function wireRotationPlan(host, rotation) {
   // Apply current scale to the container
   const roundsBlock = host.querySelector(".rot-rounds-body") || host.querySelector(".rot-rounds-column");
@@ -15569,6 +16172,44 @@ function calcToggleSkip(bannerId) {
   calcSaveState();
 }
 
+/** Remove with an exit: the card folds away and its point leaves the chart first,
+ *  then the plan is repainted (the other points glide to their new balance). */
+function calcRemoveBannerAnimated(id) {
+  const esc = CSS.escape(id);
+  const card = document.querySelector(`#calc-banners .calc-card[data-banner="${esc}"]`);
+  const dot = document.querySelector(`#calc-chart g.calc-dot[data-banner="${esc}"]`);
+  const commit = () => {
+    calcRemoveBanner(id);
+    calcRefresh();
+  };
+  if (!card || card.dataset.leaving || !cardMotionAllowed(card)) return commit();
+  card.dataset.leaving = "1";
+  card.style.pointerEvents = "none";
+  card.style.overflow = "hidden";
+  const ease = "cubic-bezier(0.4, 0, 0.2, 1)";
+  const h = card.getBoundingClientRect().height;
+  const cs = getComputedStyle(card);
+  card.animate(
+    [
+      { height: `${h}px`, opacity: 1, transform: "none", paddingTop: cs.paddingTop, paddingBottom: cs.paddingBottom, marginBottom: "0px" },
+      { height: `${h}px`, opacity: 0, transform: "translateX(-12px) scale(0.98)", offset: 0.45 },
+      { height: "0px", opacity: 0, transform: "translateX(-12px) scale(0.98)", paddingTop: "0px", paddingBottom: "0px", marginBottom: "-8px", borderWidth: "0px" },
+    ],
+    { duration: 360, easing: ease, fill: "forwards" }
+  );
+  if (dot) {
+    dot.style.pointerEvents = "none";
+    dot.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(10px)" }], { duration: 260, easing: ease, fill: "forwards" });
+  }
+  let done = false;
+  const finish = () => {
+    if (done) return;
+    done = true;
+    commit();
+  };
+  setTimeout(finish, 370);
+}
+
 function calcRemoveBanner(id) {
   calcList = calcList.filter((entry) => entry !== id);
   delete calcPlans[id];
@@ -16075,6 +16716,52 @@ function calcNiceStep(raw) {
  * picked. A planned banner puts a dot on the day it spends, with its rate-up's
  * portrait above and what it costs below; pressing that dot opens the banner's sheet.
  */
+/** Where each banner's point sat on the chart, so a repaint can move it there smoothly. */
+function calcChartDotPlaces(chart) {
+  if (!chart || !chart.querySelector("svg")) return null;
+  const map = new Map();
+  chart.querySelectorAll("g.calc-dot[data-banner]").forEach((g) => {
+    const point = g.querySelector(".calc-dot-point");
+    map.set(g.dataset.banner, { cx: Number(point?.getAttribute("cx")), cy: Number(point?.getAttribute("cy")) });
+  });
+  return map;
+}
+
+/** A banner just added drops onto the curve (its stem draws down to the point);
+ *  points already there glide to where the new balance puts them. */
+function playCalcChartDots(chart, before) {
+  if (!before || !cardMotionAllowed(chart)) return;
+  const ease = "cubic-bezier(0.25, 0.8, 0.25, 1)";
+  chart.querySelectorAll("g.calc-dot[data-banner]").forEach((g) => {
+    const point = g.querySelector(".calc-dot-point");
+    const cx = Number(point?.getAttribute("cx"));
+    const cy = Number(point?.getAttribute("cy"));
+    const old = before.get(g.dataset.banner);
+    if (old) {
+      const dx = old.cx - cx;
+      const dy = old.cy - cy;
+      if (Number.isFinite(dx) && Number.isFinite(dy) && (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5)) {
+        for (const el of g.querySelectorAll(".calc-dot-point, .calc-dot-pill, .calc-dot-label, .calc-dot-unilog")) {
+          el.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }], { duration: 420, easing: ease });
+        }
+      }
+      return;
+    }
+    g.animate([{ opacity: 0, transform: "translateY(-10px)" }, { opacity: 1, transform: "none" }], { duration: 420, easing: ease, fill: "backwards" });
+    const stem = g.querySelector(".calc-dot-stem");
+    if (stem) {
+      const len = Math.abs(Number(stem.getAttribute("y2")) - Number(stem.getAttribute("y1"))) || 1;
+      stem.animate([{ strokeDasharray: `${len}`, strokeDashoffset: `${len}` }, { strokeDasharray: `${len}`, strokeDashoffset: "0" }], { duration: 460, delay: 120, easing: ease, fill: "backwards" });
+    }
+    if (point) point.animate([{ transform: "scale(0)" }, { transform: "scale(1.5)", offset: 0.6 }, { transform: "scale(1)" }], { duration: 420, delay: 260, easing: ease, fill: "backwards" });
+  });
+  // The curve itself redraws: a soft fade keeps the change from snapping.
+  const line = chart.querySelector(".calc-chart-line");
+  if (line && before.size !== chart.querySelectorAll("g.calc-dot[data-banner]").length) {
+    line.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 360, easing: "ease-out" });
+  }
+}
+
 function calcChartHtml() {
   const schedule = calcScheduleMemo();
   const { points, dots, per } = schedule;
@@ -17105,33 +17792,46 @@ function calcRefresh(parts) {
   const banners = document.getElementById("calc-banners");
   if (banners && which.list !== false) {
     const scrollTop = document.querySelector("#planner-calculator")?.scrollTop || 0;
+    // Only a banner the reader just added eases in, not the whole list on first paint.
+    const painted = banners.dataset.painted === "1";
+    const beforeIds = new Set([...banners.querySelectorAll(".calc-card[data-banner]")].map((el) => el.dataset.banner));
     banners.innerHTML = calcBannersHtml();
+    banners.dataset.painted = "1";
+    enterNewIn(banners, ".calc-card[data-banner]", (el) => el.dataset.banner, painted ? beforeIds : null);
     const host = document.querySelector("#planner-calculator");
     if (host) host.scrollTop = scrollTop;
   }
   calcRefreshMaxPulls();
   const chart = document.getElementById("calc-chart");
-  if (chart) chart.innerHTML = calcChartHtml();
+  if (chart) {
+    const beforeDots = calcChartDotPlaces(chart);
+    chart.innerHTML = calcChartHtml();
+    playCalcChartDots(chart, beforeDots);
+  }
   const summary = document.getElementById("calc-summary");
-  if (summary) summary.innerHTML = calcSummaryHtml();
+  if (summary) {
+    const before = [...summary.querySelectorAll(".calc-summary-value")].map((el) => el.textContent);
+    summary.innerHTML = calcSummaryHtml();
+    bumpChangedIn(summary, ".calc-summary-value", before);
+  }
   const today = document.getElementById("calc-today");
   if (today) today.textContent = t("planner.calcAsOf", { date: schedule.today });
   const hold = document.getElementById("calc-hold-total");
   if (hold) {
-    hold.innerHTML = calcPullFigure(Math.floor(schedule.held / schedule.per));
+    setFigureHtml(hold, calcPullFigure(Math.floor(schedule.held / schedule.per)));
     hold.title = t("planner.calcHoldTotal", { n: calcNumber(Math.floor(schedule.held / schedule.per)) });
   }
   const income = document.getElementById("calc-income-total");
   if (income) {
     // Everything the window pays in, whatever the reader switches on.
     const earned = schedule.points.reduce((sum, point) => sum + point.income, 0);
-    income.innerHTML = `+${calcPullFigure(earned / schedule.per)}`;
+    setFigureHtml(income, `+${calcPullFigure(earned / schedule.per)}`);
     income.title = t("planner.calcHoldTotal", { n: calcNumber(earned / schedule.per) });
   }
   const chartTotal = document.getElementById("calc-chart-total");
   const left = calcPullsLeft();
   if (chartTotal) {
-    chartTotal.innerHTML = `${escapeHtml(t("planner.calcChartLeft", { n: calcSigned(left) }))}${calcCurrencyIcon(2)}`;
+    setFigureHtml(chartTotal, `${escapeHtml(t("planner.calcChartLeft", { n: calcSigned(left) }))}${calcCurrencyIcon(2)}`);
     chartTotal.title = t("planner.calcHoldTotal", { n: calcNumber(left) });
   }
   const kpiHeld = document.getElementById("calc-kpi-held");
@@ -17507,8 +18207,7 @@ function setupPlannerCalculator() {
         return;
       }
       if (action.dataset.calcAction === "remove") {
-        calcRemoveBanner(action.dataset.bannerId);
-        calcRefresh();
+        calcRemoveBannerAnimated(action.dataset.bannerId);
         return;
       }
       if (action.dataset.calcAction === "info") {
@@ -18877,11 +19576,11 @@ function plannerGoalHtml() {
       const perDay = plannerActivityStamina();
       const days = perDay > 0 ? Number((plannerFarmCache.stamina / perDay).toFixed(1)) : 0;
       summaryEl.hidden = false;
-      summaryEl.innerHTML = `<img src="images/random_icon/Stamina.webp" alt="" /><strong>${escapeHtml(
+      setFigureHtml(summaryEl, `<img src="images/random_icon/Stamina.webp" alt="" /><strong>${escapeHtml(
         plannerNumber(plannerFarmCache.stamina)
       )}</strong><span class="planner-char-summary-sep">·</span><span>${escapeHtml(
         t("planner.farmDays", { days: plannerNumber(days) })
-      )}</span>`;
+      )}</span>`);
     }
   }
 
@@ -19460,11 +20159,11 @@ function plannerFarmPaint() {
       const perDay = plannerActivityStamina();
       const days = perDay > 0 ? Number((plannerFarmCache.stamina / perDay).toFixed(1)) : 0;
       summaryEl.hidden = false;
-      summaryEl.innerHTML = `<img src="images/random_icon/Stamina.webp" alt="" /><strong>${escapeHtml(
+      setFigureHtml(summaryEl, `<img src="images/random_icon/Stamina.webp" alt="" /><strong>${escapeHtml(
         plannerNumber(plannerFarmCache.stamina)
       )}</strong><span class="planner-char-summary-sep">·</span><span>${escapeHtml(
         t("planner.farmDays", { days: plannerNumber(days) })
-      )}</span>`;
+      )}</span>`);
     }
   }
 
@@ -19572,6 +20271,10 @@ function plannerFarmPaint() {
       ? `<div class="guide-empty"><span>${escapeHtml(t("planner.farmEmpty"))}</span></div>`
       : "";
 
+  const beforeStamina = host.querySelector("#planner-farm-stamina")?.textContent;
+  const beforeDays = host.querySelector("#planner-farm-days")?.textContent;
+  const freshRoute = host.dataset.paintedSig !== plan.sig;
+  host.dataset.paintedSig = plan.sig;
   host.innerHTML = `${title}
     <div class="planner-farm-total">
       <span class="planner-farm-total-label">${escapeHtml(t("planner.farmTotal"))}</span>
@@ -19584,6 +20287,21 @@ function plannerFarmPaint() {
       )}</span>
     </div>
     ${groupsHtml}${reveriesHtml}${empty}`;
+  // A new route: the figures bump and the stage cards settle in one after another.
+  const stamina = host.querySelector("#planner-farm-stamina");
+  const daysEl = host.querySelector("#planner-farm-days");
+  if (beforeStamina && stamina && beforeStamina !== stamina.textContent) bumpFigure(stamina);
+  if (beforeDays && daysEl && beforeDays !== daysEl.textContent) bumpFigure(daysEl);
+  if (freshRoute && cardMotionAllowed(host)) {
+    [...host.querySelectorAll(".planner-farm-card")].slice(0, 24).forEach((card, i) => {
+      card.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], {
+        duration: 300,
+        delay: Math.min(i, 10) * 30,
+        easing: CARD_MOTION_EASE,
+        fill: "backwards",
+      });
+    });
+  }
 }
 
 function renderPlannerCharacter() {
@@ -19596,7 +20314,14 @@ function renderPlannerCharacter() {
   if (count) {
     count.textContent = plannerChars.length ? t("planner.charCount", { n: plannerChars.length }) : "";
   }
-  if (rail) rail.innerHTML = plannerCharRailHtml();
+  if (rail) {
+    // Added arcanists ease in, removed ones fade where they stood, the rest glide over.
+    const painted = rail.dataset.painted === "1";
+    const before = painted ? snapshotCards(rail, ".planner-char-card[data-char]") : null;
+    rail.innerHTML = plannerCharRailHtml();
+    rail.dataset.painted = "1";
+    if (before) playCardMotion(rail, ".planner-char-card[data-char]", before);
+  }
   if (hint) hint.textContent = plannerChars.length ? t("planner.railHint") : "";
   // The activity panel is a lightbox of this tab, so its readouts follow the
   // language with the rest of it (the numbers are formatted for the locale).
@@ -19943,6 +20668,8 @@ function plannerToggleCharacterEnabled(name) {
   plannerCharSelected = name;
   plannerSaveChars();
   renderPlannerCharacter();
+  const tile = [...document.querySelectorAll("#planner-char-rail .planner-char-card[data-char]")].find((el) => el.dataset.char === name);
+  if (tile) popCard(tile);
 }
 
 function plannerRemoveCharacter(name) {
@@ -20095,7 +20822,7 @@ function setPlannerTab(tab) {
     if (isCurrent) activePane = pane;
   });
   if (tabChanged && activePane) {
-    animateInfoBookEl(activePane, { y: 8, duration: 210 });
+    fadeTabIn(activePane);
   }
   closePlannerPicker();
   closeCalcPicker();
@@ -23685,9 +24412,11 @@ function setupEventListeners() {
     themeDropdownBtn.setAttribute("aria-expanded", String(themeDropdownWrap.classList.toggle("open")));
   });
   themeDropdownWrap.querySelectorAll("[data-theme-pick]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      setSiteTheme(btn.dataset.themePick);
+    btn.addEventListener("click", (e) => {
+      // Grow the new theme out of the theme button, which stays where it is.
+      const r = themeDropdownBtn.getBoundingClientRect();
       closeThemeDropdown();
+      setSiteThemeAnimated(btn.dataset.themePick, r.left + r.width / 2, r.top + r.height / 2);
     });
   });
   // Capture: the other dropdown buttons stop their clicks from bubbling.
@@ -24635,6 +25364,7 @@ async function copyShareLink(button, url, label) {
   const ok = await guideCopyText(url);
   button.classList.toggle("is-copied", ok);
   button.classList.toggle("is-failed", !ok);
+  playCopyMotion(button, null, ok);
   const message = ok ? t("sim.copied") : t("builds.copyFailed");
   button.title = message;
   button.setAttribute("aria-label", message);
@@ -24991,6 +25721,7 @@ function setupSimBuildListeners(view) {
       const ok = await guideCopyText(btn.dataset.code || "");
       btn.textContent = ok ? t("builds.copied") : t("builds.copyFailed");
       btn.classList.toggle("is-copied", ok);
+      playCopyMotion(btn, null, ok, { chip: false });
       window.setTimeout(() => {
         btn.textContent = original;
         btn.classList.remove("is-copied");
@@ -25312,6 +26043,47 @@ function initBackgroundMusic() {
   if (!bgmMuted) {
     loadYouTubeApi();
   }
+}
+
+/**
+ * Gives every `.modal-backdrop` a closing animation without touching the ~40
+ * places that close one. Code still sets `style.display = "none"`, so anything
+ * that reads the display sees the modal as closed at once; for 170ms the
+ * `is-closing` class keeps it painted (`display: flex !important`) while it
+ * fades. Reopening it during the fade cancels the fade.
+ */
+function initModalCloseMotion() {
+  if (typeof MutationObserver !== "function") return;
+  const DURATION = 170;
+  const timers = new WeakMap();
+  const finish = (el) => {
+    clearTimeout(timers.get(el));
+    timers.delete(el);
+    el.classList.remove("is-closing");
+  };
+  const observer = new MutationObserver((records) => {
+    for (const r of records) {
+      const el = r.target;
+      if (!(el instanceof HTMLElement) || !el.classList.contains("modal-backdrop")) continue;
+      const now = el.style.display;
+      if (timers.has(el)) {
+        if (now !== "none") finish(el); // reopened during the fade
+        continue;
+      }
+      const old = r.oldValue || "";
+      const wasShown = /display:\s*(?!none)[a-z-]+/i.test(old);
+      if (now !== "none" || !wasShown) continue;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.hidden) continue;
+      el.classList.add("is-closing");
+      timers.set(el, setTimeout(() => finish(el), DURATION));
+    }
+  });
+  observer.observe(document.body, {
+    subtree: true,
+    attributes: true,
+    attributeOldValue: true,
+    attributeFilter: ["style"],
+  });
 }
 
 function initModalScrollLock() {
@@ -25943,7 +26715,18 @@ function syncTimelinePlanButtons() {
   });
 }
 
+const TIMELINE_MOTION_ITEMS = ".tl-bar, .timeline-card";
+
+/** A filter (or a Done tick) re-renders the board: bars and cards that stay glide to
+ *  their new place, new ones ease in and the ones filtered out fade away. */
 function renderTimelineInPlace() {
+  const content = document.getElementById("timeline-content");
+  const before = content ? snapshotCards(content, TIMELINE_MOTION_ITEMS) : null;
+  renderTimelineKeepingPlace();
+  if (content && before) playCardMotion(content, TIMELINE_MOTION_ITEMS, before);
+}
+
+function renderTimelineKeepingPlace() {
   if (timelineStyle !== "cards") return renderTimeline();
   const horizontal = timelineDir === "horizontal";
   const scroller = () => document.getElementById(horizontal ? "timeline-track" : "timeline-vertical");
@@ -26270,6 +27053,8 @@ function openTimelineEventDetail(eventId) {
   const titleEl = document.getElementById("timeline-detail-title");
   const bodyEl = document.getElementById("timeline-detail-body");
   if (!ev || !modal || !titleEl || !bodyEl) return;
+  modal.dataset.openKind = "event";
+  modal.dataset.openId = eventId;
 
   const title = timelineBannerTitle(ev);
   titleEl.textContent = title;
@@ -26444,6 +27229,8 @@ function openTimelineDetail(bannerId) {
   const titleEl = document.getElementById("timeline-detail-title");
   const bodyEl = document.getElementById("timeline-detail-body");
   if (!b || !modal || !titleEl || !bodyEl) return;
+  modal.dataset.openKind = "banner";
+  modal.dataset.openId = bannerId;
 
   const title = timelineBannerTitle(b);
   titleEl.textContent = title;
@@ -26537,17 +27324,448 @@ function renderHomeRewardPillHtml(reward) {
     </span>`;
 }
 
+/* ---- Guides: Shyn's infographic guides, read in a modal from the Home card ---- */
+
+let guidesData = null;
+let guidesPromise = null;
+let guideReaderId = "";
+
+function loadGuides() {
+  if (guidesData) return Promise.resolve(guidesData);
+  if (!guidesPromise) {
+    guidesPromise = fetch("content/guides.json")
+      .then((res) => (res.ok ? res.json() : { guides: [] }))
+      .catch(() => ({ guides: [] }))
+      .then((data) => {
+        guidesData = Array.isArray(data?.guides) ? data.guides.filter((g) => g && g.id && Array.isArray(g.pages) && g.pages.length) : [];
+        return guidesData;
+      });
+  }
+  return guidesPromise;
+}
+
+// Fetch the list early, so the Home card is usually drawn whole on its first paint.
+loadGuides();
+
+function guideTitle(guide) {
+  const title = guide?.title;
+  if (title && typeof title === "object") return title[currentLang] || title.en || guide.character || guide.id;
+  return title || guide?.character || guide?.id || "";
+}
+
+function guideMetaText(guide) {
+  const parts = [];
+  if (guide.language) parts.push(t(`guides.lang.${guide.language}`));
+  parts.push(t("guides.pages", { n: guide.pages.length }));
+  if (guide.updated) parts.push(t("guides.updated", { date: timelineFormatDate(guide.updated) }));
+  return parts.join(" - ");
+}
+
+function homeGuidesHtml() {
+  if (!guidesData) return `<div class="guide-empty home-guides-empty"><span>…</span></div>`;
+  if (!guidesData.length) return `<div class="guide-empty home-guides-empty"><span>${escapeHtml(t("guides.empty"))}</span></div>`;
+  return `<ul class="home-guides-list">${guidesData
+    .map((guide) => {
+      const title = escapeHtml(guideTitle(guide));
+      const cover = escapeHtml(guide.cover || guide.pages[0]);
+      return `
+        <li class="home-guide-row">
+          <button type="button" class="home-guide-cover" data-guide-open="${escapeHtml(guide.id)}" aria-label="${escapeHtml(t("guides.read"))}: ${title}">
+            <img src="${cover}" alt="" loading="lazy" />
+          </button>
+          <div class="home-guide-info">
+            <button type="button" class="home-guide-title" data-guide-open="${escapeHtml(guide.id)}">${title}</button>
+            <span class="home-guide-meta">${escapeHtml(guideMetaText(guide))}</span>
+            <span class="home-guide-actions">
+              <button type="button" class="btn btn-secondary home-guide-read" data-guide-open="${escapeHtml(guide.id)}">${escapeHtml(t("guides.read"))}</button>
+            </span>
+          </div>
+        </li>`;
+    })
+    .join("")}</ul>`;
+}
+
+/** The pages stacked one under the other at the reader's width; a press on a page shows it at full size. */
+function renderGuideReader() {
+  const modal = document.getElementById("guide-reader-modal");
+  const guide = (guidesData || []).find((g) => g.id === guideReaderId);
+  if (!modal || !guide) return;
+  const titleEl = document.getElementById("guide-reader-title");
+  const body = document.getElementById("guide-reader-pages");
+  if (titleEl) titleEl.textContent = guideTitle(guide);
+  const hint = document.getElementById("guide-reader-hint");
+  if (hint) hint.textContent = t("guides.zoom");
+  if (body && body.dataset.guide !== guide.id) {
+    body.dataset.guide = guide.id;
+    body.innerHTML = guide.pages
+      .map(
+        (src, i) => `
+        <figure class="guide-page" data-page="${i + 1}">
+          <img src="${escapeHtml(src)}" alt="${escapeHtml(guideTitle(guide))} - ${i + 1}" loading="${i < 2 ? "eager" : "lazy"}" decoding="async" />
+        </figure>`
+      )
+      .join("");
+    body.scrollTop = 0;
+  }
+  syncGuideReaderPage();
+}
+
+function guideReaderCurrentPage() {
+  const body = document.getElementById("guide-reader-pages");
+  if (!body) return 1;
+  const mid = body.getBoundingClientRect().top + body.clientHeight / 3;
+  let current = 1;
+  body.querySelectorAll(".guide-page").forEach((fig) => {
+    if (fig.getBoundingClientRect().top <= mid) current = Number(fig.dataset.page) || current;
+  });
+  return current;
+}
+
+function syncGuideReaderPage() {
+  const guide = (guidesData || []).find((g) => g.id === guideReaderId);
+  const label = document.getElementById("guide-reader-page");
+  if (!guide || !label) return;
+  const n = guideReaderCurrentPage();
+  label.textContent = t("guides.page", { n, total: guide.pages.length });
+  const prev = document.getElementById("guide-reader-prev");
+  const next = document.getElementById("guide-reader-next");
+  if (prev) prev.disabled = n <= 1;
+  if (next) next.disabled = n >= guide.pages.length;
+}
+
+function guideReaderGoTo(page) {
+  const body = document.getElementById("guide-reader-pages");
+  const fig = body?.querySelector(`.guide-page[data-page="${page}"]`);
+  if (!fig) return;
+  const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  body.scrollTo({ top: fig.offsetTop - body.offsetTop - 8, behavior: reduce ? "auto" : "smooth" });
+}
+
+async function openGuideReader(id) {
+  await loadGuides();
+  if (!(guidesData || []).some((g) => g.id === id)) return;
+  guideReaderId = id;
+  const modal = document.getElementById("guide-reader-modal");
+  if (!modal) return;
+  modal.style.display = "flex";
+  renderGuideReader();
+  // Every open starts on page 1.
+  const body = document.getElementById("guide-reader-pages");
+  if (body) body.scrollTop = 0;
+  syncGuideReaderPage();
+}
+
+function closeGuideReader() {
+  const modal = document.getElementById("guide-reader-modal");
+  if (modal) modal.style.display = "none";
+  const viewer = document.getElementById("guide-viewer");
+  if (viewer) viewer.hidden = true;
+}
+
+/* Full-screen page viewer: a press on a page opens it over the whole screen.
+   ‹ › / arrow keys / a swipe change page; a double-click or double-tap zooms in at
+   that point, two fingers pinch, a zoomed page is dragged; Esc or a press on the
+   dark edge closes it. */
+const guideViewer = { page: 1, scale: 1, x: 0, y: 0, pointers: new Map(), pinch: null, drag: null, lastTap: 0 };
+const GUIDE_VIEWER_EASE = "cubic-bezier(0.25, 0.8, 0.25, 1)";
+const GUIDE_VIEWER_MAX = 4;
+
+function guideViewerGuide() {
+  return (guidesData || []).find((g) => g.id === guideReaderId);
+}
+
+function guideViewerMotion() {
+  return !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+}
+
+function guideViewerApply(animate) {
+  const img = document.getElementById("guide-viewer-img");
+  if (!img) return;
+  img.style.transition = animate && guideViewerMotion() ? `transform 0.3s ${GUIDE_VIEWER_EASE}` : "none";
+  img.style.transform = `translate(${guideViewer.x}px, ${guideViewer.y}px) scale(${guideViewer.scale})`;
+  document.getElementById("guide-viewer")?.classList.toggle("is-zoomed", guideViewer.scale > 1.01);
+}
+
+/** Keeps a zoomed page from being dragged off screen. */
+function guideViewerClamp() {
+  const img = document.getElementById("guide-viewer-img");
+  if (!img) return;
+  if (guideViewer.scale <= 1) {
+    guideViewer.scale = 1;
+    guideViewer.x = 0;
+    guideViewer.y = 0;
+    return;
+  }
+  const w = img.offsetWidth * guideViewer.scale;
+  const h = img.offsetHeight * guideViewer.scale;
+  const maxX = Math.max(0, (w - window.innerWidth) / 2);
+  const maxY = Math.max(0, (h - window.innerHeight) / 2);
+  guideViewer.x = Math.min(maxX, Math.max(-maxX, guideViewer.x));
+  guideViewer.y = Math.min(maxY, Math.max(-maxY, guideViewer.y));
+}
+
+/** Zoom to `scale` keeping the screen point (cx, cy) under the finger / cursor. */
+function guideViewerZoomAt(scale, cx, cy) {
+  const img = document.getElementById("guide-viewer-img");
+  if (!img) return;
+  const next = Math.min(GUIDE_VIEWER_MAX, Math.max(1, scale));
+  const r = img.getBoundingClientRect();
+  const ox = cx - (r.left + r.width / 2);
+  const oy = cy - (r.top + r.height / 2);
+  const k = next / guideViewer.scale;
+  guideViewer.x -= ox * (k - 1);
+  guideViewer.y -= oy * (k - 1);
+  guideViewer.scale = next;
+  guideViewerClamp();
+}
+
+function guideViewerShow(page, dir = 0) {
+  const guide = guideViewerGuide();
+  const img = document.getElementById("guide-viewer-img");
+  if (!guide || !img) return;
+  const n = Math.min(guide.pages.length, Math.max(1, page));
+  guideViewer.page = n;
+  guideViewer.scale = 1;
+  guideViewer.x = 0;
+  guideViewer.y = 0;
+  guideViewerApply(false);
+  img.src = guide.pages[n - 1];
+  img.alt = `${guideTitle(guide)} - ${n}`;
+  const count = document.getElementById("guide-viewer-count");
+  if (count) count.textContent = t("guides.page", { n, total: guide.pages.length });
+  const prev = document.getElementById("guide-viewer-prev");
+  const next = document.getElementById("guide-viewer-next");
+  if (prev) prev.disabled = n <= 1;
+  if (next) next.disabled = n >= guide.pages.length;
+  if (dir && guideViewerMotion()) {
+    img.animate([{ opacity: 0, translate: `${dir * 40}px 0` }, { opacity: 1, translate: "0 0" }], { duration: 300, easing: GUIDE_VIEWER_EASE });
+  }
+  // The next page is likely to be wanted: warm it up.
+  if (guide.pages[n]) new Image().src = guide.pages[n];
+}
+
+function openGuideViewer(page) {
+  const viewer = document.getElementById("guide-viewer");
+  if (!viewer) return;
+  viewer.hidden = false;
+  guideViewerShow(page);
+  if (guideViewerMotion()) {
+    viewer.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: "ease-out" });
+    document.getElementById("guide-viewer-img")?.animate([{ opacity: 0, scale: "0.96" }, { opacity: 1, scale: "1" }], { duration: 300, easing: GUIDE_VIEWER_EASE });
+  }
+  document.getElementById("guide-viewer-close")?.focus({ preventScroll: true });
+}
+
+function closeGuideViewer() {
+  const viewer = document.getElementById("guide-viewer");
+  if (!viewer || viewer.hidden) return;
+  let closed = false;
+  const done = () => {
+    if (closed) return;
+    closed = true;
+    viewer.getAnimations().forEach((anim) => anim.cancel());
+    viewer.hidden = true;
+    guideViewer.pointers.clear();
+    // Leave the reader on the page that was being read.
+    if (document.getElementById("guide-reader-modal")?.style.display === "flex") {
+      const body = document.getElementById("guide-reader-pages");
+      const fig = body?.querySelector(`.guide-page[data-page="${guideViewer.page}"]`);
+      if (body && fig) body.scrollTop = fig.offsetTop - body.offsetTop - 8;
+      syncGuideReaderPage();
+    }
+  };
+  if (!guideViewerMotion()) return done();
+  viewer.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: "ease-in", fill: "forwards" }).finished.then(done, done);
+  // A background tab can hold an animation back; never leave the viewer stuck open.
+  setTimeout(done, 260);
+}
+
+function setupGuideViewer() {
+  const viewer = document.getElementById("guide-viewer");
+  const stage = document.getElementById("guide-viewer-stage");
+  const img = document.getElementById("guide-viewer-img");
+  if (!viewer || !stage || !img || viewer.dataset.wired) return;
+  viewer.dataset.wired = "1";
+  document.getElementById("guide-viewer-close")?.addEventListener("click", closeGuideViewer);
+  document.getElementById("guide-viewer-prev")?.addEventListener("click", () => guideViewerShow(guideViewer.page - 1, -1));
+  document.getElementById("guide-viewer-next")?.addEventListener("click", () => guideViewerShow(guideViewer.page + 1, 1));
+
+  img.addEventListener("dragstart", (e) => e.preventDefault());
+  img.addEventListener("dblclick", (e) => {
+    if (guideViewer.scale > 1.01) {
+      guideViewer.scale = 1;
+      guideViewerClamp();
+    } else {
+      guideViewerZoomAt(2.2, e.clientX, e.clientY);
+    }
+    guideViewerApply(true);
+  });
+  stage.addEventListener(
+    "wheel",
+    (e) => {
+      if (!e.ctrlKey && guideViewer.scale <= 1.01) return;
+      e.preventDefault();
+      if (e.ctrlKey) guideViewerZoomAt(guideViewer.scale * Math.exp(-e.deltaY * 0.01), e.clientX, e.clientY);
+      else {
+        guideViewer.x -= e.deltaX;
+        guideViewer.y -= e.deltaY;
+        guideViewerClamp();
+      }
+      guideViewerApply(false);
+    },
+    { passive: false }
+  );
+
+  stage.addEventListener("pointerdown", (e) => {
+    if (e.target.closest("button")) return;
+    try {
+      stage.setPointerCapture(e.pointerId);
+    } catch {}
+    guideViewer.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (guideViewer.pointers.size === 2) {
+      const [a, b] = [...guideViewer.pointers.values()];
+      guideViewer.pinch = { dist: Math.hypot(a.x - b.x, a.y - b.y), scale: guideViewer.scale };
+      guideViewer.drag = null;
+    } else if (guideViewer.pointers.size === 1) {
+      guideViewer.drag = { sx: e.clientX, sy: e.clientY, x: guideViewer.x, y: guideViewer.y, moved: false, onImg: e.target === img };
+    }
+  });
+  stage.addEventListener("pointermove", (e) => {
+    if (!guideViewer.pointers.has(e.pointerId)) return;
+    guideViewer.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (guideViewer.pinch && guideViewer.pointers.size >= 2) {
+      const [a, b] = [...guideViewer.pointers.values()];
+      const dist = Math.hypot(a.x - b.x, a.y - b.y);
+      guideViewerZoomAt((guideViewer.pinch.scale * dist) / (guideViewer.pinch.dist || 1), (a.x + b.x) / 2, (a.y + b.y) / 2);
+      guideViewerApply(false);
+      return;
+    }
+    const d = guideViewer.drag;
+    if (!d) return;
+    const dx = e.clientX - d.sx;
+    const dy = e.clientY - d.sy;
+    if (Math.abs(dx) + Math.abs(dy) > 6) d.moved = true;
+    if (guideViewer.scale > 1.01) {
+      guideViewer.x = d.x + dx;
+      guideViewer.y = d.y + dy;
+      guideViewerClamp();
+      guideViewerApply(false);
+    } else if (d.moved) {
+      // Not zoomed: the page follows the finger sideways, then a swipe turns it.
+      img.style.transition = "none";
+      img.style.transform = `translate(${dx * 0.6}px, 0)`;
+    }
+  });
+  const end = (e) => {
+    if (!guideViewer.pointers.has(e.pointerId)) return;
+    guideViewer.pointers.delete(e.pointerId);
+    if (guideViewer.pinch) {
+      if (guideViewer.pointers.size < 2) guideViewer.pinch = null;
+      if (guideViewer.scale <= 1.05) {
+        guideViewer.scale = 1;
+        guideViewerClamp();
+        guideViewerApply(true);
+      }
+      guideViewer.drag = null;
+      return;
+    }
+    const d = guideViewer.drag;
+    guideViewer.drag = null;
+    if (!d) return;
+    const dx = e.clientX - d.sx;
+    if (guideViewer.scale <= 1.01) {
+      if (d.moved && Math.abs(dx) > 60) {
+        guideViewerShow(guideViewer.page + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+        return;
+      }
+      guideViewerApply(true);
+      if (!d.moved) {
+        // A tap on the dark edge closes; a double tap on the page zooms (touch has no dblclick here).
+        if (!d.onImg) return closeGuideViewer();
+        if (e.pointerType === "touch") {
+          const now = Date.now();
+          if (now - guideViewer.lastTap < 300) {
+            guideViewerZoomAt(2.2, e.clientX, e.clientY);
+            guideViewerApply(true);
+            guideViewer.lastTap = 0;
+          } else guideViewer.lastTap = now;
+        }
+      }
+    } else if (!d.moved && e.pointerType === "touch") {
+      const now = Date.now();
+      if (now - guideViewer.lastTap < 300) {
+        guideViewer.scale = 1;
+        guideViewerClamp();
+        guideViewerApply(true);
+        guideViewer.lastTap = 0;
+      } else guideViewer.lastTap = now;
+    }
+  };
+  stage.addEventListener("pointerup", end);
+  stage.addEventListener("pointercancel", end);
+  window.addEventListener("resize", () => {
+    if (viewer.hidden) return;
+    guideViewerClamp();
+    guideViewerApply(false);
+  });
+}
+
+function setupGuideReader() {
+  const modal = document.getElementById("guide-reader-modal");
+  if (!modal || modal.dataset.wired) return;
+  modal.dataset.wired = "1";
+  document.getElementById("guide-reader-close")?.addEventListener("click", closeGuideReader);
+  document.getElementById("guide-reader-prev")?.addEventListener("click", () => guideReaderGoTo(guideReaderCurrentPage() - 1));
+  document.getElementById("guide-reader-next")?.addEventListener("click", () => guideReaderGoTo(guideReaderCurrentPage() + 1));
+  const body = document.getElementById("guide-reader-pages");
+  body?.addEventListener("scroll", syncGuideReaderPage, { passive: true });
+  body?.addEventListener("click", (e) => {
+    const fig = e.target.closest(".guide-page");
+    if (fig) openGuideViewer(Number(fig.dataset.page) || 1);
+  });
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) closeGuideReader();
+  });
+  setupGuideViewer();
+  const viewer = document.getElementById("guide-viewer");
+  const viewerOpen = () => viewer && !viewer.hidden;
+  // Capture phase, so the viewer takes the Escape before the site's own modal closer does.
+  window.addEventListener("keydown", (e) => {
+    if (modal.style.display !== "flex") return;
+    const fwd = e.key === "ArrowRight" || e.key === "PageDown";
+    const back = e.key === "ArrowLeft" || e.key === "PageUp";
+    if (e.key === "Escape") {
+      e.stopImmediatePropagation();
+      if (viewerOpen()) closeGuideViewer();
+      else closeGuideReader();
+    } else if (fwd || back) {
+      e.preventDefault();
+      if (viewerOpen()) guideViewerShow(guideViewer.page + (fwd ? 1 : -1), fwd ? 1 : -1);
+      else guideReaderGoTo(guideReaderCurrentPage() + (fwd ? 1 : -1));
+    }
+  }, true);
+}
+
 let homeBannerSlideIndex = 0;
 let homeBannerSlideDir = 0;
 const HOME_LAYOUT_STORAGE_KEY = "r1999_home_layout_v2";
+// y: null = stack the card under the one before it in its column (HOME_COLUMNS) with an even
+// gap, whatever the real heights are. A drag freezes every card to a real number.
 const HOME_DEFAULT_LAYOUT = {
-  banners: { x: 0, y: 0, z: 1 },
-  about: { x: 0, y: 204, z: 2 },
-  codes: { x: 280, y: 0, z: 3 },
-  events: { x: 900, y: 0, z: 4 },
-  credits: { x: 280, y: 346, z: 5 },
-  contact: { x: 0, y: 425, z: 6 },
+  banners: { x: 0, y: null, z: 1 },
+  about: { x: 0, y: null, z: 2 },
+  codes: { x: 280, y: null, z: 3 },
+  events: { x: 900, y: null, z: 4 },
+  credits: { x: 280, y: null, z: 5 },
+  contact: { x: 0, y: null, z: 6 },
+  guides: { x: 900, y: null, z: 7 },
 };
+const HOME_COLUMNS = [
+  ["banners", "about", "contact"],
+  ["codes", "credits"],
+  ["events", "guides"],
+];
+const HOME_GAP = 20;
 
 /** The narrowest canvas the free (draggable) layout fits on without cards overlapping. */
 const HOME_FREE_LAYOUT_WIDTH = 1380;
@@ -26584,7 +27802,7 @@ function applyHomeFlowLayout(canvas) {
   let left = 0;
   let right = 0;
   for (const key of ["banners", "about", "contact"]) left = place(key, 0, left, narrow);
-  for (const key of ["events", "codes"]) right = place(key, narrow + gap, right, wide);
+  for (const key of ["events", "guides", "codes"]) right = place(key, narrow + gap, right, wide);
   const bottom = place("credits", 0, Math.max(left, right), canvasW);
   canvas.style.minHeight = `${bottom + 4}px`;
 }
@@ -26597,6 +27815,7 @@ function loadHomeLayout() {
     codes: { ...HOME_DEFAULT_LAYOUT.codes },
     credits: { ...HOME_DEFAULT_LAYOUT.credits },
     contact: { ...HOME_DEFAULT_LAYOUT.contact },
+    guides: { ...HOME_DEFAULT_LAYOUT.guides },
   };
   try {
     const raw = localStorage.getItem(HOME_LAYOUT_STORAGE_KEY);
@@ -26639,18 +27858,39 @@ function applyHomeCanvasLayout(canvas) {
     return;
   }
   let maxBottom = 520;
+  const cards = {};
   canvas.querySelectorAll(".home-widget[data-widget]").forEach((el) => {
-    el.style.width = "";
-    const key = el.dataset.widget;
-    const pos = homeWidgetLayout[key];
-    if (!pos) return;
+    cards[el.dataset.widget] = el;
+  });
+  const put = (el, pos, y) => {
+    // A stacked card follows the heights above it; it must not glide there as art loads.
+    el.classList.toggle("is-stacked", pos.y == null);
     const maxX = Math.max(0, canvasW - el.offsetWidth);
-    const x = Math.min(Math.max(0, pos.x), maxX);
-    const y = Math.max(0, pos.y);
-    el.style.left = `${x}px`;
+    el.style.left = `${Math.min(Math.max(0, pos.x), maxX)}px`;
     el.style.top = `${y}px`;
     el.style.zIndex = String(pos.z || 1);
     maxBottom = Math.max(maxBottom, y + el.offsetHeight + 24);
+  };
+  // Cards the reader placed keep their spot.
+  Object.entries(cards).forEach(([key, el]) => {
+    el.style.width = "";
+    const pos = homeWidgetLayout[key];
+    if (pos && pos.y != null) put(el, pos, Math.max(0, pos.y));
+  });
+  // The rest stack down their column, each under the card before it.
+  HOME_COLUMNS.forEach((column) => {
+    let prev = null;
+    column.forEach((key) => {
+      const el = cards[key];
+      const pos = homeWidgetLayout[key];
+      if (!el || !pos) return;
+      if (pos.y == null) {
+        const prevPos = prev && homeWidgetLayout[prev.dataset.widget];
+        const under = prev && prevPos && prevPos.x === pos.x;
+        put(el, pos, under ? (parseFloat(prev.style.top) || 0) + prev.offsetHeight + HOME_GAP : 0);
+      }
+      prev = el;
+    });
   });
   canvas.style.minHeight = `${maxBottom}px`;
 }
@@ -26667,6 +27907,14 @@ function setupHomeCanvasDrag(canvas) {
 
       const key = widget.dataset.widget;
       if (!key || !homeWidgetLayout[key]) return;
+      // Freeze the stacked cards where they stand, so moving one card moves only that card.
+      canvas.querySelectorAll(".home-widget[data-widget]").forEach((card) => {
+        const pos = homeWidgetLayout[card.dataset.widget];
+        if (pos && pos.y == null) {
+          pos.x = parseFloat(card.style.left) || 0;
+          pos.y = parseFloat(card.style.top) || 0;
+        }
+      });
 
       e.preventDefault();
       let maxZ = 1;
@@ -26853,7 +28101,7 @@ function renderHomeBoard() {
 
   const posStyle = (key) => {
     const p = homeWidgetLayout[key] || { x: 0, y: 0, z: 1 };
-    return `left: ${p.x}px; top: ${p.y}px; z-index: ${p.z};`;
+    return `left: ${p.x}px; top: ${p.y ?? 0}px; z-index: ${p.z};`;
   };
 
   const homeCreditsHtml = creditEntries.length
@@ -26942,6 +28190,16 @@ function renderHomeBoard() {
         ${homeTimelineHtml()}
       </section>
 
+      <section class="home-widget home-guides-panel" data-widget="guides" style="${posStyle("guides")}">
+        <div class="home-section-head home-widget-handle">
+          <div class="home-section-title-wrap">
+            <span class="home-widget-grip" aria-hidden="true">⋮⋮</span>
+            <h2 class="home-section-title">${escapeHtml(t("home.guides"))}</h2>
+          </div>
+        </div>
+        ${homeGuidesHtml()}
+      </section>
+
       <section class="home-widget home-codes-panel" data-widget="codes" style="${posStyle("codes")}">
         <div class="home-codes-thead home-widget-handle">
           <span class="home-codes-thead-code"><span class="home-widget-grip" aria-hidden="true">⋮⋮</span>Code</span>
@@ -26963,6 +28221,21 @@ function renderHomeBoard() {
     });
     canvas.querySelectorAll(".home-widget").forEach((el) => observer.observe(el));
   }
+
+  host.querySelectorAll("[data-guide-open]").forEach((btn) => {
+    btn.addEventListener("click", () => openGuideReader(btn.dataset.guideOpen));
+  });
+  if (!guidesData) loadGuides().then(() => {
+    // Fill the card in place: a full Home redraw would replay the board's entrance.
+    const panel = document.querySelector(".home-guides-panel");
+    if (!panel) return;
+    panel.querySelector(".home-guides-empty")?.remove();
+    panel.insertAdjacentHTML("beforeend", homeGuidesHtml());
+    panel.querySelectorAll("[data-guide-open]").forEach((btn) => {
+      btn.addEventListener("click", () => openGuideReader(btn.dataset.guideOpen));
+    });
+  });
+  setupGuideReader();
 
   const resetBtn = host.querySelector("#home-reset-layout");
   if (resetBtn) {
@@ -26997,6 +28270,9 @@ function renderHomeBoard() {
         btn.innerHTML = checkIconSvg;
         const row = btn.closest(".home-codes-row");
         if (row) row.classList.add("is-copied");
+        playCopyMotion(btn, row, true);
+      } else {
+        playCopyMotion(btn, null, false);
       }
     });
   });
@@ -27370,6 +28646,7 @@ function setupTimelineListeners() {
 
 // Start
 initModalScrollLock();
+initModalCloseMotion();
 initApp().then(async () => {
   if (!isSimPage()) {
     initBackgroundMusic();
