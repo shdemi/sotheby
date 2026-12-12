@@ -736,6 +736,67 @@
 
   // Switching pools: a frame glides from the old card to the new one, and the
   // detail pane slides in from the side the reader moved towards.
+  let reopenHistoryRarityMenu = false;
+  /** Where each Summon Log row sat before a filter change, by pull. */
+  function snapshotHistoryRows() {
+    const map = new Map();
+    document.querySelectorAll("#tracker-history-tbody tr[data-pull-key]").forEach((tr) => {
+      map.set(tr.dataset.pullKey, { el: tr, rect: tr.getBoundingClientRect(), cells: [...tr.children].map((td) => td.getBoundingClientRect().width) });
+    });
+    return map;
+  }
+
+  /** Rows that stay glide to their new line; rows that arrive fade in one after another. */
+  function playHistoryRows(before) {
+    if (!before || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ease = "cubic-bezier(0.25, 0.8, 0.25, 1)";
+    let arrived = 0;
+    const seen = new Set();
+    const table = document.getElementById("tracker-history-tbody")?.closest("table");
+    document.querySelectorAll("#tracker-history-tbody tr[data-pull-key]").forEach((tr) => {
+      const top = tr.getBoundingClientRect().top;
+      const old = before.get(tr.dataset.pullKey);
+      seen.add(tr.dataset.pullKey);
+      if (old !== undefined) {
+        const dy = old.rect.top - top;
+        if (Math.abs(dy) > 0.5) tr.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], { duration: 380, easing: ease });
+      } else {
+        tr.animate([{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], {
+          duration: 300,
+          delay: 60 + Math.min(arrived++, 12) * 22,
+          easing: ease,
+          fill: "backwards",
+        });
+      }
+    });
+    // Rows the filter took away fade out where they stood (a copy in a one-row table,
+    // so its cells keep their widths).
+    let ghosts = 0;
+    before.forEach((old, key) => {
+      if (seen.has(key) || ghosts >= 20 || !table) return;
+      const r = old.rect;
+      if (r.bottom < 0 || r.top > window.innerHeight) return;
+      ghosts++;
+      const ghost = document.createElement("table");
+      ghost.className = table.className;
+      const body = document.createElement("tbody");
+      const row = old.el.cloneNode(true);
+      [...row.children].forEach((td, i) => { td.style.width = `${old.cells[i]}px`; td.style.boxSizing = "border-box"; });
+      body.appendChild(row);
+      ghost.appendChild(body);
+      Object.assign(ghost.style, { position: "fixed", left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, margin: "0", pointerEvents: "none", zIndex: "5", tableLayout: "fixed", borderCollapse: getComputedStyle(table).borderCollapse });
+      document.body.appendChild(ghost);
+      ghost.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-4px)" }], { duration: 240, easing: "ease-in", fill: "forwards" })
+        .finished.catch(() => {}).finally(() => ghost.remove());
+      setTimeout(() => ghost.remove(), 420);
+    });
+  }
+
+  /** The next Summon Log page: every row is new, so they settle in one after another. */
+  function slideHistoryPage() {
+    playHistoryRows(new Map());
+  }
+
   function animatePoolSwitch(from, to) {
     const detail = document.querySelector("#tracker-content .tracker-detail");
     if (detail) detail.scrollTop = 0;
@@ -1215,7 +1276,7 @@
             <div class="tracker-filter-bar">
               <button type="button" class="btn btn-secondary btn-sm" id="tracker-add-pull-btn">${escapeHtml(tr("tracker.addPull", "+ Add Pull"))}</button>
               <input type="text" id="tracker-history-search" class="search-input" style="max-width:210px;height:28px;" placeholder="${escapeHtml(tr("tracker.search", "Search arcanist or banner..."))}" value="${escapeHtml(historySearch)}" />
-              <div class="filter-btn-group">
+              <div class="filter-btn-group" id="tracker-history-rarity-group">
                 ${[6, 5, 4, 3, 2]
                   .map((r) => `<button type="button" class="filter-btn ${historyRarities.has(r) ? "active" : ""}" data-history-rarity="${r}">${r}✦</button>`)
                   .join("")}
@@ -1297,7 +1358,7 @@
         const pityCell = p.rarity === 6 ? `<span style="color:rgb(var(--t-dd9925));font-weight:700;">${p.pity6}</span>` : p.rarity === 5 ? `<span style="color:rgb(var(--t-c7af6c));font-weight:700;">${p.pity5}</span>` : "—";
         const starTag = p.rarity >= 5 ? ` (${p.rarity}✦)` : "";
         return `
-          <tr class="${rowClass}">
+          <tr class="${rowClass}" data-pull-key="${p.timestamp}|${p._idx}">
             <td>#${dispNum}</td>
             <td class="tracker-cell-name">
               <div style="display:flex;align-items:center;justify-content:center;gap:7px;">
@@ -1339,12 +1400,14 @@
       if (historyPage > 1) {
         historyPage -= 1;
         renderTracker();
+        slideHistoryPage(-1);
       }
     });
 
     document.getElementById("tracker-page-next")?.addEventListener("click", () => {
       historyPage += 1;
       renderTracker();
+      slideHistoryPage(1);
     });
 
     document.querySelectorAll("[data-edit-idx]").forEach((btn) => {
@@ -1572,9 +1635,26 @@
           localStorage.setItem(HISTORY_RARITIES_KEY, JSON.stringify([...historyRarities]));
         } catch {}
         historyPage = 1;
+        // The dropdown is rebuilt with the board: keep it open across the re-render.
+        reopenHistoryRarityMenu = !!document.getElementById("tracker-history-rarity-group-menu")?.matches(":popover-open");
+        const before = snapshotHistoryRows();
         renderTracker();
+        playHistoryRows(before);
       });
     });
+    if (typeof buildFilterDropdown === "function" && document.getElementById("tracker-history-rarity-group")) {
+      buildFilterDropdown({ group: "tracker-history-rarity-group", title: "field.rarity", multi: true });
+      if (reopenHistoryRarityMenu) {
+        reopenHistoryRarityMenu = false;
+        const menu = document.getElementById("tracker-history-rarity-group-menu");
+        if (menu) {
+          // Re-shown on the same spot, so it should not pop in a second time.
+          menu.classList.add("is-reopened");
+          menu.addEventListener("toggle", (e) => { if (e.newState === "closed") menu.classList.remove("is-reopened"); });
+          try { menu.showPopover(); } catch {}
+        }
+      }
+    }
 
     bindHistoryRowEvents();
   }
