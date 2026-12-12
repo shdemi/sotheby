@@ -175,8 +175,7 @@ function rtDecorateRotationFilters() {
 
   const colours = (typeof RB_TITLE_COLORS !== "undefined" ? RB_TITLE_COLORS : [])
     .map(([key, hex]) => {
-      // Vietnamese keeps the game's English afflatus names here (owner, 2026-12-12).
-      const name = currentLang === "vi" ? key : t(`afflatus.${key}`);
+      const name = t(`afflatus.${key}`);
       return `<label class="rt-filter-hue" title="${escapeHtml(name)}">
         <input type="checkbox" value="h:${hex}" />
         <span class="rt-filter-swatch" style="background:${hex}"></span><span>${escapeHtml(name)}</span>

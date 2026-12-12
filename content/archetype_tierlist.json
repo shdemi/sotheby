@@ -392,7 +392,7 @@
         "vi": [
           "Toàn đội P0, Cộng hưởng 10 + Điều tần, Psychube full Amplify, môi trường không khắc hệ.",
           "Mỗi đội hình chạy Auto 5 trận (15 hiệp); thứ tự thẻ là vị trí đứng.",
-          "Lấy đội Mộc Khởi Thị (Wood Impromptu) = 100 điểm chuẩn; Phương sai & Hạng ổn định đo độ đồng đều giữa các trận."
+          "Lấy đội Plant Impromptu = 100 điểm chuẩn; Phương sai & Hạng ổn định đo độ đồng đều giữa các trận."
         ]
       },
       "entries": [
@@ -608,7 +608,7 @@
         },
         {
           "rank": 16,
-          "archetype": { "en": "Plant Impromptu", "cn": "木系启示", "vi": "Mộc Khởi Thị" },
+          "archetype": { "en": "Plant Impromptu", "cn": "木系启示", "vi": "Plant Impromptu" },
           "score": 100,
           "team": [
             { "name": "Paper Heron" },
