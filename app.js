@@ -27326,6 +27326,10 @@ function renderHomeRewardPillHtml(reward) {
 
 /* ---- Guides: Shyn's infographic guides, read in a modal from the Home card ---- */
 
+// The Guides card is parked for now (owner, 2026-12-12): set to true to show it on Home again.
+// Its code, content/guides.json and images/guides/ stay in place.
+const HOME_SHOW_GUIDES = false;
+
 let guidesData = null;
 let guidesPromise = null;
 let guideReaderId = "";
@@ -27345,7 +27349,7 @@ function loadGuides() {
 }
 
 // Fetch the list early, so the Home card is usually drawn whole on its first paint.
-loadGuides();
+if (HOME_SHOW_GUIDES) loadGuides();
 
 function guideTitle(guide) {
   const title = guide?.title;
@@ -28190,7 +28194,7 @@ function renderHomeBoard() {
         ${homeTimelineHtml()}
       </section>
 
-      <section class="home-widget home-guides-panel" data-widget="guides" style="${posStyle("guides")}">
+      ${HOME_SHOW_GUIDES ? `<section class="home-widget home-guides-panel" data-widget="guides" style="${posStyle("guides")}">
         <div class="home-section-head home-widget-handle">
           <div class="home-section-title-wrap">
             <span class="home-widget-grip" aria-hidden="true">⋮⋮</span>
@@ -28198,7 +28202,7 @@ function renderHomeBoard() {
           </div>
         </div>
         ${homeGuidesHtml()}
-      </section>
+      </section>` : ""}
 
       <section class="home-widget home-codes-panel" data-widget="codes" style="${posStyle("codes")}">
         <div class="home-codes-thead home-widget-handle">
@@ -28225,7 +28229,7 @@ function renderHomeBoard() {
   host.querySelectorAll("[data-guide-open]").forEach((btn) => {
     btn.addEventListener("click", () => openGuideReader(btn.dataset.guideOpen));
   });
-  if (!guidesData) loadGuides().then(() => {
+  if (HOME_SHOW_GUIDES && !guidesData) loadGuides().then(() => {
     // Fill the card in place: a full Home redraw would replay the board's entrance.
     const panel = document.querySelector(".home-guides-panel");
     if (!panel) return;
