@@ -96,6 +96,39 @@ function timelineSetDone(id, done) {
   else renderTimelineInPlace();
 }
 
+/** A tick on a bar or a card: the box pops, then the bar either dims or, when done
+ *  events are hidden, shrinks away before the board re-renders. */
+function timelineToggleDoneAnimated(tick) {
+  const id = tick.dataset.doneId;
+  const done = !tick.classList.contains("is-on");
+  const item = tick.closest(".tl-bar, .timeline-card");
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const after = () => {
+    timelineSetDone(id, done);
+    if (reduce) return;
+    const fresh = document.querySelector(`.tl-done[data-done-id="${CSS.escape(id)}"]`);
+    if (!fresh) return;
+    fresh.classList.add("tl-done-pop");
+    fresh.addEventListener("animationend", () => fresh.classList.remove("tl-done-pop"), { once: true });
+    const row = fresh.closest(".tl-bar, .timeline-card");
+    if (row) row.animate([{ opacity: done ? 1 : 0.45 }, { opacity: done ? 0.45 : 1 }], { duration: 320, easing: "cubic-bezier(0.25, 0.8, 0.25, 1)" });
+  };
+  if (reduce || !item || !done || timelineShowDone) { after(); return; }
+  // Hidden once done: show the tick, then let the bar fade and fold before it goes.
+  tick.classList.add("is-on", "tl-done-pop");
+  item.style.pointerEvents = "none";
+  item.dataset.noGhost = "1"; // it already fades itself out
+  const anim = item.animate([
+    { opacity: 1, transform: "none", filter: "none" },
+    { opacity: 0.6, transform: "none", offset: 0.35 },
+    { opacity: 0, transform: "scale(0.96)", filter: "grayscale(1)" },
+  ], { duration: 380, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" });
+  let ran = false;
+  const finish = () => { if (ran) return; ran = true; timelineSetDone(id, done); };
+  anim.finished.then(finish, finish);
+  setTimeout(finish, 520);
+}
+
 /** The box on a card or a bar. */
 function timelineDoneTickHtml(ev) {
   if (!timelineCanBeDone(ev)) return "";
@@ -115,7 +148,7 @@ function setupTimelineDone() {
     if (!tick) return;
     e.stopPropagation();
     e.preventDefault();
-    timelineSetDone(tick.dataset.doneId, !tick.classList.contains("is-on"));
+    timelineToggleDoneAnimated(tick);
   }, true);
   document.getElementById("timeline-detail-body")?.addEventListener("change", (e) => {
     if (e.target.matches("input[data-done-id]")) timelineSetDone(e.target.dataset.doneId, e.target.checked);
