@@ -1,0 +1,24 @@
+{
+  "guides": [
+    {
+      "id": "huntsworn-lilya",
+      "character": "Huntsworn Lilya",
+      "title": {
+        "en": "Huntsworn Lilya - Guide",
+        "cn": "Huntsworn Lilya - 攻略",
+        "vi": "Huntsworn Lilya - Hướng dẫn"
+      },
+      "language": "vi",
+      "version": "v4",
+      "updated": "2026-12-10",
+      "cover": "images/guides/huntsworn-lilya/cover.webp",
+      "pages": [
+        "images/guides/huntsworn-lilya/page-1.webp",
+        "images/guides/huntsworn-lilya/page-2.webp",
+        "images/guides/huntsworn-lilya/page-3.webp",
+        "images/guides/huntsworn-lilya/page-4.webp",
+        "images/guides/huntsworn-lilya/page-5.webp"
+      ]
+    }
+  ]
+}
