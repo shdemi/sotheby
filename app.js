@@ -27328,7 +27328,7 @@ function renderHomeRewardPillHtml(reward) {
 
 // The Guides card is parked for now (owner, 2026-12-12): set to true to show it on Home again.
 // Its code, content/guides.json and images/guides/ stay in place.
-const HOME_SHOW_GUIDES = false;
+const HOME_SHOW_GUIDES = true;
 
 let guidesData = null;
 let guidesPromise = null;
