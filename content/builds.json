@@ -9,14 +9,15 @@
     "notes": "Recommended Portrait: 0/2/5."
   },
   "37": {
-    "pattern": "Aspirational",
+    "pattern": "Stupefaction",
     "psychubes": [
   "Flows in All Things Alike",
   "On the Hand of Time"
 ],
     "resonance": {
-      "Portrait 0": "ACUALAFAMEIxKlAoUUQzQhJIAzgFOEUrRCUE9CQ",
-      "Portrait 1+": "APQjSDY0FTRFJlQqBDxgPAA5EDogLBJCQERCRkM"
+      "R10 + P0": "A/QkKQUrRDhFOgQ0AjQAPCA8MChRQEJAUEVA",
+      "R15 + P0": "A/QzOEUmUz0FPQYpAyoAJBEoUDRANCA6Ig==",
+      "R15 + P1+": "A/QkKQUrRDhFOgQ0AjQAPCA8MCxCSGNIQkVgRVBFQA=="
     },
     "portrait": "0/2/4",
     "notes": "Recommended Portrait: 0/2/4."
@@ -548,11 +549,11 @@
     "portrait": "0/1/2/3/5",
     "pattern": "Aspirational",
     "resonance": {
-  "R10  + P0 37": "BPQkOEUrRDoEKQUkASYAKSJAUEJRRFMtIEEwSEI=",
-  "R15 + P0 37": "BDhFK0Q6BCkFJAEmACkiLSD0JDRQQTBIQkViRVI=",
-  "R10 + P1 37": "BPQkOEU4BTwCPGI0EzRDLwArQEEiSDBBEEgxREFEQg==",
-  "R15 + P1 37": "BPQkOEU4BTwCPGI0EzRDLQAmECUyRTBFQEVQSGBIYQ=="
-},
+      "R10 + P0 37": "BPQkJ0UlBDgFOkQoUSoAKAEuMkBQQCJAIEQxSEA=",
+      "R15 + P0 37": "BPQkJ0UlBDgFOkQoUSoAKAEuMkBQQCJFQEUwRSA=",
+      "R10 + P1+ 37": "BPQkOEU4BTwCPGI0EzRDLwArQEEiSDBBEEgxREFEQg==",
+      "R15 + P1+ 37": "BPQkKQU4RToENAI0ADwgPDAtU0VDRWJAQEJQREI="
+    },
     "notes": "Recommended Portrait: 0/1/2/3/5."
   },
   "Igor": {
@@ -581,8 +582,8 @@
     "pattern": "Equibalance",
     "psychubes": ["Family Mentor", "Outside the City"],
     "resonance": {
-  "R10-15": "BfAkOAI5ADREKFQ0FSoEQFBCUURTPDA8QEEQSCI="
-},
+      "R10-15": "AjtQ8CQoVCoENBU0RDwAPBA4QkBAQCBCIUhCRCM="
+    },
     "portrait": "0/1/2/5",
     "notes": "Recommended Portrait: 0/1/2/5."
   },
@@ -1062,15 +1063,15 @@
     "notes": "Recommended Portrait: 0/1."
   },
   "Rhiannon": {
-    "pattern": "Hyper",
+    "pattern": "Equanimity",
     "psychubes": [
   "The Soft Rain of Yesterday",
   "Arrow of Verdict"
 ],
     "resonance": {
-  "General": "AfwlNFU0UzwDPBM6JDgiQwEwMUgiQVElIERQQQA=",
-  "Bloodtithe (Overindulgence)": "AvwlNFU0UzwDPBM6JDgiMAEwEDAwJlBIUkhCTAJMAA=="
-},
+      "R15 + P0": "BfwlPBM8AzFUMVJMZjokTFBBEjQwNDI5AEEQQFFIYA==",
+      "R15 + P4": "BfwlPBM8AzFUMVIxUExmOiRMUEESNDA0MjkAQRA="
+    },
     "portrait": "0/2/5",
     "notes": "Recommended Portrait: 0/2/5."
   },

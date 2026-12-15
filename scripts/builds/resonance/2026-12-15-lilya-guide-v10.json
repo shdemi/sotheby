@@ -1,0 +1,35 @@
+{
+  "source": "Huntsworn Lilya guide v10, page 4 (boards from UID:13838394, NGA), 2026-12-15",
+  "characters": {
+    "Huntsworn Lilya": {
+      "pattern": "Aspirational",
+      "resonance": {
+        "R10 + P0 37": "BPQkJ0UlBDgFOkQoUSoAKAEuMkBQQCJAIEQxSEA=",
+        "R15 + P0 37": "BPQkJ0UlBDgFOkQoUSoAKAEuMkBQQCJFQEUwRSA=",
+        "R10 + P1+ 37": "BPQkOEU4BTwCPGI0EzRDLwArQEEiSDBBEEgxREFEQg==",
+        "R15 + P1+ 37": "BPQkKQU4RToENAI0ADwgPDAtU0VDRWJAQEJQREI="
+      }
+    },
+    "37": {
+      "pattern": "Stupefaction",
+      "resonance": {
+        "R10 + P0": "A/QkKQUrRDhFOgQ0AjQAPCA8MChRQEJAUEVA",
+        "R15 + P0": "A/QzOEUmUz0FPQYpAyoAJBEoUDRANCA6Ig==",
+        "R15 + P1+": "A/QkKQUrRDhFOgQ0AjQAPCA8MCxCSGNIQkVgRVBFQA=="
+      }
+    },
+    "J": {
+      "pattern": "Equibalance",
+      "resonance": {
+        "R10-15": "AjtQ8CQoVCoENBU0RDwAPBA4QkBAQCBCIUhCRCM="
+      }
+    },
+    "Rhiannon": {
+      "pattern": "Equanimity",
+      "resonance": {
+        "R15 + P0": "BfwlPBM8AzFUMVJMZjokTFBBEjQwNDI5AEEQQFFIYA==",
+        "R15 + P4": "BfwlPBM8AzFUMVIxUExmOiRMUEESNDA0MjkAQRA="
+      }
+    }
+  }
+}

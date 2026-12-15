@@ -64,9 +64,9 @@
       "roleTagsZh": ["输出", "额外行动", "辅助", "追击", "灵光"],
       "head": "images/headicon_small/306601.png",
       "shape": "Plus shape",
-      "pattern": "Aspirational",
-      "patternIcon": "images/shape_pattern/Plus shape/Aspirational.png",
-      "patternColor": "#F67E26",
+      "pattern": "Stupefaction",
+      "patternIcon": "images/shape_pattern/Plus shape/Stupefaction.png",
+      "patternColor": "#E6AE34",
       "portrait": "0/2/4",
       "chart": {
         "label": "[object Object]",
@@ -94,7 +94,7 @@
         ]
       },
       "psychubes": ["6:1579", "6:1539"],
-      "resonance": ["Portrait 0", "Portrait 1+"]
+      "resonance": ["R10 + P0", "R15 + P0", "R15 + P1+"]
     },
     "A Knight": {
       "id": 3007,
@@ -1735,10 +1735,10 @@
       },
       "psychubes": ["6:1577", "6:1526"],
       "resonance": [
-        "R10  + P0 37",
+        "R10 + P0 37",
         "R15 + P0 37",
-        "R10 + P1 37",
-        "R15 + P1 37"
+        "R10 + P1+ 37",
+        "R15 + P1+ 37"
       ]
     },
     "Igor": {
@@ -3484,9 +3484,9 @@
       "roleTagsZh": ["辅助", "百灵百验"],
       "head": "images/headicon_small/314601.png",
       "shape": "U shape",
-      "pattern": "Hyper",
-      "patternIcon": "images/shape_pattern/U shape/Hyper.png",
-      "patternColor": "#F67E26",
+      "pattern": "Equanimity",
+      "patternIcon": "images/shape_pattern/U shape/Equanimity.png",
+      "patternColor": "#62A771",
       "portrait": "0/2/5",
       "chart": {
         "label": "Overall",
@@ -3514,7 +3514,7 @@
         ]
       },
       "psychubes": ["6:1568", "6:1575"],
-      "resonance": ["General", "Bloodtithe (Overindulgence)"]
+      "resonance": ["R15 + P0", "R15 + P4"]
     },
     "Rubuska": {
       "id": 3125,
