@@ -7842,8 +7842,7 @@ function renderStatsFilterMenuHtml(widgetDefs) {
     <div class="nav-dropdown-body stats-filter-list">${groupsHtml}</div>`;
 }
 
-function renderStatsModal(opts) {
-  const keepFilterOpen = !!(opts && opts.keepFilterOpen);
+function renderStatsModal() {
   const host = document.getElementById("stats-content");
   if (!host) return;
   closeStatsPopover();
@@ -7859,32 +7858,33 @@ function renderStatsModal(opts) {
     2: app.portraitColorR2 || "#496441",
   };
 
-  const widgets = buildStatsWidgetDefs(m, rarityColors);
-  const visibleWidgets = widgets.filter((w) => !isStatsCardHidden(w.key));
-  const hiddenCount = countStatsHidden(widgets);
-
-  const cardsHtml = visibleWidgets
-    .map((w) => {
-      const pos = statsWidgetLayout && statsWidgetLayout[w.key];
-      const posStyle = pos ? `left: ${pos.x}px; top: ${pos.y}px; z-index: ${pos.z};` : "";
-      return `
-        <section class="home-widget stats-widget" data-widget="${escapeHtml(w.key)}" style="${posStyle}">
-          <div class="home-section-head home-widget-handle stats-widget-head">
-            <div class="home-section-title-wrap">
-              <span class="home-widget-grip" aria-hidden="true">⋮⋮</span>
-              <h3 class="home-section-title">${escapeHtml(w.title)}</h3>
+  const buildCardsHtml = (visibleWidgets) =>
+    visibleWidgets
+      .map((w) => {
+        const pos = statsWidgetLayout && statsWidgetLayout[w.key];
+        const posStyle = pos ? `left: ${pos.x}px; top: ${pos.y}px; z-index: ${pos.z};` : "";
+        return `
+          <section class="home-widget stats-widget" data-widget="${escapeHtml(w.key)}" style="${posStyle}">
+            <div class="home-section-head home-widget-handle stats-widget-head">
+              <div class="home-section-title-wrap">
+                <span class="home-widget-grip" aria-hidden="true">⋮⋮</span>
+                <h3 class="home-section-title">${escapeHtml(w.title)}</h3>
+              </div>
             </div>
-          </div>
-          <div class="stats-widget-body">${w.body}</div>
-        </section>`;
-    })
-    .join("");
+            <div class="stats-widget-body">${w.body}</div>
+          </section>`;
+      })
+      .join("");
+
+  let widgets = buildStatsWidgetDefs(m, rarityColors);
+  let visibleWidgets = widgets.filter((w) => !isStatsCardHidden(w.key));
+  const initialHiddenCount = countStatsHidden(widgets);
 
   host.innerHTML = `
     <div class="home-canvas-bar">
-      <div class="cn-dropdown-wrap stats-filter-wrap${keepFilterOpen ? " open" : ""}" id="stats-filter-wrap">
-        <button type="button" class="home-reset-btn stats-filter-btn${hiddenCount > 0 || keepFilterOpen ? " is-active" : ""}" id="stats-filter-btn" aria-expanded="${keepFilterOpen ? "true" : "false"}" aria-haspopup="true">
-          <span>${escapeHtml(t("stats.filter") || "Filter")}${hiddenCount > 0 ? ` (${hiddenCount})` : ""}</span>
+      <div class="cn-dropdown-wrap stats-filter-wrap" id="stats-filter-wrap">
+        <button type="button" class="home-reset-btn stats-filter-btn${initialHiddenCount > 0 ? " is-active" : ""}" id="stats-filter-btn" aria-expanded="false" aria-haspopup="true">
+          <span class="stats-filter-btn-label">${escapeHtml(t("stats.filter") || "Filter")}${initialHiddenCount > 0 ? ` (${initialHiddenCount})` : ""}</span>
           <span class="dropdown-caret" aria-hidden="true">▾</span>
         </button>
         <div class="cn-dropdown-menu stats-filter-menu" id="stats-filter-menu" role="menu">
@@ -7895,23 +7895,53 @@ function renderStatsModal(opts) {
       <button type="button" class="home-reset-btn" id="stats-reset-layout">${escapeHtml(t("home.resetLayout") || "Reset layout")}</button>
     </div>
     <div class="home-canvas stats-canvas" id="stats-canvas">
-      ${cardsHtml}
+      ${buildCardsHtml(visibleWidgets)}
     </div>`;
 
   const canvas = host.querySelector("#stats-canvas");
-  if (!statsWidgetLayout) {
-    statsWidgetLayout = getStatsDefaultLayout(canvas);
-  } else {
-    const missing = visibleWidgets.filter((w) => !statsWidgetLayout[w.key]);
+  const ensureVisibleLayout = (list) => {
+    if (!statsWidgetLayout) {
+      statsWidgetLayout = getStatsDefaultLayout(canvas);
+      return;
+    }
+    const missing = list.filter((w) => !statsWidgetLayout[w.key]);
     if (missing.length) {
       const defaults = getStatsDefaultLayout(canvas);
       missing.forEach((w) => {
         if (defaults[w.key]) statsWidgetLayout[w.key] = defaults[w.key];
       });
     }
-  }
+  };
+  ensureVisibleLayout(visibleWidgets);
   applyStatsCanvasLayout(canvas);
   setupStatsCanvasDrag(canvas);
+
+  const filterWrap = host.querySelector("#stats-filter-wrap");
+  const filterBtn = host.querySelector("#stats-filter-btn");
+  const filterBtnLabel = host.querySelector(".stats-filter-btn-label");
+  const filterMenu = host.querySelector("#stats-filter-menu");
+
+  const syncAfterFilterChange = () => {
+    closeStatsPopover(true);
+    statsListRegistry = [];
+    widgets = buildStatsWidgetDefs(m, rarityColors);
+    visibleWidgets = widgets.filter((w) => !isStatsCardHidden(w.key));
+    const hiddenCount = countStatsHidden(widgets);
+
+    canvas.innerHTML = buildCardsHtml(visibleWidgets);
+    ensureVisibleLayout(visibleWidgets);
+    applyStatsCanvasLayout(canvas);
+    setupStatsCanvasDrag(canvas);
+
+    if (filterBtnLabel) {
+      filterBtnLabel.textContent = `${t("stats.filter") || "Filter"}${hiddenCount > 0 ? ` (${hiddenCount})` : ""}`;
+    }
+    if (filterBtn && filterWrap) {
+      filterBtn.classList.toggle("is-active", filterWrap.classList.contains("open") || hiddenCount > 0);
+    }
+    const showAllBtn = filterMenu && filterMenu.querySelector("#stats-filter-show-all");
+    if (showAllBtn) showAllBtn.hidden = hiddenCount === 0;
+  };
 
   canvas.addEventListener("click", (e) => {
     const btn = e.target.closest(".stat-row-toggle");
@@ -7933,9 +7963,6 @@ function renderStatsModal(opts) {
     scheduleStatsPopoverClose();
   });
 
-  const filterWrap = host.querySelector("#stats-filter-wrap");
-  const filterBtn = host.querySelector("#stats-filter-btn");
-  const filterMenu = host.querySelector("#stats-filter-menu");
   const setFilterOpen = (open) => {
     if (!filterWrap || !filterBtn) return;
     filterWrap.classList.toggle("open", open);
@@ -7953,7 +7980,13 @@ function renderStatsModal(opts) {
       if (showAll) {
         statsVisibility = { hiddenCards: {}, hiddenParts: {} };
         saveStatsVisibility();
-        renderStatsModal({ keepFilterOpen: true });
+        filterMenu.querySelectorAll(".stats-filter-card-cb, .stats-filter-part-cb").forEach((cb) => {
+          cb.checked = true;
+        });
+        filterMenu.querySelectorAll(".stats-filter-node").forEach((node) => {
+          node.classList.remove("is-card-hidden");
+        });
+        syncAfterFilterChange();
         return;
       }
       const expandBtn = e.target.closest(".stats-filter-expand");
@@ -7975,7 +8008,9 @@ function renderStatsModal(opts) {
         const cardKey = cardCb.dataset.filterCard;
         if (cardKey) {
           setStatsCardHidden(cardKey, !cardCb.checked);
-          renderStatsModal({ keepFilterOpen: true });
+          const node = cardCb.closest(".stats-filter-node");
+          if (node) node.classList.toggle("is-card-hidden", !cardCb.checked);
+          syncAfterFilterChange();
         }
         return;
       }
@@ -7985,7 +8020,7 @@ function renderStatsModal(opts) {
         const partKey = partCb.dataset.filterPart;
         if (cardKey && partKey) {
           setStatsPartHidden(cardKey, partKey, !partCb.checked);
-          renderStatsModal({ keepFilterOpen: true });
+          syncAfterFilterChange();
         }
       }
     });
