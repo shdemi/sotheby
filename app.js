@@ -7287,6 +7287,7 @@ let statsSnapEnabled = loadStatsSnapSetting();
 let statsVisibility = loadStatsVisibility();
 let statsResizeBound = false;
 let statsFilterGlobalBound = false;
+const statsFilterExpanded = new Set();
 
 function loadStatsSnapSetting() {
   try {
@@ -7807,28 +7808,38 @@ function renderStatsFilterMenuHtml(widgetDefs) {
   const groupsHtml = widgetDefs
     .map((w) => {
       const cardHidden = isStatsCardHidden(w.key);
+      const isExpanded = statsFilterExpanded.has(w.key);
       const partsHtml = w.parts
         .map((p) => {
           const partHidden = isStatsPartHidden(w.key, p.key);
-          return `<button type="button" class="stats-filter-chip${partHidden ? "" : " is-on"}" data-filter-card="${escapeHtml(w.key)}" data-filter-part="${escapeHtml(p.key)}" aria-pressed="${partHidden ? "false" : "true"}">${escapeHtml(p.label)}</button>`;
+          return `
+            <label class="archetype-grid-item cn-dropdown-item stats-filter-sub-item">
+              <input type="checkbox" class="stats-filter-part-cb" data-filter-card="${escapeHtml(w.key)}" data-filter-part="${escapeHtml(p.key)}" ${partHidden ? "" : "checked"} />
+              <span class="archetype-diamond"></span>
+              <span class="archetype-item-text">${escapeHtml(p.label)}</span>
+            </label>`;
         })
         .join("");
       return `
-        <div class="stats-filter-group${cardHidden ? " is-card-hidden" : ""}">
-          <label class="stats-filter-card-row">
-            <input type="checkbox" class="stats-filter-card-cb" data-filter-card="${escapeHtml(w.key)}" ${cardHidden ? "" : "checked"} />
-            <span class="stats-filter-card-name">${escapeHtml(w.title)}</span>
-          </label>
-          ${partsHtml ? `<div class="stats-filter-parts">${partsHtml}</div>` : ""}
+        <div class="stats-filter-node${isExpanded ? " is-open" : ""}${cardHidden ? " is-card-hidden" : ""}" data-filter-node="${escapeHtml(w.key)}">
+          <div class="stats-filter-row">
+            <label class="archetype-grid-item cn-dropdown-item">
+              <input type="checkbox" class="stats-filter-card-cb" data-filter-card="${escapeHtml(w.key)}" ${cardHidden ? "" : "checked"} />
+              <span class="archetype-diamond"></span>
+              <span class="archetype-item-text">${escapeHtml(w.title)}</span>
+            </label>
+            ${partsHtml ? `<button type="button" class="stats-filter-expand" data-filter-expand="${escapeHtml(w.key)}" aria-expanded="${isExpanded ? "true" : "false"}" aria-label="Toggle items"><span class="cn-nav-caret" aria-hidden="true">▾</span></button>` : ""}
+          </div>
+          ${partsHtml ? `<div class="stats-filter-sub">${partsHtml}</div>` : ""}
         </div>`;
     })
     .join("");
   return `
-    <div class="stats-filter-head">
-      <span class="stats-filter-title">${escapeHtml(t("stats.filter") || "Filter")}</span>
-      <button type="button" class="stats-filter-reset" id="stats-filter-show-all" ${hiddenCount === 0 ? "disabled" : ""}>${escapeHtml(t("stats.showAll") || "Show all")}</button>
+    <div class="cn-dropdown-title nav-dropdown-head stats-filter-head">
+      <span>${escapeHtml(t("stats.filter") || "Filter")}</span>
+      <button type="button" class="cn-nav-reset-btn" id="stats-filter-show-all"${hiddenCount === 0 ? " hidden" : ""}>${escapeHtml(t("stats.showAll") || "Show all")}</button>
     </div>
-    <div class="stats-filter-list">${groupsHtml}</div>`;
+    <div class="nav-dropdown-body stats-filter-list">${groupsHtml}</div>`;
 }
 
 function renderStatsModal(opts) {
@@ -7871,13 +7882,12 @@ function renderStatsModal(opts) {
 
   host.innerHTML = `
     <div class="home-canvas-bar">
-      <div class="stats-filter-wrap">
+      <div class="cn-dropdown-wrap stats-filter-wrap${keepFilterOpen ? " open" : ""}" id="stats-filter-wrap">
         <button type="button" class="home-reset-btn stats-filter-btn${hiddenCount > 0 || keepFilterOpen ? " is-active" : ""}" id="stats-filter-btn" aria-expanded="${keepFilterOpen ? "true" : "false"}" aria-haspopup="true">
-          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
-          <span>${escapeHtml(t("stats.filter") || "Filter")}</span>
-          ${hiddenCount > 0 ? `<span class="stats-filter-badge">${hiddenCount}</span>` : ""}
+          <span>${escapeHtml(t("stats.filter") || "Filter")}${hiddenCount > 0 ? ` (${hiddenCount})` : ""}</span>
+          <span class="dropdown-caret" aria-hidden="true">▾</span>
         </button>
-        <div class="stats-filter-menu" id="stats-filter-menu" ${keepFilterOpen ? "" : "hidden"}>
+        <div class="cn-dropdown-menu stats-filter-menu" id="stats-filter-menu" role="menu">
           ${renderStatsFilterMenuHtml(widgets)}
         </div>
       </div>
@@ -7923,18 +7933,19 @@ function renderStatsModal(opts) {
     scheduleStatsPopoverClose();
   });
 
+  const filterWrap = host.querySelector("#stats-filter-wrap");
   const filterBtn = host.querySelector("#stats-filter-btn");
   const filterMenu = host.querySelector("#stats-filter-menu");
   const setFilterOpen = (open) => {
-    if (!filterBtn || !filterMenu) return;
-    filterMenu.hidden = !open;
+    if (!filterWrap || !filterBtn) return;
+    filterWrap.classList.toggle("open", open);
     filterBtn.setAttribute("aria-expanded", open ? "true" : "false");
     filterBtn.classList.toggle("is-active", open || countStatsHidden(widgets) > 0);
   };
-  if (filterBtn && filterMenu) {
+  if (filterWrap && filterBtn && filterMenu) {
     filterBtn.addEventListener("click", (e) => {
       e.stopPropagation();
-      setFilterOpen(filterMenu.hidden);
+      setFilterOpen(!filterWrap.classList.contains("open"));
     });
     filterMenu.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -7945,50 +7956,63 @@ function renderStatsModal(opts) {
         renderStatsModal({ keepFilterOpen: true });
         return;
       }
-      const chip = e.target.closest(".stats-filter-chip");
-      if (chip) {
-        const cardKey = chip.dataset.filterCard;
-        const partKey = chip.dataset.filterPart;
-        if (cardKey && partKey) {
-          setStatsPartHidden(cardKey, partKey, !isStatsPartHidden(cardKey, partKey));
-          renderStatsModal({ keepFilterOpen: true });
+      const expandBtn = e.target.closest(".stats-filter-expand");
+      if (expandBtn) {
+        const cardKey = expandBtn.dataset.filterExpand;
+        const node = expandBtn.closest(".stats-filter-node");
+        if (cardKey && node) {
+          const next = !statsFilterExpanded.has(cardKey);
+          if (next) statsFilterExpanded.add(cardKey);
+          else statsFilterExpanded.delete(cardKey);
+          node.classList.toggle("is-open", next);
+          expandBtn.setAttribute("aria-expanded", next ? "true" : "false");
         }
       }
     });
     filterMenu.addEventListener("change", (e) => {
-      const cb = e.target.closest(".stats-filter-card-cb");
-      if (!cb) return;
-      const cardKey = cb.dataset.filterCard;
-      if (cardKey) {
-        setStatsCardHidden(cardKey, !cb.checked);
-        renderStatsModal({ keepFilterOpen: true });
+      const cardCb = e.target.closest(".stats-filter-card-cb");
+      if (cardCb) {
+        const cardKey = cardCb.dataset.filterCard;
+        if (cardKey) {
+          setStatsCardHidden(cardKey, !cardCb.checked);
+          renderStatsModal({ keepFilterOpen: true });
+        }
+        return;
+      }
+      const partCb = e.target.closest(".stats-filter-part-cb");
+      if (partCb) {
+        const cardKey = partCb.dataset.filterCard;
+        const partKey = partCb.dataset.filterPart;
+        if (cardKey && partKey) {
+          setStatsPartHidden(cardKey, partKey, !partCb.checked);
+          renderStatsModal({ keepFilterOpen: true });
+        }
       }
     });
   }
 
   if (!statsFilterGlobalBound) {
     statsFilterGlobalBound = true;
-    document.addEventListener("click", (e) => {
-      const menu = document.getElementById("stats-filter-menu");
+    const closeFilterMenu = () => {
+      const wrap = document.getElementById("stats-filter-wrap");
       const btn = document.getElementById("stats-filter-btn");
-      if (!menu || menu.hidden) return;
-      if (menu.contains(e.target) || (btn && btn.contains(e.target))) return;
-      menu.hidden = true;
+      if (!wrap || !wrap.classList.contains("open")) return;
+      wrap.classList.remove("open");
       if (btn) {
         btn.setAttribute("aria-expanded", "false");
-        if (!btn.querySelector(".stats-filter-badge")) btn.classList.remove("is-active");
+        const hasHidden = Object.keys(statsVisibility.hiddenCards || {}).length > 0
+          || Object.keys(statsVisibility.hiddenParts || {}).length > 0;
+        btn.classList.toggle("is-active", hasHidden);
       }
+    };
+    document.addEventListener("click", (e) => {
+      const wrap = document.getElementById("stats-filter-wrap");
+      if (!wrap || !wrap.classList.contains("open")) return;
+      if (wrap.contains(e.target)) return;
+      closeFilterMenu();
     });
     document.addEventListener("keydown", (e) => {
-      if (e.key !== "Escape") return;
-      const menu = document.getElementById("stats-filter-menu");
-      const btn = document.getElementById("stats-filter-btn");
-      if (!menu || menu.hidden) return;
-      menu.hidden = true;
-      if (btn) {
-        btn.setAttribute("aria-expanded", "false");
-        if (!btn.querySelector(".stats-filter-badge")) btn.classList.remove("is-active");
-      }
+      if (e.key === "Escape") closeFilterMenu();
     });
   }
 
