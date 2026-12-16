@@ -9136,7 +9136,7 @@ function renderCharacterSkillsSection(name) {
       const hasPerceptionPanels =
         !isUlt && Array.isArray(currentSkill.panels) && currentSkill.panels.length > 0;
       const costLabelText = isCn ? "消耗" : currentLang === "vi" ? "Tiêu hao" : "Cost";
-      const pointLabelText = isCn ? "洞知点" : "Perception Point";
+      const pointLabelText = isCn ? "洞知点" : "Pursuit Point";
       const perceptionCostHtml =
         typeof currentSkill.perceptionCost === "number"
           ? `<span class="uttu-skill-panel-cost">${costLabelText} ${pointLabelText} <img class="uttu-skill-perception-icon" src="images/random_icon/costPerceptionPoint.png" alt="" /> ×${currentSkill.perceptionCost}</span>`
@@ -12183,6 +12183,8 @@ function renderFarmShopShopTile(entry, topScore) {
   const iconSrc = entry.icon || item?.icon || "";
   const borderSrc = !entry.icon && item?.border ? item.border : "";
   const rarity = farmShopEntryRarity(entry);
+  const scoreText = entry.score && typeof entry.score === "object" ? pickFarmShopText(entry.score) : String(entry.score || "");
+  const scoreNum = typeof entry.score === "object" ? NaN : Number(entry.score);
   return `
     <div class="farmshop-mat-card fsx-card" title="${escapeHtml(label)}">
       <span class="farmshop-item-icon">
@@ -12193,7 +12195,7 @@ function renderFarmShopShopTile(entry, topScore) {
         <div class="farmshop-mat-name">${escapeHtml(label)}</div>
         ${rarity ? `<span class="builds-row-stars" style="color:${rarityColor(rarity)}">${"✦".repeat(rarity)}</span>` : ""}
       </div>
-      <span class="fsx-score${Number(entry.score) === topScore ? " is-top" : ""}">${escapeHtml(String(entry.score || ""))}</span>
+      <span class="fsx-score${Number.isFinite(scoreNum) && topScore > 0 && scoreNum === topScore ? " is-top" : ""}">${escapeHtml(scoreText)}</span>
     </div>`;
 }
 
@@ -12221,14 +12223,11 @@ function renderFarmShopShopsBody(q) {
   }
 
   const listHtml = filtered.map((shop) => {
-    const count = (shop.groups || []).reduce((n, g) => n + (g.items || []).length, 0);
-    const sub = `${count} ${t("farmShop.items") || "items"}`;
     return `
       <button type="button" class="builds-row fsx-shop-btn${shop.id === selected.id ? " is-active" : ""}" data-shop-id="${escapeHtml(shop.id)}">
         <span class="builds-row-portrait">${renderFarmShopCurrencyChips(shop)}</span>
         <span class="builds-row-text">
           <span class="builds-row-name">${escapeHtml(pickFarmShopText(shop.name))}</span>
-          <span class="fsx-shop-btn-sub">${escapeHtml(sub)}</span>
         </span>
       </button>`;
   }).join("");
@@ -13353,11 +13352,9 @@ function renderRotations() {
                   .join("")}
               </span>
               ${
-                rotation.isPreset || rotation.isCustom || archetypes.length
+                rotation.isPreset || archetypes.length
                   ? `<span class="rotation-card-tags">
                       ${rotation.isPreset ? `<span class="rotation-card-tag is-preset">${escapeHtml(t("rotations.preset"))}</span>` : ""}
-                      ${rotation.isCustom ? `<span class="rotation-card-tag is-mine">${escapeHtml(t("rotations.mine"))}</span>` : ""}
-                      ${typeof rtMissingTagHtml === "function" ? rtMissingTagHtml(rotation) : ""}
                       ${archetypes
                         .map((tag) => `<span class="rotation-card-tag">${escapeHtml(tag)}</span>`)
                         .join("")}
@@ -13690,29 +13687,29 @@ function fitRotationTagPlates(root = document) {
     const text = plate.querySelector(".rot-tag-plate-text");
     const card = plate.parentElement;
     if (!text || !card) continue;
+    const cardW = card.getBoundingClientRect().width;
+    if (cardW < 8) continue;
     plate.style.fontSize = "";
-    // Measure the words themselves against the ribbon's content box. Integer
-    // `scrollWidth` rounds down, so a label a fraction of a pixel too wide still
-    // painted an ellipsis while the fit pass called it fine.
+    const style = getComputedStyle(plate);
+    const pad = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+    const room = cardW - pad;
+    if (room <= 4) continue;
+    // Measure unclipped text width so `text-overflow: ellipsis` never tricks
+    // the fit check into stopping early with a truncated label.
+    text.style.overflow = "visible";
+    text.style.textOverflow = "clip";
     const range = document.createRange();
     const words = () => {
       range.selectNodeContents(text);
-      return range.getBoundingClientRect().width;
+      return Math.max(text.scrollWidth, range.getBoundingClientRect().width);
     };
-    const fits = () => {
-      const style = getComputedStyle(plate);
-      const pad = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
-      const room = card.getBoundingClientRect().width - pad;
-      return words() <= room - 0.5;
-    };
-    let size = parseFloat(getComputedStyle(plate).fontSize) || 12;
-    // Shrink until the words fit. The label is never dropped: at thumbnail zoom
-    // it keeps its (small) type, and a very narrow card falls back to the
-    // ribbon's ellipsis. A tag without its name would tell the reader nothing.
-    while (size > 4 && !fits()) {
+    let size = parseFloat(style.fontSize) || 10;
+    while (size > 4 && words() > room - 0.5) {
       size -= 0.5;
       plate.style.fontSize = `${size}px`;
     }
+    text.style.overflow = "";
+    text.style.textOverflow = "";
   }
 }
 
@@ -24440,10 +24437,13 @@ function setupEventListeners() {
       if (langDropdownWrap) langDropdownWrap.classList.remove("open");
       if (langDropdownBtn) langDropdownBtn.setAttribute("aria-expanded", "false");
       syncCnCheckboxes();
+      if (typeof renderNavCustomizeMenu === "function") renderNavCustomizeMenu();
       const isOpen = cnDropdownWrap.classList.toggle("open");
       cnDropdownBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
     });
   }
+
+  initNavbarCustomization();
 
   document.querySelectorAll("[data-cn-scope]").forEach((cb) => {
     cb.addEventListener("change", () => {
@@ -25926,7 +25926,239 @@ function renderSimView(sim) {
    BACKGROUND MUSIC (YouTube IFrame API + localStorage mute state)
    ========================================================================== */
 const BGM_STORAGE_KEY = "r1999_bgm_muted_v1";
+const BGM_SPEAKER_ICON_KEY = "r1999_bgm_speaker_icon_v1";
 const BGM_VIDEO_ID = "AQGq122Quuk";
+const NAV_CUSTOMIZE_STORAGE_KEY = "r1999_navbar_customize_v1";
+const DEFAULT_NAV_ORDER = [
+  "timeline",
+  "suitcase",
+  "tracker",
+  "planner",
+  "builds",
+  "rotations",
+  "tierlist",
+  "dmgcalc",
+  "leaderboard",
+];
+const NAV_I18N_KEYS = {
+  timeline: "toolbar.timeline",
+  suitcase: "toolbar.suitcase",
+  tracker: "toolbar.tracker",
+  planner: "toolbar.planner",
+  builds: "toolbar.builds",
+  rotations: "toolbar.rotations",
+  tierlist: "builds.tabTierlist",
+  dmgcalc: "toolbar.dmgcalc",
+  leaderboard: "toolbar.leaderboard",
+};
+
+let navCustomState = { order: [...DEFAULT_NAV_ORDER], hidden: [] };
+
+function loadNavCustomState() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(NAV_CUSTOMIZE_STORAGE_KEY) || "null");
+    if (raw && typeof raw === "object") {
+      const validSet = new Set(DEFAULT_NAV_ORDER);
+      const savedOrder = Array.isArray(raw.order) ? raw.order.filter((k) => validSet.has(k)) : [];
+      const dedup = [];
+      for (const k of [...savedOrder, ...DEFAULT_NAV_ORDER]) {
+        if (!dedup.includes(k)) dedup.push(k);
+      }
+      const hidden = Array.isArray(raw.hidden) ? raw.hidden.filter((k) => validSet.has(k)) : [];
+      navCustomState = { order: dedup, hidden };
+      return;
+    }
+  } catch (_) {}
+  navCustomState = { order: [...DEFAULT_NAV_ORDER], hidden: [] };
+}
+
+function saveNavCustomState() {
+  try {
+    localStorage.setItem(NAV_CUSTOMIZE_STORAGE_KEY, JSON.stringify(navCustomState));
+  } catch (_) {}
+}
+
+function applyNavbarCustomization() {
+  const hiddenSet = new Set(navCustomState.hidden);
+  const containers = [
+    document.getElementById("navbar-nav"),
+    document.getElementById("navbar-menu-body"),
+  ].filter(Boolean);
+
+  for (const container of containers) {
+    const homeEl = container.querySelector('[data-nav-key="home"]');
+    if (homeEl) {
+      homeEl.classList.remove("is-nav-hidden");
+      container.appendChild(homeEl);
+    }
+    for (const key of navCustomState.order) {
+      const el = container.querySelector(`[data-nav-key="${key}"]`);
+      if (!el) continue;
+      el.classList.toggle("is-nav-hidden", hiddenSet.has(key));
+      container.appendChild(el);
+    }
+  }
+}
+
+function renderNavCustomizeMenu() {
+  const list = document.getElementById("cn-nav-customize-list");
+  if (!list) return;
+  const hiddenSet = new Set(navCustomState.hidden);
+  const moveUpTitle = typeof t === "function" ? t("nav.moveUp") : "Move up";
+  const moveDownTitle = typeof t === "function" ? t("nav.moveDown") : "Move down";
+  list.innerHTML = navCustomState.order
+    .map((key, idx) => {
+      const i18nKey = NAV_I18N_KEYS[key] || key;
+      const label = typeof t === "function" ? t(i18nKey) : key;
+      const checked = !hiddenSet.has(key);
+      return `<div class="cn-nav-row" draggable="true" data-nav-row="${key}">
+        <span class="cn-nav-drag" aria-hidden="true">⋮⋮</span>
+        <label class="archetype-grid-item cn-dropdown-item">
+          <input type="checkbox" data-nav-vis="${key}" ${checked ? "checked" : ""} />
+          <span class="archetype-diamond"></span>
+          <span class="archetype-item-text">${escapeHtml(label)}</span>
+        </label>
+        <span class="cn-nav-arrows">
+          <button type="button" class="cn-nav-move" data-nav-move="up" data-nav-target="${key}" title="${escapeHtml(moveUpTitle)}" aria-label="${escapeHtml(moveUpTitle)}" ${idx === 0 ? "disabled" : ""}>▲</button>
+          <button type="button" class="cn-nav-move" data-nav-move="down" data-nav-target="${key}" title="${escapeHtml(moveDownTitle)}" aria-label="${escapeHtml(moveDownTitle)}" ${idx === navCustomState.order.length - 1 ? "disabled" : ""}>▼</button>
+        </span>
+      </div>`;
+    })
+    .join("");
+}
+
+function initNavbarCustomization() {
+  loadNavCustomState();
+  applyNavbarCustomization();
+
+  const speakerToggle = document.getElementById("toggle-bgm-speaker-icon");
+  const bgmBtn = document.getElementById("btn-bgm-toggle");
+  const applySpeakerIcon = (useSpeaker) => {
+    if (bgmBtn) bgmBtn.classList.toggle("is-speaker", !!useSpeaker);
+    if (speakerToggle) speakerToggle.checked = !!useSpeaker;
+  };
+  applySpeakerIcon(localStorage.getItem(BGM_SPEAKER_ICON_KEY) === "1");
+  if (speakerToggle) {
+    speakerToggle.addEventListener("change", () => {
+      const on = speakerToggle.checked;
+      try {
+        localStorage.setItem(BGM_SPEAKER_ICON_KEY, on ? "1" : "0");
+      } catch (_) {}
+      applySpeakerIcon(on);
+    });
+  }
+
+  const navAccordion = document.getElementById("cn-nav-accordion");
+  const navAccordionToggle = document.getElementById("btn-nav-customize-toggle");
+  if (navAccordion && navAccordionToggle) {
+    const toggleAccordion = () => {
+      const open = navAccordion.classList.toggle("is-open");
+      navAccordionToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    };
+    navAccordionToggle.addEventListener("click", (e) => {
+      if (e.target.closest("#btn-nav-customize-reset")) return;
+      e.stopPropagation();
+      toggleAccordion();
+    });
+    navAccordionToggle.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggleAccordion();
+      }
+    });
+  }
+
+  const resetBtn = document.getElementById("btn-nav-customize-reset");
+  if (resetBtn) {
+    resetBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      navCustomState = { order: [...DEFAULT_NAV_ORDER], hidden: [] };
+      saveNavCustomState();
+      applyNavbarCustomization();
+      renderNavCustomizeMenu();
+    });
+  }
+
+  const list = document.getElementById("cn-nav-customize-list");
+  if (!list) return;
+  renderNavCustomizeMenu();
+
+  list.addEventListener("change", (e) => {
+    const cb = e.target.closest("input[data-nav-vis]");
+    if (!cb) return;
+    const key = cb.dataset.navVis;
+    const hiddenSet = new Set(navCustomState.hidden);
+    if (cb.checked) hiddenSet.delete(key);
+    else hiddenSet.add(key);
+    navCustomState.hidden = [...hiddenSet];
+    saveNavCustomState();
+    applyNavbarCustomization();
+  });
+
+  list.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-nav-move]");
+    if (!btn || btn.disabled) return;
+    e.stopPropagation();
+    const key = btn.dataset.navTarget;
+    const dir = btn.dataset.navMove === "up" ? -1 : 1;
+    const idx = navCustomState.order.indexOf(key);
+    const to = idx + dir;
+    if (idx < 0 || to < 0 || to >= navCustomState.order.length) return;
+    const next = [...navCustomState.order];
+    [next[idx], next[to]] = [next[to], next[idx]];
+    navCustomState.order = next;
+    saveNavCustomState();
+    applyNavbarCustomization();
+    renderNavCustomizeMenu();
+  });
+
+  let dragKey = null;
+  list.addEventListener("dragstart", (e) => {
+    const row = e.target.closest(".cn-nav-row");
+    if (!row) return;
+    dragKey = row.dataset.navRow;
+    row.classList.add("is-dragging");
+    if (e.dataTransfer) {
+      e.dataTransfer.effectAllowed = "move";
+      e.dataTransfer.setData("text/plain", dragKey);
+    }
+  });
+  list.addEventListener("dragover", (e) => {
+    if (!dragKey) return;
+    const row = e.target.closest(".cn-nav-row");
+    if (!row || row.dataset.navRow === dragKey) return;
+    e.preventDefault();
+    list.querySelectorAll(".cn-nav-row.is-drag-over").forEach((r) => r.classList.remove("is-drag-over"));
+    row.classList.add("is-drag-over");
+  });
+  list.addEventListener("dragleave", (e) => {
+    const row = e.target.closest(".cn-nav-row");
+    if (row) row.classList.remove("is-drag-over");
+  });
+  list.addEventListener("drop", (e) => {
+    if (!dragKey) return;
+    const row = e.target.closest(".cn-nav-row");
+    list.querySelectorAll(".cn-nav-row.is-drag-over").forEach((r) => r.classList.remove("is-drag-over"));
+    if (!row) return;
+    e.preventDefault();
+    const targetKey = row.dataset.navRow;
+    if (!targetKey || targetKey === dragKey) return;
+    const next = navCustomState.order.filter((k) => k !== dragKey);
+    const targetIdx = next.indexOf(targetKey);
+    if (targetIdx < 0) return;
+    next.splice(targetIdx, 0, dragKey);
+    navCustomState.order = next;
+    saveNavCustomState();
+    applyNavbarCustomization();
+    renderNavCustomizeMenu();
+  });
+  list.addEventListener("dragend", () => {
+    dragKey = null;
+    list.querySelectorAll(".cn-nav-row.is-dragging, .cn-nav-row.is-drag-over").forEach((r) => {
+      r.classList.remove("is-dragging", "is-drag-over");
+    });
+  });
+}
 
 function initBackgroundMusic() {
   const btn = document.getElementById("btn-bgm-toggle");
@@ -26276,6 +26508,7 @@ function timelineFilteredBanners() {
       } else {
         const bType = item.type || "Standard";
         if (timelineEnabledBannerTypes.size === 0) return false;
+        if (!timelineShowDone && timelineIsDone(item)) return false;
         if (bType === "Standard" || bType === "Beginner") {
           if (timelineEnabledBannerTypes.size < 6) return false;
         } else {
@@ -26488,12 +26721,12 @@ function timelineCardHtml(b, addedSet) {
   ];
 
   return `
-    <article class="timeline-card${isLive ? " is-live" : ""}${isPred ? " is-predicted" : ""}" data-banner-id="${escapeHtml(b.id)}" data-kind="${escapeHtml(b.type || "")}">
+    <article class="timeline-card${timelineIsDone(b) ? " is-done" : ""}${isLive ? " is-live" : ""}${isPred ? " is-predicted" : ""}" data-banner-id="${escapeHtml(b.id)}" data-kind="${escapeHtml(b.type || "")}">
       <div class="timeline-card-art">
         ${artHtml}
       </div>
       <div class="timeline-card-body">
-        <div class="calc-card-pills timeline-card-pills">${pills.join("")}</div>
+        <div class="calc-card-pills timeline-card-pills">${pills.join("")}${timelineDoneTickHtml(b)}</div>
         <h3 class="timeline-card-title" title="${escapeHtml(title)}">${escapeHtml(title)}</h3>
         <div class="timeline-card-dates">
           <svg class="timeline-date-icon" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -27275,6 +27508,7 @@ function openTimelineDetail(bannerId) {
         <div class="timeline-detail-section-title">${escapeHtml(t("timeline.rateUp5") || "5✦ Rate-Up")}</div>
         <div class="timeline-detail-chars">${renderChips(b.fiveStar)}</div>
       </div>` : ""}
+    ${timelineDoneCheckHtml(b)}
     ${canPlan ? `
       <div style="display:flex;justify-content:flex-end;">
         <button type="button" class="timeline-plan-btn${inPlan ? " is-added" : ""}" id="timeline-detail-plan-btn" data-plan-id="${escapeHtml(b.id)}"${inPlan ? " disabled" : ""}>

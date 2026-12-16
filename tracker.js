@@ -56,6 +56,7 @@
     "Her Heart-Cut Spring",
     "Analysis of Metallic Dramaturgy",
     "A Newly Hatched Chapter",
+    "The Unswerving Navigator",
   ]);
 
   let pulls = [];

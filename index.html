@@ -71,43 +71,43 @@
         </div>
 
         <nav class="navbar-nav" id="navbar-nav">
-          <button type="button" class="nav-link active" id="btn-home" title="Home" data-i18n-title="toolbar.home" aria-pressed="true">
+          <button type="button" class="nav-link active" id="btn-home" data-nav-key="home" title="Home" data-i18n-title="toolbar.home" aria-pressed="true">
             <img src="images/random_icon/home_icon.png" alt="" class="nav-icon" />
             <span data-i18n="toolbar.home">Home</span>
           </button>
-          <button type="button" class="nav-link" id="btn-suitcase" title="Suitcase" data-i18n-title="toolbar.suitcase" aria-pressed="false">
-            <img src="images/random_icon/suitcase_icon.png" alt="" class="nav-icon" />
-            <span data-i18n="toolbar.suitcase">Suitcase</span>
-          </button>
-          <button type="button" class="nav-link" id="btn-timeline" title="Timeline" data-i18n-title="toolbar.timeline" aria-pressed="false">
+          <button type="button" class="nav-link" id="btn-timeline" data-nav-key="timeline" title="Timeline" data-i18n-title="toolbar.timeline" aria-pressed="false">
             <img src="images/random_icon/timeline_icon.png" alt="" class="nav-icon" />
             <span data-i18n="toolbar.timeline">Timeline</span>
           </button>
-          <button type="button" class="nav-link" id="btn-tracker" title="Summon" data-i18n-title="tracker.title" aria-pressed="false">
+          <button type="button" class="nav-link" id="btn-suitcase" data-nav-key="suitcase" title="Suitcase" data-i18n-title="toolbar.suitcase" aria-pressed="false">
+            <img src="images/random_icon/suitcase_icon.png" alt="" class="nav-icon" />
+            <span data-i18n="toolbar.suitcase">Suitcase</span>
+          </button>
+          <button type="button" class="nav-link" id="btn-tracker" data-nav-key="tracker" title="Summon" data-i18n-title="tracker.title" aria-pressed="false">
             <img src="images/random_icon/wheel.png" alt="" class="nav-icon" />
             <span data-i18n="toolbar.tracker">Summon</span>
           </button>
-          <button type="button" class="nav-link" id="btn-planner" title="Planner" data-i18n-title="toolbar.planner" aria-pressed="false">
+          <button type="button" class="nav-link" id="btn-planner" data-nav-key="planner" title="Planner" data-i18n-title="toolbar.planner" aria-pressed="false">
             <img src="images/random_icon/planner.png" alt="" class="nav-icon" />
             <span data-i18n="toolbar.planner">Planner</span>
           </button>
-          <button type="button" class="nav-link" id="btn-builds" title="InfoBook" data-i18n-title="builds.title" aria-pressed="false">
+          <button type="button" class="nav-link" id="btn-builds" data-nav-key="builds" title="InfoBook" data-i18n-title="builds.title" aria-pressed="false">
             <img src="images/random_icon/Guide_icon.png" alt="" class="nav-icon" />
             <span data-i18n="toolbar.builds">InfoBook</span>
           </button>
-          <button type="button" class="nav-link" id="btn-rotations" title="Skill Rotations" data-i18n-title="rotations.title" aria-pressed="false">
+          <button type="button" class="nav-link" id="btn-rotations" data-nav-key="rotations" title="Skill Rotations" data-i18n-title="rotations.title" aria-pressed="false">
             <img src="images/random_icon/Rotation_icon.png" alt="" class="nav-icon" />
             <span data-i18n="toolbar.rotations">Rotations</span>
           </button>
-          <button type="button" class="nav-link" id="btn-tierlist" title="Tierlist" data-i18n-title="builds.tabTierlist" aria-pressed="false">
+          <button type="button" class="nav-link" id="btn-tierlist" data-nav-key="tierlist" title="Tierlist" data-i18n-title="builds.tabTierlist" aria-pressed="false">
             <img src="images/random_icon/tiers.png" alt="" class="nav-icon" />
             <span data-i18n="builds.tabTierlist">Tierlist</span>
           </button>
-          <button type="button" class="nav-link" id="btn-dmgcalc" title="DMG Calc" data-i18n-title="toolbar.dmgcalc" aria-pressed="false">
+          <button type="button" class="nav-link" id="btn-dmgcalc" data-nav-key="dmgcalc" title="DMG Calc" data-i18n-title="toolbar.dmgcalc" aria-pressed="false">
             <img src="images/random_icon/dmg_calc_icon.png" alt="" class="nav-icon" />
             <span data-i18n="toolbar.dmgcalc">DMG Calc</span>
           </button>
-          <button type="button" class="nav-link" id="btn-leaderboard" title="Leaderboard" data-i18n-title="toolbar.leaderboard" aria-pressed="false">
+          <button type="button" class="nav-link" id="btn-leaderboard" data-nav-key="leaderboard" title="Leaderboard" data-i18n-title="toolbar.leaderboard" aria-pressed="false">
             <img src="images/random_icon/leaderboard_icon.png?v=2" alt="" class="nav-icon" />
             <span data-i18n="toolbar.leaderboard">Leaderboard</span>
           </button>
@@ -119,9 +119,11 @@
         <!-- Background Music Mute/Unmute Toggle -->
         <button type="button" class="btn btn-secondary bgm-toggle-btn" id="btn-bgm-toggle" title="Mute Music" aria-label="Toggle Background Music" aria-pressed="false">
           <img src="images/random_icon/cd_disk.webp" alt="" class="bgm-cd-icon" aria-hidden="true" />
+          <svg class="bgm-speaker-icon is-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" /><path d="M15.54 8.46a5 5 0 0 1 0 7.07" /><path d="M19.07 4.93a10 10 0 0 1 0 14.14" /></svg>
+          <svg class="bgm-speaker-icon is-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" /><line x1="23" y1="9" x2="17" y2="15" /><line x1="17" y1="9" x2="23" y2="15" /></svg>
         </button>
 
-        <!-- Toggle CN Dropdown (Future Sight) -->
+        <!-- Toggle CN Dropdown (Future Sight + Navbar & Music Icon Options) -->
         <div class="cn-dropdown-wrap" id="cn-dropdown-wrap">
           <button type="button" class="btn btn-secondary cn-dropdown-btn" id="cn-dropdown-btn" aria-haspopup="true" aria-expanded="false" title="Toggle CN" aria-label="Toggle CN">
             <img src="images/random_icon/future_sight.png" alt="Toggle CN" class="cn-dropdown-icon" />
@@ -159,6 +161,22 @@
                 <span class="archetype-diamond"></span>
                 <span class="archetype-item-text" data-i18n="toolbar.builds">InfoBook</span>
               </label>
+            </div>
+            <div class="cn-dropdown-divider"></div>
+            <div class="nav-dropdown-body">
+              <label class="archetype-grid-item cn-dropdown-item">
+                <input type="checkbox" id="toggle-bgm-speaker-icon" />
+                <span class="archetype-diamond"></span>
+                <span class="archetype-item-text" data-i18n="nav.speakerIcon">Classic Speaker Icon</span>
+              </label>
+            </div>
+            <div class="cn-dropdown-divider"></div>
+            <div class="cn-nav-accordion" id="cn-nav-accordion">
+              <div class="cn-dropdown-title nav-dropdown-head cn-nav-cust-head" id="btn-nav-customize-toggle" role="button" tabindex="0" aria-expanded="false">
+                <span class="cn-nav-cust-title"><span data-i18n="nav.customize">Navigation Bar</span><span class="cn-nav-caret" aria-hidden="true">▾</span></span>
+                <button type="button" class="cn-nav-reset-btn" id="btn-nav-customize-reset" data-i18n="nav.resetOrder">Reset</button>
+              </div>
+              <div class="nav-dropdown-body cn-nav-customize-list" id="cn-nav-customize-list"></div>
             </div>
           </div>
         </div>
@@ -209,44 +227,44 @@
           </button>
           <div class="navbar-menu" id="navbar-menu" role="menu">
             <div class="nav-dropdown-head" data-i18n="toolbar.menu">Menu</div>
-            <div class="nav-dropdown-body">
-              <button type="button" class="navbar-menu-item active" id="drawer-nav-home" role="menuitem">
+            <div class="nav-dropdown-body" id="navbar-menu-body">
+              <button type="button" class="navbar-menu-item active" id="drawer-nav-home" data-nav-key="home" role="menuitem">
                 <img src="images/random_icon/home_icon.png" alt="" class="nav-icon" />
                 <span data-i18n="toolbar.home">Home</span>
               </button>
-              <button type="button" class="navbar-menu-item" id="drawer-nav-suitcase" role="menuitem">
-                <img src="images/random_icon/suitcase_icon.png" alt="" class="nav-icon" />
-                <span data-i18n="toolbar.suitcase">Suitcase</span>
-              </button>
-              <button type="button" class="navbar-menu-item" id="drawer-nav-timeline" role="menuitem">
+              <button type="button" class="navbar-menu-item" id="drawer-nav-timeline" data-nav-key="timeline" role="menuitem">
                 <img src="images/random_icon/timeline_icon.png" alt="" class="nav-icon" />
                 <span data-i18n="toolbar.timeline">Timeline</span>
               </button>
-              <button type="button" class="navbar-menu-item" id="drawer-nav-tracker" role="menuitem">
+              <button type="button" class="navbar-menu-item" id="drawer-nav-suitcase" data-nav-key="suitcase" role="menuitem">
+                <img src="images/random_icon/suitcase_icon.png" alt="" class="nav-icon" />
+                <span data-i18n="toolbar.suitcase">Suitcase</span>
+              </button>
+              <button type="button" class="navbar-menu-item" id="drawer-nav-tracker" data-nav-key="tracker" role="menuitem">
                 <img src="images/random_icon/wheel.png" alt="" class="nav-icon" />
                 <span data-i18n="toolbar.tracker">Summon</span>
               </button>
-              <button type="button" class="navbar-menu-item" id="drawer-nav-planner" role="menuitem">
+              <button type="button" class="navbar-menu-item" id="drawer-nav-planner" data-nav-key="planner" role="menuitem">
                 <img src="images/random_icon/planner.png" alt="" class="nav-icon" />
                 <span data-i18n="toolbar.planner">Planner</span>
               </button>
-              <button type="button" class="navbar-menu-item" id="drawer-nav-builds" role="menuitem">
+              <button type="button" class="navbar-menu-item" id="drawer-nav-builds" data-nav-key="builds" role="menuitem">
                 <img src="images/random_icon/Guide_icon.png" alt="" class="nav-icon" />
                 <span data-i18n="toolbar.builds">InfoBook</span>
               </button>
-              <button type="button" class="navbar-menu-item" id="drawer-nav-rotations" role="menuitem">
+              <button type="button" class="navbar-menu-item" id="drawer-nav-rotations" data-nav-key="rotations" role="menuitem">
                 <img src="images/random_icon/Rotation_icon.png" alt="" class="nav-icon" />
                 <span data-i18n="toolbar.rotations">Rotations</span>
               </button>
-              <button type="button" class="navbar-menu-item" id="drawer-nav-tierlist" role="menuitem">
+              <button type="button" class="navbar-menu-item" id="drawer-nav-tierlist" data-nav-key="tierlist" role="menuitem">
                 <img src="images/random_icon/tiers.png" alt="" class="nav-icon" />
                 <span data-i18n="builds.tabTierlist">Tierlist</span>
               </button>
-              <button type="button" class="navbar-menu-item" id="drawer-nav-dmgcalc" role="menuitem">
+              <button type="button" class="navbar-menu-item" id="drawer-nav-dmgcalc" data-nav-key="dmgcalc" role="menuitem">
                 <img src="images/random_icon/dmg_calc_icon.png" alt="" class="nav-icon" />
                 <span data-i18n="toolbar.dmgcalc">DMG Calc</span>
               </button>
-              <button type="button" class="navbar-menu-item" id="drawer-nav-leaderboard" role="menuitem">
+              <button type="button" class="navbar-menu-item" id="drawer-nav-leaderboard" data-nav-key="leaderboard" role="menuitem">
                 <img src="images/random_icon/leaderboard_icon.png?v=2" alt="" class="nav-icon" />
                 <span data-i18n="toolbar.leaderboard">Leaderboard</span>
               </button>

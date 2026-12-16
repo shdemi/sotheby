@@ -24,6 +24,7 @@ const RB_TUNINGS = ["First Melody", "Grand Orchestra", "Unfinished Tune", "Atona
 const RB_SLOT_TYPES = [
   { key: "normal", label: "AP" },
   { key: "or", label: "OR" },
+  { key: "or3", label: "3-OR" },
   { key: "lb", label: "1/4 AP" },
 ];
 /** Ownerless step cards, as the data editor offers them (`GUIDE_OTHER_CARDS`). */
@@ -271,10 +272,14 @@ function rbSameCard(a, b) {
   return a.character === b.character && Number(a.skill) === Number(b.skill) && a.icon === b.icon;
 }
 
-/** Puts the armed card into a slot: a normal / 1/4 slot swaps its card, an OR slot fills two places. */
+/** Puts the armed card into a slot: a normal / 1/4 slot swaps its card, an OR slot fills two places, a 3-OR slot fills three. */
 function rbPlace(slot, card) {
   const cards = Array.isArray(slot.cards) ? slot.cards.filter(Boolean) : [];
-  if (rbSlotType(slot) === "or") {
+  const tpe = rbSlotType(slot);
+  if (tpe === "or3" || tpe === "double_or") {
+    if (cards.length < 3) cards.push(rbClone(card));
+    else cards[2] = rbClone(card);
+  } else if (tpe === "or") {
     if (cards.length < 2) cards.push(rbClone(card));
     else cards[1] = rbClone(card);
   } else {
@@ -629,7 +634,7 @@ function rbSlotToolsHtml(slot) {
   const chip = (attrs, label, on, title = "") =>
     `<button type="button" class="rb-chip${on ? " is-on" : ""}" ${attrs}${title ? ` title="${escapeHtml(title)}"` : ""} aria-pressed="${on ? "true" : "false"}">${label}</button>`;
   const seg = RB_SLOT_TYPES.map(
-    (opt) => `<button type="button" class="rb-seg-btn${type === opt.key ? " is-on" : ""}" data-rb-type="${opt.key}">${opt.label}</button>`
+    (opt) => `<button type="button" class="rb-seg-btn${type === opt.key || (opt.key === "or3" && type === "double_or") ? " is-on" : ""}" data-rb-type="${opt.key}">${opt.label}</button>`
   ).join("");
   const tagChips = RB_TAGS.map((tag) =>
     chip(`data-rb-tag="${tag.key}"`, escapeHtml(tag.label || t("rotations.customTag")), tags.includes(tag.key))
@@ -637,14 +642,16 @@ function rbSlotToolsHtml(slot) {
   const tagText = tags.includes("custom")
     ? `<input type="text" class="rb-tagtext" maxlength="24" value="${escapeHtml(slot.tagText || "")}" placeholder="${escapeHtml(t("rotations.tagTextPh"))}" aria-label="${escapeHtml(t("rotations.tagTextPh"))}" />`
     : "";
+  const isOrType = type === "or" || type === "or3" || type === "double_or";
+  const orNeed = type === "or3" || type === "double_or" ? 3 : 2;
   const cardChips = [
     isSkill ? chip(`data-rb="ultimate"`, escapeHtml(t("rotations.ultimate")), ult) : "",
     // Ramona is the one surface the editor's card panel offers (Ramona Ultimate is hidden there).
     first ? chip(`data-rb-surface="ramona"`, "Ramona", first.surface === "ramona", t("rotations.surfaceHint")) : "",
-    type === "or" && cards.length > 1 ? chip(`data-rb="swap"`, `⇄ ${escapeHtml(t("rotations.swap"))}`, false) : "",
+    isOrType && cards.length > 1 ? chip(`data-rb="swap"`, `⇄ ${escapeHtml(t("rotations.swap"))}`, false) : "",
     cards.length ? chip(`data-rb="empty"`, escapeHtml(t("rotations.emptySlot")), false) : "",
   ].join("");
-  const note = type === "or" && cards.length < 2 ? `<span class="rb-tools-note">${escapeHtml(t("rotations.orHint"))}</span>` : "";
+  const note = isOrType && cards.length < orNeed ? `<span class="rb-tools-note">${escapeHtml(t("rotations.orHint"))}</span>` : "";
   const icon = (action, label, glyph, extra = "") =>
     `<button type="button" class="rb-icon${extra}" data-rb="${action}" title="${escapeHtml(label)}" aria-label="${escapeHtml(label)}">${glyph}</button>`;
   const trash = `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>`;
@@ -682,8 +689,6 @@ function rbSlotToolsHtml(slot) {
 
 const RB_NOTE_STYLES = [
   { key: "bracket", label: "rotations.styleBracket" },
-  { key: "box", label: "rotations.styleBox" },
-  { key: "fork", label: "rotations.styleFork" },
 ];
 
 /** A callout's card span, clamped to the round's slots. */
@@ -711,7 +716,7 @@ function rbNotesHtml(round, r) {
       ${notes
         .map((note, i) => {
           const span = rbNoteSpan(round, i);
-          const style = ["bracket", "box", "fork"].includes(note.style) ? note.style : "bracket";
+          const style = "bracket";
           const text = rbNoteText(note).trim();
           const on = rb.note && rb.note.r === r && rb.note.i === i;
           return `<div class="rot-annotation is-${style}${on ? " is-editing" : ""}${text ? "" : " is-blank"}" data-from="${span.from}" data-to="${span.to}" data-style="${style}" data-rb-note="${i}" data-r="${r}" role="button" tabindex="0">
@@ -725,10 +730,6 @@ function rbNotesHtml(round, r) {
 function rbNoteToolsHtml(round, i) {
   const note = round.annotations[i];
   const span = rbNoteSpan(round, i);
-  const style = ["bracket", "box", "fork"].includes(note.style) ? note.style : "bracket";
-  const seg = RB_NOTE_STYLES.map(
-    (opt) => `<button type="button" class="rb-seg-btn${style === opt.key ? " is-on" : ""}" data-rb-note-style="${opt.key}">${escapeHtml(t(opt.label))}</button>`
-  ).join("");
   const pickHint = rb.notePick === 1 ? t("rotations.pickFirst") : rb.notePick === 2 ? t("rotations.pickLast") : "";
   const trash = `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>`;
   return `
@@ -737,10 +738,6 @@ function rbNoteToolsHtml(round, i) {
         <div class="rb-tools-group rb-note-group">
           <span class="rb-tools-label">${escapeHtml(t("rotations.noteGroup"))}</span>
           <input type="text" class="rb-note-text" maxlength="160" value="${escapeHtml(rbNoteText(note))}" placeholder="${escapeHtml(t("rotations.notePh"))}" aria-label="${escapeHtml(t("rotations.notePh"))}" />
-        </div>
-        <div class="rb-tools-group">
-          <span class="rb-tools-label">${escapeHtml(t("rotations.noteStyle"))}</span>
-          <div class="rb-seg" role="group">${seg}</div>
         </div>
         <div class="rb-tools-group">
           <span class="rb-tools-label">${escapeHtml(t("rotations.noteRange", { a: span.from + 1, b: span.to + 1 }))}</span>
@@ -1037,7 +1034,9 @@ function rbAction(name) {
       });
     case "swap":
       return withSlot((slots, slot) => {
-        if (Array.isArray(slot.cards) && slot.cards.length > 1) slot.cards = [slot.cards[1], slot.cards[0], ...slot.cards.slice(2)];
+        if (Array.isArray(slot.cards) && slot.cards.length > 1) {
+          slot.cards = [...slot.cards.slice(1), slot.cards[0]];
+        }
       });
     case "empty":
       return withSlot((slots, slot) => (slot.cards = []));
@@ -1104,7 +1103,7 @@ document.addEventListener("click", (e) => {
     if (!slot) return;
     if (type === "normal") delete slot.type;
     else slot.type = type;
-    const keep = type === "or" ? 2 : 1;
+    const keep = type === "or3" || type === "double_or" ? 3 : type === "or" ? 2 : 1;
     if (Array.isArray(slot.cards) && slot.cards.length > keep) slot.cards = slot.cards.slice(0, keep);
   });
 });
@@ -1160,6 +1159,24 @@ function rbClosePicker() {
   if (modal) modal.style.display = "none";
 }
 
+function rbRecommendedPsychubeRanks(slotIndex) {
+  const ranks = new Map();
+  const rot = rbRotation();
+  const members = rot ? rbMembers(rot) : [];
+  const rawChar = members[slotIndex]?.character || "";
+  if (!rawChar || typeof buildsData !== "object" || !buildsData) return ranks;
+  const canonical = typeof resolveCharacterName === "function" ? resolveCharacterName(rawChar) || rawChar : rawChar;
+  const build = buildsData[canonical] || buildsData[rawChar];
+  const list = Array.isArray(build?.psychubes) ? build.psychubes : [];
+  list.forEach((entry, idx) => {
+    const name = typeof entry === "string" ? entry : entry && entry.name;
+    if (!name) return;
+    const norm = String(name).trim().toLowerCase();
+    if (norm && !ranks.has(norm)) ranks.set(norm, idx);
+  });
+  return ranks;
+}
+
 function rbPickerItems(kind) {
   if (kind === "character") {
     const hideFuture = typeof isCnEnabled === "function" && !isCnEnabled("rotations");
@@ -1173,16 +1190,27 @@ function rbPickerItems(kind) {
         rarity: getCharacterRarity(name),
       }));
   }
+  const recRanks = rb.picker ? rbRecommendedPsychubeRanks(rb.picker.slot) : new Map();
+  const rankOf = (chube) => {
+    const n = String(chube?.name || "").trim().toLowerCase();
+    return recRanks.has(n) ? recRanks.get(n) : Infinity;
+  };
   return Object.keys(psychubeDb)
     .map((key) => ({ key, chube: psychubeDb[key] }))
     .filter(({ chube }) => chube && chube.name)
-    .sort((a, b) => (Number(b.chube.rarity) - Number(a.chube.rarity)) || (Number(b.chube.id) - Number(a.chube.id)))
+    .sort((a, b) => {
+      const ra = rankOf(a.chube);
+      const rb2 = rankOf(b.chube);
+      if (ra !== rb2) return ra - rb2;
+      return (Number(b.chube.rarity) - Number(a.chube.rarity)) || (Number(b.chube.id) - Number(a.chube.id));
+    })
     .map(({ key, chube }) => ({
       value: chube.name,
       label: psychubeName(key),
       search: `${chube.name} ${chube.nameCn || ""} ${psychubeName(key)}`.toLowerCase(),
       img: chube.iconUrl,
       rarity: Number(chube.rarity),
+      recommended: rankOf(chube) !== Infinity,
     }));
 }
 
@@ -1199,7 +1227,8 @@ function rbRenderPicker() {
     none +
     items
       .map(
-        (item) => `<button type="button" class="rb-pick" data-value="${escapeHtml(item.value)}" title="${escapeHtml(item.label)}" style="--rb-rarity:${rarityColor(item.rarity)}">
+        (item) => `<button type="button" class="rb-pick${item.recommended ? " is-recommended" : ""}" data-value="${escapeHtml(item.value)}" title="${escapeHtml(item.label)}" style="--rb-rarity:${rarityColor(item.rarity)}">
+            ${item.recommended ? `<span class="rb-pick-rec" aria-hidden="true">★</span>` : ""}
             <span class="rb-pick-img"><img src="${escapeHtml(item.img)}" alt="" loading="lazy" /></span>
             <span class="rb-pick-name">${escapeHtml(item.label)}</span>
           </button>`
@@ -1298,7 +1327,7 @@ function rbCleanSpan(list, max) {
     from: Math.max(0, Number(n && n.from) || 0),
     to: Math.max(0, Number(n && n.to) || 0),
     text: rbText(n && n.text, 300),
-    style: ["bracket", "box", "fork"].includes(n && n.style) ? n.style : "bracket",
+    style: "bracket",
   }));
 }
 

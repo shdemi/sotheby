@@ -9,15 +9,16 @@
         "vi": "Huntsworn Lilya - Hướng dẫn"
       },
       "language": "vi",
-      "version": "v7",
-      "updated": "2026-12-15",
-      "cover": "images/guides/huntsworn-lilya/cover.webp?v=7",
+      "version": "v8",
+      "updated": "2026-12-16",
+      "cover": "images/guides/huntsworn-lilya/cover.webp?v=8",
       "pages": [
-        "images/guides/huntsworn-lilya/page-1.webp?v=7",
-        "images/guides/huntsworn-lilya/page-2.webp?v=7",
-        "images/guides/huntsworn-lilya/page-3.webp?v=7",
-        "images/guides/huntsworn-lilya/page-4.webp?v=7",
-        "images/guides/huntsworn-lilya/page-5.webp?v=7"
+        "images/guides/huntsworn-lilya/page-1.webp?v=8",
+        "images/guides/huntsworn-lilya/page-2.webp?v=8",
+        "images/guides/huntsworn-lilya/page-3.webp?v=8",
+        "images/guides/huntsworn-lilya/page-4.webp?v=8",
+        "images/guides/huntsworn-lilya/page-5.webp?v=8",
+        "images/guides/huntsworn-lilya/page-6.webp?v=8"
       ]
     }
   ]

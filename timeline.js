@@ -73,8 +73,9 @@ try {
   timelineEventsFirst = localStorage.getItem(TIMELINE_EVENTS_FIRST_STORAGE_KEY) === "true";
 } catch {}
 
-function timelineDoneKey(ev) {
-  return [ev.name || ev.nameZh, ev.category, ev.version || ev.start].join("|");
+function timelineDoneKey(item) {
+  if (item.category) return [item.name || item.nameZh, item.category, item.version || item.start].join("|");
+  return ["banner", item.name || item.nameZh, item.type || "", item.start || item.version || ""].join("|");
 }
 
 function timelineIsDone(item) {
@@ -87,7 +88,11 @@ function timelineCanBeDone(ev) {
 }
 
 function timelineSetDone(id, done) {
-  const ev = timelineEventsData.find((row) => row.id === id);
+  const ev =
+    timelineEventsData.find((row) => row.id === id) ||
+    (typeof calcHistory !== "undefined" && calcHistory && Array.isArray(calcHistory.banners)
+      ? calcHistory.banners.find((row) => row.id === id)
+      : null);
   if (!ev) return;
   if (done) timelineDone.add(timelineDoneKey(ev));
   else timelineDone.delete(timelineDoneKey(ev));
@@ -452,11 +457,11 @@ function renderTimelineEvents(content, items) {
         ? `<span class="tl-bar-art is-strip" style="width:${artW}px"><img src="${escapeHtml(art)}" alt="" loading="lazy" draggable="false" onerror="this.parentElement.remove()" /><span class="tl-bar-art-fade" aria-hidden="true"></span></span>`
         : `<span class="tl-bar-art is-banner-3d"><img src="${escapeHtml(art)}" alt="" loading="lazy" draggable="false" onerror="this.parentElement.remove()" /></span>`
       : "";
-    return `<button type="button" class="tl-bar is-${status}${item.kind === "event" && timelineIsDone(item) ? " is-done" : ""}${w < 150 ? " is-short" : ""}" ${attr}="${escapeHtml(item.id)}" data-kind="${escapeHtml(timelineKind(item))}" data-tint-id="${escapeHtml(item.id)}"${art ? ` data-tint="${escapeHtml(art)}"` : ""} aria-label="${escapeHtml(title)}"
+    return `<button type="button" class="tl-bar is-${status}${timelineIsDone(item) ? " is-done" : ""}${w < 150 ? " is-short" : ""}" ${attr}="${escapeHtml(item.id)}" data-kind="${escapeHtml(timelineKind(item))}" data-tint-id="${escapeHtml(item.id)}"${art ? ` data-tint="${escapeHtml(art)}"` : ""} aria-label="${escapeHtml(title)}"
       style="left:${x(start)}px;width:${w}px;top:${lane * (TIMELINE_BAR_H + TIMELINE_BAR_GAP)}px;height:${TIMELINE_BAR_H}px">
       ${artHtml}
       <span class="tl-bar-label">
-        ${item.kind === "event" ? timelineDoneTickHtml(item) : ""}
+        ${timelineDoneTickHtml(item)}
         <span class="tl-bar-kind">${escapeHtml(timelineKindLabel(item))}</span>
         <span class="tl-bar-sep" aria-hidden="true"></span>
         <span class="tl-bar-text"><b>${escapeHtml(title)}</b><small>${escapeHtml(`${fmt(start)} – ${fmt(end)}`)}${(item.subEvents || []).length ? ` · ${escapeHtml(t("timeline.parts", { n: item.subEvents.length }))}` : ""}${item.predicted ? ` · ${escapeHtml(t("timeline.predicted"))}` : ""}</small></span>

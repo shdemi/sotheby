@@ -255,50 +255,51 @@
       },
       "groups": [
         {
-          "label": { "en": "Core & Resonance 15", "cn": "核心道具 & 共鸣15", "vi": "Vật phẩm chính & Resonance 15" },
+          "label": { "en": "Core & Resonance", "cn": "核心道具 & 共鸣", "vi": "Vật phẩm chính & Resonance" },
           "priority": "best",
           "items": [
-            { "icon": "images/shop_efficiency/1000.png", "name": { "en": "Gluttony", "cn": "饕餮", "vi": "Gluttony" }, "score": "42.28" },
-            { "itemId": 140001, "score": "30.00" },
-            { "itemId": 120012, "score": "23.44" },
             { "itemId": 120001, "score": "56.42" },
             { "itemId": 120002, "score": "56.42" },
             { "itemId": 120003, "score": "56.42" },
             { "itemId": 120004, "score": "56.42" },
-            { "itemId": 120013, "score": "23.51" }
+            { "itemId": 180003, "score": "42.28" },
+            { "itemId": 140001, "score": "30.00" },
+            { "itemId": 120013, "score": "23.51" },
+            { "itemId": 120012, "score": "23.44" },
+            { "itemId": 620102, "score": "-" }
           ]
         },
         {
-          "label": { "en": "Gold Materials (R5)", "cn": "金色材料", "vi": "Nguyên liệu Vàng (R5)" },
+          "label": { "en": "Gold Materials", "cn": "金色材料", "vi": "Nguyên liệu Vàng" },
           "priority": "good",
           "items": [
-            { "itemId": 110804, "score": "6.81" },
-            { "itemId": 110104, "score": "6.53" },
-            { "itemId": 110704, "score": "6.21" },
-            { "itemId": 110304, "score": "6.17" },
-            { "itemId": 110904, "score": "6.14" },
+            { "itemId": 110804, "score": "6.79" },
+            { "itemId": 110104, "score": "6.52" },
+            { "itemId": 110704, "score": "6.22" },
+            { "itemId": 110304, "score": "6.19" },
+            { "itemId": 110904, "score": "6.13" },
             { "itemId": 110604, "score": "6.06" },
-            { "itemId": 111013, "score": "5.95" },
-            { "itemId": 110204, "score": "5.94" },
-            { "itemId": 110404, "score": "5.32" },
-            { "itemId": 111003, "score": "5.00" },
+            { "itemId": 110204, "score": "5.96" },
+            { "itemId": 111013, "score": "5.96" },
+            { "itemId": 110404, "score": "5.29" },
+            { "itemId": 111003, "score": "4.93" },
             { "itemId": 110504, "score": "4.80" }
           ]
         },
         {
-          "label": { "en": "Purple Materials (R4)", "cn": "紫色材料", "vi": "Nguyên liệu Tím (R4)" },
+          "label": { "en": "Purple Materials", "cn": "紫色材料", "vi": "Nguyên liệu Tím" },
           "priority": "good",
           "items": [
-            { "itemId": 110103, "score": "7.06" },
-            { "itemId": 110803, "score": "6.53" },
+            { "itemId": 110803, "score": "7.05" },
+            { "itemId": 110103, "score": "6.53" },
             { "itemId": 110903, "score": "6.10" },
             { "itemId": 110603, "score": "6.07" },
-            { "itemId": 111012, "score": "6.00" },
+            { "itemId": 111012, "score": "5.99" },
             { "itemId": 110203, "score": "5.93" },
-            { "itemId": 110303, "score": "5.85" },
-            { "itemId": 110703, "score": "5.10" },
-            { "itemId": 110403, "score": "4.87" },
-            { "itemId": 111002, "score": "4.85" },
+            { "itemId": 110303, "score": "5.88" },
+            { "itemId": 111002, "score": "5.03" },
+            { "itemId": 110703, "score": "4.88" },
+            { "itemId": 110403, "score": "4.81" },
             { "itemId": 110503, "score": "3.97" }
           ]
         }
@@ -314,42 +315,49 @@
       },
       "groups": [
         {
-          "label": { "en": "Core & Currency", "cn": "核心与货币", "vi": "Vật phẩm chính & Tiền tệ" },
+          "label": { "en": "Core", "cn": "核心道具", "vi": "Vật phẩm chính" },
           "priority": "best",
           "items": [
             { "itemId": 140001, "score": "5.00" },
-            { "icon": "images/shop_efficiency/1000.png", "name": { "en": "Gluttony", "cn": "饕餮", "vi": "Gluttony" }, "score": "2.34" },
-            { "icon": "images/shop_efficiency/1001.png", "name": { "en": "Greed", "cn": "贪欲", "vi": "Greed" }, "score": "1.56" },
-            { "itemId": 3, "score": "0.69" },
-            { "itemId": 5, "score": "0.52" },
-            { "itemId": 180003, "score": "0.31" }
+            { "itemId": 180002, "score": "2.34" },
+            { "itemId": 180001, "score": "1.56" },
+            { "icon": "images/code_items/equip-1003.png", "rarity": 3, "name": { "en": "Enlighten II", "cn": "启迪 II", "vi": "Enlighten II" }, "score": "0.31" },
+            { "itemId": 620101, "score": "-" }
           ]
         },
         {
-          "label": { "en": "Blue Materials (R3)", "cn": "蓝色材料", "vi": "Nguyên liệu Xanh dương (R3)" },
+          "label": { "en": "Blue Materials", "cn": "蓝色材料", "vi": "Nguyên liệu Xanh dương" },
           "priority": "situational",
           "items": [
-            { "itemId": 110102, "score": "0.72" },
+            { "itemId": 110102, "score": "0.73" },
             { "itemId": 110602, "score": "0.72" },
             { "itemId": 110802, "score": "0.72" },
-            { "itemId": 111001, "score": "0.70" },
-            { "itemId": 110302, "score": "0.63" },
+            { "itemId": 111001, "score": "0.69" },
+            { "itemId": 110302, "score": "0.64" },
             { "itemId": 110702, "score": "0.60" },
             { "itemId": 110202, "score": "0.56" },
-            { "itemId": 110902, "score": "0.56" },
-            { "itemId": 110402, "score": "0.39" },
+            { "itemId": 110902, "score": "0.55" },
+            { "itemId": 110402, "score": "0.38" },
             { "itemId": 110502, "score": "0.38" }
           ]
         },
         {
-          "label": { "en": "Green Materials (R2)", "cn": "绿色材料（按需换取）", "vi": "Nguyên liệu Xanh lá (đổi khi cần)" },
+          "label": { "en": "Green Materials", "cn": "绿色材料", "vi": "Nguyên liệu Xanh lá" },
           "priority": "situational",
           "items": [
             { "itemId": 110101, "score": "0.87" },
             { "itemId": 110301, "score": "0.57" },
             { "itemId": 110201, "score": "0.50" },
-            { "itemId": 110401, "score": "0.34" },
+            { "itemId": 110401, "score": "0.33" },
             { "itemId": 110501, "score": "0.33" }
+          ]
+        },
+        {
+          "label": { "en": "Currency", "cn": "货币", "vi": "Tiền tệ" },
+          "priority": "situational",
+          "items": [
+            { "itemId": 3, "score": "0.69" },
+            { "itemId": 5, "score": "0.52" }
           ]
         }
       ]
@@ -372,7 +380,7 @@
           ]
         },
         {
-          "label": { "en": "Purple Materials (R4)", "cn": "紫色材料", "vi": "Nguyên liệu Tím (R4)" },
+          "label": { "en": "Purple Materials", "cn": "紫色材料", "vi": "Nguyên liệu Tím" },
           "priority": "best",
           "items": [
             { "itemId": 111012, "score": "4.00" },
@@ -389,7 +397,7 @@
           ]
         },
         {
-          "label": { "en": "Blue & Green Materials (R3 / R2)", "cn": "蓝/绿材料", "vi": "Nguyên liệu Xanh dương & Xanh lá" },
+          "label": { "en": "Blue & Green Materials", "cn": "蓝/绿材料", "vi": "Nguyên liệu Xanh dương & Xanh lá" },
           "priority": "good",
           "items": [
             { "itemId": 110802, "score": "3.60" },
@@ -523,14 +531,23 @@
       },
       "groups": [
         {
-          "label": { "en": "Gold Materials (R5) & Gluttony", "cn": "金色材料 & 饕餮", "vi": "Nguyên liệu Vàng & Gluttony" },
+          "label": { "en": "Core & Resonance", "cn": "核心道具 & 共鸣", "vi": "Vật phẩm chính & Resonance" },
+          "priority": "best",
+          "items": [
+            { "itemId": 180002, "score": "0.60" },
+            { "itemId": 180001, "score": "0.30" },
+            { "itemId": 120012, "score": "0.27" },
+            { "itemId": 120011, "score": "0.23" }
+          ]
+        },
+        {
+          "label": { "en": "Gold Materials", "cn": "金色材料", "vi": "Nguyên liệu Vàng" },
           "priority": "situational",
           "items": [
             { "itemId": 110104, "score": "0.65" },
             { "itemId": 110604, "score": "0.63" },
             { "itemId": 110404, "score": "0.62" },
             { "itemId": 110804, "score": "0.60" },
-            { "icon": "images/shop_efficiency/1000.png", "name": { "en": "Gluttony", "cn": "饕餮", "vi": "Gluttony" }, "score": "0.60" },
             { "itemId": 110304, "score": "0.58" },
             { "itemId": 110504, "score": "0.58" },
             { "itemId": 110204, "score": "0.57" },
@@ -540,7 +557,7 @@
           ]
         },
         {
-          "label": { "en": "Purple Materials (R4)", "cn": "紫色材料", "vi": "Nguyên liệu Tím (R4)" },
+          "label": { "en": "Purple Materials", "cn": "紫色材料", "vi": "Nguyên liệu Tím" },
           "priority": "situational",
           "items": [
             { "itemId": 110403, "score": "0.58" },
@@ -556,14 +573,11 @@
           ]
         },
         {
-          "label": { "en": "Other Items", "cn": "其他道具", "vi": "Vật phẩm khác" },
+          "label": { "en": "Currency", "cn": "货币", "vi": "Tiền tệ" },
           "priority": "skip",
           "items": [
-            { "icon": "images/shop_efficiency/1001.png", "name": { "en": "Greed", "cn": "贪欲", "vi": "Greed" }, "score": "0.30" },
             { "itemId": 5, "score": "0.29" },
-            { "itemId": 3, "score": "0.28" },
-            { "itemId": 120012, "score": "0.27" },
-            { "itemId": 120011, "score": "0.23" }
+            { "itemId": 3, "score": "0.28" }
           ]
         }
       ]
