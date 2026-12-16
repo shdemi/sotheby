@@ -7350,8 +7350,6 @@ function getStatsDefaultLayout(canvas) {
   const cardW = 340;
   const canvasW = canvas.clientWidth || Math.max(340, window.innerWidth - 84);
   const cols = Math.max(1, Math.min(3, Math.floor((canvasW + gap) / (cardW + gap))));
-  const totalW = cols * cardW + (cols - 1) * gap;
-  const startX = Math.max(0, Math.round((canvasW - totalW) / 2));
   const els = new Map(
     Array.from(canvas.querySelectorAll(".stats-widget[data-widget]")).map((el) => [el.dataset.widget, el])
   );
@@ -7362,7 +7360,7 @@ function getStatsDefaultLayout(canvas) {
       colKeys.forEach((key) => {
         const el = els.get(key);
         if (!el) return;
-        layout[key] = { x: startX + colIdx * (cardW + gap), y, z: z++ };
+        layout[key] = { x: colIdx * (cardW + gap), y, z: z++ };
         y += (el.offsetHeight || 120) + gap;
       });
     });
@@ -7376,61 +7374,10 @@ function getStatsDefaultLayout(canvas) {
     for (let c = 1; c < cols; c++) {
       if (colHeights[c] < colHeights[bestCol]) bestCol = c;
     }
-    layout[key] = { x: startX + bestCol * (cardW + gap), y: colHeights[bestCol], z: idx + 1 };
+    layout[key] = { x: bestCol * (cardW + gap), y: colHeights[bestCol], z: idx + 1 };
     colHeights[bestCol] += (el.offsetHeight || 120) + gap;
   });
   return layout;
-}
-
-function autoAlignStatsLayout(canvas) {
-  if (!canvas || window.innerWidth <= 768) return;
-  const gap = 18;
-  const cardW = 340;
-  const canvasW = canvas.clientWidth || 1000;
-  const maxCols = Math.max(1, Math.min(3, Math.floor((canvasW + gap) / (cardW + gap))));
-  const cards = Array.from(canvas.querySelectorAll(".stats-widget[data-widget]"));
-  if (!cards.length) return;
-
-  const refTotalW = maxCols * cardW + (maxCols - 1) * gap;
-  const refStartX = Math.max(0, Math.round((canvasW - refTotalW) / 2));
-  const refColX = Array.from({ length: maxCols }, (_, i) => refStartX + i * (cardW + gap));
-
-  const buckets = Array.from({ length: maxCols }, () => []);
-  cards.forEach((el, domIdx) => {
-    const key = el.dataset.widget;
-    const x = parseFloat(el.style.left) || 0;
-    const y = parseFloat(el.style.top) || 0;
-    let bestCol = 0;
-    let bestDist = Infinity;
-    for (let c = 0; c < maxCols; c++) {
-      const dist = Math.abs(x - refColX[c]);
-      if (dist < bestDist) {
-        bestDist = dist;
-        bestCol = c;
-      }
-    }
-    buckets[bestCol].push({ el, key, x, y, domIdx });
-  });
-
-  const usedBuckets = buckets.filter((b) => b.length > 0);
-  const usedCols = usedBuckets.length || 1;
-  const totalW = usedCols * cardW + (usedCols - 1) * gap;
-  const startX = Math.max(0, Math.round((canvasW - totalW) / 2));
-
-  if (!statsWidgetLayout) statsWidgetLayout = {};
-  let z = 1;
-  usedBuckets.forEach((colCards, colIdx) => {
-    colCards.sort((a, b) => a.y - b.y || a.x - b.x || a.domIdx - b.domIdx);
-    const colX = startX + colIdx * (cardW + gap);
-    let y = 0;
-    colCards.forEach((item) => {
-      statsWidgetLayout[item.key] = { x: colX, y, z: z++ };
-      y += (item.el.offsetHeight || 120) + gap;
-    });
-  });
-
-  saveStatsLayout();
-  applyStatsCanvasLayout(canvas);
 }
 
 function applyStatsCanvasLayout(canvas) {
@@ -7516,6 +7463,7 @@ function setupStatsCanvasDrag(canvas) {
     };
 
     const centerTargetX = Math.round((canvasW - w) / 2);
+    tryX(0, 0, 0, Math.max(canvas.offsetHeight, y + h));
     tryX(centerTargetX, canvasW / 2, 0, Math.max(canvas.offsetHeight, y + h));
 
     for (const s of siblings) {
@@ -7759,8 +7707,7 @@ function renderStatsModal() {
 
   host.innerHTML = `
     <div class="home-canvas-bar">
-      <button type="button" class="home-reset-btn${statsSnapEnabled ? " is-active" : ""}" id="stats-snap-toggle" aria-pressed="${statsSnapEnabled ? "true" : "false"}">${escapeHtml(t("stats.snapGuides") || "Snap guides")}</button>
-      <button type="button" class="home-reset-btn" id="stats-auto-align">${escapeHtml(t("stats.autoAlign") || "Auto align")}</button>
+      <button type="button" class="home-reset-btn${statsSnapEnabled ? " is-active" : ""}" id="stats-snap-toggle" aria-pressed="${statsSnapEnabled ? "true" : "false"}">${escapeHtml(t("stats.alignToggle") || "Align Toggle")}</button>
       <button type="button" class="home-reset-btn" id="stats-reset-layout">${escapeHtml(t("home.resetLayout") || "Reset layout")}</button>
     </div>
     <div class="home-canvas stats-canvas" id="stats-canvas">
@@ -7800,14 +7747,6 @@ function renderStatsModal() {
       saveStatsSnapSetting();
       snapBtn.classList.toggle("is-active", statsSnapEnabled);
       snapBtn.setAttribute("aria-pressed", statsSnapEnabled ? "true" : "false");
-    });
-  }
-
-  const alignBtn = host.querySelector("#stats-auto-align");
-  if (alignBtn) {
-    alignBtn.addEventListener("click", () => {
-      closeStatsPopover(true);
-      autoAlignStatsLayout(canvas);
     });
   }
 
