@@ -7279,11 +7279,14 @@ function setupStatsChessTooltip() {
 
 const STATS_LAYOUT_STORAGE_KEY = "r1999_stats_layout_v2";
 const STATS_SNAP_STORAGE_KEY = "r1999_stats_snap_v1";
+const STATS_VISIBILITY_STORAGE_KEY = "r1999_stats_visibility_v1";
 let statsWidgetLayout = loadStatsLayout();
 // Until a card is dragged the layout follows the window and is never saved.
 let statsLayoutIsCustom = !!statsWidgetLayout;
 let statsSnapEnabled = loadStatsSnapSetting();
+let statsVisibility = loadStatsVisibility();
 let statsResizeBound = false;
+let statsFilterGlobalBound = false;
 
 function loadStatsSnapSetting() {
   try {
@@ -7297,6 +7300,80 @@ function saveStatsSnapSetting() {
   try {
     localStorage.setItem(STATS_SNAP_STORAGE_KEY, statsSnapEnabled ? "1" : "0");
   } catch {}
+}
+
+function loadStatsVisibility() {
+  const empty = { hiddenCards: {}, hiddenParts: {} };
+  try {
+    const raw = localStorage.getItem(STATS_VISIBILITY_STORAGE_KEY);
+    if (!raw) return empty;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object") return empty;
+    const hiddenCards = {};
+    if (Array.isArray(parsed.hiddenCards)) {
+      parsed.hiddenCards.forEach((k) => { if (typeof k === "string") hiddenCards[k] = true; });
+    }
+    const hiddenParts = {};
+    if (parsed.hiddenParts && typeof parsed.hiddenParts === "object") {
+      for (const [cardKey, parts] of Object.entries(parsed.hiddenParts)) {
+        if (!Array.isArray(parts) || !parts.length) continue;
+        hiddenParts[cardKey] = {};
+        parts.forEach((p) => { if (typeof p === "string") hiddenParts[cardKey][p] = true; });
+      }
+    }
+    return { hiddenCards, hiddenParts };
+  } catch {}
+  return empty;
+}
+
+function saveStatsVisibility() {
+  try {
+    const hiddenCards = Object.keys(statsVisibility.hiddenCards).filter((k) => statsVisibility.hiddenCards[k]);
+    const hiddenParts = {};
+    for (const [cardKey, map] of Object.entries(statsVisibility.hiddenParts)) {
+      const list = Object.keys(map || {}).filter((p) => map[p]);
+      if (list.length) hiddenParts[cardKey] = list;
+    }
+    localStorage.setItem(STATS_VISIBILITY_STORAGE_KEY, JSON.stringify({ hiddenCards, hiddenParts }));
+  } catch {}
+}
+
+function isStatsCardHidden(cardKey) {
+  return !!(statsVisibility.hiddenCards && statsVisibility.hiddenCards[cardKey]);
+}
+
+function isStatsPartHidden(cardKey, partKey) {
+  return !!(statsVisibility.hiddenParts && statsVisibility.hiddenParts[cardKey] && statsVisibility.hiddenParts[cardKey][partKey]);
+}
+
+function setStatsCardHidden(cardKey, hidden) {
+  if (hidden) statsVisibility.hiddenCards[cardKey] = true;
+  else delete statsVisibility.hiddenCards[cardKey];
+  saveStatsVisibility();
+}
+
+function setStatsPartHidden(cardKey, partKey, hidden) {
+  if (!statsVisibility.hiddenParts[cardKey]) statsVisibility.hiddenParts[cardKey] = {};
+  if (hidden) statsVisibility.hiddenParts[cardKey][partKey] = true;
+  else delete statsVisibility.hiddenParts[cardKey][partKey];
+  if (!Object.keys(statsVisibility.hiddenParts[cardKey]).length) {
+    delete statsVisibility.hiddenParts[cardKey];
+  }
+  saveStatsVisibility();
+}
+
+function countStatsHidden(widgetDefs) {
+  let count = 0;
+  for (const w of widgetDefs) {
+    if (isStatsCardHidden(w.key)) {
+      count++;
+      continue;
+    }
+    for (const p of w.parts) {
+      if (isStatsPartHidden(w.key, p.key)) count++;
+    }
+  }
+  return count;
 }
 
 function loadStatsLayout() {
@@ -7620,7 +7697,142 @@ function setupStatsCanvasDrag(canvas) {
   }
 }
 
-function renderStatsModal() {
+function buildStatsWidgetDefs(m, rarityColors) {
+  const rarityParts = (byRarity, rarities) =>
+    rarities
+      .filter((r) => byRarity[r] && byRarity[r].total > 0)
+      .map((r) => ({ key: `r${r}`, label: `✦${r}`, rarity: r }));
+
+  const visibleRarities = (cardKey, byRarity, rarities) =>
+    rarities.filter((r) => byRarity[r] && byRarity[r].total > 0 && !isStatsPartHidden(cardKey, `r${r}`));
+
+  const euphRarities = [6, 5];
+  const lv60Rarities = [6, 5];
+  const r10Rarities = [6, 5, 4, 3, 2];
+  const patternRarities = [6, 5, 4, 3, 2];
+  const chubeRarities = [6, 5];
+
+  const r10Vis = visibleRarities("r10", m.r10ByRarity, r10Rarities);
+  const showOverInv = !isStatsPartHidden("r10", "overInvestment");
+  const chubeCountVis = visibleRarities("psychubes", m.chubeByRarity, chubeRarities);
+
+  return [
+    {
+      key: "chars",
+      title: t("stats.characters"),
+      parts: [
+        { key: "owned", label: t("stats.ownedAmount") },
+        { key: "chess", label: t("stats.chessRow") || "Chess" },
+      ],
+      body: `
+        ${!isStatsPartHidden("chars", "owned") ? statsBarHtml(t("stats.ownedAmount"), m.characters.hit, m.characters.total, false, m.characters.items) : ""}
+        ${!isStatsPartHidden("chars", "chess") ? statsChessHtml() : ""}
+        <div class="stat-note">${t("stats.includesCollab")}</div>`,
+    },
+    {
+      key: "euphorias",
+      title: t("stats.euphorias"),
+      parts: rarityParts(m.euphoriaByRarity, euphRarities),
+      body: statsRarityBlockHtml("", m.euphoriaByRarity, rarityColors, {
+        rarities: visibleRarities("euphorias", m.euphoriaByRarity, euphRarities),
+        groupTitle: t("stats.euphorias"),
+      }),
+    },
+    {
+      key: "maxLevel",
+      title: t("stats.maxLevel"),
+      parts: rarityParts(m.lv60ByRarity, lv60Rarities),
+      body: statsRarityBlockHtml("", m.lv60ByRarity, rarityColors, {
+        rarities: visibleRarities("maxLevel", m.lv60ByRarity, lv60Rarities),
+        groupTitle: t("stats.maxLevel"),
+      }),
+    },
+    {
+      key: "r10",
+      title: t("stats.totalR10"),
+      parts: [
+        ...rarityParts(m.r10ByRarity, r10Rarities),
+        { key: "overInvestment", label: t("stats.overInvestment") },
+      ],
+      body: `
+        ${r10Vis.length ? statsRarityBlockHtml("", m.r10ByRarity, rarityColors, { rarities: r10Vis, groupTitle: t("stats.totalR10") }) : ""}
+        ${r10Vis.length && showOverInv ? '<div class="stat-row-divider"></div>' : ""}
+        ${showOverInv ? statsValueRowHtml(t("stats.overInvestment"), m.overInvested.count, m.overInvested.items) : ""}`,
+    },
+    {
+      key: "pattern",
+      title: t("stats.patternUnlocked"),
+      parts: rarityParts(m.patternByRarity, patternRarities),
+      body: statsRarityBlockHtml("", m.patternByRarity, rarityColors, {
+        rarities: visibleRarities("pattern", m.patternByRarity, patternRarities),
+        groupTitle: t("stats.patternUnlocked"),
+      }),
+    },
+    {
+      key: "psychubes",
+      title: t("stats.psychubes"),
+      parts: [
+        { key: "owned", label: t("stats.ownedPsychube") },
+        { key: "special", label: t("stats.specialChubes") || "Gluttony / Greed" },
+        ...rarityParts(m.chubeByRarity, chubeRarities),
+      ],
+      body: `
+        ${!isStatsPartHidden("psychubes", "owned") ? statsBarHtml(t("stats.ownedPsychube"), m.chubeOwned.hit, m.chubeOwned.total, false, m.chubeOwned.items) : ""}
+        ${!isStatsPartHidden("psychubes", "special") ? statsSpecialChubesHtml() : ""}
+        ${chubeCountVis.length ? statsRarityBlockHtml(t("stats.chubeCount"), m.chubeByRarity, rarityColors, { rarities: chubeCountVis, groupTitle: t("stats.chubeCount") }) : ""}`,
+    },
+    {
+      key: "chubeLv60",
+      title: t("stats.chubeLv60"),
+      parts: rarityParts(m.chubeLv60, chubeRarities),
+      body: statsRarityBlockHtml("", m.chubeLv60, rarityColors, {
+        rarities: visibleRarities("chubeLv60", m.chubeLv60, chubeRarities),
+        groupTitle: t("stats.chubeLv60"),
+      }),
+    },
+    {
+      key: "chubeAmp",
+      title: t("stats.chubeAmp"),
+      parts: rarityParts(m.chubeAmpMax, chubeRarities),
+      body: statsRarityBlockHtml("", m.chubeAmpMax, rarityColors, {
+        rarities: visibleRarities("chubeAmp", m.chubeAmpMax, chubeRarities),
+        groupTitle: t("stats.chubeAmp"),
+      }),
+    },
+  ];
+}
+
+function renderStatsFilterMenuHtml(widgetDefs) {
+  const hiddenCount = countStatsHidden(widgetDefs);
+  const groupsHtml = widgetDefs
+    .map((w) => {
+      const cardHidden = isStatsCardHidden(w.key);
+      const partsHtml = w.parts
+        .map((p) => {
+          const partHidden = isStatsPartHidden(w.key, p.key);
+          return `<button type="button" class="stats-filter-chip${partHidden ? "" : " is-on"}" data-filter-card="${escapeHtml(w.key)}" data-filter-part="${escapeHtml(p.key)}" aria-pressed="${partHidden ? "false" : "true"}">${escapeHtml(p.label)}</button>`;
+        })
+        .join("");
+      return `
+        <div class="stats-filter-group${cardHidden ? " is-card-hidden" : ""}">
+          <label class="stats-filter-card-row">
+            <input type="checkbox" class="stats-filter-card-cb" data-filter-card="${escapeHtml(w.key)}" ${cardHidden ? "" : "checked"} />
+            <span class="stats-filter-card-name">${escapeHtml(w.title)}</span>
+          </label>
+          ${partsHtml ? `<div class="stats-filter-parts">${partsHtml}</div>` : ""}
+        </div>`;
+    })
+    .join("");
+  return `
+    <div class="stats-filter-head">
+      <span class="stats-filter-title">${escapeHtml(t("stats.filter") || "Filter")}</span>
+      <button type="button" class="stats-filter-reset" id="stats-filter-show-all" ${hiddenCount === 0 ? "disabled" : ""}>${escapeHtml(t("stats.showAll") || "Show all")}</button>
+    </div>
+    <div class="stats-filter-list">${groupsHtml}</div>`;
+}
+
+function renderStatsModal(opts) {
+  const keepFilterOpen = !!(opts && opts.keepFilterOpen);
   const host = document.getElementById("stats-content");
   if (!host) return;
   closeStatsPopover();
@@ -7636,59 +7848,11 @@ function renderStatsModal() {
     2: app.portraitColorR2 || "#496441",
   };
 
-  const widgets = [
-    {
-      key: "chars",
-      title: t("stats.characters"),
-      body: `
-        ${statsBarHtml(t("stats.ownedAmount"), m.characters.hit, m.characters.total, false, m.characters.items)}
-        ${statsChessHtml()}
-        <div class="stat-note">${t("stats.includesCollab")}</div>`,
-    },
-    {
-      key: "euphorias",
-      title: t("stats.euphorias"),
-      body: statsRarityBlockHtml("", m.euphoriaByRarity, rarityColors, { rarities: [6, 5], groupTitle: t("stats.euphorias") }),
-    },
-    {
-      key: "maxLevel",
-      title: t("stats.maxLevel"),
-      body: statsRarityBlockHtml("", m.lv60ByRarity, rarityColors, { rarities: [6, 5], groupTitle: t("stats.maxLevel") }),
-    },
-    {
-      key: "r10",
-      title: t("stats.totalR10"),
-      body: `
-        ${statsRarityBlockHtml("", m.r10ByRarity, rarityColors, { groupTitle: t("stats.totalR10") })}
-        <div class="stat-row-divider"></div>
-        ${statsValueRowHtml(t("stats.overInvestment"), m.overInvested.count, m.overInvested.items)}`,
-    },
-    {
-      key: "pattern",
-      title: t("stats.patternUnlocked"),
-      body: statsRarityBlockHtml("", m.patternByRarity, rarityColors, { groupTitle: t("stats.patternUnlocked") }),
-    },
-    {
-      key: "psychubes",
-      title: t("stats.psychubes"),
-      body: `
-        ${statsBarHtml(t("stats.ownedPsychube"), m.chubeOwned.hit, m.chubeOwned.total, false, m.chubeOwned.items)}
-        ${statsSpecialChubesHtml()}
-        ${statsRarityBlockHtml(t("stats.chubeCount"), m.chubeByRarity, rarityColors, { rarities: [6, 5], groupTitle: t("stats.chubeCount") })}`,
-    },
-    {
-      key: "chubeLv60",
-      title: t("stats.chubeLv60"),
-      body: statsRarityBlockHtml("", m.chubeLv60, rarityColors, { rarities: [6, 5], groupTitle: t("stats.chubeLv60") }),
-    },
-    {
-      key: "chubeAmp",
-      title: t("stats.chubeAmp"),
-      body: statsRarityBlockHtml("", m.chubeAmpMax, rarityColors, { rarities: [6, 5], groupTitle: t("stats.chubeAmp") }),
-    },
-  ];
+  const widgets = buildStatsWidgetDefs(m, rarityColors);
+  const visibleWidgets = widgets.filter((w) => !isStatsCardHidden(w.key));
+  const hiddenCount = countStatsHidden(widgets);
 
-  const cardsHtml = widgets
+  const cardsHtml = visibleWidgets
     .map((w) => {
       const pos = statsWidgetLayout && statsWidgetLayout[w.key];
       const posStyle = pos ? `left: ${pos.x}px; top: ${pos.y}px; z-index: ${pos.z};` : "";
@@ -7707,6 +7871,16 @@ function renderStatsModal() {
 
   host.innerHTML = `
     <div class="home-canvas-bar">
+      <div class="stats-filter-wrap">
+        <button type="button" class="home-reset-btn stats-filter-btn${hiddenCount > 0 || keepFilterOpen ? " is-active" : ""}" id="stats-filter-btn" aria-expanded="${keepFilterOpen ? "true" : "false"}" aria-haspopup="true">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+          <span>${escapeHtml(t("stats.filter") || "Filter")}</span>
+          ${hiddenCount > 0 ? `<span class="stats-filter-badge">${hiddenCount}</span>` : ""}
+        </button>
+        <div class="stats-filter-menu" id="stats-filter-menu" ${keepFilterOpen ? "" : "hidden"}>
+          ${renderStatsFilterMenuHtml(widgets)}
+        </div>
+      </div>
       <button type="button" class="home-reset-btn${statsSnapEnabled ? " is-active" : ""}" id="stats-snap-toggle" aria-pressed="${statsSnapEnabled ? "true" : "false"}">${escapeHtml(t("stats.alignToggle") || "Align Toggle")}</button>
       <button type="button" class="home-reset-btn" id="stats-reset-layout">${escapeHtml(t("home.resetLayout") || "Reset layout")}</button>
     </div>
@@ -7715,8 +7889,17 @@ function renderStatsModal() {
     </div>`;
 
   const canvas = host.querySelector("#stats-canvas");
-  const missingAny = widgets.some((w) => !statsWidgetLayout || !statsWidgetLayout[w.key]);
-  if (missingAny) statsWidgetLayout = getStatsDefaultLayout(canvas);
+  if (!statsWidgetLayout) {
+    statsWidgetLayout = getStatsDefaultLayout(canvas);
+  } else {
+    const missing = visibleWidgets.filter((w) => !statsWidgetLayout[w.key]);
+    if (missing.length) {
+      const defaults = getStatsDefaultLayout(canvas);
+      missing.forEach((w) => {
+        if (defaults[w.key]) statsWidgetLayout[w.key] = defaults[w.key];
+      });
+    }
+  }
   applyStatsCanvasLayout(canvas);
   setupStatsCanvasDrag(canvas);
 
@@ -7739,6 +7922,75 @@ function renderStatsModal() {
     if (btn.contains(e.relatedTarget)) return;
     scheduleStatsPopoverClose();
   });
+
+  const filterBtn = host.querySelector("#stats-filter-btn");
+  const filterMenu = host.querySelector("#stats-filter-menu");
+  const setFilterOpen = (open) => {
+    if (!filterBtn || !filterMenu) return;
+    filterMenu.hidden = !open;
+    filterBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    filterBtn.classList.toggle("is-active", open || countStatsHidden(widgets) > 0);
+  };
+  if (filterBtn && filterMenu) {
+    filterBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setFilterOpen(filterMenu.hidden);
+    });
+    filterMenu.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const showAll = e.target.closest("#stats-filter-show-all");
+      if (showAll) {
+        statsVisibility = { hiddenCards: {}, hiddenParts: {} };
+        saveStatsVisibility();
+        renderStatsModal({ keepFilterOpen: true });
+        return;
+      }
+      const chip = e.target.closest(".stats-filter-chip");
+      if (chip) {
+        const cardKey = chip.dataset.filterCard;
+        const partKey = chip.dataset.filterPart;
+        if (cardKey && partKey) {
+          setStatsPartHidden(cardKey, partKey, !isStatsPartHidden(cardKey, partKey));
+          renderStatsModal({ keepFilterOpen: true });
+        }
+      }
+    });
+    filterMenu.addEventListener("change", (e) => {
+      const cb = e.target.closest(".stats-filter-card-cb");
+      if (!cb) return;
+      const cardKey = cb.dataset.filterCard;
+      if (cardKey) {
+        setStatsCardHidden(cardKey, !cb.checked);
+        renderStatsModal({ keepFilterOpen: true });
+      }
+    });
+  }
+
+  if (!statsFilterGlobalBound) {
+    statsFilterGlobalBound = true;
+    document.addEventListener("click", (e) => {
+      const menu = document.getElementById("stats-filter-menu");
+      const btn = document.getElementById("stats-filter-btn");
+      if (!menu || menu.hidden) return;
+      if (menu.contains(e.target) || (btn && btn.contains(e.target))) return;
+      menu.hidden = true;
+      if (btn) {
+        btn.setAttribute("aria-expanded", "false");
+        if (!btn.querySelector(".stats-filter-badge")) btn.classList.remove("is-active");
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      const menu = document.getElementById("stats-filter-menu");
+      const btn = document.getElementById("stats-filter-btn");
+      if (!menu || menu.hidden) return;
+      menu.hidden = true;
+      if (btn) {
+        btn.setAttribute("aria-expanded", "false");
+        if (!btn.querySelector(".stats-filter-badge")) btn.classList.remove("is-active");
+      }
+    });
+  }
 
   const snapBtn = host.querySelector("#stats-snap-toggle");
   if (snapBtn) {
