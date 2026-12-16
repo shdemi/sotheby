@@ -7278,10 +7278,26 @@ function setupStatsChessTooltip() {
 }
 
 const STATS_LAYOUT_STORAGE_KEY = "r1999_stats_layout_v2";
+const STATS_SNAP_STORAGE_KEY = "r1999_stats_snap_v1";
 let statsWidgetLayout = loadStatsLayout();
 // Until a card is dragged the layout follows the window and is never saved.
 let statsLayoutIsCustom = !!statsWidgetLayout;
+let statsSnapEnabled = loadStatsSnapSetting();
 let statsResizeBound = false;
+
+function loadStatsSnapSetting() {
+  try {
+    const raw = localStorage.getItem(STATS_SNAP_STORAGE_KEY);
+    if (raw === "0") return false;
+  } catch {}
+  return true;
+}
+
+function saveStatsSnapSetting() {
+  try {
+    localStorage.setItem(STATS_SNAP_STORAGE_KEY, statsSnapEnabled ? "1" : "0");
+  } catch {}
+}
 
 function loadStatsLayout() {
   try {
@@ -7334,6 +7350,8 @@ function getStatsDefaultLayout(canvas) {
   const cardW = 340;
   const canvasW = canvas.clientWidth || Math.max(340, window.innerWidth - 84);
   const cols = Math.max(1, Math.min(3, Math.floor((canvasW + gap) / (cardW + gap))));
+  const totalW = cols * cardW + (cols - 1) * gap;
+  const startX = Math.max(0, Math.round((canvasW - totalW) / 2));
   const els = new Map(
     Array.from(canvas.querySelectorAll(".stats-widget[data-widget]")).map((el) => [el.dataset.widget, el])
   );
@@ -7344,7 +7362,7 @@ function getStatsDefaultLayout(canvas) {
       colKeys.forEach((key) => {
         const el = els.get(key);
         if (!el) return;
-        layout[key] = { x: colIdx * (cardW + gap), y, z: z++ };
+        layout[key] = { x: startX + colIdx * (cardW + gap), y, z: z++ };
         y += (el.offsetHeight || 120) + gap;
       });
     });
@@ -7358,30 +7376,74 @@ function getStatsDefaultLayout(canvas) {
     for (let c = 1; c < cols; c++) {
       if (colHeights[c] < colHeights[bestCol]) bestCol = c;
     }
-    layout[key] = { x: bestCol * (cardW + gap), y: colHeights[bestCol], z: idx + 1 };
+    layout[key] = { x: startX + bestCol * (cardW + gap), y: colHeights[bestCol], z: idx + 1 };
     colHeights[bestCol] += (el.offsetHeight || 120) + gap;
   });
   return layout;
+}
+
+function autoAlignStatsLayout(canvas) {
+  if (!canvas || window.innerWidth <= 768) return;
+  const gap = 18;
+  const cardW = 340;
+  const canvasW = canvas.clientWidth || 1000;
+  const maxCols = Math.max(1, Math.min(3, Math.floor((canvasW + gap) / (cardW + gap))));
+  const cards = Array.from(canvas.querySelectorAll(".stats-widget[data-widget]"));
+  if (!cards.length) return;
+
+  const refTotalW = maxCols * cardW + (maxCols - 1) * gap;
+  const refStartX = Math.max(0, Math.round((canvasW - refTotalW) / 2));
+  const refColX = Array.from({ length: maxCols }, (_, i) => refStartX + i * (cardW + gap));
+
+  const buckets = Array.from({ length: maxCols }, () => []);
+  cards.forEach((el, domIdx) => {
+    const key = el.dataset.widget;
+    const x = parseFloat(el.style.left) || 0;
+    const y = parseFloat(el.style.top) || 0;
+    let bestCol = 0;
+    let bestDist = Infinity;
+    for (let c = 0; c < maxCols; c++) {
+      const dist = Math.abs(x - refColX[c]);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestCol = c;
+      }
+    }
+    buckets[bestCol].push({ el, key, x, y, domIdx });
+  });
+
+  const usedBuckets = buckets.filter((b) => b.length > 0);
+  const usedCols = usedBuckets.length || 1;
+  const totalW = usedCols * cardW + (usedCols - 1) * gap;
+  const startX = Math.max(0, Math.round((canvasW - totalW) / 2));
+
+  if (!statsWidgetLayout) statsWidgetLayout = {};
+  let z = 1;
+  usedBuckets.forEach((colCards, colIdx) => {
+    colCards.sort((a, b) => a.y - b.y || a.x - b.x || a.domIdx - b.domIdx);
+    const colX = startX + colIdx * (cardW + gap);
+    let y = 0;
+    colCards.forEach((item) => {
+      statsWidgetLayout[item.key] = { x: colX, y, z: z++ };
+      y += (item.el.offsetHeight || 120) + gap;
+    });
+  });
+
+  saveStatsLayout();
+  applyStatsCanvasLayout(canvas);
 }
 
 function applyStatsCanvasLayout(canvas) {
   if (!canvas) return;
   if (window.innerWidth <= 768) {
     canvas.style.minHeight = "";
+    canvas.parentElement.classList.remove("is-flow");
     return;
   }
+  canvas.parentElement.classList.remove("is-flow");
   const canvasW = canvas.clientWidth || 1000;
-  // A layout saved on a wider window does not fit here: pack the cards instead,
-  // without touching what was saved.
   if (!statsLayoutIsCustom) statsWidgetLayout = getStatsDefaultLayout(canvas);
-  const saved = statsWidgetLayout || {};
-  const cards = Array.from(canvas.querySelectorAll(".stats-widget[data-widget]"));
-  const overflows = cards.some((el) => {
-    const pos = saved[el.dataset.widget];
-    return pos && pos.x > Math.max(0, canvasW - el.offsetWidth);
-  });
-  canvas.parentElement.classList.toggle("is-flow", overflows);
-  const layout = overflows ? getStatsDefaultLayout(canvas) : saved;
+  const layout = statsWidgetLayout || {};
   let maxBottom = 520;
   canvas.querySelectorAll(".stats-widget[data-widget]").forEach((el) => {
     const key = el.dataset.widget;
@@ -7400,11 +7462,114 @@ function applyStatsCanvasLayout(canvas) {
 
 function setupStatsCanvasDrag(canvas) {
   if (!canvas) return;
+
+  const vGuideEl = document.createElement("div");
+  vGuideEl.className = "stats-align-guide is-vertical";
+  vGuideEl.style.display = "none";
+  const hGuideEl = document.createElement("div");
+  hGuideEl.className = "stats-align-guide is-horizontal";
+  hGuideEl.style.display = "none";
+  canvas.appendChild(vGuideEl);
+  canvas.appendChild(hGuideEl);
+
+  const hideGuides = () => {
+    vGuideEl.style.display = "none";
+    hGuideEl.style.display = "none";
+  };
+
+  const showGuides = (vGuide, hGuide) => {
+    if (vGuide) {
+      vGuideEl.style.left = `${Math.round(vGuide.pos)}px`;
+      vGuideEl.style.top = `${Math.round(vGuide.start)}px`;
+      vGuideEl.style.height = `${Math.max(0, Math.round(vGuide.end - vGuide.start))}px`;
+      vGuideEl.style.display = "block";
+    } else {
+      vGuideEl.style.display = "none";
+    }
+    if (hGuide) {
+      hGuideEl.style.top = `${Math.round(hGuide.pos)}px`;
+      hGuideEl.style.left = `${Math.round(hGuide.start)}px`;
+      hGuideEl.style.width = `${Math.max(0, Math.round(hGuide.end - hGuide.start))}px`;
+      hGuideEl.style.display = "block";
+    } else {
+      hGuideEl.style.display = "none";
+    }
+  };
+
+  const computeSnap = (rawX, rawY, w, h, siblings, canvasW, maxX) => {
+    const threshold = 10;
+    const gap = 18;
+    let x = Math.min(Math.max(0, rawX), maxX);
+    let y = Math.max(0, rawY);
+
+    let bestDx = threshold + 1;
+    let snapX = x;
+    let vGuide = null;
+    const tryX = (targetX, lineX, spanStart, spanEnd) => {
+      if (targetX < 0 || targetX > maxX) return;
+      const dist = Math.abs(x - targetX);
+      if (dist < bestDx) {
+        bestDx = dist;
+        snapX = targetX;
+        vGuide = { pos: lineX, start: spanStart, end: spanEnd };
+      }
+    };
+
+    const centerTargetX = Math.round((canvasW - w) / 2);
+    tryX(centerTargetX, canvasW / 2, 0, Math.max(canvas.offsetHeight, y + h));
+
+    for (const s of siblings) {
+      const spanStart = Math.min(y, s.t);
+      const spanEnd = Math.max(y + h, s.b);
+      tryX(s.l, s.l, spanStart, spanEnd);
+      tryX(s.r - w, s.r, spanStart, spanEnd);
+      tryX(Math.round(s.cx - w / 2), s.cx, spanStart, spanEnd);
+      tryX(s.r + gap, s.r + gap, spanStart, spanEnd);
+      tryX(s.l - gap - w, s.l - gap, spanStart, spanEnd);
+    }
+
+    x = snapX;
+
+    let bestDy = threshold + 1;
+    let snapY = y;
+    let hGuide = null;
+    const tryY = (targetY, lineY, spanStart, spanEnd) => {
+      if (targetY < 0) return;
+      const dist = Math.abs(y - targetY);
+      if (dist < bestDy) {
+        bestDy = dist;
+        snapY = targetY;
+        hGuide = { pos: lineY, start: spanStart, end: spanEnd };
+      }
+    };
+
+    tryY(0, 0, 0, canvasW);
+
+    for (const s of siblings) {
+      const spanStart = Math.min(x, s.l);
+      const spanEnd = Math.max(x + w, s.r);
+      tryY(s.t, s.t, spanStart, spanEnd);
+      tryY(s.b - h, s.b, spanStart, spanEnd);
+      tryY(Math.round(s.cy - h / 2), s.cy, spanStart, spanEnd);
+      tryY(s.b + gap, s.b + gap, spanStart, spanEnd);
+      tryY(s.t - gap - h, s.t - gap, spanStart, spanEnd);
+    }
+
+    y = snapY;
+
+    if (vGuide && vGuide.pos !== canvasW / 2) {
+      vGuide.start = Math.min(vGuide.start, y);
+      vGuide.end = Math.max(vGuide.end, y + h);
+    }
+
+    return { x, y, vGuide, hGuide };
+  };
+
   canvas.querySelectorAll(".stats-widget[data-widget]").forEach((widget) => {
     const handle = widget.querySelector(".home-widget-handle");
     if (!handle) return;
     handle.addEventListener("pointerdown", (e) => {
-      if (window.innerWidth <= 768 || canvas.parentElement.classList.contains("is-flow")) return;
+      if (window.innerWidth <= 768) return;
       if (e.button !== 0) return;
       if (e.target.closest("button, a, input")) return;
 
@@ -7412,6 +7577,7 @@ function setupStatsCanvasDrag(canvas) {
       if (!key || !statsWidgetLayout || !statsWidgetLayout[key]) return;
 
       e.preventDefault();
+      closeStatsPopover(true);
       let maxZ = 1;
       for (const k of Object.keys(statsWidgetLayout)) {
         if ((statsWidgetLayout[k].z || 1) > maxZ) maxZ = statsWidgetLayout[k].z;
@@ -7424,8 +7590,18 @@ function setupStatsCanvasDrag(canvas) {
       const startY = e.clientY;
       const origX = parseFloat(widget.style.left) || 0;
       const origY = parseFloat(widget.style.top) || 0;
-      const canvasW = canvas.clientWidth || 1000;
-      const maxX = Math.max(0, canvasW - widget.offsetWidth);
+      const cardW = widget.offsetWidth;
+      const cardH = widget.offsetHeight;
+
+      const siblings = [];
+      canvas.querySelectorAll(".stats-widget[data-widget]").forEach((other) => {
+        if (other === widget) return;
+        const l = parseFloat(other.style.left) || 0;
+        const t = parseFloat(other.style.top) || 0;
+        const w = other.offsetWidth;
+        const h = other.offsetHeight;
+        siblings.push({ l, t, w, h, r: l + w, b: t + h, cx: l + w / 2, cy: t + h / 2 });
+      });
 
       try {
         handle.setPointerCapture(e.pointerId);
@@ -7436,33 +7612,48 @@ function setupStatsCanvasDrag(canvas) {
       let curY = origY;
 
       const onMove = (ev) => {
+        const canvasW = canvas.clientWidth || 1000;
+        const maxX = Math.max(0, canvasW - cardW);
         const rawX = origX + (ev.clientX - startX);
         const rawY = origY + (ev.clientY - startY);
-        curX = Math.min(Math.max(0, rawX), maxX);
-        curY = Math.min(Math.max(0, rawY), 2200);
+        if (statsSnapEnabled && !ev.altKey) {
+          const snapped = computeSnap(rawX, rawY, cardW, cardH, siblings, canvasW, maxX);
+          curX = snapped.x;
+          curY = snapped.y;
+          showGuides(snapped.vGuide, snapped.hGuide);
+        } else {
+          curX = Math.min(Math.max(0, rawX), maxX);
+          curY = Math.max(0, rawY);
+          hideGuides();
+        }
         const dx = curX - origX;
         const dy = curY - origY;
         widget.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(1.015)`;
-        const neededH = Math.max(520, curY + widget.offsetHeight + 24);
+        const neededH = Math.max(520, curY + cardH + 24);
         if (neededH > (parseFloat(canvas.style.minHeight) || 0)) {
           canvas.style.minHeight = `${neededH}px`;
         }
       };
 
       const onUp = () => {
-        const snappedX = Math.min(Math.max(0, Math.round(curX / 8) * 8), maxX);
-        const snappedY = Math.min(Math.max(0, Math.round(curY / 8) * 8), 2200);
-        statsWidgetLayout[key].x = snappedX;
-        statsWidgetLayout[key].y = snappedY;
+        hideGuides();
+        const canvasW = canvas.clientWidth || 1000;
+        const maxX = Math.max(0, canvasW - cardW);
+        const finalX = Math.min(Math.max(0, Math.round(curX)), maxX);
+        const finalY = Math.max(0, Math.round(curY));
+        statsWidgetLayout[key].x = finalX;
+        statsWidgetLayout[key].y = finalY;
+        // Commit the final position while `.is-dragging` still suppresses left/top/transform transitions.
         widget.style.transform = "";
-        widget.style.left = `${snappedX}px`;
-        widget.style.top = `${snappedY}px`;
+        widget.style.left = `${finalX}px`;
+        widget.style.top = `${finalY}px`;
+        void widget.offsetWidth;
         widget.classList.remove("is-dragging");
         handle.removeEventListener("pointermove", onMove);
         handle.removeEventListener("pointerup", onUp);
         handle.removeEventListener("pointercancel", onUp);
-        applyStatsCanvasLayout(canvas);
         saveStatsLayout();
+        applyStatsCanvasLayout(canvas);
       };
 
       handle.addEventListener("pointermove", onMove);
@@ -7568,6 +7759,8 @@ function renderStatsModal() {
 
   host.innerHTML = `
     <div class="home-canvas-bar">
+      <button type="button" class="home-reset-btn${statsSnapEnabled ? " is-active" : ""}" id="stats-snap-toggle" aria-pressed="${statsSnapEnabled ? "true" : "false"}">${escapeHtml(t("stats.snapGuides") || "Snap guides")}</button>
+      <button type="button" class="home-reset-btn" id="stats-auto-align">${escapeHtml(t("stats.autoAlign") || "Auto align")}</button>
       <button type="button" class="home-reset-btn" id="stats-reset-layout">${escapeHtml(t("home.resetLayout") || "Reset layout")}</button>
     </div>
     <div class="home-canvas stats-canvas" id="stats-canvas">
@@ -7600,9 +7793,28 @@ function renderStatsModal() {
     scheduleStatsPopoverClose();
   });
 
+  const snapBtn = host.querySelector("#stats-snap-toggle");
+  if (snapBtn) {
+    snapBtn.addEventListener("click", () => {
+      statsSnapEnabled = !statsSnapEnabled;
+      saveStatsSnapSetting();
+      snapBtn.classList.toggle("is-active", statsSnapEnabled);
+      snapBtn.setAttribute("aria-pressed", statsSnapEnabled ? "true" : "false");
+    });
+  }
+
+  const alignBtn = host.querySelector("#stats-auto-align");
+  if (alignBtn) {
+    alignBtn.addEventListener("click", () => {
+      closeStatsPopover(true);
+      autoAlignStatsLayout(canvas);
+    });
+  }
+
   const resetBtn = host.querySelector("#stats-reset-layout");
   if (resetBtn) {
     resetBtn.addEventListener("click", () => {
+      closeStatsPopover(true);
       statsLayoutIsCustom = false;
       localStorage.removeItem(STATS_LAYOUT_STORAGE_KEY);
       applyStatsCanvasLayout(canvas);

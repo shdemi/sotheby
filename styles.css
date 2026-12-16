@@ -23151,6 +23151,8 @@ body.modal-open {
 .home-canvas-bar {
   display: flex;
   justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-bottom: 8px;
 }
 
@@ -23172,6 +23174,29 @@ body.modal-open {
   color: #FFE5A0;
   border-color: rgba(230, 217, 166, 0.35);
   background: rgba(var(--s-0e0e0e), 0.8);
+}
+
+.home-reset-btn.is-active {
+  color: #FFE5A0;
+  border-color: rgba(230, 217, 166, 0.45);
+  background: rgba(230, 217, 166, 0.12);
+}
+
+.stats-align-guide {
+  position: absolute;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.85;
+}
+
+.stats-align-guide.is-vertical {
+  width: 0;
+  border-left: 1px dashed #E6D9A6;
+}
+
+.stats-align-guide.is-horizontal {
+  height: 0;
+  border-top: 1px dashed #E6D9A6;
 }
 
 .home-canvas {
