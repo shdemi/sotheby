@@ -1644,6 +1644,15 @@ function isCharacterExcluded(name, item) {
 
 // Initial Setup
 async function initApp() {
+  // Draw the saved navbar order, group lines and Vertical / Icon Only look before the data
+  // loads, so the bar does not jump once everything below has finished.
+  try {
+    loadNavCustomState();
+    applyNavbarCustomization();
+    loadNavViewState();
+    applyNavbarView();
+    requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove("nav-preload")));
+  } catch (_) {}
   try {
     const [rarityRes, arcanistRes, futureRes, excludeRes, afflatusRes, resoShapeRes, shapePatternRes, i18nRes, nameMapRes, psychubeRes, collabRes, nameTransferRes, teamArchRes, guideBuildsRes, guideRotationsRes, guideSkillsRes, guideProgRes, creditsRes, itemsRes, matsReqRes, itemFormulasRes, charProfilesRes, patternCostsRes, charSkillsRes, charEuphoriasRes, skillGlossaryRes, tierlistRes, archetypeTierlistRes, psychubeTierlistRes, maneBulletinRes, farmShopRes, psychubesDataRes, psychubeKeyMapRes, codeRewardsRes, eventShopRes, levelCostsRes, farmStagesRes, bannersRes, gachaRes, eventsRes] = await Promise.all([
       fetch("data/characters_by_rarity.json"),
@@ -1653,7 +1662,7 @@ async function initApp() {
       fetch("data/characters_by_afflatus.json").catch(() => null),
       fetch("data/character_reso_shape.json").catch(() => null),
       fetch("data/shape_patterns.json").catch(() => null),
-      fetch("content/i18n.json?v=20261217t").catch(() => null),
+      fetch("content/i18n.json?v=20261217u").catch(() => null),
       fetch("data/name_map.json").catch(() => null),
       fetch("data/psychube_id.json").catch(() => null),
       fetch("data/collab_character.json").catch(() => null),

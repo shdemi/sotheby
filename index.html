@@ -28,6 +28,8 @@
     html[data-preboot-board] #home-wrapper { display: none !important; }
     html[data-preboot-board] #btn-home.active { background: transparent !important; border-color: transparent !important; box-shadow: none !important; }
     html.nav-preload *, html.nav-preload *::before, html.nav-preload *::after { transition: none !important; }
+    /* app.js reorders the nav buttons and adds the group lines; keep them hidden until then so they do not jump. */
+    html.nav-preload #navbar-nav > * { visibility: hidden; }
   </style>
   <script>
     try {
@@ -333,6 +335,13 @@
       </div>
     </div>
   </header>
+  <script>
+    // The side bar starts under the top bar: give it the real height now, not after app.js loads.
+    try {
+      const hdr = document.getElementById("top-controls");
+      if (hdr && document.body.classList.contains("nav-vertical")) document.documentElement.style.setProperty("--nav-top-h", Math.round(hdr.getBoundingClientRect().height) + "px");
+    } catch {}
+  </script>
 
   <!-- Home Board & Dedicated Sub-toolbar (Default landing board) -->
   <section class="showcase-wrapper home-wrapper" id="home-wrapper">
@@ -3011,7 +3020,7 @@
 
   <div id="bgm-yt-host" class="bgm-yt-host" aria-hidden="true"></div>
 
-  <script src="app.js?v=20261217w"></script>
+  <script src="app.js?v=20261217x"></script>
   <script src="timeline.js?v=20261217s"></script>
   <script src="filters.js?v=20261208b"></script>
   <script src="tracker.js?v=20261213b"></script>
