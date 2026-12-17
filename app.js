@@ -27348,7 +27348,7 @@ function timelineCardHtml(b, addedSet) {
   const canPlan = b.server === "global" && !CALC_SKIP_TYPES.has(b.type) && b.start && (b.end || b.start) >= calcToday();
   const inPlan = addedSet.has(b.id);
   const planBtn = canPlan
-    ? `<button type="button" class="timeline-plan-btn${inPlan ? " is-added" : ""}" data-plan-id="${escapeHtml(b.id)}"${inPlan ? " disabled" : ""}>${escapeHtml(inPlan ? (t("timeline.addedToPlan") || "In Plan") : (t("timeline.addToPlan") || "+Plan"))}</button>`
+    ? timelinePlanButtonHtml(b.id, inPlan)
     : "";
 
   const versionTag = typeof calcVersionTag === "function" ? calcVersionTag(b) : (b.version ? `v${b.version}` : "");
@@ -27578,13 +27578,28 @@ function renderTimeline() {
 }
 
 /** Draw the timeline again without losing the date in the middle of the screen. */
-/** The +Plan / In Plan buttons already on the page follow the Pull Planner's list. */
+/** One plan button for a banner: +Plan, or Remove from Plan once it is in the Pull Planner. */
+function timelinePlanButtonHtml(id, inPlan, domId) {
+  const label = t(inPlan ? "timeline.removeFromPlan" : "timeline.addToPlan") || (inPlan ? "Remove from Plan" : "+Plan");
+  return `<button type="button" class="timeline-plan-btn${inPlan ? " is-added" : ""}"${domId ? ` id="${domId}"` : ""} data-plan-id="${escapeHtml(id)}" aria-pressed="${inPlan}">${escapeHtml(label)}</button>`;
+}
+
+/** Add the banner to the Pull Planner, or take it out if it is already there. */
+function toggleTimelinePlan(id) {
+  if (!id || typeof calcAddBanner !== "function") return;
+  if (calcList.includes(id)) calcRemoveBanner(id);
+  else calcAddBanner(id);
+  if (typeof activeBoard !== "undefined" && activeBoard === "planner" && typeof renderPlanner === "function") renderPlanner();
+}
+
+/** The +Plan / Remove from Plan buttons already on the page follow the Pull Planner's list. */
 function syncTimelinePlanButtons() {
   document.querySelectorAll(".timeline-plan-btn[data-plan-id]").forEach((btn) => {
     const inPlan = calcList.includes(btn.dataset.planId);
     btn.classList.toggle("is-added", inPlan);
-    btn.disabled = inPlan;
-    btn.textContent = t(inPlan ? "timeline.addedToPlan" : "timeline.addToPlan");
+    btn.disabled = false;
+    btn.setAttribute("aria-pressed", String(inPlan));
+    btn.textContent = t(inPlan ? "timeline.removeFromPlan" : "timeline.addToPlan");
   });
 }
 
@@ -28151,9 +28166,7 @@ function openTimelineDetail(bannerId) {
     ${timelineDoneCheckHtml(b)}
     ${canPlan ? `
       <div style="display:flex;justify-content:flex-end;">
-        <button type="button" class="timeline-plan-btn${inPlan ? " is-added" : ""}" id="timeline-detail-plan-btn" data-plan-id="${escapeHtml(b.id)}"${inPlan ? " disabled" : ""}>
-          ${escapeHtml(inPlan ? (t("timeline.addedToPlan") || "In Plan") : (t("timeline.addToPlan") || "+Plan"))}
-        </button>
+        ${timelinePlanButtonHtml(b.id, inPlan, "timeline-detail-plan-btn")}
       </div>` : ""}
   `;
   modal.style.display = "flex";
@@ -29491,7 +29504,7 @@ function setupTimelineListeners() {
       if (planBtn) {
         e.stopPropagation();
         if (typeof calcAddBanner === "function") {
-          calcAddBanner(planBtn.dataset.planId);
+          toggleTimelinePlan(planBtn.dataset.planId);
           renderTimeline();
         }
         return;
@@ -29520,9 +29533,7 @@ function setupTimelineListeners() {
         return;
       }
       const planBtn = e.target.closest("#timeline-detail-plan-btn[data-plan-id]");
-      if (planBtn && typeof calcAddBanner === "function") {
-        calcAddBanner(planBtn.dataset.planId);
-      }
+      if (planBtn) toggleTimelinePlan(planBtn.dataset.planId);
     });
   }
 

@@ -24683,7 +24683,18 @@ body.modal-open {
   border-color: rgba(74, 222, 128, 0.5);
   background: rgba(74, 222, 128, 0.12);
   color: #86efac;
+}
+
+.timeline-plan-btn:disabled {
   cursor: default;
+}
+
+/* In the plan: the button takes the banner out again; it turns red on hover. */
+.timeline-plan-btn.is-added:hover:not(:disabled),
+.timeline-plan-btn.is-added:focus-visible {
+  border-color: rgba(239, 68, 68, 0.75);
+  background: rgba(239, 68, 68, 0.16);
+  color: #fca5a5;
 }
 
 /* --- Detail Modal --- */
