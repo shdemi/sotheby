@@ -33277,6 +33277,18 @@ body.nav-icons-only .nav-link {
   body.nav-vertical .nav-top-search-btn {
     display: none;
   }
+
+  /* One L-shaped bar: the side bar tucks under the top bar's bottom line, and in Icon Only
+     the avatar sits centred over the icon column. */
+  body.nav-vertical .navbar-nav {
+    top: calc(var(--nav-top-h, 48px) - 1px);
+    /* Its shadow only falls to the right: upward it darkened the top bar above it. */
+    clip-path: inset(0 -40px 0 0);
+  }
+
+  body.nav-vertical.nav-icons-only .navbar-left {
+    margin-left: calc((var(--nav-side-w) - 44px) / 2 - 14px);
+  }
 }
 
 .cn-nav-accordion:not(.is-open) .cn-accordion-body {
