@@ -16058,7 +16058,7 @@ let calcGuaranteedRipples = false;
  * **Clear Drops**, and the login events, the event shop and the Jukebox pay
  * **Unilogs**. Everything in this half is free, so everything starts ticked: a reader
  * who does not clear a story stage can untick it, but the default is the whole free set. */
-let calcLimbo = true; // Limbo (1st) / Lucidscape (16th): 700 Clear Drops each
+let calcLimbo = true; // Lucidscape (1st) / Limbo (16th): 700 Clear Drops each
 let calcBass = true; // Bass Counter: 10 Unilogs a month, on the 1st
 let calcLogin = true; // the 7 / 15 / 25-day login track: 180 Clear Drops a month
 let calcJukeboxFree = true; // the Roar Jukebox's two free Unilogs a patch
@@ -16271,7 +16271,7 @@ function calcIncomeOn(date) {
   const weekly = ledger.weeklyTask || {};
   if (dow === (Number(weekly.weekday) || 0)) out.clear += Number(weekly.drops) || 0;
 
-  // Limbo (1st) and Lucidscape (16th) are two resets of the same 1,400 reward.
+  // Lucidscape (1st) and Limbo (16th) are two resets of the same 1,400 reward.
   const limbo = ledger.limbo || {};
   if (calcLimbo && (limbo.days || []).includes(dom)) out.clear += Number(limbo.drops) || 0;
 
@@ -27017,7 +27017,7 @@ let activeBoard = "home";
 let timelineOpen = false;
 let timelineEnabledBannerTypes = new Set(["Debut", "Limited", "Rerun", "Ripples", "Event", "Yearning"]);
 // The event tags (scripts/events/tags.mjs).
-let timelineEnabledEventTypes = new Set(["Event Story", "Character Story", "Anecdote", "Warm Up", "Freebies", "Mini-Game", "Content", "Bonus", "Shop", "Event Rerun"]);
+let timelineEnabledEventTypes = new Set(["Event Story", "Character Story", "Anecdote", "Warm Up", "Freebies", "Mini-Game", "Content", "Bonus", "Shop", "Event Rerun", "Recurring"]);
 let timelineQuery = "";
 let timelineDir = "horizontal";
 let timelineInitialized = false;
@@ -27025,7 +27025,9 @@ let timelineDirty = true;
 let timelineEventsData = [];
 
 function buildTimelineEvents(data) {
-  timelineEventsData = data && Array.isArray(data.events) ? data.events : [];
+  const events = data && Array.isArray(data.events) ? data.events : [];
+  // Limbo and Lucidscape repeat every month and are made in timeline.js, not read from the data.
+  timelineEventsData = [...events, ...(typeof timelineRecurringEvents === "function" ? timelineRecurringEvents(events) : [])];
   timelineDirty = true;
 }
 
@@ -27041,7 +27043,7 @@ function saveTimelineState() {
       JSON.stringify({
         bannerTypes: [...timelineEnabledBannerTypes],
         eventTypes: [...timelineEnabledEventTypes],
-        tags: 3,
+        tags: 4,
         dir: timelineOnPhone() ? timelineWideDir : timelineDir,
         phoneDir: timelineOnPhone() ? timelineDir : timelinePhoneDir,
       })
@@ -27055,7 +27057,9 @@ function loadTimelineState() {
     const parsed = JSON.parse(raw || "{}");
     if (Array.isArray(parsed.bannerTypes)) timelineEnabledBannerTypes = new Set(parsed.bannerTypes);
     // A choice saved before the tags names categories that are gone.
-    if (parsed.tags === 3 && Array.isArray(parsed.eventTypes)) timelineEnabledEventTypes = new Set(parsed.eventTypes);
+    if ((parsed.tags === 3 || parsed.tags === 4) && Array.isArray(parsed.eventTypes)) timelineEnabledEventTypes = new Set(parsed.eventTypes);
+    // Saved before the Recurring tag (Limbo, Lucidscape) existed: show it.
+    if (parsed.tags === 3) timelineEnabledEventTypes.add("Recurring");
     if (parsed.dir === "vertical") timelineWideDir = "vertical";
     if (parsed.phoneDir === "horizontal") timelinePhoneDir = "horizontal";
   } catch {}
@@ -27205,6 +27209,7 @@ const TIMELINE_TYPE_ORDER = {
   Bonus: 25,
   "Event Rerun": 26,
   Shop: 27,
+  Recurring: 28,
 };
 
 function timelineSortBanners(a, b) {
@@ -27936,7 +27941,9 @@ function timelineSkinCardsHtml(skins) {
 }
 
 function openTimelineEventDetail(eventId) {
-  const ev = timelineEventsData.find((row) => row.id === eventId);
+  const found = timelineEventsData.find((row) => row.id === eventId);
+  // Limbo / Lucidscape: duration, eligibility and text are made for the shown language and server.
+  const ev = found && found.recurring ? timelineRecurringDetail(found) : found;
   const modal = document.getElementById("timeline-detail-modal");
   const titleEl = document.getElementById("timeline-detail-title");
   const bodyEl = document.getElementById("timeline-detail-body");

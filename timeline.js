@@ -121,6 +121,72 @@ function timelineKindLabel(item) {
 
 const timelineArt = (item) => (item.kind === "event" ? item.banner || "" : timelineBannerArtSrc(item));
 
+/* ---------------- Recurring modes ---------------- */
+/*
+ * Limbo and Lucidscape (Artificial Somnambulism) are the one exception to "events come only from the Bluepoch preview"
+ * (AGENTS.md §17, owner's call 2026-12-17): they repeat every month and are in no preview, so the Timeline makes their
+ * runs here. A run starts on `day` at the server's update (a data date, so the server picker moves it like any event)
+ * and lasts until the same day next month, when the mode resets. Each clear pays `drops` Clear Drops.
+ * The Calculator counts the same 2 x 700 a month from `data/gacha_rules.json` (`income.limbo`): change both together.
+ */
+const TIMELINE_RECURRING = [
+  { key: "limbo", name: "Artificial Somnambulism: Limbo", nameZh: "人工梦游：深眠域", day: 16, drops: 700, more: ["Oneiric Fluid", "Sharpodonty", "Dust"] },
+  { key: "lucidscape", name: "Artificial Somnambulism: Lucidscape", nameZh: "人工梦游：醒梦域", day: 1, drops: 700, more: ["Oneiric Fluid", "Growth Materials"] },
+];
+const TIMELINE_RECURRING_PAST_MONTHS = 2;
+
+/** The runs of the recurring modes, from two months back until the last event in the data (at least a month ahead). */
+function timelineRecurringEvents(events, now = Date.now()) {
+  const iso = (y, m, d) => new Date(Date.UTC(y, m, d)).toISOString().slice(0, 10);
+  const today = new Date(now);
+  const [y0, m0] = [today.getUTCFullYear(), today.getUTCMonth()];
+  const lastData = (events || []).reduce((m, e) => (e && e.end && String(e.end).slice(0, 10) > m ? String(e.end).slice(0, 10) : m), "");
+  const until = [lastData, iso(y0, m0 + 1, today.getUTCDate())].sort().pop();
+  const out = [];
+  for (const mode of TIMELINE_RECURRING) {
+    for (let i = -TIMELINE_RECURRING_PAST_MONTHS; i < 36; i++) {
+      const start = iso(y0, m0 + i, mode.day);
+      if (start > until) break;
+      out.push({
+        id: `global:recurring:${mode.key}:${start}`,
+        server: "global",
+        kind: "event",
+        category: "Recurring",
+        tag: "Recurring",
+        recurring: mode,
+        name: mode.name,
+        nameZh: mode.nameZh,
+        start,
+        end: iso(y0, m0 + i + 1, mode.day),
+        rewards: [{ item: "Clear Drop", count: mode.drops }, ...mode.more.map((item) => ({ item, count: null }))],
+      });
+    }
+  }
+  return out;
+}
+
+/** "Recurring (Monthly · 16th)" under the times of a recurring run's pop-up. */
+function timelineRecurringLabel(mode) {
+  const d = mode.day;
+  const nth = `${d}${d % 10 === 1 && d !== 11 ? "st" : d % 10 === 2 && d !== 12 ? "nd" : d % 10 === 3 && d !== 13 ? "rd" : "th"}`;
+  return t("timeline.recurring.monthly", { day: d, nth });
+}
+
+/** A recurring run with the pop-up's text filled in for the shown language and server: duration (ends a minute before the reset), eligibility, description. */
+function timelineRecurringDetail(ev) {
+  const { start, end } = timelineRun(ev);
+  const utc = timelineServer().utc;
+  const at = (ms) => new Date(ms + utc * 3600000).toISOString().slice(0, 16).replace("T", " ");
+  return {
+    ...ev,
+    durationText: `${at(start)} ▸ ${at(end - 60000)} (${timelineUtcLabel(utc).replace("−", "-")})`,
+    eligibility: t("timeline.recurring.eligibility"),
+    details: t(`timeline.recurring.${ev.recurring.key}`),
+    vi: null,
+    zh: null,
+  };
+}
+
 /* ---------------- Events ---------------- */
 
 /* ---------------- Done events ---------------- */
@@ -439,7 +505,9 @@ function renderTimelineEvents(content, items) {
     r.item.kind === "event"
       ? r.item.tag === "Shop"
         ? 12 + timelineShopRank(r.item)
-        : (EVENT_GROUP_ORDER[r.item.tag] ?? 11)
+        : r.item.tag === "Recurring"
+          ? 15
+          : (EVENT_GROUP_ORDER[r.item.tag] ?? 11)
       : ["Debut", "Limited", "Collab"].includes(r.item.type)
         ? 0
         : ["Event", "Yearning"].includes(r.item.type)
@@ -463,7 +531,7 @@ function renderTimelineEvents(content, items) {
   };
   let base = 0;
   const placeEvents = () => {
-    for (let g = 5; g <= 14; g++) base = fill(g, base, eventSpare);
+    for (let g = 5; g <= 15; g++) base = fill(g, base, eventSpare);
   };
   const placeBanners = () => {
     const bannerBase = base;
@@ -603,13 +671,13 @@ function homeLiveTick() {
   });
 }
 
-/** Events only, without Shop: what runs now, the Event Story first as a picture, then what starts this week. Every row opens its pop-up. */
+/** Events only, without Shop and the recurring modes: what runs now, the Event Story first as a picture, then what starts this week. Every row opens its pop-up. */
 function homeTimelineHtml() {
   const now = Date.now();
   homeLiveKey = homeLiveStateKey(now);
   if (!homeLiveTimer) homeLiveTimer = setInterval(homeLiveTick, 30000);
   const rows = timelineEventsData
-    .filter((e) => e.server === "global" && e.tag !== "Shop" && timelineOnServer(e) && (timelineShowDone || !timelineIsDone(e)))
+    .filter((e) => e.server === "global" && e.tag !== "Shop" && e.tag !== "Recurring" && timelineOnServer(e) && (timelineShowDone || !timelineIsDone(e)))
     .map((e) => ({ ...e, _itemKind: "event" }))
     .map((item) => ({ item, ...timelineRun(item, now) }))
     .filter((r) => r.start !== null && r.end !== null && r.status !== "ended");
@@ -1032,7 +1100,7 @@ function setupTimelineHoverTooltip(content) {
 /* ---------------- Pop-up ---------------- */
 
 /** Start, end and the countdown. */
-function timelineTimesHtml(start, end, status, now) {
+function timelineTimesHtml(start, end, status, now, extra = "") {
   const when = (ms) => (ms === null ? t("timeline.ongoing") : new Date(ms).toLocaleString(timelineLocale(), { ...timelineTz(), day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }));
   const box = status === "ended"
     ? [t("timeline.ended"), t("timeline.daysAgo", { n: Math.floor((now - end) / TIMELINE_DAY_MS) })]
@@ -1043,7 +1111,7 @@ function timelineTimesHtml(start, end, status, now) {
       <div><span>${escapeHtml(t("timeline.start"))}</span><b>${escapeHtml(when(start))}</b></div>
       <div><span>${escapeHtml(t("timeline.end"))}</span><b>${escapeHtml(when(end))}</b></div>
     </div>
-    <div class="tl-times-zone">${escapeHtml(t("timeline.serverLabel", { s: t(timelineServer().key) }))} · ${escapeHtml(timelineZoneLabel())}</div>
+    <div class="tl-times-zone">${escapeHtml(t("timeline.serverLabel", { s: t(timelineServer().key) }))} · ${escapeHtml(timelineZoneLabel())}${extra ? ` · ${escapeHtml(extra)}` : ""}</div>
     ${box ? `<div class="tl-count is-${status}"><span>${escapeHtml(box[0])}</span><b>${escapeHtml(box[1])}</b></div>` : ""}`;
 }
 
@@ -1064,7 +1132,7 @@ function timelineDetailTopHtml(ev, title) {
       <div class="tl-ev-title">${escapeHtml(title)}</div>
       ${art ? `<div class="tl-ev-art"><img src="${art}" alt="" onerror="this.parentElement.remove()" /></div>` : ""}
     </div>
-    ${timelineTimesHtml(start, end, status, now)}`;
+    ${timelineTimesHtml(start, end, status, now, ev.recurring ? timelineRecurringLabel(ev.recurring) : "")}`;
 }
 
 /** Item tiles and one line of text: what a part or a pack holds. */

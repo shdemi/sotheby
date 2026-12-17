@@ -26869,6 +26869,9 @@ html[lang="vi"] .credits-board-title { font-family: var(--georgia); }
 .timeline-card[data-kind="Bonus"] { --calc-kind: hsl(184 55% 62%); --calc-kind-ink: hsl(184 55% 62%); }
 :is(.tl-bar, .tl-ev)[data-kind="Shop"] { --tl-kind: hsl(220 18% 33%); --tl-ink: hsl(220 22% 74%); }
 .timeline-card[data-kind="Shop"] { --calc-kind: hsl(220 22% 74%); --calc-kind-ink: hsl(220 22% 74%); }
+/* Limbo / Lucidscape: the colour of the Clear Drop. */
+:is(.tl-bar, .tl-ev)[data-kind="Recurring"] { --tl-kind: hsl(196 50% 36%); --tl-ink: hsl(196 75% 74%); }
+.timeline-card[data-kind="Recurring"] { --calc-kind: hsl(196 75% 74%); --calc-kind-ink: hsl(196 75% 74%); }
 :is(.tl-bar, .tl-ev)[data-kind="Event Rerun"] { --tl-kind: hsl(38 54% 37%); --tl-ink: hsl(42 80% 70%); }
 .timeline-card[data-kind="Event Rerun"] { --calc-kind: hsl(42 80% 70%); --calc-kind-ink: hsl(42 80% 70%); }
 :is(.tl-bar, .tl-ev)[data-kind="Warm Up"] { --tl-kind: hsl(82 42% 32%); --tl-ink: hsl(82 55% 66%); }
@@ -31647,7 +31650,7 @@ body.dmc-dragging * {
   font-size: 11px;
   line-height: 1;
   color: #f0c05a;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, calc(0.75 * var(--shadow-a)));
   pointer-events: none;
   z-index: 2;
 }
