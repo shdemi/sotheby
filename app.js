@@ -10720,9 +10720,7 @@ function setBuildsView(view) {
   const body = document.querySelector("#builds-board .builds-body");
   if (body) body.classList.toggle("is-detail", detail);
 
-  const hasList = infoBookActiveTab !== "farmshop";
-  const back = document.getElementById("builds-back");
-  if (back) back.hidden = !(detail && guideIsStacked() && hasList);
+  syncBuildsBackButton();
 }
 
 /** Opens the picked entry's detail on phones; wide layouts already show it. */
@@ -10792,8 +10790,66 @@ function resetBuildsDetailScroll(key) {
   requestAnimationFrame(toTop); // a pane that is hidden while it renders has no scroll yet
 }
 
+/**
+ * Where an InfoBook jump came from (another board, e.g. the Tier list): the
+ * InfoBook's Back button returns there at the same scroll position. Cleared
+ * when the user leaves the InfoBook any other way.
+ */
+let infoBookReturn = null;
+
+function captureBoardScroll(board) {
+  const cfg = BOARD_CONFIG[board];
+  const wrapper = cfg && document.getElementById(cfg.wrapperId);
+  const spots = [];
+  if (wrapper) {
+    [wrapper, ...wrapper.querySelectorAll("*")].forEach((el) => {
+      if (el.scrollTop > 0) spots.push([el, el.scrollTop]);
+    });
+  }
+  return { windowY: window.scrollY, spots };
+}
+
+function returnFromInfoBook() {
+  const ret = infoBookReturn;
+  if (!ret) return;
+  infoBookReturn = null;
+  switchBoard(ret.board);
+  const restore = () => {
+    ret.scroll.spots.forEach(([el, top]) => {
+      if (el.isConnected) el.scrollTop = top;
+    });
+    window.scrollTo(window.scrollX, ret.scroll.windowY);
+  };
+  restore();
+  requestAnimationFrame(() => {
+    restore();
+    if (!ret.key) return;
+    const wrapper = document.getElementById(BOARD_CONFIG[ret.board]?.wrapperId);
+    const card = wrapper && [...wrapper.querySelectorAll("[data-char], [data-chube-key]")].find(
+      (el) => el.dataset.char === ret.key || el.dataset.chubeKey === ret.key,
+    );
+    if (!card) return;
+    card.classList.remove("is-return-focus");
+    void card.offsetWidth; // restart the pulse
+    card.classList.add("is-return-focus");
+    card.addEventListener("animationend", () => card.classList.remove("is-return-focus"), { once: true });
+  });
+}
+
+/** Back shows on a phone's detail pane, and whenever the InfoBook was opened from another board. */
+function syncBuildsBackButton() {
+  const back = document.getElementById("builds-back");
+  if (!back) return;
+  const hasList = !infoBookIsFullTab();
+  back.hidden = !(infoBookReturn || (buildsView === "detail" && guideIsStacked() && hasList));
+  back.classList.toggle("is-return", !!infoBookReturn);
+}
+
 /** Open a character or psychube from another board: no filter may hide it. */
 function openInInfoBook({ character, psychube }) {
+  if (activeBoard !== "builds" && BOARD_CONFIG[activeBoard]) {
+    infoBookReturn = { board: activeBoard, scroll: captureBoardScroll(activeBoard), key: psychube || character || "" };
+  }
   if (character) buildsSelected = character;
   if (psychube) selectedPsychubeKey = psychube;
   infoBookActiveTab = psychube ? "psychubes" : "characters";
@@ -10810,6 +10866,7 @@ function openInInfoBook({ character, psychube }) {
   if (activeBoard !== "builds") switchBoard("builds");
   else renderBuilds();
   showBuildsDetail();
+  syncBuildsBackButton();
 }
 
 /** The rail's Owned filter: "" shows everything. */
@@ -15034,9 +15091,7 @@ function syncGuideResponsiveLayout() {
 
   const buildsBody = document.querySelector("#builds-board .builds-body");
   if (buildsBody) buildsBody.classList.toggle("is-list-hidden", !buildsListVisible && !stacked);
-  const hasBuildsList = infoBookActiveTab !== "farmshop";
-  const buildsBack = document.getElementById("builds-back");
-  if (buildsBack) buildsBack.hidden = !(stacked && buildsView === "detail" && hasBuildsList);
+  syncBuildsBackButton();
 
   const rotationsBody = document.querySelector("#rotations-board .rotations-body");
   if (rotationsBody) rotationsBody.classList.toggle("is-list-hidden", !rotationsListVisible && !stacked);
@@ -21948,7 +22003,7 @@ function setupGuideListeners() {
     buildsBtn.addEventListener("click", () => switchBoard("builds"));
 
     const back = document.getElementById("builds-back");
-    if (back) back.addEventListener("click", () => setBuildsView("list"));
+    if (back) back.addEventListener("click", () => (infoBookReturn ? returnFromInfoBook() : setBuildsView("list")));
 
     const railToggle = document.getElementById("builds-rail-toggle");
     if (railToggle) {
@@ -29193,6 +29248,10 @@ function switchBoard(boardName, opts = {}) {
     infoBookActiveTab = "formula";
   }
   const nextBoard = Object.prototype.hasOwnProperty.call(BOARD_CONFIG, boardName) ? boardName : "home";
+  if (nextBoard !== "builds" && typeof infoBookReturn !== "undefined" && infoBookReturn) {
+    infoBookReturn = null;
+    syncBuildsBackButton();
+  }
   activeBoard = nextBoard;
   timelineOpen = nextBoard === "timeline";
 

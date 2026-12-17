@@ -21079,6 +21079,25 @@ span.planner-char-tile-img {
   .tierlist-row.is-psychube .tierlist-card.psychube-tier-card .tierlist-card-art { height: 54px; }
 }
 
+/* Back from the InfoBook: the card the user opened glows once. */
+.tierlist-card.is-return-focus {
+  animation: tierlistReturnFocus 1.4s ease-out;
+}
+
+@keyframes tierlistReturnFocus {
+  0%, 35% { border-color: #ED7D31; box-shadow: 0 0 0 2px #ED7D31, 0 4px 14px rgba(237, 125, 49, 0.45); }
+  100% { box-shadow: 0 0 0 0 rgba(237, 125, 49, 0); }
+}
+
+.tierlist-card.psychube-tier-card.is-return-focus {
+  animation-name: tierlistReturnFocusChube;
+}
+
+@keyframes tierlistReturnFocusChube {
+  0%, 35% { filter: drop-shadow(0 0 6px rgba(237, 125, 49, 0.95)); }
+  100% { filter: none; }
+}
+
 .tierlist-card {
   position: relative;
   width: 52px;
