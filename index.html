@@ -30,7 +30,7 @@
     } catch {}
   </script>
   <link rel="stylesheet" href="themes.css?v=20261214a" />
-  <link rel="stylesheet" href="styles.css?v=20261214f" />
+  <link rel="stylesheet" href="styles.css?v=20261217a" />
   <!-- html2canvas for exporting high quality screenshot -->
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <!-- Vercel Web Analytics. This page is plain HTML with no Next.js build step, so it
@@ -487,8 +487,22 @@
               <span class="archetype-diamond"></span>
               <span class="archetype-item-text" data-i18n="timeline.eventsFirst">Events on top</span>
             </label>
+            <label class="archetype-grid-item cn-dropdown-item">
+              <input type="checkbox" id="timeline-server-time" />
+              <span class="archetype-diamond"></span>
+              <span class="archetype-item-text"><span data-i18n="timeline.serverTime">Server time</span> <span class="timeline-zone-hint" id="timeline-server-time-zone">UTC−5</span></span>
+            </label>
           </div>
         </div>
+      </div>
+
+      <!-- Server: Global data, moved to the picked server's update hour (timeline.js TIMELINE_SERVERS) -->
+      <div class="timeline-server-wrap">
+        <select id="timeline-server" class="timeline-server-select" data-i18n-aria-label="timeline.server.title" aria-label="Server">
+          <option value="global" data-i18n="timeline.server.global">Global</option>
+          <option value="cn-tw-hk" data-i18n="timeline.server.cnTwHk">CN · TW · HK</option>
+          <option value="jp-kr" data-i18n="timeline.server.jpKr">JP · KR</option>
+        </select>
       </div>
 
       <!-- Search -->
@@ -2907,8 +2921,8 @@
 
   <div id="bgm-yt-host" class="bgm-yt-host" aria-hidden="true"></div>
 
-  <script src="app.js?v=20261215a"></script>
-  <script src="timeline.js?v=20261213a"></script>
+  <script src="app.js?v=20261217a"></script>
+  <script src="timeline.js?v=20261217a"></script>
   <script src="filters.js?v=20261208b"></script>
   <script src="tracker.js?v=20261213b"></script>
   <script src="dmgcalc.js?v=20261207k"></script>

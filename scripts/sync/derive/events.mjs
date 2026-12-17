@@ -191,6 +191,9 @@ function buildOverviewPayload(ev, category, patchTitle) {
   if (Array.isArray(ev.new_photomancy_character) && ev.new_photomancy_character.length) out.newPhotomancy = ev.new_photomancy_character;
   if (ev.tag) out.tag = ev.tag;
   if (ev.group) out.group = ev.group;
+  // Server picker on the Timeline (timeline.js TIMELINE_SERVERS): where it runs, and a server's own dates.
+  if (Array.isArray(ev.servers) && ev.servers.length) out.servers = ev.servers;
+  if (ev.overrides && typeof ev.overrides === "object") out.overrides = ev.overrides;
   if (Array.isArray(ev.packs) && ev.packs.length) out.packs = ev.packs;
   if (Array.isArray(ev.times) && ev.times.length) out.times = ev.times;
   if (ev.vi && typeof ev.vi === "object") out.vi = ev.vi;

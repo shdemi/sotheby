@@ -24,11 +24,78 @@ try {
 } catch {}
 
 const timelineLocale = () => (currentLang === "cn" ? "zh-CN" : currentLang === "vi" ? "vi-VN" : "en-US");
-const timelineResetMs = (iso) => (iso ? calcDate(iso).getTime() + TIMELINE_RESET_UTC_HOUR * 3600000 : null);
+
+/* ---------------- Servers ---------------- */
+/*
+ * The data holds Global times: a date is that day's Global update (05:00 UTC-5), a time with a zone is that instant.
+ * The other servers run the same schedule earlier (owner's call, 2026-12-17): CN / TW / HK 13 hours before Global,
+ * JP / KR 14 hours before, i.e. 05:00 and 04:00 UTC+8 on the same date. None of them has DST, so each server is the
+ * Global time moved by a fixed number of hours (`timelineServerShift`). Change `utc` / `hour` here and nothing else.
+ * Per item (patch file -> data): `servers: ["global", "jp-kr"]` lists where it runs (absent = everywhere), and
+ * `overrides: { "jp-kr": { "start": "2027-01-02", "end": "2027-02-12" } }` gives one server its own dates
+ * (a date takes that server's update hour; a time with a zone is used as is).
+ */
+const TIMELINE_SERVERS = [
+  { id: "global", key: "timeline.server.global", utc: -5, hour: 5 },
+  { id: "cn-tw-hk", key: "timeline.server.cnTwHk", utc: 8, hour: 5 },
+  { id: "jp-kr", key: "timeline.server.jpKr", utc: 8, hour: 4 },
+];
+const TIMELINE_SERVER_STORAGE_KEY = "r1999_timeline_server_v1";
+const TIMELINE_SERVER_TIME_STORAGE_KEY = "r1999_timeline_server_time_v1";
+let timelineServerId = "global";
+let timelineServerTime = false;
+try {
+  const saved = localStorage.getItem(TIMELINE_SERVER_STORAGE_KEY);
+  if (TIMELINE_SERVERS.some((s) => s.id === saved)) timelineServerId = saved;
+  timelineServerTime = localStorage.getItem(TIMELINE_SERVER_TIME_STORAGE_KEY) === "true";
+} catch {}
+
+const timelineServer = () => TIMELINE_SERVERS.find((s) => s.id === timelineServerId) || TIMELINE_SERVERS[0];
+/** How far a server's update is from Global's, in ms (CN / TW / HK: -13h, JP / KR: -14h). */
+const timelineServerShift = (s = timelineServer()) => (s.hour - s.utc - TIMELINE_RESET_UTC_HOUR) * 3600000;
+const timelineOnServer = (item) => !Array.isArray(item.servers) || !item.servers.length || item.servers.includes(timelineServerId);
+const timelineUtcLabel = (utc) => `UTC${utc < 0 ? "−" : "+"}${Math.abs(utc)}`;
+/** toLocale* options for the shown zone: the server's clock, or the visitor's own (none). */
+const timelineTz = () => {
+  const utc = timelineServer().utc;
+  return timelineServerTime ? { timeZone: `Etc/GMT${utc > 0 ? "-" : "+"}${Math.abs(utc)}` } : {};
+};
+/** Year, month and day of an instant in the shown zone. */
+function timelineDayParts(ms) {
+  const d = new Date(timelineServerTime ? ms + timelineServer().utc * 3600000 : ms);
+  const p = timelineServerTime ? [d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()] : [d.getFullYear(), d.getMonth(), d.getDate()];
+  return { y: p[0], m: p[1], d: p[2], key: p.join("-") };
+}
+/** "UTC+8" in server time, "Your time · UTC+7" otherwise. */
+function timelineZoneLabel() {
+  if (timelineServerTime) return timelineUtcLabel(timelineServer().utc);
+  const off = -new Date().getTimezoneOffset();
+  const hm = `${Math.floor(Math.abs(off) / 60)}${Math.abs(off) % 60 ? `:${String(Math.abs(off) % 60).padStart(2, "0")}` : ""}`;
+  return `${t("timeline.yourTime")} · UTC${off < 0 ? "−" : "+"}${hm}`;
+}
+
+/** A Global date or time in ms: a date is that day's Global update. */
+function timelineGlobalMs(v) {
+  if (!v) return null;
+  const s = String(v);
+  if (s.length > 10) {
+    const ms = Date.parse(s);
+    if (Number.isFinite(ms)) return ms;
+  }
+  return calcDate(s.slice(0, 10)).getTime() + TIMELINE_RESET_UTC_HOUR * 3600000;
+}
+/** A data date or time on the chosen server. `own`: it is already that server's (an override), so a time with a zone is kept as is. */
+function timelineResetMs(v, own = false) {
+  const ms = timelineGlobalMs(v);
+  if (ms === null) return null;
+  return own && String(v).length > 10 ? ms : ms + timelineServerShift();
+}
 
 function timelineRun(item, now = Date.now()) {
-  const start = timelineResetMs(item.start);
-  const end = timelineResetMs(item.end);
+  const o = item.overrides && item.overrides[timelineServerId];
+  const at = (k) => (o && k in o ? timelineResetMs(o[k], true) : timelineResetMs(item[k]));
+  const start = at("start");
+  const end = at("end");
   const status = end !== null && now >= end ? "ended" : start !== null && now < start ? "upcoming" : "active";
   return { start, end, status };
 }
@@ -431,15 +498,16 @@ function renderTimelineEvents(content, items) {
 
   const months = [];
   const dayCells = [];
+  // Days are counted from the first start, in the shown zone (the visitor's, or the server's in server time).
+  const today = timelineDayParts(now).key;
   for (let i = 0; i < days; i++) {
-    const d = new Date(origin);
-    d.setDate(d.getDate() + i);
-    if (i === 0 || d.getDate() === 1) months.push({ i, name: d.toLocaleDateString(timelineLocale(), d.getMonth() === 0 || i === 0 ? { month: "long", year: "numeric" } : { month: "long" }), n: 0 });
+    const ms = origin + i * TIMELINE_DAY_MS;
+    const d = timelineDayParts(ms);
+    if (i === 0 || d.d === 1) months.push({ i, name: new Date(ms).toLocaleDateString(timelineLocale(), { ...timelineTz(), ...(d.m === 0 || i === 0 ? { month: "long", year: "numeric" } : { month: "long" }) }), n: 0 });
     months[months.length - 1].n++;
-    const isToday = d.toDateString() === new Date(now).toDateString();
-    dayCells.push(`<span class="tl-day${isToday ? " is-today" : ""}" style="left:${i * dayW}px;width:${dayW}px">${d.getDate()}</span>`);
+    dayCells.push(`<span class="tl-day${d.key === today ? " is-today" : ""}" style="left:${i * dayW}px;width:${dayW}px">${d.d}</span>`);
   }
-  const fmt = (ms) => new Date(ms).toLocaleDateString(timelineLocale(), { day: "numeric", month: "short" });
+  const fmt = (ms) => new Date(ms).toLocaleDateString(timelineLocale(), { ...timelineTz(), day: "numeric", month: "short" });
 
   const bars = rows.map(({ item, start, end, status, lane }) => {
     const title = timelineBannerTitle(item);
@@ -499,7 +567,7 @@ const HOME_TIMELINE_SOON_MAX = 3;
 function homeTimelineHtml() {
   const now = Date.now();
   const rows = timelineEventsData
-    .filter((e) => e.server === "global" && e.tag !== "Shop" && (timelineShowDone || !timelineIsDone(e)))
+    .filter((e) => e.server === "global" && e.tag !== "Shop" && timelineOnServer(e) && (timelineShowDone || !timelineIsDone(e)))
     .map((e) => ({ ...e, _itemKind: "event" }))
     .map((item) => ({ item, ...timelineRun(item, now) }))
     .filter((r) => r.start !== null && r.end !== null && r.status !== "ended");
@@ -552,7 +620,8 @@ function timelineTickClock() {
     return;
   }
   const d = new Date();
-  pill.textContent = `${d.toLocaleDateString(timelineLocale(), { weekday: "short", day: "2-digit" })} ${d.toLocaleTimeString("en-GB")}`;
+  const tz = timelineTz();
+  pill.textContent = `${d.toLocaleDateString(timelineLocale(), { ...tz, weekday: "short", day: "2-digit" })} ${d.toLocaleTimeString("en-GB", tz)}${timelineServerTime ? ` ${timelineUtcLabel(timelineServer().utc)}` : ""}`;
 }
 
 /* ---------------- History ---------------- */
@@ -598,7 +667,7 @@ function renderTimelineHistory(content, items) {
     return;
   }
 
-  const banners = ((calcHistory && calcHistory.banners) || []).filter((b) => b.server === "global" && b.start && b.version && timelineResetMs(b.start) <= now);
+  const banners = ((calcHistory && calcHistory.banners) || []).filter((b) => b.server === "global" && timelineOnServer(b) && b.start && b.version && timelineResetMs(b.start) <= now);
   const versions = new Map();
   for (const b of banners) {
     const v = String(b.version).replace(/^v/i, "");
@@ -742,8 +811,40 @@ function timelineDragScroll(el) {
   }, { passive: false });
 }
 
+/** The server picker in the toolbar and Filters > Server time. */
+function setupTimelineServer() {
+  const pick = document.getElementById("timeline-server");
+  if (pick) {
+    pick.value = timelineServerId;
+    pick.addEventListener("change", () => {
+      timelineServerId = TIMELINE_SERVERS.some((s) => s.id === pick.value) ? pick.value : "global";
+      try { localStorage.setItem(TIMELINE_SERVER_STORAGE_KEY, timelineServerId); } catch {}
+      timelineSyncZoneHint();
+      renderTimelineInPlace();
+    });
+    if (typeof buildSelectDropdown === "function") buildSelectDropdown(pick, "timeline.server.title");
+  }
+  const tz = document.getElementById("timeline-server-time");
+  if (tz) {
+    tz.checked = timelineServerTime;
+    tz.addEventListener("change", () => {
+      timelineServerTime = tz.checked;
+      try { localStorage.setItem(TIMELINE_SERVER_TIME_STORAGE_KEY, String(timelineServerTime)); } catch {}
+      renderTimelineInPlace();
+    });
+  }
+  timelineSyncZoneHint();
+}
+
+/** Filters > Server time names the server's zone ("UTC+8"). */
+function timelineSyncZoneHint() {
+  const hint = document.getElementById("timeline-server-time-zone");
+  if (hint) hint.textContent = timelineUtcLabel(timelineServer().utc);
+}
+
 function setupTimelineStyle() {
   setupTimelineDone();
+  setupTimelineServer();
   document.getElementById("timeline-style-group")?.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-style]");
     if (!btn || btn.dataset.style === "cards" || btn.classList.contains("active")) return;
@@ -890,7 +991,7 @@ function setupTimelineHoverTooltip(content) {
 
 /** Start, end and the countdown. */
 function timelineTimesHtml(start, end, status, now) {
-  const when = (ms) => (ms === null ? t("timeline.ongoing") : new Date(ms).toLocaleString(timelineLocale(), { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }));
+  const when = (ms) => (ms === null ? t("timeline.ongoing") : new Date(ms).toLocaleString(timelineLocale(), { ...timelineTz(), day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }));
   const box = status === "ended"
     ? [t("timeline.ended"), t("timeline.daysAgo", { n: Math.floor((now - end) / TIMELINE_DAY_MS) })]
     : status === "upcoming" ? [t("timeline.startsIn"), timelineSpan(start - now)]
@@ -900,6 +1001,7 @@ function timelineTimesHtml(start, end, status, now) {
       <div><span>${escapeHtml(t("timeline.start"))}</span><b>${escapeHtml(when(start))}</b></div>
       <div><span>${escapeHtml(t("timeline.end"))}</span><b>${escapeHtml(when(end))}</b></div>
     </div>
+    <div class="tl-times-zone">${escapeHtml(t("timeline.serverLabel", { s: t(timelineServer().key) }))} · ${escapeHtml(timelineZoneLabel())}</div>
     ${box ? `<div class="tl-count is-${status}"><span>${escapeHtml(box[0])}</span><b>${escapeHtml(box[1])}</b></div>` : ""}`;
 }
 
@@ -934,7 +1036,7 @@ function timelineContentsHtml(rewards, label, { skipSkins } = {}) {
 function timelineShortDates(item) {
   const cut = (s) => (s ? String(s).slice(0, 10) : s);
   const { start, end } = timelineRun({ ...item, start: cut(item.start), end: cut(item.end) }, Date.now());
-  const fmt = (ms) => new Date(ms).toLocaleDateString(timelineLocale(), { day: "numeric", month: "short" });
+  const fmt = (ms) => new Date(ms).toLocaleDateString(timelineLocale(), { ...timelineTz(), day: "numeric", month: "short" });
   return start === null ? "" : `${fmt(start)} – ${end === null ? t("timeline.ongoing") : fmt(end)}`;
 }
 

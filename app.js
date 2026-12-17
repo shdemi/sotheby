@@ -1653,7 +1653,7 @@ async function initApp() {
       fetch("data/characters_by_afflatus.json").catch(() => null),
       fetch("data/character_reso_shape.json").catch(() => null),
       fetch("data/shape_patterns.json").catch(() => null),
-      fetch("content/i18n.json?v=20261210u").catch(() => null),
+      fetch("content/i18n.json?v=20261217a").catch(() => null),
       fetch("data/name_map.json").catch(() => null),
       fetch("data/psychube_id.json").catch(() => null),
       fetch("data/collab_character.json").catch(() => null),
@@ -26952,11 +26952,13 @@ function timelineFormatMonth(ym) {
 
 function timelineFilteredBanners() {
   const server = "global";
+  // Global data on every server: the picked server (Timeline > server picker) moves the times and drops what it does not run.
+  const onServer = typeof timelineOnServer === "function" ? timelineOnServer : () => true;
   const banners = ((calcHistory && calcHistory.banners) || [])
-    .filter((b) => b.server === server)
+    .filter((b) => b.server === server && onServer(b))
     .map((b) => ({ ...b, _itemKind: "banner" }));
   const events = timelineEventsData
-    .filter((e) => e.server === server)
+    .filter((e) => e.server === server && onServer(e))
     .map((e) => ({ ...e, _itemKind: "event" }));
 
   const all = [...banners, ...events];
@@ -28760,7 +28762,7 @@ function renderHomeBoard() {
   }
 
   const activeBanners = ((calcHistory && calcHistory.banners) || [])
-    .filter((b) => b.server === "global" && calcStatus(b) === "current" && Boolean(b.end) && timelineRun(b).status !== "ended")
+    .filter((b) => b.server === "global" && timelineOnServer(b) && calcStatus(b) === "current" && Boolean(b.end) && timelineRun(b).status !== "ended")
     .sort(timelineSortBanners);
 
   if (homeBannerSlideIndex >= activeBanners.length) homeBannerSlideIndex = 0;

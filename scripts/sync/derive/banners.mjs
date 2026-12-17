@@ -473,6 +473,8 @@ function announcedBanners() {
         end: b.end.slice(0, 10),
         six: b.rate_up_6 || b.designated_group || [],
         five: b.rate_up_5 || [],
+        ...(Array.isArray(b.servers) && b.servers.length ? { servers: b.servers } : {}),
+        ...(b.overrides && typeof b.overrides === "object" ? { overrides: b.overrides } : {}),
       });
     }
   }
@@ -684,6 +686,8 @@ export function bannerData({ config, arcanists, transfer } = {}) {
     const five = heroes(found.five);
     if (six && ids(six) !== ids(row.targets)) row.targets = six;
     if (five && ids(five) !== ids(row.fiveStar)) row.fiveStar = five;
+    if (found.servers) row.servers = found.servers;
+    if (found.overrides) row.overrides = found.overrides;
     delete row.predicted;
     delete row.lagDays;
   }

@@ -26858,7 +26858,13 @@ html[lang="vi"] .credits-board-title { font-family: var(--georgia); }
   #timeline-dir-group-dropdown { order: 5; }
   #timeline-toolbar .timeline-count-badge { order: 6; }
   #timeline-wrapper:not([data-style="cards"]) .timeline-count-badge { display: none; }
+  #timeline-toolbar .timeline-server-wrap { order: 3; }
 }
+
+/* Timeline server picker (timeline.js TIMELINE_SERVERS) and the zone under the pop-up times. */
+.timeline-server-wrap { display: flex; align-items: center; flex-shrink: 0; }
+.timeline-zone-hint { margin-left: 4px; color: rgb(var(--t-8f8a83)); font-size: 0.72rem; }
+.tl-times-zone { margin-top: -4px; color: rgb(var(--t-8f8a83)); font-size: 0.7rem; text-align: center; }
 
 
 /* ==========================================================================

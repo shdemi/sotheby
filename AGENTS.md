@@ -2543,6 +2543,12 @@ The board restyle tried on 2026-12-05 was dropped; it is kept on the branch
    - The choice is in `localStorage["r1999_theme_v1"]`; the button is left of the language button.
 13. **Timeline has two styles** (`timeline.js`): the card track, and Events / Banners History.
    - Game reset is 10:00 UTC: a run ending on a date ends at that reset, and the next starts then.
+   - **Server picker** (toolbar, 2026-12-17): Global (default), CN · TW · HK, JP · KR (`TIMELINE_SERVERS` in `timeline.js`,
+     choice in `r1999_timeline_server_v1`). The data stays Global; the other servers are the same dates at their own update hour
+     (owner's call: CN / TW / HK 13 hours before Global, JP / KR 14 hours before, i.e. 05:00 / 04:00 UTC+8 on the same date), a fixed shift, no DST. Do not copy events per server.
+     In a patch file an event or banner can carry `servers: ["global", "jp-kr"]` (where it runs) and
+     `overrides: { "<server>": { "start", "end" } }` (that server's own dates); the derive scripts pass both through.
+     Filters > Server time (`r1999_timeline_server_time_v1`) shows the server's clock instead of the visitor's; the pop-up names the zone.
    - Banner art has a clear background: in an Events bar it stands out over the top edge
      (`timelineSeatArt()`), in the pop-up it keeps its own size. Event art is a wide strip and stays inside.
    - Done events are in `localStorage["r1999_timeline_done_v1"]`, keyed by name, kind and patch
