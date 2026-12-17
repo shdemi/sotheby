@@ -214,32 +214,32 @@
       {
         "level": 1,
         "descZh": "进入战斗时，若记忆者灵感为【星】，使自身生命值提升{5%}；\n记忆者释放洞知咒语后，使己方全体洞知创伤提升{12%}，退出【弱点洞穿】阶段后清空",
-        "descEn": "When entering battle, if the carrier's Afflatus is [Star], self HP +{5%}.\nAfter the carrier casts a [Perception Incantation], increases all allies' Perception DMG by {12%}. Cleared after leaving the [Full Pursuit] phase.",
-        "descVi": "Khi vào trận, nếu Afflatus của người trang bị là [Star], HP bản thân +{5%}.\nSau khi người trang bị thi triển [Perception Incantation], tăng Perception DMG của toàn bộ phe ta thêm {12%}. Xóa sau khi rời khỏi giai đoạn [Full Pursuit]."
+        "descEn": "When entering battle, if the carrier's Afflatus is [Star], self HP +{5%}.\nAfter the carrier casts a [Pursuit Incantation], increases all allies' Pursuit DMG by {12%}. Cleared after leaving the [Full Pursuit] phase.",
+        "descVi": "Khi vào trận, nếu Afflatus của người trang bị là [Star], HP bản thân +{5%}.\nSau khi người trang bị thi triển [Pursuit Incantation], tăng Pursuit DMG của toàn bộ phe ta thêm {12%}. Xóa sau khi rời khỏi giai đoạn [Full Pursuit]."
       },
       {
         "level": 2,
         "descZh": "进入战斗时，若记忆者灵感为【星】，使自身生命值提升{7.5%}；\n记忆者释放洞知咒语后，使己方全体洞知创伤加成提升{14%}，退出【弱点洞穿】阶段后清空",
-        "descEn": "When entering battle, if the carrier's Afflatus is [Star], self HP +{7.5%}.\nAfter the carrier casts a [Perception Incantation], increases all allies' Perception DMG Bonus by {14%}. Cleared after leaving the [Full Pursuit] phase.",
-        "descVi": "Khi vào trận, nếu Afflatus của người trang bị là [Star], HP bản thân +{7.5%}.\nSau khi người trang bị thi triển [Perception Incantation], tăng Perception DMG Bonus của toàn bộ phe ta thêm {14%}. Xóa sau khi rời khỏi giai đoạn [Full Pursuit]."
+        "descEn": "When entering battle, if the carrier's Afflatus is [Star], self HP +{7.5%}.\nAfter the carrier casts a [Pursuit Incantation], increases all allies' Pursuit DMG Bonus by {14%}. Cleared after leaving the [Full Pursuit] phase.",
+        "descVi": "Khi vào trận, nếu Afflatus của người trang bị là [Star], HP bản thân +{7.5%}.\nSau khi người trang bị thi triển [Pursuit Incantation], tăng Pursuit DMG Bonus của toàn bộ phe ta thêm {14%}. Xóa sau khi rời khỏi giai đoạn [Full Pursuit]."
       },
       {
         "level": 3,
         "descZh": "进入战斗时，若记忆者灵感为【星】，使自身生命值提升{10%}；\n记忆者释放洞知咒语后，使己方全体洞知创伤加成提升{16%}，退出【弱点洞穿】阶段后清空",
-        "descEn": "When entering battle, if the carrier's Afflatus is [Star], self HP +{10%}.\nAfter the carrier casts a [Perception Incantation], increases all allies' Perception DMG Bonus by {16%}. Cleared after leaving the [Full Pursuit] phase.",
-        "descVi": "Khi vào trận, nếu Afflatus của người trang bị là [Star], HP bản thân +{10%}.\nSau khi người trang bị thi triển [Perception Incantation], tăng Perception DMG Bonus của toàn bộ phe ta thêm {16%}. Xóa sau khi rời khỏi giai đoạn [Full Pursuit]."
+        "descEn": "When entering battle, if the carrier's Afflatus is [Star], self HP +{10%}.\nAfter the carrier casts a [Pursuit Incantation], increases all allies' Pursuit DMG Bonus by {16%}. Cleared after leaving the [Full Pursuit] phase.",
+        "descVi": "Khi vào trận, nếu Afflatus của người trang bị là [Star], HP bản thân +{10%}.\nSau khi người trang bị thi triển [Pursuit Incantation], tăng Pursuit DMG Bonus của toàn bộ phe ta thêm {16%}. Xóa sau khi rời khỏi giai đoạn [Full Pursuit]."
       },
       {
         "level": 4,
         "descZh": "进入战斗时，若记忆者灵感为【星】，使自身生命值提升{12.5%}；\n记忆者释放洞知咒语后，使己方全体洞知创伤加成提升{18%}，退出【弱点洞穿】阶段后清空",
-        "descEn": "When entering battle, if the carrier's Afflatus is [Star], self HP +{12.5%}.\nAfter the carrier casts a [Perception Incantation], increases all allies' Perception DMG Bonus by {18%}. Cleared after leaving the [Full Pursuit] phase.",
-        "descVi": "Khi vào trận, nếu Afflatus của người trang bị là [Star], HP bản thân +{12.5%}.\nSau khi người trang bị thi triển [Perception Incantation], tăng Perception DMG Bonus của toàn bộ phe ta thêm {18%}. Xóa sau khi rời khỏi giai đoạn [Full Pursuit]."
+        "descEn": "When entering battle, if the carrier's Afflatus is [Star], self HP +{12.5%}.\nAfter the carrier casts a [Pursuit Incantation], increases all allies' Pursuit DMG Bonus by {18%}. Cleared after leaving the [Full Pursuit] phase.",
+        "descVi": "Khi vào trận, nếu Afflatus của người trang bị là [Star], HP bản thân +{12.5%}.\nSau khi người trang bị thi triển [Pursuit Incantation], tăng Pursuit DMG Bonus của toàn bộ phe ta thêm {18%}. Xóa sau khi rời khỏi giai đoạn [Full Pursuit]."
       },
       {
         "level": 5,
         "descZh": "进入战斗时，若记忆者灵感为【星】，使自身生命值提升{15%}；\n记忆者释放洞知咒语后，使己方全体洞知创伤加成提升{20%}，退出【弱点洞穿】阶段后清空",
-        "descEn": "When entering battle, if the carrier's Afflatus is [Star], self HP +{15%}.\nAfter the carrier casts a [Perception Incantation], increases all allies' Perception DMG Bonus by {20%}. Cleared after leaving the [Full Pursuit] phase.",
-        "descVi": "Khi vào trận, nếu Afflatus của người trang bị là [Star], HP bản thân +{15%}.\nSau khi người trang bị thi triển [Perception Incantation], tăng Perception DMG Bonus của toàn bộ phe ta thêm {20%}. Xóa sau khi rời khỏi giai đoạn [Full Pursuit]."
+        "descEn": "When entering battle, if the carrier's Afflatus is [Star], self HP +{15%}.\nAfter the carrier casts a [Pursuit Incantation], increases all allies' Pursuit DMG Bonus by {20%}. Cleared after leaving the [Full Pursuit] phase.",
+        "descVi": "Khi vào trận, nếu Afflatus của người trang bị là [Star], HP bản thân +{15%}.\nSau khi người trang bị thi triển [Pursuit Incantation], tăng Pursuit DMG Bonus của toàn bộ phe ta thêm {20%}. Xóa sau khi rời khỏi giai đoạn [Full Pursuit]."
       }
     ]
   },

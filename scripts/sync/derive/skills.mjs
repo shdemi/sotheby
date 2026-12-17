@@ -50,14 +50,14 @@ const PLACEHOLDER = /▩(\d+)%s/g;
 
 /**
  * Panel chrome on a Perception Incantation card (37, Perchta, Huntsworn Lilya).
- * The wording is the glossary vocabulary (`Perception Incantation`,
- * `Perception Ability-1/-2`); VI keeps the English game terms.
+ * The wording is the global client's (`Pursuit Skill`,
+ * `Pursuit Ability-1/-2`); VI keeps the English game terms.
  */
 const PERCEPTION_LABELS = {
-  tag: { en: "Perception Incantation", zh: "洞知咒语", vi: "Perception Incantation" },
+  tag: { en: "Pursuit Skill", zh: "洞知咒语", vi: "Pursuit Skill" },
   panels: {
-    1: { en: "Perception Ability-1", zh: "洞知能力-1", vi: "Perception Ability-1" },
-    2: { en: "Perception Ability-2", zh: "洞知能力-2", vi: "Perception Ability-2" },
+    1: { en: "Pursuit Ability-1", zh: "洞知能力-1", vi: "Pursuit Ability-1" },
+    2: { en: "Pursuit Ability-2", zh: "洞知能力-2", vi: "Pursuit Ability-2" },
   },
 };
 

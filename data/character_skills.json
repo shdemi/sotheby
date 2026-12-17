@@ -284,30 +284,30 @@
         },
         "perceptionCost": 1,
         "perceptionTag": {
-          "en": "Perception Incantation",
+          "en": "Pursuit Skill",
           "zh": "洞知咒语",
-          "vi": "Perception Incantation"
+          "vi": "Pursuit Skill"
         },
         "panels": [
           {
             "label": {
-              "en": "Perception Ability-1",
+              "en": "Pursuit Ability-1",
               "zh": "洞知能力-1",
-              "vi": "Perception Ability-1"
+              "vi": "Pursuit Ability-1"
             },
-            "descEn": "During [Full Pursuit], all enemies' Perception DMG Taken Reduction -40% and DMG Taken Reduction -40%; after another ally casts a Perception Incantation, there is a 40% chance for 37 to gain 1 stack of [Return to Origin]; each failure increases the chance by 30%, and the bonus chance is cleared on success.",
+            "descEn": "During [Full Pursuit], all enemies' Pursuit DMG Taken Reduction -40% and DMG Taken Reduction -40%; after another ally casts a Pursuit Incantation, there is a 40% chance for 37 to gain 1 stack of [Return to Origin]; each failure increases the chance by 30%, and the bonus chance is cleared on success.",
             "descZh": "【弱点洞穿】期间，令敌方全体洞知受创减免降低40%，受创减免降低40%；其余友方施放洞知咒语后有40%概率使37获得1层【复归原点】，每次未成功会令概率增加30%，成功后清空额外概率",
-            "descVi": "Trong [Full Pursuit], giảm 40% Perception DMG Taken Reduction và 40% DMG Taken Reduction của toàn bộ kẻ địch; sau khi đồng minh khác thi triển Perception Incantation, có 40% xác suất giúp 37 nhận 1 cộng dồn [Return to Origin], mỗi lần không thành công tăng thêm 30% xác suất, xác suất cộng thêm được xóa khi thành công."
+            "descVi": "Trong [Full Pursuit], giảm 40% Pursuit DMG Taken Reduction và 40% DMG Taken Reduction của toàn bộ kẻ địch; sau khi đồng minh khác thi triển Pursuit Incantation, có 40% xác suất giúp 37 nhận 1 cộng dồn [Return to Origin], mỗi lần không thành công tăng thêm 30% xác suất, xác suất cộng thêm được xóa khi thành công."
           },
           {
             "label": {
-              "en": "Perception Ability-2",
+              "en": "Pursuit Ability-2",
               "zh": "洞知能力-2",
-              "vi": "Perception Ability-2"
+              "vi": "Pursuit Ability-2"
             },
-            "descEn": "After 37 casts a Perception Incantation, Moxie +1.",
+            "descEn": "After 37 casts a Pursuit Incantation, Moxie +1.",
             "descZh": "自身施放洞知咒语后，使自身激情+1",
-            "descVi": "Sau khi 37 thi triển Perception Incantation, Moxie +1."
+            "descVi": "Sau khi 37 thi triển Pursuit Incantation, Moxie +1."
           }
         ],
         "requires": {
@@ -9335,16 +9335,16 @@
         },
         "perceptionCost": 1,
         "perceptionTag": {
-          "en": "Perception Incantation",
+          "en": "Pursuit Skill",
           "zh": "洞知咒语",
-          "vi": "Perception Incantation"
+          "vi": "Pursuit Skill"
         },
         "panels": [
           {
             "label": {
-              "en": "Perception Ability-1",
+              "en": "Pursuit Ability-1",
               "zh": "洞知能力-1",
-              "vi": "Perception Ability-1"
+              "vi": "Pursuit Ability-1"
             },
             "descEn": "During the [Full Pursuit] phase, every 2 actions self takes, the 3rd action becomes a Mass attack, dealing 2000% Reality DMG to all enemies, Critical DMG +80% when attacking.",
             "descZh": "【弱点洞穿】阶段内，自身每行动2次，第3次行动变为群体攻击，对敌方全体造成2000%现实创伤，攻击时暴击创伤提升80%；",
@@ -9352,9 +9352,9 @@
           },
           {
             "label": {
-              "en": "Perception Ability-2",
+              "en": "Pursuit Ability-2",
               "zh": "洞知能力-2",
-              "vi": "Perception Ability-2"
+              "vi": "Pursuit Ability-2"
             },
             "descEn": "Before exiting the [Full Pursuit] phase, self can perform an additional finishing attack, dealing 3000% Reality DMG to all enemies, Critical DMG +100% when attacking; for every action taken by all allies during this phase, this attack deals an additional 150% Reality DMG.\nExits the [Full Pursuit] phase after this attack.",
             "descZh": "在退出【弱点洞穿】阶段前，自身能够额外发动一次终结攻击，对敌方全体造成3000%现实创伤，攻击时暴击创伤提升100%，本次阶段内己方全体每行动1次，额外造成150%现实创伤；\n攻击后退出【弱点洞穿】阶段",
@@ -9369,18 +9369,18 @@
         "nameEn": "Precognition",
         "nameZh": "先觉",
         "nameVi": "Precognition",
-        "descEn": "Upon entering battle, gains [Eye of Insight] and fills 4 [Star Pursuit Point].",
+        "descEn": "Upon entering battle, gains [Pursuit Scope] and fills 4 [Star Pursuit Point].",
         "descZh": "进入战斗时获得【洞知眼】并填充4个【星系洞知点】",
-        "descVi": "Khi vào trận, nhận [Eye of Insight] và lấp đầy 4 [Star Pursuit Point]."
+        "descVi": "Khi vào trận, nhận [Pursuit Scope] và lấp đầy 4 [Star Pursuit Point]."
       },
       {
         "insight": 1,
         "nameEn": "Perpetual Motion Engine",
         "nameZh": "永动引擎",
         "nameVi": "Perpetual Motion Engine",
-        "descEn": "During [Thunderous Rev], after the first [Maximum Dive] attack each round, grants self 1 stack of [Supercharger];\nUpon entering [Hyper Velocity], self Moxie +2; during [Hyper Velocity], generates 1 rank 3 [Prepped: Maximum Dive] at the start of each round.",
+        "descEn": "During [Thunderous Rev], after the first [Maximum Dive] attack each round, grants self 1 stack of [Supercharger];\nUpon entering [Hyper Velocity], self Moxie +2; during [Hyper Velocity], generates 1 rank 3 [Precast-Maximum Dive] at the start of each round.",
         "descZh": "【雷鸣引擎】期间每回合首次【极限俯冲】攻击后赋予自身1层【增压】；\n进入【极限速度】时使自身激情+2，【极限速度】期间每回合开始时生成1张3阶【预备-极限俯冲】；",
-        "descVi": "Trong [Thunderous Rev], sau đòn tấn công [Maximum Dive] đầu tiên mỗi round, cấp cho bản thân 1 cộng dồn [Supercharger];\nKhi bước vào [Hyper Velocity], Moxie của bản thân +2; trong [Hyper Velocity], tạo 1 [Prepped: Maximum Dive] hạng 3 vào đầu mỗi round."
+        "descVi": "Trong [Thunderous Rev], sau đòn tấn công [Maximum Dive] đầu tiên mỗi round, cấp cho bản thân 1 cộng dồn [Supercharger];\nKhi bước vào [Hyper Velocity], Moxie của bản thân +2; trong [Hyper Velocity], tạo 1 [Precast-Maximum Dive] hạng 3 vào đầu mỗi round."
       },
       {
         "insight": 2,
@@ -9404,9 +9404,9 @@
     "portrays": [
       {
         "level": 1,
-        "descEn": "[Perpetual Motion Engine]: The [Star Pursuit Point] filled after entering battle is increased to 6. [Precognition] Insight skill set [Shoot Down] enhancement:\n[Perception Incantation] Reality DMG dealt is increased to 1500%;\n[Perception Ability-1] Reality DMG dealt by every third enhanced attack is increased to 3200%;\n[Perception Ability-2] Finishing attack's Reality DMG dealt is increased to 5000%, and for every action taken by all allies, additional Reality DMG dealt is increased to 250%.",
+        "descEn": "[Precognition]: The [Star Pursuit Point] filled after entering battle is increased to 6. [Precognition] Pursuit Skill Set [Shoot Down] enhancement:\n[Pursuit Incantation] Reality DMG dealt is increased to 1500%;\n[Pursuit Ability-1] Reality DMG dealt by every third enhanced attack is increased to 3200%;\n[Pursuit Ability-2] Finishing attack's Reality DMG dealt is increased to 5000%, and for every action taken by all allies, additional Reality DMG dealt is increased to 250%.",
         "descZh": "【先觉】进入战斗后填充的【星系洞知点】提升至6个；\n【先觉】洞知技能组【击毁】强化：\n【洞知咒语】造成的现实创伤提升至1500%;\n【洞知能力-1】每第三次强化攻击造成的现实创伤提升至3200%;\n【洞知能力-2】终结攻击造成的现实创伤提升至5000%，己方全体每行动1次，额外造成的现实创伤提升至250%",
-        "descVi": "[Perpetual Motion Engine]: [Star Pursuit Point] được nạp sau khi vào trận tăng thành 6. [Precognition] Cường hóa bộ kỹ năng Insight [Shoot Down]:\n[Perception Incantation] Reality DMG gây ra tăng thành 1500%;\n[Perception Ability-1] Reality DMG gây ra bởi mỗi đòn tấn công cường hóa thứ ba tăng thành 3200%;\n[Perception Ability-2] Reality DMG gây ra của đòn kết liễu tăng thành 5000%, và với mỗi hành động của toàn bộ phe ta, Reality DMG gây thêm tăng thành 250%."
+        "descVi": "[Precognition]: [Star Pursuit Point] được nạp sau khi vào trận tăng thành 6. [Precognition] Cường hóa Pursuit Skill Set [Shoot Down]:\n[Pursuit Incantation] Reality DMG gây ra tăng thành 1500%;\n[Pursuit Ability-1] Reality DMG gây ra bởi mỗi đòn tấn công cường hóa thứ ba tăng thành 3200%;\n[Pursuit Ability-2] Reality DMG gây ra của đòn kết liễu tăng thành 5000%, và với mỗi hành động của toàn bộ phe ta, Reality DMG gây thêm tăng thành 250%."
       },
       {
         "level": 2,
@@ -9428,9 +9428,9 @@
       },
       {
         "level": 5,
-        "descEn": "[Try This Move!]: The [Star Pursuit Point] filled when cast while under [Hyper Velocity] is increased to 5;\nInsight skill set [Shoot Down] enhancement:\n[Perception Incantation] Reality DMG dealt is increased to 2200%, and Critical DMG when attacking is increased to 80%;\n[Perception Ability-1] Reality DMG dealt by every third enhanced attack is increased to 4800%, and Critical DMG when attacking is increased to 100%;\n[Perception Ability-2] Finishing attack's Reality DMG dealt is increased to 7000%, additional Reality DMG dealt per ally action is increased to 350%, and Critical DMG when attacking is increased to 125%.",
+        "descEn": "[Try This Move!]: The [Star Pursuit Point] filled when cast while under [Hyper Velocity] is increased to 5;\nPursuit Skill Set [Shoot Down] enhancement:\n[Pursuit Incantation] Reality DMG dealt is increased to 2200%, and Critical DMG when attacking is increased to 80%;\n[Pursuit Ability-1] Reality DMG dealt by every third enhanced attack is increased to 4800%, and Critical DMG when attacking is increased to 100%;\n[Pursuit Ability-2] Finishing attack's Reality DMG dealt is increased to 7000%, additional Reality DMG dealt per ally action is increased to 350%, and Critical DMG when attacking is increased to 125%.",
         "descZh": "【试试杀手锏】在处于【极限速度】中施放时填充的【星系洞知点】提升至5个；\n洞知技能组【击毁】强化：\n【洞知咒语】造成的现实创伤提升至2200%，攻击时暴击创伤提升至80%；\n【洞知能力-1】每第三次强化攻击造成的现实创伤提升至4800%，攻击时暴击创伤提升至100%；\n【洞知能力-2】终结攻击造成的现实创伤提升至7000%，己方全体每行动1次，额外造成的现实创伤提升至350%，攻击时暴击创伤提升至125%",
-        "descVi": "[Try This Move!]: [Star Pursuit Point] được nạp khi thi triển trong [Hyper Velocity] tăng thành 5;\nCường hóa bộ kỹ năng Insight [Shoot Down]:\n[Perception Incantation] Reality DMG gây ra tăng thành 2200%, và Critical DMG khi tấn công tăng thành 80%;\n[Perception Ability-1] Reality DMG gây ra bởi mỗi đòn tấn công cường hóa thứ ba tăng thành 4800%, và Critical DMG khi tấn công tăng thành 100%;\n[Perception Ability-2] Reality DMG gây ra của đòn kết liễu tăng thành 7000%, Reality DMG gây thêm mỗi hành động của đồng minh tăng thành 350%, và Critical DMG khi tấn công tăng thành 125%."
+        "descVi": "[Try This Move!]: [Star Pursuit Point] được nạp khi thi triển trong [Hyper Velocity] tăng thành 5;\nCường hóa Pursuit Skill Set [Shoot Down]:\n[Pursuit Incantation] Reality DMG gây ra tăng thành 2200%, và Critical DMG khi tấn công tăng thành 80%;\n[Pursuit Ability-1] Reality DMG gây ra bởi mỗi đòn tấn công cường hóa thứ ba tăng thành 4800%, và Critical DMG khi tấn công tăng thành 100%;\n[Pursuit Ability-2] Reality DMG gây ra của đòn kết liễu tăng thành 7000%, Reality DMG gây thêm mỗi hành động của đồng minh tăng thành 350%, và Critical DMG khi tấn công tăng thành 125%."
       }
     ]
   },
@@ -17342,30 +17342,30 @@
         },
         "perceptionCost": 8,
         "perceptionTag": {
-          "en": "Perception Incantation",
+          "en": "Pursuit Skill",
           "zh": "洞知咒语",
-          "vi": "Perception Incantation"
+          "vi": "Pursuit Skill"
         },
         "panels": [
           {
             "label": {
-              "en": "Perception Ability-1",
+              "en": "Pursuit Ability-1",
               "zh": "洞知能力-1",
-              "vi": "Perception Ability-1"
+              "vi": "Pursuit Ability-1"
             },
-            "descEn": "After any ally casts a Perception Incantation, Perchta grants herself 1 stack of [Vengeance Clue]; upon entering the [Full Pursuit] phase, Perchta grants herself 8 stacks of [Vengeance Clue].",
+            "descEn": "After any ally casts a Pursuit Incantation, Perchta grants herself 1 stack of [Vengeance Clue]; upon entering the [Full Pursuit] phase, Perchta grants herself 8 stacks of [Vengeance Clue].",
             "descZh": "任意友方释放洞知咒语后，佩施塔赋予自身1层【复仇线索】；进入【弱点洞穿】阶段时，佩施塔赋予自身8层【复仇线索】",
-            "descVi": "Sau khi bất kỳ đồng minh nào thi triển Perception Incantation, Perchta trao cho bản thân 1 cộng dồn [Vengeance Clue]; khi bước vào giai đoạn [Full Pursuit], Perchta trao cho bản thân 8 cộng dồn [Vengeance Clue]."
+            "descVi": "Sau khi bất kỳ đồng minh nào thi triển Pursuit Incantation, Perchta trao cho bản thân 1 cộng dồn [Vengeance Clue]; khi bước vào giai đoạn [Full Pursuit], Perchta trao cho bản thân 8 cộng dồn [Vengeance Clue]."
           },
           {
             "label": {
-              "en": "Perception Ability-2",
+              "en": "Pursuit Ability-2",
               "zh": "洞知能力-2",
-              "vi": "Perception Ability-2"
+              "vi": "Pursuit Ability-2"
             },
-            "descEn": "During the [Full Pursuit] phase, after the total number of actions taken by the team reaches 5/7, all allies' Perception DMG Bonus +15%/30%; cleared upon exiting [Full Pursuit].",
+            "descEn": "During the [Full Pursuit] phase, after the total number of actions taken by the team reaches 5/7, all allies' Pursuit DMG Bonus +15%/30%; cleared upon exiting [Full Pursuit].",
             "descZh": "【弱点洞穿】阶段内，己方全体累计行动次数达到5/7次后，己方全体洞知创伤加成提升15%/30%，退出【弱点洞穿】时清空",
-            "descVi": "Trong giai đoạn [Full Pursuit], sau khi tổng số hành động của toàn bộ phe ta đạt 5/7 lần, Perception DMG Bonus của toàn bộ phe ta tăng 15%/30%; xóa khi rời khỏi [Full Pursuit]."
+            "descVi": "Trong giai đoạn [Full Pursuit], sau khi tổng số hành động của toàn bộ phe ta đạt 5/7 lần, Pursuit DMG Bonus của toàn bộ phe ta tăng 15%/30%; xóa khi rời khỏi [Full Pursuit]."
           }
         ]
       }
@@ -17376,9 +17376,9 @@
         "nameEn": "Precognition",
         "nameZh": "先觉",
         "nameVi": "Precognition",
-        "descEn": "Gains [Eye of Perception] upon entering battle. Perchta grants herself [\"Seven Friends\"] and [\"Seven Friends' Ward\"].\nWhile [\"Seven Friends\"] is present, after [\"Seven Friends' Ward\"] takes effect and is removed, Perchta grants herself [\"Seven Friends' Ward\"] again at the start of the round 3 rounds later.",
+        "descEn": "Gains [Pursuit Scope] upon entering battle. Perchta grants herself [\"Seven Friends\"] and [\"Seven Friends' Ward\"].\nWhile [\"Seven Friends\"] is present, after [\"Seven Friends' Ward\"] takes effect and is removed, Perchta grants herself [\"Seven Friends' Ward\"] again at the start of the round 3 rounds later.",
         "descZh": "进入战斗后获得【洞知眼】，佩施塔赋予自身【“七友人”】与【“七友人守护”】；\n【“七友人”】存在期间，【“七友人守护”】生效而被移除后，佩施塔在3回合后的回合开始时再次赋予自身【“七友人守护”】",
-        "descVi": "Nhận [Eye of Perception] sau khi vào trận. Perchta thi triển [\"Seven Friends\"] và [\"Seven Friends' Ward\"] lên bản thân.\nTrong thời gian [\"Seven Friends\"] tồn tại, sau khi [\"Seven Friends' Ward\"] phát huy hiệu lực và bị loại bỏ, Perchta thi triển lại [\"Seven Friends' Ward\"] lên bản thân vào đầu round 3 round sau."
+        "descVi": "Nhận [Pursuit Scope] sau khi vào trận. Perchta thi triển [\"Seven Friends\"] và [\"Seven Friends' Ward\"] lên bản thân.\nTrong thời gian [\"Seven Friends\"] tồn tại, sau khi [\"Seven Friends' Ward\"] phát huy hiệu lực và bị loại bỏ, Perchta thi triển lại [\"Seven Friends' Ward\"] lên bản thân vào đầu round 3 round sau."
       },
       {
         "insight": 1,
@@ -17411,15 +17411,15 @@
     "portrays": [
       {
         "level": 1,
-        "descEn": "Perception Skill Set [“Schwarzwald”] enhanced:\n[Perception Incantation]: the Perception Point cost is reduced to 6, the [Vengeance Clue] cap is reduced to 6 stacks, [Vengeance Sated]'s DMG Bonus is increased to 20%, and its Penetration Rate is increased to 15%.\n[Perception Ability-1]: When entering the [Full Pursuit] phase, the [Vengeance Clue] stacks Perchta grants herself become 6.\n[Perception Ability-2]: After all allies' total action count reaches 5/7, all allies' Perception DMG Bonus increases to 20%/40%.",
+        "descEn": "Pursuit Skill Set [“Schwarzwald”] enhanced:\n[Pursuit Incantation]: the Pursuit Point cost is reduced to 6, the [Vengeance Clue] cap is reduced to 6 stacks, [Vengeance Sated]'s DMG Bonus is increased to 20%, and its Penetration Rate is increased to 15%.\n[Pursuit Ability-1]: When entering the [Full Pursuit] phase, the [Vengeance Clue] stacks Perchta grants herself become 6.\n[Pursuit Ability-2]: After all allies' total action count reaches 5/7, all allies' Pursuit DMG Bonus increases to 20%/40%.",
         "descZh": "洞知技能组【“黑森林”】强化：\n【洞知咒语】洞知点消耗降低至6，【复仇线索】上限降低至6层，【雪恨】创伤加成提升至20%，穿透率提升至15%；\n【洞知能力-1】进入【弱点洞穿】阶段时，佩施塔赋予自身【复仇线索】层数变为6层；\n【洞知能力-2】己方全体累计行动次数达到5/7次后，己方全体洞知创伤加成提升至20%/40%",
-        "descVi": "Perception Skill Set [“Schwarzwald”] được cường hóa:\n[Perception Incantation]: tiêu hao Perception Point giảm còn 6, giới hạn [Vengeance Clue] giảm còn 6 cộng dồn, DMG Bonus của [Vengeance Sated] tăng lên 20%, Penetration Rate tăng lên 15%.\n[Perception Ability-1]: Khi tiến vào giai đoạn [Full Pursuit], số cộng dồn [Vengeance Clue] mà Perchta thi triển lên bản thân trở thành 6.\n[Perception Ability-2]: Sau khi tổng số lần hành động của toàn bộ phe ta đạt 5/7 lần, Perception DMG Bonus của toàn bộ phe ta tăng lên 20%/40%."
+        "descVi": "Pursuit Skill Set [“Schwarzwald”] được cường hóa:\n[Pursuit Incantation]: tiêu hao Pursuit Point giảm còn 6, giới hạn [Vengeance Clue] giảm còn 6 cộng dồn, DMG Bonus của [Vengeance Sated] tăng lên 20%, Penetration Rate tăng lên 15%.\n[Pursuit Ability-1]: Khi tiến vào giai đoạn [Full Pursuit], số cộng dồn [Vengeance Clue] mà Perchta thi triển lên bản thân trở thành 6.\n[Pursuit Ability-2]: Sau khi tổng số lần hành động của toàn bộ phe ta đạt 5/7 lần, Pursuit DMG Bonus của toàn bộ phe ta tăng lên 20%/40%."
       },
       {
         "level": 2,
-        "descEn": "[Through Waking and Surviving] [Happy Ending]: Critical DMG increased to 35%, DMG Bonus increased to 35%.\n[The True Fairy Tale III] Perception Skill Set [“Schwarzwald”] enhanced:\n[Perception Ability-2]: The action count required to grant the buff becomes 4/6.",
+        "descEn": "[Through Waking and Surviving] [Happy Ending]: Critical DMG increased to 35%, DMG Bonus increased to 35%.\n[The True Fairy Tale III] Pursuit Skill Set [“Schwarzwald”] enhanced:\n[Pursuit Ability-2]: The action count required to grant the buff becomes 4/6.",
         "descZh": "【历经苏醒与幸存】【圆满结局】暴击创伤提升至35%，创伤加成提升至35%；\n【真实童话Ⅲ】洞知技能组【“黑森林”】强化：\n【洞知能力-2】提供增益的行动次数条件变为4/6次后",
-        "descVi": "[Through Waking and Surviving] [Happy Ending]: Critical DMG tăng lên 35%, DMG Bonus tăng lên 35%.\n[The True Fairy Tale III] Perception Skill Set [“Schwarzwald”] được cường hóa:\n[Perception Ability-2]: số lần hành động cần để cấp buff trở thành 4/6."
+        "descVi": "[Through Waking and Surviving] [Happy Ending]: Critical DMG tăng lên 35%, DMG Bonus tăng lên 35%.\n[The True Fairy Tale III] Pursuit Skill Set [“Schwarzwald”] được cường hóa:\n[Pursuit Ability-2]: số lần hành động cần để cấp buff trở thành 4/6."
       },
       {
         "level": 3,
@@ -17435,9 +17435,9 @@
       },
       {
         "level": 5,
-        "descEn": "[The True Fairy Tale III] Perception Skill Set [“Schwarzwald”] enhanced:\n[Perception Ability-2]: The action count required to grant the buff becomes 3/5, and all allies' Perception DMG Bonus increases to 25%/50%.\n[Through Waking and Surviving] [Happy Ending]: Critical DMG increased to 50%, DMG Bonus increased to 50%.",
+        "descEn": "[The True Fairy Tale III] Pursuit Skill Set [“Schwarzwald”] enhanced:\n[Pursuit Ability-2]: The action count required to grant the buff becomes 3/5, and all allies' Pursuit DMG Bonus increases to 25%/50%.\n[Through Waking and Surviving] [Happy Ending]: Critical DMG increased to 50%, DMG Bonus increased to 50%.",
         "descZh": "【真实童话Ⅲ】洞知技能组【“黑森林”】强化：\n【洞知能力-2】提供增益的行动次数条件变为3/5次后，己方全体洞知创伤加成提升至25%/50%\n【历经苏醒与幸存】【圆满结局】暴击创伤提升至50%，创伤加成提升至50%",
-        "descVi": "[The True Fairy Tale III] Perception Skill Set [“Schwarzwald”] được cường hóa:\n[Perception Ability-2]: số lần hành động cần để cấp buff trở thành 3/5, Perception DMG Bonus của toàn bộ phe ta tăng lên 25%/50%.\n[Through Waking and Surviving] [Happy Ending]: Critical DMG tăng lên 50%, DMG Bonus tăng lên 50%."
+        "descVi": "[The True Fairy Tale III] Pursuit Skill Set [“Schwarzwald”] được cường hóa:\n[Pursuit Ability-2]: số lần hành động cần để cấp buff trở thành 3/5, Pursuit DMG Bonus của toàn bộ phe ta tăng lên 25%/50%.\n[Through Waking and Surviving] [Happy Ending]: Critical DMG tăng lên 50%, DMG Bonus tăng lên 50%."
       }
     ]
   },

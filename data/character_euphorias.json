@@ -109,12 +109,12 @@
         {
           "rank": 1,
           "description": {
-            "en": "[Calculation of Genesis] gains a new effect: Self gains the Perception Skill Set [Reductio ad Absurdum]; when entering battle, gains [Eye of Perception] and fills 2 [Star Perception Points];\n[Supplementary Formula] gains a new effect: Fills 1 [Star Perception Point] (triggers at most once per round).",
+            "en": "[Calculation of Genesis] gains a new effect: Self gains the Pursuit Skill Set [Reductio ad Absurdum]; when entering battle, gains [Pursuit Scope] and fills 2 [Star Pursuit Points];\n[Supplementary Formula] gains a new effect: Fills 1 [Star Pursuit Point] (triggers at most once per round).",
             "zh": "【本源的运算】新增效果：自身获得洞知技能组【归谬】；进入战斗时，获得【洞知眼】并填充2个【星系洞知点】；\n【补充算式】新增效果：填充1个【星系洞知点】（每回合最多生效1次）",
             "tw": "N/A",
             "jp": "N/A",
             "kr": "N/A",
-            "vi": "[Calculation of Genesis] nhận hiệu ứng mới: Bản thân nhận Perception Skill Set [Reductio ad Absurdum]; khi vào trận, nhận [Eye of Perception] và lấp đầy 2 [Star Perception Point];\n[Supplementary Formula] nhận hiệu ứng mới: Lấp đầy 1 [Star Perception Point] (mỗi round tối đa kích hoạt 1 lần)."
+            "vi": "[Calculation of Genesis] nhận hiệu ứng mới: Bản thân nhận Pursuit Skill Set [Reductio ad Absurdum]; khi vào trận, nhận [Pursuit Scope] và lấp đầy 2 [Star Pursuit Point];\n[Supplementary Formula] nhận hiệu ứng mới: Lấp đầy 1 [Star Pursuit Point] (mỗi round tối đa kích hoạt 1 lần)."
           }
         },
         {
@@ -142,12 +142,12 @@
         {
           "rank": 4,
           "description": {
-            "en": "[Numeral Perception] is no longer a stackable buff; it becomes an ATK increase equal to 20% of 37's ATK, capped at 500.\n[Kingdom of Geometry]'s [Numeral Perception] granted to all allies becomes 2 rounds; gains a new effect: self gains [Continuous Action I] for 2 rounds.\n[Calculation of Genesis], when entering battle, changes its Critical Rate increase to affect all allies, with an additional Critical Rate increase equal to 50% of the base value, and gains a new effect: self Moxie +3, self Eureka cap +5, and all allied [Perception] characters' Ultimates no longer count toward the Spelldock Draw Limit.",
+            "en": "[Numeral Perception] is no longer a stackable buff; it becomes an ATK increase equal to 20% of 37's ATK, capped at 500.\n[Kingdom of Geometry]'s [Numeral Perception] granted to all allies becomes 2 rounds; gains a new effect: self gains [Continuous Action I] for 2 rounds.\n[Calculation of Genesis], when entering battle, changes its Critical Rate increase to affect all allies, with an additional Critical Rate increase equal to 50% of the base value, and gains a new effect: self Moxie +3, self Eureka cap +5, and all allied [Pursuit] characters' Ultimates no longer count toward the Spelldock Draw Limit.",
             "zh": "【数维的感知】不再是可叠层增益，变为获得相当于37攻击*20%的攻击，最多不超过500；\n【数与几何的王国】赋予己方全体【数维的感知】变为2回合，新增效果：使自身获得【连续行动Ⅰ】状态2回合；\n【本源的运算】进入战斗时，暴击率提升范围变为己方全体，并额外提升相当于基础值50%的暴击率，新增效果：使自身激情+3，灵光上限+5，并且己方全体【洞知】角色至终的仪式不占咒语获取数量上限",
             "tw": "N/A",
             "jp": "N/A",
             "kr": "N/A",
-            "vi": "[Numeral Perception] không còn là buff cộng dồn; nó trở thành lượng ATK tăng thêm bằng 20% ATK của 37, tối đa 500.\n[Numeral Perception] mà [Kingdom of Geometry] cấp cho toàn bộ phe ta kéo dài thành 2 round; nhận hiệu ứng mới: bản thân nhận [Continuous Action I], duy trì 2 round.\n[Calculation of Genesis] khi vào trận đổi phạm vi tăng Critical Rate sang toàn bộ phe ta, tăng thêm Critical Rate bằng 50% giá trị cơ bản, và nhận hiệu ứng mới: bản thân Moxie +3, giới hạn Eureka +5, và Ultimate của toàn bộ nhân vật [Perception] phe ta không còn chiếm Giới hạn rút Incantation."
+            "vi": "[Numeral Perception] không còn là buff cộng dồn; nó trở thành lượng ATK tăng thêm bằng 20% ATK của 37, tối đa 500.\n[Numeral Perception] mà [Kingdom of Geometry] cấp cho toàn bộ phe ta kéo dài thành 2 round; nhận hiệu ứng mới: bản thân nhận [Continuous Action I], duy trì 2 round.\n[Calculation of Genesis] khi vào trận đổi phạm vi tăng Critical Rate sang toàn bộ phe ta, tăng thêm Critical Rate bằng 50% giá trị cơ bản, và nhận hiệu ứng mới: bản thân Moxie +3, giới hạn Eureka +5, và Ultimate của toàn bộ nhân vật [Pursuit] phe ta không còn chiếm Giới hạn rút Incantation."
           }
         }
       ],
@@ -166,7 +166,7 @@
         {
           "p2": {
             "description": {
-              "en": "[Calculation of Genesis]: [Supplementary Formula]'s Mental DMG dealt is increased to 450%; the additional Genesis DMG is increased to (self ATK x150%).\n[Calculation of Genesis]'s Perception Skill Set [Reductio ad Absurdum] is enhanced:\n[Perception Ability-1]: During [Full Pursuit], the decrease to all enemies' Perception DMG Taken Reduction becomes 70%, and the decrease to their overall DMG Taken Reduction becomes 70%;\n[Perception Incantation]'s Mental DMG dealt is increased to 900%; [Dichotomy Paradox]'s coefficient is increased to 60%.",
+              "en": "[Calculation of Genesis]: [Supplementary Formula]'s Mental DMG dealt is increased to 450%; the additional Genesis DMG is increased to (self ATK x150%).\n[Calculation of Genesis]'s Pursuit Skill Set [Reductio ad Absurdum] is enhanced:\n[Pursuit Ability-1]: During [Full Pursuit], the decrease to all enemies' Pursuit DMG Taken Reduction becomes 70%, and the decrease to their overall DMG Taken Reduction becomes 70%;\n[Pursuit Incantation]'s Mental DMG dealt is increased to 900%; [Dichotomy Paradox]'s coefficient is increased to 60%.",
               "zh": "【本源的运算】【补充算式】造成的精神创伤提升至450%；附加的本源创伤提升至自身攻击*150%；\n【本源的运算】洞知技能组【归谬】强化：\n【洞知能力-1】【弱点洞穿】期间，令敌方全体洞知受创减免降低效果变为70%，受创减免降低效果变为70%；\n【洞知咒语】造成的精神创伤提升至900%，【两分悖论】系数提升至60%",
               "tw": "N/A",
               "jp": "N/A",
@@ -199,7 +199,7 @@
         {
           "p5": {
             "description": {
-              "en": "[Kingdom of Geometry]: The Eureka self gains is increased to 4.\n[Calculation of Genesis]'s Perception Skill Set [Reductio ad Absurdum] is enhanced:\n[Perception Ability-1]: During [Full Pursuit], the decrease to all enemies' Perception DMG Taken Reduction becomes 100%, and the decrease to their overall DMG Taken Reduction becomes 100%;\n[Perception Incantation]'s Mental DMG dealt is increased to 1000%; [Dichotomy Paradox]'s coefficient is increased to 80%.",
+              "en": "[Kingdom of Geometry]: The Eureka self gains is increased to 4.\n[Calculation of Genesis]'s Pursuit Skill Set [Reductio ad Absurdum] is enhanced:\n[Pursuit Ability-1]: During [Full Pursuit], the decrease to all enemies' Pursuit DMG Taken Reduction becomes 100%, and the decrease to their overall DMG Taken Reduction becomes 100%;\n[Pursuit Incantation]'s Mental DMG dealt is increased to 1000%; [Dichotomy Paradox]'s coefficient is increased to 80%.",
               "zh": "【数与几何的王国】使自身获得灵光提升至4；\n【本源的运算】洞知技能组【归谬】强化：\n【洞知能力-1】【弱点洞穿】期间，令敌方全体洞知受创减免降低效果变为100%，受创减免降低效果变为100%；\n【洞知咒语】造成的精神创伤提升至1000%，【两分悖论】系数提升至80%",
               "tw": "N/A",
               "jp": "N/A",
