@@ -500,7 +500,7 @@
     const trackState = new Map();
     const getTrack = (key) => {
       if (!trackState.has(key)) {
-        trackState.set(key, { pity6: 0, pity5: 0, guaranteed6: false, guaranteed5: false, total: 0 });
+        trackState.set(key, { pity6: 0, pity5: 0, guaranteed6: false, total: 0 });
       }
       return trackState.get(key);
     };
@@ -559,16 +559,9 @@
         pullPity5 = st.pity5;
         st.pity5 = 0;
 
+        // 5✦ has no guarantee: every 5✦ on a rate-up banner is a plain win or loss.
         if ((p.category === "char" || p.category === "event") && info.fiveStar.size > 0) {
-          if (st.guaranteed5) {
-            wl5 = "G";
-            st.guaranteed5 = false;
-          } else if (info.fiveStar.has(p.arcanist)) {
-            wl5 = "W";
-          } else {
-            wl5 = "L";
-            st.guaranteed5 = true;
-          }
+          wl5 = info.fiveStar.has(p.arcanist) ? "W" : "L";
         }
       }
 
@@ -592,7 +585,6 @@
       const g6 = sixes.filter((x) => x.wl6 === "G").length;
       const w5 = fives.filter((x) => x.wl5 === "W").length;
       const l5 = fives.filter((x) => x.wl5 === "L").length;
-      const g5 = fives.filter((x) => x.wl5 === "G").length;
 
       const avg6 = sixes.length > 0 ? total / sixes.length : 0;
       const avg5 = fives.length > 0 ? total / fives.length : 0;
@@ -610,7 +602,6 @@
         g6,
         w5,
         l5,
-        g5,
         rate6: total > 0 ? (sixes.length / total) * 100 : 0,
         rate5: total > 0 ? (fives.length / total) * 100 : 0,
         currentPity6: activePity6,
@@ -1045,7 +1036,7 @@
         <div class="tracker-kpi-card">
           <div class="tracker-kpi-label">
             <span>${escapeHtml(tr("tracker.fiveStarStats", "5✦ Summary"))}</span>
-            <span>${activeSummary.w5}W / ${activeSummary.l5}L${activeSummary.g5 ? ` / ${activeSummary.g5}G` : ""}</span>
+            <span>${activeSummary.w5}W / ${activeSummary.l5}L</span>
           </div>
           <div class="tracker-kpi-num ${avgColorClass(dispAvg5, true)}">${dispAvg5 ? dispAvg5.toFixed(2) : "—"} <span style="font-size:0.7rem;color:var(--text-muted);font-family:var(--mono-font);">avg</span></div>
           <div class="tracker-kpi-foot">
