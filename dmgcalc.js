@@ -2665,10 +2665,17 @@ function dmcRenderFormula(host) {
       e.preventDefault();
       const target = document.getElementById(`dmc-f-${a.dataset.dmcF}`);
       if (!target) return;
-      const nav = document.querySelector(".global-navbar");
-      const navH = nav ? nav.getBoundingClientRect().height : 0;
-      const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - navH - 16);
-      window.scrollTo({ top, behavior: "smooth" });
+      // In the InfoBook the formula scrolls inside its pane, not the page.
+      const pane = target.closest(".builds-detail");
+      if (pane && pane.scrollHeight > pane.clientHeight) {
+        const top = target.getBoundingClientRect().top - pane.getBoundingClientRect().top + pane.scrollTop - 12;
+        pane.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+      } else {
+        const nav = document.querySelector(".global-navbar");
+        const navH = nav ? nav.getBoundingClientRect().height : 0;
+        const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - navH - 16);
+        window.scrollTo({ top, behavior: "smooth" });
+      }
       target.classList.remove("is-flash");
       void target.offsetWidth;
       target.classList.add("is-flash");

@@ -10694,13 +10694,18 @@ let buildsListVisible = true;
 /** Which pane the stacked InfoBook layout shows: "list" or "detail". */
 let buildsView = "list";
 
+/** Tabs with no list pane: they fill the InfoBook's width. */
+function infoBookIsFullTab() {
+  return infoBookActiveTab === "farmshop" || infoBookActiveTab === "formula";
+}
+
 function openBuildsModal() {
   renderBuilds();
   // Remember the list visibility across openings.
   setBuildsListVisible(buildsListVisible);
   // Phones start on the list; a pick opens the detail.
   // Farm & Shop has no list pane, so it opens straight to detail.
-  setBuildsView(infoBookActiveTab === "farmshop" ? "detail" : "list");
+  setBuildsView(infoBookIsFullTab() ? "detail" : "list");
 }
 
 function closeBuildsModal() {
@@ -10846,7 +10851,7 @@ function renderBuilds() {
   if (ownedGroup) ownedGroup.style.display = ["characters", "psychubes"].includes(infoBookActiveTab) ? "" : "none";
   const buildsBody = document.querySelector("#builds-board .builds-body");
   if (buildsBody) {
-    buildsBody.classList.toggle("is-tierlist-mode", infoBookActiveTab === "farmshop");
+    buildsBody.classList.toggle("is-tierlist-mode", infoBookIsFullTab());
     if (lastInfoBookTabAnim && lastInfoBookTabAnim !== infoBookActiveTab) {
       fadeTabIn(buildsBody);
     }
@@ -10858,6 +10863,11 @@ function renderBuilds() {
 
   if (infoBookActiveTab === "farmshop") {
     renderFarmShopView();
+    return;
+  }
+
+  if (infoBookActiveTab === "formula") {
+    renderInfoBookFormula();
     return;
   }
 
@@ -11675,7 +11685,7 @@ function loadInfoBookState() {
     if (!raw) return;
     const saved = JSON.parse(raw);
     if (saved && typeof saved === "object") {
-      if (["characters", "psychubes", "farmshop"].includes(saved.tab)) {
+      if (["characters", "psychubes", "farmshop", "formula"].includes(saved.tab)) {
         infoBookActiveTab = saved.tab;
       }
       if (["character", "archetype", "psychube", "mane"].includes(saved.tierlistSubTab)) {
@@ -12774,6 +12784,22 @@ function renderFarmShopActiveSubTab() {
   }
   lastFarmShopSubTabAnim = farmShopSubTab;
   lastFarmShopShopAnim = farmShopSelectedShopId;
+}
+
+/** The damage formula, moved here from the DMG Calc board (owner, 2026-12-17); dmgcalc.js draws it. */
+function renderInfoBookFormula() {
+  const detail = document.getElementById("builds-detail");
+  if (!detail) return;
+  if (typeof dmcRenderFormula !== "function") {
+    detail.innerHTML = "";
+    return;
+  }
+  let host = detail.querySelector("#infobook-formula-root");
+  if (!host) {
+    detail.innerHTML = `<div class="infobook-formula-root" id="infobook-formula-root"></div>`;
+    host = detail.querySelector("#infobook-formula-root");
+  }
+  dmcRenderFormula(host);
 }
 
 function renderFarmShopView() {
@@ -21947,10 +21973,11 @@ function setupGuideListeners() {
     const btnTabItems = document.getElementById("builds-tab-items");
     const btnTabGlossary = document.getElementById("builds-tab-glossary");
     const btnTabFarmShop = document.getElementById("builds-tab-farmshop");
+    const btnTabFormula = document.getElementById("builds-tab-formula");
     const buildsSearchInput = document.getElementById("builds-search");
 
     const updateModeTabsUI = () => {
-      [btnTabChars, btnTabPsychubes, btnTabItems, btnTabGlossary, btnTabFarmShop].forEach((b) => {
+      [btnTabChars, btnTabPsychubes, btnTabItems, btnTabGlossary, btnTabFarmShop, btnTabFormula].forEach((b) => {
         if (b) b.classList.remove("is-active");
       });
       if (infoBookActiveTab === "characters" && btnTabChars) btnTabChars.classList.add("is-active");
@@ -21958,6 +21985,7 @@ function setupGuideListeners() {
       if (infoBookActiveTab === "items" && btnTabItems) btnTabItems.classList.add("is-active");
       if (infoBookActiveTab === "glossary" && btnTabGlossary) btnTabGlossary.classList.add("is-active");
       if (infoBookActiveTab === "farmshop" && btnTabFarmShop) btnTabFarmShop.classList.add("is-active");
+      if (infoBookActiveTab === "formula" && btnTabFormula) btnTabFormula.classList.add("is-active");
     };
 
     const selectMode = (mode) => {
@@ -21970,7 +21998,7 @@ function setupGuideListeners() {
       if (buildsSearchInput) buildsSearchInput.value = "";
       updateModeTabsUI();
       renderBuilds();
-      if (mode === "farmshop") {
+      if (mode === "farmshop" || mode === "formula") {
         setBuildsView("detail");
       } else {
         setBuildsView("list");
@@ -21982,6 +22010,7 @@ function setupGuideListeners() {
     if (btnTabItems) btnTabItems.addEventListener("click", () => selectMode("items"));
     if (btnTabGlossary) btnTabGlossary.addEventListener("click", () => selectMode("glossary"));
     if (btnTabFarmShop) btnTabFarmShop.addEventListener("click", () => selectMode("farmshop"));
+    if (btnTabFormula) btnTabFormula.addEventListener("click", () => selectMode("formula"));
 
     document.querySelectorAll("#builds-rarity-group .filter-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -26472,7 +26501,7 @@ function applyNavbarCustomization() {
     for (const key of navCustomState.order) {
       const el = container.querySelector(`[data-nav-key="${key}"]`);
       if (!el) continue;
-      el.classList.toggle("is-nav-hidden", hiddenSet.has(key));
+      el.classList.toggle("is-nav-hidden", hiddenSet.has(key) || !navKeyEnabled(key));
       container.appendChild(el);
     }
   }
@@ -26484,7 +26513,8 @@ function renderNavCustomizeMenu() {
   const hiddenSet = new Set(navCustomState.hidden);
   const moveUpTitle = typeof t === "function" ? t("nav.moveUp") : "Move up";
   const moveDownTitle = typeof t === "function" ? t("nav.moveDown") : "Move down";
-  list.innerHTML = navCustomState.order
+  const shownKeys = navCustomState.order.filter(navKeyEnabled);
+  list.innerHTML = shownKeys
     .map((key, idx) => {
       const i18nKey = NAV_I18N_KEYS[key] || key;
       const label = typeof t === "function" ? t(i18nKey) : key;
@@ -26498,7 +26528,7 @@ function renderNavCustomizeMenu() {
         </label>
         <span class="cn-nav-arrows">
           <button type="button" class="cn-nav-move" data-nav-move="up" data-nav-target="${key}" title="${escapeHtml(moveUpTitle)}" aria-label="${escapeHtml(moveUpTitle)}" ${idx === 0 ? "disabled" : ""}>▲</button>
-          <button type="button" class="cn-nav-move" data-nav-move="down" data-nav-target="${key}" title="${escapeHtml(moveDownTitle)}" aria-label="${escapeHtml(moveDownTitle)}" ${idx === navCustomState.order.length - 1 ? "disabled" : ""}>▼</button>
+          <button type="button" class="cn-nav-move" data-nav-move="down" data-nav-target="${key}" title="${escapeHtml(moveDownTitle)}" aria-label="${escapeHtml(moveDownTitle)}" ${idx === shownKeys.length - 1 ? "disabled" : ""}>▼</button>
         </span>
       </div>`;
     })
@@ -26580,7 +26610,9 @@ function initNavbarCustomization() {
     const key = btn.dataset.navTarget;
     const dir = btn.dataset.navMove === "up" ? -1 : 1;
     const idx = navCustomState.order.indexOf(key);
-    const to = idx + dir;
+    let to = idx + dir;
+    // Step over links whose board is switched off: the list does not show them.
+    while (to >= 0 && to < navCustomState.order.length && !navKeyEnabled(navCustomState.order[to])) to += dir;
     if (idx < 0 || to < 0 || to >= navCustomState.order.length) return;
     const next = [...navCustomState.order];
     [next[idx], next[to]] = [next[to], next[idx]];
@@ -28012,6 +28044,15 @@ function playBoardEnterAnimation(el) {
   el.classList.add("is-entering");
 }
 
+// DMG Calc is parked for now (owner, 2026-12-17): its Formula tab is read in the InfoBook.
+// Set to true to bring the board and its navbar links back; its code, data and saves stay.
+const DMG_CALC_ENABLED = false;
+
+/** False for a navbar key whose board is switched off. */
+function navKeyEnabled(key) {
+  return key !== "dmgcalc" || DMG_CALC_ENABLED;
+}
+
 const BOARD_CONFIG = {
   home: { wrapperId: "home-wrapper", btnId: "btn-home", drawerId: "drawer-nav-home" },
   stats: { wrapperId: "stats-wrapper", btnId: "roster-stat", drawerId: "", parent: "suitcase" },
@@ -29074,6 +29115,11 @@ function renderHomeBoard() {
 }
 
 function switchBoard(boardName, opts = {}) {
+  // A parked DMG Calc (a saved board, an old link) opens the InfoBook's Formula tab instead.
+  if (boardName === "dmgcalc" && !DMG_CALC_ENABLED) {
+    boardName = "builds";
+    infoBookActiveTab = "formula";
+  }
   const nextBoard = Object.prototype.hasOwnProperty.call(BOARD_CONFIG, boardName) ? boardName : "home";
   activeBoard = nextBoard;
   timelineOpen = nextBoard === "timeline";

@@ -32988,3 +32988,16 @@ html[data-vt="lang"]::view-transition-new(root) {
 .home-widget.is-stacked {
   transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.16s ease;
 }
+
+/* InfoBook > Formula: the DMG Calc formula, scrolling inside the InfoBook pane. */
+.infobook-formula-root {
+  width: 100%;
+}
+
+.infobook-formula-root .dmc-formula {
+  margin: 0 auto;
+}
+
+.infobook-formula-root .dmc-f-toc {
+  top: 0;
+}
