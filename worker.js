@@ -14,6 +14,7 @@ setRotations(rotationsData);
 const CODES_CACHE_OK = "public, s-maxage=21600, stale-while-revalidate=86400";
 const CODES_CACHE_STALE = "public, s-maxage=300, stale-while-revalidate=60";
 const SIM_CACHE = "public, s-maxage=300, stale-while-revalidate=3600";
+const PAGE_CACHE = "public, max-age=300, s-maxage=300, stale-while-revalidate=3600";
 const LB_API_ORIGIN = "https://community-en.sl916.com";
 const LB_CACHE_HEADER = "public, max-age=300, s-maxage=900, stale-while-revalidate=1800";
 
@@ -24,8 +25,7 @@ const esc = (value) =>
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
 
-function metaTags(sim, canonicalUrl, fullTitle) {
-  const description = simDescription(sim);
+function pageMetaTags(canonicalUrl, fullTitle, description) {
   return [
     `<meta name="description" content="${esc(description)}" />`,
     `<link rel="canonical" href="${esc(canonicalUrl)}" />`,
@@ -38,6 +38,10 @@ function metaTags(sim, canonicalUrl, fullTitle) {
     `<meta name="twitter:title" content="${esc(fullTitle)}" />`,
     `<meta name="twitter:description" content="${esc(description)}" />`,
   ].join("\n    ");
+}
+
+function metaTags(sim, canonicalUrl, fullTitle) {
+  return pageMetaTags(canonicalUrl, fullTitle, simDescription(sim));
 }
 
 function queryFromUrl(url) {
@@ -158,6 +162,194 @@ async function handleSim(request, env, url) {
     headers: {
       "Content-Type": "text/html; charset=utf-8",
       "Cache-Control": SIM_CACHE,
+    },
+  });
+}
+
+const PAGE_ROUTES = {
+  "/timeline": {
+    title: "Timeline · Sotheby's Mansion",
+    description: "Reverse: 1999 upcoming banners and events timeline.",
+  },
+  "/timeline/history": {
+    title: "Banners History · Sotheby's Mansion",
+    description: "Reverse: 1999 banner history and rerun timeline.",
+  },
+  "/suitcase": {
+    title: "Suitcase · Sotheby's Mansion",
+    description: "Reverse: 1999 arcanist roster and psychube suitcase.",
+  },
+  "/suitcase/teams": {
+    title: "Team Building · Sotheby's Mansion",
+    description: "Reverse: 1999 team builder and saved squads.",
+  },
+  "/suitcase/statistics": {
+    title: "Statistics · Sotheby's Mansion",
+    description: "Reverse: 1999 roster statistics and collection breakdown.",
+  },
+  "/summon": {
+    title: "Summon Tracker · Sotheby's Mansion",
+    description: "Reverse: 1999 summon history tracker and pity statistics.",
+  },
+  "/planner": {
+    title: "Planner · Sotheby's Mansion",
+    description: "Reverse: 1999 pull calculator, character planner, and event shop planner.",
+  },
+  "/planner/calculator": {
+    title: "Pull Calculator · Planner · Sotheby's Mansion",
+    description: "Reverse: 1999 Clear Drop and Unilog pull calculator.",
+  },
+  "/planner/character": {
+    title: "Character Planner · Planner · Sotheby's Mansion",
+    description: "Reverse: 1999 character upgrade material and stamina planner.",
+  },
+  "/planner/event": {
+    title: "Event Shop · Planner · Sotheby's Mansion",
+    description: "Reverse: 1999 event shop planner and currency calculator.",
+  },
+  "/infobook": {
+    title: "InfoBook · Sotheby's Mansion",
+    description: "Reverse: 1999 arcanist builds, psychubes, farming stages, and damage formula.",
+  },
+  "/infobook/characters": {
+    title: "Characters · InfoBook · Sotheby's Mansion",
+    description: "Reverse: 1999 arcanist build guides, skills, insights, and euphorias.",
+  },
+  "/infobook/psychubes": {
+    title: "Psychubes · InfoBook · Sotheby's Mansion",
+    description: "Reverse: 1999 psychube stats, amplifications, and recommendations.",
+  },
+  "/infobook/stages": {
+    title: "Stage Efficiency · InfoBook · Sotheby's Mansion",
+    description: "Reverse: 1999 material farming stage efficiency guide.",
+  },
+  "/infobook/shops": {
+    title: "Shop Efficiency · InfoBook · Sotheby's Mansion",
+    description: "Reverse: 1999 event and permanent shop efficiency guide.",
+  },
+  "/infobook/formula": {
+    title: "Damage Formula · InfoBook · Sotheby's Mansion",
+    description: "Reverse: 1999 combat and damage calculation formulas.",
+  },
+  "/rotations": {
+    title: "Rotations · Sotheby's Mansion",
+    description: "Reverse: 1999 team skill rotations and turn-by-turn guides.",
+  },
+  "/tierlist": {
+    title: "Tierlist · Sotheby's Mansion",
+    description: "Reverse: 1999 character, psychube, archetype, and Mane's Bulletin tierlists.",
+  },
+  "/tierlist/characters": {
+    title: "Characters · Tierlist · Sotheby's Mansion",
+    description: "Reverse: 1999 character tierlist.",
+  },
+  "/tierlist/psychubes": {
+    title: "Psychubes · Tierlist · Sotheby's Mansion",
+    description: "Reverse: 1999 psychube tierlist.",
+  },
+  "/tierlist/manes-bulletin": {
+    title: "Mane's Bulletin · Tierlist · Sotheby's Mansion",
+    description: "Reverse: 1999 Mane's Bulletin boss team tierlist.",
+  },
+  "/tierlist/archetypes": {
+    title: "Archetypes · Tierlist · Sotheby's Mansion",
+    description: "Reverse: 1999 archetype team tierlist.",
+  },
+  "/tierlist/archetypes/manual": {
+    title: "Archetypes (Manual) · Tierlist · Sotheby's Mansion",
+    description: "Reverse: 1999 manual-play archetype team tierlist.",
+  },
+  "/tierlist/archetypes/auto": {
+    title: "Archetypes (Auto) · Tierlist · Sotheby's Mansion",
+    description: "Reverse: 1999 auto-play archetype team tierlist.",
+  },
+  "/leaderboard": {
+    title: "Leaderboard · Sotheby's Mansion",
+    description: "Reverse: 1999 Mane's Bulletin leaderboard and team analytics.",
+  },
+  "/leaderboard/overview": {
+    title: "Overview · Leaderboard · Sotheby's Mansion",
+    description: "Reverse: 1999 Mane's Bulletin leaderboard overview and analytics.",
+  },
+  "/leaderboard/characters": {
+    title: "Characters · Leaderboard · Sotheby's Mansion",
+    description: "Reverse: 1999 Mane's Bulletin character usage statistics.",
+  },
+  "/leaderboard/comps": {
+    title: "Comps · Leaderboard · Sotheby's Mansion",
+    description: "Reverse: 1999 Mane's Bulletin top team compositions.",
+  },
+  "/leaderboard/rankings": {
+    title: "Rankings · Leaderboard · Sotheby's Mansion",
+    description: "Reverse: 1999 Mane's Bulletin top score rankings.",
+  },
+};
+
+const LB_TABS = new Set(["overview", "characters", "comps", "rankings"]);
+
+function resolvePageRoute(pathname) {
+  if (Object.prototype.hasOwnProperty.call(PAGE_ROUTES, pathname)) {
+    return PAGE_ROUTES[pathname];
+  }
+  const rotMatch = pathname.match(/^\/rotations\/([^/]+)$/);
+  if (rotMatch) {
+    let rotId = rotMatch[1];
+    try {
+      rotId = decodeURIComponent(rotId);
+    } catch {}
+    const list = Array.isArray(rotationsData?.rotations) ? rotationsData.rotations : [];
+    const found = list.find((r) => r && r.id === rotId);
+    return {
+      title: found?.name ? `${found.name} · Rotations · Sotheby's Mansion` : "Rotations · Sotheby's Mansion",
+      description: "Reverse: 1999 team skill rotations and turn-by-turn guides.",
+    };
+  }
+  const maneMatch = pathname.match(/^\/tierlist\/manes-bulletin\/([^/]+)$/);
+  if (maneMatch) {
+    let patch = maneMatch[1];
+    try {
+      patch = decodeURIComponent(patch);
+    } catch {}
+    return {
+      title: `Mane's Bulletin ${patch} · Tierlist · Sotheby's Mansion`,
+      description: `Reverse: 1999 Mane's Bulletin (${patch}) boss team tierlist.`,
+    };
+  }
+  const lbMatch = pathname.match(/^\/leaderboard\/([^/]+)(?:\/([^/]+))?$/);
+  if (lbMatch) {
+    const [, first, second] = lbMatch;
+    if (!second || LB_TABS.has(second)) {
+      const tabLabel = second ? second[0].toUpperCase() + second.slice(1) : "";
+      return {
+        title: tabLabel ? `${tabLabel} · Leaderboard · Sotheby's Mansion` : "Leaderboard · Sotheby's Mansion",
+        description: "Reverse: 1999 Mane's Bulletin leaderboard and team analytics.",
+      };
+    }
+  }
+  return null;
+}
+
+async function handlePageRoute(request, env, url, meta) {
+  const canonicalUrl = `${url.origin}${url.pathname}`;
+  const assetRes = await env.ASSETS.fetch(new Request(new URL("/index.html", request.url)));
+  if (!assetRes.ok) {
+    return new Response("index.html is missing from the asset bundle", {
+      status: 500,
+      headers: { "Content-Type": "text/plain; charset=utf-8" },
+    });
+  }
+
+  let html = await assetRes.text();
+  const BASE_BLOCK = /[ \t]*<!-- og:base[\s\S]*?<!-- \/og:base -->/;
+  html = html
+    .replace(/<title>[^<]*<\/title>/, `<title>${esc(meta.title)}</title>`)
+    .replace(BASE_BLOCK, `    ${pageMetaTags(canonicalUrl, meta.title, meta.description)}`);
+
+  return new Response(request.method === "HEAD" ? null : html, {
+    status: 200,
+    headers: {
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": PAGE_CACHE,
     },
   });
 }
@@ -288,6 +480,18 @@ export default {
 
     if (url.pathname === "/sim") {
       return handleSim(request, env, url);
+    }
+
+    if (url.pathname.length > 1 && url.pathname.endsWith("/")) {
+      const stripped = url.pathname.slice(0, -1);
+      if (resolvePageRoute(stripped)) {
+        return Response.redirect(`${url.origin}${stripped}${url.search}`, 301);
+      }
+    }
+
+    const pageRoute = resolvePageRoute(url.pathname);
+    if (pageRoute) {
+      return handlePageRoute(request, env, url, pageRoute);
     }
 
     if (url.pathname === "/api/og") {

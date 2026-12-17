@@ -93,12 +93,30 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
     def send_head(self):
         # Strip the query string so a cache-busting ?v= still resolves to a file.
-        if "?" in self.path:
-            self.path = self.path.split("?")[0]
-        # `/sim` is a Vercel function in production (see vercel.json). Locally there
-        # is no Node server, so serve the shell and let app.js read the query
-        # string itself.
-        if self.path.rstrip("/") == "/sim":
+        raw_path, sep, query = self.path.partition("?")
+        spa_prefixes = (
+            "/timeline",
+            "/suitcase",
+            "/summon",
+            "/planner",
+            "/infobook",
+            "/rotations",
+            "/tierlist",
+            "/leaderboard",
+        )
+        stripped = raw_path.rstrip("/")
+        is_spa = any(stripped == p or stripped.startswith(p + "/") for p in spa_prefixes)
+        if raw_path.endswith("/") and is_spa:
+            target = stripped + (f"?{query}" if sep else "")
+            self.send_response(301)
+            self.send_header("Location", target)
+            self.end_headers()
+            return None
+        self.path = raw_path
+        # `/sim` and SPA board routes are handled by the Cloudflare Worker in production
+        # (see worker.js / wrangler.jsonc). Locally `serve.py` has no Worker runtime,
+        # so serve the shell and let app.js read the path / query string itself.
+        if stripped == "/sim" or is_spa:
             self.path = "/index.html"
         return super().send_head()
 

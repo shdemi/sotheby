@@ -11656,9 +11656,9 @@ function fetchJsonWithTimeout(url, timeoutMs) {
 }
 
 /**
- * Loads the code list once. `/api/codes` is the live Vercel function; when it
- * is missing (a plain `python serve.py` has no functions) or the wiki is down,
- * the committed snapshot under `data/` answers instead.
+ * Loads the code list once. `/api/codes` is served by the Cloudflare Worker
+ * (`worker.js`); when it is missing (a plain `python serve.py` has no worker)
+ * or the wiki is down, the committed snapshot under `data/` answers instead.
  */
 function ensurePromoCodes() {
   if (promoCodeStatus === "ready" && promoCodeData) return Promise.resolve(promoCodeData);
@@ -11956,6 +11956,9 @@ function renderManeBulletinTable() {
   if (!maneBulletinPatchId || !patches.some((p) => p.id === maneBulletinPatchId)) {
     maneBulletinPatchId = patches[0].id;
   }
+  if (activeBoard === "tierlist" && tierlistSubTab === "mane") {
+    syncBoardUrl("tierlist", { replace: true });
+  }
   const patch = patches.find((p) => p.id === maneBulletinPatchId) || patches[0];
   const bosses = Array.isArray(patch.bosses) ? patch.bosses : [];
   const rules = currentLang === "vi" && Array.isArray(patch.rulesVi)
@@ -12129,6 +12132,7 @@ function renderManeBulletinTable() {
     patchSelect.addEventListener("change", () => {
       maneBulletinPatchId = patchSelect.value || "";
       saveInfoBookState();
+      if (activeBoard === "tierlist") syncBoardUrl("tierlist", { replace: false });
       renderManeBulletinTable();
       playManePatchSwitch();
     });
@@ -12378,6 +12382,7 @@ function renderArchetypeTierlistTable() {
       if (!next || next === archetypeModeId) return;
       archetypeModeId = next;
       saveInfoBookState();
+      if (activeBoard === "tierlist") syncBoardUrl("tierlist", { replace: false });
       renderArchetypeTierlistTable();
     });
   });
@@ -12545,6 +12550,7 @@ function renderTierlistView() {
         tierlistSearchQuery = "";
         if (searchInput) searchInput.value = "";
         saveInfoBookState();
+        if (activeBoard === "tierlist") syncBoardUrl("tierlist", { replace: false });
         renderTierlistActiveSubTab();
         fadeTabIn(document.getElementById("tierlist-table"));
       });
@@ -12894,6 +12900,7 @@ function renderFarmShopView() {
         if (next === farmShopSubTab) return;
         farmShopSubTab = next;
         saveInfoBookState();
+        if (activeBoard === "builds") syncBoardUrl("builds", { replace: false });
         renderFarmShopActiveSubTab();
       });
     });
@@ -13684,7 +13691,7 @@ function syncRotationsToggleLabel() {
 }
 
 /** Opens one rotation: the plan fills the right pane, the list stays put. */
-function openRotationDetail(id) {
+function openRotationDetail(id, opts = {}) {
   rotationsSelected = id || null;
   setRotationsView(rotationsSelected ? "detail" : "browse");
   document.querySelectorAll("#rotations-board .rotation-card[data-uid]").forEach((el) => {
@@ -13693,10 +13700,13 @@ function openRotationDetail(id) {
   renderRotationsDetail();
   const detail = document.getElementById("rotations-detail");
   if (detail) detail.scrollTop = 0;
+  if (opts.syncUrl !== false && activeBoard === "rotations") {
+    syncBoardUrl("rotations", { replace: opts.syncUrl === "replace" });
+  }
 }
 
 /** Back to the empty plan pane, keeping the filters and search as they were. */
-function showRotationsList() {
+function showRotationsList(opts = {}) {
   // Re-rendering the list would jump it back to the top, so remember where
   // the reader was before restoring it.
   const browse = document.querySelector("#rotations-board .rotations-browse");
@@ -13705,6 +13715,9 @@ function showRotationsList() {
   setRotationsView("browse");
   renderRotations();
   if (browse) browse.scrollTop = scrollTop;
+  if (opts.syncUrl !== false && activeBoard === "rotations") {
+    syncBoardUrl("rotations", { replace: opts.syncUrl === "replace" });
+  }
 }
 
 function openRotationsModal() {
@@ -21345,12 +21358,15 @@ function plannerQuickGoal() {
 
 let lastPlannerTabAnim = "";
 
-function setPlannerTab(tab) {
+function setPlannerTab(tab, opts = {}) {
   const nextTab = PLANNER_TABS.includes(tab) ? tab : PLANNER_TABS[0];
   const tabChanged = lastPlannerTabAnim && lastPlannerTabAnim !== nextTab;
   plannerActiveTab = nextTab;
   lastPlannerTabAnim = nextTab;
   savePlannerTab();
+  if (opts.syncUrl !== false && activeBoard === "planner") {
+    syncBoardUrl("planner", { replace: opts.syncUrl === "replace" });
+  }
   const board = document.getElementById("planner-board");
   if (board) board.classList.toggle("is-calculator", plannerActiveTab === "calculator");
   document.querySelectorAll("#planner-wrapper .builds-mode-btn").forEach((btn) => {
@@ -22041,6 +22057,7 @@ function setupGuideListeners() {
       saveInfoBookState();
       if (buildsSearchInput) buildsSearchInput.value = "";
       updateModeTabsUI();
+      if (activeBoard === "builds") syncBoardUrl("builds", { replace: false });
       renderBuilds();
       if (mode === "farmshop" || mode === "formula") {
         setBuildsView("detail");
@@ -27083,6 +27100,19 @@ function applyNavbarCustomization() {
   }
 }
 
+const NAV_ICON_PATHS = {
+  home: "images/random_icon/home_icon.png",
+  timeline: "images/random_icon/timeline_icon.png",
+  suitcase: "images/random_icon/suitcase_icon.png",
+  tracker: "images/random_icon/wheel.png",
+  planner: "images/random_icon/planner.png",
+  builds: "images/random_icon/Guide_icon.png",
+  rotations: "images/random_icon/Rotation_icon.png",
+  tierlist: "images/random_icon/tiers.png",
+  dmgcalc: "images/random_icon/dmg_calc_icon.png",
+  leaderboard: "images/random_icon/leaderboard_icon.png?v=2",
+};
+
 function renderNavCustomizeMenu() {
   const list = document.getElementById("cn-nav-customize-list");
   if (!list) return;
@@ -27095,11 +27125,14 @@ function renderNavCustomizeMenu() {
       const i18nKey = NAV_I18N_KEYS[key] || key;
       const label = typeof t === "function" ? t(i18nKey) : key;
       const checked = !hiddenSet.has(key);
+      const iconSrc = NAV_ICON_PATHS[key] || "";
+      const iconHtml = iconSrc ? `<img src="${iconSrc}" alt="" class="cn-item-icon" aria-hidden="true" />` : "";
       return `<div class="cn-nav-row" draggable="true" data-nav-row="${key}">
         <span class="cn-nav-drag" aria-hidden="true">⋮⋮</span>
         <label class="archetype-grid-item cn-dropdown-item">
           <input type="checkbox" data-nav-vis="${key}" ${checked ? "checked" : ""} />
           <span class="archetype-diamond"></span>
+          ${iconHtml}
           <span class="archetype-item-text">${escapeHtml(label)}</span>
         </label>
         <span class="cn-nav-arrows">
@@ -29250,7 +29283,7 @@ function getHomeWidgetDefs() {
   const defs = [
     { key: "banners", title: t("home.activeBanners") || "Active Banners" },
     { key: "events", title: t("toolbar.timeline") || "Timeline" },
-    { key: "codes", title: t("codes.title") || "Codes" },
+    { key: "codes", title: t("codes.promoCodes") || "Promo codes" },
     { key: "about", title: t("home.about") || "About" },
     { key: "credits", title: t("credits.title") || "Credits" },
     { key: "contact", title: t("home.contactInfo") || "Information" },
@@ -30027,6 +30060,212 @@ function renderHomeBoard() {
   }
 }
 
+const BOARD_PATH_ROUTES = {
+  "/timeline": { board: "timeline", style: "events", title: "Timeline · Sotheby's Mansion" },
+  "/timeline/history": { board: "timeline", style: "history", title: "Banners History · Sotheby's Mansion" },
+  "/suitcase": { board: "suitcase", title: "Suitcase · Sotheby's Mansion" },
+  "/suitcase/teams": { board: "team", title: "Team Building · Sotheby's Mansion" },
+  "/suitcase/statistics": { board: "stats", title: "Statistics · Sotheby's Mansion" },
+  "/summon": { board: "tracker", title: "Summon Tracker · Sotheby's Mansion" },
+  "/planner": { board: "planner", plannerTab: "calculator", title: "Planner · Sotheby's Mansion" },
+  "/planner/calculator": { board: "planner", plannerTab: "calculator", title: "Pull Calculator · Planner · Sotheby's Mansion" },
+  "/planner/character": { board: "planner", plannerTab: "character", title: "Character Planner · Planner · Sotheby's Mansion" },
+  "/planner/event": { board: "planner", plannerTab: "event", title: "Event Shop · Planner · Sotheby's Mansion" },
+  "/infobook": { board: "builds", infoTab: "characters", title: "InfoBook · Sotheby's Mansion" },
+  "/infobook/characters": { board: "builds", infoTab: "characters", title: "Characters · InfoBook · Sotheby's Mansion" },
+  "/infobook/psychubes": { board: "builds", infoTab: "psychubes", title: "Psychubes · InfoBook · Sotheby's Mansion" },
+  "/infobook/stages": { board: "builds", infoTab: "farmshop", farmSubTab: "stages", title: "Stage Efficiency · InfoBook · Sotheby's Mansion" },
+  "/infobook/shops": { board: "builds", infoTab: "farmshop", farmSubTab: "shops", title: "Shop Efficiency · InfoBook · Sotheby's Mansion" },
+  "/infobook/formula": { board: "builds", infoTab: "formula", title: "Damage Formula · InfoBook · Sotheby's Mansion" },
+  "/rotations": { board: "rotations", rotationId: null, title: "Rotations · Sotheby's Mansion" },
+  "/tierlist": { board: "tierlist", tierSubTab: "character", title: "Tierlist · Sotheby's Mansion" },
+  "/tierlist/characters": { board: "tierlist", tierSubTab: "character", title: "Characters · Tierlist · Sotheby's Mansion" },
+  "/tierlist/psychubes": { board: "tierlist", tierSubTab: "psychube", title: "Psychubes · Tierlist · Sotheby's Mansion" },
+  "/tierlist/manes-bulletin": { board: "tierlist", tierSubTab: "mane", title: "Mane's Bulletin · Tierlist · Sotheby's Mansion" },
+  "/tierlist/archetypes": { board: "tierlist", tierSubTab: "archetype", archMode: "manual", title: "Archetypes · Tierlist · Sotheby's Mansion" },
+  "/tierlist/archetypes/manual": { board: "tierlist", tierSubTab: "archetype", archMode: "manual", title: "Archetypes (Manual) · Tierlist · Sotheby's Mansion" },
+  "/tierlist/archetypes/auto": { board: "tierlist", tierSubTab: "archetype", archMode: "auto", title: "Archetypes (Auto) · Tierlist · Sotheby's Mansion" },
+  "/leaderboard": { board: "leaderboard", lbBossSlug: null, lbTab: "overview", title: "Leaderboard · Sotheby's Mansion" },
+  "/leaderboard/overview": { board: "leaderboard", lbBossSlug: null, lbTab: "overview", title: "Overview · Leaderboard · Sotheby's Mansion" },
+  "/leaderboard/characters": { board: "leaderboard", lbBossSlug: null, lbTab: "characters", title: "Characters · Leaderboard · Sotheby's Mansion" },
+  "/leaderboard/comps": { board: "leaderboard", lbBossSlug: null, lbTab: "comps", title: "Comps · Leaderboard · Sotheby's Mansion" },
+  "/leaderboard/rankings": { board: "leaderboard", lbBossSlug: null, lbTab: "rankings", title: "Rankings · Leaderboard · Sotheby's Mansion" },
+};
+
+const LB_ROUTE_TABS = new Set(["overview", "characters", "comps", "rankings"]);
+
+function boardRouteFromPath(pathname = window.location.pathname) {
+  const clean = String(pathname || "/").replace(/\/+$/, "") || "/";
+  if (Object.prototype.hasOwnProperty.call(BOARD_PATH_ROUTES, clean)) {
+    return BOARD_PATH_ROUTES[clean];
+  }
+  const rotMatch = clean.match(/^\/rotations\/([^/]+)$/);
+  if (rotMatch) {
+    let id = rotMatch[1];
+    try {
+      id = decodeURIComponent(id);
+    } catch {}
+    return { board: "rotations", rotationId: id, title: "Rotations · Sotheby's Mansion" };
+  }
+  const maneMatch = clean.match(/^\/tierlist\/manes-bulletin\/([^/]+)$/);
+  if (maneMatch) {
+    let patch = maneMatch[1];
+    try {
+      patch = decodeURIComponent(patch);
+    } catch {}
+    return {
+      board: "tierlist",
+      tierSubTab: "mane",
+      manePatch: patch,
+      title: `Mane's Bulletin ${patch} · Tierlist · Sotheby's Mansion`,
+    };
+  }
+  const lbMatch = clean.match(/^\/leaderboard\/([^/]+)(?:\/([^/]+))?$/);
+  if (lbMatch) {
+    let [, first, second] = lbMatch;
+    try {
+      first = decodeURIComponent(first);
+    } catch {}
+    if (!second || LB_ROUTE_TABS.has(second)) {
+      const tab = second || "overview";
+      return {
+        board: "leaderboard",
+        lbBossSlug: first,
+        lbTab: tab,
+        title: "Leaderboard · Sotheby's Mansion",
+      };
+    }
+  }
+  return null;
+}
+
+function boardRouteTarget(board) {
+  if (board === "home") return "/";
+  if (board === "timeline") {
+    return typeof timelineStyle !== "undefined" && timelineStyle === "history" ? "/timeline/history" : "/timeline";
+  }
+  if (board === "suitcase") return "/suitcase";
+  if (board === "team") return "/suitcase/teams";
+  if (board === "stats") return "/suitcase/statistics";
+  if (board === "tracker") return "/summon";
+  if (board === "planner") {
+    if (plannerActiveTab === "character") return "/planner/character";
+    if (plannerActiveTab === "event") return "/planner/event";
+    return "/planner/calculator";
+  }
+  if (board === "builds") {
+    if (infoBookActiveTab === "psychubes") return "/infobook/psychubes";
+    if (infoBookActiveTab === "formula") return "/infobook/formula";
+    if (infoBookActiveTab === "farmshop") {
+      return farmShopSubTab === "shops" ? "/infobook/shops" : "/infobook/stages";
+    }
+    return "/infobook/characters";
+  }
+  if (board === "rotations") {
+    if (!rotationsSelected) return "/rotations";
+    const entry = typeof rotationEntry === "function" ? rotationEntry(rotationsSelected) : null;
+    const slug = entry?.presetId || rotationsSelected;
+    return `/rotations/${encodeURIComponent(slug)}`;
+  }
+  if (board === "tierlist") {
+    if (tierlistSubTab === "psychube") return "/tierlist/psychubes";
+    if (tierlistSubTab === "mane") {
+      return maneBulletinPatchId
+        ? `/tierlist/manes-bulletin/${encodeURIComponent(maneBulletinPatchId)}`
+        : "/tierlist/manes-bulletin";
+    }
+    if (tierlistSubTab === "archetype") {
+      return archetypeModeId === "auto" ? "/tierlist/archetypes/auto" : "/tierlist/archetypes/manual";
+    }
+    return "/tierlist/characters";
+  }
+  if (board === "leaderboard") {
+    return typeof window.getLeaderboardRoutePath === "function"
+      ? window.getLeaderboardRoutePath()
+      : "/leaderboard";
+  }
+  return null;
+}
+
+function boardTitleForPath(targetPath) {
+  if (!targetPath || targetPath === "/") return "Sotheby's Mansion";
+  if (Object.prototype.hasOwnProperty.call(BOARD_PATH_ROUTES, targetPath)) {
+    return BOARD_PATH_ROUTES[targetPath].title;
+  }
+  if (targetPath.startsWith("/rotations/")) {
+    const entry = rotationsSelected && typeof rotationEntry === "function" ? rotationEntry(rotationsSelected) : null;
+    return entry?.name ? `${entry.name} · Rotations · Sotheby's Mansion` : "Rotations · Sotheby's Mansion";
+  }
+  const route = boardRouteFromPath(targetPath);
+  return route?.title || "Sotheby's Mansion";
+}
+
+function syncBoardUrl(board, { replace = false } = {}) {
+  if (typeof isSimPage === "function" && isSimPage()) return;
+  const proto = window.location.protocol;
+  if (proto !== "http:" && proto !== "https:") return;
+
+  const currentPath = window.location.pathname;
+  let targetPath = boardRouteTarget(board);
+  if (!targetPath && boardRouteFromPath(currentPath)) {
+    targetPath = "/";
+  }
+
+  document.title = boardTitleForPath(targetPath);
+
+  if (targetPath && targetPath !== currentPath) {
+    const nextUrl = targetPath + window.location.search + window.location.hash;
+    try {
+      if (replace) window.history.replaceState(null, "", nextUrl);
+      else window.history.pushState(null, "", nextUrl);
+    } catch {}
+  }
+}
+window.syncBoardUrl = syncBoardUrl;
+
+function applyBoardRoute(route, { animate = false, persist = false, syncUrl = "replace" } = {}) {
+  if (!route) return;
+  if (route.board === "timeline") {
+    const styleChanged = route.style && typeof timelineStyle !== "undefined" && timelineStyle !== route.style;
+    if (route.style && typeof timelineStyle !== "undefined") timelineStyle = route.style;
+    if (activeBoard === "timeline" && syncUrl === false) {
+      if (styleChanged) renderTimeline();
+      syncBoardUrl("timeline", { replace: true });
+      return;
+    }
+    if (styleChanged) timelineDirty = true;
+  } else if (route.board === "planner" && route.plannerTab) {
+    plannerActiveTab = route.plannerTab;
+  } else if (route.board === "builds") {
+    if (route.infoTab) infoBookActiveTab = route.infoTab;
+    if (route.farmSubTab) farmShopSubTab = route.farmSubTab;
+  } else if (route.board === "rotations") {
+    const id = route.rotationId || null;
+    if (!id) {
+      rotationsSelected = null;
+    } else {
+      const existing = rotationList.find((item) => item.uid === id || item.presetId === id);
+      if (existing) {
+        rotationsSelected = existing.uid;
+      } else if (typeof addRotationPreset === "function" && typeof rotationPresetById === "function" && rotationPresetById(id)) {
+        rotationsSelected = addRotationPreset(id);
+      } else {
+        rotationsSelected = null;
+      }
+    }
+  } else if (route.board === "tierlist") {
+    if (route.tierSubTab) tierlistSubTab = route.tierSubTab;
+    if (route.manePatch) maneBulletinPatchId = route.manePatch;
+    if (route.archMode) archetypeModeId = route.archMode;
+  } else if (route.board === "leaderboard") {
+    if (typeof window.applyLeaderboardRoute === "function") {
+      window.applyLeaderboardRoute(route.lbBossSlug || null, route.lbTab || "overview");
+    }
+  }
+  switchBoard(route.board, { animate, persist, syncUrl });
+  if (syncUrl === false) syncBoardUrl(route.board, { replace: true });
+}
+
 function switchBoard(boardName, opts = {}) {
   // A parked DMG Calc (a saved board, an old link) opens the InfoBook's Formula tab instead.
   if (boardName === "dmgcalc" && !DMG_CALC_ENABLED) {
@@ -30040,6 +30279,11 @@ function switchBoard(boardName, opts = {}) {
   }
   activeBoard = nextBoard;
   timelineOpen = nextBoard === "timeline";
+  delete document.documentElement.dataset.prebootBoard;
+
+  if (opts.syncUrl !== false) {
+    syncBoardUrl(activeBoard, { replace: opts.syncUrl === "replace" });
+  }
 
   if (opts.persist !== false) {
     try {
@@ -30098,7 +30342,7 @@ function switchBoard(boardName, opts = {}) {
       drawRoundNoteRail();
     });
   } else if (activeBoard === "planner") {
-    setPlannerTab(plannerActiveTab);
+    setPlannerTab(plannerActiveTab, { syncUrl: false });
   } else if (activeBoard === "tracker") {
     if (typeof window.openTrackerModal === "function") window.openTrackerModal();
   } else if (activeBoard === "builds") {
@@ -30310,19 +30554,35 @@ function setupTimelineListeners() {
     });
   }
 
+  window.addEventListener("popstate", () => {
+    if (isSimPage()) return;
+    const route = boardRouteFromPath();
+    if (route) {
+      applyBoardRoute(route, { animate: false, persist: false, syncUrl: false });
+    } else if (activeBoard !== "home") {
+      switchBoard("home", { animate: false, persist: false, syncUrl: false });
+      syncBoardUrl("home", { replace: true });
+    }
+  });
+
   try {
     if (!isSimPage()) {
-      const savedBoard = localStorage.getItem(ACTIVE_BOARD_STORAGE_KEY);
-      if (savedBoard && Object.prototype.hasOwnProperty.call(BOARD_CONFIG, savedBoard)) {
-        switchBoard(savedBoard, { animate: false, persist: false });
-      } else if (localStorage.getItem(TIMELINE_OPEN_STORAGE_KEY) === "true") {
-        switchBoard("timeline", { animate: false, persist: false });
+      const initialRoute = boardRouteFromPath();
+      if (initialRoute) {
+        applyBoardRoute(initialRoute, { animate: false, persist: false, syncUrl: "replace" });
       } else {
-        switchBoard("home", { animate: false, persist: false });
+        const savedBoard = localStorage.getItem(ACTIVE_BOARD_STORAGE_KEY);
+        if (savedBoard && Object.prototype.hasOwnProperty.call(BOARD_CONFIG, savedBoard)) {
+          switchBoard(savedBoard, { animate: false, persist: false, syncUrl: "replace" });
+        } else if (localStorage.getItem(TIMELINE_OPEN_STORAGE_KEY) === "true") {
+          switchBoard("timeline", { animate: false, persist: false, syncUrl: "replace" });
+        } else {
+          switchBoard("home", { animate: false, persist: false, syncUrl: "replace" });
+        }
       }
     }
   } catch {
-    if (!isSimPage()) switchBoard("home", { animate: false, persist: false });
+    if (!isSimPage()) switchBoard("home", { animate: false, persist: false, syncUrl: "replace" });
   }
 }
 

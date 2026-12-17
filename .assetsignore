@@ -40,7 +40,6 @@ data/huiji_holder
 data/huiji_holder/**
 worker.js
 wrangler.jsonc
-vercel.json
 package.json
 package-lock.json
 serve.py
@@ -52,8 +51,6 @@ AGENTS.md
 .dev.vars
 .dev.vars.*
 .npmrc
-.vercel
-.vercel/**
 images/events/*.png
 images/events/*.jpg
 images/banners/*.png

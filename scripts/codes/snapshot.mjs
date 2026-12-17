@@ -4,7 +4,7 @@
  *   npm run codes:snapshot            # fetch, parse, write when the page moved
  *   npm run codes:snapshot -- --force # rewrite even when `revid` is unchanged
  *
- * `/api/codes` reads this file when the wiki is unreachable (see api/codes.js),
+ * `/api/codes` reads this file when the wiki is unreachable (see worker.js),
  * and a local `python serve.py` has no functions at all, so the app falls back
  * to it too. It is generated data: never hand-edit it.
  */

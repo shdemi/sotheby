@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <base href="/" />
   <title>Sotheby's Mansion</title>
   <link rel="icon" type="image/png" href="images/web_icon.png" />
-  <!-- og:base — the site tags. api/sim.js swaps this whole block on a /sim share page so
+  <!-- og:base — the site tags. worker.js swaps this whole block on a /sim share page so
        the crawler never sees two `og:title`/description tags. There is deliberately no
        `og:image`: a shared link previews as a plain title + description, no card. -->
   <meta name="description" content="Suitcase. With information. R1999." />
@@ -22,27 +23,38 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@500;600;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <!-- The saved theme, before the first paint. -->
+  <!-- The saved theme and initial board, before the first paint (prevents flashing Home on refresh). -->
+  <style>
+    html[data-preboot-board] #home-wrapper { display: none !important; }
+    html[data-preboot-board] #btn-home.active { background: transparent !important; border-color: transparent !important; box-shadow: none !important; }
+  </style>
   <script>
     try {
       const theme = localStorage.getItem("r1999_theme_v1");
       if (["gray", "blue"].includes(theme)) document.documentElement.dataset.theme = theme;
+      const p = (location.pathname || "/").replace(/\/+$/, "") || "/";
+      let initBoard = "home";
+      if (p === "/sim") initBoard = "sim";
+      else if (p === "/timeline" || p.startsWith("/timeline/")) initBoard = "timeline";
+      else if (p === "/suitcase" || p.startsWith("/suitcase/")) initBoard = "suitcase";
+      else if (p === "/summon" || p.startsWith("/summon/")) initBoard = "tracker";
+      else if (p === "/planner" || p.startsWith("/planner/")) initBoard = "planner";
+      else if (p === "/infobook" || p.startsWith("/infobook/")) initBoard = "builds";
+      else if (p === "/rotations" || p.startsWith("/rotations/")) initBoard = "rotations";
+      else if (p === "/tierlist" || p.startsWith("/tierlist/")) initBoard = "tierlist";
+      else if (p === "/leaderboard" || p.startsWith("/leaderboard/")) initBoard = "leaderboard";
+      else {
+        const saved = localStorage.getItem("r1999_active_board_v1");
+        if (saved && saved !== "home") initBoard = saved;
+        else if (localStorage.getItem("r1999_timeline_open_v1") === "true") initBoard = "timeline";
+      }
+      if (initBoard !== "home") document.documentElement.dataset.prebootBoard = initBoard;
     } catch {}
   </script>
   <link rel="stylesheet" href="themes.css?v=20261214a" />
   <link rel="stylesheet" href="styles.css?v=20261217t" />
   <!-- html2canvas for exporting high quality screenshot -->
-  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-  <!-- Vercel Web Analytics. This page is plain HTML with no Next.js build step, so it
-       uses the HTML install rather than `import { Analytics } from
-       "@vercel/analytics/next"` (that entry point only resolves inside a Next app).
-       `/_vercel/insights/script.js` is served by the Vercel edge once Web Analytics is
-       enabled for the project; anywhere else the request just 404s, so `python serve.py`
-       and the GitHub Pages copy stay silent. Custom events: window.va("event", { name }). -->
-  <script>
-    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-  </script>
-  <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 </head>
 <body>
   <!-- Shared pattern tooltip (custom, replaces the native title bubble) -->
@@ -50,7 +62,7 @@
   <!-- Tier row count tooltip (follows the cursor) -->
   <div id="tier-count-tooltip" class="pattern-tooltip tier-count-tooltip" aria-hidden="true"></div>
   <!-- Background image -->
-  <img src="images/background.png" alt="" class="bg-image" style="position: fixed; inset: 0; width: 100%; height: 100%; z-index: -9999; object-fit: cover; pointer-events: none;">
+  <img src="images/background.webp" alt="" class="bg-image" decoding="async" style="position: fixed; inset: 0; width: 100%; height: 100%; z-index: -9999; object-fit: cover; pointer-events: none;">
   <svg width="0" height="0" style="position: absolute;" aria-hidden="true">
     <filter id="nav-icon-active" color-interpolation-filters="sRGB">
       <feColorMatrix values="0 0 0 0 0.875  0 0 0 0 0.859  0 0 0 0 0.835  0 0 0 1 0" />
@@ -146,31 +158,37 @@
                 <label class="archetype-grid-item cn-dropdown-item">
                   <input type="checkbox" data-cn-scope="suitcase" />
                   <span class="archetype-diamond"></span>
+                  <img src="images/random_icon/suitcase_icon.png" alt="" class="cn-item-icon" aria-hidden="true" />
                   <span class="archetype-item-text" data-i18n="toolbar.suitcase">Suitcase</span>
                 </label>
                 <label class="archetype-grid-item cn-dropdown-item">
                   <input type="checkbox" data-cn-scope="teams" />
                   <span class="archetype-diamond"></span>
+                  <img src="images/random_icon/Team_icon.png" alt="" class="cn-item-icon" aria-hidden="true" />
                   <span class="archetype-item-text" data-i18n="toolbar.teams">Teams</span>
                 </label>
                 <label class="archetype-grid-item cn-dropdown-item">
                   <input type="checkbox" data-cn-scope="rotations" />
                   <span class="archetype-diamond"></span>
+                  <img src="images/random_icon/Rotation_icon.png" alt="" class="cn-item-icon" aria-hidden="true" />
                   <span class="archetype-item-text" data-i18n="toolbar.rotations">Rotations</span>
                 </label>
                 <label class="archetype-grid-item cn-dropdown-item">
                   <input type="checkbox" data-cn-scope="planner" />
                   <span class="archetype-diamond"></span>
+                  <img src="images/random_icon/planner.png" alt="" class="cn-item-icon" aria-hidden="true" />
                   <span class="archetype-item-text" data-i18n="nav.plannerCharacter">Planner (Character)</span>
                 </label>
                 <label class="archetype-grid-item cn-dropdown-item">
                   <input type="checkbox" data-cn-scope="tracker" />
                   <span class="archetype-diamond"></span>
+                  <img src="images/random_icon/wheel.png" alt="" class="cn-item-icon" aria-hidden="true" />
                   <span class="archetype-item-text" data-i18n="toolbar.tracker">Summon</span>
                 </label>
                 <label class="archetype-grid-item cn-dropdown-item">
                   <input type="checkbox" data-cn-scope="infobook" />
                   <span class="archetype-diamond"></span>
+                  <img src="images/random_icon/Guide_icon.png" alt="" class="cn-item-icon" aria-hidden="true" />
                   <span class="archetype-item-text" data-i18n="toolbar.builds">InfoBook</span>
                 </label>
               </div>
@@ -531,15 +549,6 @@
         </div>
       </div>
 
-      <!-- Server: Global data, moved to the picked server's update hour (timeline.js TIMELINE_SERVERS) -->
-      <div class="timeline-server-wrap">
-        <select id="timeline-server" class="timeline-server-select" data-i18n-aria-label="timeline.server.title" aria-label="Server">
-          <option value="global" data-i18n="timeline.server.global">Global</option>
-          <option value="cn-tw-hk" data-i18n="timeline.server.cnTwHk">TW</option>
-          <option value="jp-kr" data-i18n="timeline.server.jpKr">JP · KR</option>
-        </select>
-      </div>
-
       <!-- Search -->
       <div class="mainboard-search-wrap timeline-search-wrap">
         <input type="text" id="timeline-search" class="search-input" data-i18n-placeholder="timeline.searchPlaceholder" placeholder="Search banners or characters…" />
@@ -558,6 +567,15 @@
           <button type="button" class="filter-btn" data-style="cards" data-i18n="toolbar.timeline" style="display: none;" hidden>Timeline</button>
           <button type="button" class="filter-btn active" data-style="events" data-i18n="timeline.styleEvents">Events</button>
           <button type="button" class="filter-btn" data-style="history" data-i18n="timeline.styleHistory">Banners History</button>
+        </div>
+
+        <!-- Server: Global data, moved to the picked server's update hour (timeline.js TIMELINE_SERVERS) -->
+        <div class="timeline-server-wrap">
+          <select id="timeline-server" class="timeline-server-select" data-i18n-aria-label="timeline.server.title" aria-label="Server">
+            <option value="global" data-i18n="timeline.server.global">Global</option>
+            <option value="cn-tw-hk" data-i18n="timeline.server.cnTwHk">TW</option>
+            <option value="jp-kr" data-i18n="timeline.server.jpKr">JP/KR</option>
+          </select>
         </div>
 
         <button type="button" class="btn btn-secondary timeline-today-btn" id="timeline-btn-today">

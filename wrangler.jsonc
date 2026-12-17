@@ -7,6 +7,25 @@
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*", "/sim"]
+    "run_worker_first": [
+      "/api/*",
+      "/sim",
+      "/timeline",
+      "/timeline/*",
+      "/suitcase",
+      "/suitcase/*",
+      "/summon",
+      "/summon/*",
+      "/planner",
+      "/planner/*",
+      "/infobook",
+      "/infobook/*",
+      "/rotations",
+      "/rotations/*",
+      "/tierlist",
+      "/tierlist/*",
+      "/leaderboard",
+      "/leaderboard/*"
+    ]
   }
 }

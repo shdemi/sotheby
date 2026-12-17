@@ -65,8 +65,8 @@ function pick(folder, names) {
 /** Items and currencies, exactly as `data/items.json` lists them. */
 function itemAssets() {
   const items = readJson(path.join(OUT, "items.json"));
-  const itemRows = new Map(table("global", "item").map((row) => [row.id, row]));
-  const currencyRows = new Map(table("global", "currency").map((row) => [row.id, row]));
+  const itemRows = new Map([...table("cn", "item"), ...table("global", "item")].map((row) => [row.id, row]));
+  const currencyRows = new Map([...table("cn", "currency"), ...table("global", "currency")].map((row) => [row.id, row]));
 
   return items.map((entry) => {
     const item = itemRows.get(entry.id);
@@ -154,9 +154,9 @@ function eventShopAssets() {
       return { shops: [] };
     }
   })();
-  const itemRows = new Map(table("global", "item").map((row) => [row.id, row]));
-  const currencyRows = new Map(table("global", "currency").map((row) => [row.id, row]));
-  const equipRows = new Map(table("global", "equip").map((row) => [row.id, row]));
+  const itemRows = new Map([...table("cn", "item"), ...table("global", "item")].map((row) => [row.id, row]));
+  const currencyRows = new Map([...table("cn", "currency"), ...table("global", "currency")].map((row) => [row.id, row]));
+  const equipRows = new Map([...table("cn", "equip"), ...table("global", "equip")].map((row) => [row.id, row]));
 
   const assets = new Map();
   const addItem = (row, id) => {

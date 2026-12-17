@@ -1,6 +1,6 @@
 /**
- * Renders the OG cards to `.tmp-og/*.png` so the layout can be checked without a
- * Vercel deploy (the local dev server is Python and cannot run `api/`).
+ * Renders the OG cards to `.tmp-og/*.png` so the layout can be checked offline
+ * (the local dev server is Python and does not run the Worker).
  *
  *   node scripts/og/render.mjs                 # all sample cards
  *   node scripts/og/render.mjs Lucy cn         # one card: <character|team> <lang>

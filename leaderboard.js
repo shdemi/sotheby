@@ -48,6 +48,7 @@
     bosses: [],
     activityId: null,
     bossId: null,
+    pendingBossSlug: null,
     rankType: 0,           // 0 = High Score, 1 = Restricted
     subTab: "overview",    // overview | characters | comps | rankings
     quickFilter: "all",    // all | p0 | lowp | lowstar
@@ -266,6 +267,32 @@
     return hit ? hit.entries : [];
   }
 
+  function bossSlug(boss) {
+    if (!boss) return "";
+    const raw = String(boss.enBossName || "").trim().toLowerCase();
+    const slug = raw.replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    return slug || String(boss.bossId || "");
+  }
+
+  function resolvePendingBoss() {
+    if (!LB_STATE.bosses.length) return;
+    if (LB_STATE.pendingBossSlug) {
+      const target = String(LB_STATE.pendingBossSlug).toLowerCase();
+      const match = LB_STATE.bosses.find((b) => bossSlug(b) === target || String(b.bossId) === target);
+      if (match) LB_STATE.bossId = match.bossId;
+      LB_STATE.pendingBossSlug = null;
+    }
+    if (!LB_STATE.bosses.some((b) => Number(b.bossId) === Number(LB_STATE.bossId))) {
+      LB_STATE.bossId = LB_STATE.bosses[0].bossId;
+    }
+  }
+
+  function syncLbUrl(replace = false) {
+    if (typeof window.syncBoardUrl === "function") {
+      window.syncBoardUrl("leaderboard", { replace });
+    }
+  }
+
   function currentBossObj() {
     return LB_STATE.bosses.find((b) => Number(b.bossId) === Number(LB_STATE.bossId)) || LB_STATE.bosses[0] || null;
   }
@@ -283,15 +310,14 @@
     LB_STATE.usingSnapshot = true;
     LB_STATE.bosses = snap.bosses;
     LB_STATE.activityId = snap.activityId || snap.bosses[0].activityId;
-    if (!LB_STATE.bosses.some((b) => Number(b.bossId) === Number(LB_STATE.bossId))) {
-      LB_STATE.bossId = snap.bosses[0].bossId;
-    }
+    resolvePendingBoss();
     for (const [k, entries] of Object.entries(snap.lists || {})) {
       LB_STATE.cache.set(k, {
         entries: Array.isArray(entries) ? entries : [],
         fetchedAt: snap.fetchedAt || "",
       });
     }
+    if (typeof activeBoard !== "undefined" && activeBoard === "leaderboard") syncLbUrl(true);
   }
 
   async function fetchActInfo(forceRefresh) {
@@ -309,9 +335,8 @@
       LB_STATE.usingSnapshot = false;
       LB_STATE.bosses = json.data;
       LB_STATE.activityId = json.data[0].activityId;
-      if (!LB_STATE.bosses.some((b) => Number(b.bossId) === Number(LB_STATE.bossId))) {
-        LB_STATE.bossId = json.data[0].bossId;
-      }
+      resolvePendingBoss();
+      if (typeof activeBoard !== "undefined" && activeBoard === "leaderboard") syncLbUrl(true);
       LB_STATE.loadingAct = false;
       await fetchList(forceRefresh);
     } catch (err) {
@@ -1849,6 +1874,7 @@
           const next = tabBtn.dataset.lbTab || "overview";
           if (next !== LB_STATE.subTab) {
             LB_STATE.subTab = next;
+            syncLbUrl(false);
             renderAll();
           }
           return;
@@ -1857,6 +1883,7 @@
         const jumpBtn = e.target.closest("[data-jump-tab]");
         if (jumpBtn) {
           LB_STATE.subTab = jumpBtn.dataset.jumpTab || "overview";
+          syncLbUrl(false);
           renderAll();
           return;
         }
@@ -1865,6 +1892,7 @@
         if (jumpArch) {
           LB_STATE.archFilter = jumpArch.dataset.jumpArch || "all";
           LB_STATE.subTab = "comps";
+          syncLbUrl(false);
           renderAll();
           return;
         }
@@ -1881,10 +1909,12 @@
           const nextBoss = Number(bossBtn.dataset.bossId);
           if (nextBoss && nextBoss !== LB_STATE.bossId) {
             LB_STATE.bossId = nextBoss;
+            LB_STATE.pendingBossSlug = null;
             LB_STATE.heroFilter = null;
             LB_STATE.selectedHeroId = null;
             LB_STATE.archFilter = "all";
             LB_STATE.rankPage = 1;
+            syncLbUrl(false);
             fetchList(false);
           }
           return;
@@ -1914,6 +1944,7 @@
         if (inspectBtn) {
           LB_STATE.selectedHeroId = Number(inspectBtn.dataset.inspectHero);
           LB_STATE.subTab = "characters";
+          syncLbUrl(false);
           renderAll();
           return;
         }
@@ -2103,5 +2134,44 @@
     }
   }
 
+  function getLeaderboardRoutePath() {
+    const boss = currentBossObj();
+    const slug = boss ? bossSlug(boss) : LB_STATE.pendingBossSlug;
+    const tab = LB_STATE.subTab || "overview";
+    if (slug) {
+      return tab && tab !== "overview"
+        ? `/leaderboard/${encodeURIComponent(slug)}/${tab}`
+        : `/leaderboard/${encodeURIComponent(slug)}`;
+    }
+    return tab && tab !== "overview" ? `/leaderboard/${tab}` : "/leaderboard";
+  }
+
+  function applyLeaderboardRoute(bossSlugParam, subTabParam) {
+    const validTabs = ["overview", "characters", "comps", "rankings"];
+    LB_STATE.subTab = subTabParam && validTabs.includes(subTabParam) ? subTabParam : "overview";
+    if (bossSlugParam) {
+      LB_STATE.pendingBossSlug = bossSlugParam;
+      if (LB_STATE.bosses.length) {
+        const prevBoss = LB_STATE.bossId;
+        resolvePendingBoss();
+        if (LB_STATE.bossId !== prevBoss) {
+          LB_STATE.heroFilter = null;
+          LB_STATE.selectedHeroId = null;
+          LB_STATE.archFilter = "all";
+          LB_STATE.rankPage = 1;
+          if (typeof activeBoard !== "undefined" && activeBoard === "leaderboard") {
+            fetchList(false);
+            return;
+          }
+        }
+      }
+    }
+    if (typeof activeBoard !== "undefined" && activeBoard === "leaderboard" && LB_STATE.bosses.length) {
+      renderAll();
+    }
+  }
+
   window.renderLeaderboardView = renderLeaderboardView;
+  window.getLeaderboardRoutePath = getLeaderboardRoutePath;
+  window.applyLeaderboardRoute = applyLeaderboardRoute;
 })();

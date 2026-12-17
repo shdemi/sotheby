@@ -1,6 +1,6 @@
 /**
  * The one external request this site makes: the Fandom wiki's promotional-code
- * page. Shared by the Vercel function and the snapshot script so both ask the
+ * page. Shared by the Cloudflare Worker and the snapshot script so both ask the
  * same question with the same browser-ish headers.
  */
 

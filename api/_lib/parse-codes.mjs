@@ -1,7 +1,7 @@
 /**
  * Parser for the Reverse:1999 Fandom "Promotional Code" page.
  *
- * Pure (no network, no filesystem) so the Vercel function, the snapshot script
+ * Pure (no network, no filesystem) so the Cloudflare Worker, the snapshot script
  * and the test suite all share one implementation.
  *
  * Input is the raw wikitext of

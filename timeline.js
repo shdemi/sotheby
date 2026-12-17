@@ -962,6 +962,7 @@ function setupTimelineStyle() {
     try {
       localStorage.setItem(TIMELINE_STYLE_STORAGE_KEY, timelineStyle);
     } catch {}
+    if (typeof syncBoardUrl === "function") syncBoardUrl("timeline", { replace: false });
     renderTimeline();
     if (timelineStyle === "cards") requestAnimationFrame(() => scrollTimelineToToday(false));
   });
