@@ -1908,13 +1908,19 @@
     });
   }
 
+  /**
+   * Load a screenshot onto a canvas at a size Tesseract reads well. Nothing is cropped:
+   * the table is found from the text itself, so any resolution or aspect ratio works.
+   * Returns the blob for the full-page pass and the colour canvas for re-reading cells.
+   */
   function preprocessCanvas(file, mode) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onload = (ev) => {
         const img = new Image();
         img.onload = () => {
-          const scale = img.width > 1920 ? 1920 / img.width : img.width < 1400 ? Math.min(2, 1800 / img.width) : 1;
+          // Small phone screenshots are scaled up so text is ~1080p sized; huge ones are scaled down.
+          const scale = img.height < 1000 ? Math.min(2.5, 1080 / img.height) : img.width > 2560 ? 2560 / img.width : 1;
           const w = Math.round(img.width * scale);
           const h = Math.round(img.height * scale);
           const canvas = document.createElement("canvas");
@@ -1924,31 +1930,17 @@
           if (!ctx) return reject(new Error("Canvas context unavailable"));
           ctx.drawImage(img, 0, 0, w, h);
 
-          if (mode === "raw") {
-            return canvas.toBlob((blob) => resolve(blob || file), "image/png");
+          if (mode !== "contrast") {
+            return canvas.toBlob((blob) => resolve({ blob: blob || file, canvas, w, h }), "image/png");
           }
-
-          let cropX = 0;
-          let cropY = 0;
-          let cropW = w;
-          let cropH = h;
-
-          if (mode === "auto" && w > h * 1.2) {
-            // In-game Summon Record dialog: table (Name | Type | Summon Time) sits in x: 26%..96%, y: 18%..88%
-            cropX = Math.round(w * 0.26);
-            cropY = Math.round(h * 0.18);
-            cropW = Math.round(w * 0.70);
-            cropH = Math.round(h * 0.70);
-          }
-
-          const outCanvas = document.createElement("canvas");
-          outCanvas.width = cropW;
-          outCanvas.height = cropH;
-          const outCtx = outCanvas.getContext("2d", { willReadFrequently: true });
-          outCtx.drawImage(canvas, cropX, cropY, cropW, cropH, 0, 0, cropW, cropH);
 
           // High-contrast grayscale preserving both dark charcoal AND burnt-orange 6✦ names on light parchment
-          const outData = outCtx.getImageData(0, 0, cropW, cropH);
+          const outCanvas = document.createElement("canvas");
+          outCanvas.width = w;
+          outCanvas.height = h;
+          const outCtx = outCanvas.getContext("2d", { willReadFrequently: true });
+          outCtx.drawImage(canvas, 0, 0);
+          const outData = outCtx.getImageData(0, 0, w, h);
           const d = outData.data;
           for (let i = 0; i < d.length; i += 4) {
             const lum = 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
@@ -1956,7 +1948,7 @@
             d[i] = d[i + 1] = d[i + 2] = val;
           }
           outCtx.putImageData(outData, 0, 0);
-          outCanvas.toBlob((blob) => resolve(blob || file), "image/png");
+          outCanvas.toBlob((blob) => resolve({ blob: blob || file, canvas, w, h }), "image/png");
         };
         img.onerror = reject;
         img.src = ev.target.result;
@@ -1964,6 +1956,46 @@
       reader.onerror = reject;
       reader.readAsDataURL(file);
     });
+  }
+
+  /**
+   * Crop one table cell, turn coloured text (orange 6✦, gold 5✦) dark on light and
+   * enlarge it, so a single-line OCR pass can read names the full-page pass missed.
+   */
+  function buildCellCanvas(srcCanvas, cell) {
+    const sx = Math.max(0, Math.round(cell.x));
+    const sy = Math.max(0, Math.round(cell.y));
+    const sw = Math.min(srcCanvas.width - sx, Math.round(cell.w));
+    const sh = Math.min(srcCanvas.height - sy, Math.round(cell.h));
+    if (sw < 4 || sh < 4) return null;
+    const k = Math.max(1, Math.min(4, 120 / sh));
+    const out = document.createElement("canvas");
+    out.width = Math.round(sw * k);
+    out.height = Math.round(sh * k);
+    const ctx = out.getContext("2d", { willReadFrequently: true });
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(srcCanvas, sx, sy, sw, sh, 0, 0, out.width, out.height);
+    const data = ctx.getImageData(0, 0, out.width, out.height);
+    const d = data.data;
+    // Darkest channel: coloured and dark text both become dark, the pale parchment stays light.
+    const hist = new Uint32Array(256);
+    for (let i = 0; i < d.length; i += 4) {
+      const v = Math.min(d[i], d[i + 1], d[i + 2]);
+      d[i] = v;
+      hist[v] += 1;
+    }
+    const total = d.length / 4;
+    let lo = 0;
+    let hi = 255;
+    for (let acc = 0; lo < 255 && acc + hist[lo] <= total * 0.02; lo += 1) acc += hist[lo];
+    for (let acc = 0; hi > 0 && acc + hist[hi] <= total * 0.02; hi -= 1) acc += hist[hi];
+    const span = Math.max(1, hi - lo);
+    for (let i = 0; i < d.length; i += 4) {
+      const v = Math.max(0, Math.min(255, Math.round(((d[i] - lo) * 255) / span)));
+      d[i] = d[i + 1] = d[i + 2] = v;
+    }
+    ctx.putImageData(data, 0, 0);
+    return out;
   }
 
   function levenshtein(a, b) {
@@ -1984,25 +2016,88 @@
     return dp[n];
   }
 
-  function bestFuzzyMatch(query, candidates) {
+  function fuzzyScore(query, candidates) {
     const q = query.trim().toLowerCase();
-    if (!q) return null;
+    if (!q) return { best: null, score: Infinity };
     let best = null;
     let bestScore = Infinity;
     for (const c of candidates) {
       const cl = c.toLowerCase();
-      if (cl === q) return c;
-      const dist = levenshtein(q, cl);
-      const norm = dist / Math.max(q.length, cl.length, 1);
+      if (cl === q) return { best: c, score: 0 };
+      const norm = levenshtein(q, cl) / Math.max(q.length, cl.length, 1);
       if (norm < bestScore) {
         bestScore = norm;
         best = c;
       }
     }
-    return bestScore <= 0.45 ? best : null;
+    return { best, score: bestScore };
   }
 
-  function parseOcrWords(words, imgW, imgH, isCropped, debugLines) {
+  function bestFuzzyMatch(query, candidates) {
+    const { best, score } = fuzzyScore(query, candidates);
+    return score <= 0.45 ? best : null;
+  }
+
+  /** "Huntsworn Lilya(6✦)" -> "Huntsworn Lilya"; trims stray marks OCR adds around words. */
+  function cleanOcrToken(text) {
+    return String(text || "")
+      .replace(/[([{].*$/, "")
+      .replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}.]+$/gu, "")
+      .trim();
+  }
+
+  /**
+   * Find a known name inside a run of OCR words that may also hold text from next to
+   * the table (side menu labels, separators). The whole run is tried first, then every
+   * shorter run of neighbouring words, longest first, so "Ripples on the Water Sputnik"
+   * gives "Sputnik" and "Huntsworn Lilya" is not cut down to "Lilya".
+   */
+  function matchNameInTokens(rawTokens, candidates) {
+    const tokens = rawTokens.map(cleanOcrToken).filter(Boolean);
+    if (tokens.length === 0) return null;
+    const accept = (text, maxScore) => {
+      const { best, score } = fuzzyScore(text, candidates);
+      if (!best || score > maxScore) return null;
+      // One or two letter names ("X", "J", "37") only count when the whole cell is exactly that.
+      if (best.length <= 2 && (score > 0 || tokens.length !== 1)) return null;
+      return { name: best, score };
+    };
+    const whole = accept(tokens.join(" "), 0.4);
+    if (whole) return whole.name;
+    for (let len = Math.min(tokens.length - 1, 4); len >= 1; len -= 1) {
+      let pick = null;
+      for (let i = 0; i + len <= tokens.length; i += 1) {
+        const text = tokens.slice(i, i + len).join(" ");
+        if (text.replace(/\s/g, "").length < 3 && len === 1 && tokens.length > 1) continue;
+        const hit = accept(text, 0.34);
+        if (hit && (!pick || hit.score < pick.score)) pick = hit;
+      }
+      if (pick) return pick.name;
+    }
+    return null;
+  }
+
+  /** "2026-12-17 10:26:44" (with OCR's stray or missing separators) -> epoch ms, or NaN. */
+  function parseRecordTime(text) {
+    const m = String(text || "").match(/(\d{4})\s*[-.]?\s*(\d{2})\s*[-.]?\s*(\d{2})\s*(\d{2})\s*[:.]?\s*(\d{2})\s*[:.]?\s*(\d{2})/);
+    return m ? new Date(`${m[1]}-${m[2]}-${m[3]} ${m[4]}:${m[5]}:${m[6]}`).getTime() : NaN;
+  }
+
+  function median(list) {
+    if (list.length === 0) return NaN;
+    const s = [...list].sort((a, b) => a - b);
+    return s[Math.floor(s.length / 2)];
+  }
+
+  /**
+   * Read the Summon Record table from Tesseract word boxes.
+   * Rows are anchored on their "YYYY-MM-DD hh:mm:ss" time; the Type column is the block of
+   * text just left of it, and the Name column is one column further left (the three columns
+   * are equally wide), so every position is measured from this screenshot itself.
+   * Returns one entry per time found; arcanist is null when the name could not be read, and
+   * `cell` says where the name sits so it can be read again on its own.
+   */
+  function parseOcrWords(words, imgW, imgH, debugLines, arcCandidates, bannerCandidates) {
     if (!Array.isArray(words) || words.length === 0 || !imgW || !imgH) {
       if (debugLines) debugLines.push(`parseOcrWords skipped: words=${words?.length || 0}, img=${imgW}x${imgH}`);
       return [];
@@ -2027,12 +2122,12 @@
 
     if (cleanWords.length === 0) return [];
 
-    // Find date & time tokens in the right-hand Summon Time region directly (ignoring noisy tokens between them)
+    // Date & time tokens; the time column is always in the right part of the record table.
     const rightWords = cleanWords
-      .filter((w) => w.xc > imgW * (isCropped ? 0.62 : 0.68))
+      .filter((w) => w.xc > imgW * 0.4)
       .sort((a, b) => a.yc - b.yc || a.x0 - b.x0);
 
-    const rowTol = Math.max(10, imgH * 0.025);
+    const rowTol = Math.max(8, imgH * 0.02);
     const datePartRe = /(\d{4}-\d{2}-\d{2})/;
     const timePartRe = /(\d{2}:\d{2}:\d{2})/;
     const fullDateTimeRe = /(\d{4}[-\s]?\d{2}[-\s]?\d{2}\s*\d{2}[:\s]?\d{2}[:\s]?\d{2})/;
@@ -2051,14 +2146,14 @@
         );
         const ts = new Date(dateStr).getTime();
         if (!isNaN(ts)) {
-          anchors.push({ ts, yc: w.yc, xStart: w.x0 });
+          anchors.push({ ts, yc: w.yc, xStart: w.x0, xEnd: w.x1, h: w.h, hasTime: true });
           continue;
         }
       }
       const dm = w.text.match(datePartRe);
-      if (dm) dateTokens.push({ val: dm[1], yc: w.yc, x0: w.x0 });
+      if (dm) dateTokens.push({ val: dm[1], yc: w.yc, x0: w.x0, x1: w.x1, h: w.h });
       const tm = w.text.match(timePartRe);
-      if (tm) timeTokens.push({ val: tm[1], yc: w.yc, x0: w.x0 });
+      if (tm) timeTokens.push({ val: tm[1], yc: w.yc, x0: w.x0, x1: w.x1 });
     }
 
     for (const dt of dateTokens) {
@@ -2073,93 +2168,159 @@
         }
       }
       const timeStr = bestIdx >= 0 ? timeTokens[bestIdx].val : "00:00:00";
+      const xEnd = bestIdx >= 0 ? timeTokens[bestIdx].x1 : dt.x1 + (dt.x1 - dt.x0) * 0.8;
       if (bestIdx >= 0) usedTimes.add(bestIdx);
       const ts = new Date(`${dt.val} ${timeStr}`).getTime();
       if (!isNaN(ts)) {
-        anchors.push({ ts, yc: dt.yc, xStart: dt.x0 });
+        anchors.push({ ts, yc: dt.yc, xStart: dt.x0, xEnd, h: dt.h, hasTime: bestIdx >= 0 });
       }
     }
 
     if (anchors.length === 0) {
-      if (debugLines) debugLines.push(`anchors=0 (dateTokens=${dateTokens.length}, timeTokens=${timeTokens.length}, words=${cleanWords.length}, img=${imgW}x${imgH}, cropped=${isCropped})`);
+      if (debugLines) debugLines.push(`anchors=0 (dateTokens=${dateTokens.length}, timeTokens=${timeTokens.length}, words=${cleanWords.length}, img=${imgW}x${imgH})`);
       return [];
     }
     anchors.sort((a, b) => a.yc - b.yc);
 
-    // Row height & half-row window (handles 2-line wrapped banner names; clamped to 1 row height)
-    let rowStep = imgH * 0.09;
+    // Row height & half-row window (handles 2-line wrapped banner names)
+    let rowStep = imgH * 0.07;
     if (anchors.length >= 2) {
       const diffs = [];
       for (let i = 1; i < anchors.length; i++) {
         const d = anchors[i].yc - anchors[i - 1].yc;
-        if (d > imgH * 0.04 && d < imgH * 0.16) diffs.push(d);
+        if (d > imgH * 0.025 && d < imgH * 0.16) diffs.push(d);
       }
-      if (diffs.length > 0) {
-        diffs.sort((a, b) => a - b);
-        rowStep = diffs[Math.floor(diffs.length / 2)];
-      }
+      if (diffs.length > 0) rowStep = median(diffs);
     }
-    rowStep = Math.max(imgH * 0.06, Math.min(imgH * 0.13, rowStep));
+    rowStep = Math.max(imgH * 0.025, Math.min(imgH * 0.16, rowStep));
     const halfRow = rowStep * 0.48;
 
-    // Column split X: prefer header "Name" / "Type" centers if found, otherwise proportional
-    const timeColX = Math.min(...anchors.map((a) => a.xStart)) - 8;
-    const headerMaxY = anchors[0].yc - halfRow * 0.5;
-    const headerWords = cleanWords.filter((w) => w.yc < headerMaxY);
-    const nameHdr = headerWords.find((w) => /^name$/i.test(w.text));
-    const typeHdr = headerWords.find((w) => /^type$/i.test(w.text));
-    const nameTypeSplitX = nameHdr && typeHdr
-      ? (nameHdr.xc + typeHdr.xc) / 2
-      : imgW * (isCropped ? 0.34 : 0.49);
+    // One row can yield two date reads (e.g. the date and time land on different text lines):
+    // keep a single anchor per row, preferring the one that has its time.
+    for (let i = anchors.length - 1; i > 0; i -= 1) {
+      const a = anchors[i - 1];
+      const b = anchors[i];
+      if (b.yc - a.yc >= rowStep * 0.5) continue;
+      if (!a.hasTime && b.hasTime) anchors.splice(i - 1, 1);
+      else anchors.splice(i, 1);
+    }
+
+    // A row whose time OCR missed completely leaves a double-height gap: add a placeholder
+    // there so its cells are read on their own.
+    for (let i = anchors.length - 2; i >= 0; i -= 1) {
+      const gap = anchors[i + 1].yc - anchors[i].yc;
+      const missingRows = Math.round(gap / rowStep) - 1;
+      for (let k = missingRows; k >= 1; k -= 1) {
+        anchors.splice(i + 1, 0, {
+          ts: NaN,
+          yc: anchors[i].yc + (gap * k) / (missingRows + 1),
+          xStart: anchors[i].xStart,
+          xEnd: anchors[i].xEnd,
+          h: anchors[i].h,
+          hasTime: false,
+        });
+      }
+    }
+
+    // Sanity checks, each marking the time for a second read of its cell:
+    // a year OCR got wrong ("9026") takes the year of the nearest good row, and a time out of
+    // order (the record lists newest first) is suspect.
+    const plausible = (ts) => ts >= Date.UTC(2023, 0, 1) && ts <= Date.now() + 3 * 86400000;
+    anchors.forEach((a, i) => {
+      if (plausible(a.ts)) return;
+      const ref = [...anchors].sort((x, y) => Math.abs(x.yc - a.yc) - Math.abs(y.yc - a.yc)).find((x) => plausible(x.ts));
+      const d = new Date(a.ts);
+      if (ref && !isNaN(d.getTime())) {
+        d.setFullYear(new Date(ref.ts).getFullYear());
+        a.ts = d.getTime();
+      }
+      a.suspect = true;
+      if (!plausible(a.ts)) a.hasTime = false;
+      anchors[i] = a;
+    });
+    for (let i = 0; i < anchors.length; i += 1) {
+      const up = anchors[i - 1];
+      const down = anchors[i + 1];
+      if ((up && anchors[i].ts > up.ts && (!down || down.ts <= up.ts)) || (down && anchors[i].ts < down.ts && (!up || down.ts <= up.ts))) {
+        anchors[i].suspect = true;
+      }
+    }
+    const textH = median(anchors.map((a) => a.h)) || rowStep * 0.45;
+
+    const timeColX = median(anchors.map((a) => a.xStart)) - textH * 0.3;
+    const timeCenter = median(anchors.map((a) => (a.xStart + a.xEnd) / 2));
+
+    // Type column: per row, the right-most block of words left of the time (blocks are split
+    // by gaps much wider than a space). Its centre and left edge, over all rows, place the column.
+    const gapMin = textH * 1.6;
+    const banCenters = [];
+    const banLefts = [];
+    for (const anc of anchors) {
+      const band = cleanWords
+        .filter((w) => Math.abs(w.yc - anc.yc) <= halfRow && w.x1 <= timeColX)
+        .sort((a, b) => a.x0 - b.x0);
+      if (band.length === 0) continue;
+      const blocks = [];
+      for (const w of band) {
+        const last = blocks[blocks.length - 1];
+        if (last && w.x0 - last.x1 <= gapMin) {
+          last.x1 = Math.max(last.x1, w.x1);
+        } else {
+          blocks.push({ x0: w.x0, x1: w.x1 });
+        }
+      }
+      if (blocks.length < 2) continue;
+      const ban = blocks[blocks.length - 1];
+      banCenters.push((ban.x0 + ban.x1) / 2);
+      banLefts.push(ban.x0);
+    }
+    const timeTextW = median(anchors.map((a) => a.xEnd - a.xStart));
+    let banCenter = median(banCenters);
+    if (!isFinite(banCenter) || banCenter >= timeColX) banCenter = timeCenter - timeTextW * 1.45;
+    const colW = Math.max(timeTextW * 0.9, timeCenter - banCenter);
+    const banLeft = isFinite(median(banLefts)) ? Math.min(median(banLefts), banCenter - colW * 0.3) : banCenter - colW * 0.5;
+    const nameCenter = banCenter - colW;
+    const nameX0 = Math.max(0, nameCenter - colW * 0.5);
+    const nameX1 = Math.min(nameCenter + colW * 0.5, banLeft - textH * 0.2);
 
     if (debugLines) {
       debugLines.push(
-        `img=${imgW}x${imgH} cropped=${isCropped} words=${cleanWords.length} anchors=${anchors.length} rowStep=${rowStep.toFixed(1)} halfRow=${halfRow.toFixed(1)} timeColX=${timeColX.toFixed(1)} splitX=${nameTypeSplitX.toFixed(1)} (hdr=${!!(nameHdr && typeHdr)})`
+        `img=${imgW}x${imgH} words=${cleanWords.length} anchors=${anchors.length} rowStep=${rowStep.toFixed(1)} textH=${textH.toFixed(1)} nameCol=${nameX0.toFixed(0)}..${nameX1.toFixed(0)} typeCenter=${banCenter.toFixed(0)} (from ${banCenters.length} rows) timeColX=${timeColX.toFixed(0)}`
       );
     }
 
-    const arcCandidates = allArcanistNames.map((n) => (n === "Зима" ? "3uma" : n));
-    const parsed = [];
-
+    const timeCellX0 = Math.max(0, timeColX - textH * 0.5);
+    const timeCellX1 = Math.min(imgW, timeCenter + colW * 0.5);
+    const out = [];
     for (const anc of anchors) {
-      const rowWords = cleanWords.filter(
-        (w) => Math.abs(w.yc - anc.yc) <= halfRow && w.x1 <= timeColX
-      );
-      const nameWords = rowWords
-        .filter((w) => w.xc < nameTypeSplitX)
-        .sort((a, b) => (Math.abs(a.yc - b.yc) > rowTol ? a.yc - b.yc : a.x0 - b.x0));
-      const banWords = rowWords
-        .filter((w) => w.xc >= nameTypeSplitX)
-        .sort((a, b) => (Math.abs(a.yc - b.yc) > rowTol ? a.yc - b.yc : a.x0 - b.x0));
+      const nameWords = cleanWords
+        .filter((w) => Math.abs(w.yc - anc.yc) <= halfRow * 0.6 && w.xc >= nameX0 && w.xc <= nameX1)
+        .sort((a, b) => a.x0 - b.x0);
+      const banWords = cleanWords
+        .filter((w) => Math.abs(w.yc - anc.yc) <= halfRow && w.xc > nameX1 && w.x1 <= timeColX)
+        .sort((a, b) => (Math.abs(a.yc - b.yc) > textH * 0.6 ? a.yc - b.yc : a.x0 - b.x0));
 
-      const rawArc = nameWords.map((w) => w.text).join(" ").replace(/^\W+|\W+$/g, "").trim();
+      const rawArc = nameWords.map((w) => w.text).join(" ").trim();
       const rawBanner = banWords.map((w) => w.text).join(" ").trim();
-      if (!rawArc) {
-        if (debugLines) debugLines.push(`  [${new Date(anc.ts).toISOString()} y=${anc.yc.toFixed(0)}] SKIP empty rawArc | rawBan="${rawBanner}"`);
-        continue;
-      }
-
-      let matchedArc = bestFuzzyMatch(rawArc, arcCandidates);
-      if (!matchedArc) {
-        if (debugLines) debugLines.push(`  [${new Date(anc.ts).toISOString()} y=${anc.yc.toFixed(0)}] SKIP noMatch rawArc="${rawArc}" | rawBan="${rawBanner}"`);
-        continue;
-      }
-      if (matchedArc === "3uma") matchedArc = "Зима";
-
-      const matchedBanner = normalizeBannerName(bestFuzzyMatch(rawBanner, allBannerNames) || rawBanner || "Amongst the Lake");
-      if (debugLines) {
-        debugLines.push(`  [${new Date(anc.ts).toISOString()} y=${anc.yc.toFixed(0)}] OK "${rawArc}"->"${matchedArc}" | "${rawBanner}"->"${matchedBanner}"`);
-      }
-      parsed.push({
-        id: `ocr_${anc.ts}_${Math.random().toString(36).slice(2, 6)}`,
-        arcanist: matchedArc,
-        rarity: getArcanistRarity(matchedArc),
-        banner: matchedBanner,
-        timestamp: anc.ts,
+      let arcanist = matchNameInTokens(nameWords.map((w) => w.text), arcCandidates);
+      if (arcanist === "3uma") arcanist = "Зима";
+      const bannerHit = matchNameInTokens(banWords.map((w) => w.text), bannerCandidates) || bestFuzzyMatch(rawBanner, bannerCandidates);
+      out.push({
+        ts: anc.ts,
+        yc: anc.yc,
+        rawArc,
+        rawBanner,
+        arcanist,
+        banner: bannerHit || rawBanner,
+        bannerMatched: Boolean(bannerHit),
+        banCell: { x: nameX1, y: anc.yc - rowStep * 0.48, w: timeColX - nameX1, h: rowStep * 0.96 },
+        hasTime: anc.hasTime,
+        suspectTime: Boolean(anc.suspect),
+        cell: { x: nameX0, y: anc.yc - rowStep * 0.45, w: nameX1 - nameX0, h: rowStep * 0.9 },
+        timeCell: { x: timeCellX0, y: anc.yc - rowStep * 0.45, w: timeCellX1 - timeCellX0, h: rowStep * 0.9 },
       });
     }
-
-    return parsed;
+    return out;
   }
 
   function parseOcrText(rawText) {
@@ -2233,6 +2394,13 @@
       big.some((_, i) => i + small.length <= big.length && small.every((s, j) => s === big[i + j]));
     if (contains(a, b)) return saved;
     if (contains(b, a)) return scanned;
+    // An earlier scan that missed some rows: the fuller scan replaces it.
+    const within = (big, small) => {
+      let j = 0;
+      for (let i = 0; i < big.length && j < small.length; i += 1) if (big[i] === small[j]) j += 1;
+      return j === small.length;
+    };
+    if (b.length > a.length && within(b, a)) return scanned;
     for (let k = Math.min(a.length, b.length) - 1; k > 0; k -= 1) {
       if (a.length + b.length - k > 10) continue;
       if (a.slice(-k).every((s, i) => s === b[i])) return [...saved, ...scanned.slice(k)];
@@ -2283,6 +2451,7 @@
     try {
       const Tesseract = await loadTesseract();
       worker = await Tesseract.createWorker("eng");
+      const arcCandidates = allArcanistNames.map((n) => (n === "Зима" ? "3uma" : n));
       let newlyFound = [];
 
       for (let i = 0; i < files.length; i++) {
@@ -2292,28 +2461,90 @@
             .replace("{total}", String(files.length));
         }
         if (fillEl) fillEl.style.width = `${Math.round(((i + 0.3) / files.length) * 100)}%`;
-        const processedBlob = await preprocessCanvas(files[i], mode);
-        const res = await worker.recognize(processedBlob);
+        const prep = await preprocessCanvas(files[i], mode);
+        const res = await worker.recognize(prep.blob);
         if (debugLines) {
           debugLines.push(`\n--- File ${i + 1}: ${files[i].name} (${files[i].size}B) ---`);
         }
-        const isCropped = mode === "auto";
         let rows = [];
         if (res?.data?.words?.length) {
-          const imgDim = await new Promise((resolveDim) => {
-            const tmp = new Image();
-            const u = URL.createObjectURL(processedBlob);
-            tmp.onload = () => {
-              URL.revokeObjectURL(u);
-              resolveDim({ w: tmp.width, h: tmp.height });
+          const entries = parseOcrWords(res.data.words, prep.w, prep.h, debugLines, arcCandidates, allBannerNames);
+          // Names the full-page pass missed (coloured 5✦/6✦ names, text run into the side menu):
+          // read that one cell again on its own.
+          // The same goes for a time whose clock part was lost.
+          const missing = entries.filter((e) => !e.arcanist || !e.hasTime || e.suspectTime || !e.bannerMatched);
+          if (missing.length > 0) {
+            await worker.setParameters({ tessedit_pageseg_mode: "7" });
+            const readCell = async (cell) => {
+              const cellCanvas = buildCellCanvas(prep.canvas, cell);
+              if (!cellCanvas) return "";
+              const cellRes = await worker.recognize(cellCanvas);
+              return String(cellRes?.data?.text || "").replace(/\s+/g, " ").trim();
             };
-            tmp.onerror = () => {
-              URL.revokeObjectURL(u);
-              resolveDim({ w: 0, h: 0 });
-            };
-            tmp.src = u;
+            try {
+              for (const e of missing) {
+                if (!e.hasTime || e.suspectTime) {
+                  e.timeText = await readCell(e.timeCell);
+                  const ts = parseRecordTime(e.timeText);
+                  if (!isNaN(ts) && ts >= Date.UTC(2023, 0, 1) && ts <= Date.now() + 3 * 86400000) {
+                    e.ts = ts;
+                    e.hasTime = true;
+                  }
+                }
+                if (!e.bannerMatched) {
+                  await worker.setParameters({ tessedit_pageseg_mode: "6" });
+                  const banText = await readCell(e.banCell);
+                  await worker.setParameters({ tessedit_pageseg_mode: "7" });
+                  const hit = matchNameInTokens(banText.split(/\s+/), allBannerNames);
+                  if (hit) {
+                    e.banner = hit;
+                    e.bannerMatched = true;
+                  }
+                }
+                if (e.arcanist) continue;
+                e.cellText = await readCell(e.cell);
+                let hit = matchNameInTokens(e.cellText.split(" "), arcCandidates);
+                if (hit === "3uma") hit = "Зима";
+                if (hit) {
+                  e.arcanist = hit;
+                  e.fromCell = true;
+                }
+              }
+            } finally {
+              await worker.setParameters({ tessedit_pageseg_mode: "6" });
+            }
+          }
+          // A banner still unread takes the banner of the nearest row that was read.
+          entries.forEach((e) => {
+            if (e.bannerMatched) return;
+            const ref = entries
+              .filter((x) => x.bannerMatched)
+              .sort((x, y) => Math.abs(x.yc - e.yc) - Math.abs(y.yc - e.yc))[0];
+            if (ref) e.banner = ref.banner;
           });
-          rows = parseOcrWords(res.data.words, imgDim.w, imgDim.h, isCropped && imgDim.w > imgDim.h * 1.2, debugLines);
+          entries.forEach((e) => {
+            const banner = normalizeBannerName(e.banner || "Amongst the Lake");
+            if (debugLines) {
+              const at = `  [${new Date(e.ts).toISOString()} y=${e.yc.toFixed(0)}]`;
+              debugLines.push(
+                e.arcanist
+                  ? `${at} OK "${e.fromCell ? e.cellText : e.rawArc}"->"${e.arcanist}"${e.fromCell ? " (cell re-read)" : ""} | "${e.rawBanner}"->"${banner}"`
+                  : `${at} SKIP noMatch rawArc="${e.rawArc}" cell="${e.cellText || ""}" | rawBan="${e.rawBanner}"`
+              );
+            }
+            if (!e.arcanist) return;
+            if (!e.hasTime) {
+              if (debugLines) debugLines.push(`    ^ SKIP noTime cell="${e.timeText || ""}"`);
+              return;
+            }
+            rows.push({
+              id: `ocr_${e.ts}_${Math.random().toString(36).slice(2, 6)}`,
+              arcanist: e.arcanist,
+              rarity: getArcanistRarity(e.arcanist),
+              banner,
+              timestamp: e.ts,
+            });
+          });
         } else if (debugLines) {
           debugLines.push("No res.data.words returned");
         }
