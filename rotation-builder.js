@@ -506,7 +506,7 @@ function rbRoundsHtml(rotation) {
         .map((slot, s) => {
           const on = (rb.sel && rb.sel.r === r && rb.sel.s === s) || (span && s >= span.from && s <= span.to);
           return `<button type="button" class="rb-slot${on ? " is-selected" : ""}${span && rb.notePick ? " is-pick" : ""}" data-r="${r}" data-s="${s}"
-              aria-label="${escapeHtml(t("rotations.round", { n: r + 1 }))} · ${s + 1}">${rotationSlotHtml(slot)}</button>`;
+              aria-label="${escapeHtml(t("rotations.round", { n: r + 1 }))} - ${s + 1}">${rotationSlotHtml(slot)}</button>`;
         })
         .join("");
       return `

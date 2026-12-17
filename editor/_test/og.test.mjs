@@ -231,7 +231,7 @@ check("rotation title uses the preset name", simTitle(rotation) === "Huntsman Li
 
 const TAGLINE_EN = "Suitcase. With information. R1999.";
 const TAGLINE_VI = "Suitcase. Có thông tin. R1999.";
-const TAGLINE_CN = "手提箱 · 有资料 · R1999";
+const TAGLINE_CN = "手提箱 - 有资料 - R1999";
 
 check("team description is the site tagline", simDescription(team) === TAGLINE_EN, simDescription(team));
 check("character description is the site tagline", simDescription(character) === TAGLINE_VI, simDescription(character));

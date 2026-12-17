@@ -66,12 +66,12 @@ function timelineDayParts(ms) {
   const p = timelineServerTime ? [d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()] : [d.getFullYear(), d.getMonth(), d.getDate()];
   return { y: p[0], m: p[1], d: p[2], key: p.join("-") };
 }
-/** "UTC+8" in server time, "Your time · UTC+7" otherwise. */
+/** "UTC+8" in server time, "Your time - UTC+7" otherwise. */
 function timelineZoneLabel() {
   if (timelineServerTime) return timelineUtcLabel(timelineServer().utc);
   const off = -new Date().getTimezoneOffset();
   const hm = `${Math.floor(Math.abs(off) / 60)}${Math.abs(off) % 60 ? `:${String(Math.abs(off) % 60).padStart(2, "0")}` : ""}`;
-  return `${t("timeline.yourTime")} · UTC${off < 0 ? "−" : "+"}${hm}`;
+  return `${t("timeline.yourTime")} - UTC${off < 0 ? "−" : "+"}${hm}`;
 }
 
 /** A Global date or time in ms: a date is that day's Global update. */
@@ -165,7 +165,7 @@ function timelineRecurringEvents(events, now = Date.now()) {
   return out;
 }
 
-/** "Recurring (Monthly · 16th)" under the times of a recurring run's pop-up. */
+/** "Recurring (Monthly - 16th)" under the times of a recurring run's pop-up. */
 function timelineRecurringLabel(mode) {
   const d = mode.day;
   const nth = `${d}${d % 10 === 1 && d !== 11 ? "st" : d % 10 === 2 && d !== 12 ? "nd" : d % 10 === 3 && d !== 13 ? "rd" : "th"}`;
@@ -600,7 +600,7 @@ function renderTimelineEvents(content, items) {
         ${timelineDoneTickHtml(item)}
         <span class="tl-bar-kind">${escapeHtml(timelineKindLabel(item))}</span>
         <span class="tl-bar-sep" aria-hidden="true"></span>
-        <span class="tl-bar-text"><b>${escapeHtml(title)}</b><small>${escapeHtml(`${fmt(start)} – ${fmt(end)}`)}${(item.subEvents || []).length ? ` · ${escapeHtml(t("timeline.parts", { n: item.subEvents.length }))}` : ""}${item.predicted ? ` · ${escapeHtml(t("timeline.predicted"))}` : ""}</small></span>
+        <span class="tl-bar-text"><b>${escapeHtml(title)}</b><small>${escapeHtml(`${fmt(start)} – ${fmt(end)}`)}${(item.subEvents || []).length ? ` - ${escapeHtml(t("timeline.parts", { n: item.subEvents.length }))}` : ""}${item.predicted ? ` - ${escapeHtml(t("timeline.predicted"))}` : ""}</small></span>
       </span>
       ${left ? `<span class="tl-bar-left">${escapeHtml(left)}</span>` : ""}
     </button>`;
@@ -692,7 +692,7 @@ function homeTimelineHtml() {
   const attrs = ({ item }) => `data-event-id="${escapeHtml(item.id)}" data-kind="${escapeHtml(timelineKind(item))}"`;
   const left = (r) => timelineSpan((r.status === "active" ? r.end : r.start) - now);
   const kind = (item) => escapeHtml(timelineKindLabel(item));
-  const parts = (item) => ((item.subEvents || []).length ? ` · ${escapeHtml(t("timeline.parts", { n: item.subEvents.length }))}` : "");
+  const parts = (item) => ((item.subEvents || []).length ? ` - ${escapeHtml(t("timeline.parts", { n: item.subEvents.length }))}` : "");
 
   const heroAt = events.findIndex((r) => r.item.tag === "Event Story" && r.item.banner);
   const hero = heroAt < 0 ? null : events.splice(heroAt, 1)[0];
@@ -798,7 +798,7 @@ function renderTimelineHistory(content, items) {
     const face = src ? `<img src="${escapeHtml(src)}" alt="" loading="lazy" draggable="false" />` : "";
     // The run that is on now is the last chip itself.
     const spots = r.active ? r.past.slice(0, -1) : r.past;
-    const chips = spots.map((run) => `<button type="button" class="tl-chip" data-banner-id="${escapeHtml(run.banner.id)}" title="${escapeHtml(`${name} · ${timelineBannerTitle(run.banner)}`)}" style="left:${x(run.start)}px">${face}<span>${escapeHtml(vOf(run))}</span></button>`).join("");
+    const chips = spots.map((run) => `<button type="button" class="tl-chip" data-banner-id="${escapeHtml(run.banner.id)}" title="${escapeHtml(`${name} - ${timelineBannerTitle(run.banner)}`)}" style="left:${x(run.start)}px">${face}<span>${escapeHtml(vOf(run))}</span></button>`).join("");
     const gaps = r.past.slice(1).map((run, i) => {
       const prev = r.past[i];
       const d = Math.round((run.start - prev.end) / TIMELINE_DAY_MS);
@@ -1112,7 +1112,7 @@ function timelineTimesHtml(start, end, status, now, extra = "") {
       <div><span>${escapeHtml(t("timeline.start"))}</span><b>${escapeHtml(when(start))}</b></div>
       <div><span>${escapeHtml(t("timeline.end"))}</span><b>${escapeHtml(when(end))}</b></div>
     </div>
-    <div class="tl-times-zone">${escapeHtml(t("timeline.serverLabel", { s: t(timelineServer().key) }))} · ${escapeHtml(timelineZoneLabel())}${extra ? ` · ${escapeHtml(extra)}` : ""}</div>
+    <div class="tl-times-zone">${escapeHtml(t("timeline.serverLabel", { s: t(timelineServer().key) }))} - ${escapeHtml(timelineZoneLabel())}${extra ? ` - ${escapeHtml(extra)}` : ""}</div>
     ${box ? `<div class="tl-count is-${status}"><span>${escapeHtml(box[0])}</span><b>${escapeHtml(box[1])}</b></div>` : ""}`;
 }
 
@@ -1182,7 +1182,7 @@ function timelinePacksHtml(ev) {
       <div class="timeline-detail-section-title">${escapeHtml(t("timeline.prices"))}</div>
       <div class="tl-ov-sublist">${packs.map((p) => {
         const skin = p.character ? timelineExtractEventVisuals({ rewards: [{ item: `${p.character} Garment: ${p.name}`, count: 1 }] }).skins[0]?.iconUrl : "";
-        const meta = [p.character, p.limit && t("timeline.limit", { n: p.limit }), timelineShortDates(p)].filter(Boolean).join(" · ");
+        const meta = [p.character, p.limit && t("timeline.limit", { n: p.limit }), timelineShortDates(p)].filter(Boolean).join(" - ");
         return `
         <div class="tl-ov-sub${skin ? " has-icon" : ""}">
           ${skin ? `<img src="${escapeHtml(skin)}" alt="" loading="lazy" onerror="this.remove()" />` : ""}

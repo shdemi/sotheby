@@ -764,7 +764,7 @@ export function teamCard({ team, members, lang, art }) {
         },
         [
           h("div", { display: "flex", letterSpacing: "1px" }, "sothebymansion.com"),
-          h("div", { display: "flex" }, lang === "cn" ? "Reverse: 1999 · 培养指南" : "Reverse: 1999 · Team Build"),
+          h("div", { display: "flex" }, lang === "cn" ? "Reverse: 1999 - 培养指南" : "Reverse: 1999 - Team Build"),
         ],
       ),
     ],
@@ -775,14 +775,14 @@ export function defaultCard({ lang, art }) {
   const title = "Sotheby's Mansion";
   const subtitle =
     lang === "cn"
-      ? "手提箱 · 有资料 · R1999"
+      ? "手提箱 - 有资料 - R1999"
       : lang === "vi"
         ? "Suitcase. Có thông tin. R1999."
         : "Suitcase. With information. R1999.";
   const list =
     lang === "cn"
-      ? "角色 · 心相 · 共鸣 · 队伍 · 攻略"
-      : "Characters · Psychubes · Resonance · Teams · Guides";
+      ? "角色 - 心相 - 共鸣 - 队伍 - 攻略"
+      : "Characters - Psychubes - Resonance - Teams - Guides";
 
   return frame([
     header(h("div", { display: "flex", fontSize: "18px", letterSpacing: "2px", color: C.muted }, "R1999")),
@@ -813,6 +813,6 @@ export function defaultCard({ lang, art }) {
           )
         : null,
     ]),
-    footer(lang === "cn" ? "Reverse: 1999 · 培养指南" : "Reverse: 1999 · Build Guide"),
+    footer(lang === "cn" ? "Reverse: 1999 - 培养指南" : "Reverse: 1999 - Build Guide"),
   ]);
 }

@@ -342,7 +342,7 @@ export function simTitle(sim) {
 export function simDescription(sim) {
   const { lang } = sim;
   return lang === "cn"
-    ? "手提箱 · 有资料 · R1999"
+    ? "手提箱 - 有资料 - R1999"
     : lang === "vi"
       ? "Suitcase. Có thông tin. R1999."
       : "Suitcase. With information. R1999.";

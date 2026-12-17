@@ -1042,7 +1042,7 @@
     setFont(ctx, KICKER_FONT, "rgba(181, 181, 179, 0.45)", "1.4px");
     ctx.textAlign = "right";
     ctx.textBaseline = "alphabetic";
-    ctx.fillText("SOTHEBY'S MANSION   ·   ROTATION", width - FRAME - PAD, height - FRAME - 12);
+    ctx.fillText("SOTHEBY'S MANSION   -   ROTATION", width - FRAME - PAD, height - FRAME - 12);
     ctx.textAlign = "left";
     if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
 

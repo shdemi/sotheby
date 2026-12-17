@@ -112,7 +112,7 @@ export function footer(note) {
     },
     [
       h("div", { display: "flex", fontSize: "18px", letterSpacing: "1px", color: C.muted }, "sothebymansion.com"),
-      h("div", { display: "flex", fontSize: "17px", color: C.muted }, note || "Reverse: 1999 · Build Guide"),
+      h("div", { display: "flex", fontSize: "17px", color: C.muted }, note || "Reverse: 1999 - Build Guide"),
     ],
   );
 }

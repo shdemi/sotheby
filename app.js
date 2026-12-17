@@ -3744,7 +3744,7 @@ function createCharacterCard(name, char, iconUrl) {
     const resonanceColor = getCardResonanceTextColor(boxKind);
     const patternColor = getResonanceTextColor(boxKind);
   const patternName = getPatternDisplayName(boxKind);
-  const patternSuffix = patternName ? ` · ${patternName}` : "";
+  const patternSuffix = patternName ? ` - ${patternName}` : "";
 
   // Portrait dashes: 5 total slots (P0 = 0 dashes, P1 = 1 active dash, ... P5 = 5 active dashes)
   let activeDashColor = "";
@@ -4847,7 +4847,7 @@ function renderChubesManager() {
         <img src="images/random_icon/selected_psychube.png" alt="" class="chube-selected-mark" />
       </div>
       <span class="roster-char-name">${escapeHtml(psychubeName(key))}</span>
-      <span class="chube-manage-meta">Lv.${Number(state.level) || 1} · ${fmtAmp(Number(state.amplification) || PSYCHUBE_MIN_AMP)}</span>
+      <span class="chube-manage-meta">Lv.${Number(state.level) || 1} - ${fmtAmp(Number(state.amplification) || PSYCHUBE_MIN_AMP)}</span>
     `;
     if (chubesSelection.has(key)) item.classList.add("is-selected");
 
@@ -6240,7 +6240,7 @@ function renderTeamSelectPsychube() {
         <img src="${escapeHtml(chube.iconUrl)}" alt="${escapeHtml(chube.name)}" class="roster-avatar-img" loading="lazy" decoding="async" />
       </div>
       <span class="roster-char-name">${escapeHtml(psychubeName(key))}</span>
-      <span class="chube-manage-meta">Lv.${Number(state.level) || 1} · ${fmtAmp(Number(state.amplification) || PSYCHUBE_MIN_AMP)}</span>
+      <span class="chube-manage-meta">Lv.${Number(state.level) || 1} - ${fmtAmp(Number(state.amplification) || PSYCHUBE_MIN_AMP)}</span>
     `;
     item.addEventListener("click", () => {
       setTeamSlotPsychube(teamSlotPicker.teamId, teamSlotPicker.slotIndex, key);
@@ -6526,7 +6526,7 @@ function presetMemberCell(member, dupes) {
 
   const cell = document.createElement("div");
   cell.className = "preset-member" + (member.isEssential ? " is-essential" : "");
-  cell.title = `${displayCharName(member.character)}${member.psychube ? " · " + psychubeName(member.psychube) : ""}${member.isEssential ? " · Essential" : ""}${isUsed ? " · " + t("team.usedElsewhere") : ""}`;
+  cell.title = `${displayCharName(member.character)}${member.psychube ? " - " + psychubeName(member.psychube) : ""}${member.isEssential ? " - Essential" : ""}${isUsed ? " - " + t("team.usedElsewhere") : ""}`;
   cell.innerHTML = `
     <span class="preset-member-portrait${char.owned ? "" : " is-unowned"}">
       <img src="${escapeHtml(characterDb[member.character])}" alt="${escapeHtml(displayCharName(member.character))}" class="preset-member-img" loading="lazy" decoding="async" />
@@ -6583,7 +6583,7 @@ function presetSlotCell(member, dupes, onPick) {
         chip.setAttribute("aria-label", t("team.pickSubstitute", { name: displayCharName(sub.character) }));
         chip.addEventListener("click", () => onPick(sub.character));
       }
-      chip.title = `${displayCharName(sub.character)}${sub.psychube ? " · " + psychubeName(sub.psychube) : ""}${sub.euphoria ? " · " + sub.euphoria : ""}${isUsed ? " · " + t("team.usedElsewhere") : ""}`;
+      chip.title = `${displayCharName(sub.character)}${sub.psychube ? " - " + psychubeName(sub.psychube) : ""}${sub.euphoria ? " - " + sub.euphoria : ""}${isUsed ? " - " + t("team.usedElsewhere") : ""}`;
       chip.innerHTML = `
         <img src="${escapeHtml(characterDb[sub.character])}" alt="${escapeHtml(displayCharName(sub.character))}" loading="lazy" decoding="async" />
         ${isUsed ? `<img src="images/random_icon/Used_icon.png" alt="${escapeHtml(t("team.usedElsewhere"))}" class="preset-sub-used" loading="lazy" decoding="async" />` : ""}
@@ -7144,7 +7144,7 @@ function statsBarHtml(label, hit, total, sub, items) {
     <div class="stat-row${sub ? " stat-row-sub" : ""}">
       <div class="stat-row-head">
         <span class="stat-row-label">${label}</span>
-        ${statsValueHtml(`${hit}/${total} · ${pct}%`, items, label)}
+        ${statsValueHtml(`${hit}/${total} - ${pct}%`, items, label)}
       </div>
       <div class="stat-bar"><span class="stat-bar-fill" style="width: ${pct}%;"></span></div>
     </div>
@@ -7171,14 +7171,14 @@ function statsRarityBlockHtml(title, byRarity, colorMap, opts) {
     const e = byRarity[r];
     if (!e || e.total === 0) return "";
     const color = (colorMap && colorMap[r]) || "var(--accent-gold)";
-    const rowTitle = groupLabel ? `${groupLabel} · ✦${r}` : `✦${r}`;
+    const rowTitle = groupLabel ? `${groupLabel} - ✦${r}` : `✦${r}`;
     if (o.bar === false) return statsValueRowHtml(`✦${r}`, `${e.hit}`, e.items);
     const pct = Math.round((e.hit / e.total) * 100);
     return `
       <div class="stat-row stat-row-sub">
         <div class="stat-row-head">
           <span class="stat-row-label">✦${r}</span>
-          ${statsValueHtml(`${e.hit}/${e.total} · ${pct}%`, e.items, rowTitle)}
+          ${statsValueHtml(`${e.hit}/${e.total} - ${pct}%`, e.items, rowTitle)}
         </div>
         <div class="stat-bar"><span class="stat-bar-fill" style="width: ${pct}%; background: ${color};"></span></div>
       </div>
@@ -7259,7 +7259,7 @@ function setupStatsChessTooltip() {
     const total = el.dataset.chessTotal;
     const rarity = el.dataset.chessRarity;
     const pct = total > 0 ? Math.round((owned / total) * 100) : 0;
-    tip.innerHTML = `<strong>✦${rarity}</strong> · ${owned}/${total} (${pct}%)`;
+    tip.innerHTML = `<strong>✦${rarity}</strong> - ${owned}/${total} (${pct}%)`;
     tip.classList.add("is-visible");
     tip.setAttribute("aria-hidden", "false");
     const tw = tip.offsetWidth, th = tip.offsetHeight;
@@ -8892,7 +8892,7 @@ function getCardTypeLabel(sk, isCn = false, rank = 1) {
   }
 
   // The ultimate itself names the type in the detail board, so a slot fallback would
-  // only produce noise (`Ultimate · S3`).
+  // only produce noise (`Ultimate - S3`).
   if (sk.type === "Ultimate") return "";
 
   return isCn ? `术${sk.slot}` : `S${sk.slot}`;
@@ -9531,14 +9531,14 @@ function renderCharacterSkillsSection(name) {
       // "Special 1" / "Special 2" is just the generator's sub-slot for a hero's extra
       // cards, not something the game prints next to the card type.
       const subSlotRaw = (currentSkill.subSlot || "").trim();
-      const subSlotTag = subSlotRaw && !/^special\s*\d*$/i.test(subSlotRaw) ? ` · ${subSlotRaw}` : "";
+      const subSlotTag = subSlotRaw && !/^special\s*\d*$/i.test(subSlotRaw) ? ` - ${subSlotRaw}` : "";
       const currentRankNum = isUlt ? 1 : viewRank;
       const attrBadge = getSkillBadgeText(viewSkill, isCn, currentRankNum);
       // The detail board prints an ultimate's own card type next to the type word
-      // (`Ultimate · Buff`), while its strip badge stays "Ultimate".
+      // (`Ultimate - Buff`), while its strip badge stays "Ultimate".
       const ultBadge = isUlt ? getCardTypeLabel(currentSkill, isCn, 1) : "";
       const typeTag = isUlt
-        ? `${isCn ? "至终仪式" : "Ultimate"}${ultBadge ? ` · ${ultBadge}` : ""}`
+        ? `${isCn ? "至终仪式" : "Ultimate"}${ultBadge ? ` - ${ultBadge}` : ""}`
         : `${attrBadge}${subSlotTag}`;
 
       // Adaptive cards (Brume / Nautika) are one card whose variants the game lets you
@@ -12037,7 +12037,7 @@ function renderManeBulletinTable() {
           ${b.favored ? `<span class="mane-boss-favored">${escapeHtml(b.favored)}</span>` : ""}
           ${
             Array.isArray(bossNotes) && bossNotes.length
-              ? `<span class="mane-boss-notes">${bossNotes.map((n) => escapeHtml(n)).join(" · ")}</span>`
+              ? `<span class="mane-boss-notes">${bossNotes.map((n) => escapeHtml(n)).join(" - ")}</span>`
               : ""
           }
         </div>
@@ -14820,7 +14820,7 @@ function rotationSkillPopHtml(info, rank) {
       ${icon ? `<img class="rot-skill-pop-icon" src="${escapeHtml(icon)}" alt="" />` : ""}
       <div class="rot-skill-pop-title">
         <span class="rot-skill-pop-name">${escapeHtml(rotationSkillName(sk))}</span>
-        <span class="rot-skill-pop-meta">${escapeHtml(charLabel)}${type ? ` · ${escapeHtml(type)}` : ""}</span>
+        <span class="rot-skill-pop-meta">${escapeHtml(charLabel)}${type ? ` - ${escapeHtml(type)}` : ""}</span>
       </div>
       <button type="button" class="rot-skill-pop-close" data-rot-pop-close aria-label="${escapeHtml(t("action.close"))}">×</button>
     </div>
@@ -15268,7 +15268,7 @@ function plannerGroupName(group) {
 
 function plannerShopLabel(shop) {
   const name = currentLang === "cn" ? shop.nameZh || shop.name : shop.name;
-  return shop.retro ? `${name} · ${t("planner.rerun")}` : name;
+  return shop.retro ? `${name} - ${t("planner.rerun")}` : name;
 }
 
 function plannerGroupSpend(shop, group) {
@@ -16453,7 +16453,7 @@ function calcSchedule() {
  * banner already running was charged today, when a reader who holds nothing yet has not
  * been paid the month's Unilogs, so Clear Drops paid for it and the Unilogs that landed
  * afterwards stayed in the summary untouched. The reader's total therefore read
- * `Unilog 138 · Clear 39,570` after a 100-pull plan instead of `Unilog 38 · Clear 41,550`.
+ * `Unilog 138 - Clear 39,570` after a 100-pull plan instead of `Unilog 38 - Clear 41,550`.
  * The balance curve still dips on the release day — that is the *timing* answer, and it
  * is what says the banner cannot be pulled on that day.
  *
@@ -17489,8 +17489,8 @@ function calcChartHtml() {
           : "");
       const title =
         dot.cost !== dot.pulls
-          ? `${name} · ${date} — ${t("planner.calcPulls")} ${dot.pulls} → ${dot.cost} ${t("planner.calcPullsUnit")}`
-          : `${name} · ${date} — ${dot.pulls} ${t("planner.calcPullsUnit")}`;
+          ? `${name} - ${date} — ${t("planner.calcPulls")} ${dot.pulls} → ${dot.cost} ${t("planner.calcPullsUnit")}`
+          : `${name} - ${date} — ${dot.pulls} ${t("planner.calcPullsUnit")}`;
       return `<g class="calc-dot${isDeficit ? " is-deficit" : ""}" data-banner="${escapeHtml(
         dot.id
       )}" data-kind="${escapeHtml(kind)}" role="button" tabindex="0" aria-label="${escapeHtml(title)}"><title>${escapeHtml(
@@ -17820,7 +17820,7 @@ function calcPickerHtml() {
           </span>
           <span class="calc-pick-meta">
             <span class="calc-pick-kind">${escapeHtml(kind)}</span>
-            <span class="calc-pick-sep" aria-hidden="true">·</span>
+            <span class="calc-pick-sep" aria-hidden="true">-</span>
             <span class="calc-pick-dates">${escapeHtml(windowText)}</span>
           </span>
           <span class="calc-pick-chars">${calcPickerTargetsHtml(banner)}</span>
@@ -18402,11 +18402,11 @@ function calcRefresh(parts) {
   }
   const bannerTotal = document.getElementById("calc-banner-total");
   if (bannerTotal) {
-    // "1 banner · 80 <unilog>": the count picks its own key so English does not
+    // "1 banner - 80 <unilog>": the count picks its own key so English does not
     // print "1 banners", and the pulls reuse the Unilog figure every bar prints.
     const count = calcListBanners().length;
     const label = count === 1 ? t("planner.calcBannerOne") : t("planner.calcBannerMany", { n: calcNumber(count) });
-    bannerTotal.innerHTML = `${escapeHtml(label)} · ${calcPullFigure(schedule.planned)}`;
+    bannerTotal.innerHTML = `${escapeHtml(label)} - ${calcPullFigure(schedule.planned)}`;
   }
   // The span chips are static markup, so only their active state moves.
   for (const chip of document.querySelectorAll("#calc-span .calc-span-btn")) {
@@ -18835,7 +18835,7 @@ function setupPlannerCalculator() {
     const px = padL + (idx / Math.max(1, points.length - 1)) * innerW;
     const val = pt.balance / per;
     const py = padT + (1 - (val - min) / Math.max(1e-6, max - min)) * innerH;
-    const label = `${calcShortDate(pt.iso)} · ${calcNumber(Math.floor(val))}`;
+    const label = `${calcShortDate(pt.iso)} - ${calcNumber(Math.floor(val))}`;
     const iconEl = cross.querySelector(".calc-crosshair-icon");
     const hasIcon = !!iconEl;
     const iconW = hasIcon ? 12 : 0;
@@ -19865,7 +19865,7 @@ function plannerMasterySlidersHtml(plan, gated) {
       },
     ],
     gated,
-    // Mastery already sits inside the Euphoria · Mastery group, so it must not open a
+    // Mastery already sits inside the Euphoria - Mastery group, so it must not open a
     // second `setting-group` — it wears the `.planner-subsetting` wrapper its gate and
     // opacity rules already key off.
     `planner-subsetting${gated ? " is-disabled" : ""}`
@@ -19926,7 +19926,7 @@ function plannerEuphoriaMasteryHtml(mats, plan) {
         <div class="setting-group is-wide planner-euphoria-mastery">
           <div class="setting-label-row">
             <label class="setting-label"><span>${escapeHtml(
-              `${t("builds.euphoria")} · ${t("builds.mastery")}`
+              `${t("builds.euphoria")} - ${t("builds.mastery")}`
             )}</span></label>
             <span class="setting-val-display">${escapeHtml(picked || "—")}</span>
           </div>
@@ -19966,7 +19966,7 @@ function plannerFrequencyHtml(mats, plan) {
       const bill = (node.materials || [])
         .map((m) => `${m.material} ×${plannerNumber(m.quantity)}`)
         .join(", ");
-      const titleText = isOwned ? `${ownedLabel}${bill ? ` · ${bill}` : ""}` : bill;
+      const titleText = isOwned ? `${ownedLabel}${bill ? ` - ${bill}` : ""}` : bill;
       return `<button type="button" class="planner-freq-tile${
             active ? " is-active" : ""
           }${isOwned ? " is-owned" : ""}" data-pattern="${node.id}" style="--pattern-accent: ${escapeHtml(accent)};" title="${escapeHtml(titleText)}" aria-pressed="${active ? "true" : "false"}">
@@ -20021,13 +20021,13 @@ function plannerCharDetailHtml() {
   const presetItems = [
     hasSuitcase ? `<button type="button" class="planner-preset-btn is-sync" data-planner-preset="sync">Sync Suitcase</button>` : "",
     !alreadyMid
-      ? `<button type="button" class="planner-preset-btn" data-planner-preset="mid">${rarity >= 5 ? "I3 Lv30 · R10" : "I2 Lv50 · R10"}</button>`
+      ? `<button type="button" class="planner-preset-btn" data-planner-preset="mid">${rarity >= 5 ? "I3 Lv30 - R10" : "I2 Lv50 - R10"}</button>`
       : "",
     rarity >= 5 && !alreadyI3Lv60
-      ? `<button type="button" class="planner-preset-btn" data-planner-preset="high">I3 Lv60 · R10</button>`
+      ? `<button type="button" class="planner-preset-btn" data-planner-preset="high">I3 Lv60 - R10</button>`
       : "",
     rarity >= 5 && !alreadyMax
-      ? `<button type="button" class="planner-preset-btn" data-planner-preset="max">I3 Lv60 · R15</button>`
+      ? `<button type="button" class="planner-preset-btn" data-planner-preset="max">I3 Lv60 - R15</button>`
       : "",
   ].filter(Boolean);
   const presetsHtml = presetItems.length
@@ -20052,13 +20052,13 @@ function plannerCharDetailHtml() {
       ${plannerMatGridHtml(materials, "planner.charMaterialsEmpty")}`;
 }
 
-/** Compact target summary for a character rail card, e.g. `I3 Lv60 · R10 · E1`. */
+/** Compact target summary for a character rail card, e.g. `I3 Lv60 - R10 - E1`. */
 function plannerCharGoalSummary(plan) {
   const parts = [`I${plan.goalInsight} Lv${plan.goalLevel}`];
   if (plan.goalReso > 0) parts.push(`R${plan.goalReso}`);
   if ((plan.euphoria || []).length > 0) parts.push(`E${plan.euphoria.length}`);
   if (plan.goalMastery > 0) parts.push(`M${plan.goalMastery}`);
-  return parts.join(" · ");
+  return parts.join(" - ");
 }
 
 /**
@@ -20133,7 +20133,7 @@ function plannerGoalHtml() {
       summaryEl.hidden = false;
       setFigureHtml(summaryEl, `<img src="images/random_icon/Stamina.webp" alt="" /><strong>${escapeHtml(
         plannerNumber(plannerFarmCache.stamina)
-      )}</strong><span class="planner-char-summary-sep">·</span><span>${escapeHtml(
+      )}</strong><span class="planner-char-summary-sep">-</span><span>${escapeHtml(
         t("planner.farmDays", { days: plannerNumber(days) })
       )}</span>`);
     }
@@ -20716,7 +20716,7 @@ function plannerFarmPaint() {
       summaryEl.hidden = false;
       setFigureHtml(summaryEl, `<img src="images/random_icon/Stamina.webp" alt="" /><strong>${escapeHtml(
         plannerNumber(plannerFarmCache.stamina)
-      )}</strong><span class="planner-char-summary-sep">·</span><span>${escapeHtml(
+      )}</strong><span class="planner-char-summary-sep">-</span><span>${escapeHtml(
         t("planner.farmDays", { days: plannerNumber(days) })
       )}</span>`);
     }
@@ -20777,7 +20777,7 @@ function plannerFarmPaint() {
         metaHtml = `<span class="planner-farm-head-meta">
           <img src="images/random_icon/Stamina.webp" alt="" />
           <strong>${escapeHtml(plannerNumber(groupStamina))}</strong>
-          <span class="planner-farm-head-sep">·</span>
+          <span class="planner-farm-head-sep">-</span>
           <span>${escapeHtml(t("planner.farmDays", { days: plannerNumber(groupDays) }))}</span>
         </span>`;
       } else if (group.key === "planner.farmCrafting" && groupSharpo > 0) {
@@ -23976,7 +23976,7 @@ function setupEventListeners() {
           <span class="board-font-card-name">${escapeHtml(f.name)}</span>
           <span class="board-font-card-cat">${escapeHtml(boardFontCatLabel(f.cat))}</span>
         </div>
-        <div class="board-font-card-sample" style="font-family: ${escapeHtml(f.family)}; text-transform: ${upper};">${escapeHtml(sampleTitle)} · 1999</div>
+        <div class="board-font-card-sample" style="font-family: ${escapeHtml(f.family)}; text-transform: ${upper};">${escapeHtml(sampleTitle)} - 1999</div>
       `;
       card.addEventListener("mouseenter", () => updateBoardFontModalPreview(f.key));
       card.addEventListener("focus", () => updateBoardFontModalPreview(f.key));
@@ -26331,11 +26331,11 @@ function renderSimView(sim) {
           : "Sotheby's Mansion";
   const kicker =
     sim.mode === "team"
-      ? `Reverse: 1999 · ${t("og.teamBuild")}`
+      ? `Reverse: 1999 - ${t("og.teamBuild")}`
       : sim.mode === "character"
-        ? `Reverse: 1999 · ${t("sim.character")}`
+        ? `Reverse: 1999 - ${t("sim.character")}`
         : sim.mode === "rotation"
-          ? `Reverse: 1999 · ${t("sim.rotation")}`
+          ? `Reverse: 1999 - ${t("sim.rotation")}`
           : "Reverse: 1999";
 
   let body = "";
@@ -26473,7 +26473,7 @@ function renderSimView(sim) {
   }
 
   document.title =
-    sim.mode === "default" ? "Sotheby's Mansion" : `${title} · Sotheby's Mansion`;
+    sim.mode === "default" ? "Sotheby's Mansion" : `${title} - Sotheby's Mansion`;
 }
 
 /* ==========================================================================
@@ -26652,8 +26652,8 @@ function globalSearchBuildIndex() {
     { id: "rotations", label: t("toolbar.rotations") || "Rotations", icon: "images/random_icon/Rotation_icon.png", kw: ["rotations", "skill", "team", "combo"] },
     { id: "tierlist", label: t("builds.tabTierlist") || "Tierlist", icon: "images/random_icon/tiers.png", kw: ["tierlist", "tier", "ranking", "meta"] },
     { id: "leaderboard", label: t("toolbar.leaderboard") || "Leaderboard", icon: "images/random_icon/leaderboard_icon.png?v=2", kw: ["leaderboard", "mane", "raid", "score"] },
-    { id: "builds:farmshop", label: `${t("toolbar.builds") || "InfoBook"} · ${t("builds.tabFarmShop") || "Farm & Shop"}`, icon: "images/random_icon/Guide_icon.png", kw: ["farm", "shop", "stage", "drop"] },
-    { id: "builds:formula", label: `${t("toolbar.builds") || "InfoBook"} · ${t("dmg.tab.formula") || "Formula"}`, icon: "images/random_icon/Guide_icon.png", kw: ["formula", "dmg", "damage", "calc"] },
+    { id: "builds:farmshop", label: `${t("toolbar.builds") || "InfoBook"} - ${t("builds.tabFarmShop") || "Farm & Shop"}`, icon: "images/random_icon/Guide_icon.png", kw: ["farm", "shop", "stage", "drop"] },
+    { id: "builds:formula", label: `${t("toolbar.builds") || "InfoBook"} - ${t("dmg.tab.formula") || "Formula"}`, icon: "images/random_icon/Guide_icon.png", kw: ["formula", "dmg", "damage", "calc"] },
   ];
   for (const p of pages) {
     byCat.pages.push({
@@ -26701,7 +26701,7 @@ function globalSearchBuildIndex() {
         sortKey: disp,
         fields: prep([disp, en, cn, name, aff]),
         title: disp,
-        sub: [rar ? `${rar}✦` : "", aff].filter(Boolean).join(" · "),
+        sub: [rar ? `${rar}✦` : "", aff].filter(Boolean).join(" - "),
         badge: typeof futureSightChars !== "undefined" && futureSightChars.has(name) ? "CN" : "",
         icon: characterDb[name],
         iconKind: "avatar",
@@ -26724,7 +26724,7 @@ function globalSearchBuildIndex() {
         sortKey: disp,
         fields: prep([disp, p.name, p.nameCn, ...(p.tags || [])]),
         title: disp,
-        sub: `${p.rarity}✦ ${(p.tags || []).slice(0, 2).join(" · ")}`.trim(),
+        sub: `${p.rarity}✦ ${(p.tags || []).slice(0, 2).join(" - ")}`.trim(),
         badge: typeof futureSightPsychubes !== "undefined" && futureSightPsychubes.has(key) ? "CN" : "",
         icon: p.iconUrl || "",
         iconKind: "chube",
@@ -26750,7 +26750,7 @@ function globalSearchBuildIndex() {
       sortKey: r.name || r.id || "",
       fields: prep([r.name, r.id, ...memberNames, ...(r.archetypes || [])]),
       title: r.name || r.id || "Rotation",
-      sub: memberNames.join(" · "),
+      sub: memberNames.join(" - "),
       icon: members[0] && characterDb[members[0].character] ? characterDb[members[0].character] : "images/random_icon/Rotation_icon.png",
       iconKind: members[0] ? "avatar" : "nav",
       run: () => {
@@ -26789,7 +26789,7 @@ function globalSearchBuildIndex() {
         sortKey: title,
         fields: prep([title, b.name, b.nameZh, b.version ? `v${b.version}` : "", b.type, ...charNames]),
         title,
-        sub: [b.version ? `v${b.version}` : "", b.type, b.start || "", targets.slice(0, 2).map((c) => (typeof displayCharName === "function" ? displayCharName(c) : c)).join(", ")].filter(Boolean).join(" · "),
+        sub: [b.version ? `v${b.version}` : "", b.type, b.start || "", targets.slice(0, 2).map((c) => (typeof displayCharName === "function" ? displayCharName(c) : c)).join(", ")].filter(Boolean).join(" - "),
         icon: avatar || "images/random_icon/timeline_icon.png",
         iconKind: avatar ? "avatar" : "nav",
         run: () => {
@@ -26817,7 +26817,7 @@ function globalSearchBuildIndex() {
         sortKey: title,
         fields: prep([title, ev.name, ev.nameZh, ev.tag, ev.category, ev.version ? `v${ev.version}` : ""]),
         title,
-        sub: [ev.tag || ev.category || "", startDate].filter(Boolean).join(" · "),
+        sub: [ev.tag || ev.category || "", startDate].filter(Boolean).join(" - "),
         icon: "images/random_icon/timeline_icon.png",
         iconKind: "nav",
         run: () => {
@@ -27948,7 +27948,7 @@ function renderTimeline() {
       const patch = grp.banners.find((b) => b.version)?.version;
       const relLabel = timelineRelativeDayLabel(today, grp.date);
       const countLabel = timelineCountLabel(grp.banners.length);
-      const gapLabel = relLabel ? ` · ${relLabel}` : "";
+      const gapLabel = relLabel ? ` - ${relLabel}` : "";
       const hasLive = grp.banners.some((b) => calcStatus(b) === "current" && Boolean(b.end));
 
       chunks.push(`
@@ -28033,7 +28033,7 @@ function renderTimeline() {
         const relLabel = timelineRelativeDayLabel(today, grp.date);
         const sub = grp.date === "0000-00-00"
           ? ""
-          : `${timelineCountLabel(grp.banners.length)}${relLabel ? ` · ${relLabel}` : ""}`;
+          : `${timelineCountLabel(grp.banners.length)}${relLabel ? ` - ${relLabel}` : ""}`;
         const patch = grp.banners.find((b) => b.version)?.version;
         const hasLive = grp.banners.some((b) => calcStatus(b) === "current" && Boolean(b.end));
         return `${todayDivider}
@@ -30058,35 +30058,35 @@ function renderHomeBoard() {
 }
 
 const BOARD_PATH_ROUTES = {
-  "/timeline": { board: "timeline", style: "events", title: "Timeline · Sotheby's Mansion" },
-  "/timeline/history": { board: "timeline", style: "history", title: "Banners History · Sotheby's Mansion" },
-  "/suitcase": { board: "suitcase", title: "Suitcase · Sotheby's Mansion" },
-  "/suitcase/teams": { board: "team", title: "Team Building · Sotheby's Mansion" },
-  "/suitcase/statistics": { board: "stats", title: "Statistics · Sotheby's Mansion" },
-  "/summon": { board: "tracker", title: "Summon Tracker · Sotheby's Mansion" },
-  "/planner": { board: "planner", plannerTab: "calculator", title: "Planner · Sotheby's Mansion" },
-  "/planner/calculator": { board: "planner", plannerTab: "calculator", title: "Pull Calculator · Planner · Sotheby's Mansion" },
-  "/planner/character": { board: "planner", plannerTab: "character", title: "Character Planner · Planner · Sotheby's Mansion" },
-  "/planner/event": { board: "planner", plannerTab: "event", title: "Event Shop · Planner · Sotheby's Mansion" },
-  "/infobook": { board: "builds", infoTab: "characters", title: "InfoBook · Sotheby's Mansion" },
-  "/infobook/characters": { board: "builds", infoTab: "characters", title: "Characters · InfoBook · Sotheby's Mansion" },
-  "/infobook/psychubes": { board: "builds", infoTab: "psychubes", title: "Psychubes · InfoBook · Sotheby's Mansion" },
-  "/infobook/stages": { board: "builds", infoTab: "farmshop", farmSubTab: "stages", title: "Stage Efficiency · InfoBook · Sotheby's Mansion" },
-  "/infobook/shops": { board: "builds", infoTab: "farmshop", farmSubTab: "shops", title: "Shop Efficiency · InfoBook · Sotheby's Mansion" },
-  "/infobook/formula": { board: "builds", infoTab: "formula", title: "Damage Formula · InfoBook · Sotheby's Mansion" },
-  "/rotations": { board: "rotations", rotationId: null, title: "Rotations · Sotheby's Mansion" },
-  "/tierlist": { board: "tierlist", tierSubTab: "character", title: "Tierlist · Sotheby's Mansion" },
-  "/tierlist/characters": { board: "tierlist", tierSubTab: "character", title: "Characters · Tierlist · Sotheby's Mansion" },
-  "/tierlist/psychubes": { board: "tierlist", tierSubTab: "psychube", title: "Psychubes · Tierlist · Sotheby's Mansion" },
-  "/tierlist/manes-bulletin": { board: "tierlist", tierSubTab: "mane", title: "Mane's Bulletin · Tierlist · Sotheby's Mansion" },
-  "/tierlist/archetypes": { board: "tierlist", tierSubTab: "archetype", archMode: "manual", title: "Archetypes · Tierlist · Sotheby's Mansion" },
-  "/tierlist/archetypes/manual": { board: "tierlist", tierSubTab: "archetype", archMode: "manual", title: "Archetypes (Manual) · Tierlist · Sotheby's Mansion" },
-  "/tierlist/archetypes/auto": { board: "tierlist", tierSubTab: "archetype", archMode: "auto", title: "Archetypes (Auto) · Tierlist · Sotheby's Mansion" },
-  "/leaderboard": { board: "leaderboard", lbBossSlug: null, lbTab: "overview", title: "Leaderboard · Sotheby's Mansion" },
-  "/leaderboard/overview": { board: "leaderboard", lbBossSlug: null, lbTab: "overview", title: "Overview · Leaderboard · Sotheby's Mansion" },
-  "/leaderboard/characters": { board: "leaderboard", lbBossSlug: null, lbTab: "characters", title: "Characters · Leaderboard · Sotheby's Mansion" },
-  "/leaderboard/comps": { board: "leaderboard", lbBossSlug: null, lbTab: "comps", title: "Comps · Leaderboard · Sotheby's Mansion" },
-  "/leaderboard/rankings": { board: "leaderboard", lbBossSlug: null, lbTab: "rankings", title: "Rankings · Leaderboard · Sotheby's Mansion" },
+  "/timeline": { board: "timeline", style: "events", title: "Timeline - Sotheby's Mansion" },
+  "/timeline/history": { board: "timeline", style: "history", title: "Banners History - Sotheby's Mansion" },
+  "/suitcase": { board: "suitcase", title: "Suitcase - Sotheby's Mansion" },
+  "/suitcase/teams": { board: "team", title: "Team Building - Sotheby's Mansion" },
+  "/suitcase/statistics": { board: "stats", title: "Statistics - Sotheby's Mansion" },
+  "/summon": { board: "tracker", title: "Summon Tracker - Sotheby's Mansion" },
+  "/planner": { board: "planner", plannerTab: "calculator", title: "Planner - Sotheby's Mansion" },
+  "/planner/calculator": { board: "planner", plannerTab: "calculator", title: "Pull Calculator - Planner - Sotheby's Mansion" },
+  "/planner/character": { board: "planner", plannerTab: "character", title: "Character Planner - Planner - Sotheby's Mansion" },
+  "/planner/event": { board: "planner", plannerTab: "event", title: "Event Shop - Planner - Sotheby's Mansion" },
+  "/infobook": { board: "builds", infoTab: "characters", title: "InfoBook - Sotheby's Mansion" },
+  "/infobook/characters": { board: "builds", infoTab: "characters", title: "Characters - InfoBook - Sotheby's Mansion" },
+  "/infobook/psychubes": { board: "builds", infoTab: "psychubes", title: "Psychubes - InfoBook - Sotheby's Mansion" },
+  "/infobook/stages": { board: "builds", infoTab: "farmshop", farmSubTab: "stages", title: "Stage Efficiency - InfoBook - Sotheby's Mansion" },
+  "/infobook/shops": { board: "builds", infoTab: "farmshop", farmSubTab: "shops", title: "Shop Efficiency - InfoBook - Sotheby's Mansion" },
+  "/infobook/formula": { board: "builds", infoTab: "formula", title: "Damage Formula - InfoBook - Sotheby's Mansion" },
+  "/rotations": { board: "rotations", rotationId: null, title: "Rotations - Sotheby's Mansion" },
+  "/tierlist": { board: "tierlist", tierSubTab: "character", title: "Tierlist - Sotheby's Mansion" },
+  "/tierlist/characters": { board: "tierlist", tierSubTab: "character", title: "Characters - Tierlist - Sotheby's Mansion" },
+  "/tierlist/psychubes": { board: "tierlist", tierSubTab: "psychube", title: "Psychubes - Tierlist - Sotheby's Mansion" },
+  "/tierlist/manes-bulletin": { board: "tierlist", tierSubTab: "mane", title: "Mane's Bulletin - Tierlist - Sotheby's Mansion" },
+  "/tierlist/archetypes": { board: "tierlist", tierSubTab: "archetype", archMode: "manual", title: "Archetypes - Tierlist - Sotheby's Mansion" },
+  "/tierlist/archetypes/manual": { board: "tierlist", tierSubTab: "archetype", archMode: "manual", title: "Archetypes (Manual) - Tierlist - Sotheby's Mansion" },
+  "/tierlist/archetypes/auto": { board: "tierlist", tierSubTab: "archetype", archMode: "auto", title: "Archetypes (Auto) - Tierlist - Sotheby's Mansion" },
+  "/leaderboard": { board: "leaderboard", lbBossSlug: null, lbTab: "overview", title: "Leaderboard - Sotheby's Mansion" },
+  "/leaderboard/overview": { board: "leaderboard", lbBossSlug: null, lbTab: "overview", title: "Overview - Leaderboard - Sotheby's Mansion" },
+  "/leaderboard/characters": { board: "leaderboard", lbBossSlug: null, lbTab: "characters", title: "Characters - Leaderboard - Sotheby's Mansion" },
+  "/leaderboard/comps": { board: "leaderboard", lbBossSlug: null, lbTab: "comps", title: "Comps - Leaderboard - Sotheby's Mansion" },
+  "/leaderboard/rankings": { board: "leaderboard", lbBossSlug: null, lbTab: "rankings", title: "Rankings - Leaderboard - Sotheby's Mansion" },
 };
 
 const LB_ROUTE_TABS = new Set(["overview", "characters", "comps", "rankings"]);
@@ -30102,7 +30102,7 @@ function boardRouteFromPath(pathname = window.location.pathname) {
     try {
       id = decodeURIComponent(id);
     } catch {}
-    return { board: "rotations", rotationId: id, title: "Rotations · Sotheby's Mansion" };
+    return { board: "rotations", rotationId: id, title: "Rotations - Sotheby's Mansion" };
   }
   const maneMatch = clean.match(/^\/tierlist\/manes-bulletin\/([^/]+)$/);
   if (maneMatch) {
@@ -30114,7 +30114,7 @@ function boardRouteFromPath(pathname = window.location.pathname) {
       board: "tierlist",
       tierSubTab: "mane",
       manePatch: patch,
-      title: `Mane's Bulletin ${patch} · Tierlist · Sotheby's Mansion`,
+      title: `Mane's Bulletin ${patch} - Tierlist - Sotheby's Mansion`,
     };
   }
   const lbMatch = clean.match(/^\/leaderboard\/([^/]+)(?:\/([^/]+))?$/);
@@ -30129,7 +30129,7 @@ function boardRouteFromPath(pathname = window.location.pathname) {
         board: "leaderboard",
         lbBossSlug: first,
         lbTab: tab,
-        title: "Leaderboard · Sotheby's Mansion",
+        title: "Leaderboard - Sotheby's Mansion",
       };
     }
   }
@@ -30191,7 +30191,7 @@ function boardTitleForPath(targetPath) {
   }
   if (targetPath.startsWith("/rotations/")) {
     const entry = rotationsSelected && typeof rotationEntry === "function" ? rotationEntry(rotationsSelected) : null;
-    return entry?.name ? `${entry.name} · Rotations · Sotheby's Mansion` : "Rotations · Sotheby's Mansion";
+    return entry?.name ? `${entry.name} - Rotations - Sotheby's Mansion` : "Rotations - Sotheby's Mansion";
   }
   const route = boardRouteFromPath(targetPath);
   return route?.title || "Sotheby's Mansion";

@@ -1686,7 +1686,7 @@ function dmcBuildCardHtml(key, name, shape, res, other) {
 function dmcBuildDmgHtml(res, other, key) {
   const d = other.hit.expected > 0 ? res.hit.expected / other.hit.expected - 1 : 0;
   return `<strong>${dmcInt(res.hit.expected)}</strong>
-    <span class="dmc-build-dmg-sub">${escapeHtml(dmcT("expected"))}${key === "B" ? ` · <b class="${dmcDeltaClass(d)}">${dmcSigned(d, 2)}</b>` : ""}</span>`;
+    <span class="dmc-build-dmg-sub">${escapeHtml(dmcT("expected"))}${key === "B" ? ` - <b class="${dmcDeltaClass(d)}">${dmcSigned(d, 2)}</b>` : ""}</span>`;
 }
 
 function dmcCellsHtml(usage) {
@@ -1709,7 +1709,7 @@ function dmcStatLine(s) {
   if (dmcNum(s.incantMight)) parts.push(`${dmcT("short.incant")} +${dmcPct(s.incantMight)}`);
   if (dmcNum(s.ultMight)) parts.push(`${dmcT("short.ult")} +${dmcPct(s.ultMight)}`);
   if (dmcNum(s.pen)) parts.push(`${dmcT("short.pen")} +${dmcPct(s.pen)}`);
-  return parts.join(" · ");
+  return parts.join(" - ");
 }
 
 function dmcChubeChips(build) {
@@ -1717,7 +1717,7 @@ function dmcChubeChips(build) {
   const s = dmcBuildChube(build);
   const chips = [`${dmcT("short.atk")} ${s.atk}`];
   const line = dmcStatLine(s);
-  if (line) chips.push(...line.split(" · "));
+  if (line) chips.push(...line.split(" - "));
   return chips.map((c) => `<span>${escapeHtml(c)}</span>`).join("");
 }
 
@@ -2242,7 +2242,7 @@ function dmcRenderTeam(host) {
               <span class="dmc-team-faces">${tm.members.map((m) => (characterDb[m.name] ? `<img src="${escapeHtml(characterDb[m.name])}" alt="" loading="lazy" />` : `<span class="dmc-face-blank"></span>`)).join("")}</span>
               <span class="dmc-team-card-text">
                 <span class="dmc-team-card-name">${escapeHtml(dmcTeamTitle(tm))}</span>
-                <span class="dmc-team-card-meta">${tm.patch ? `${escapeHtml(dmcT("patch", { v: tm.patch }))} · ` : ""}P0 ${dmcShort(e0?.dpr || 0)} DPR</span>
+                <span class="dmc-team-card-meta">${tm.patch ? `${escapeHtml(dmcT("patch", { v: tm.patch }))} - ` : ""}P0 ${dmcShort(e0?.dpr || 0)} DPR</span>
               </span>
             </button>`;
           })
@@ -2256,7 +2256,7 @@ function dmcRenderTeam(host) {
             ${characterDb[team.focus] ? `<img class="dmc-team-focus" src="${escapeHtml(characterDb[team.focus])}" alt="" />` : ""}
             <div>
               <h2>${escapeHtml(dmcTeamTitle(team))}</h2>
-              <span class="dmc-hint">${escapeHtml(dmcT("source"))}: ${escapeHtml(team.source)}${sheetP !== st.p ? ` · ${escapeHtml(dmcT("sameAsP", { p: sheetP }))}` : ""}</span>
+              <span class="dmc-hint">${escapeHtml(dmcT("source"))}: ${escapeHtml(team.source)}${sheetP !== st.p ? ` - ${escapeHtml(dmcT("sameAsP", { p: sheetP }))}` : ""}</span>
             </div>
           </div>
           <div class="dmc-p-group" role="radiogroup" aria-label="${escapeHtml(dmcT("portrait"))}">
@@ -2311,7 +2311,7 @@ function dmcRenderTeam(host) {
                   return `<div class="dmc-member">
                     <span class="dmc-dot dmc-seg-${i}"></span>
                     ${characterDb[m.name] ? `<img src="${escapeHtml(characterDb[m.name])}" alt="" loading="lazy" />` : ""}
-                    <span class="dmc-member-text"><b>${escapeHtml(displayCharName(m.name))}</b><span>${dmcPct(pct)} · ${dmcShort(v / cur.turns)}/${escapeHtml(dmcT("turnShort"))}</span></span>
+                    <span class="dmc-member-text"><b>${escapeHtml(displayCharName(m.name))}</b><span>${dmcPct(pct)} - ${dmcShort(v / cur.turns)}/${escapeHtml(dmcT("turnShort"))}</span></span>
                   </div>`;
                 })
                 .join("")}
@@ -2444,7 +2444,7 @@ function dmcTeamDetailHtml(team, cur, sheetP) {
           return `<div class="dmc-member-build">
             <header>
               ${characterDb[m.name] ? `<img src="${escapeHtml(characterDb[m.name])}" alt="" loading="lazy" />` : ""}
-              <div><b>${escapeHtml(displayCharName(m.name))}</b><span class="dmc-hint">R${m.resonance} · ${escapeHtml(dmcPatternName(dmcShapeOf(m.name), m.pattern))}</span></div>
+              <div><b>${escapeHtml(displayCharName(m.name))}</b><span class="dmc-hint">R${m.resonance} - ${escapeHtml(dmcPatternName(dmcShapeOf(m.name), m.pattern))}</span></div>
               <button type="button" class="btn btn-secondary btn-sm" data-dmc-to-lab="${escapeHtml(m.name)}">${escapeHtml(dmcT("openInLab"))}</button>
             </header>
             <table class="dmc-stat-table"><tbody>

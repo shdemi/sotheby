@@ -17,12 +17,12 @@
           "icon": "images/bossrush/v4a1_bossrush_boss1_01.png",
           "favored": "Star, Plant",
           "notes": [
-            "Add shares damage · Boss gains damage reduction on 3-turn cycle",
-            "Damage bonus to mass attacks, small penalty to attack stat · Gains additional damage reduction when hit by mental damage"
+            "Add shares damage - Boss gains damage reduction on 3-turn cycle",
+            "Damage bonus to mass attacks, small penalty to attack stat - Gains additional damage reduction when hit by mental damage"
           ],
           "notesVi": [
-            "Quái phụ chia sẻ sát thương · Boss tăng giảm sát thương theo chu kỳ 3 hiệp",
-            "Tăng sát thương đòn đánh diện rộng, giảm nhẹ chỉ số ATK · Tăng thêm giảm sát thương khi trúng sát thương Mental"
+            "Quái phụ chia sẻ sát thương - Boss tăng giảm sát thương theo chu kỳ 3 hiệp",
+            "Tăng sát thương đòn đánh diện rộng, giảm nhẹ chỉ số ATK - Tăng thêm giảm sát thương khi trúng sát thương Mental"
           ]
         },
         {
@@ -31,12 +31,12 @@
           "icon": "images/bossrush/v4a1_bossrush_boss2_01.png",
           "favored": "Beast, Intelligence",
           "notes": [
-            "Add gives free penetration when hit by mass attack · Add gives boss additional burn stacks when dead",
-            "Penalty to Ultimate might · Bonus Incantation might after casting ultimate · When hit by active attack, reduce Incantation might"
+            "Add gives free penetration when hit by mass attack - Add gives boss additional burn stacks when dead",
+            "Penalty to Ultimate might - Bonus Incantation might after casting ultimate - When hit by active attack, reduce Incantation might"
           ],
           "notesVi": [
-            "Quái phụ cho xuyên giáp miễn phí khi trúng đòn đánh diện rộng · Quái phụ chết sẽ cộng thêm tầng Burn cho boss",
-            "Giảm Ultimate Might · Tăng Incantation Might sau khi tung Ultimate · Khi trúng đòn chủ động, giảm Incantation Might"
+            "Quái phụ cho xuyên giáp miễn phí khi trúng đòn đánh diện rộng - Quái phụ chết sẽ cộng thêm tầng Burn cho boss",
+            "Giảm Ultimate Might - Tăng Incantation Might sau khi tung Ultimate - Khi trúng đòn chủ động, giảm Incantation Might"
           ]
         },
         {
@@ -45,12 +45,12 @@
           "icon": "images/bossrush/v4a1_bossrush_boss3_01.png",
           "favored": "Mineral, Spirit",
           "notes": [
-            "Additional damage reduction when attacked by shielded characters · Boss gives free shields when casting its ultimate",
-            "Penalty if you leave adds up · Penalty to extra actions after 5M · Penalty to moxie"
+            "Additional damage reduction when attacked by shielded characters - Boss gives free shields when casting its ultimate",
+            "Penalty if you leave adds up - Penalty to extra actions after 5M - Penalty to moxie"
           ],
           "notesVi": [
-            "Tăng thêm giảm sát thương khi bị nhân vật có khiên tấn công · Boss tạo khiên miễn phí khi tung Ultimate",
-            "Bị phạt nếu để quái phụ sống · Giảm hiệu quả Extra Action sau mốc 5M · Bị phạt Moxie"
+            "Tăng thêm giảm sát thương khi bị nhân vật có khiên tấn công - Boss tạo khiên miễn phí khi tung Ultimate",
+            "Bị phạt nếu để quái phụ sống - Giảm hiệu quả Extra Action sau mốc 5M - Bị phạt Moxie"
           ]
         }
       ],
@@ -1054,11 +1054,11 @@
           "icon": "images/bossrush/v4a0_bossrush_boss1_01.png",
           "favored": "Star (disadv: Beast)",
           "notes": [
-            "Reduce incantation might and ultimate might · Stat bonus to Star/Beast",
+            "Reduce incantation might and ultimate might - Stat bonus to Star/Beast",
             "Spawn adds and gains 3 stacks of damage share every round"
           ],
           "notesVi": [
-            "Giảm Incantation Might và Ultimate Might · Tăng chỉ số cho hệ Star/Beast",
+            "Giảm Incantation Might và Ultimate Might - Tăng chỉ số cho hệ Star/Beast",
             "Triệu hồi quái phụ và nhận 3 tầng chia sẻ sát thương mỗi hiệp"
           ]
         },
@@ -1069,11 +1069,11 @@
           "favored": "Star (disadv: Beast)",
           "notes": [
             "Small bonus to healers, or penalty to shielders",
-            "Stat bonus to Star/Mineral · Giant penalty to Extra Actions"
+            "Stat bonus to Star/Mineral - Giant penalty to Extra Actions"
           ],
           "notesVi": [
             "Tăng nhẹ cho nhân vật hồi máu, hoặc phạt nhân vật tạo khiên",
-            "Tăng chỉ số cho hệ Star/Mineral · Giảm cực mạnh Extra Action"
+            "Tăng chỉ số cho hệ Star/Mineral - Giảm cực mạnh Extra Action"
           ]
         },
         {
@@ -1082,11 +1082,11 @@
           "icon": "images/bossrush/v3a5_bossrush_boss1_01.png",
           "favored": "Intelligence / Beast",
           "notes": [
-            "Small bonus to Incantation might · Penalty to ultimate might · Adds do not 'die'",
+            "Small bonus to Incantation might - Penalty to ultimate might - Adds do not 'die'",
             "Penalty to teams that can't deal with random [Disarm]"
           ],
           "notesVi": [
-            "Tăng nhẹ Incantation Might · Giảm Ultimate Might · Quái phụ không thể bị tiêu diệt",
+            "Tăng nhẹ Incantation Might - Giảm Ultimate Might - Quái phụ không thể bị tiêu diệt",
             "Bất lợi cho đội hình không xử lý được [Disarm] ngẫu nhiên"
           ]
         }
@@ -2390,11 +2390,11 @@
           "favored": "Mineral / Beast",
           "notes": [
             "Everyone on the field, including the boss, can cleanse their own debuffs by casting ultimate",
-            "Stat bonus to Star/Mineral/Beast/Plant · Penalty to regular incantations"
+            "Stat bonus to Star/Mineral/Beast/Plant - Penalty to regular incantations"
           ],
           "notesVi": [
             "Mọi đơn vị trên sân (kể cả boss) đều có thể tự giải hiệu ứng bất lợi khi tung Ultimate",
-            "Tăng chỉ số cho hệ Star/Mineral/Beast/Plant · Giảm sức mạnh thẻ thường"
+            "Tăng chỉ số cho hệ Star/Mineral/Beast/Plant - Giảm sức mạnh thẻ thường"
           ]
         },
         {
@@ -2404,11 +2404,11 @@
           "favored": "Star (disadv: Beast)",
           "notes": [
             "Small bonus to healers, or penalty to shielders",
-            "Stat bonus to Star/Mineral · Giant penalty to Extra Actions"
+            "Stat bonus to Star/Mineral - Giant penalty to Extra Actions"
           ],
           "notesVi": [
             "Tăng nhẹ cho nhân vật hồi máu, hoặc phạt nhân vật tạo khiên",
-            "Tăng chỉ số cho hệ Star/Mineral · Giảm cực mạnh Extra Action"
+            "Tăng chỉ số cho hệ Star/Mineral - Giảm cực mạnh Extra Action"
           ]
         },
         {
@@ -3359,11 +3359,11 @@
           "icon": "images/bossrush/sp02_bossrush_boss1_01.png",
           "favored": "Star / Mineral (alt)",
           "notes": [
-            "Stat bonus to Star/Mineral · +50% damage to physical",
+            "Stat bonus to Star/Mineral - +50% damage to physical",
             "-50% damage to mental"
           ],
           "notesVi": [
-            "Tăng chỉ số cho hệ Star/Mineral · +50% sát thương Reality",
+            "Tăng chỉ số cho hệ Star/Mineral - +50% sát thương Reality",
             "-50% sát thương Mental"
           ]
         },
@@ -3373,11 +3373,11 @@
           "icon": "images/bossrush/v3a5_bossrush_boss1_01.png",
           "favored": "Intelligence, Beast",
           "notes": [
-            "Stat bonus to Intelligence/Beast · +20% to Incantation Might",
+            "Stat bonus to Intelligence/Beast - +20% to Incantation Might",
             "-40% Ultimate Might"
           ],
           "notesVi": [
-            "Tăng chỉ số cho hệ Intelligence/Beast · +20% Incantation Might",
+            "Tăng chỉ số cho hệ Intelligence/Beast - +20% Incantation Might",
             "-40% Ultimate Might"
           ]
         },
@@ -4157,12 +4157,12 @@
           "icon": "images/bossrush/v3a8_bossrush_boss1_01.png",
           "favored": "Star",
           "notes": [
-            "Afflatus advantage: Star · Small bonus to healers, or penalty to shielders",
-            "Small stat bonus to Star/Mineral · GIGANTIC penalty to Extra Actions"
+            "Afflatus advantage: Star - Small bonus to healers, or penalty to shielders",
+            "Small stat bonus to Star/Mineral - GIGANTIC penalty to Extra Actions"
           ],
           "notesVi": [
-            "Khắc hệ: Star · Tăng nhẹ cho hồi máu, hoặc phạt tạo khiên",
-            "Tăng nhẹ chỉ số cho Star/Mineral · Giảm CỰC MẠNH Extra Action"
+            "Khắc hệ: Star - Tăng nhẹ cho hồi máu, hoặc phạt tạo khiên",
+            "Tăng nhẹ chỉ số cho Star/Mineral - Giảm CỰC MẠNH Extra Action"
           ]
         },
         {
@@ -4186,11 +4186,11 @@
           "favored": "Beast / Intelligence",
           "notes": [
             "Can switch to Intelligence-advantage after every couple adds",
-            "Small stat bonus to Beast/Spirit/Intelligence · Penalty to channelers"
+            "Small stat bonus to Beast/Spirit/Intelligence - Penalty to channelers"
           ],
           "notesVi": [
             "Có thể chuyển sang khắc hệ Intelligence sau mỗi vài quái phụ",
-            "Tăng nhẹ chỉ số cho Beast/Spirit/Intelligence · Bất lợi cho nhân vật Channel"
+            "Tăng nhẹ chỉ số cho Beast/Spirit/Intelligence - Bất lợi cho nhân vật Channel"
           ]
         }
       ],
