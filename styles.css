@@ -463,7 +463,7 @@ body::before {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, outline-color 0.15s ease;
   line-height: 1;
   box-sizing: border-box;
 }
@@ -631,7 +631,7 @@ body::before {
   border-radius: 4px;
   font-size: 0.74rem;
   outline: none;
-  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, outline-color 0.2s ease;
   width: 170px;
   font-family: var(--primary-font);
   box-sizing: border-box;
@@ -689,7 +689,7 @@ body::before {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  transition: transform 0.18s ease, opacity 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  transition: transform 0.18s ease, opacity 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, outline-color 0.18s ease;
   font-family: var(--primary-font);
   box-sizing: border-box;
 }
@@ -1767,7 +1767,7 @@ body.modal-open #showcase-board .char-card:hover {
   cursor: pointer;
   line-height: 1;
   padding: 0;
-  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, outline-color 0.15s ease;
 }
 
 .btn-help-icon:hover {
@@ -2072,7 +2072,7 @@ body.modal-open #showcase-board .char-card:hover {
   font-weight: 700;
   border-radius: 0;
   cursor: pointer;
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s, outline-color 0.2s;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   font-family: var(--mono-font);
@@ -2111,7 +2111,7 @@ body.modal-open #showcase-board .char-card:hover {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, outline-color 0.15s ease;
   position: relative;
 }
 
@@ -2188,7 +2188,7 @@ body.modal-open #showcase-board .char-card:hover {
   font-size: 0.72rem;
   font-weight: 700;
   cursor: pointer;
-  transition: transform 0.15s, opacity 0.15s, background-color 0.15s, border-color 0.15s, color 0.15s;
+  transition: transform 0.15s, opacity 0.15s, background-color 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s, outline-color 0.15s;
   font-family: var(--mono-font);
 }
 
@@ -2313,7 +2313,7 @@ body.modal-open #showcase-board .char-card:hover {
   border: 1px solid #B5B5B3;
   background: rgba(0, 0, 0, calc(0.45 * var(--ink-a)));
   position: relative;
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s, outline-color 0.2s;
   box-sizing: border-box;
 }
 
@@ -2405,7 +2405,7 @@ body.modal-open #showcase-board .char-card:hover {
   font-weight: 700;
   letter-spacing: 0.16em;
   padding: 10px 0;
-  transition: transform 0.18s ease, opacity 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  transition: transform 0.18s ease, opacity 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, outline-color 0.18s ease;
 }
 
 .modal-footer .btn-primary:hover,
@@ -2855,7 +2855,7 @@ body.modal-open #showcase-board .char-card:hover {
   background: rgba(0, 0, 0, calc(0.25 * var(--ink-a)));
   border: 1px solid rgba(255, 255, 255, 0.14);
   cursor: pointer;
-  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: all 0.15s ease;
   user-select: none;
   box-sizing: border-box;
 }
@@ -2868,14 +2868,14 @@ body.modal-open #showcase-board .char-card:hover {
   font-size: 0.95rem;
   line-height: 1;
   color: #E7D9CB;
-  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: all 0.15s ease;
   font-weight: 300;
 }
 
 .archetype-item-text {
   font-size: 0.8rem;
   color: #E7D9CB;
-  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: all 0.15s ease;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -3835,7 +3835,7 @@ body.modal-open #showcase-board .char-card:hover {
   padding: 6px 12px;
   cursor: pointer;
   white-space: nowrap;
-  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, outline-color 0.2s ease;
 }
 
 .btn-flat-action:hover {
@@ -4594,7 +4594,7 @@ body.modal-open #showcase-board .char-card:hover {
   border-radius: 0;
   overflow: hidden;
   border: 2px solid transparent;
-  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s, outline-color 0.2s;
   position: relative;
   background: rgb(var(--s-2a2825));
 }
@@ -6187,7 +6187,7 @@ a.credit-name:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, outline-color 0.15s ease;
   flex-shrink: 0;
 }
 
@@ -7086,7 +7086,7 @@ body.team-resizing * {
   align-items: center;
   justify-content: center;
   padding: 2px;
-  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, outline-color 0.15s ease;
   flex-shrink: 0;
 }
 
@@ -7121,7 +7121,7 @@ body.team-resizing * {
   align-items: center;
   justify-content: center;
   padding: 3px;
-  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, outline-color 0.15s ease;
   flex-shrink: 0;
 }
 
@@ -7613,7 +7613,7 @@ body.guide-rail-resizing * {
   border: 1px solid #B5B5B3;
   border-radius: 0;
   cursor: pointer;
-  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, outline-color 0.15s ease;
   white-space: nowrap;
 }
 
@@ -8244,7 +8244,7 @@ body.guide-rail-resizing * {
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 2px;
   cursor: pointer;
-  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, outline-color 0.15s ease;
 }
 
 .build-matrix-tab:hover {
@@ -8639,7 +8639,7 @@ body.guide-rail-resizing * {
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 2px;
   cursor: pointer;
-  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, outline-color 0.15s ease;
 }
 
 .uttu-mode-btn:hover {
@@ -8690,7 +8690,7 @@ body.guide-rail-resizing * {
   border: 1px solid transparent;
   border-radius: 2px;
   cursor: pointer;
-  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, outline-color 0.15s ease;
 }
 
 .uttu-stance-btn:hover {
@@ -8891,7 +8891,7 @@ body.guide-rail-resizing * {
   gap: 6px;
   cursor: pointer;
   opacity: 0.65;
-  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, outline-color 0.15s ease;
 }
 
 .uttu-rank-card-col:hover {
@@ -9346,7 +9346,7 @@ body.guide-rail-resizing * {
   font-weight: 700;
   cursor: pointer;
   border-radius: 2px;
-  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, outline-color 0.15s ease;
   text-align: center;
 }
 
@@ -9658,7 +9658,7 @@ body.guide-rail-resizing * {
   background: rgba(0, 0, 0, calc(0.45 * var(--ink-a)));
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 4px;
-  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, outline-color 0.2s ease;
 }
 
 .kassandra-points-badge.is-error {
@@ -9699,7 +9699,7 @@ body.guide-rail-resizing * {
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 2px;
   cursor: pointer;
-  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, outline-color 0.15s ease;
   margin-left: auto;
 }
 
@@ -9772,7 +9772,7 @@ body.guide-rail-resizing * {
   box-shadow: 0 4px 10px rgba(0, 0, 0, calc(0.6 * var(--shadow-a)));
   cursor: pointer;
   transform: translateX(-50%);
-  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, outline-color 0.15s ease;
   opacity: 0.65;
   z-index: 2; /* Nằm đè lên trên đường kẻ */
 }
@@ -9866,7 +9866,7 @@ body.guide-rail-resizing * {
   justify-content: center;
   transform: translateX(-50%);
   z-index: 2;
-  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, outline-color 0.2s ease;
 }
 
 .ability-tree-emblem img {
@@ -9874,7 +9874,7 @@ body.guide-rail-resizing * {
   height: 100%;
   object-fit: contain;
   opacity: 0.6;
-  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, outline-color 0.2s ease;
 }
 
 .ability-tree-emblem.is-active {
@@ -9899,7 +9899,7 @@ body.guide-rail-resizing * {
   color: rgb(var(--t-8c8a87));
   font-size: 16px;
   letter-spacing: 0.04em;
-  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, outline-color 0.2s ease;
   font-family: var(--georgia);
 }
 
@@ -10395,7 +10395,7 @@ body.guide-rail-resizing * {
   border: 1px solid rgba(255, 255, 255, 0.2);
   color: #B5B5B3;
   cursor: pointer;
-  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, outline-color 0.15s ease;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -11944,7 +11944,7 @@ body.guide-rail-resizing * {
   font-size: 0.6rem;
   cursor: pointer;
   border-radius: 0;
-  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, outline-color 0.15s ease;
 }
 
 .rot-scale-reset:hover {
@@ -12799,7 +12799,7 @@ body.guide-rail-resizing * {
   background: rgba(0, 0, 0, calc(0.45 * var(--ink-a)));
   border: 1px solid rgba(255, 255, 255, 0.2);
   cursor: pointer;
-  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, outline-color 0.15s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -13183,7 +13183,7 @@ body.sim-mode {
   align-items: center;
   gap: 8px;
   cursor: pointer;
-  transition: transform 0.18s ease, opacity 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  transition: all 0.18s ease;
   text-decoration: none;
   box-sizing: border-box;
 }
@@ -13284,7 +13284,7 @@ body.sim-mode {
   align-items: center;
   gap: 6px;
   cursor: pointer;
-  transition: transform 0.18s ease, opacity 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  transition: all 0.18s ease;
   box-sizing: border-box;
 }
 
@@ -13391,7 +13391,7 @@ body.sim-mode {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: transform 0.18s ease, opacity 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  transition: all 0.18s ease;
   box-sizing: border-box;
 }
 
@@ -13428,7 +13428,7 @@ body.sim-mode {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: transform 0.18s ease, opacity 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  transition: all 0.18s ease;
   box-sizing: border-box;
 }
 
@@ -13821,7 +13821,7 @@ body.sim-mode {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: transform 0.18s ease, opacity 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  transition: transform 0.18s ease, opacity 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, outline-color 0.18s ease;
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
@@ -14030,7 +14030,7 @@ body.sim-mode {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, outline-color 0.15s ease;
   line-height: 1;
   box-sizing: border-box;
   /* Chips keep their own size at every width; the row wraps instead of
@@ -14082,7 +14082,7 @@ body.sim-mode {
   justify-content: center;
   gap: 6px;
   cursor: pointer;
-  transition: transform 0.18s ease, opacity 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  transition: transform 0.18s ease, opacity 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, outline-color 0.18s ease;
 }
 
 /* Appearance / Manage / Export PNG are icon-only: the label would push the
@@ -14103,7 +14103,7 @@ body.sim-mode {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: transform 0.18s ease, opacity 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  transition: transform 0.18s ease, opacity 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, outline-color 0.18s ease;
 }
 
 .mainboard-icon-img {
@@ -18278,7 +18278,7 @@ span.planner-char-tile-img {
   border: 1px solid transparent;
   border-radius: 3px;
   cursor: pointer;
-  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, outline-color 0.15s ease;
 }
 
 .calc-card-remove:hover {
@@ -20954,8 +20954,6 @@ span.planner-char-tile-img {
   grid-template-columns: 104px minmax(0, 1fr);
   background: rgba(0, 0, 0, calc(0.24 * var(--ink-a)));
   border: 1px solid rgba(255, 255, 255, 0.08);
-  content-visibility: auto;
-  contain-intrinsic-size: auto 120px;
 }
 
 .tierlist-row.is-psychube {
@@ -22705,7 +22703,7 @@ body.modal-open {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  transition: transform 0.18s ease, opacity 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  transition: transform 0.18s ease, opacity 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, outline-color 0.18s ease;
 }
 
 .planner-board-toolbar .builds-mode-btn:hover,
@@ -26744,7 +26742,7 @@ html[lang="vi"] .credits-board-title { font-family: var(--georgia); }
 .tl-history-tools { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
 .tl-history-tools .tl-zoom { margin-left: auto; }
 .tl-history-tools .filter-btn-group { display: inline-flex; align-items: stretch; border: 1px solid #B5B5B3; background: rgba(0, 0, 0, calc(0.03 * var(--ink-a))); border-radius: 4px; overflow: hidden; height: 31px; box-sizing: border-box; flex: 0 0 auto; }
-.tl-history-tools .filter-btn { background: transparent; border: none; border-right: 1px solid #B5B5B3; border-radius: 0; color: #B5B5B3; font-family: var(--primary-font); font-size: 0.72rem; font-weight: 700; padding: 0 12px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease; line-height: 1; box-sizing: border-box; white-space: nowrap; }
+.tl-history-tools .filter-btn { background: transparent; border: none; border-right: 1px solid #B5B5B3; border-radius: 0; color: #B5B5B3; font-family: var(--primary-font); font-size: 0.72rem; font-weight: 700; padding: 0 12px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, outline-color 0.15s ease; line-height: 1; box-sizing: border-box; white-space: nowrap; }
 .tl-history-tools .filter-btn:last-child { border-right: none; }
 .tl-history-tools .filter-btn:hover { background: rgba(181, 181, 179, 0.12); color: #ffffff; }
 .tl-history-tools .filter-btn.active { background: rgba(208, 81, 38, 0.22); color: #FFFFFF; }
@@ -27008,7 +27006,7 @@ html[lang="vi"] .credits-board-title { font-family: var(--georgia); }
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  transition: transform 0.18s ease, opacity 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  transition: transform 0.18s ease, opacity 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, outline-color 0.18s ease;
 }
 
 .dmgcalc-board-toolbar .builds-mode-btn:hover,
@@ -33297,7 +33295,7 @@ body.nav-icons-only .nav-link {
   border: 1px solid transparent;
   border-radius: 4px;
   background: transparent;
-  transition: transform 0.18s ease, opacity 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  transition: transform 0.18s ease, opacity 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, outline-color 0.18s ease;
 }
 
 .nav-top-search-btn:hover {
