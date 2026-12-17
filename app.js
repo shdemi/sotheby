@@ -11840,13 +11840,12 @@ function renderTierlistTable() {
       const countUnit = currentLang === "cn" ? "角色" : currentLang === "vi" ? "nhân vật" : cards.length === 1 ? "character" : "characters";
 
       return `
-        <section class="tierlist-section" data-tier="${escapeHtml(tier.id || label)}" style="--tier-color:${color}">
-          <div class="tierlist-section-head">
-            <span class="tierlist-section-bar"></span>
-            <h3 class="tierlist-section-title">${label}</h3>
-            <span class="tierlist-section-count">${cards.length} ${escapeHtml(countUnit)}</span>
+        <section class="tierlist-row" data-tier="${escapeHtml(tier.id || label)}" style="--tier-color:${color}">
+          <div class="tierlist-row-label">
+            <h3 class="tierlist-row-name">${label}</h3>
+            <span class="tierlist-row-count">${cards.length} ${escapeHtml(countUnit)}</span>
           </div>
-          <div class="tierlist-tier-cards${cards.length ? "" : " is-empty"}">${cardsHtml}</div>
+          <div class="tierlist-row-items${cards.length ? "" : " is-empty"}">${cardsHtml}</div>
         </section>`;
     })
     .join("");
@@ -12382,14 +12381,13 @@ function renderPsychubeTierlistTable() {
       const countUnit = currentLang === "cn" ? "心相" : currentLang === "vi" ? "psychube" : keys.length === 1 ? "psychube" : "psychubes";
 
       return `
-        <section class="tierlist-section" data-tier="${escapeHtml(tier.id || "")}" style="--tier-color:${color}">
-          <div class="tierlist-section-head">
-            <span class="tierlist-section-bar"></span>
-            <h3 class="tierlist-section-title">${label}</h3>
-            ${cond ? `<span class="tierlist-section-cond">${escapeHtml(cond)}</span>` : ""}
-            <span class="tierlist-section-count">${keys.length} ${escapeHtml(countUnit)}</span>
+        <section class="tierlist-row is-psychube" data-tier="${escapeHtml(tier.id || "")}" style="--tier-color:${color}">
+          <div class="tierlist-row-label">
+            <h3 class="tierlist-row-name">${label}</h3>
+            ${cond ? `<span class="tierlist-row-cond">${escapeHtml(cond)}</span>` : ""}
+            <span class="tierlist-row-count">${keys.length} ${escapeHtml(countUnit)}</span>
           </div>
-          <div class="tierlist-tier-cards${keys.length ? "" : " is-empty"}">${cardsHtml}</div>
+          <div class="tierlist-row-items${keys.length ? "" : " is-empty"}">${cardsHtml}</div>
         </section>
       `;
     })

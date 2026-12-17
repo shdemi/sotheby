@@ -20991,6 +20991,94 @@ span.planner-char-tile-img {
   font-size: 0.75rem;
 }
 
+/* Character and Psychube tier lists: one row per tier, the tier on the left and
+   its characters / psychubes on the right (owner's call, 2026-12-17). */
+.tierlist-table:has(> .tierlist-row) {
+  gap: 6px;
+}
+
+.tierlist-row {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  background: rgba(0, 0, 0, calc(0.24 * var(--ink-a)));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tierlist-row.is-psychube {
+  grid-template-columns: 148px minmax(0, 1fr);
+}
+
+.tierlist-row-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 10px 8px;
+  text-align: center;
+  background: rgb(var(--s-161616));
+  border-left: 3px solid var(--tier-color, #D05126);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  min-width: 0;
+}
+
+.tierlist-row-name {
+  margin: 0;
+  font-family: var(--primary-font);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--tier-color, #ECE5D9);
+  overflow-wrap: anywhere;
+}
+
+.tierlist-row.is-psychube .tierlist-row-name {
+  font-size: 0.98rem;
+  line-height: 1.2;
+  letter-spacing: 0.03em;
+}
+
+.tierlist-row-cond {
+  font-size: 0.7rem;
+  line-height: 1.3;
+  color: #a8a299;
+}
+
+.tierlist-row-count {
+  font-family: 'gg sans', 'Noto Sans', 'Segoe UI', Arial, sans-serif;
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: rgb(var(--t-8f8a83));
+}
+
+.tierlist-row-items {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px 14px;
+  min-width: 0;
+}
+
+.tierlist-row-items.is-empty {
+  align-items: center;
+}
+
+@media (max-width: 640px) {
+  .tierlist-row { grid-template-columns: 58px minmax(0, 1fr); }
+  .tierlist-row.is-psychube { grid-template-columns: 88px minmax(0, 1fr); }
+  .tierlist-row-label { padding: 8px 4px; gap: 3px; }
+  .tierlist-row-name { font-size: 1.15rem; }
+  .tierlist-row.is-psychube .tierlist-row-name { font-size: 0.74rem; }
+  .tierlist-row-cond { font-size: 0.6rem; }
+  .tierlist-row-count { font-size: 0.58rem; }
+  .tierlist-row-items { gap: 6px; padding: 8px; }
+  .tierlist-row.is-psychube .tierlist-card.psychube-tier-card { width: 64px; }
+  .tierlist-row.is-psychube .tierlist-card.psychube-tier-card .tierlist-card-art { height: 54px; }
+}
+
 .tierlist-card {
   position: relative;
   width: 52px;
