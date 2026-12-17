@@ -20,6 +20,7 @@ const SUITES = [
   ["rotation-transfer", "rotation-transfer.test.mjs"],
   ["codes", "codes.test.mjs"],
   ["og", "og.test.mjs"],
+  ["worker", "worker.test.mjs"],
 ];
 
 let failed = 0;

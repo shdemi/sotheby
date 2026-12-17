@@ -152,10 +152,8 @@ async function handleSim(request, env, url) {
   html = html
     .replace(/<title>[^<]*<\/title>/, `<title>${esc(fullTitle)}</title>`)
     .replace(BASE_BLOCK, `    ${metaTags(sim, canonicalUrl, fullTitle)}`)
-    .replace(
-      '<script src="app.js"></script>',
-      `<script>window.__SIM__ = ${payload};</script>\n  <script src="app.js"></script>`,
-    );
+    // index.html loads app.js with a ?v= cache key, so match the tag with or without it.
+    .replace(/<script src="app\.js(?:\?[^"]*)?"><\/script>/, (tag) => `<script>window.__SIM__ = ${payload};</script>\n  ${tag}`);
 
   return new Response(html, {
     status: 200,
