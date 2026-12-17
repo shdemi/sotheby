@@ -2651,29 +2651,45 @@ function saveRoster() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(userRoster));
 }
 
-window.addScannedCharactersToRoster = function (names) {
-  if (!Array.isArray(names) || names.length === 0) return 0;
-  let added = 0;
-  for (const name of names) {
+/**
+ * Summon scanner hook. `names` are the characters just scanned; `copiesByName`
+ * (optional) is how many copies of each the summon history holds. One copy is
+ * Portray 0 and every duplicate adds one, up to 5. Portray is only ever raised,
+ * so a value set by hand (or copies from outside the 90-day record) is kept.
+ * Returns { added, raised }.
+ */
+window.addScannedCharactersToRoster = function (names, copiesByName) {
+  const result = { added: 0, raised: 0 };
+  if (!Array.isArray(names) || names.length === 0) return result;
+  const copies = copiesByName && typeof copiesByName === "object" ? copiesByName : {};
+  for (const name of new Set(names)) {
     if (!name || typeof name !== "string") continue;
+    const fromCopies = Math.max(0, Math.min(5, (Number(copies[name]) || 1) - 1));
     const existing = userRoster[name];
-    if (existing && existing.owned) continue;
-    userRoster[name] = {
-      ...(existing || {}),
-      owned: true,
-      level: 1,
-      insight: 1,
-      resonance: 1,
-      portrait: 0,
-    };
-    added += 1;
+    if (!existing || !existing.owned) {
+      userRoster[name] = {
+        ...(existing || {}),
+        owned: true,
+        level: 1,
+        insight: 1,
+        resonance: 1,
+        portrait: fromCopies,
+      };
+      result.added += 1;
+      continue;
+    }
+    const current = Number(existing.portrait) || 0;
+    if (fromCopies > current) {
+      existing.portrait = fromCopies;
+      result.raised += 1;
+    }
   }
-  if (added > 0) {
+  if (result.added > 0 || result.raised > 0) {
     sanitizeRosterState();
     saveRoster();
     renderShowcase();
   }
-  return added;
+  return result;
 };
 
 // Sorting helper for owned characters: Rarity > Insight > Level > Portrait > Release order (ArcanistMap ID descending)

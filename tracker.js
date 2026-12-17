@@ -2565,16 +2565,21 @@
         pulls = mergeOcrPulls(pulls, newlyFound);
         savePullsToStorage();
         const addToRoster = document.getElementById("tracker-add-to-roster-check")?.checked;
-        let addedToRoster = 0;
+        let rosterNote = "";
         if (addToRoster && typeof window.addScannedCharactersToRoster === "function") {
-          addedToRoster = window.addScannedCharactersToRoster(newlyFound.map((p) => p.arcanist));
+          // Copies over the whole saved history (pages scanned before included) give the Portray.
+          const copiesByName = {};
+          pulls.forEach((p) => {
+            copiesByName[p.arcanist] = (copiesByName[p.arcanist] || 0) + 1;
+          });
+          const res = window.addScannedCharactersToRoster(newlyFound.map((p) => p.arcanist), copiesByName);
+          const parts = [];
+          if (res?.added > 0) parts.push(`${res.added} added to roster`);
+          if (res?.raised > 0) parts.push(`${res.raised} Portray raised`);
+          if (parts.length > 0) rosterNote = ` (${parts.join(", ")})`;
         }
         renderTracker();
-        notify(
-          addedToRoster > 0
-            ? `Recognized ${newlyFound.length} pull rows (${addedToRoster} added to roster).`
-            : `Recognized ${newlyFound.length} pull rows.`
-        );
+        notify(`Recognized ${newlyFound.length} pull rows${rosterNote}.`);
       }
     } catch (e) {
       console.error("OCR error:", e);
