@@ -1653,7 +1653,7 @@ async function initApp() {
       fetch("data/characters_by_afflatus.json").catch(() => null),
       fetch("data/character_reso_shape.json").catch(() => null),
       fetch("data/shape_patterns.json").catch(() => null),
-      fetch("content/i18n.json?v=20261217a").catch(() => null),
+      fetch("content/i18n.json?v=20261217b").catch(() => null),
       fetch("data/name_map.json").catch(() => null),
       fetch("data/psychube_id.json").catch(() => null),
       fetch("data/collab_character.json").catch(() => null),
@@ -28762,7 +28762,9 @@ function renderHomeBoard() {
   }
 
   const activeBanners = ((calcHistory && calcHistory.banners) || [])
-    .filter((b) => b.server === "global" && timelineOnServer(b) && calcStatus(b) === "current" && Boolean(b.end) && timelineRun(b).status !== "ended")
+    // By the real update time on the picked server, not the visitor's calendar date: in Asia the date turns
+    // before the Global reset, which used to show a banner that has not started (its countdown read as time left).
+    .filter((b) => b.server === "global" && timelineOnServer(b) && Boolean(b.end) && timelineRun(b).status === "active")
     .sort(timelineSortBanners);
 
   if (homeBannerSlideIndex >= activeBanners.length) homeBannerSlideIndex = 0;

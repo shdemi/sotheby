@@ -563,9 +563,51 @@ function renderTimelineEvents(content, items) {
 const HOME_TIMELINE_SOON_DAYS = 7;
 const HOME_TIMELINE_SOON_MAX = 3;
 
+/*
+ * Home stays live: every 30s the countdowns on Home are redrawn, and when a banner or event starts, ends or comes
+ * within a week (by the real update time of the server picked on the Timeline) the whole Home board is drawn again.
+ */
+let homeLiveKey = "";
+let homeLiveTimer = null;
+
+/** What Home shows depends on these: the status of each run near now, on the picked server. */
+function homeLiveStateKey(now = Date.now()) {
+  const near = 9 * TIMELINE_DAY_MS;
+  const list = [...((calcHistory && calcHistory.banners) || []), ...timelineEventsData];
+  const out = [timelineServerId];
+  for (const item of list) {
+    if (item.server !== "global" || !timelineOnServer(item)) continue;
+    const r = timelineRun(item, now);
+    if (r.start === null || (Math.abs(r.start - now) > near && (r.end === null || Math.abs(r.end - now) > near))) continue;
+    out.push(`${item.id}:${r.status}${r.status === "upcoming" && r.start - now < HOME_TIMELINE_SOON_DAYS * TIMELINE_DAY_MS ? ":soon" : ""}`);
+  }
+  return out.join("|");
+}
+
+function homeLiveTick() {
+  if (typeof activeBoard === "undefined" || activeBoard !== "home" || document.hidden) return;
+  const host = document.getElementById("home-content");
+  if (!host) return;
+  const now = Date.now();
+  if (homeLiveStateKey(now) !== homeLiveKey) return renderHomeBoard();
+  const slide = host.querySelector(".home-banner-carousel[data-banner-id]");
+  const tag = slide && slide.querySelector(".home-time-tag");
+  const banner = slide && ((calcHistory && calcHistory.banners) || []).find((b) => b.id === slide.dataset.bannerId);
+  if (tag && banner && typeof homeBannerTimeHtml === "function") tag.outerHTML = homeBannerTimeHtml(banner);
+  host.querySelectorAll(".home-tl [data-event-id]").forEach((row) => {
+    const ev = timelineEventsData.find((e) => e.id === row.dataset.eventId);
+    const left = row.querySelector(".home-tl-left, .tl-bar-left");
+    if (!ev || !left) return;
+    const r = timelineRun(ev, now);
+    left.textContent = timelineSpan((r.status === "active" ? r.end : r.start) - now);
+  });
+}
+
 /** Events only, without Shop: what runs now, the Event Story first as a picture, then what starts this week. Every row opens its pop-up. */
 function homeTimelineHtml() {
   const now = Date.now();
+  homeLiveKey = homeLiveStateKey(now);
+  if (!homeLiveTimer) homeLiveTimer = setInterval(homeLiveTick, 30000);
   const rows = timelineEventsData
     .filter((e) => e.server === "global" && e.tag !== "Shop" && timelineOnServer(e) && (timelineShowDone || !timelineIsDone(e)))
     .map((e) => ({ ...e, _itemKind: "event" }))
