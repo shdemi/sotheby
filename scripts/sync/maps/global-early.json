@@ -1,0 +1,8 @@
+{
+  "_note": "Content live on Global before the St-Pavlov global checkout has it. futureSight.mjs drops these ids from future_sight.json. Source: Bluepoch 4.0 preview post (id 328, data/bluepoch/4.0). Once the global data ships them, every entry here is a no-op and can be deleted.",
+  "version": "4.0",
+  "Character": [3155, 3158, 3163],
+  "Euphoria": [3066, 3134, 3032, 3041],
+  "Skin": [315501, 315502, 315503, 315801, 315802, 316301, 316302, 313403, 304805, 302507, 311705, 309103, 30660001, 30880001],
+  "Psychube": [1577, 1578, 1579]
+}

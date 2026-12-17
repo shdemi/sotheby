@@ -116,6 +116,8 @@ const futureChubes = flat(future.Psychube);
 // The list is the set difference CN-minus-global, so derive it instead of pinning a
 // count: every CN-ahead patch adds psychubes without touching this file.
 const globalEquipIds = new Set(table("global", "equip").map((e) => e.id));
+// Psychubes listed in maps/global-early.json are live on Global ahead of the data.
+for (const id of (readJson(path.join(ROOT, "scripts", "sync", "maps", "global-early.json"))?.Psychube || [])) globalEquipIds.add(Number(id));
 const cnOnlyChubes = [...allEquipRows().values()]
   .filter((row) => isRealPsychube(row) && !globalEquipIds.has(row.id))
   .map((row) => String(row.id));

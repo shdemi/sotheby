@@ -11,16 +11,27 @@
  * The derived version is complete; see AGENTS.md §10.
  */
 import path from "node:path";
-import { RARITY_OFFSET } from "../config.mjs";
-import { writeJson } from "../util.mjs";
+import { MAPS, RARITY_OFFSET } from "../config.mjs";
+import { tryReadJson, writeJson } from "../util.mjs";
 import { table } from "../sources.mjs";
 import { canonicalName } from "./names.mjs";
 import { arcanistIds } from "./arcanistMap.mjs";
 import { APP_RARITIES, allEquipRows, isRealPsychube } from "./psychubes.mjs";
 
+/**
+ * Ids already live on Global although the St-Pavlov global checkout does not have them
+ * yet (`maps/global-early.json`, filled from the Bluepoch version post). They are left
+ * out of Future Sight so the app treats them as normal Global content.
+ */
+function globalEarly(kind) {
+  const map = tryReadJson(path.join(MAPS, "global-early.json")) || {};
+  return new Set((map[kind] || []).map(Number));
+}
+
 /** CN-only characters, newest first (CN appends new rows, so reverse its order). */
 export function futureCharacters() {
   const globalIds = new Set(table("global", "character").map((c) => c.id));
+  for (const id of globalEarly("Character")) globalIds.add(id);
   const arcanists = arcanistIds();
   const cn = table("cn", "character");
   const out = [];
@@ -36,6 +47,7 @@ export function futureCharacters() {
 /** CN-only psychubes grouped by app rarity: `{ "6": ["1579", ...], "5": [...] }`. */
 export function futurePsychubes() {
   const globalIds = new Set(table("global", "equip").map((e) => e.id));
+  for (const id of globalEarly("Psychube")) globalIds.add(id);
   const out = {};
   for (const rarity of APP_RARITIES) out[String(rarity)] = [];
   for (const row of allEquipRows().values()) {
@@ -54,6 +66,7 @@ export function futurePsychubes() {
 /** CN-only skin ids for real arcanists, newest first. */
 export function futureSkins() {
   const globalIds = new Set(table("global", "skin").map((s) => s.id));
+  for (const id of globalEarly("Skin")) globalIds.add(id);
   const arcanists = arcanistIds();
   const out = [];
   for (const skin of table("cn", "skin")) {
@@ -74,8 +87,10 @@ export function futureEuphorias() {
   for (const d of table("global", "character_destiny")) {
     globalFacets.set(d.heroId, String(d.facetsId || "").split("#").filter(Boolean));
   }
+  const early = globalEarly("Euphoria");
   const out = [];
   for (const d of table("cn", "character_destiny")) {
+    if (early.has(Number(d.heroId))) continue;
     const cnFacets = String(d.facetsId || "").split("#").filter(Boolean);
     const globalList = globalFacets.get(d.heroId) || [];
     const missing = cnFacets.filter((f) => !globalList.includes(f));
