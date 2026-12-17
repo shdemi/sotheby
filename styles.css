@@ -32989,6 +32989,95 @@ html[data-vt="lang"]::view-transition-new(root) {
   transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.16s ease;
 }
 
+/* ---------- Navbar look from the eye menu (owner, 2026-12-17) ----------
+   "Vertical" moves the links to a side bar under the top bar; "Show Icon Only" drops the
+   labels (the title still names each link on hover). Both keep the bar on screen down to
+   1024px; narrower windows fold the links into the Menu as before. */
+.cn-nav-view-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cn-nav-dir-group {
+  display: flex;
+  width: 100%;
+}
+
+.cn-nav-dir-group .filter-btn {
+  flex: 1 1 0;
+}
+
+.cn-nav-accordion:not(.is-open) .cn-nav-view-opts {
+  display: none;
+}
+
+body.nav-icons-only .nav-link > span {
+  display: none;
+}
+
+body.nav-icons-only .nav-link {
+  padding: 0 9px;
+  gap: 0;
+}
+
+@media (min-width: 1024px) {
+  body.nav-icons-only .navbar-nav,
+  body.nav-vertical .navbar-nav {
+    display: flex;
+  }
+
+  body.nav-icons-only .navbar-hamburger,
+  body.nav-vertical .navbar-hamburger {
+    display: none !important;
+  }
+
+  body.nav-vertical {
+    --nav-side-w: 184px;
+    padding-left: var(--nav-side-w);
+  }
+
+  body.nav-vertical.nav-icons-only {
+    --nav-side-w: 56px;
+  }
+
+  body.nav-vertical .global-navbar {
+    margin-left: calc(-1 * var(--nav-side-w));
+    width: calc(100% + var(--nav-side-w));
+  }
+
+  body.nav-vertical .navbar-nav {
+    position: fixed;
+    top: var(--nav-top-h, 48px);
+    left: 0;
+    bottom: 0;
+    width: var(--nav-side-w);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 12px 8px;
+    box-sizing: border-box;
+    background: rgb(var(--s-111111));
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 4px 0 18px rgba(0, 0, 0, calc(0.35 * var(--shadow-a)));
+    overflow-y: auto;
+    z-index: 999;
+  }
+
+  body.nav-vertical .nav-link {
+    flex: none;
+    height: 36px;
+    padding: 0 12px;
+    gap: 10px;
+    justify-content: flex-start;
+  }
+
+  body.nav-vertical.nav-icons-only .nav-link {
+    padding: 0;
+    justify-content: center;
+  }
+}
+
 /* InfoBook > Formula: the DMG Calc formula, scrolling inside the InfoBook pane. */
 .infobook-formula-root {
   width: 100%;

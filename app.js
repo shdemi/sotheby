@@ -1653,7 +1653,7 @@ async function initApp() {
       fetch("data/characters_by_afflatus.json").catch(() => null),
       fetch("data/character_reso_shape.json").catch(() => null),
       fetch("data/shape_patterns.json").catch(() => null),
-      fetch("content/i18n.json?v=20261217b").catch(() => null),
+      fetch("content/i18n.json?v=20261217r").catch(() => null),
       fetch("data/name_map.json").catch(() => null),
       fetch("data/psychube_id.json").catch(() => null),
       fetch("data/collab_character.json").catch(() => null),
@@ -26461,6 +26461,79 @@ const NAV_I18N_KEYS = {
 
 let navCustomState = { order: [...DEFAULT_NAV_ORDER], hidden: [] };
 
+/* Navbar look, set in the eye menu (owner, 2026-12-17): a bar across the top or down the
+   left side, with or without the labels. Below 1320px both fold into the Menu as before. */
+const NAV_VIEW_STORAGE_KEY = "r1999_navbar_view_v1";
+let navViewState = { dir: "horizontal", iconOnly: false };
+
+function loadNavViewState() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(NAV_VIEW_STORAGE_KEY) || "null");
+    if (raw && typeof raw === "object") {
+      navViewState = { dir: raw.dir === "vertical" ? "vertical" : "horizontal", iconOnly: raw.iconOnly === true };
+    }
+  } catch (_) {}
+}
+
+function saveNavViewState() {
+  try {
+    localStorage.setItem(NAV_VIEW_STORAGE_KEY, JSON.stringify(navViewState));
+  } catch (_) {}
+}
+
+/** The side bar starts under the top bar, so it needs that bar's real height. */
+function syncNavTopHeight() {
+  const header = document.getElementById("top-controls");
+  if (!header) return;
+  document.documentElement.style.setProperty("--nav-top-h", `${Math.round(header.getBoundingClientRect().height)}px`);
+}
+
+function applyNavbarView() {
+  document.body.classList.toggle("nav-vertical", navViewState.dir === "vertical");
+  document.body.classList.toggle("nav-icons-only", navViewState.iconOnly);
+  document.querySelectorAll("#nav-view-dir-group [data-nav-dir]").forEach((btn) => {
+    const on = btn.dataset.navDir === navViewState.dir;
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  const iconToggle = document.getElementById("toggle-nav-icon-only");
+  if (iconToggle) iconToggle.checked = navViewState.iconOnly;
+  syncNavTopHeight();
+}
+
+function initNavbarView() {
+  loadNavViewState();
+  applyNavbarView();
+  const header = document.getElementById("top-controls");
+  if (header && typeof ResizeObserver === "function") new ResizeObserver(syncNavTopHeight).observe(header);
+  else window.addEventListener("resize", syncNavTopHeight);
+  // Boards that measure their width (Home's free layout, the Timeline track) fit the new space.
+  const changed = () => {
+    saveNavViewState();
+    applyNavbarView();
+    window.dispatchEvent(new Event("resize"));
+  };
+  const dirGroup = document.getElementById("nav-view-dir-group");
+  if (dirGroup) {
+    dirGroup.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-nav-dir]");
+      if (!btn) return;
+      e.stopPropagation();
+      const dir = btn.dataset.navDir === "vertical" ? "vertical" : "horizontal";
+      if (dir === navViewState.dir) return;
+      navViewState.dir = dir;
+      changed();
+    });
+  }
+  const iconToggle = document.getElementById("toggle-nav-icon-only");
+  if (iconToggle) {
+    iconToggle.addEventListener("change", () => {
+      navViewState.iconOnly = iconToggle.checked;
+      changed();
+    });
+  }
+}
+
 function loadNavCustomState() {
   try {
     const raw = JSON.parse(localStorage.getItem(NAV_CUSTOMIZE_STORAGE_KEY) || "null");
@@ -26538,6 +26611,7 @@ function renderNavCustomizeMenu() {
 function initNavbarCustomization() {
   loadNavCustomState();
   applyNavbarCustomization();
+  initNavbarView();
 
   const speakerToggle = document.getElementById("toggle-bgm-speaker-icon");
   const bgmBtn = document.getElementById("btn-bgm-toggle");
