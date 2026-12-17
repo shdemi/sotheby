@@ -1653,7 +1653,7 @@ async function initApp() {
       fetch("data/characters_by_afflatus.json").catch(() => null),
       fetch("data/character_reso_shape.json").catch(() => null),
       fetch("data/shape_patterns.json").catch(() => null),
-      fetch("content/i18n.json?v=20261217r").catch(() => null),
+      fetch("content/i18n.json?v=20261217t").catch(() => null),
       fetch("data/name_map.json").catch(() => null),
       fetch("data/psychube_id.json").catch(() => null),
       fetch("data/collab_character.json").catch(() => null),
@@ -10708,10 +10708,7 @@ function openBuildsModal() {
   setBuildsView(infoBookIsFullTab() ? "detail" : "list");
 }
 
-function closeBuildsModal() {
-  const buildsBoard = document.getElementById("builds-board");
-  if (buildsBoard) buildsBoard.classList.remove("is-sotheby-theme");
-}
+function closeBuildsModal() {}
 
 /** Switches the stacked layout between the list and one detail pane. */
 function setBuildsView(view) {
@@ -12159,25 +12156,28 @@ function playManePatchSwitch() {
   });
 }
 
+let tierlistArchetypeRulesOpen = false;
+
 /** The small Rules & Mechanics button of a tier list bar; its panel slides down under the bar. */
-function tierlistRulesButtonHtml(rules, label = t("tierlist.maneRules")) {
+function tierlistRulesButtonHtml(rules, label = t("tierlist.maneRules"), isOpen = false) {
   if (!rules.length) return "";
-  return `<button type="button" class="tierlist-rules-btn" aria-expanded="false" aria-controls="tierlist-rules-drop">${escapeHtml(label)}<span class="tierlist-rules-caret" aria-hidden="true"></span></button>`;
+  return `<button type="button" class="tierlist-rules-btn" aria-expanded="${isOpen ? "true" : "false"}" aria-controls="tierlist-rules-drop">${escapeHtml(label)}<span class="tierlist-rules-caret" aria-hidden="true"></span></button>`;
 }
 
-function tierlistDropHtml(inner) {
+function tierlistDropHtml(inner, isOpen = false) {
   if (!inner) return "";
   return `
-    <div class="tierlist-rules-drop" id="tierlist-rules-drop">
+    <div class="tierlist-rules-drop${isOpen ? " is-open" : ""}" id="tierlist-rules-drop">
       <div class="tierlist-rules-inner">
         <div class="mane-rules-box">${inner}</div>
       </div>
     </div>`;
 }
 
-function tierlistRulesPanelHtml(rules) {
+function tierlistRulesPanelHtml(rules, isOpen = false) {
   return tierlistDropHtml(
     rules.length ? `<ul class="mane-rules-list">${rules.map((r) => `<li>${escapeHtml(r)}</li>`).join("")}</ul>` : "",
+    isOpen,
   );
 }
 
@@ -12186,7 +12186,9 @@ document.addEventListener("click", (e) => {
   if (!btn) return;
   const drop = document.getElementById("tierlist-rules-drop");
   if (!drop) return;
-  btn.setAttribute("aria-expanded", drop.classList.toggle("is-open") ? "true" : "false");
+  const open = drop.classList.toggle("is-open");
+  btn.setAttribute("aria-expanded", open ? "true" : "false");
+  if (tierlistSubTab === "archetype") tierlistArchetypeRulesOpen = open;
 });
 
 function pickArchetypeText(val) {
@@ -12275,7 +12277,7 @@ function renderArchetypeTierlistTable() {
           </button>`,
           )
           .join("")}
-        ${tierlistRulesButtonHtml(rules)}
+        ${tierlistRulesButtonHtml(rules, t("tierlist.maneRules"), tierlistArchetypeRulesOpen)}
       </div>
       <div class="arch-mode-right">
         <span class="arch-source-note">${escapeHtml(pickArchetypeText(mode.title))}</span>
@@ -12284,7 +12286,7 @@ function renderArchetypeTierlistTable() {
     </div>
   `;
 
-  const rulesHtml = tierlistRulesPanelHtml(rules);
+  const rulesHtml = tierlistRulesPanelHtml(rules, tierlistArchetypeRulesOpen);
 
   const colCount = isAuto ? 7 : 7;
   const headHtml = isAuto
@@ -13135,21 +13137,10 @@ function renderBuildsDetail() {
   if (!host) return;
   resetBuildsDetailScroll(`character:${buildsSelected}`);
 
-  const buildsCard = document.getElementById("builds-board");
-
   const name = buildsSelected;
   if (!name) {
-    if (buildsCard) buildsCard.classList.remove("is-sotheby-theme");
     host.innerHTML = guideEmptyState("builds.select");
     return;
-  }
-
-  // Easter egg: check if current character is Sotheby
-  const canonicalName = resolveCharacterName(name);
-  if (canonicalName === "Sotheby" || name === "Sotheby") {
-    if (buildsCard) buildsCard.classList.add("is-sotheby-theme");
-  } else {
-    if (buildsCard) buildsCard.classList.remove("is-sotheby-theme");
   }
 
   const build = getBuild(name) || {};
@@ -22215,23 +22206,12 @@ function setupEventListeners() {
   setupTeamBuildingListeners();
   setupTimelineListeners();
 
-  // Web Icon Lightbox Preview
-  const btnWebIcon = document.getElementById("btn-web-icon");  const webIconModal = document.getElementById("web-icon-modal");
-
-  if (btnWebIcon && webIconModal) {
+  // Sotheby's Mansion icon returns to Home
+  const btnWebIcon = document.getElementById("btn-web-icon");
+  if (btnWebIcon) {
     btnWebIcon.addEventListener("click", () => {
-      webIconModal.style.display = "flex";
-      // Trigger transition next frame
-      requestAnimationFrame(() => {
-        webIconModal.classList.add("active");
-      });
-    });
-
-    webIconModal.addEventListener("click", () => {
-      webIconModal.classList.remove("active");
-      setTimeout(() => {
-        webIconModal.style.display = "none";
-      }, 300);
+      switchBoard("home");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
   }
 
@@ -24872,11 +24852,12 @@ function setupEventListeners() {
     });
   }
 
-  // Brand Logo click scrolls to top
+  // Brand Logo click returns to Home and scrolls to top
   const appLogo = document.getElementById("app-logo-img");
   if (appLogo) {
     appLogo.style.cursor = "pointer";
     appLogo.addEventListener("click", () => {
+      switchBoard("home");
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
   }
@@ -26269,8 +26250,7 @@ function simBuildHtml(char) {
     .forEach((el) => el.remove());
 
   const accent = rarityColor(getCharacterRarity(canonical));
-  // Sotheby keeps her easter-egg theme on the share page too.
-  return shell(holder.innerHTML, accent, canonical === "Sotheby" ? " is-sotheby-theme" : "");
+  return shell(holder.innerHTML, accent, "");
 }
 
 /** Resonance codes stay copyable on the share page. */
@@ -26490,6 +26470,7 @@ const BGM_SPEAKER_ICON_KEY = "r1999_bgm_speaker_icon_v1";
 const BGM_VIDEO_ID = "AQGq122Quuk";
 const NAV_CUSTOMIZE_STORAGE_KEY = "r1999_navbar_customize_v1";
 const DEFAULT_NAV_ORDER = [
+  "home",
   "timeline",
   "suitcase",
   "tracker",
@@ -26501,6 +26482,7 @@ const DEFAULT_NAV_ORDER = [
   "leaderboard",
 ];
 const NAV_I18N_KEYS = {
+  home: "toolbar.home",
   timeline: "toolbar.timeline",
   suitcase: "toolbar.suitcase",
   tracker: "toolbar.tracker",
@@ -26510,6 +26492,20 @@ const NAV_I18N_KEYS = {
   tierlist: "builds.tabTierlist",
   dmgcalc: "toolbar.dmgcalc",
   leaderboard: "toolbar.leaderboard",
+};
+/* Vertical sidebar section dividers (owner, 2026-12-17):
+   Home Timeline | Suitcase Summon Planner | InfoBook Rotations Tierlist | Leaderboard */
+const NAV_GROUPS = {
+  home: 0,
+  timeline: 0,
+  suitcase: 1,
+  tracker: 1,
+  planner: 1,
+  builds: 2,
+  rotations: 2,
+  tierlist: 2,
+  dmgcalc: 3,
+  leaderboard: 3,
 };
 
 let navCustomState = { order: [...DEFAULT_NAV_ORDER], hidden: [] };
@@ -26544,10 +26540,16 @@ function syncNavTopHeight() {
 function applyNavbarView() {
   document.body.classList.toggle("nav-vertical", navViewState.dir === "vertical");
   document.body.classList.toggle("nav-icons-only", navViewState.iconOnly);
-  document.querySelectorAll("#nav-view-dir-group [data-nav-dir]").forEach((btn) => {
+  const dirLabel = document.getElementById("nav-dir-current-label");
+  if (dirLabel) {
+    const i18nKey = navViewState.dir === "vertical" ? "timeline.vertical" : "timeline.horizontal";
+    dirLabel.setAttribute("data-i18n", i18nKey);
+    dirLabel.textContent = (typeof t === "function" && t(i18nKey)) || (navViewState.dir === "vertical" ? "Vertical" : "Horizontal");
+  }
+  document.querySelectorAll("#nav-dir-dropdown-menu [data-nav-dir]").forEach((btn) => {
     const on = btn.dataset.navDir === navViewState.dir;
-    btn.classList.toggle("active", on);
-    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.classList.toggle("is-active", on);
+    btn.setAttribute("aria-selected", on ? "true" : "false");
   });
   const iconToggle = document.getElementById("toggle-nav-icon-only");
   if (iconToggle) iconToggle.checked = navViewState.iconOnly;
@@ -26566,16 +26568,32 @@ function initNavbarView() {
     applyNavbarView();
     window.dispatchEvent(new Event("resize"));
   };
-  const dirGroup = document.getElementById("nav-view-dir-group");
-  if (dirGroup) {
-    dirGroup.addEventListener("click", (e) => {
+  const dirWrap = document.getElementById("nav-dir-dropdown-wrap");
+  const dirBtn = document.getElementById("nav-dir-dropdown-btn");
+  const dirMenu = document.getElementById("nav-dir-dropdown-menu");
+  if (dirWrap && dirBtn && dirMenu) {
+    const setDirOpen = (open) => {
+      dirWrap.classList.toggle("is-open", open);
+      dirBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    };
+    dirBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setDirOpen(!dirWrap.classList.contains("is-open"));
+    });
+    dirMenu.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-nav-dir]");
       if (!btn) return;
       e.stopPropagation();
       const dir = btn.dataset.navDir === "vertical" ? "vertical" : "horizontal";
+      setDirOpen(false);
       if (dir === navViewState.dir) return;
       navViewState.dir = dir;
       changed();
+    });
+    document.addEventListener("click", (e) => {
+      if (!dirWrap.classList.contains("is-open")) return;
+      if (dirWrap.contains(e.target)) return;
+      setDirOpen(false);
     });
   }
   const iconToggle = document.getElementById("toggle-nav-icon-only");
@@ -26587,14 +26605,433 @@ function initNavbarView() {
   }
 }
 
+/* ==========================================================================
+   GLOBAL SPOTLIGHT SEARCH (Vertical Sidebar trigger + Ctrl/Cmd+K)
+   ========================================================================== */
+let globalSearchCat = "all";
+let globalSearchIdx = 0;
+let globalSearchItems = [];
+let globalSearchIndexCache = { key: "", byCat: null };
+
+function globalSearchBuildIndex() {
+  const bannersLen = calcHistory && Array.isArray(calcHistory.banners) ? calcHistory.banners.length : 0;
+  const eventsLen = Array.isArray(timelineEventsData) ? timelineEventsData.length : 0;
+  const charLen = typeof characterDb === "object" && characterDb ? Object.keys(characterDb).length : 0;
+  const chubeLen = Array.isArray(psychubeOrder) ? psychubeOrder.length : 0;
+  const userRots = typeof rotationsVisible === "function" ? (rotationsVisible() || []) : [];
+  const cacheKey = `${currentLang}|${charLen}|${chubeLen}|${userRots.length}|${bannersLen}|${eventsLen}`;
+  if (globalSearchIndexCache.key === cacheKey && globalSearchIndexCache.byCat) {
+    return globalSearchIndexCache.byCat;
+  }
+
+  const byCat = { pages: [], characters: [], psychubes: [], rotations: [], banners: [], events: [] };
+  const prep = (fields) => fields.filter(Boolean).map((s) => String(s).toLowerCase());
+
+  // Pages
+  const pages = [
+    { id: "home", label: t("toolbar.home") || "Home", icon: "images/random_icon/home_icon.png", kw: ["home", "trang chu", "首页"] },
+    { id: "timeline", label: t("toolbar.timeline") || "Timeline", icon: "images/random_icon/timeline_icon.png", kw: ["timeline", "banner", "event", "lich"] },
+    { id: "suitcase", label: t("toolbar.suitcase") || "Suitcase", icon: "images/random_icon/suitcase_icon.png", kw: ["suitcase", "roster", "arcanist", "characters"] },
+    { id: "tracker", label: t("toolbar.tracker") || "Summon", icon: "images/random_icon/wheel.png", kw: ["summon", "pull", "tracker", "gacha", "history"] },
+    { id: "planner", label: t("toolbar.planner") || "Planner", icon: "images/random_icon/planner.png", kw: ["planner", "calculator", "farm", "materials"] },
+    { id: "builds", label: t("toolbar.builds") || "InfoBook", icon: "images/random_icon/Guide_icon.png", kw: ["infobook", "builds", "guide", "wiki"] },
+    { id: "rotations", label: t("toolbar.rotations") || "Rotations", icon: "images/random_icon/Rotation_icon.png", kw: ["rotations", "skill", "team", "combo"] },
+    { id: "tierlist", label: t("builds.tabTierlist") || "Tierlist", icon: "images/random_icon/tiers.png", kw: ["tierlist", "tier", "ranking", "meta"] },
+    { id: "leaderboard", label: t("toolbar.leaderboard") || "Leaderboard", icon: "images/random_icon/leaderboard_icon.png?v=2", kw: ["leaderboard", "mane", "raid", "score"] },
+    { id: "builds:farmshop", label: `${t("toolbar.builds") || "InfoBook"} · ${t("builds.tabFarmShop") || "Farm & Shop"}`, icon: "images/random_icon/Guide_icon.png", kw: ["farm", "shop", "stage", "drop"] },
+    { id: "builds:formula", label: `${t("toolbar.builds") || "InfoBook"} · ${t("dmg.tab.formula") || "Formula"}`, icon: "images/random_icon/Guide_icon.png", kw: ["formula", "dmg", "damage", "calc"] },
+  ];
+  for (const p of pages) {
+    byCat.pages.push({
+      cat: "pages",
+      baseRank: 5,
+      browseRank: 0,
+      sortKey: p.label,
+      fields: prep([p.label, p.id, ...p.kw]),
+      title: p.label,
+      sub: t("search.pages") || "Pages",
+      icon: p.icon,
+      iconKind: "nav",
+      run: () => {
+        if (p.id.startsWith("builds:")) {
+          const tab = p.id.split(":")[1];
+          switchBoard("builds");
+          const tabBtn = document.getElementById(`builds-tab-${tab}`);
+          if (tabBtn) tabBtn.click();
+          else {
+            infoBookActiveTab = tab;
+            renderBuilds();
+            setBuildsView("detail");
+          }
+        } else {
+          switchBoard(p.id);
+        }
+      },
+    });
+  }
+
+  // Characters
+  if (typeof characterDb === "object" && characterDb) {
+    const excluded = typeof excludedCharacters !== "undefined" ? excludedCharacters : new Set();
+    for (const name of Object.keys(characterDb)) {
+      if (excluded.has(name)) continue;
+      const disp = typeof displayCharName === "function" ? displayCharName(name) : name;
+      const en = (characterDisplayEn && characterDisplayEn[name]) || name;
+      const cn = (characterDisplayCn && characterDisplayCn[name]) || "";
+      const aff = (characterAfflatus && characterAfflatus[name]) || "";
+      const rar = Number((characterRarityMap && characterRarityMap[name]) || 0);
+      byCat.characters.push({
+        cat: "characters",
+        baseRank: 10,
+        browseRank: rar,
+        sortKey: disp,
+        fields: prep([disp, en, cn, name, aff]),
+        title: disp,
+        sub: [rar ? `${rar}✦` : "", aff].filter(Boolean).join(" · "),
+        badge: typeof futureSightChars !== "undefined" && futureSightChars.has(name) ? "CN" : "",
+        icon: characterDb[name],
+        iconKind: "avatar",
+        run: () => openInInfoBook({ character: name }),
+      });
+    }
+    byCat.characters.sort((a, b) => b.browseRank - a.browseRank || a.sortKey.localeCompare(b.sortKey));
+  }
+
+  // Psychubes
+  if (Array.isArray(psychubeOrder)) {
+    for (const key of psychubeOrder) {
+      const p = psychubeDb && psychubeDb[key];
+      if (!p) continue;
+      const disp = currentLang === "cn" && p.nameCn ? p.nameCn : p.name;
+      byCat.psychubes.push({
+        cat: "psychubes",
+        baseRank: 6,
+        browseRank: Number(p.rarity) || 0,
+        sortKey: disp,
+        fields: prep([disp, p.name, p.nameCn, ...(p.tags || [])]),
+        title: disp,
+        sub: `${p.rarity}✦ ${(p.tags || []).slice(0, 2).join(" · ")}`.trim(),
+        badge: typeof futureSightPsychubes !== "undefined" && futureSightPsychubes.has(key) ? "CN" : "",
+        icon: p.iconUrl || "",
+        iconKind: "chube",
+        run: () => openInInfoBook({ psychube: key }),
+      });
+    }
+    byCat.psychubes.sort((a, b) => b.browseRank - a.browseRank || a.sortKey.localeCompare(b.sortKey));
+  }
+
+  // Rotations
+  const seenRot = new Set();
+  const presets = typeof rotationPresets !== "undefined" && Array.isArray(rotationPresets) ? rotationPresets : [];
+  const pushRot = (r, isPresetOnly) => {
+    const dedupKey = r.id || r.uid || r.name;
+    if (seenRot.has(dedupKey)) return;
+    seenRot.add(dedupKey);
+    const members = typeof rotationMembers === "function" ? rotationMembers(r) : [];
+    const memberNames = members.map((m) => (typeof displayCharName === "function" ? displayCharName(m.character) : m.character));
+    byCat.rotations.push({
+      cat: "rotations",
+      baseRank: 4,
+      browseRank: 0,
+      sortKey: r.name || r.id || "",
+      fields: prep([r.name, r.id, ...memberNames, ...(r.archetypes || [])]),
+      title: r.name || r.id || "Rotation",
+      sub: memberNames.join(" · "),
+      icon: members[0] && characterDb[members[0].character] ? characterDb[members[0].character] : "images/random_icon/Rotation_icon.png",
+      iconKind: members[0] ? "avatar" : "nav",
+      run: () => {
+        switchBoard("rotations");
+        if (!isPresetOnly && r.uid && typeof openRotationDetail === "function") {
+          openRotationDetail(r.uid);
+        } else if (typeof openRotationPresetsModal === "function") {
+          openRotationPresetsModal();
+          const ps = document.getElementById("rotation-presets-search");
+          if (ps) {
+            ps.value = r.name || "";
+            if (typeof renderRotationPresets === "function") renderRotationPresets();
+          }
+        }
+      },
+    });
+  };
+  userRots.forEach((r) => pushRot(r, false));
+  presets.forEach((r) => pushRot(r, true));
+
+  // Banners
+  if (typeof calcHistory === "object" && calcHistory && Array.isArray(calcHistory.banners)) {
+    for (const b of calcHistory.banners) {
+      if (b.server !== "global") continue;
+      const title = currentLang === "cn" && b.nameZh ? b.nameZh : (b.name || b.nameZh || "");
+      const targets = Array.isArray(b.targets) ? b.targets : [];
+      const fives = Array.isArray(b.fiveStar) ? b.fiveStar : [];
+      const charNames = [...targets, ...fives].flatMap((c) => [c, typeof displayCharName === "function" ? displayCharName(c) : c]);
+      const leadChar = targets[0];
+      const avatar = leadChar && characterDb[leadChar] ? characterDb[leadChar] : "";
+      byCat.banners.push({
+        cat: "banners",
+        baseRank: 2,
+        browseRank: 0,
+        sortDate: b.start || "",
+        sortKey: title,
+        fields: prep([title, b.name, b.nameZh, b.version ? `v${b.version}` : "", b.type, ...charNames]),
+        title,
+        sub: [b.version ? `v${b.version}` : "", b.type, b.start || "", targets.slice(0, 2).map((c) => (typeof displayCharName === "function" ? displayCharName(c) : c)).join(", ")].filter(Boolean).join(" · "),
+        icon: avatar || "images/random_icon/timeline_icon.png",
+        iconKind: avatar ? "avatar" : "nav",
+        run: () => {
+          switchBoard("timeline");
+          if (typeof openTimelineDetail === "function") openTimelineDetail(b.id);
+        },
+      });
+    }
+    byCat.banners.sort((a, b) => String(b.sortDate).localeCompare(String(a.sortDate)));
+  }
+
+  // Events
+  if (Array.isArray(timelineEventsData)) {
+    const seenEv = new Set();
+    for (const ev of timelineEventsData) {
+      if (ev.server !== "global" || seenEv.has(ev.id)) continue;
+      seenEv.add(ev.id);
+      const title = currentLang === "cn" && ev.nameZh ? ev.nameZh : ev.name || ev.nameZh || "";
+      const startDate = ev.start ? String(ev.start).slice(0, 10) : "";
+      byCat.events.push({
+        cat: "events",
+        baseRank: 1,
+        browseRank: 0,
+        sortDate: startDate,
+        sortKey: title,
+        fields: prep([title, ev.name, ev.nameZh, ev.tag, ev.category, ev.version ? `v${ev.version}` : ""]),
+        title,
+        sub: [ev.tag || ev.category || "", startDate].filter(Boolean).join(" · "),
+        icon: "images/random_icon/timeline_icon.png",
+        iconKind: "nav",
+        run: () => {
+          switchBoard("timeline");
+          if (typeof openTimelineEventDetail === "function") openTimelineEventDetail(ev.id);
+        },
+      });
+    }
+    byCat.events.sort((a, b) => String(b.sortDate).localeCompare(String(a.sortDate)));
+  }
+
+  globalSearchIndexCache = { key: cacheKey, byCat };
+  return byCat;
+}
+
+function globalSearchCollect(query, cat) {
+  const byCat = globalSearchBuildIndex();
+  const q = query.trim().toLowerCase();
+  if (!q) {
+    return cat === "all" ? [] : (byCat[cat] || []).slice(0, 28);
+  }
+  const pools = cat === "all"
+    ? [byCat.characters, byCat.psychubes, byCat.pages, byCat.rotations, byCat.banners, byCat.events]
+    : [byCat[cat] || []];
+  const scored = [];
+  for (const pool of pools) {
+    for (const item of pool) {
+      let best = 0;
+      for (const s of item.fields) {
+        if (s === q) { best = 100; break; }
+        if (s.startsWith(q)) best = Math.max(best, 75);
+        else if (s.includes(q)) best = Math.max(best, 45);
+      }
+      if (best > 0) scored.push({ item, score: best + item.baseRank });
+    }
+  }
+  scored.sort((a, b) => b.score - a.score);
+  return scored.slice(0, 28).map((x) => x.item);
+}
+
+function initGlobalSearch() {
+  const modal = document.getElementById("global-search-modal");
+  const trigger = document.getElementById("btn-nav-search");
+  const topTrigger = document.getElementById("btn-top-search");
+  const input = document.getElementById("global-search-input");
+  const clearBtn = document.getElementById("global-search-clear");
+  const catsEl = document.getElementById("global-search-cats");
+  const listEl = document.getElementById("global-search-results");
+  if (!modal || !input || !listEl) return;
+
+  let closeTimer = null;
+  const isOpen = () => !modal.hidden && modal.classList.contains("is-open");
+
+  const playListAnim = () => {
+    listEl.classList.remove("is-tab-anim");
+    void listEl.offsetWidth;
+    listEl.classList.add("is-tab-anim");
+  };
+
+  const setActiveIdx = (nextIdx, scroll) => {
+    const prev = listEl.querySelector(`.global-search-item[data-search-idx="${globalSearchIdx}"]`);
+    if (prev) {
+      prev.classList.remove("is-active");
+      prev.setAttribute("aria-selected", "false");
+    }
+    globalSearchIdx = nextIdx;
+    const next = listEl.querySelector(`.global-search-item[data-search-idx="${globalSearchIdx}"]`);
+    if (next) {
+      next.classList.add("is-active");
+      next.setAttribute("aria-selected", "true");
+      if (scroll) next.scrollIntoView({ block: "nearest" });
+    }
+  };
+
+  const render = () => {
+    const q = input.value || "";
+    if (clearBtn) clearBtn.hidden = !q;
+    globalSearchItems = globalSearchCollect(q, globalSearchCat);
+    globalSearchIdx = 0;
+
+    if (!q.trim() && globalSearchCat === "all") {
+      listEl.innerHTML = `<div class="global-search-empty">
+        <img src="images/web_icon.png" alt="" class="global-search-empty-art" />
+        <p>${escapeHtml(t("search.empty") || "Type to search characters, psychubes, rotations, banners, events, or pages...")}</p>
+      </div>`;
+      return;
+    }
+
+    if (!globalSearchItems.length) {
+      listEl.innerHTML = `<div class="global-search-empty">
+        <img src="images/web_icon.png" alt="" class="global-search-empty-art is-muted" />
+        <p>${escapeHtml(t("search.noResults") || "No matching results.")}</p>
+      </div>`;
+      return;
+    }
+
+    const catLabels = {
+      characters: t("builds.tabCharacters") || "Characters",
+      psychubes: t("builds.subTabPsychubes") || "Psychubes",
+      rotations: t("toolbar.rotations") || "Rotations",
+      banners: t("search.banners") || "Banners",
+      events: t("search.events") || "Events",
+      pages: t("search.pages") || "Pages",
+    };
+
+    listEl.innerHTML = globalSearchItems
+      .map((item, i) => {
+        const iconHtml = item.icon
+          ? `<img src="${escapeHtml(item.icon)}" alt="" class="global-search-item-icon is-${item.iconKind || "nav"}" loading="lazy" decoding="async" />`
+          : "";
+        const badgeHtml = item.badge ? `<span class="global-search-item-badge">${escapeHtml(item.badge)}</span>` : "";
+        return `<button type="button" class="global-search-item${i === 0 ? " is-active" : ""}" data-search-idx="${i}" role="option" aria-selected="${i === 0 ? "true" : "false"}">
+          ${iconHtml}
+          <span class="global-search-item-text">
+            <span class="global-search-item-title">${escapeHtml(item.title)}${badgeHtml}</span>
+            ${item.sub ? `<span class="global-search-item-sub">${escapeHtml(item.sub)}</span>` : ""}
+          </span>
+          <span class="global-search-item-cat">${escapeHtml(catLabels[item.cat] || item.cat)}</span>
+        </button>`;
+      })
+      .join("");
+  };
+
+  const open = () => {
+    if (closeTimer) {
+      clearTimeout(closeTimer);
+      closeTimer = null;
+    }
+    modal.hidden = false;
+    render();
+    requestAnimationFrame(() => {
+      modal.classList.add("is-open");
+      input.focus();
+      input.select();
+    });
+  };
+
+  const close = () => {
+    modal.classList.remove("is-open");
+    if (closeTimer) clearTimeout(closeTimer);
+    closeTimer = setTimeout(() => {
+      if (!modal.classList.contains("is-open")) modal.hidden = true;
+      closeTimer = null;
+    }, 200);
+  };
+
+  const pick = (idx) => {
+    const item = globalSearchItems[idx];
+    if (!item) return;
+    close();
+    item.run();
+  };
+
+  if (trigger) trigger.addEventListener("click", open);
+  if (topTrigger) topTrigger.addEventListener("click", open);
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) close();
+  });
+  input.addEventListener("input", render);
+  if (clearBtn) {
+    clearBtn.addEventListener("click", () => {
+      input.value = "";
+      render();
+      playListAnim();
+      input.focus();
+    });
+  }
+  if (catsEl) {
+    catsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-search-cat]");
+      if (!btn) return;
+      globalSearchCat = btn.dataset.searchCat;
+      catsEl.querySelectorAll("[data-search-cat]").forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      render();
+      playListAnim();
+      input.focus();
+    });
+  }
+  listEl.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-search-idx]");
+    if (!btn) return;
+    pick(Number(btn.dataset.searchIdx));
+  });
+  listEl.addEventListener("pointerover", (e) => {
+    const btn = e.target.closest("[data-search-idx]");
+    if (!btn) return;
+    const idx = Number(btn.dataset.searchIdx);
+    if (idx !== globalSearchIdx) setActiveIdx(idx, false);
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (isOpen()) close();
+      else open();
+      return;
+    }
+    if (!isOpen()) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      close();
+    } else if (e.key === "ArrowDown" && globalSearchItems.length) {
+      e.preventDefault();
+      setActiveIdx((globalSearchIdx + 1) % globalSearchItems.length, true);
+    } else if (e.key === "ArrowUp" && globalSearchItems.length) {
+      e.preventDefault();
+      setActiveIdx((globalSearchIdx - 1 + globalSearchItems.length) % globalSearchItems.length, true);
+    } else if (e.key === "Enter" && globalSearchItems.length) {
+      e.preventDefault();
+      pick(globalSearchIdx);
+    }
+  });
+}
+
 function loadNavCustomState() {
   try {
     const raw = JSON.parse(localStorage.getItem(NAV_CUSTOMIZE_STORAGE_KEY) || "null");
     if (raw && typeof raw === "object") {
       const validSet = new Set(DEFAULT_NAV_ORDER);
       const savedOrder = Array.isArray(raw.order) ? raw.order.filter((k) => validSet.has(k)) : [];
+      // Migrate older saves that predated Home being customizable: keep Home first.
+      const base = savedOrder.includes("home") ? savedOrder : ["home", ...savedOrder];
       const dedup = [];
-      for (const k of [...savedOrder, ...DEFAULT_NAV_ORDER]) {
+      for (const k of [...base, ...DEFAULT_NAV_ORDER]) {
         if (!dedup.includes(k)) dedup.push(k);
       }
       const hidden = Array.isArray(raw.hidden) ? raw.hidden.filter((k) => validSet.has(k)) : [];
@@ -26619,15 +27056,28 @@ function applyNavbarCustomization() {
   ].filter(Boolean);
 
   for (const container of containers) {
-    const homeEl = container.querySelector('[data-nav-key="home"]');
-    if (homeEl) {
-      homeEl.classList.remove("is-nav-hidden");
-      container.appendChild(homeEl);
-    }
+    container.querySelectorAll(".nav-divider").forEach((d) => d.remove());
+    const searchBtn = container.querySelector("#btn-nav-search");
+    if (searchBtn) container.appendChild(searchBtn);
+    const isMainNav = container.id === "navbar-nav";
+    let prevGroup = null;
     for (const key of navCustomState.order) {
       const el = container.querySelector(`[data-nav-key="${key}"]`);
       if (!el) continue;
-      el.classList.toggle("is-nav-hidden", hiddenSet.has(key) || !navKeyEnabled(key));
+      const hidden = hiddenSet.has(key) || !navKeyEnabled(key);
+      el.classList.toggle("is-nav-hidden", hidden);
+      el.hidden = hidden;
+      if (isMainNav && !hidden) {
+        const group = NAV_GROUPS[key];
+        if (prevGroup !== null && group !== prevGroup) {
+          const sep = document.createElement("div");
+          sep.className = "nav-divider";
+          sep.setAttribute("role", "separator");
+          sep.setAttribute("aria-hidden", "true");
+          container.appendChild(sep);
+        }
+        prevGroup = group;
+      }
       container.appendChild(el);
     }
   }
@@ -26683,25 +27133,29 @@ function initNavbarCustomization() {
     });
   }
 
-  const navAccordion = document.getElementById("cn-nav-accordion");
-  const navAccordionToggle = document.getElementById("btn-nav-customize-toggle");
-  if (navAccordion && navAccordionToggle) {
-    const toggleAccordion = () => {
-      const open = navAccordion.classList.toggle("is-open");
-      navAccordionToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  const bindAccordion = (accId, toggleId, ignoreSelector) => {
+    const acc = document.getElementById(accId);
+    const btn = document.getElementById(toggleId);
+    if (!acc || !btn) return;
+    const toggle = () => {
+      const open = acc.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
     };
-    navAccordionToggle.addEventListener("click", (e) => {
-      if (e.target.closest("#btn-nav-customize-reset")) return;
+    btn.addEventListener("click", (e) => {
+      if (ignoreSelector && e.target.closest(ignoreSelector)) return;
       e.stopPropagation();
-      toggleAccordion();
+      toggle();
     });
-    navAccordionToggle.addEventListener("keydown", (e) => {
+    btn.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        toggleAccordion();
+        toggle();
       }
     });
-  }
+  };
+  bindAccordion("cn-fs-accordion", "btn-cn-fs-toggle");
+  bindAccordion("cn-nav-accordion", "btn-nav-customize-toggle", "#btn-nav-customize-reset");
+  initGlobalSearch();
 
   const resetBtn = document.getElementById("btn-nav-customize-reset");
   if (resetBtn) {
@@ -28695,7 +29149,7 @@ function applyHomeFlowLayout(canvas) {
   const wide = canvasW - narrow - gap;
   const cards = {};
   canvas.querySelectorAll(".home-widget[data-widget]").forEach((el) => {
-    cards[el.dataset.widget] = el;
+    if (!el.hidden) cards[el.dataset.widget] = el;
   });
   const place = (key, x, y, width) => {
     const el = cards[key];
@@ -28741,8 +29195,98 @@ function loadHomeLayout() {
   return null;
 }
 
+const HOME_SNAP_STORAGE_KEY = "r1999_home_snap_v1";
+const HOME_VISIBILITY_STORAGE_KEY = "r1999_home_visibility_v1";
+
+function loadHomeSnapSetting() {
+  try {
+    const raw = localStorage.getItem(HOME_SNAP_STORAGE_KEY);
+    return raw === null ? true : raw === "1";
+  } catch {
+    return true;
+  }
+}
+
+function saveHomeSnapSetting() {
+  try {
+    localStorage.setItem(HOME_SNAP_STORAGE_KEY, homeSnapEnabled ? "1" : "0");
+  } catch {}
+}
+
+function loadHomeHiddenCards() {
+  try {
+    const raw = localStorage.getItem(HOME_VISIBILITY_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveHomeHiddenCards() {
+  try {
+    localStorage.setItem(HOME_VISIBILITY_STORAGE_KEY, JSON.stringify(homeHiddenCards));
+  } catch {}
+}
+
 let homeWidgetLayout = loadHomeLayout() || getHomeDefaultLayout();
+let homeSnapEnabled = loadHomeSnapSetting();
+let homeHiddenCards = loadHomeHiddenCards();
 let homeResizeBound = false;
+let homeFilterGlobalBound = false;
+
+function isHomeCardHidden(key) {
+  return !!homeHiddenCards[key];
+}
+
+function setHomeCardHidden(key, hidden) {
+  if (hidden) homeHiddenCards[key] = true;
+  else delete homeHiddenCards[key];
+  saveHomeHiddenCards();
+}
+
+function getHomeWidgetDefs() {
+  const defs = [
+    { key: "banners", title: t("home.activeBanners") || "Active Banners" },
+    { key: "events", title: t("toolbar.timeline") || "Timeline" },
+    { key: "codes", title: t("codes.title") || "Codes" },
+    { key: "about", title: t("home.about") || "About" },
+    { key: "credits", title: t("credits.title") || "Credits" },
+    { key: "contact", title: t("home.contactInfo") || "Information" },
+  ];
+  if (HOME_SHOW_GUIDES) defs.push({ key: "guides", title: t("home.guides") || "Guides" });
+  return defs;
+}
+
+function countHomeHidden(defs) {
+  return defs.filter((w) => isHomeCardHidden(w.key)).length;
+}
+
+function renderHomeFilterMenuHtml(defs) {
+  const hiddenCount = countHomeHidden(defs);
+  const rowsHtml = defs
+    .map((w) => {
+      const hidden = isHomeCardHidden(w.key);
+      return `
+        <div class="stats-filter-node${hidden ? " is-card-hidden" : ""}" data-filter-node="${escapeHtml(w.key)}">
+          <div class="stats-filter-row">
+            <label class="archetype-grid-item cn-dropdown-item">
+              <input type="checkbox" class="home-filter-card-cb" data-filter-card="${escapeHtml(w.key)}" ${hidden ? "" : "checked"} />
+              <span class="archetype-diamond"></span>
+              <span class="archetype-item-text">${escapeHtml(w.title)}</span>
+            </label>
+          </div>
+        </div>`;
+    })
+    .join("");
+  return `
+    <div class="cn-dropdown-title nav-dropdown-head stats-filter-head">
+      <span>${escapeHtml(t("stats.filter") || "Filter")}</span>
+      <button type="button" class="cn-nav-reset-btn" id="home-filter-show-all"${hiddenCount === 0 ? " hidden" : ""}>${escapeHtml(t("stats.showAll") || "Show all")}</button>
+    </div>
+    <div class="nav-dropdown-body stats-filter-list">${rowsHtml}</div>`;
+}
 
 function saveHomeLayout() {
   try {
@@ -28767,7 +29311,7 @@ function applyHomeCanvasLayout(canvas) {
   let maxBottom = 520;
   const cards = {};
   canvas.querySelectorAll(".home-widget[data-widget]").forEach((el) => {
-    cards[el.dataset.widget] = el;
+    if (!el.hidden) cards[el.dataset.widget] = el;
   });
   const put = (el, pos, y) => {
     // A stacked card follows the heights above it; it must not glide there as art loads.
@@ -28804,6 +29348,107 @@ function applyHomeCanvasLayout(canvas) {
 
 function setupHomeCanvasDrag(canvas) {
   if (!canvas) return;
+
+  const vGuideEl = document.createElement("div");
+  vGuideEl.className = "stats-align-guide is-vertical";
+  vGuideEl.style.display = "none";
+  const hGuideEl = document.createElement("div");
+  hGuideEl.className = "stats-align-guide is-horizontal";
+  hGuideEl.style.display = "none";
+  canvas.appendChild(vGuideEl);
+  canvas.appendChild(hGuideEl);
+
+  const hideGuides = () => {
+    vGuideEl.style.display = "none";
+    hGuideEl.style.display = "none";
+  };
+
+  const showGuides = (vGuide, hGuide) => {
+    if (vGuide) {
+      vGuideEl.style.left = `${Math.round(vGuide.pos)}px`;
+      vGuideEl.style.top = `${Math.round(vGuide.start)}px`;
+      vGuideEl.style.height = `${Math.max(0, Math.round(vGuide.end - vGuide.start))}px`;
+      vGuideEl.style.display = "block";
+    } else {
+      vGuideEl.style.display = "none";
+    }
+    if (hGuide) {
+      hGuideEl.style.top = `${Math.round(hGuide.pos)}px`;
+      hGuideEl.style.left = `${Math.round(hGuide.start)}px`;
+      hGuideEl.style.width = `${Math.max(0, Math.round(hGuide.end - hGuide.start))}px`;
+      hGuideEl.style.display = "block";
+    } else {
+      hGuideEl.style.display = "none";
+    }
+  };
+
+  const computeSnap = (rawX, rawY, w, h, siblings, canvasW, maxX) => {
+    const threshold = 10;
+    const gap = typeof HOME_GAP === "number" ? HOME_GAP : 18;
+    let x = Math.min(Math.max(0, rawX), maxX);
+    let y = Math.min(Math.max(0, rawY), 2200);
+
+    let bestDx = threshold + 1;
+    let snapX = x;
+    let vGuide = null;
+    const tryX = (targetX, lineX, spanStart, spanEnd) => {
+      if (targetX < 0 || targetX > maxX) return;
+      const dist = Math.abs(x - targetX);
+      if (dist < bestDx) {
+        bestDx = dist;
+        snapX = targetX;
+        vGuide = { pos: lineX, start: spanStart, end: spanEnd };
+      }
+    };
+
+    const centerTargetX = Math.round((canvasW - w) / 2);
+    tryX(0, 0, 0, Math.max(canvas.offsetHeight, y + h));
+    tryX(centerTargetX, canvasW / 2, 0, Math.max(canvas.offsetHeight, y + h));
+
+    for (const s of siblings) {
+      const spanStart = Math.min(y, s.t);
+      const spanEnd = Math.max(y + h, s.b);
+      tryX(s.l, s.l, spanStart, spanEnd);
+      tryX(s.r - w, s.r, spanStart, spanEnd);
+      tryX(Math.round(s.cx - w / 2), s.cx, spanStart, spanEnd);
+      tryX(s.r + gap, s.r + gap, spanStart, spanEnd);
+      tryX(s.l - gap - w, s.l - gap, spanStart, spanEnd);
+    }
+    x = snapX;
+
+    let bestDy = threshold + 1;
+    let snapY = y;
+    let hGuide = null;
+    const tryY = (targetY, lineY, spanStart, spanEnd) => {
+      if (targetY < 0 || targetY > 2200) return;
+      const dist = Math.abs(y - targetY);
+      if (dist < bestDy) {
+        bestDy = dist;
+        snapY = targetY;
+        hGuide = { pos: lineY, start: spanStart, end: spanEnd };
+      }
+    };
+
+    tryY(0, 0, 0, canvasW);
+
+    for (const s of siblings) {
+      const spanStart = Math.min(x, s.l);
+      const spanEnd = Math.max(x + w, s.r);
+      tryY(s.t, s.t, spanStart, spanEnd);
+      tryY(s.b - h, s.b, spanStart, spanEnd);
+      tryY(Math.round(s.cy - h / 2), s.cy, spanStart, spanEnd);
+      tryY(s.b + gap, s.b + gap, spanStart, spanEnd);
+      tryY(s.t - gap - h, s.t - gap, spanStart, spanEnd);
+    }
+    y = snapY;
+
+    if (vGuide && vGuide.pos !== canvasW / 2) {
+      vGuide.start = Math.min(vGuide.start, y);
+      vGuide.end = Math.max(vGuide.end, y + h);
+    }
+    return { x, y, vGuide, hGuide };
+  };
+
   canvas.querySelectorAll(".home-widget[data-widget]").forEach((widget) => {
     const handle = widget.querySelector(".home-widget-handle");
     if (!handle) return;
@@ -28816,6 +29461,7 @@ function setupHomeCanvasDrag(canvas) {
       if (!key || !homeWidgetLayout[key]) return;
       // Freeze the stacked cards where they stand, so moving one card moves only that card.
       canvas.querySelectorAll(".home-widget[data-widget]").forEach((card) => {
+        if (card.hidden) return;
         const pos = homeWidgetLayout[card.dataset.widget];
         if (pos && pos.y == null) {
           pos.x = parseFloat(card.style.left) || 0;
@@ -28836,8 +29482,20 @@ function setupHomeCanvasDrag(canvas) {
       const startY = e.clientY;
       const origX = parseFloat(widget.style.left) || 0;
       const origY = parseFloat(widget.style.top) || 0;
+      const cardW = widget.offsetWidth;
+      const cardH = widget.offsetHeight;
       const canvasW = canvas.clientWidth || 1000;
-      const maxX = Math.max(0, canvasW - widget.offsetWidth);
+      const maxX = Math.max(0, canvasW - cardW);
+
+      const siblings = [];
+      canvas.querySelectorAll(".home-widget[data-widget]").forEach((other) => {
+        if (other === widget || other.hidden) return;
+        const l = parseFloat(other.style.left) || 0;
+        const t = parseFloat(other.style.top) || 0;
+        const w = other.offsetWidth;
+        const h = other.offsetHeight;
+        siblings.push({ l, t, w, h, r: l + w, b: t + h, cx: l + w / 2, cy: t + h / 2 });
+      });
 
       try {
         handle.setPointerCapture(e.pointerId);
@@ -28850,25 +29508,34 @@ function setupHomeCanvasDrag(canvas) {
       const onMove = (ev) => {
         const rawX = origX + (ev.clientX - startX);
         const rawY = origY + (ev.clientY - startY);
-        curX = Math.min(Math.max(0, rawX), maxX);
-        curY = Math.min(Math.max(0, rawY), 2200);
+        if (homeSnapEnabled && !ev.altKey) {
+          const snapped = computeSnap(rawX, rawY, cardW, cardH, siblings, canvasW, maxX);
+          curX = snapped.x;
+          curY = snapped.y;
+          showGuides(snapped.vGuide, snapped.hGuide);
+        } else {
+          curX = Math.min(Math.max(0, rawX), maxX);
+          curY = Math.min(Math.max(0, rawY), 2200);
+          hideGuides();
+        }
         const dx = curX - origX;
         const dy = curY - origY;
         widget.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(1.015)`;
-        const neededH = Math.max(520, curY + widget.offsetHeight + 24);
+        const neededH = Math.max(520, curY + cardH + 24);
         if (neededH > (parseFloat(canvas.style.minHeight) || 0)) {
           canvas.style.minHeight = `${neededH}px`;
         }
       };
 
       const onUp = () => {
-        const snappedX = Math.min(Math.max(0, Math.round(curX / 8) * 8), maxX);
-        const snappedY = Math.min(Math.max(0, Math.round(curY / 8) * 8), 2200);
-        homeWidgetLayout[key].x = snappedX;
-        homeWidgetLayout[key].y = snappedY;
+        hideGuides();
+        const finalX = Math.min(Math.max(0, Math.round(curX)), maxX);
+        const finalY = Math.min(Math.max(0, Math.round(curY)), 2200);
+        homeWidgetLayout[key].x = finalX;
+        homeWidgetLayout[key].y = finalY;
         widget.style.transform = "";
-        widget.style.left = `${snappedX}px`;
-        widget.style.top = `${snappedY}px`;
+        widget.style.left = `${finalX}px`;
+        widget.style.top = `${finalY}px`;
         widget.classList.remove("is-dragging");
         handle.removeEventListener("pointermove", onMove);
         handle.removeEventListener("pointerup", onUp);
@@ -29036,12 +29703,26 @@ function renderHomeBoard() {
         .join("")}</ul>`
     : `<div class="guide-empty"><span>${escapeHtml(t("credits.empty") || "No credits.")}</span></div>`;
 
+  const homeWidgetDefs = getHomeWidgetDefs();
+  const initialHomeHiddenCount = countHomeHidden(homeWidgetDefs);
+  const hidAttr = (key) => (isHomeCardHidden(key) ? " hidden" : "");
+
   host.innerHTML = `
     <div class="home-canvas-bar">
+      <div class="cn-dropdown-wrap stats-filter-wrap" id="home-filter-wrap">
+        <button type="button" class="home-reset-btn stats-filter-btn${initialHomeHiddenCount > 0 ? " is-active" : ""}" id="home-filter-btn" aria-expanded="false" aria-haspopup="true">
+          <span class="stats-filter-btn-label" id="home-filter-btn-label">${escapeHtml(t("stats.filter") || "Filter")}${initialHomeHiddenCount > 0 ? ` (${initialHomeHiddenCount})` : ""}</span>
+          <span class="dropdown-caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="cn-dropdown-menu stats-filter-menu" id="home-filter-menu" role="menu">
+          ${renderHomeFilterMenuHtml(homeWidgetDefs)}
+        </div>
+      </div>
+      <button type="button" class="home-reset-btn${homeSnapEnabled ? " is-active" : ""}" id="home-snap-toggle" aria-pressed="${homeSnapEnabled ? "true" : "false"}">${escapeHtml(t("stats.alignToggle") || "Align Toggle")}</button>
       <button type="button" class="home-reset-btn" id="home-reset-layout">${escapeHtml(t("home.resetLayout") || "Reset layout")}</button>
     </div>
     <div class="home-canvas" id="home-canvas">
-      <section class="home-widget home-banner-panel" data-widget="banners" style="${posStyle("banners")}">
+      <section class="home-widget home-banner-panel" data-widget="banners" style="${posStyle("banners")}"${hidAttr("banners")}>
         <div class="home-section-head home-widget-handle">
           <div class="home-section-title-wrap">
             <span class="home-widget-grip" aria-hidden="true">⋮⋮</span>
@@ -29052,7 +29733,7 @@ function renderHomeBoard() {
         ${activeBannersHtml}
       </section>
 
-      <section class="home-widget home-about-panel" data-widget="about" style="${posStyle("about")}">
+      <section class="home-widget home-about-panel" data-widget="about" style="${posStyle("about")}"${hidAttr("about")}>
         <div class="home-section-head home-widget-handle">
           <div class="home-section-title-wrap">
             <span class="home-widget-grip" aria-hidden="true">⋮⋮</span>
@@ -29065,7 +29746,7 @@ function renderHomeBoard() {
         )}</p>
       </section>
 
-      <section class="home-widget home-credits-panel" data-widget="credits" style="${posStyle("credits")}">
+      <section class="home-widget home-credits-panel" data-widget="credits" style="${posStyle("credits")}"${hidAttr("credits")}>
         <div class="home-section-head home-widget-handle">
           <div class="home-section-title-wrap">
             <span class="home-widget-grip" aria-hidden="true">⋮⋮</span>
@@ -29075,7 +29756,7 @@ function renderHomeBoard() {
         ${homeCreditsHtml}
       </section>
 
-      <section class="home-widget home-contact-panel" data-widget="contact" style="${posStyle("contact")}">
+      <section class="home-widget home-contact-panel" data-widget="contact" style="${posStyle("contact")}"${hidAttr("contact")}>
         <div class="home-section-head home-widget-handle">
           <div class="home-section-title-wrap">
             <span class="home-widget-grip" aria-hidden="true">⋮⋮</span>
@@ -29088,7 +29769,7 @@ function renderHomeBoard() {
         <p class="home-about-body">${t("footer.credits") || "Developed by <strong>sh</strong>, assisted by <strong>91</strong>."}</p>
       </section>
 
-      <section class="home-widget home-events-panel" data-widget="events" style="${posStyle("events")}">
+      <section class="home-widget home-events-panel" data-widget="events" style="${posStyle("events")}"${hidAttr("events")}>
         <div class="home-section-head home-widget-handle">
           <div class="home-section-title-wrap">
             <span class="home-widget-grip" aria-hidden="true">⋮⋮</span>
@@ -29099,7 +29780,7 @@ function renderHomeBoard() {
         ${homeTimelineHtml()}
       </section>
 
-      ${HOME_SHOW_GUIDES ? `<section class="home-widget home-guides-panel" data-widget="guides" style="${posStyle("guides")}">
+      ${HOME_SHOW_GUIDES ? `<section class="home-widget home-guides-panel" data-widget="guides" style="${posStyle("guides")}"${hidAttr("guides")}>
         <div class="home-section-head home-widget-handle">
           <div class="home-section-title-wrap">
             <span class="home-widget-grip" aria-hidden="true">⋮⋮</span>
@@ -29109,7 +29790,7 @@ function renderHomeBoard() {
         ${homeGuidesHtml()}
       </section>` : ""}
 
-      <section class="home-widget home-codes-panel" data-widget="codes" style="${posStyle("codes")}">
+      <section class="home-widget home-codes-panel" data-widget="codes" style="${posStyle("codes")}"${hidAttr("codes")}>
         <div class="home-codes-thead home-widget-handle">
           <span class="home-codes-thead-code"><span class="home-widget-grip" aria-hidden="true">⋮⋮</span>Code</span>
           <span>${escapeHtml(t("codes.rewards"))}</span>
@@ -29145,6 +29826,91 @@ function renderHomeBoard() {
     });
   });
   setupGuideReader();
+
+  const filterWrap = host.querySelector("#home-filter-wrap");
+  const filterBtn = host.querySelector("#home-filter-btn");
+  const filterBtnLabel = host.querySelector("#home-filter-btn-label");
+  const filterMenu = host.querySelector("#home-filter-menu");
+
+  const syncHomeAfterFilter = () => {
+    const hiddenCount = countHomeHidden(homeWidgetDefs);
+    canvas.querySelectorAll(".home-widget[data-widget]").forEach((el) => {
+      el.hidden = isHomeCardHidden(el.dataset.widget);
+    });
+    applyHomeCanvasLayout(canvas);
+    if (filterBtnLabel) {
+      filterBtnLabel.textContent = `${t("stats.filter") || "Filter"}${hiddenCount > 0 ? ` (${hiddenCount})` : ""}`;
+    }
+    if (filterBtn && filterWrap) {
+      filterBtn.classList.toggle("is-active", filterWrap.classList.contains("open") || hiddenCount > 0);
+    }
+    const showAllBtn = filterMenu && filterMenu.querySelector("#home-filter-show-all");
+    if (showAllBtn) showAllBtn.hidden = hiddenCount === 0;
+  };
+
+  if (filterWrap && filterBtn && filterMenu) {
+    const setFilterOpen = (open) => {
+      filterWrap.classList.toggle("open", open);
+      filterBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      filterBtn.classList.toggle("is-active", open || countHomeHidden(homeWidgetDefs) > 0);
+    };
+    filterBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setFilterOpen(!filterWrap.classList.contains("open"));
+    });
+    filterMenu.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (e.target.closest("#home-filter-show-all")) {
+        homeHiddenCards = {};
+        saveHomeHiddenCards();
+        filterMenu.querySelectorAll(".home-filter-card-cb").forEach((cb) => { cb.checked = true; });
+        filterMenu.querySelectorAll(".stats-filter-node").forEach((node) => node.classList.remove("is-card-hidden"));
+        syncHomeAfterFilter();
+      }
+    });
+    filterMenu.addEventListener("change", (e) => {
+      const cb = e.target.closest(".home-filter-card-cb");
+      if (!cb) return;
+      const key = cb.dataset.filterCard;
+      if (!key) return;
+      setHomeCardHidden(key, !cb.checked);
+      const node = cb.closest(".stats-filter-node");
+      if (node) node.classList.toggle("is-card-hidden", !cb.checked);
+      syncHomeAfterFilter();
+    });
+  }
+
+  if (!homeFilterGlobalBound) {
+    homeFilterGlobalBound = true;
+    const closeHomeFilter = () => {
+      const wrap = document.getElementById("home-filter-wrap");
+      const btn = document.getElementById("home-filter-btn");
+      if (!wrap || !wrap.classList.contains("open")) return;
+      wrap.classList.remove("open");
+      if (btn) {
+        btn.setAttribute("aria-expanded", "false");
+        btn.classList.toggle("is-active", Object.keys(homeHiddenCards).length > 0);
+      }
+    };
+    document.addEventListener("click", (e) => {
+      const wrap = document.getElementById("home-filter-wrap");
+      if (!wrap || !wrap.classList.contains("open") || wrap.contains(e.target)) return;
+      closeHomeFilter();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeHomeFilter();
+    });
+  }
+
+  const snapBtn = host.querySelector("#home-snap-toggle");
+  if (snapBtn) {
+    snapBtn.addEventListener("click", () => {
+      homeSnapEnabled = !homeSnapEnabled;
+      saveHomeSnapSetting();
+      snapBtn.classList.toggle("is-active", homeSnapEnabled);
+      snapBtn.setAttribute("aria-pressed", homeSnapEnabled ? "true" : "false");
+    });
+  }
 
   const resetBtn = host.querySelector("#home-reset-layout");
   if (resetBtn) {

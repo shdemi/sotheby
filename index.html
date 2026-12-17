@@ -30,7 +30,7 @@
     } catch {}
   </script>
   <link rel="stylesheet" href="themes.css?v=20261214a" />
-  <link rel="stylesheet" href="styles.css?v=20261217s" />
+  <link rel="stylesheet" href="styles.css?v=20261217t" />
   <!-- html2canvas for exporting high quality screenshot -->
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <!-- Vercel Web Analytics. This page is plain HTML with no Next.js build step, so it
@@ -62,15 +62,19 @@
       <!-- Left: Brand & Navigation Links (All on the left side) -->
       <div class="navbar-left">
         <div class="navbar-brand">
-          <div class="app-brand-icon-box" id="btn-web-icon" title="View Icon" style="cursor: pointer;">
-            <img src="images/web_icon.png" alt="Icon" class="app-brand-icon" />
+          <div class="app-brand-icon-box" id="btn-web-icon" title="Home" data-i18n-title="toolbar.home" style="cursor: pointer;">
+            <img src="images/web_icon.png" alt="Sotheby's Mansion" class="app-brand-icon" />
           </div>
           <div class="app-logo-wrap">
-            <img src="images/sotheby_mansion.webp" alt="Sotheby's Mansion" class="app-logo-img" id="app-logo-img" />
+            <img src="images/sotheby_mansion.webp" alt="Sotheby's Mansion" class="app-logo-img" id="app-logo-img" title="Home" data-i18n-title="toolbar.home" />
           </div>
         </div>
 
         <nav class="navbar-nav" id="navbar-nav">
+          <button type="button" class="nav-search-trigger" id="btn-nav-search" title="Search" data-i18n-title="search.placeholder" aria-label="Search">
+            <img src="images/random_icon/search_icon.png" alt="" class="nav-search-icon" />
+            <span class="nav-search-placeholder" data-i18n="search.placeholder">Search...</span>
+          </button>
           <button type="button" class="nav-link active" id="btn-home" data-nav-key="home" title="Home" data-i18n-title="toolbar.home" aria-pressed="true">
             <img src="images/random_icon/home_icon.png" alt="" class="nav-icon" />
             <span data-i18n="toolbar.home">Home</span>
@@ -103,7 +107,7 @@
             <img src="images/random_icon/tiers.png" alt="" class="nav-icon" />
             <span data-i18n="builds.tabTierlist">Tierlist</span>
           </button>
-          <button type="button" class="nav-link" id="btn-dmgcalc" data-nav-key="dmgcalc" title="DMG Calc" data-i18n-title="toolbar.dmgcalc" aria-pressed="false">
+          <button type="button" class="nav-link is-nav-hidden" id="btn-dmgcalc" data-nav-key="dmgcalc" title="DMG Calc" data-i18n-title="toolbar.dmgcalc" aria-pressed="false" hidden>
             <img src="images/random_icon/dmg_calc_icon.png" alt="" class="nav-icon" />
             <span data-i18n="toolbar.dmgcalc">DMG Calc</span>
           </button>
@@ -116,6 +120,11 @@
 
       <!-- Right Utility Actions -->
       <div class="navbar-right">
+        <!-- Global Search Trigger (Horizontal & Mobile; Vertical uses sidebar pill) -->
+        <button type="button" class="btn btn-secondary nav-top-search-btn" id="btn-top-search" title="Search" data-i18n-title="search.placeholder" aria-label="Search">
+          <img src="images/random_icon/search_icon.png" alt="" class="nav-top-search-icon" />
+        </button>
+
         <!-- Background Music Mute/Unmute Toggle -->
         <button type="button" class="btn btn-secondary bgm-toggle-btn" id="btn-bgm-toggle" title="Mute Music" aria-label="Toggle Background Music" aria-pressed="false">
           <img src="images/random_icon/cd_disk.webp" alt="" class="bgm-cd-icon" aria-hidden="true" />
@@ -129,46 +138,42 @@
             <img src="images/random_icon/future_sight.png" alt="Toggle CN" class="cn-dropdown-icon" />
           </button>
           <div class="cn-dropdown-menu" id="cn-dropdown-menu" role="menu">
-            <div class="cn-dropdown-title nav-dropdown-head">Future Sight (CN)</div>
-            <div class="nav-dropdown-body">
-              <label class="archetype-grid-item cn-dropdown-item">
-                <input type="checkbox" data-cn-scope="suitcase" />
-                <span class="archetype-diamond"></span>
-                <span class="archetype-item-text" data-i18n="toolbar.suitcase">Suitcase</span>
-              </label>
-              <label class="archetype-grid-item cn-dropdown-item">
-                <input type="checkbox" data-cn-scope="teams" />
-                <span class="archetype-diamond"></span>
-                <span class="archetype-item-text" data-i18n="toolbar.teams">Teams</span>
-              </label>
-              <label class="archetype-grid-item cn-dropdown-item">
-                <input type="checkbox" data-cn-scope="rotations" />
-                <span class="archetype-diamond"></span>
-                <span class="archetype-item-text" data-i18n="toolbar.rotations">Rotations</span>
-              </label>
-              <label class="archetype-grid-item cn-dropdown-item">
-                <input type="checkbox" data-cn-scope="planner" />
-                <span class="archetype-diamond"></span>
-                <span class="archetype-item-text" data-i18n="nav.plannerCharacter">Planner (Character)</span>
-              </label>
-              <label class="archetype-grid-item cn-dropdown-item">
-                <input type="checkbox" data-cn-scope="tracker" />
-                <span class="archetype-diamond"></span>
-                <span class="archetype-item-text" data-i18n="toolbar.tracker">Summon</span>
-              </label>
-              <label class="archetype-grid-item cn-dropdown-item">
-                <input type="checkbox" data-cn-scope="infobook" />
-                <span class="archetype-diamond"></span>
-                <span class="archetype-item-text" data-i18n="toolbar.builds">InfoBook</span>
-              </label>
-            </div>
-            <div class="cn-dropdown-divider"></div>
-            <div class="nav-dropdown-body">
-              <label class="archetype-grid-item cn-dropdown-item">
-                <input type="checkbox" id="toggle-bgm-speaker-icon" />
-                <span class="archetype-diamond"></span>
-                <span class="archetype-item-text" data-i18n="nav.speakerIcon">Classic Speaker Icon</span>
-              </label>
+            <div class="cn-nav-accordion" id="cn-fs-accordion">
+              <div class="cn-dropdown-title nav-dropdown-head cn-nav-cust-head" id="btn-cn-fs-toggle" role="button" tabindex="0" aria-expanded="false">
+                <span class="cn-nav-cust-title"><span>Future Sight (CN)</span><span class="cn-nav-caret" aria-hidden="true">▾</span></span>
+              </div>
+              <div class="nav-dropdown-body cn-accordion-body">
+                <label class="archetype-grid-item cn-dropdown-item">
+                  <input type="checkbox" data-cn-scope="suitcase" />
+                  <span class="archetype-diamond"></span>
+                  <span class="archetype-item-text" data-i18n="toolbar.suitcase">Suitcase</span>
+                </label>
+                <label class="archetype-grid-item cn-dropdown-item">
+                  <input type="checkbox" data-cn-scope="teams" />
+                  <span class="archetype-diamond"></span>
+                  <span class="archetype-item-text" data-i18n="toolbar.teams">Teams</span>
+                </label>
+                <label class="archetype-grid-item cn-dropdown-item">
+                  <input type="checkbox" data-cn-scope="rotations" />
+                  <span class="archetype-diamond"></span>
+                  <span class="archetype-item-text" data-i18n="toolbar.rotations">Rotations</span>
+                </label>
+                <label class="archetype-grid-item cn-dropdown-item">
+                  <input type="checkbox" data-cn-scope="planner" />
+                  <span class="archetype-diamond"></span>
+                  <span class="archetype-item-text" data-i18n="nav.plannerCharacter">Planner (Character)</span>
+                </label>
+                <label class="archetype-grid-item cn-dropdown-item">
+                  <input type="checkbox" data-cn-scope="tracker" />
+                  <span class="archetype-diamond"></span>
+                  <span class="archetype-item-text" data-i18n="toolbar.tracker">Summon</span>
+                </label>
+                <label class="archetype-grid-item cn-dropdown-item">
+                  <input type="checkbox" data-cn-scope="infobook" />
+                  <span class="archetype-diamond"></span>
+                  <span class="archetype-item-text" data-i18n="toolbar.builds">InfoBook</span>
+                </label>
+              </div>
             </div>
             <div class="cn-dropdown-divider"></div>
             <div class="cn-nav-accordion" id="cn-nav-accordion">
@@ -177,9 +182,15 @@
                 <button type="button" class="cn-nav-reset-btn" id="btn-nav-customize-reset" data-i18n="nav.resetOrder">Reset</button>
               </div>
               <div class="nav-dropdown-body cn-nav-view-opts" id="cn-nav-view-opts">
-                <div class="filter-btn-group cn-nav-dir-group" id="nav-view-dir-group" role="group" aria-label="Navigation Bar" data-i18n-aria-label="nav.customize">
-                  <button type="button" class="filter-btn active" data-nav-dir="horizontal" data-i18n="timeline.horizontal" aria-pressed="true">Horizontal</button>
-                  <button type="button" class="filter-btn" data-nav-dir="vertical" data-i18n="timeline.vertical" aria-pressed="false">Vertical</button>
+                <div class="cn-nav-dir-dd" id="nav-dir-dropdown-wrap">
+                  <button type="button" class="cn-nav-dir-trigger" id="nav-dir-dropdown-btn" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="cn-nav-dir-current" id="nav-dir-current-label" data-i18n="timeline.horizontal">Horizontal</span>
+                    <span class="cn-nav-caret" aria-hidden="true">▾</span>
+                  </button>
+                  <div class="cn-nav-dir-menu" id="nav-dir-dropdown-menu" role="listbox">
+                    <button type="button" class="cn-nav-dir-opt is-active" data-nav-dir="horizontal" role="option" aria-selected="true" data-i18n="timeline.horizontal">Horizontal</button>
+                    <button type="button" class="cn-nav-dir-opt" data-nav-dir="vertical" role="option" aria-selected="false" data-i18n="timeline.vertical">Vertical</button>
+                  </div>
                 </div>
                 <label class="archetype-grid-item cn-dropdown-item">
                   <input type="checkbox" id="toggle-nav-icon-only" />
@@ -188,6 +199,14 @@
                 </label>
               </div>
               <div class="nav-dropdown-body cn-nav-customize-list" id="cn-nav-customize-list"></div>
+            </div>
+            <div class="cn-dropdown-divider"></div>
+            <div class="nav-dropdown-body">
+              <label class="archetype-grid-item cn-dropdown-item">
+                <input type="checkbox" id="toggle-bgm-speaker-icon" />
+                <span class="archetype-diamond"></span>
+                <span class="archetype-item-text" data-i18n="nav.speakerIcon">Classic Speaker Icon</span>
+              </label>
             </div>
           </div>
         </div>
@@ -271,7 +290,7 @@
                 <img src="images/random_icon/tiers.png" alt="" class="nav-icon" />
                 <span data-i18n="builds.tabTierlist">Tierlist</span>
               </button>
-              <button type="button" class="navbar-menu-item" id="drawer-nav-dmgcalc" data-nav-key="dmgcalc" role="menuitem">
+              <button type="button" class="navbar-menu-item is-nav-hidden" id="drawer-nav-dmgcalc" data-nav-key="dmgcalc" role="menuitem" hidden>
                 <img src="images/random_icon/dmg_calc_icon.png" alt="" class="nav-icon" />
                 <span data-i18n="toolbar.dmgcalc">DMG Calc</span>
               </button>
@@ -2936,9 +2955,34 @@
     </div>
   </div>
 
+  <!-- Global Spotlight Search Modal (Ctrl+K / Vertical Sidebar) -->
+  <div id="global-search-modal" class="global-search-modal" role="dialog" aria-modal="true" aria-label="Search" hidden>
+    <div class="global-search-panel">
+      <div class="global-search-input-row">
+        <img src="images/random_icon/search_icon.png" alt="" class="global-search-input-icon" />
+        <input type="text" id="global-search-input" class="global-search-input" placeholder="Search..." data-i18n-placeholder="search.placeholder" autocomplete="off" spellcheck="false" />
+        <button type="button" class="global-search-clear" id="global-search-clear" aria-label="Clear" hidden>×</button>
+      </div>
+      <div class="global-search-cats" id="global-search-cats" role="tablist">
+        <button type="button" class="global-search-cat is-active" data-search-cat="all" role="tab" aria-selected="true" data-i18n="search.all">All</button>
+        <button type="button" class="global-search-cat" data-search-cat="characters" role="tab" aria-selected="false" data-i18n="builds.tabCharacters">Characters</button>
+        <button type="button" class="global-search-cat" data-search-cat="psychubes" role="tab" aria-selected="false" data-i18n="builds.subTabPsychubes">Psychubes</button>
+        <button type="button" class="global-search-cat" data-search-cat="rotations" role="tab" aria-selected="false" data-i18n="toolbar.rotations">Rotations</button>
+        <button type="button" class="global-search-cat" data-search-cat="banners" role="tab" aria-selected="false" data-i18n="search.banners">Banners</button>
+        <button type="button" class="global-search-cat" data-search-cat="events" role="tab" aria-selected="false" data-i18n="search.events">Events</button>
+        <button type="button" class="global-search-cat" data-search-cat="pages" role="tab" aria-selected="false" data-i18n="search.pages">Pages</button>
+      </div>
+      <div class="global-search-results" id="global-search-results" role="listbox"></div>
+      <div class="global-search-footer">
+        <span class="global-search-hint"><kbd>↑↓</kbd> <kbd>↵</kbd> <span data-i18n="search.select">Select</span></span>
+        <span class="global-search-hint"><kbd>ESC</kbd> <span data-i18n="search.close">Close</span></span>
+      </div>
+    </div>
+  </div>
+
   <div id="bgm-yt-host" class="bgm-yt-host" aria-hidden="true"></div>
 
-  <script src="app.js?v=20261217s"></script>
+  <script src="app.js?v=20261217t"></script>
   <script src="timeline.js?v=20261217r"></script>
   <script src="filters.js?v=20261208b"></script>
   <script src="tracker.js?v=20261213b"></script>
