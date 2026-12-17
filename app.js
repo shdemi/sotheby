@@ -11891,13 +11891,10 @@ function renderTierlistTable() {
         ? cards.map((entry) => renderTierlistCharCard(entry)).join("")
         : `<span class="tierlist-row-empty">${escapeHtml(t("tierlist.rowEmpty"))}</span>`;
 
-      const countUnit = currentLang === "cn" ? "角色" : currentLang === "vi" ? "nhân vật" : cards.length === 1 ? "character" : "characters";
-
       return `
         <section class="tierlist-row" data-tier="${escapeHtml(tier.id || label)}" style="--tier-color:${color}">
           <div class="tierlist-row-label">
             <h3 class="tierlist-row-name">${label}</h3>
-            <span class="tierlist-row-count">${cards.length} ${escapeHtml(countUnit)}</span>
           </div>
           <div class="tierlist-row-items${cards.length ? "" : " is-empty"}">${cardsHtml}</div>
         </section>`;
