@@ -26573,6 +26573,8 @@ function applyNavbarView() {
 function initNavbarView() {
   loadNavViewState();
   applyNavbarView();
+  // index.html turns transitions off until the first frames are drawn (no Horizontal-to-Vertical slide on refresh).
+  requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove("nav-preload")));
   const header = document.getElementById("top-controls");
   if (header && typeof ResizeObserver === "function") new ResizeObserver(syncNavTopHeight).observe(header);
   else window.addEventListener("resize", syncNavTopHeight);

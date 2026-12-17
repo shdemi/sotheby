@@ -27,6 +27,7 @@
   <style>
     html[data-preboot-board] #home-wrapper { display: none !important; }
     html[data-preboot-board] #btn-home.active { background: transparent !important; border-color: transparent !important; box-shadow: none !important; }
+    html.nav-preload *, html.nav-preload *::before, html.nav-preload *::after { transition: none !important; }
   </style>
   <script>
     try {
@@ -49,6 +50,7 @@
         else if (localStorage.getItem("r1999_timeline_open_v1") === "true") initBoard = "timeline";
       }
       if (initBoard !== "home") document.documentElement.dataset.prebootBoard = initBoard;
+      document.documentElement.classList.add("nav-preload");
     } catch {}
   </script>
   <link rel="stylesheet" href="themes.css?v=20261214a" />
@@ -57,6 +59,15 @@
   <script defer src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 </head>
 <body>
+  <!-- The saved navbar look (Vertical / Icon Only) before the bar is drawn, so a refresh does not flash the Horizontal bar. -->
+  <script>
+    try {
+      const nv = JSON.parse(localStorage.getItem("r1999_navbar_view_v1") || "null");
+      if (nv && nv.dir === "vertical") document.body.classList.add("nav-vertical");
+      if (nv && nv.iconOnly === true) document.body.classList.add("nav-icons-only");
+    } catch {}
+    window.addEventListener("load", () => setTimeout(() => document.documentElement.classList.remove("nav-preload"), 300));
+  </script>
   <!-- Shared pattern tooltip (custom, replaces the native title bubble) -->
   <div id="pattern-tooltip" class="pattern-tooltip" aria-hidden="true"></div>
   <!-- Tier row count tooltip (follows the cursor) -->
@@ -3000,7 +3011,7 @@
 
   <div id="bgm-yt-host" class="bgm-yt-host" aria-hidden="true"></div>
 
-  <script src="app.js?v=20261217v"></script>
+  <script src="app.js?v=20261217w"></script>
   <script src="timeline.js?v=20261217s"></script>
   <script src="filters.js?v=20261208b"></script>
   <script src="tracker.js?v=20261213b"></script>
