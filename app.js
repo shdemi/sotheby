@@ -26964,8 +26964,8 @@ function timelineFilteredBanners() {
   const all = [...banners, ...events];
   const q = timelineQuery.trim().toLowerCase();
   const filtered = all.filter((item) => {
+    const isEv = item._itemKind === "event";
     if (typeof timelineStyle === "undefined" || timelineStyle !== "history") {
-      const isEv = item._itemKind === "event";
       if (isEv) {
         if (!timelineEnabledEventTypes.has(item.tag)) return false;
         if (!timelineShowDone && timelineIsDone(item)) return false;
@@ -26986,6 +26986,7 @@ function timelineFilteredBanners() {
     if (!q) return true;
     if (String(item.name || "").toLowerCase().includes(q)) return true;
     if (String(item.nameZh || "").toLowerCase().includes(q)) return true;
+    if (String(timelineBannerTitle(item) || "").toLowerCase().includes(q)) return true;
     if (String(item.version || "").toLowerCase().includes(q)) return true;
     const tag = isEv ? `${item.tag} ${timelineKindLabel(item)}` : item.type;
     if (String(tag || "").toLowerCase().includes(q)) return true;
