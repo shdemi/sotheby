@@ -609,9 +609,11 @@ These were open questions; answers are settled as of Phase 1 (2026-11-06).
   because the CN `keyword` is literal Chinese (2026-11-08: Ulrich `310701` → `Dynamo`,
   Shamane `307202` → `Shift`).
 - **New-mechanic vocabulary (no official EN yet, invented once and reused).** The CN-ahead
-  rows lean on two systems the overlays already name: 洞知 is **Perception** (`[Eye of
-  Perception]`, `[Perception Incantation]`, `Perception Points`, `Perception Skill Set`,
-  `[Perception Ability-N]`, `[Full Pursuit]` for 弱点洞穿) and 脉络 is **Thread**
+  rows lean on two systems the overlays already name: 洞知 is **Pursuit**, the global
+  client's word (owner, 2026-12-12: `[Pursuit Scope]` for 洞知眼, `[Pursuit Incantation]`,
+  `Pursuit Points`, `[Star Pursuit Point]` for 星系洞知点, `Pursuit Skill Set`,
+  `[Pursuit Ability-N]`, `[Full Pursuit]` for 弱点洞穿; the card tag reads `Pursuit Skill`;
+  37's 数维的感知 stays `[Numeral Perception]`) and 脉络 is **Thread**
   (`Thread Points`, `[Thread: Clear Sight]`). Perchta `3159` adds 砍创 **`[Cleave]`**,
   七友人 **`["Seven Friends"]`**, 七友人守护 **`["Seven Friends' Ward"]`**, 圆满结局
   **`[Happy Ending]`**, 复仇线索 **`[Vengeance Clue]`** and 雪恨 **`[Vengeance Sated]`**;
@@ -2507,6 +2509,8 @@ The board restyle tried on 2026-12-05 was dropped; it is kept on the branch
    `applyHomeFlowLayout()` packs them by real height and dragging is off; the saved layout is kept
    for wide windows. In this fixed layout (and on a phone) Timeline is above Codes. Statistics does the same when its saved layout does not fit.
 7. Tier list **Rules & Mechanics** is a small button in the patch / mode bar with a slide-down panel.
+   The Character and Psychube tier lists are rows (`.tierlist-row`): the tier on the left, its items on the right (owner's call, 2026-12-17).
+   A card opens the InfoBook through `openInInfoBook()`, which remembers the board it came from: the InfoBook's Back (`#builds-back`) returns there at the same scroll and makes the opened card glow; any other navigation forgets it.
 8. **Tags and chips: colour goes on the border and the text, never the background** (owner's rule):
    a colour-coded tag keeps its neutral background. The rule stops there: switches (Owned / Unowned,
    On / Off), Insight and Portrait pills and filter groups keep their filled selected state.
@@ -2645,6 +2649,14 @@ checks their names, dates and characters; they keep our own pictures and data.
 **A new patch, step by step:** `npm run events:bluepoch -- --patch <ver> --dry-run`, read the list, run it without `--dry-run`,
 check `tag` and `group` in the patch file, `npm run sync`, `npm run sync:verify`, then look at the pop-ups in three themes and on a phone.
 
+**Recurring modes: the one exception to this section** (owner's call, 2026-12-17). Limbo and Lucidscape (Artificial
+Somnambulism) are in no preview post: they repeat every month, so `timeline.js` makes their runs (`TIMELINE_RECURRING`,
+`timelineRecurringEvents()`, added to `timelineEventsData` in `buildTimelineEvents()`), not the data. Lucidscape resets on the 1st,
+Limbo on the 16th, at the server's update (the server picker moves them like any event); a run lasts until the next reset.
+Each clear pays 700 Clear Drops (1,400 a month); the Calculator counts the same from `data/gacha_rules.json` `income.limbo`, so
+change both together. Their tag is **Recurring** (its own filter box), their rows sit under Shop, they are not on the Home card,
+and the pop-up text is `timelineRecurringDetail()` + `timeline.recurring.*` (Shyn's template). Do not add other events this way without the owner's say.
+
 **Tags** (colours: `[data-kind="..."]` in `styles.css`): Event Story = main event; Character Story; Anecdote = a "New Anecdote" section;
 Warm Up = the short event before the next patch (A Glimpse of the Legend, Silhouettes Along the Thames); Freebies = log-in and free
 gifts; Mini-Game; Content = combat modes (Mane's Bulletin, Focused Flashback, A Series of Dusks); Bonus = double drops, extra Decibels;
@@ -2660,7 +2672,7 @@ that do not overlap share a row. The last block is packed into as few rows as po
 banners that find no free row above.
 
 **Event row order on the Timeline** (same in every patch; `EVENT_GROUP_ORDER` and `timelineShopRank()` in `timeline.js`): Event Story; Freebies;
-Character Story, Anecdote and Warm Up together; Mini-Game; Content; Bonus; Event Rerun; Shop. **Inside Shop: garments first, Roar Jukebox
+Character Story, Anecdote and Warm Up together; Mini-Game; Content; Bonus; Event Rerun; Shop; Recurring. **Inside Shop: garments first, Roar Jukebox
 second, New Packs last**, each in its own rows. Inside the other groups: start date, then `priority`, then the longer run, then the title.
 Ended events with no free row in their group go to the bottom.
 

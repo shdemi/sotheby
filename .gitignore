@@ -50,3 +50,4 @@ images/events/*_bp_*.jpg
 
 # Separate side project (guides/infographics), not part of the site
 images/side_stuff/
+/film/
