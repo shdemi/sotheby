@@ -330,6 +330,27 @@
       }
     }
   },
+  "307002": {
+    "nameEn": "A Distance Brimming with Starlight",
+    "nameZh": "星华满盈的距离",
+    "tags": [
+      "Starbending"
+    ],
+    "ranks": {
+      "1": "[Starbending] Insight I gains new effects:\nDoes not gain regular incantations or the Ultimate; casts incantations through [Conduit] using Mineral Energy; Moxie is replaced by Attunement;\nAfter any ally acts, if Mineral Energy is below 2 and own Attunement reaches 100, Kaalaa Baunaa shifts the Conduit to the Ultimate;\nInsight III effect changed to:\nWhen 1/2/3 or more [Saturn] are removed: at the start of the next round, generates 1 prepared incantation [Mineral Energy I]/[Mineral Energy II]/[A Flash of Dawn] that does not consume AP;\nWhen 1/2/3 or more [Mars] are removed: at the start of the next round, generates 1 prepared incantation [Mineral Energy I]/[Mineral Energy II]/[A Flash of Dawn] that does not consume AP;\nWhen 1/2/3 or more [Full Moon] are removed: grants self 1/2/3 stacks of [Full Moon Divination].",
+      "2": "[Starbending] Insight I gains a new effect: when entering battle, Kaalaa Baunaa gains Attunement +40 and 1 prepared incantation [A Flash of Dawn] that does not consume AP;\n[Saturn Divination] effect changed to: when casting the Ultimate, DMG Bonus is increased by (original Penetration Rate x200%) and Penetration Rate is increased by (original Penetration Rate x100%) (stackable, up to 3 stacks, all consumed after casting the Ultimate, cannot coexist with [Mars Divination]);\n[Mars Divination] effect changed to: when casting the Ultimate, Critical DMG is increased by (original Lifesteal Rate x200%) and Lifesteal Rate is increased by (original Lifesteal Rate x100%) (stackable, up to 3 stacks, all consumed after casting the Ultimate, cannot coexist with [Saturn Divination]);\n[Full Moon Divination] effect changed to: Incantation Might is additionally increased by (100% of the original Incantation Might increase) for 3 rounds (stackable, up to 3 stacks, each stack's duration counted independently);\n[Enchanted Strike] gains a new effect: [Saturn] additionally increases Critical DMG by (original Penetration Rate x300%);\n[Mythical Meteors] gains a new effect: [Mars] additionally increases DMG Bonus by (original Lifesteal Rate x300%).",
+      "3": "[Enchanted Strike] deals additional Mental DMG equal to 400% of base Mental DMG, and gains a new effect: consumes 2 additional Mineral Energy to deal additional Mental DMG equal to 500% of base Mental DMG, raises [Energy Accumulation] level by 2 this round and gives self Attunement +20, consuming up to 4 additional Mineral Energy; and changed so that for every 2 Mineral Energy consumed, gains 1 [Saturn] when attacking.\n[Mythical Meteors] deals additional Mental DMG equal to 400% of base Mental DMG, and gains a new effect: consumes 2 additional Mineral Energy to deal additional Mental DMG equal to 500% of base Mental DMG, raises [Energy Accumulation] level by 2 this round and gives self Attunement +20, consuming up to 4 additional Mineral Energy; and changed so that for every 2 Mineral Energy consumed, gains 1 [Mars] when attacking.",
+      "4": "[Ultimate Perfection] deals additional Mental DMG equal to 150% of base Mental DMG; and the effect is changed to: after attacking, removes all [Planet]; for each [Full Moon] carried, Mineral Energy +1 next round; when attacking, for each level of [Energy Accumulation], this attack's Ultimate Might +2% and deals additional Mental DMG equal to 25% of base Mental DMG."
+    },
+    "vi": {
+      "ranks": {
+        "1": "[Starbending] Insight I Hiệu ứng mới:\nKhông nhận Incantation thường và Ultimate; thi triển Incantation qua [Conduit] bằng Mineral Energy; Moxie được thay bằng Attunement;\nSau khi bất kỳ đồng minh nào hành động, nếu Mineral Energy dưới 2 và Attunement của bản thân đạt 100, Kaalaa Baunaa dịch chuyển Conduit sang Ultimate;\nHiệu ứng Insight III đổi thành:\nKhi loại bỏ từ 1/2/3 [Saturn] trở lên: khi bắt đầu round sau, tạo 1 Incantation chuẩn bị [Mineral Energy I]/[Mineral Energy II]/[A Flash of Dawn], không tiêu hao AP;\nKhi loại bỏ từ 1/2/3 [Mars] trở lên: khi bắt đầu round sau, tạo 1 Incantation chuẩn bị [Mineral Energy I]/[Mineral Energy II]/[A Flash of Dawn], không tiêu hao AP;\nKhi loại bỏ từ 1/2/3 [Full Moon] trở lên: giúp bản thân nhận 1/2/3 cộng dồn [Full Moon Divination].",
+        "2": "[Starbending] Insight I Hiệu ứng mới: khi vào trận, Kaalaa Baunaa nhận Attunement +40 và 1 Incantation chuẩn bị [A Flash of Dawn], không tiêu hao AP;\nHiệu ứng [Saturn Divination] đổi thành: khi thi triển Ultimate, DMG Bonus tăng thêm (Penetration Rate gốc ×200%) và Penetration Rate tăng thêm (Penetration Rate gốc ×100%) (cộng dồn tối đa 3 lần, tiêu hao toàn bộ sau khi thi triển Ultimate, không thể cùng tồn tại với [Mars Divination]);\nHiệu ứng [Mars Divination] đổi thành: khi thi triển Ultimate, Critical DMG tăng thêm (Lifesteal Rate gốc ×200%) và Lifesteal Rate tăng thêm (Lifesteal Rate gốc ×100%) (cộng dồn tối đa 3 lần, tiêu hao toàn bộ sau khi thi triển Ultimate, không thể cùng tồn tại với [Saturn Divination]);\nHiệu ứng [Full Moon Divination] đổi thành: Incantation Might tăng thêm (100% lượng Incantation Might gốc được tăng), duy trì 3 round (cộng dồn tối đa 3 lần, thời gian mỗi cộng dồn tính độc lập);\n[Enchanted Strike] Hiệu ứng mới: [Saturn] tăng thêm Critical DMG (Penetration Rate gốc ×300%);\n[Mythical Meteors] Hiệu ứng mới: [Mars] tăng thêm DMG Bonus (Lifesteal Rate gốc ×300%).",
+        "3": "[Enchanted Strike] gây thêm Mental DMG bằng 400% Mental DMG gốc, và có Hiệu ứng mới: tiêu hao thêm 2 Mineral Energy để gây thêm Mental DMG bằng 500% Mental DMG gốc, tăng 2 cấp [Energy Accumulation] trong round này và giúp bản thân nhận Attunement +20, tiêu hao thêm tối đa 4 Mineral Energy; đồng thời đổi thành: mỗi 2 Mineral Energy tiêu hao, nhận 1 [Saturn] khi tấn công.\n[Mythical Meteors] gây thêm Mental DMG bằng 400% Mental DMG gốc, và có Hiệu ứng mới: tiêu hao thêm 2 Mineral Energy để gây thêm Mental DMG bằng 500% Mental DMG gốc, tăng 2 cấp [Energy Accumulation] trong round này và giúp bản thân nhận Attunement +20, tiêu hao thêm tối đa 4 Mineral Energy; đồng thời đổi thành: mỗi 2 Mineral Energy tiêu hao, nhận 1 [Mars] khi tấn công.",
+        "4": "[Ultimate Perfection] gây thêm Mental DMG bằng 150% Mental DMG gốc; hiệu ứng đổi thành: sau khi tấn công, loại bỏ toàn bộ [Planet]; mỗi [Full Moon] đang mang giúp Mineral Energy +1 ở round sau; khi tấn công, mỗi cấp [Energy Accumulation] giúp đòn này tăng 2% Ultimate Might và gây thêm Mental DMG bằng 25% Mental DMG gốc."
+      }
+    }
+  },
   "307201": {
     "vi": {
       "ranks": {
@@ -648,6 +669,27 @@
         "2": "[To the \"Family\"] hiệu ứng được cường hóa:\n[Tactical Coordination]: Ultimate DMG cấp cho mỗi cộng dồn [Readiness] tăng thêm 20% lượng cơ bản;\n[Armament Enhancement]: Critical Rate được cấp tăng thêm 20% lượng cơ bản.",
         "3": "[Astray No More] hiệu ứng được cường hóa: gây thêm Reality DMG bằng 100% Reality DMG cơ bản; cả khi chủ động thi triển lẫn khi Riposte đều gây thêm DMG và cấp thêm [Ceremonious: Critical DMG].\n[The Past Shattered] hiệu ứng được cường hóa: nếu bản thân đang ở trạng thái [Continuous Action I] trước khi tấn công, gây thêm Reality DMG bằng 100% Reality DMG cơ bản; sau khi tấn công, gây 2 cộng dồn [Passion Drain] lên mục tiêu.",
         "4": "[The Future Reclaimed] hiệu ứng được điều chỉnh:\nNhận [Lightning Trigger], duy trì 2 round.\n[Lightning Trigger] hiệu ứng được điều chỉnh:\nKhi đồng minh bị tấn công, Moldir phản công bằng [The Past Shattered] cùng hạng (kích hoạt 1 lần mỗi round); khi bắt đầu round, nếu không ở trạng thái [Doctrine], nhận [Total Onslaught], duy trì 1 round."
+      }
+    }
+  },
+  "312501": {
+    "nameEn": "Variations Kissed by Fangs",
+    "nameZh": "尖牙吻过变奏曲",
+    "tags": [
+      "Bloodtithe"
+    ],
+    "ranks": {
+      "1": "[The Perky Piper] effect enhanced:\n[Shadow Friend]'s required value per +1% Ultimate Might is reduced, becoming the same as the value required per +1% Critical DMG;\n[Shadow Friend] additionally grants Incantation Might, with the required value per +1% the same as that required per +1% Critical DMG.",
+      "2": "[Midnight Mischief] effect enhanced:\nNow causes all allies to lose 10% of current HP, and the Reality DMG dealt is increased by (base Reality DMG x100%);\nWhen this [Retribution] attack deals DMG, ATK is additionally increased by (all allies' total Max HP x2%).\n[Shadow Sentry] gains a new effect:\nDispels 1 [Stats Down], [Neg Status] or [Control] effect from all allies.",
+      "3": "[The Perky Piper] gains a new effect: while Wild Raspberry is on the field, all allies are immune to [Control] up to 4 times per round;\n[The Perky Piper III] gains a new effect: while Wild Raspberry is on the field, the Ultimates of all [Bloodtithe] allies do not count toward the incantation acquisition limit;\n[The Perky Piper III] effect enhanced: Moxie storage now applies to all allies.",
+      "4": "[All Hail Rubuska the First] effect enhanced:\n[Shadow Feast]'s duration is increased by 1 round; for every 4000 Max HP Wild Raspberry has, the holder's DMG Bonus is increased by 12%, up to 60%."
+    },
+    "vi": {
+      "ranks": {
+        "1": "Cường hóa hiệu ứng [The Perky Piper]:\nGiá trị cần có cho mỗi +1% Ultimate Might của [Shadow Friend] giảm xuống, bằng với giá trị cần có cho mỗi +1% Critical DMG;\n[Shadow Friend] cộng thêm Incantation Might, giá trị cần có cho mỗi +1% bằng với giá trị cần có cho mỗi +1% Critical DMG.",
+        "2": "Cường hóa hiệu ứng [Midnight Mischief]:\nĐổi thành khiến toàn bộ phe ta mất 10% HP hiện tại, Reality DMG gây ra tăng thêm (Reality DMG gốc ×100%);\nKhi đòn tấn công [Retribution] này gây sát thương, ATK tăng thêm (tổng Max HP của toàn phe ta ×2%).\n[Shadow Sentry] Hiệu ứng mới:\nXóa 1 hiệu ứng [Stats Down], [Neg Status] hoặc [Control] khỏi toàn bộ phe ta.",
+        "3": "[The Perky Piper] Hiệu ứng mới: khi Wild Raspberry có mặt, toàn bộ phe ta miễn nhiễm [Control] tối đa 4 lần mỗi round;\n[The Perky Piper III] Hiệu ứng mới: khi Wild Raspberry có mặt, Ultimate của toàn bộ đồng minh thuộc [Bloodtithe] không tính vào giới hạn số Incantation nhận được;\nCường hóa hiệu ứng [The Perky Piper III]: dự trữ Moxie áp dụng cho toàn bộ phe ta.",
+        "4": "Cường hóa hiệu ứng [All Hail Rubuska the First]:\nThời gian duy trì [Shadow Feast] tăng thêm 1 round; mỗi 4000 Max HP của Wild Raspberry giúp người sở hữu tăng 12% DMG Bonus, tối đa 60%."
       }
     }
   },

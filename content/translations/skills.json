@@ -10983,105 +10983,6 @@
       }
     }
   },
-  "3163": {
-    "nameEn": "Glyndŵr",
-    "nameZh": "格林杜尔",
-    "nameVi": "Glyndŵr",
-    "skills": {
-      "1|": {
-        "nameEn": "Shadowless Hunter",
-        "nameVi": "Shadowless Hunter",
-        "ranks": {
-          "1": {
-            "descEn": "Mass attack. Deals 160% Reality DMG to 2 enemies.\nIf [Rhyfelwr Adar Llwch Gwin] is present, [Rhyfelwr Adar Llwch Gwin] performs 1 follow-up attack dealing 80% Reality DMG to the primary target and 1 random enemy. This follow-up attack is regarded as 1 extra action.",
-            "descVi": "Tấn công diện rộng. Gây 160% Reality DMG lên 2 kẻ địch.\nNếu [Rhyfelwr Adar Llwch Gwin] đang có mặt, [Rhyfelwr Adar Llwch Gwin] phát động 1 đòn tấn công tiếp theo, gây 80% Reality DMG lên mục tiêu chính và 1 kẻ địch ngẫu nhiên. Đòn tấn công tiếp theo này được tính là 1 extra action.",
-            "artEn": "A hawk's cry.",
-            "artVi": "Tiếng diều hâu kêu."
-          },
-          "2": {
-            "descEn": "Mass attack. Deals 240% Reality DMG to 2 enemies.\nIf [Rhyfelwr Adar Llwch Gwin] is present, [Rhyfelwr Adar Llwch Gwin] performs 1 follow-up attack dealing 120% Reality DMG to the primary target and 1 random enemy. This follow-up attack is regarded as 1 extra action.",
-            "descVi": "Tấn công diện rộng. Gây 240% Reality DMG lên 2 kẻ địch.\nNếu [Rhyfelwr Adar Llwch Gwin] đang có mặt, [Rhyfelwr Adar Llwch Gwin] phát động 1 đòn tấn công tiếp theo, gây 120% Reality DMG lên mục tiêu chính và 1 kẻ địch ngẫu nhiên. Đòn tấn công tiếp theo này được tính là 1 extra action.",
-            "artEn": "A hawk's cry, and the prey's throat is already crushed.",
-            "artVi": "Tiếng diều hâu kêu lên, và cổ họng con mồi đã bị nghiền nát."
-          },
-          "3": {
-            "descEn": "Mass attack. Deals 400% Reality DMG to 2 enemies.\nIf [Rhyfelwr Adar Llwch Gwin] is present, [Rhyfelwr Adar Llwch Gwin] performs 1 follow-up attack dealing 200% Reality DMG to the primary target and 1 random enemy. This follow-up attack is regarded as 1 extra action.",
-            "descVi": "Tấn công diện rộng. Gây 400% Reality DMG lên 2 kẻ địch.\nNếu [Rhyfelwr Adar Llwch Gwin] đang có mặt, [Rhyfelwr Adar Llwch Gwin] phát động 1 đòn tấn công tiếp theo, gây 200% Reality DMG lên mục tiêu chính và 1 kẻ địch ngẫu nhiên. Đòn tấn công tiếp theo này được tính là 1 extra action.",
-            "artEn": "A hawk's cry, and the prey's throat is already crushed before the wind arrives.",
-            "artVi": "Tiếng diều hâu kêu lên, và cổ họng con mồi đã bị nghiền nát trước khi cơn gió tới."
-          }
-        }
-      },
-      "2|": {
-        "nameEn": "Annwn's Blessing",
-        "nameVi": "Annwn's Blessing",
-        "ranks": {
-          "1": {
-            "descEn": "Mass buff. Increases all allies' DMG Bonus by 30% for 2 rounds.\nIf [Rhyfelwr Adar Llwch Gwin] is present, [Rhyfelwr Adar Llwch Gwin] increases all allies' Extra Action DMG Bonus by 15% for 2 rounds.",
-            "descVi": "Buff diện rộng. Tăng DMG Bonus của toàn bộ phe ta thêm 30%, duy trì 2 round.\nNếu [Rhyfelwr Adar Llwch Gwin] đang có mặt, [Rhyfelwr Adar Llwch Gwin] tăng Extra Action DMG Bonus của toàn bộ phe ta thêm 15%, duy trì 2 round.",
-            "artEn": "The clan's ancestral blessing passed down through generations.",
-            "artVi": "Phúc lành tổ tiên của bộ tộc truyền qua bao thế hệ."
-          },
-          "2": {
-            "descEn": "Mass buff. Increases all allies' DMG Bonus by 40% for 2 rounds.\nIf [Rhyfelwr Adar Llwch Gwin] is present, [Rhyfelwr Adar Llwch Gwin] increases all allies' Extra Action DMG Bonus by 20% for 2 rounds.",
-            "descVi": "Buff diện rộng. Tăng DMG Bonus của toàn bộ phe ta thêm 40%, duy trì 2 round.\nNếu [Rhyfelwr Adar Llwch Gwin] đang có mặt, [Rhyfelwr Adar Llwch Gwin] tăng Extra Action DMG Bonus của toàn bộ phe ta thêm 20%, duy trì 2 round.",
-            "artEn": "The clan's ancestral blessing passed down through generations, unchanged since its feathers were tender.",
-            "artVi": "Phúc lành tổ tiên của bộ tộc truyền qua bao thế hệ, vẫn nguyên vẹn từ khi lông còn non."
-          },
-          "3": {
-            "descEn": "Mass buff. Increases all allies' DMG Bonus by 50% for 2 rounds.\nIf [Rhyfelwr Adar Llwch Gwin] is present, [Rhyfelwr Adar Llwch Gwin] increases all allies' Extra Action DMG Bonus by 25% for 2 rounds.",
-            "descVi": "Buff diện rộng. Tăng DMG Bonus của toàn bộ phe ta thêm 50%, duy trì 2 round.\nNếu [Rhyfelwr Adar Llwch Gwin] đang có mặt, [Rhyfelwr Adar Llwch Gwin] tăng Extra Action DMG Bonus của toàn bộ phe ta thêm 25%, duy trì 2 round.",
-            "artEn": "The blessing passed down through generations, unchanged since its youth, will continue to be inherited.",
-            "artVi": "Phúc lành truyền qua bao thế hệ, vẫn nguyên vẹn từ thuở ban sơ, sẽ tiếp tục được kế thừa."
-          }
-        }
-      },
-      "3|": {
-        "nameEn": "Fight for Extra Treats",
-        "nameVi": "Fight for Extra Treats",
-        "descEn": "Self heal. Recovers (Glyndŵr's ATK x50%) HP. If [Rhyfelwr Adar Llwch Gwin] is not present, summons [Rhyfelwr Adar Llwch Gwin]; otherwise, uses rank 1 [Annwn's Blessing] and [Shadowless Hunter] once each in sequence (each is regarded as 1 extra action).",
-        "descVi": "Tự hồi máu. Hồi phục (ATK của Glyndŵr ×50%) HP. Nếu [Rhyfelwr Adar Llwch Gwin] chưa xuất hiện, triệu hồi [Rhyfelwr Adar Llwch Gwin]; nếu không, lần lượt sử dụng [Annwn's Blessing] và [Shadowless Hunter] hạng 1, mỗi thứ 1 lần (mỗi lần được tính là 1 Extra Action).",
-        "artEn": "Little warrior, this is merely a trial before a legendary journey!",
-        "artVi": "Chiến binh nhỏ, đây chỉ là một thử thách trước một hành trình huyền thoại!"
-      }
-    },
-    "insights": {
-      "1": {
-        "nameEn": "Silent Hunter",
-        "nameVi": "Silent Hunter",
-        "descEn": "Casting the Ultimate does not consume AP.\nWhen entering battle, Moxie +3.",
-        "descVi": "Thi triển Ultimate không tiêu hao AP.\nKhi vào trận, Moxie +3."
-      },
-      "2": {
-        "nameEn": "Silent Hunter II",
-        "nameVi": "Silent Hunter II",
-        "descEn": "When entering battle, ATK +5%.",
-        "descVi": "Khi vào trận, ATK +5%."
-      }
-    },
-    "portrays": {
-      "1": {
-        "descEn": "[Silent Hunter]: The Moxie gained when entering battle is increased to 5.",
-        "descVi": "[Silent Hunter]: Moxie nhận được khi vào trận tăng thành 5."
-      },
-      "2": {
-        "descEn": "[Fight for Extra Treats]: When [Rhyfelwr Adar Llwch Gwin] is present, the [Annwn's Blessing] and [Shadowless Hunter] used in sequence are increased to rank 2.",
-        "descVi": "[Fight for Extra Treats]: Khi có [Rhyfelwr Adar Llwch Gwin], [Annwn's Blessing] và [Shadowless Hunter] khi sử dụng liên tiếp được tăng lên hạng 2."
-      },
-      "3": {
-        "descEn": "[Shadowless Hunter]: When [Rhyfelwr Adar Llwch Gwin] is present, the additional Reality DMG dealt is increased to 160/240/400%.",
-        "descVi": "[Shadowless Hunter]: Khi có [Rhyfelwr Adar Llwch Gwin], Reality DMG gây thêm tăng thành 160%/240%/400%."
-      },
-      "4": {
-        "descEn": "[Annwn's Blessing]: When [Rhyfelwr Adar Llwch Gwin] is present, all allies' Extra Action DMG Bonus is increased to 30/40/50%.",
-        "descVi": "[Annwn's Blessing]: Khi có [Rhyfelwr Adar Llwch Gwin], Extra Action DMG Bonus của toàn bộ phe ta tăng thành 30%/40%/50%."
-      },
-      "5": {
-        "descEn": "[Fight for Extra Treats]: When [Rhyfelwr Adar Llwch Gwin] is present, the [Annwn's Blessing] and [Shadowless Hunter] used in sequence are increased to rank 3.",
-        "descVi": "[Fight for Extra Treats]: Khi có [Rhyfelwr Adar Llwch Gwin], [Annwn's Blessing] và [Shadowless Hunter] khi sử dụng liên tiếp được tăng lên hạng 3."
-      }
-    }
-  },
   "3160": {
     "nameEn": "Evelyn",
     "nameZh": "伊芙琳",
@@ -11190,6 +11091,327 @@
       "5": {
         "descEn": "[Odd-Flavor Conception]: additional Reality DMG dealt per cast of this incantation this round is increased to 1100%; [Truth Follows the Trail] / [Mind Reorganization]: Evelyn additionally gains rank-3 [Odd-Flavor Conception] rewritten as [Odd-Flavor Candy], and the maximum number of cards gained is increased to 3.",
         "descVi": "[Odd-Flavor Conception]: Reality DMG gây thêm cho mỗi lần thi triển incantation này trong round tăng thành 1100%; [Truth Follows the Trail] / [Mind Reorganization]: Evelyn nhận thêm [Odd-Flavor Conception] hạng 3 được Rewrite thành [Odd-Flavor Candy], số lượng tối đa có thể nhận tăng thành 3."
+      }
+    }
+  },
+  "3161": {
+    "nameEn": "Aisling",
+    "nameZh": "爱丝琳",
+    "nameVi": "Aisling",
+    "skills": {
+      "1|": {
+        "nameEn": "\"One, Two, Three\"",
+        "nameVi": "\"One, Two, Three\"",
+        "ranks": {
+          "1": {
+            "descEn": "1-target attack. Deals 200% Reality DMG to the target; this attack counts as a [Retribution];\nThen inflicts [Shared Feast] on the target.",
+            "descVi": "Tấn công đơn mục tiêu. Gây 200% Reality DMG lên mục tiêu; đòn tấn công này được tính là một [Retribution];\nSau đó giáng trạng thái [Shared Feast] lên mục tiêu.",
+            "artEn": "People walk the world.",
+            "artVi": "Người ta bước đi trên đời."
+          },
+          "2": {
+            "descEn": "1-target attack. Deals 300% Reality DMG to the target; this attack counts as a [Retribution];\nThen inflicts [Shared Feast] on the target.",
+            "descVi": "Tấn công đơn mục tiêu. Gây 300% Reality DMG lên mục tiêu; đòn tấn công này được tính là một [Retribution];\nSau đó giáng trạng thái [Shared Feast] lên mục tiêu.",
+            "artEn": "People walk the world—who gazes upon the path?",
+            "artVi": "Người ta bước đi trên đời—ai đang dõi nhìn con đường?"
+          },
+          "3": {
+            "descEn": "1-target attack. Deals 500% Reality DMG to the target; this attack counts as a [Retribution];\nThen inflicts [Shared Feast] on the target.",
+            "descVi": "Tấn công đơn mục tiêu. Gây 500% Reality DMG lên mục tiêu; đòn tấn công này được tính là một [Retribution];\nSau đó giáng trạng thái [Shared Feast] lên mục tiêu.",
+            "artEn": "People walk the world, and dreams follow along the path, pressed close to the footsteps of those who come. A road with no return.",
+            "artVi": "Người ta bước đi trên đời, giấc mơ theo sau trên lối nhỏ, bám sát dấu chân kẻ đến. Một con đường không có lối về."
+          }
+        }
+      },
+      "2|": {
+        "nameEn": "\"Do Not Look Back\"",
+        "nameVi": "\"Do Not Look Back\"",
+        "ranks": {
+          "1": {
+            "descEn": "1-target buff. Grants [Shared Feast] to 1 ally;\nand increases own Max HP by 12% (stacks up to 4 times);\nThen increases the Max HP of other allies by (Aisling's Max HP x12%) for 3 rounds.",
+            "descVi": "Buff đơn mục tiêu. Cấp [Shared Feast] cho 1 đồng minh;\nđồng thời tăng 12% Max HP của bản thân (cộng dồn tối đa 4 lần);\nSau đó tăng Max HP của các đồng minh khác thêm (Max HP của Aisling ×12%), duy trì 3 round.",
+            "artEn": "Peering into the depths of consciousness.",
+            "artVi": "Nhìn vào chiều sâu của ý thức."
+          },
+          "2": {
+            "descEn": "1-target buff. Grants [Shared Feast] to 1 ally;\nand increases own Max HP by 12% (stacks up to 4 times);\nThen increases the Max HP of other allies by (Aisling's Max HP x13%) for 3 rounds.",
+            "descVi": "Buff đơn mục tiêu. Cấp [Shared Feast] cho 1 đồng minh;\nđồng thời tăng 12% Max HP của bản thân (cộng dồn tối đa 4 lần);\nSau đó tăng Max HP của các đồng minh khác thêm (Max HP của Aisling ×13%), duy trì 3 round.",
+            "artEn": "Peering into the depths of consciousness, that soft twilight.",
+            "artVi": "Nhìn vào chiều sâu của ý thức, vùng chạng vạng dịu dàng ấy."
+          },
+          "3": {
+            "descEn": "1-target buff. Grants [Shared Feast] to 1 ally;\nand increases own Max HP by 12% (stacks up to 4 times);\nThen increases the Max HP of other allies by (Aisling's Max HP x14%) for 3 rounds.",
+            "descVi": "Buff đơn mục tiêu. Cấp [Shared Feast] cho 1 đồng minh;\nđồng thời tăng 12% Max HP của bản thân (cộng dồn tối đa 4 lần);\nSau đó tăng Max HP của các đồng minh khác thêm (Max HP của Aisling ×14%), duy trì 3 round.",
+            "artEn": "Peering into the depths of consciousness, that soft twilight. In a past not yet given form, joy and pain are equally formless.",
+            "artVi": "Nhìn vào chiều sâu của ý thức, vùng chạng vạng dịu dàng ấy. Trong quá khứ chưa thành hình, niềm vui và nỗi đau đều vô hình như nhau."
+          }
+        }
+      },
+      "3|": {
+        "nameEn": "Catching the Creatures of the Night",
+        "nameVi": "Catching the Creatures of the Night",
+        "descEn": "1-target attack. Deals 500% Reality DMG to the target; this attack counts as a [Retribution];\nGrants [Sweet Dreams Brew] to all allies for 2 rounds.",
+        "descVi": "Tấn công đơn mục tiêu. Gây 500% Reality DMG lên mục tiêu; đòn tấn công này được tính là một [Retribution];\nCấp [Sweet Dreams Brew] cho toàn bộ phe ta, duy trì 2 round.",
+        "artEn": "You draw near to life, this game so astonishing.",
+        "artVi": "Bạn đến gần sự sống, trò chơi kỳ diệu đến thế này."
+      }
+    },
+    "insights": {
+      "0": {
+        "nameEn": "Precognition",
+        "nameVi": "Precognition",
+        "descEn": "Accumulates [Bloodtithe] whenever the team loses HP;\nAfter a [Bloodtithe] ally attacks and breaks the target's Afflatus Guard, [Bloodtithe] +6, up to 1 time per round.",
+        "descVi": "Tích lũy [Bloodtithe] mỗi khi phe ta mất HP;\nSau khi đồng minh thuộc [Bloodtithe] tấn công và phá vỡ Afflatus Guard của mục tiêu, [Bloodtithe] +6, kích hoạt tối đa 1 lần mỗi round."
+      },
+      "1": {
+        "nameEn": "Dream of This World",
+        "nameVi": "Dream of This World",
+        "descEn": "Allied characters with [Shared Feast] gain DMG Bonus +30%; when casting the Ultimate, Aisling gains Moxie +1 and 1 stack of [Feast Tribute];\nEnemy characters with [Shared Feast] gain DMG Taken Reduction -30%; when casting the Ultimate, Aisling gains Moxie +1 and [\"Little Snack\"].",
+        "descVi": "Đồng minh có [Shared Feast] nhận DMG Bonus +30%; khi thi triển Ultimate, Aisling nhận Moxie +1 và 1 cộng dồn [Feast Tribute];\nKẻ địch có [Shared Feast] nhận DMG Taken Reduction -30%; khi thi triển Ultimate, Aisling nhận Moxie +1 và [\"Little Snack\"]."
+      },
+      "2": {
+        "nameEn": "Dream of This World II",
+        "nameVi": "Dream of This World II",
+        "descEn": "When entering battle, Max HP +5%.",
+        "descVi": "Khi vào trận, Max HP +5%."
+      },
+      "3": {
+        "nameEn": "Dream of This World III",
+        "nameVi": "Dream of This World III",
+        "descEn": "When entering battle, Moxie +3, and gains 1 stack of [Feast Tribute] and [\"Little Snack\"].",
+        "descVi": "Khi vào trận, Moxie +3, đồng thời nhận 1 cộng dồn [Feast Tribute] và [\"Little Snack\"]."
+      }
+    },
+    "portrays": {
+      "1": {
+        "descEn": "[Dream of This World]: The duration of [Continuous Action I] gained by Aisling when entering [Sin-Eating] is increased to 2 rounds;\n[Catching the Creatures of the Night]: Reality DMG dealt is increased to 800%; the ATK gained from stacks of [Feast Tribute] consumed, and from the total Max HP of all allies when [Sweet Dreams Brew] is added, is increased to 1.5%|3%.",
+        "descVi": "[Dream of This World]: Thời gian duy trì [Continuous Action I] mà Aisling nhận khi tiến vào [Sin-Eating] tăng thành 2 round;\n[Catching the Creatures of the Night]: Reality DMG gây ra tăng thành 800%; ATK nhận được theo số cộng dồn [Feast Tribute] tiêu hao và theo tổng Max HP toàn phe ta khi thêm [Sweet Dreams Brew] tăng thành 1.5%|3%."
+      },
+      "2": {
+        "descEn": "[Dream of This World]: The DMG Bonus buff / DMG Taken Reduction debuff on allied / enemy characters with [Shared Feast] is increased to 45%; [Bloodtithe] gained when [Sin-Eating] ends is increased to 3;\n[Catching the Creatures of the Night]: The Incantation Might, Ultimate Might and Critical Rate provided by [Sweet Dreams Brew] are increased to 20%; the rounds added by [\"Little Snack\"] are increased to 2.",
+        "descVi": "[Dream of This World]: Buff DMG Bonus / debuff DMG Taken Reduction lên đồng minh / kẻ địch có [Shared Feast] tăng thành 45%; [Bloodtithe] nhận được khi kết thúc [Sin-Eating] tăng thành 3;\n[Catching the Creatures of the Night]: Incantation Might, Ultimate Might và Critical Rate do [Sweet Dreams Brew] cung cấp tăng thành 20%; số round [\"Little Snack\"] cộng thêm tăng thành 2."
+      },
+      "3": {
+        "descEn": "[Precognition]: [Bloodtithe] gained when a [Bloodtithe] ally attacks and breaks the target's Afflatus Guard is increased to 9.",
+        "descVi": "[Precognition]: [Bloodtithe] nhận được khi đồng minh thuộc [Bloodtithe] tấn công và phá vỡ Afflatus Guard của mục tiêu tăng thành 9."
+      },
+      "4": {
+        "descEn": "[\"Do Not Look Back\"]: Each stack increases own Max HP by 30%; the maximum number of stacks is changed to 2; the duration of the Max HP increase on other allies is increased to 4 rounds.",
+        "descVi": "[\"Do Not Look Back\"]: Mỗi cộng dồn tăng 30% Max HP của bản thân; số cộng dồn tối đa đổi thành 2; thời gian duy trì Max HP tăng cho đồng minh khác tăng thành 4 round."
+      },
+      "5": {
+        "descEn": "[Dream of This World]: The number of [Shared Feast] that can exist on the field at the same time is increased to 2; the duration of entering [Sin-Eating] is reduced to 1 round.",
+        "descVi": "[Dream of This World]: Số [Shared Feast] có thể tồn tại đồng thời trên chiến trường tăng thành 2; thời gian duy trì khi tiến vào [Sin-Eating] giảm xuống 1 round."
+      }
+    }
+  },
+  "3163": {
+    "nameEn": "Glyndŵr",
+    "nameZh": "格林杜尔",
+    "nameVi": "Glyndŵr",
+    "skills": {
+      "1|": {
+        "nameEn": "Shadowless Hunter",
+        "nameVi": "Shadowless Hunter",
+        "ranks": {
+          "1": {
+            "descEn": "Mass attack. Deals 160% Reality DMG to 2 enemies.\nIf [Rhyfelwr Adar Llwch Gwin] is present, [Rhyfelwr Adar Llwch Gwin] performs 1 follow-up attack dealing 80% Reality DMG to the primary target and 1 random enemy. This follow-up attack is regarded as 1 extra action.",
+            "descVi": "Tấn công diện rộng. Gây 160% Reality DMG lên 2 kẻ địch.\nNếu [Rhyfelwr Adar Llwch Gwin] đang có mặt, [Rhyfelwr Adar Llwch Gwin] phát động 1 đòn tấn công tiếp theo, gây 80% Reality DMG lên mục tiêu chính và 1 kẻ địch ngẫu nhiên. Đòn tấn công tiếp theo này được tính là 1 extra action.",
+            "artEn": "A hawk's cry.",
+            "artVi": "Tiếng diều hâu kêu."
+          },
+          "2": {
+            "descEn": "Mass attack. Deals 240% Reality DMG to 2 enemies.\nIf [Rhyfelwr Adar Llwch Gwin] is present, [Rhyfelwr Adar Llwch Gwin] performs 1 follow-up attack dealing 120% Reality DMG to the primary target and 1 random enemy. This follow-up attack is regarded as 1 extra action.",
+            "descVi": "Tấn công diện rộng. Gây 240% Reality DMG lên 2 kẻ địch.\nNếu [Rhyfelwr Adar Llwch Gwin] đang có mặt, [Rhyfelwr Adar Llwch Gwin] phát động 1 đòn tấn công tiếp theo, gây 120% Reality DMG lên mục tiêu chính và 1 kẻ địch ngẫu nhiên. Đòn tấn công tiếp theo này được tính là 1 extra action.",
+            "artEn": "A hawk's cry, and the prey's throat is already crushed.",
+            "artVi": "Tiếng diều hâu kêu lên, và cổ họng con mồi đã bị nghiền nát."
+          },
+          "3": {
+            "descEn": "Mass attack. Deals 400% Reality DMG to 2 enemies.\nIf [Rhyfelwr Adar Llwch Gwin] is present, [Rhyfelwr Adar Llwch Gwin] performs 1 follow-up attack dealing 200% Reality DMG to the primary target and 1 random enemy. This follow-up attack is regarded as 1 extra action.",
+            "descVi": "Tấn công diện rộng. Gây 400% Reality DMG lên 2 kẻ địch.\nNếu [Rhyfelwr Adar Llwch Gwin] đang có mặt, [Rhyfelwr Adar Llwch Gwin] phát động 1 đòn tấn công tiếp theo, gây 200% Reality DMG lên mục tiêu chính và 1 kẻ địch ngẫu nhiên. Đòn tấn công tiếp theo này được tính là 1 extra action.",
+            "artEn": "A hawk's cry, and the prey's throat is already crushed before the wind arrives.",
+            "artVi": "Tiếng diều hâu kêu lên, và cổ họng con mồi đã bị nghiền nát trước khi cơn gió tới."
+          }
+        }
+      },
+      "2|": {
+        "nameEn": "Annwn's Blessing",
+        "nameVi": "Annwn's Blessing",
+        "ranks": {
+          "1": {
+            "descEn": "Mass buff. Increases all allies' DMG Bonus by 30% for 2 rounds.\nIf [Rhyfelwr Adar Llwch Gwin] is present, [Rhyfelwr Adar Llwch Gwin] increases all allies' Extra Action DMG Bonus by 15% for 2 rounds.",
+            "descVi": "Buff diện rộng. Tăng DMG Bonus của toàn bộ phe ta thêm 30%, duy trì 2 round.\nNếu [Rhyfelwr Adar Llwch Gwin] đang có mặt, [Rhyfelwr Adar Llwch Gwin] tăng Extra Action DMG Bonus của toàn bộ phe ta thêm 15%, duy trì 2 round.",
+            "artEn": "The clan's ancestral blessing passed down through generations.",
+            "artVi": "Phúc lành tổ tiên của bộ tộc truyền qua bao thế hệ."
+          },
+          "2": {
+            "descEn": "Mass buff. Increases all allies' DMG Bonus by 40% for 2 rounds.\nIf [Rhyfelwr Adar Llwch Gwin] is present, [Rhyfelwr Adar Llwch Gwin] increases all allies' Extra Action DMG Bonus by 20% for 2 rounds.",
+            "descVi": "Buff diện rộng. Tăng DMG Bonus của toàn bộ phe ta thêm 40%, duy trì 2 round.\nNếu [Rhyfelwr Adar Llwch Gwin] đang có mặt, [Rhyfelwr Adar Llwch Gwin] tăng Extra Action DMG Bonus của toàn bộ phe ta thêm 20%, duy trì 2 round.",
+            "artEn": "The clan's ancestral blessing passed down through generations, unchanged since its feathers were tender.",
+            "artVi": "Phúc lành tổ tiên của bộ tộc truyền qua bao thế hệ, vẫn nguyên vẹn từ khi lông còn non."
+          },
+          "3": {
+            "descEn": "Mass buff. Increases all allies' DMG Bonus by 50% for 2 rounds.\nIf [Rhyfelwr Adar Llwch Gwin] is present, [Rhyfelwr Adar Llwch Gwin] increases all allies' Extra Action DMG Bonus by 25% for 2 rounds.",
+            "descVi": "Buff diện rộng. Tăng DMG Bonus của toàn bộ phe ta thêm 50%, duy trì 2 round.\nNếu [Rhyfelwr Adar Llwch Gwin] đang có mặt, [Rhyfelwr Adar Llwch Gwin] tăng Extra Action DMG Bonus của toàn bộ phe ta thêm 25%, duy trì 2 round.",
+            "artEn": "The blessing passed down through generations, unchanged since its youth, will continue to be inherited.",
+            "artVi": "Phúc lành truyền qua bao thế hệ, vẫn nguyên vẹn từ thuở ban sơ, sẽ tiếp tục được kế thừa."
+          }
+        }
+      },
+      "3|": {
+        "nameEn": "Fight for Extra Treats",
+        "nameVi": "Fight for Extra Treats",
+        "descEn": "Self heal. Recovers (Glyndŵr's ATK x50%) HP. If [Rhyfelwr Adar Llwch Gwin] is not present, summons [Rhyfelwr Adar Llwch Gwin]; otherwise, uses rank 1 [Annwn's Blessing] and [Shadowless Hunter] once each in sequence (each is regarded as 1 extra action).",
+        "descVi": "Tự hồi máu. Hồi phục (ATK của Glyndŵr ×50%) HP. Nếu [Rhyfelwr Adar Llwch Gwin] chưa xuất hiện, triệu hồi [Rhyfelwr Adar Llwch Gwin]; nếu không, lần lượt sử dụng [Annwn's Blessing] và [Shadowless Hunter] hạng 1, mỗi thứ 1 lần (mỗi lần được tính là 1 Extra Action).",
+        "artEn": "Little warrior, this is merely a trial before a legendary journey!",
+        "artVi": "Chiến binh nhỏ, đây chỉ là một thử thách trước một hành trình huyền thoại!"
+      }
+    },
+    "insights": {
+      "1": {
+        "nameEn": "Silent Hunter",
+        "nameVi": "Silent Hunter",
+        "descEn": "Casting the Ultimate does not consume AP.\nWhen entering battle, Moxie +3.",
+        "descVi": "Thi triển Ultimate không tiêu hao AP.\nKhi vào trận, Moxie +3."
+      },
+      "2": {
+        "nameEn": "Silent Hunter II",
+        "nameVi": "Silent Hunter II",
+        "descEn": "When entering battle, ATK +5%.",
+        "descVi": "Khi vào trận, ATK +5%."
+      }
+    },
+    "portrays": {
+      "1": {
+        "descEn": "[Silent Hunter]: The Moxie gained when entering battle is increased to 5.",
+        "descVi": "[Silent Hunter]: Moxie nhận được khi vào trận tăng thành 5."
+      },
+      "2": {
+        "descEn": "[Fight for Extra Treats]: When [Rhyfelwr Adar Llwch Gwin] is present, the [Annwn's Blessing] and [Shadowless Hunter] used in sequence are increased to rank 2.",
+        "descVi": "[Fight for Extra Treats]: Khi có [Rhyfelwr Adar Llwch Gwin], [Annwn's Blessing] và [Shadowless Hunter] khi sử dụng liên tiếp được tăng lên hạng 2."
+      },
+      "3": {
+        "descEn": "[Shadowless Hunter]: When [Rhyfelwr Adar Llwch Gwin] is present, the additional Reality DMG dealt is increased to 160/240/400%.",
+        "descVi": "[Shadowless Hunter]: Khi có [Rhyfelwr Adar Llwch Gwin], Reality DMG gây thêm tăng thành 160%/240%/400%."
+      },
+      "4": {
+        "descEn": "[Annwn's Blessing]: When [Rhyfelwr Adar Llwch Gwin] is present, all allies' Extra Action DMG Bonus is increased to 30/40/50%.",
+        "descVi": "[Annwn's Blessing]: Khi có [Rhyfelwr Adar Llwch Gwin], Extra Action DMG Bonus của toàn bộ phe ta tăng thành 30%/40%/50%."
+      },
+      "5": {
+        "descEn": "[Fight for Extra Treats]: When [Rhyfelwr Adar Llwch Gwin] is present, the [Annwn's Blessing] and [Shadowless Hunter] used in sequence are increased to rank 3.",
+        "descVi": "[Fight for Extra Treats]: Khi có [Rhyfelwr Adar Llwch Gwin], [Annwn's Blessing] và [Shadowless Hunter] khi sử dụng liên tiếp được tăng lên hạng 3."
+      }
+    }
+  },
+  "3167": {
+    "nameEn": "Bozzetto",
+    "nameZh": "波泽蒂",
+    "nameVi": "Bozzetto",
+    "skills": {
+      "1|": {
+        "nameEn": "Mud Mixing",
+        "nameVi": "Mud Mixing",
+        "ranks": {
+          "1": {
+            "descEn": "Mass attack. Consumes 20% of own current HP, deals 320% Reality DMG to 2 enemies; this attack counts as a [Retribution]; the [Bloodtithe] gained from this HP loss is increased by an additional 80%.",
+            "descVi": "Tấn công diện rộng. Tiêu hao 20% HP hiện tại của bản thân, gây 320% Reality DMG lên 2 kẻ địch; đòn tấn công này được tính là một [Retribution]; lượng [Bloodtithe] nhận được từ lần mất HP này tăng thêm 80%.",
+            "artEn": "Instinct leads the way.",
+            "artVi": "Làm theo phản xạ bản năng."
+          },
+          "2": {
+            "descEn": "Mass attack. Consumes 30% of own current HP, deals 450% Reality DMG to 2 enemies; this attack counts as a [Retribution]; the [Bloodtithe] gained from this HP loss is increased by an additional 80%.",
+            "descVi": "Tấn công diện rộng. Tiêu hao 30% HP hiện tại của bản thân, gây 450% Reality DMG lên 2 kẻ địch; đòn tấn công này được tính là một [Retribution]; lượng [Bloodtithe] nhận được từ lần mất HP này tăng thêm 80%.",
+            "artEn": "Instinct leads the way, kicking up the earth.",
+            "artVi": "Làm theo phản xạ bản năng, hất tung đất bùn."
+          },
+          "3": {
+            "descEn": "Mass attack. Consumes 50% of own current HP, deals 650% Reality DMG to 2 enemies; this attack counts as a [Retribution]; the [Bloodtithe] gained from this HP loss is increased by an additional 80%.",
+            "descVi": "Tấn công diện rộng. Tiêu hao 50% HP hiện tại của bản thân, gây 650% Reality DMG lên 2 kẻ địch; đòn tấn công này được tính là một [Retribution]; lượng [Bloodtithe] nhận được từ lần mất HP này tăng thêm 80%.",
+            "artEn": "Instinct leads the way, kicking up the earth and treating the enemy to a \"mud bath\".",
+            "artVi": "Làm theo phản xạ bản năng, hất tung đất bùn, đáp lễ kẻ địch bằng một trận \"tắm bùn\"."
+          }
+        }
+      },
+      "2|": {
+        "nameEn": "What the Earth Hides",
+        "nameVi": "What the Earth Hides",
+        "ranks": {
+          "1": {
+            "descEn": "Self buff. Grants self 1 stack of [Mud Guard] for 3 rounds.",
+            "descVi": "Tự cường hóa. Giúp bản thân nhận 1 cộng dồn [Mud Guard], duy trì 3 round.",
+            "artEn": "Finding what lies buried in the mud is never easy.",
+            "artVi": "Tìm thứ chôn vùi trong bùn chưa bao giờ dễ."
+          },
+          "2": {
+            "descEn": "Self buff. Grants self 2 stacks of [Mud Guard] for 3 rounds.",
+            "descVi": "Tự cường hóa. Giúp bản thân nhận 2 cộng dồn [Mud Guard], duy trì 3 round.",
+            "artEn": "Finding what lies buried in the mud is never easy, but she has always been patient.",
+            "artVi": "Tìm thứ chôn vùi trong bùn chưa bao giờ dễ, nhưng cô luôn kiên nhẫn."
+          },
+          "3": {
+            "descEn": "Self buff. Grants self 3 stacks of [Mud Guard] for 3 rounds.",
+            "descVi": "Tự cường hóa. Giúp bản thân nhận 3 cộng dồn [Mud Guard], duy trì 3 round.",
+            "artEn": "Finding what lies buried in the mud is never easy, but she has always been patient—and quite good at it.",
+            "artVi": "Tìm thứ chôn vùi trong bùn chưa bao giờ dễ, nhưng cô luôn kiên nhẫn—và quả thực rất có tài trong việc này."
+          }
+        }
+      },
+      "3|": {
+        "nameEn": "The Golem Speaks in Silence",
+        "nameVi": "The Golem Speaks in Silence",
+        "descEn": "Mass attack. Deals 960% Reality DMG to all enemies; this attack counts as a [Retribution];\nFor every [Malleable Clay] held when attacking, this attack gains an additional 4% Ultimate Might and 50% Reality DMG, and deals an additional 50% Reality DMG to the main target; after attacking, removes all [Malleable Clay]; destroys all of Bozzetto's [Mud Mixing] and [What the Earth Hides] in the Spelldock, and for each one destroyed, self gains 1 [Malleable Clay].",
+        "descVi": "Tấn công diện rộng. Gây 960% Reality DMG lên toàn bộ kẻ địch; đòn tấn công này được tính là một [Retribution];\nMỗi [Malleable Clay] đang giữ khi tấn công sẽ giúp đòn này tăng thêm 4% Ultimate Might và 50% Reality DMG, đồng thời gây thêm 50% Reality DMG lên mục tiêu chính; sau khi tấn công, loại bỏ toàn bộ [Malleable Clay]; phá hủy toàn bộ [Mud Mixing] và [What the Earth Hides] của Bozzetto trong Spelldock, mỗi cái bị phá hủy giúp bản thân nhận 1 [Malleable Clay].",
+        "artEn": "Let the quiet speak for the silent; let the silent act for the quiet.",
+        "artVi": "Để kẻ ít lời lên tiếng thay người lặng thinh; để người lặng thinh hành động thay kẻ ít lời."
+      }
+    },
+    "insights": {
+      "0": {
+        "nameEn": "Precognition",
+        "nameVi": "Precognition",
+        "descEn": "Accumulates [Bloodtithe] whenever the team loses HP;\nEach time self loses HP, gains 1 [Malleable Clay] at the end of the round, triggering up to 2 times per round;\nDoes not gain the Ultimate; at the start of the round, if self holds at least 8 [Malleable Clay], gains the Ultimate; the Ultimate does not count toward the hand limit.",
+        "descVi": "Tích lũy [Bloodtithe] mỗi khi phe ta mất HP;\nMỗi lần bản thân mất HP, nhận 1 [Malleable Clay] khi kết thúc round, kích hoạt tối đa 2 lần mỗi round;\nKhông nhận Ultimate; khi bắt đầu round, nếu bản thân có ít nhất 8 [Malleable Clay] thì nhận Ultimate; Ultimate không tính vào giới hạn bài trên tay."
+      },
+      "1": {
+        "nameEn": "From the Mudflats",
+        "nameVi": "From the Mudflats",
+        "descEn": "At the end of the round, consumes [Bloodtithe] to convert as much of own Moxie as possible into [Malleable Clay]: every 10 [Bloodtithe] converts 1 Moxie into 1 [Malleable Clay];\nAfter casting the Ultimate, self enters [Hidden Mudflats] for 2 rounds; after leaving [Hidden Mudflats], gains 1 [Malleable Clay].",
+        "descVi": "Khi kết thúc round, tiêu hao [Bloodtithe] để chuyển hóa tối đa Moxie của bản thân thành [Malleable Clay]: mỗi 10 [Bloodtithe] đổi 1 Moxie thành 1 [Malleable Clay];\nSau khi thi triển Ultimate, bản thân tiến vào [Hidden Mudflats] trong 2 round; sau khi thoát khỏi [Hidden Mudflats], nhận 1 [Malleable Clay]."
+      },
+      "2": {
+        "nameEn": "From the Mudflats II",
+        "nameVi": "From the Mudflats II",
+        "descEn": "When entering battle, DMG Dealt +8%.",
+        "descVi": "Khi vào trận, Damage Dealt +8%."
+      },
+      "3": {
+        "nameEn": "From the Mudflats III",
+        "nameVi": "From the Mudflats III",
+        "descEn": "When entering battle, gains 1 Moxie and 2 [Malleable Clay], Max HP +20%.",
+        "descVi": "Khi vào trận, nhận 1 Moxie và 2 [Malleable Clay], Max HP +20%."
+      }
+    },
+    "portrays": {
+      "1": {
+        "descEn": "[Mud Mixing]: Reality DMG dealt at incantation rank 1/2/3 is increased to 500%/650%/900%.",
+        "descVi": "[Mud Mixing]: Reality DMG gây ra ở hạng Incantation 1/2/3 tăng thành 500%/650%/900%."
+      },
+      "2": {
+        "descEn": "[What the Earth Hides]: [Mud Guard]'s DMG Bonus is increased to 18%.",
+        "descVi": "[What the Earth Hides]: DMG Bonus của [Mud Guard] tăng thành 18%."
+      },
+      "3": {
+        "descEn": "[From the Mudflats III]: Moxie gained when entering battle is increased to 2, and [Malleable Clay] gained is increased to 4.",
+        "descVi": "[From the Mudflats III]: Moxie nhận khi vào trận tăng thành 2, [Malleable Clay] nhận được tăng thành 4."
+      },
+      "4": {
+        "descEn": "[The Golem Speaks in Silence]: Reality DMG dealt is increased to 1200%; the Ultimate Might bonus per [Malleable Clay] held is increased to 8%, the Reality DMG bonus to 80%, and the additional Reality DMG dealt to the main target to 80%.",
+        "descVi": "[The Golem Speaks in Silence]: Reality DMG gây ra tăng thành 1200%; Ultimate Might cộng thêm cho mỗi [Malleable Clay] đang giữ tăng thành 8%, Reality DMG cộng thêm tăng thành 80%, Reality DMG gây thêm lên mục tiêu chính tăng thành 80%."
+      },
+      "5": {
+        "descEn": "[From the Mudflats]: [Malleable Clay] gained after leaving [Hidden Mudflats] is increased to 2.",
+        "descVi": "[From the Mudflats]: Số [Malleable Clay] nhận được sau khi thoát khỏi [Hidden Mudflats] tăng thành 2."
       }
     }
   },
