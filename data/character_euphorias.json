@@ -79,11 +79,11 @@
   "37": [
     {
       "name": {
-        "en": "Never Divided by the World",
+        "en": "The Indivisible Prime",
         "zh": "不曾为世界整除",
-        "tw": "N/A",
-        "jp": "N/A",
-        "kr": "N/A"
+        "tw": "不曾為世界整除",
+        "jp": "世界に整除されざる者",
+        "kr": "세상에 나누어떨어진 적 없는 수"
       },
       "id": 306601,
       "tags": ["Pursuit"],
@@ -109,44 +109,44 @@
         {
           "rank": 1,
           "description": {
-            "en": "[Calculation of Genesis] gains a new effect: Self gains the Pursuit Skill Set [Reductio ad Absurdum]; when entering battle, gains [Pursuit Scope] and fills 2 [Star Pursuit Points];\n[Supplementary Formula] gains a new effect: Fills 1 [Star Pursuit Point] (triggers at most once per round).",
+            "en": "[Calculation of Genesis] New Effects: Gains the Pursuit skill set [Reductio ad Absurdum]. When entering battle, gains [Pursuit Scope] and [Star Pursuit Point] +2.\n[Supplementary Formula] New Effects: Grants [Star Pursuit Point] +1 (triggers up to 1 time per round).",
             "zh": "【本源的运算】新增效果：自身获得洞知技能组【归谬】；进入战斗时，获得【洞知眼】并填充2个【星系洞知点】；\n【补充算式】新增效果：填充1个【星系洞知点】（每回合最多生效1次）",
-            "tw": "N/A",
-            "jp": "N/A",
-            "kr": "N/A",
+            "tw": "【本源的運算】新增效果：自身獲得洞知技能組【歸謬】；進入戰鬥時，獲得【洞知眼】並填充2個【星系洞知點】；\n【補充算式】新增效果：填充1個【星系洞知點】（每回合最多生效1次）",
+            "jp": "自身が洞見スキルセット【帰謬】を獲得する。\n【源の運算】に効果追加：バトル開始時、【炯眼】を獲得し、【洞見ポイント・星】を2点チャージする。\n【補充数式】に効果追加：【洞見ポイント・星】を1点チャージする。（1ターンにつき最大1回まで発動）",
+            "kr": "[기원의 연산]추가 효과: 자신이 간파 스킬 조합 [반증] 획득. 전투 진입 시 [간파의 눈]을 획득하고 [천체 간파 포인트] 2개 충전.\n[추가 산식] 추가 효과: [천체 간파 포인트] 1개 충전(턴마다 최대 1회 적용)",
             "vi": "[Calculation of Genesis] nhận hiệu ứng mới: Bản thân nhận Pursuit Skill Set [Reductio ad Absurdum]; khi vào trận, nhận [Pursuit Scope] và lấp đầy 2 [Star Pursuit Point];\n[Supplementary Formula] nhận hiệu ứng mới: Lấp đầy 1 [Star Pursuit Point] (mỗi round tối đa kích hoạt 1 lần)."
           }
         },
         {
           "rank": 2,
           "description": {
-            "en": "[Calculation of Genesis]'s condition for gaining Eureka changes from \"after self casts an Incantation / after another ally takes an extra action\" to \"after any ally acts.\"",
+            "en": "[Calculation of Genesis]: Instead of gaining Eureka after using an incantation or another ally performs an extra action, now gains Eureka after any allied action.",
             "zh": "【本源的运算】获取灵光的条件从自身使用咒语/其他友方额外行动后，变为任意己方角色行动后",
-            "tw": "N/A",
-            "jp": "N/A",
-            "kr": "N/A",
+            "tw": "【本源的運算】獲取靈光的條件從自身使用咒語/其他友方額外行動後，變為任意己方角色行動後",
+            "jp": "【源の運算】ひらめきの獲得条件が「自身のスペルの使用時/味方の追加行動後」から、「任意の味方キャラの行動後」に変更される。",
+            "kr": "[기원의 연산]신기한 빛을 획득하는 조건이 자신의 주문 사용/다른 아군의 추가 행동 후에서 아군 캐릭터 행동 후로 변경",
             "vi": "Điều kiện nhận Eureka của [Calculation of Genesis] thay đổi từ \"sau khi bản thân thi triển Incantation / sau khi đồng minh khác thực hiện Extra Action\" thành \"sau khi bất kỳ nhân vật phe ta hành động\"."
           }
         },
         {
           "rank": 3,
           "description": {
-            "en": "[Triangulation] deals additional Mental DMG/Genesis DMG equal to 100% of the base value, and at Incantation rank 1/2/3, additionally grants self 1/1/2 stack(s) of [Enlightenment];\n[Curve Mapping] deals additional Mental DMG/Genesis DMG equal to 100% of the base value, and grants [Sturdiness] to all allies;\n[Supplementary Formula] deals additional Mental DMG/Genesis DMG equal to 150% of the base value.",
+            "en": "[Triangulation] now deals an additional (base Mental/Genesis DMG x100%) Mental/Genesis DMG and grants an additional 1/1/2 stacks of [Enlightenment] to 37 at rank 1/2/3.\n[Curve Mapping] now deals an additional (base Mental/Genesis DMG x100%) Mental/Genesis DMG and grants [Sturdiness] to all allies.\n[Supplementary Formula] now deals an additional (base Mental/Genesis DMG x150%) Mental/Genesis DMG.",
             "zh": "【三角正论】额外造成相当于基础值100%的精神创伤/本源创伤，在咒语1/2/3阶时额外赋予自身1/1/2层【启迪】；\n【曲线映射】额外造成相当于基础值100%的精神创伤/本源创伤，并为己方全体赋予【坚固】；\n【补充算式】额外造成相当于基础值150%的精神创伤/本源创伤",
-            "tw": "N/A",
-            "jp": "N/A",
-            "kr": "N/A",
+            "tw": "【三角正論】額外造成相當於基礎值100%的精神創傷/本源創傷，在咒語1/2/3階時額外賦予自身1/1/2層【啟迪】；\n【曲線映射】額外造成相當於基礎值100%的精神創傷/本源創傷，並為己方全體賦予【堅固】；\n【補充算式】額外造成相當於基礎值150%的精神創傷/本源創傷",
+            "jp": "【三角の正論】は追加で同量のメンタルダメージとジェネシスダメージを与える。スペルランク1/2/3の時、自身が追加で【啓発】を1/1/2スタック獲得する。\n【曲線の投影】は追加で同量のメンタルダメージとジェネシスダメージを与え、味方全員に【強固】を付与するようになる。\n【補充数式】が追加で元のダメージの150%分のメンタルダメージとジェネシスダメージを与える。",
+            "kr": "[삼각이론]추가로 기본값 100%에 해당하는 정신 피해/고정 피해를 주고 주문 1/2/3단계 시 추가로 자신에게 [깨우침] 1/1/2스택 부여.\n[곡선 사상]추가로 기본값 100%에 해당하는 정신 피해/고정 피해를 주고 모든 아군에게 [견고] 부여.\n[추가 산식] 추가로 기본값 150%에 해당하는 정신 피해/고정 피해를 줌",
             "vi": "[Triangulation] gây thêm Mental DMG/Genesis DMG bằng 100% giá trị cơ bản, và ở Incantation hạng 1/2/3, còn giúp bản thân nhận 1/1/2 cộng dồn [Enlightenment];\n[Curve Mapping] gây thêm Mental DMG/Genesis DMG bằng 100% giá trị cơ bản, và cấp [Sturdiness] cho toàn bộ phe ta;\n[Supplementary Formula] gây thêm Mental DMG/Genesis DMG bằng 150% giá trị cơ bản."
           }
         },
         {
           "rank": 4,
           "description": {
-            "en": "[Numeral Perception] is no longer a stackable buff; it becomes an ATK increase equal to 20% of 37's ATK, capped at 500.\n[Kingdom of Geometry]'s [Numeral Perception] granted to all allies becomes 2 rounds; gains a new effect: self gains [Continuous Action I] for 2 rounds.\n[Calculation of Genesis], when entering battle, changes its Critical Rate increase to affect all allies, with an additional Critical Rate increase equal to 50% of the base value, and gains a new effect: self Moxie +3, self Eureka cap +5, and all allied [Pursuit] characters' Ultimates no longer count toward the Spelldock Draw Limit.",
+            "en": "[Numeral Perception] no longer stacks. Instead, it now grants ATK +(37's ATK x20%), up to 500.\n[Kingdom of Geometry] now grants [Numeral Perception] to all allies for 2 rounds and grants [Continuous Action I] to 37 for 2 rounds.\n[Calculation of Genesis]: The Critical Rate bonus when entering battle now grants Critical Rate +(base Critical Rate bonus x150%) to all allies instead. New Effects: Gains Moxie +3 and Max Eureka +5. All [Pursuit] allies' Ultimates do not take up the allied Incantation Limit.",
             "zh": "【数维的感知】不再是可叠层增益，变为获得相当于37攻击*20%的攻击，最多不超过500；\n【数与几何的王国】赋予己方全体【数维的感知】变为2回合，新增效果：使自身获得【连续行动Ⅰ】状态2回合；\n【本源的运算】进入战斗时，暴击率提升范围变为己方全体，并额外提升相当于基础值50%的暴击率，新增效果：使自身激情+3，灵光上限+5，并且己方全体【洞知】角色至终的仪式不占咒语获取数量上限",
-            "tw": "N/A",
-            "jp": "N/A",
-            "kr": "N/A",
+            "tw": "【數維的感知】不再是可疊層增益，變為獲得相當於37攻擊*20%的攻擊，最多不超過500；\n【數與幾何的王國】賦予己方全體【數維的感知】變為2回合，新增效果：使自身獲得【連續行動Ⅰ】狀態2回合；\n【本源的運算】進入戰鬥時，暴擊率提升範圍變為己方全體，並額外提升相當於基礎值50%的暴擊率，新增效果：使自身激情+3，靈光上限+5，並且己方全體【洞知】角色至終的儀式不占咒語獲取數量上限",
+            "jp": "【次元の感知】はスタック不可になり、効果が「攻撃力が37の攻撃力×20%分アップする（最大500まで）」になる。\n【数字と幾何学の国】が味方全員に付与する【次元の感知】が2ターンになる。さらに効果追加：自身が2ターンの【連続行動Ⅰ】を獲得する。\n【源の運算】バトル開始時、クリティカル率上昇効果が味方全員に付与されるようになり、その効果量が元の1.5倍になる。さらに効果追加：自身のMP+3、ひらめき上限数+5、【洞見】系味方キャラのアルティメットは毎ターンのスペル獲得上限に含まれない。",
+            "kr": "[수차원의 감각]은 중첩 버프가 아닌 37 공격력 20%에 해당하는 공격력 획득으로 변경, 최대 500.\n[숫자와 기하학의 왕국]모든 아군에게 부여하는 [수차원의 감각] 2턴으로 변경, 추가 효과: 자신이 2턴간 [연속 행동Ⅰ] 상태 진입\n[기원의 연산]전투 진입 시 치명타율 증가 범위가 모든 아군으로 변경되고, 추가로 기본값 50%에 해당하는 치명타율 증가, 추가 효과: 자신의 열정 +3, 신기한 빛 최대치 +5, 모든 아군 [간파] 캐릭터의 최종 술식이 주문 획득 수량 최대치에 포함되지 않음",
             "vi": "[Numeral Perception] không còn là buff cộng dồn; nó trở thành lượng ATK tăng thêm bằng 20% ATK của 37, tối đa 500.\n[Numeral Perception] mà [Kingdom of Geometry] cấp cho toàn bộ phe ta kéo dài thành 2 round; nhận hiệu ứng mới: bản thân nhận [Continuous Action I], duy trì 2 round.\n[Calculation of Genesis] khi vào trận đổi phạm vi tăng Critical Rate sang toàn bộ phe ta, tăng thêm Critical Rate bằng 50% giá trị cơ bản, và nhận hiệu ứng mới: bản thân Moxie +3, giới hạn Eureka +5, và Ultimate của toàn bộ nhân vật [Pursuit] phe ta không còn chiếm Giới hạn rút Incantation."
           }
         }
@@ -155,55 +155,55 @@
         {
           "p1": {
             "description": {
-              "en": "[Calculation of Genesis]: When entering battle, the Critical Rate increase for all allies is increased to 60%; the Moxie gained is increased to 5.\n[Kingdom of Geometry]: [Numeral Perception]'s duration is increased to 3 rounds; [Continuous Action I]'s duration is increased to 3 rounds.",
+              "en": "[Calculation of Genesis]: When entering battle, now grants Critical Rate +60% to all allies and gains Moxie +5.\n[Kingdom of Geometry] now grants [Numeral Perception] for 3 rounds and [Continuous Action I] for 3 rounds.",
               "zh": "【本源的运算】进入战斗时，使己方全体暴击率提升至60%，获得激情提升至5；\n【数与几何的王国】【数维的感知】持续回合数提升至3回合，【连续行动Ⅰ】持续回合数提升至3回合",
-              "tw": "N/A",
-              "jp": "N/A",
-              "kr": "N/A"
+              "tw": "【本源的運算】進入戰鬥時，使己方全體暴擊率提升至60%，獲得激情提升至5；\n【數與幾何的王國】【數維的感知】持續回合數提升至3回合，【連續行動Ⅰ】持續回合數提升至3回合",
+              "jp": "【源の運算】バトル開始時、味方全員のクリティカル率上昇効果が60%になり、自身のMPが+5になる。\n【数字と幾何学の国】【次元の感知】の持続ターン数が3ターンになり、【連続行動Ⅰ】の持続ターン数が3ターンになる。",
+              "kr": "[기원의 연산]전투 진입 시 모든 아군 치명타율 60%로 증가, 획득하는 열정 5포인트로 증가.\n[숫자와 기하학의 왕국][수차원의 감각] 지속 턴 수 3턴으로 증가, [연속 행동Ⅰ] 지속 턴 수 3턴으로 증가"
             }
           }
         },
         {
           "p2": {
             "description": {
-              "en": "[Calculation of Genesis]: [Supplementary Formula]'s Mental DMG dealt is increased to 450%; the additional Genesis DMG is increased to (self ATK x150%).\n[Calculation of Genesis]'s Pursuit Skill Set [Reductio ad Absurdum] is enhanced:\n[Pursuit Ability-1]: During [Full Pursuit], the decrease to all enemies' Pursuit DMG Taken Reduction becomes 70%, and the decrease to their overall DMG Taken Reduction becomes 70%;\n[Pursuit Incantation]'s Mental DMG dealt is increased to 900%; [Dichotomy Paradox]'s coefficient is increased to 60%.",
+              "en": "[Calculation of Genesis]: [Supplementary Formula] now deals 450% Mental DMG plus (ATK x150%) Genesis DMG.\n[Calculation of Genesis] [Reductio ad Absurdum]:\n[Pursuit Ability 1]: During [Full Pursuit], now inflicts Pursuit DMG Reduction -70% and DMG Taken Reduction -70% on all enemies.\n[Pursuit Incantation] now deals 900% Mental DMG. [Dichotomy Paradox] now adds (the attack's DMG dealt x60%) Static Genesis DMG to allied Pursuit Incantations.",
               "zh": "【本源的运算】【补充算式】造成的精神创伤提升至450%；附加的本源创伤提升至自身攻击*150%；\n【本源的运算】洞知技能组【归谬】强化：\n【洞知能力-1】【弱点洞穿】期间，令敌方全体洞知受创减免降低效果变为70%，受创减免降低效果变为70%；\n【洞知咒语】造成的精神创伤提升至900%，【两分悖论】系数提升至60%",
-              "tw": "N/A",
-              "jp": "N/A",
-              "kr": "N/A"
+              "tw": "【本源的運算】【補充算式】造成的精神創傷提升至450%；附加的本源創傷提升至自身攻擊*150%；\n【本源的運算】洞知技能組【歸謬】強化：\n【洞知能力-1】【弱點洞穿】期間，令敵方全體洞知受創減免降低效果變為70%，受創減免降低效果變為70%；\n【洞知咒語】造成的精神創傷提升至900%，【二分法悖論】係數提升至60%",
+              "jp": "【源の運算】【補充数式】の与えるメンタルダメージが450%にアップし、追加で与えるジェネシスダメージが自身の攻撃力×150%分にアップする。\n洞見スキルセット【帰謬】が強化：\n【洞見能力-1】【炯眼開眼】段階中、敵全員の洞見ダメージ軽減の低下効果が70%になり、ダメージ軽減の低下効果が70%になる。\n【洞見スペル】の与えるメンタルダメージが900%にアップし、【二分法のパラドックス】の係数が60%にアップする。",
+              "kr": "[기원의 연산][추가 산식] 주는 정신 피해 450%로 증가. 추가된 고정 피해가 자신 공격력×150%로 증가.\n[기원의 연산]간파 스킬 조합 [반증] 강화:\n[간파 능력 -1] [약점 간파] 시간 동안 모든 적군 간파 피해 감면 감소 효과 70%로 변경, 피해 감면 감소 효과 70%로 변경.\n[간파 주문]이 주는 정신 피해 900%로 증가, [양분 역설] 계수 60%로 증가"
             }
           }
         },
         {
           "p3": {
             "description": {
-              "en": "[Kingdom of Geometry]: [Enlightenment] granted is increased to 3 stacks; the Eureka self gains is increased to 3; [Numeral Perception]'s ATK increase is increased to 24% of 37's ATK, with the cap increased to 600.\n[Triangulation]: At Incantation rank 1/2/3, the Mental DMG dealt is increased to 300%/450%/750%, and the additional Genesis DMG is increased to 100%/150%/250%.\n[Curve Mapping]: At Incantation rank 1/2/3, the Mental DMG dealt is increased to 160%/240%/400%, the additional Genesis DMG is increased to 100%/150%/250%, and it additionally grants 1 stack of [Sturdiness].",
+              "en": "[Kingdom of Geometry] now grants 3 stacks of [Enlightenment] and Eureka +3. [Numeral Perception] now grants ATK +(37's ATK x24%), up to 600.\n[Triangulation] now deals 300%/450%/750% Mental DMG plus 100%/150%/250% Genesis DMG at rank 1/2/3.\n[Curve Mapping] now deals 160%/240%/400% Mental DMG plus 100%/150%/250% Genesis DMG at rank 1/2/3 and grants 1 additional stack of [Sturdiness].",
               "zh": "【数与几何的王国】赋予的【启迪】提升至3层，使自身获得灵光提升至3，【数维的感知】攻击提升至37攻击的24%，上限提升至600；\n【三角正论】在1/2/3阶时，造成的精神创伤提升至300%/450%/750%，附加的本源创伤提升至100%/150%/250%；\n【曲线映射】在1/2/3阶时，造成的精神创伤提升至160%/240%/400%，附加的本源创伤提升至100%/150%/250%，额外赋予1层【坚固】；",
-              "tw": "N/A",
-              "jp": "N/A",
-              "kr": "N/A"
+              "tw": "【數與幾何的王國】賦予的【啟迪】提升至3層，使自身獲得靈光提升至3，【數維的感知】攻擊提升至37攻擊的24%，上限提升至600；\n【三角正論】在1/2/3階時，造成的精神創傷提升至300%/450%/750%，附加的本源創傷提升至100%/150%/250%；\n【曲線映射】在1/2/3階時，造成的精神創傷提升至160%/240%/400%，附加的本源創傷提升至100%/150%/250%，額外賦予1層【堅固】；",
+              "jp": "【数字と幾何学の国】が付与する【啓発】が3スタックになり、自身のひらめきが+3になる。【次元の感知】の攻撃力転換率が24%になり、上限が600になる。\n【三角の正論】ランク1/2/3の時、与えるメンタルダメージが300%/450%/750%にアップし、追加で与えるジェネシスダメージが100%/150%/250%にアップする。\n【曲線の投影】ランク1/2/3の時、与えるメンタルダメージが160%/240%/400%にアップし、追加で与えるジェネシスダメージが100%/150%/250%にアップし、さらに追加で【強固】を1スタック付与する。",
+              "kr": "[숫자와 기하학의 왕국]부여하는 [깨우침]이 3스택까지 증가, 자신이 획득하는 신기한 빛이 3으로 증가, [수차원의 감각] 공격력이 37 공격력의 24%로 증가, 최대치 600으로 증가.\n[삼각이론]1/2/3단계 시 주는 정신 피해 300%/450%/750%로 증가, 부여되는 고정 피해가 100%/150%/250%로 증가. \n[곡선 사상]1/2/3단계 시 주는 정신 피해 160%/240%/400%로 증가, 부여되는 고정 피해가 100%/150%/250%로 증가, 추가로 [견고] 1스택 부여."
             }
           }
         },
         {
           "p4": {
             "description": {
-              "en": "[Calculation of Genesis]: [Supplementary Formula]'s Mental DMG dealt is increased to 600%; the additional Genesis DMG is increased to (self ATK x200%).\n[Triangulation], [Kingdom of Geometry]: [Enlightenment]'s effect of increasing Incantations' additional Genesis DMG is increased to 200%.",
+              "en": "[Calculation of Genesis]: [Supplementary Formula] now deals 600% Mental DMG plus (ATK x200%) Genesis DMG.\n[Triangulation] [Kingdom of Geometry]: [Enlightenment] now grants Genesis DMG Dealt +200% to additional Genesis DMG from incantations.",
               "zh": "【本源的运算】【补充算式】造成的精神创伤提升至600%；附加的本源创伤提升至自身攻击*200%；\n【三角正论】【数与几何的王国】【启迪】令咒语附加本源伤害提高效果提升至200%",
-              "tw": "N/A",
-              "jp": "N/A",
-              "kr": "N/A"
+              "tw": "【本源的運算】【補充算式】造成的精神創傷提升至600%；附加的本源創傷提升至自身攻擊*200%；\n【三角正論】【數與幾何的王國】【啟迪】令咒語附加本源傷害提高效果提升至200%",
+              "jp": "【源の運算】【補充数式】の与えるメンタルダメージが600%にアップし、追加で与えるジェネシスダメージが自身の攻撃力×200%分にアップする。\n【三角の正論】【数字と幾何学の国】【啓発】によるジェネシスダメージの上昇効果が200%になる。",
+              "kr": "[기원의 연산][추가 산식] 주는 정신 피해 600%로 증가. 추가 고정 피해 증가가 자신의 공격×200%로 증가.\n[삼각이론][숫자와 기하학의 왕국][깨우침]이 주문에 부여하는 고정 피해 증가 효과 200%로 증가"
             }
           }
         },
         {
           "p5": {
             "description": {
-              "en": "[Kingdom of Geometry]: The Eureka self gains is increased to 4.\n[Calculation of Genesis]'s Pursuit Skill Set [Reductio ad Absurdum] is enhanced:\n[Pursuit Ability-1]: During [Full Pursuit], the decrease to all enemies' Pursuit DMG Taken Reduction becomes 100%, and the decrease to their overall DMG Taken Reduction becomes 100%;\n[Pursuit Incantation]'s Mental DMG dealt is increased to 1000%; [Dichotomy Paradox]'s coefficient is increased to 80%.",
+              "en": "[Kingdom of Geometry] now grants Eureka +4.\n[Calculation of Genesis] [Reductio ad Absurdum]:\n[Pursuit Ability 1]: During [Full Pursuit], now inflicts Pursuit DMG Reduction -100% and DMG Taken Reduction -100% on all enemies.\n[Pursuit Incantation] now deals 1000% Mental DMG. [Dichotomy Paradox] now adds (the attack's DMG dealt x80%) Static Genesis DMG to allied Pursuit Incantations.",
               "zh": "【数与几何的王国】使自身获得灵光提升至4；\n【本源的运算】洞知技能组【归谬】强化：\n【洞知能力-1】【弱点洞穿】期间，令敌方全体洞知受创减免降低效果变为100%，受创减免降低效果变为100%；\n【洞知咒语】造成的精神创伤提升至1000%，【两分悖论】系数提升至80%",
-              "tw": "N/A",
-              "jp": "N/A",
-              "kr": "N/A"
+              "tw": "【數與幾何的王國】使自身獲得靈光提升至4；\n【本源的運算】洞知技能組【歸謬】強化：\n【洞知能力-1】【弱點洞穿】期間，令敵方全體洞知受創減免降低效果變為100%，受創減免降低效果變為100%；\n【洞知咒語】造成的精神創傷提升至1000%，【二分法悖論】係數提升至80%",
+              "jp": "【数字と幾何学の国】自身のひらめきが+4になる。\n洞見スキルセット【帰謬】が強化：\n【洞見能力-1】【炯眼開眼】段階中、敵全員の洞見ダメージ軽減の低下効果が100%になり、ダメージ軽減の低下効果が100%になる。\n【洞見スペル】の与えるメンタルダメージが1000%にアップし、【二分法のパラドックス】の係数が80%にアップする。",
+              "kr": "[숫자와 기하학의 왕국]자신이 획득하는 신기한 빛이 4로 증가.\n[기원의 연산]간파 스킬 조합 [반증] 강화:\n[간파 능력 -1] [약점 간파] 시간 동안 모든 적군 간파 피해 감면 감소 효과 100%로 변경, 피해 감면 감소 효과 100%로 변경.\n[간파 주문]이 주는 정신 피해 1000%로 증가, [양분 역설] 계수 80%로 증가"
             }
           }
         }
@@ -300,44 +300,44 @@
         {
           "p2": {
             "description": {
-              "en": "[Justice] now deals 240%/335%/600% Reality DMG at rank 1/2/3 and grants 10/12/14 stacks of [Ceremonious: Ultimate Might] after attacking.",
-              "zh": "【公义】在咒语1/2/3阶时，造成的现实创伤提升至240/335/600%，攻击后获得的【礼仪：仪式威力】层数提升至10/12/14",
-              "tw": "【公義】在咒語1/2/3階時，造成的現實創傷提升至240/335/600%，攻擊後獲得的【禮儀：儀式威力】層數提升至10/12/14",
-              "jp": "【正義】スペルランク1/2/3の時、与えるリアルダメージがそれぞれ240/335/600%にアップし、攻撃後、獲得する【礼儀・ULT威力】のスタック数が10/12/14スタックになる。",
-              "kr": "[정의] 주문 1/2/3단계 시 주는 현실 피해 240/335/600%까지 증가, 공격 후 획득하는 [예의: 술식 위력] 스택 수 10/12/14까지 증가"
+              "en": "[Justice] now deals 480%/670%/1200% Reality DMG at rank 1/2/3 and grants 10/12/14 stacks of [Ceremonious: Ultimate Might] after attacking.",
+              "zh": "【公义】在咒语1/2/3阶时，造成的现实创伤提升至480/670/1200%，攻击后获得的【礼仪：仪式威力】层数提升至10/12/14",
+              "tw": "【公義】在咒語1/2/3階時，造成的現實創傷提升至480/670/1200%，攻擊後獲得的【禮儀：儀式威力】層數提升至10/12/14",
+              "jp": "【正義】スペルランク1/2/3の時、与えるリアルダメージがそれぞれ480%/670%/1200%にアップし、攻撃後、獲得する【礼儀・ULT威力】のスタック数が10/12/14スタックになる。",
+              "kr": "[정의] 주문 1/2/3단계 시 주는 현실 피해 480/670/1200%로 증가. 공격 후 획득하는 [예의: 술식 위력] 스택 수 10/12/14까지 증가"
             }
           }
         },
         {
           "p3": {
             "description": {
-              "en": "[After AD 778] now deals an additional (base Reality DMG x80%) Reality DMG per enemy present and an additional (base Reality DMG x160%) Reality DMG per enemy present when manually cast.",
-              "zh": "【公元七七八年后】基于敌方单位数量的现实创伤提升至基础现实创伤的80%，主动释放时基于敌方数量的现实创伤提升至基础现实创伤的160%",
-              "tw": "【西元七七八年後】基於敵方單位數量的現實創傷提升至基礎現實創傷的80%，主動釋放時基於敵方數量的現實創傷提升至基礎現實創傷的160%",
-              "jp": "敵1体につき、【西暦７７８年後】が追加で元のダメージの80%分のリアルダメージを与えるようになる。自ら発動した場合は160%になる。",
-              "kr": "[서기 778년 후] 적군 유닛 수에 따라 주는 현실 피해가 기본 현실 피해의 80%까지 증가, 직접 시전 시 적군 수에 따라 주는 현실 피해가 기본 현실 피해의 160%까지 증가"
+              "en": "[After AD 778] now deals an additional (base Reality DMG x440%) Reality DMG per enemy present and an additional (base Reality DMG x880%) Reality DMG per enemy present when manually cast.",
+              "zh": "【公元七七八年后】基于敌方单位数量的现实创伤提升至440%，主动释放时基于敌方数量的现实创伤提升至基础现实创伤的880%",
+              "tw": "【西元七七八年後】基於敵方單位數量的現實創傷提升至440%，主動釋放時基於敵方數量的現實創傷提升至基礎現實創傷的880%",
+              "jp": "敵1体につき、【西暦７７８年後】が追加で440%のリアルダメージを与えるようになる。自ら発動した場合は880%になる。",
+              "kr": "[서기 778년 후] 적군 유닛 수에 따라 주는 현실 피해가 440%로 증가, 직접 시전 시 적군 수에 따라 주는 현실 피해가 기본 현실 피해의 880%까지 증가"
             }
           }
         },
         {
           "p4": {
             "description": {
-              "en": "[Glory] now deals 200%/200%/300% Reality DMG at rank 1/2/3 and grants 10/12/14 stacks of [Ceremonious: Critical DMG] after attacking.",
-              "zh": "【荣耀】在咒语1/2/3阶时，造成的现实创伤提升至200/200/300%，攻击后获得的【礼仪：暴击创伤】层数提升至10/12/14",
-              "tw": "【榮耀】在咒語1/2/3階時，造成的現實創傷提升至200/200/300%，攻擊後獲得的【禮儀：暴擊創傷】層數提升至10/12/14",
-              "jp": "【栄光】スペルランク1/2/3の時、与えるリアルダメージがそれぞれ200/200/300%にアップし、攻撃後、獲得する【礼儀・CRダメージ】のスタック数が10/12/14スタックになる。",
-              "kr": "[영광] 주문 1/2/3단계 시 주는 현실 피해 200/200/300%까지 증가, 공격 후 획득하는 [예의: 치명타 피해] 스택 수 10/12/14까지 증가"
+              "en": "[Glory] now deals 400%/400%/600% Reality DMG at rank 1/2/3 and grants 10/12/14 stacks of [Ceremonious: Critical DMG] after attacking.",
+              "zh": "【荣耀】在咒语1/2/3阶时，造成的现实创伤提升至400/400/600%，攻击后获得的【礼仪：暴击创伤】层数提升至10/12/14",
+              "tw": "【榮耀】在咒語1/2/3階時，造成的現實創傷提升至400/400/600%，攻擊後獲得的【禮儀：暴擊創傷】層數提升至10/12/14",
+              "jp": "【栄光】スペルランク1/2/3の時、与えるリアルダメージがそれぞれ400%/400%/600%にアップし、攻撃後、獲得する【礼儀・CRダメージ】のスタック数が10/12/14スタックになる。",
+              "kr": "[영광] 주문 1/2/3단계 시 주는 현실 피해 400/400/600%로 증가. 공격 후 획득하는 [예의: 치명타 피해] 스택 수 10/12/14까지 증가"
             }
           }
         },
         {
           "p5": {
             "description": {
-              "en": "[After AD 778] now deals 650% Reality DMG and grants 3 stacks of [Rousing Morale] to all allies if it defeats an enemy.",
-              "zh": "【公元七七八年后】造成的现实创伤提升至650%，释放后若击败敌人，赋予己方全体【激昂】层数提升至3",
-              "tw": "【西元七七八年後】造成的現實創傷提升至650%，釋放後若擊敗敵人，賦予己方全體【激昂】層數提升至3",
-              "jp": "【西暦７７８年後】の与えるリアルダメージが650%にアップする。この攻撃で敵を撃破した場合、味方全員に付与する【激昂】が3スタックになる。",
-              "kr": "[서기 778년 후] 주는 현실 피해 650%까지 증가, 시전 후 적군을 처치할 경우 모든 아군에게 부여하는 [격앙] 스택 수 3까지 증가"
+              "en": "[After AD 778] now deals 650% Reality DMG, deals an additional (base Reality DMG x520%) Reality DMG per enemy present, deals an additional (base Reality DMG x1040%) Reality DMG per enemy present when manually cast, and grants 3 stacks of [Rousing Morale] to all allies if it defeats an enemy.",
+              "zh": "【公元七七八年后】造成的现实创伤提升至650%，基于敌方单位数量的现实创伤提升至520%，主动释放时基于敌方数量的现实创伤提升至基础现实创伤的1040%；释放后若击败敌人，赋予己方全体【激昂】层数提升至3",
+              "tw": "【西元七七八年後】造成的現實創傷提升至650%，基於敵方單位數量的現實創傷提升至520%，主動釋放時基於敵方數量的現實創傷提升至基礎現實創傷的1040%；釋放後若擊敗敵人，賦予己方全體【激昂】層數提升至3",
+              "jp": "【西暦７７８年後】の与えるリアルダメージが650%にアップし、敵1体につき、追加で520%のリアルダメージを与えるようになる。自ら発動した場合は1040%になる。この攻撃で敵を撃破した場合、味方全員に付与する【激昂】が3スタックになる。",
+              "kr": "[서기 778년 후] 주는 현실 피해 650%로 증가, 적군 유닛 수에 따라 주는 현실 피해가 520%로 증가, 직접 시전 시 적군 수에 따라 주는 현실 피해가 기본 현실 피해의 1040%까지 증가. 시전 후 적 처치 시 자신에게 부여하는 [격앙] 스택 3으로 증가"
             }
           }
         }
@@ -653,11 +653,11 @@
   "Beryl": [
     {
       "name": {
-        "en": "A Moment of Shimmering Fate",
+        "en": "A Shimmering Instant of Fate",
         "zh": "一刻命运粼粼",
-        "tw": "N/A",
-        "jp": "N/A",
-        "kr": "N/A"
+        "tw": "一刻命運粼粼",
+        "jp": "波立つ運命の瞬間",
+        "kr": "반짝이는 운명의 순간"
       },
       "id": 313401,
       "tags": ["Lingering Glow"],
@@ -683,44 +683,44 @@
         {
           "rank": 1,
           "description": {
-            "en": "[Nothing Unexpected]'s [Vision] stacks granted are additionally increased by 100% of the original base amount, and grants [Foresight] for 2 rounds.",
+            "en": "[Nothing Unexpected] now grants an additional (base number of stacks x100%) stacks of [Vision] and grants [Prevision] for 2 rounds.",
             "zh": "【无惊喜一刻】获得的【预见】层数额外提升原基础的100%，并获得【前瞻】，持续2回合",
-            "tw": "N/A",
-            "jp": "N/A",
-            "kr": "N/A",
+            "tw": "【無驚喜一刻】獲得的【預見】層數額外提升原基礎的100%，並獲得【前瞻】，持續2回合",
+            "jp": "【到来すべき瞬間】で獲得する【予見】が元の2倍になり、さらに2ターンの【先見】を獲得する。",
+            "kr": "[예견된 모든 순간]획득한 [예견] 스택이 추가로 기존 기본 수치의 100%로 증가하고, [선견] 획득, 2턴간 지속",
             "vi": "Lượng cộng dồn [Vision] mà [Nothing Unexpected] cấp tăng thêm 100% lượng cơ bản ban đầu, và cấp [Foresight], duy trì 2 round."
           }
         },
         {
           "rank": 2,
           "description": {
-            "en": "[Clairvoyant Prism] gains new effects:\n[Emanation of Blue]: Consumes 3 stacks of [Vision]; when [Destined Doom] is cast this round, deals additional Mental DMG equal to 35% of the original base Mental DMG, up to 1/2/3 times at Incantation rank 1/2/3; and at the end of the round, self Moxie +1.\n[Emanation of Purple]: Extends [Foresight]'s duration by 1/1/2 round(s); consumes 3 stacks of [Vision]; when [Destined Doom] is cast this round, for every point of [Lingering Glow], deals additional Mental DMG equal to 100% of the original additional Mental DMG per point of [Lingering Glow], up to 1/2/3 times at Incantation rank 1/2/3, and at the end of the round, self Moxie +1.\n[Emanation of Green]: Consumes 3 stacks of [Vision]; when [Destined Doom] is cast this round at rank 1/2/3, deals additional Mental DMG equal to 150% of the original additional Mental DMG at rank 1/2/3, up to 1/2/3 times at Incantation rank 1/2/3, and at the end of the round, self Moxie +1.",
+            "en": "[Clairvoyant Prism] New Effects:\n[Emanation of Blue]: Consumes 3 stacks of [Vision] to enable [Destined Doom] to deal an additional (original base Mental DMG x35%) Mental DMG for the round, up to 1/2/3 times at rank 1/2/3. At the end of the round, gains Moxie +1.\n[Emanation of Purple]: Extends the duration of [Prevision] by 1/1/2 rounds. Consumes 3 stacks of [Vision] to increase [Destined Doom]'s additional Mental DMG dealt for each point of [Lingering Glow] by 100%, up to 1/2/3 times at rank 1/2/3. At the end of the round, gains Moxie +1.\n[Emanation of Green]: Consumes 3 stacks of [Vision] to increase rank 1/2/3 [Destined Doom]'s additional Mental DMG dealt by 150%, up to 1/2/3 times at rank 1/2/3. At the end of the round, gains Moxie +1.",
             "zh": "【各色流溢】新增效果：\n【蓝色流溢】：消耗3层【预见】，使本回合释放【劫数难逃】时，额外造成原基础精神创伤35%的精神创伤，在咒语1/2/3阶时，至多可消耗1/2/3次；并在本回合结束时使自身激情+1\n【紫色流溢】：使【前瞻】持续时间延长1/1/2回合；消耗3层【预见】，使本回合释放【劫数难逃】时，每有1点【余辉】，额外造成原每1点【余辉】额外造成的精神创伤100%的精神创伤，在咒语1/2/3阶时，至多可消耗1/2/3次，并在本回合结束时使自身激情+1\n【绿色流溢】：消耗3层【预见】，使本回合【劫数难逃】在1/2/3阶时，额外造成原在1/2/3阶时额外造成精神创伤150%的精神创伤，在咒语1/2/3阶时，至多消耗1/2/3次，并在本回合结束时使自身激情+1",
-            "tw": "N/A",
-            "jp": "N/A",
-            "kr": "N/A",
+            "tw": "【各色流溢】新增效果：\n【藍色流溢】：消耗3層【預見】，使本回合釋放【劫數難逃】時，額外造成原基礎精神創傷35%的精神創傷，在咒語1/2/3階時，至多可消耗1/2/3次；並在本回合結束時使自身激情+1\n【紫色流溢】：使【前瞻】持續時間延長1/1/2回合；消耗3層【預見】，使本回合釋放【劫數難逃】時，每有1點【餘輝】，額外造成原每1點【餘輝】額外造成的精神創傷100%的精神創傷，在咒語1/2/3階時，至多可消耗1/2/3次，並在本回合結束時使自身激情+1\n【綠色流溢】：消耗3層【預見】，使本回合【劫數難逃】在1/2/3階時，額外造成原在1/2/3階時額外造成精神創傷150%的精神創傷，在咒語1/2/3階時，至多消耗1/2/3次，並在本回合結束時使自身激情+1",
+            "jp": "【水晶のエマネーション】に効果追加：\n【青色のエマネーション】：【予見】を3スタック消費し、当該ターン中に発動する【逃れられぬ宿命】【逃れられぬ宿命・青】は追加で元のダメージの35%分のメンタルダメージを与える（スペルランク1/2/3の時、最大1/2/3回まで重複発動可能）。さらに当該ターン終了時、自身のMP+1。\n【紫色のエマネーション】：【先見】の持続ターン数+1/1/2。【予見】を3スタック消費し、当該ターン中に発動する【逃れられぬ宿命】は【残光】1点につき、追加で同量のメンタルダメージを与える（スペルランク1/2/3の時、最大1/2/3回まで重複発動可能）。さらに当該ターン終了時、自身のMP+1。\n【緑色のエマネーション】：【予見】を3スタック消費し、当該ターン中に発動する【逃れられぬ宿命】は追加で元の追加ダメージの150%分のメンタルダメージを与える（スペルランク1/2/3の時、最大1/2/3回まで重複発動可能）。さらに当該ターン終了時、自身のMP+1。",
+            "kr": "[각색의 오버플로] 추가 효과:\n[블루 오버플로]: [예견] 3스택을 소모해 해당 턴에 [정해진 액운] 시전 시 기존의 기본 정신 피해 35%의 정신 피해를 줌, 주문 1/2/3단계 시 최대 1/2/3회 소모 가능. 해당 턴 종료 시 자신의 열정 +1\n[퍼플 오버플로]: [선견] 지속 시간 1/1/2턴 연장. [예견] 3스택을 소모해 해당 턴에 [정해진 액운] 시전 시 [여광] 1포인트가 있을 때마다 기존 [여광] 1포인트당 추가로 준 정신 피해 100%의 정신 피해를 줌, 주문 1/2/3단계 시 최대 1/2/3회 소모 가능하고, 해당 턴 종료 시 자신의 열정 +1\n[그린 오버플로]: [예견] 3스택을 소모해 해당 턴의 [정해진 액운]이 1/2/3단계일 시 추가로 기존 1/2/3 단계 시 준 정신 피해 150%의 정신 피해를 줌, 주문 1/2/3단계 시 최대 1/2/3회 소모 가능하고, 해당 턴 종료 시 자신의 열정 +1",
             "vi": "[Clairvoyant Prism] nhận hiệu ứng mới:\n[Emanation of Blue]: Tiêu hao 3 cộng dồn [Vision]; khi [Destined Doom] được thi triển trong round này, gây thêm Mental DMG bằng 35% Mental DMG cơ bản ban đầu, tối đa 1/2/3 lần ở Incantation hạng 1/2/3; và khi kết thúc round, bản thân Moxie +1.\n[Emanation of Purple]: Kéo dài thời lượng [Foresight] thêm 1/1/2 round; tiêu hao 3 cộng dồn [Vision]; khi [Destined Doom] được thi triển trong round này, với mỗi điểm [Lingering Glow], gây thêm Mental DMG bằng 100% lượng Mental DMG bổ sung ban đầu trên mỗi điểm [Lingering Glow], tối đa 1/2/3 lần ở Incantation hạng 1/2/3, và khi kết thúc round, bản thân Moxie +1.\n[Emanation of Green]: Tiêu hao 3 cộng dồn [Vision]; khi [Destined Doom] được thi triển trong round này ở hạng 1/2/3, gây thêm Mental DMG bằng 150% lượng Mental DMG bổ sung ban đầu ở hạng 1/2/3, tối đa 1/2/3 lần ở Incantation hạng 1/2/3, và khi kết thúc round, bản thân Moxie +1."
           }
         },
         {
           "rank": 3,
           "description": {
-            "en": "[A Shimmering Night]'s Mental DMG dealt is increased, equal to 100% of the base Mental DMG, and gains a new effect: this attack is affected by 100% Incantation Might; when attacking, for every point of [Lingering Glow], deals an additional 2% Mental DMG; after attacking, self gains 10 stacks of [Vision].\n[Prism Mirror] gains a new effect: When entering battle, self gains 10 stacks of [Vision].",
+            "en": "[A Shimmering Night] now deals an additional (base Mental DMG x100%) Mental DMG and gains new effects: This attack benefits from Incantation Might at a 100% rate. For each point of [Lingering Glow], deals an additional 2% Mental DMG. After attacking, gains 10 stacks of [Vision].\n[Prism Mirror] New Effect: When entering battle, gains 10 stacks of [Vision].",
             "zh": "【波光粼粼之夜】造成精神创伤提升，相当于基础精神创伤的100%，并新增效果：本次攻击受到100%术法威力影响，攻击时每有1点【余辉】，额外造成2%精神创伤；攻击后使自身获得10层【预见】；\n【多重折射】新增效果：进入战斗时，使自身获得10层【预见】",
-            "tw": "N/A",
-            "jp": "N/A",
-            "kr": "N/A",
+            "tw": "【波光粼粼之夜】造成精神創傷提升，相當於基礎精神創傷的100%，並新增效果：本次攻擊受到100%術法威力影響，攻擊時每有1點【餘輝】，額外造成2%精神創傷；攻擊後使自身獲得10層【預見】；\n【多重折射】新增效果：進入戰鬥時，使自身獲得10層【預見】",
+            "jp": "【湖光の夜】は追加で同量のメンタルダメージを与える。さらに効果追加：この攻撃時、スペル威力の100%分がダメージ計算に含まれる。攻撃時、【残光】1点につき、追加で2%のメンタルダメージを与える。攻撃後、自身が【予見】を10スタック獲得する。\n【多重屈折】に効果追加：バトル開始時、自身が【予見】を10スタック獲得する。",
+            "kr": "[반짝이는 밤]주는 정신 피해가 기본 정신 피해 100%만큼 증가하고, 효과가 추가됨: 이번 공격은 100% 마법 위력 영향을 받으며 공격 시 [여광] 1포인트당 추가로 정신 피해를 2% 줌. 공격 후 자신이 [예견] 10스택 획득.\n[다중 굴절]추가 효과: 전투 진입 시 자신이 [예견] 10스택 획득",
             "vi": "Lượng Mental DMG mà [A Shimmering Night] gây ra được tăng thêm bằng 100% Mental DMG cơ bản, và nhận hiệu ứng mới: đòn tấn công này nhận ảnh hưởng từ Incantation Might với tỷ lệ 100%; khi tấn công, với mỗi điểm [Lingering Glow], gây thêm 2% Mental DMG; sau khi tấn công, bản thân nhận 10 cộng dồn [Vision].\n[Prism Mirror] nhận hiệu ứng mới: Khi vào trận, bản thân nhận 10 cộng dồn [Vision]."
           }
         },
         {
           "rank": 4,
           "description": {
-            "en": "[Destined Doom]'s Mental DMG dealt is increased, equal to 20% of the base Mental DMG; for every stack of [Vision] held, this attack's ATK is increased by 0.2%, counting up to 20 stacks.",
+            "en": "[Destined Doom] now deals an additional (base Mental DMG x20%) Mental DMG. For each stack of [Vision], this attack gains ATK +0.2% (counting up to 20 stacks).",
             "zh": "【劫数难逃】造成精神创伤提升，相当于基础精神创伤的20%，每有1层【预见】，本次攻击的攻击力提升0.2%，至多计入20层",
-            "tw": "N/A",
-            "jp": "N/A",
-            "kr": "N/A",
+            "tw": "【劫數難逃】造成精神創傷提升，相當於基礎精神創傷的20%，每有1層【預見】，本次攻擊的攻擊力提升0.2%，至多計入20層",
+            "jp": "【逃れられぬ宿命】は追加で元のダメージの20%分のメンタルダメージを与え、【予見】1スタックにつき、この攻撃時の攻撃力が0.2%アップする（最大20スタックまでカウントされる）。",
+            "kr": "[정해진 액운] 주는 정신 피해가 기본 정신 피해 20%만큼 증가, [예견] 1스택당 이번 공격 공격력 0.2% 증가, 최대 20스택까지 적용",
             "vi": "Lượng Mental DMG mà [Destined Doom] gây ra được tăng thêm bằng 20% Mental DMG cơ bản; với mỗi cộng dồn [Vision] đang có, ATK của đòn tấn công này tăng thêm 0.2%, tính tối đa 20 cộng dồn."
           }
         }
@@ -882,11 +882,11 @@
     },
     {
       "name": {
-        "en": "Hanging by a Thread, Yet Full of Zest",
+        "en": "Risking It All is the Spice of Life",
         "zh": "命悬一线，滋味盎然",
-        "tw": "N/A",
-        "jp": "N/A",
-        "kr": "N/A"
+        "tw": "命懸一線，滋味盎然",
+        "jp": "絶体絶命こそ最高のスパイス",
+        "kr": "절체절명의 순간, 피어나는 짜릿함"
       },
       "id": 303202,
       "tags": ["Shift"],
@@ -912,44 +912,44 @@
         {
           "rank": 1,
           "description": {
-            "en": "[Hot Sauce Expert]'s Insight I gains a new effect:\nMoxie is replaced by Thread Points; self skills that gain benefits based on Moxie are changed to gain benefits based on Thread Points instead. The Ultimate no longer counts toward the Spelldock Draw Limit.\nAt the start of the round, generates 1 [Thread: Heaven's Fortune] at a random position other than self's own position (up to 4 Threads may exist at each position).\n[Victorious General] gains a new effect: Shifts self 1 position forward after casting.\n[Outdoor Superstar] gains a new effect: Shifts self 1 position backward after casting.",
-            "zh": "【辣酱专家】洞悉Ⅰ新增效果：\n激情点替换为脉络点，基于激情点获得收益的自身技能改为基于脉络点获得收益，至终的仪式不占己方咒语获取数量上限；\n回合开始时，在自身位置以外的随机位置生成1点【脉络：天赐之财】（每个位置至多存在4点脉络点）\n【全胜将军】新增效果：释放后，向前位移1位\n【户外明星】新增效果：释放后，向后位移1位",
-            "tw": "N/A",
-            "jp": "N/A",
-            "kr": "N/A",
+            "en": "[Hot Sauce Expert] Insight I New Effects:\nReplaces Moxie with Nexus Points. Centurion's Moxie-based skill effects now scale off of Nexus Points instead. Ultimate does not take up the allied Incantation Limit.\nAt the start of the round, generates 1 [Nexus: Heaven's Fortune] at a random position other than Centurion's current position (each position can hold up to 4 Nexus Objects at a time).\n[Victorious General] New Effect: Shifts 1 position forward.\n[Outdoor Superstar] New Effect: Shifts 1 position backward.",
+            "zh": "【辣酱专家】洞悉Ⅰ新增效果：\n激情点替换为脉络点，基于激情点获得收益的自身技能改为基于脉络点获得收益，至终的仪式不占己方咒语获取数量上限；\n回合开始时，在自身位置以外的随机位置生成1个【脉络：天赐之财】（每个位置至多存在4个脉络）\n【全胜将军】新增效果：释放后，向前位移1位\n【户外明星】新增效果：释放后，向后位移1位",
+            "tw": "【辣醬專家】洞悉Ⅰ新增效果：\n激情點替換為脈絡點，基於激情點獲得收益的自身技能改為基於脈絡點獲得收益，至終的儀式不占己方咒語獲取數量上限；\n回合開始時，在自身位置以外的隨機位置生成1個【脈絡：天賜之財】（每個位置至多存在4個脈絡）\n【全勝將軍】新增效果：釋放後，向前位移1位\n【戶外明星】新增效果：釋放後，向後位移1位",
+            "jp": "【チリソースマスター】洞察Ⅰに効果追加：\nMPの代わりに脈絡ポイントを獲得する。これまでMPに基づいていた効果は、脈絡ポイントを参照するようになる。また、アルティメットは毎ターンのスペル獲得上限に含まれない。\nターン開始時、自身の位置を除くランダムな位置に【脈絡アイテム：天から賜りし富】を1個生成する（各位置に存在できる脈絡アイテムは最大4個まで）。\n【全勝将軍】に効果追加：発動後、自身が1つ前の位置に移動する。\n【アウトドア・スター】に効果追加：発動後、自身が1つ後ろの位置に移動する。",
+            "kr": "[핫소스 전문가]통찰Ⅰ 추가 효과: \n열정 포인트가 맥 포인트로 교체, 열정 포인트를 기반으로 효과를 획득하던 자신의 스킬은 맥 포인트를 기반으로 획득하도록 변경, 최종 술식은 아군 주문 획득 수량 최대치에 포함되지 않음\n턴 시작 시 자신의 위치 외 랜덤 위치에 [맥: 하늘이 내린 재물] 1개 생성(위치마다 최대 4개 맥 생성)\n[백전백승 장군]추가 효과: 시전 후 앞으로 1칸 이동\n[아웃도어 스타]추가 효과: 시전 후 뒤로 1칸 이동",
             "vi": "Insight I của [Hot Sauce Expert] nhận hiệu ứng mới:\nMoxie được thay bằng Thread Point; các kỹ năng của bản thân nhận lợi ích dựa trên Moxie được đổi thành nhận lợi ích dựa trên Thread Point. Ultimate không còn chiếm Giới hạn rút Incantation.\nKhi bắt đầu round, tạo 1 [Thread: Heaven's Fortune] tại vị trí ngẫu nhiên không phải vị trí của bản thân (mỗi vị trí có thể tồn tại tối đa 4 Thread).\n[Victorious General] nhận hiệu ứng mới: Dịch chuyển bản thân về trước 1 vị trí sau khi thi triển.\n[Outdoor Superstar] nhận hiệu ứng mới: Dịch chuyển bản thân về sau 1 vị trí sau khi thi triển."
           }
         },
         {
           "rank": 2,
           "description": {
-            "en": "[Victorious General]'s effect is enhanced: Deals additional Reality DMG equal to 100% of the base Reality DMG.\n[Outdoor Superstar]'s effect is enhanced: Deals additional Reality DMG equal to 100% of the base Reality DMG.",
+            "en": "[Victorious General] Enhancement: Deals an additional (base Reality DMG x100%) Reality DMG.\n[Outdoor Superstar] Enhancement: Deals an additional (base Reality DMG x100%) Reality DMG.",
             "zh": "【全胜将军】效果增强：额外造成基于基础现实创伤100%的现实创伤\n【户外明星】效果增强：额外造成基于基础现实创伤100%的现实创伤",
-            "tw": "N/A",
-            "jp": "N/A",
-            "kr": "N/A",
+            "tw": "【全勝將軍】效果增強：額外造成基於基礎現實創傷100%的現實創傷\n【戶外明星】效果增強：額外造成基於基礎現實創傷100%的現實創傷",
+            "jp": "【全勝将軍】は追加で同量のリアルダメージを与える。\n【アウトドア・スター】は追加で同量のリアルダメージを与える。",
+            "kr": "[백전백승 장군]효과 강화: 추가로 기본 현실 피해 100%에 해당하는 현실 피해를 줌\n[아웃도어 스타]효과 강화: 추가로 기본 현실 피해 100%에 해당하는 현실 피해를 줌",
             "vi": "Hiệu ứng của [Victorious General] được cường hóa: Gây thêm Reality DMG bằng 100% Reality DMG cơ bản.\nHiệu ứng của [Outdoor Superstar] được cường hóa: Gây thêm Reality DMG bằng 100% Reality DMG cơ bản."
           }
         },
         {
           "rank": 3,
           "description": {
-            "en": "[Reality Show Premiere] gains a new effect: Deals additional Reality DMG equal to (self Thread Points x400% of the base Reality DMG).",
+            "en": "[Reality Show Premiere] New Effect: Deals an additional (Nexus Points x base Reality DMG x400%) Reality DMG.",
             "zh": "【真人秀火热开场】新增效果：额外造成自身脉络点*基础现实创伤400%的现实创伤",
-            "tw": "N/A",
-            "jp": "N/A",
-            "kr": "N/A",
+            "tw": "【真人秀火熱開場】新增效果：額外造成自身脈絡點*基礎現實創傷400%的現實創傷",
+            "jp": "【リアリティーショー・スタート！】に効果追加：追加で自身の脈絡ポイント×元のダメージの400%分のリアルダメージを与える。",
+            "kr": "[리얼리티 쇼]추가 효과: 추가로 자신 맥 포인트×기본 현실 피해 400%에 해당하는 현실 피해를 줌",
             "vi": "[Reality Show Premiere] nhận hiệu ứng mới: Gây thêm Reality DMG bằng (Thread Point của bản thân ×400% Reality DMG cơ bản)."
           }
         },
         {
           "rank": 4,
           "description": {
-            "en": "[Hot Sauce Expert]'s Insight III gains a new effect: When entering battle, self Thread Points +3.\n[Reality Show Premiere] gains a new effect: If holding 4/5/6 Thread Points when cast, grants all allied characters 1/2/3 stack(s) of [Fortune].",
-            "zh": "【辣酱专家】洞悉Ⅲ新增效果：进入战斗时，自身脉络点+3\n【真人秀火热开场】新增效果：释放时若持有4/5/6点脉络点，则使己方全体角色获得1/2/3层【鸿运】",
-            "tw": "N/A",
-            "jp": "N/A",
-            "kr": "N/A",
+            "en": "[Hot Sauce Expert] Insight III New Effect: When entering battle, gains Nexus Point +3.\n[Reality Show Premiere] New Effect: If at 4/5/6 Nexus Points when cast, grants 1/2/3 stacks of [Hot Hand] to all allies.",
+            "zh": "【辣酱专家】洞悉Ⅲ新增效果：进入战斗时，自身脉络点+3\n【真人秀火热开场】新增效果：释放时若持有4/5/6点脉络，则使己方全体角色获得1/2/3层【鸿运】",
+            "tw": "【辣醬專家】洞悉Ⅲ新增效果：進入戰鬥時，自身脈絡點+3\n【真人秀火熱開場】新增效果：釋放時若持有4/5/6點脈絡，則使己方全體角色獲得1/2/3層【鴻運】",
+            "jp": "【チリソースマスター】洞察Ⅲに効果追加：バトル開始時、自身の脈絡ポイント+3。\n【リアリティーショー・スタート！】に効果追加：発動時、脈絡ポイントが4/5/6点の場合、味方全員に【強運】を1/2/3スタック付与する。",
+            "kr": "[핫소스 전문가]통찰Ⅲ 추가 효과: 전투 진입 시 자신의 맥 포인트 +3\n[리얼리티 쇼]추가 효과: 시전 시 4/5/6 맥 포인트를 보유한 경우, 모든 아군 캐릭터 [대운] 1/2/3스택 획득",
             "vi": "Insight III của [Hot Sauce Expert] nhận hiệu ứng mới: Khi vào trận, Thread Point của bản thân +3.\n[Reality Show Premiere] nhận hiệu ứng mới: Nếu đang có 4/5/6 Thread Point khi thi triển, cấp 1/2/3 cộng dồn [Fortune] cho toàn bộ nhân vật phe ta."
           }
         }
@@ -1588,11 +1588,11 @@
         {
           "rank": 1,
           "description": {
-            "en": "New Effects Added: Accumulates [Lingering Glow] (mutually exclusive with [Bloodtithe]) whenever an enemy is inflicted with [Burn] or [Halo].\n[Desired Freedom] now reduces both Reality DEF and Mental DEF.",
-            "zh": "新增效果：任意敌方被赋予【燃烧】【光晕】时将累计【余辉】，与【薪血】无法同时存在\n【意愿的自由】现实防御降低效果变为现实防御、精神防御降低",
-            "tw": "新增效果：任意敵方被賦予【燃燒】【光暈】時將累計【餘輝】，與【薪血】無法同時存在\n【意願的自由】現實防禦降低效果變為現實防禦、精神防禦降低",
-            "jp": "効果追加：任意の敵が【燃焼】【光輪】を付与されると、【残光】を獲得する。残光は【血の薪】と同時に存在不可。\n【意志の自由】のリアル防御力低下効果は、リアル防御力とメンタル防御力低下効果になる。",
-            "kr": "신규 효과: 임의 적에게 [연소] [빛무리] 부여 시 [여광] 누적. [신혈]과 동시 보유 불가\n[염원의 자유] 현실 방어 감소 효과가 현실 방어, 정신 방어 감소로 변경",
+            "en": "New Effects Added: Accumulates [Lingering Glow] whenever an enemy is inflicted with [Burn] or [Halo].\n[Desired Freedom] now reduces both Reality DEF and Mental DEF.",
+            "zh": "新增效果：任意敌方被赋予【燃烧】【光晕】时将累计【余辉】;\n【意愿的自由】现实防御降低效果变为现实防御、精神防御降低",
+            "tw": "新增效果：任意敵方被賦予【燃燒】【光暈】時將累計【餘輝】;\n【意願的自由】現實防禦降低效果變為現實防禦、精神防禦降低",
+            "jp": "効果追加：任意の敵が【燃焼】【光輪】を付与されると、【残光】を獲得する。\n【意志の自由】のリアル防御力低下効果は、リアル防御力とメンタル防御力低下効果になる。",
+            "kr": "추가 효과: 적군에게 [연소] [빛무리]가 부여될 시 [여광] 누적\n[염원의 자유]현실 방어 감소 효과가 현실 방어, 정신 방어 감소로 변경",
             "vi": "Hiệu ứng mới: Tích lũy [Lingering Glow] (loại trừ lẫn nhau với [Bloodtithe]) mỗi khi kẻ địch bị gây [Burn] hoặc [Halo].\n[Desired Freedom] giờ giảm cả Reality DEF và Mental DEF."
           }
         },
@@ -1912,7 +1912,7 @@
             "zh": "【菌丝蔓延】获得效果：持有者受到的【中毒】伤害提升10%；持有者【中毒】效果每被结算1次，使用者在回合结束时赋予其一层【菌种】状态，持续3回合；赋予敌方【菌丝蔓延】状态时，目标每有1层【菌种】状态，就赋予目标1个持续2回合的【中毒】状态，回合结束时受到使用者攻击*30%的本源创伤，之后移除目标的【菌种】状态",
             "tw": "【菌絲蔓延】獲得效果：持有者受到的【中毒】傷害提升10%；持有者【中毒】效果每被結算1次，使用者在回合結束時賦予其一層【菌種】狀態，持續3回合；賦予敵方【菌絲蔓延】狀態時，目標每有1層【菌種】狀態，就賦予目標1個持續2回合的【中毒】狀態，回合結束時受到使用者攻擊*30%的本源創傷，之後移除目標的【菌種】狀態",
             "jp": "【蔓延る菌糸】に効果追加：【中毒】の被ダメージが10%増加する。【中毒】が発動するたびに、ターン終了時に3ターンの【菌株】状態を1スタック獲得する。\n敵に【蔓延る菌糸】を付与する時、対象の【菌株】1スタックを2ターンの【中毒】1個に変換し、ターン終了時に発動者の攻撃力×30%分のジェネシスダメージを与える。（変換後、【菌株】は解除される）",
-            "kr": "[균사 확산] 획득 효과: 보유자가 받는 [중독] 피해 10% 증가. 보유자의 [중독] 효과가 1회 결산될 때마다 사용자가 턴 종료 시 대상에게 [균종] 상태 1스택 부여, 3턴간 지속. 적군에게 [균사 확산] 상태 부여 시 목표가 보유한 [균종] 상태 1스택당 목표에게 2턴간 지속되는 [중독] 상태 1개 부여, 턴 종료 시 사용자 공격*30%의 고정 피해를 받음, 이후 목표의 [균종] 상태 제거",
+            "kr": "[균사 확산] 획득 효과: 보유자가 받는 [중독] 피해 10% 증가. 보유자의 [중독] 효과가 1회 결산될 때마다 사용자가 턴 종료 시 대상에게 [균종] 상태 1스택 부여, 3턴간 지속. 적군에게 [균사 확산] 상태 부여 시 목표가 보유한 [균종] 상태 1스택당 목표에게 2턴간 지속되는 [중독] 상태 1개 부여, 턴 종료 시 사용자 공격x30%의 고정 피해를 받음, 이후 목표의 [균종] 상태 제거",
             "vi": "Hiệu ứng [Mycelium Mayhem]: Poison DMG Taken +10%. Mỗi khi [Poison] được kích hoạt trên người mang, người thi triển gây 1 cộng dồn [Fungal Culture] lên người mang khi kết thúc round, duy trì 3 round. Khi mục tiêu bị gây [Mycelium Mayhem], với mỗi cộng dồn [Fungal Culture] mà mục tiêu đang có, gây 1 lần [Poison] lên mục tiêu, duy trì 2 round, gây Genesis DMG bằng (ATK của người thi triển ×30%) khi kết thúc round, sau đó gỡ [Fungal Culture] khỏi mục tiêu."
           }
         }
@@ -2068,6 +2068,138 @@
             "jp": "【星移の学問】に効果追加：\nアルティメット発動後、最も取り除いた数の多い【惑星】に応じて1種類の効果を獲得する。\n取り除いた【土星】の数が1/2/3つ以上の場合：次のターン開始時、ランク1/2/3予備スペル・カラリパヤットの吟唱が1枚生成される。\n取り除いた【火星】の数が1/2/3つ以上の場合：次のターン開始時、ランク1/2/3予備スペル・古の天体観測が1枚生成される。\n取り除いた【満月】の数が1/2/3つ以上の場合：自身に【満月占い】を1/2/3スタック付与する。",
             "kr": "[별자리 이동학] 신규 효과:\n최종 술식 사용 후 제거한 수량이 가장 많은 [행성]에 따라 효과 1개 획득.\n[토성] 1/2/3개 이상 제거 시: 다음 턴 시작 시 1/2/3단계 예비 주문-체술 낭송 1장 생성.\n[화성] 1/2/3개 이상 제거 시: 다음 턴 시작 시 1/2/3단계 예비 주문-오래된 관측법 1장 생성\n[만월] 1/2/3개 이상 제거 시: 자신에게 [만월 점술] 1/2/3스택 부여",
             "vi": "[Starbending] Hiệu ứng mới:\nSau khi thi triển Ultimate, nhận 1 hiệu ứng dựa trên loại [Planet] có số lượng bị gỡ nhiều nhất.\nGỡ [Saturn] x1/2/3+: Khi bắt đầu round kế tiếp, tạo 1 Precast Incantation hạng 1/2/3: Enchanted Strike.\nGỡ [Mars] x1/2/3+: Khi bắt đầu round kế tiếp, tạo 1 Precast Incantation hạng 1/2/3: Mythical Meteors.\nGỡ [Full Moon] x1/2/3+: Nhận 1/2/3 cộng dồn [Full Moon Divination]."
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "A Distance Brimming with Starlight",
+        "zh": "星华满盈的距离",
+        "tw": "N/A",
+        "jp": "N/A",
+        "kr": "N/A"
+      },
+      "id": 307002,
+      "tags": ["Starbending"],
+      "materials": [
+        {
+          "id": 620103,
+          "amount": 12
+        },
+        {
+          "id": 620102,
+          "amount": 40
+        },
+        {
+          "id": 620101,
+          "amount": 200
+        },
+        {
+          "id": 111008,
+          "amount": 3
+        }
+      ],
+      "ranks": [
+        {
+          "rank": 1,
+          "description": {
+            "en": "[Starbending] Insight I gains new effects:\nDoes not gain regular incantations or the Ultimate; casts incantations through [Conduit] using Mineral Energy; Moxie is replaced by Attunement;\nAfter any ally acts, if Mineral Energy is below 2 and own Attunement reaches 100, Kaalaa Baunaa shifts the Conduit to the Ultimate;\nInsight III effect changed to:\nWhen 1/2/3 or more [Saturn] are removed: at the start of the next round, generates 1 prepared incantation [Mineral Energy I]/[Mineral Energy II]/[A Flash of Dawn] that does not consume AP;\nWhen 1/2/3 or more [Mars] are removed: at the start of the next round, generates 1 prepared incantation [Mineral Energy I]/[Mineral Energy II]/[A Flash of Dawn] that does not consume AP;\nWhen 1/2/3 or more [Full Moon] are removed: grants self 1/2/3 stacks of [Full Moon Divination].",
+            "zh": "【移星之学】洞悉Ⅰ新增效果：\n不会获得普通咒语与至终的仪式，通过交感能量发动【术具】释放咒语；激情点替换为同调值；\n任意己方行动后，若岩交感能量不足2点，且自身同调值到达100，则伽菈波那将术具流转到至终的仪式；\n洞悉Ⅲ效果改为：\n移除【土星】数量为1/2/3颗及以上时：下一回合开始时生成1张预备咒语【岩交感能量Ⅰ】/【岩交感能量Ⅱ】/【启明的一瞬】，且该咒语不消耗行动点；\n移除【火星】数量为1/2/3颗及以上时：下一回合开始时生成1张预备咒语【岩交感能量Ⅰ】/【岩交感能量Ⅱ】/【启明的一瞬】，且该咒语不消耗行动点；\n移除【盈月】数量为1/2/3颗及以上时：赋予自身1/2/3层【盈月占卜】",
+            "tw": "N/A",
+            "jp": "N/A",
+            "kr": "N/A",
+            "vi": "[Starbending] Insight I Hiệu ứng mới:\nKhông nhận Incantation thường và Ultimate; thi triển Incantation qua [Conduit] bằng Mineral Energy; Moxie được thay bằng Attunement;\nSau khi bất kỳ đồng minh nào hành động, nếu Mineral Energy dưới 2 và Attunement của bản thân đạt 100, Kaalaa Baunaa dịch chuyển Conduit sang Ultimate;\nHiệu ứng Insight III đổi thành:\nKhi loại bỏ từ 1/2/3 [Saturn] trở lên: khi bắt đầu round sau, tạo 1 Incantation chuẩn bị [Mineral Energy I]/[Mineral Energy II]/[A Flash of Dawn], không tiêu hao AP;\nKhi loại bỏ từ 1/2/3 [Mars] trở lên: khi bắt đầu round sau, tạo 1 Incantation chuẩn bị [Mineral Energy I]/[Mineral Energy II]/[A Flash of Dawn], không tiêu hao AP;\nKhi loại bỏ từ 1/2/3 [Full Moon] trở lên: giúp bản thân nhận 1/2/3 cộng dồn [Full Moon Divination]."
+          }
+        },
+        {
+          "rank": 2,
+          "description": {
+            "en": "[Starbending] Insight I gains a new effect: when entering battle, Kaalaa Baunaa gains Attunement +40 and 1 prepared incantation [A Flash of Dawn] that does not consume AP;\n[Saturn Divination] effect changed to: when casting the Ultimate, DMG Bonus is increased by (original Penetration Rate x200%) and Penetration Rate is increased by (original Penetration Rate x100%) (stackable, up to 3 stacks, all consumed after casting the Ultimate, cannot coexist with [Mars Divination]);\n[Mars Divination] effect changed to: when casting the Ultimate, Critical DMG is increased by (original Lifesteal Rate x200%) and Lifesteal Rate is increased by (original Lifesteal Rate x100%) (stackable, up to 3 stacks, all consumed after casting the Ultimate, cannot coexist with [Saturn Divination]);\n[Full Moon Divination] effect changed to: Incantation Might is additionally increased by (100% of the original Incantation Might increase) for 3 rounds (stackable, up to 3 stacks, each stack's duration counted independently);\n[Enchanted Strike] gains a new effect: [Saturn] additionally increases Critical DMG by (original Penetration Rate x300%);\n[Mythical Meteors] gains a new effect: [Mars] additionally increases DMG Bonus by (original Lifesteal Rate x300%).",
+            "zh": "【移星之学】洞悉Ⅰ新增效果：进入战斗时，伽菈波那使自身同调值+40，并获得1张预备咒语【启明的一瞬】，且该咒语不消耗行动点；\n【土星占卜】效果改为：释放至终的仪式时，创伤加成提高，相当于原穿透率的200%，穿透率提高，相当于原穿透率的100%（效果可叠加，上限3层，释放至终的仪式后全部消耗，无法与【火星占卜】共存）；\n【火星占卜】效果改为：释放至终的仪式时，暴击创伤提高，相当于原吸血率的200%，吸血率提高，相当于原吸血率的100%（效果可叠加，上限3层，释放至终的仪式后全部消耗，无法与【土星占卜】共存）;\n【盈月占卜】效果改为：术法威力额外提升，相当于原术法威力提升的100%，持续3回合（效果可叠加，上限3层，每层时间独立计算）；\n【体术吟咏】新增效果：【土星】额外提高暴击创伤，相当于原穿透率的300%；\n【古法观星】新增效果：【火星】额外提高创伤加成，相当于原吸血率的300%；",
+            "tw": "N/A",
+            "jp": "N/A",
+            "kr": "N/A",
+            "vi": "[Starbending] Insight I Hiệu ứng mới: khi vào trận, Kaalaa Baunaa nhận Attunement +40 và 1 Incantation chuẩn bị [A Flash of Dawn], không tiêu hao AP;\nHiệu ứng [Saturn Divination] đổi thành: khi thi triển Ultimate, DMG Bonus tăng thêm (Penetration Rate gốc ×200%) và Penetration Rate tăng thêm (Penetration Rate gốc ×100%) (cộng dồn tối đa 3 lần, tiêu hao toàn bộ sau khi thi triển Ultimate, không thể cùng tồn tại với [Mars Divination]);\nHiệu ứng [Mars Divination] đổi thành: khi thi triển Ultimate, Critical DMG tăng thêm (Lifesteal Rate gốc ×200%) và Lifesteal Rate tăng thêm (Lifesteal Rate gốc ×100%) (cộng dồn tối đa 3 lần, tiêu hao toàn bộ sau khi thi triển Ultimate, không thể cùng tồn tại với [Saturn Divination]);\nHiệu ứng [Full Moon Divination] đổi thành: Incantation Might tăng thêm (100% lượng Incantation Might gốc được tăng), duy trì 3 round (cộng dồn tối đa 3 lần, thời gian mỗi cộng dồn tính độc lập);\n[Enchanted Strike] Hiệu ứng mới: [Saturn] tăng thêm Critical DMG (Penetration Rate gốc ×300%);\n[Mythical Meteors] Hiệu ứng mới: [Mars] tăng thêm DMG Bonus (Lifesteal Rate gốc ×300%)."
+          }
+        },
+        {
+          "rank": 3,
+          "description": {
+            "en": "[Enchanted Strike] deals additional Mental DMG equal to 400% of base Mental DMG, and gains a new effect: consumes 2 additional Mineral Energy to deal additional Mental DMG equal to 500% of base Mental DMG, raises [Energy Accumulation] level by 2 this round and gives self Attunement +20, consuming up to 4 additional Mineral Energy; and changed so that for every 2 Mineral Energy consumed, gains 1 [Saturn] when attacking.\n[Mythical Meteors] deals additional Mental DMG equal to 400% of base Mental DMG, and gains a new effect: consumes 2 additional Mineral Energy to deal additional Mental DMG equal to 500% of base Mental DMG, raises [Energy Accumulation] level by 2 this round and gives self Attunement +20, consuming up to 4 additional Mineral Energy; and changed so that for every 2 Mineral Energy consumed, gains 1 [Mars] when attacking.",
+            "zh": "【体术吟咏】额外造成相当于基础精神创伤400%的精神创伤，并新增效果：额外消耗2点岩交感能量，额外造成相当于基础精神创伤500%的精神创伤，本回合【术具耗能】等级+2，并使自身同调值+20，至多额外消耗4点岩交感能量；并改为每消耗2点岩交感能量，攻击时获得1颗【土星】\n【古法观星】额外造成相当于基础精神创伤400%的精神创伤，并新增效果：额外消耗2点岩交感能量，额外造成相当于基础精神创伤500%的精神创伤，本回合【术具耗能】等级+2，并使自身同调值+20，至多额外消耗4点岩交感能量；并改为每消耗2点岩交感能量，攻击时获得1颗【火星】",
+            "tw": "N/A",
+            "jp": "N/A",
+            "kr": "N/A",
+            "vi": "[Enchanted Strike] gây thêm Mental DMG bằng 400% Mental DMG gốc, và có Hiệu ứng mới: tiêu hao thêm 2 Mineral Energy để gây thêm Mental DMG bằng 500% Mental DMG gốc, tăng 2 cấp [Energy Accumulation] trong round này và giúp bản thân nhận Attunement +20, tiêu hao thêm tối đa 4 Mineral Energy; đồng thời đổi thành: mỗi 2 Mineral Energy tiêu hao, nhận 1 [Saturn] khi tấn công.\n[Mythical Meteors] gây thêm Mental DMG bằng 400% Mental DMG gốc, và có Hiệu ứng mới: tiêu hao thêm 2 Mineral Energy để gây thêm Mental DMG bằng 500% Mental DMG gốc, tăng 2 cấp [Energy Accumulation] trong round này và giúp bản thân nhận Attunement +20, tiêu hao thêm tối đa 4 Mineral Energy; đồng thời đổi thành: mỗi 2 Mineral Energy tiêu hao, nhận 1 [Mars] khi tấn công."
+          }
+        },
+        {
+          "rank": 4,
+          "description": {
+            "en": "[Ultimate Perfection] deals additional Mental DMG equal to 150% of base Mental DMG; and the effect is changed to: after attacking, removes all [Planet]; for each [Full Moon] carried, Mineral Energy +1 next round; when attacking, for each level of [Energy Accumulation], this attack's Ultimate Might +2% and deals additional Mental DMG equal to 25% of base Mental DMG.",
+            "zh": "【独一的圆满】额外造成相当于基础精神创伤150%的精神创伤；且效果改为：攻击后，移除所有【行星】，每携带1颗【盈月】，使下一回合岩交感能量+1；攻击时，每有1级【术具耗能】，本次攻击仪式威力提升2%，并额外造成相当于基础精神创伤25%的精神创伤",
+            "tw": "N/A",
+            "jp": "N/A",
+            "kr": "N/A",
+            "vi": "[Ultimate Perfection] gây thêm Mental DMG bằng 150% Mental DMG gốc; hiệu ứng đổi thành: sau khi tấn công, loại bỏ toàn bộ [Planet]; mỗi [Full Moon] đang mang giúp Mineral Energy +1 ở round sau; khi tấn công, mỗi cấp [Energy Accumulation] giúp đòn này tăng 2% Ultimate Might và gây thêm Mental DMG bằng 25% Mental DMG gốc."
+          }
+        }
+      ],
+      "portraits": [
+        {
+          "p1": {
+            "description": {
+              "en": "N/A",
+              "zh": "【移星之学】【行星】上限提升至4；卡组中1张【岩交感能量Ⅰ】获得岩交感能量提升至2；\n【体术吟咏】【土星】暴击创伤提升至30%，【古法观星】【火星】创伤加成提升至30%",
+              "tw": "N/A",
+              "jp": "N/A",
+              "kr": "N/A"
+            }
+          }
+        },
+        {
+          "p2": {
+            "description": {
+              "en": "N/A",
+              "zh": "【移星之学】卡组中2张【岩交感能量Ⅰ】获得岩交感能量提升至2；\n【土星占卜】创伤加成提升至30%；【火星占卜】暴击创伤提升至30%；【盈月占卜】术法威力提升至30%\n【独一的圆满】获得【盈月】数量提升至3",
+              "tw": "N/A",
+              "jp": "N/A",
+              "kr": "N/A"
+            }
+          }
+        },
+        {
+          "p3": {
+            "description": {
+              "en": "N/A",
+              "zh": "【独一的圆满】造成精神创伤提升至1800%，每有1级【术具耗能】额外精神创伤提升至180%；\n【移星之学】【启明的一瞬】使本回合自身攻击提升至12%；",
+              "tw": "N/A",
+              "jp": "N/A",
+              "kr": "N/A"
+            }
+          }
+        },
+        {
+          "p4": {
+            "description": {
+              "en": "N/A",
+              "zh": "【体术吟咏】造成精神创伤提升至1050%，额外消耗2点岩交感能量造成的精神创伤提升至1050%；\n【古法观星】造成精神创伤提升至825%，额外消耗2点岩交感能量造成的精神创伤提升至825%；",
+              "tw": "N/A",
+              "jp": "N/A",
+              "kr": "N/A"
+            }
+          }
+        },
+        {
+          "p5": {
+            "description": {
+              "en": "N/A",
+              "zh": "【移星之学】卡组中1张【岩交感能量Ⅱ】获得岩交感能量提升至3；【启明的一瞬】获得岩交感能量提升至3；\n移除【土星】数量为1/2/3颗及以上时：下一回合开始时生成1张预备咒语【岩交感能量Ⅱ】/【岩交感能量Ⅲ】/【启明的一瞬】；\n移除【火星】数量为1/2/3颗及以上时：下一回合开始时生成1张预备咒语【岩交感能量Ⅱ】/【岩交感能量Ⅲ】/【启明的一瞬】；\n【独一的圆满】获得【盈月】数量提升至4，每持有1层【术具耗能】，本次攻击仪式威力提升至6%",
+              "tw": "N/A",
+              "jp": "N/A",
+              "kr": "N/A"
+            }
           }
         }
       ]
@@ -2611,11 +2743,11 @@
     },
     {
       "name": {
-        "en": "A Dazzling Road to Victory",
+        "en": "The Shining Path to Victory",
         "zh": "熠熠取胜之路",
-        "tw": "N/A",
-        "jp": "N/A",
-        "kr": "N/A"
+        "tw": "熠熠取勝之路",
+        "jp": "輝く勝利の道",
+        "kr": "눈부신 승리의 길"
       },
       "id": 304102,
       "tags": ["Lingering Glow"],
@@ -2641,44 +2773,44 @@
         {
           "rank": 1,
           "description": {
-            "en": "[The Proud Star]'s Insight I gains a new effect: Whenever an enemy is inflicted with [Burn] or [Halo], accumulates [Lingering Glow]; before attacking, Matilda inflicts 3 stacks of [Halo] on the target.",
+            "en": "[The Proud Star] Insight I New Effect: Accumulates [Lingering Glow] whenever an enemy is inflicted with [Burn] or [Halo]. Before attacking, Matilda inflicts 3 stacks of [Halo] on the target.",
             "zh": "【骄傲之星】洞悉Ⅰ新增效果：任意敌方被赋予【燃烧】【光晕】时将累计【余辉】；玛蒂尔达攻击前赋予目标3层【光晕】",
-            "tw": "N/A",
-            "jp": "N/A",
-            "kr": "N/A",
+            "tw": "【驕傲之星】洞悉Ⅰ新增效果：任意敵方被賦予【燃燒】【光暈】時將累計【餘輝】；瑪蒂爾達攻擊前賦予目標3層【光暈】",
+            "jp": "【孤高の星】洞察Ⅰに効果追加：任意の敵が【燃焼】【光輪】を付与されると、【残光】を獲得する。マチルダの攻撃前、対象に【光輪】を3スタック付与する。",
+            "kr": "[자부심의 별]통찰Ⅰ 추가 효과: 적군에게 [연소] [빛무리]가 부여될 시 [여광] 누적. 마틸다 공격 전 목표에게 [빛무리] 3스택 부여",
             "vi": "Insight I của [The Proud Star] nhận hiệu ứng mới: Mỗi khi kẻ địch bị gây [Burn] hoặc [Halo], tích lũy [Lingering Glow]; trước khi tấn công, Matilda gây 3 cộng dồn [Halo] lên mục tiêu."
           }
         },
         {
           "rank": 2,
           "description": {
-            "en": "[The Proud Star]'s Insight III gains a new effect: If Beryl is present in the team, after Beryl actively casts [Blaze Through the Lens], Matilda additionally casts a rank 1 [Work of Genius].\n[Work of Genius]'s effect is enhanced: Deals additional Mental DMG equal to 200% of the base Mental DMG; if the target's [Halo] reaches 5/10/20/30 stacks, increases all allies' Critical Rate by 25%/50%/75%/100% for 3 rounds.",
+            "en": "[The Proud Star] Insight III New Effect: If Beryl is present, after Beryl actively casts [Blaze Through the Lens], casts a rank 1 [Work of Genius].\n[Work of Genius] Effect Enhancement: Deals an additional (base Mental DMG x200%) Mental DMG. If there are 5/10/20/30 stacks of [Halo] on the target, grants Critical Rate +25%/50%/75%/100% to all allies for 3 rounds.",
             "zh": "【骄傲之星】洞悉Ⅲ新增效果：若队伍中存在贝丽尔，贝丽尔主动使用【晶状体之灾】后玛蒂尔达将会额外释放1阶【天才习作】\n【天才习作】效果增强：额外造成相当于基础精神创伤200%的精神创伤；目标的【光晕】若达到5/10/20/30层，则使己方全体暴击率提升25%/50%/75%/100%，持续3回合",
-            "tw": "N/A",
-            "jp": "N/A",
-            "kr": "N/A",
+            "tw": "【驕傲之星】洞悉Ⅲ新增效果：若隊伍中存在貝麗爾，貝麗爾主動使用【晶狀體之災】後瑪蒂爾達將會額外釋放1階【天才習作】\n【天才習作】效果增強：額外造成相當於基礎精神創傷200%的精神創傷；目標的【光暈】若達到5/10/20/30層，則使己方全體暴擊率提升25%/50%/75%/100%，持續3回合",
+            "jp": "【孤高の星】洞察Ⅲに効果追加：チームにベリルがいる場合、ベリルが自ら【水晶体の災い】を使用した後、マチルダが追加でランク1【天才の習作】を発動する。\n【天才の習作】の効果強化：追加で元のダメージの200%分のメンタルダメージを与え、対象の【光輪】が5/10/20/30スタック以上の場合、3ターンの間、味方全員のクリティカル率が25%/50%/75%/100%アップする。",
+            "kr": "[자부심의 별]통찰Ⅲ 추가 효과: 부대에 베릴이 존재할 경우, 베릴이 직접 [결정체의 재앙] 사용 후 마틸다가 추가로 1단계 [천재의 습작] 시전\n[천재의 습작]효과 강화: 추가로 기본 정신 피해 200%에 해당하는 정신 피해를 줌. 목표의 [빛무리]가 5/10/20/30스택에 도달할 경우, 모든 아군의 치명타율 25%/50%/75%/100% 증가, 3턴간 지속",
             "vi": "Insight III của [The Proud Star] nhận hiệu ứng mới: Nếu phe ta có Beryl, sau khi Beryl chủ động thi triển [Blaze Through the Lens], Matilda thi triển thêm [Work of Genius] hạng 1.\nHiệu ứng của [Work of Genius] được cường hóa: Gây thêm Mental DMG bằng 200% Mental DMG cơ bản; nếu [Halo] trên mục tiêu đạt 5/10/20/30 cộng dồn, giúp toàn bộ phe ta nhận Critical Rate +25%/50%/75%/100%, duy trì 3 round."
           }
         },
         {
           "rank": 3,
           "description": {
-            "en": "[The Proud Star]'s Insight III gains a new effect: If Beryl is present in the team, after Beryl actively casts [Nothing Unexpected], Matilda additionally casts a rank 1 [Attention Everyone].\n[Attention Everyone]'s effect is enhanced: Deals additional Mental DMG equal to 200% of the base Mental DMG; if the primary target's [Halo] reaches 5/10/20/30 stacks, increases self ATK by 15%/25%/50%/80% for 3 rounds.",
+            "en": "[The Proud Star] Insight III New Effect: If Beryl is present, after Beryl actively casts [Nothing Unexpected], casts a rank 1 [Attention Everyone].\n[Attention Everyone] Effect Enhancement: Deals an additional (base Mental DMG x200%) Mental DMG. If there are 5/10/20/30 stacks of [Halo] on the main target, gains ATK +15%/25%/50%/80% for 3 rounds.",
             "zh": "【骄傲之星】洞悉Ⅲ新增效果：若队伍中存在贝丽尔，贝丽尔主动使用【无惊喜一刻】后玛蒂尔达将会额外释放1阶【众望瞩目】\n【众望瞩目】效果增强：额外造成相当于基础精神创伤200%的精神创伤；主目标的【光晕】若达到5/10/20/30层，则使自身攻击力提升15%/25%/50%/80%，持续3回合",
-            "tw": "N/A",
-            "jp": "N/A",
-            "kr": "N/A",
+            "tw": "【驕傲之星】洞悉Ⅲ新增效果：若隊伍中存在貝麗爾，貝麗爾主動使用【無驚喜一刻】後瑪蒂爾達將會額外釋放1階【眾望矚目】\n【眾望矚目】效果增強：額外造成相當於基礎精神創傷200%的精神創傷；主目標的【光暈】若達到5/10/20/30層，則使自身攻擊力提升15%/25%/50%/80%，持續3回合",
+            "jp": "【孤高の星】洞察Ⅲに効果追加：チームにベリルがいる場合、ベリルが自ら【到来すべき瞬間】を使用した後、マチルダが追加でランク1【注目の的】を発動する。\n【注目の的】の効果強化：追加で元のダメージの200%分のメンタルダメージを与え、メインターゲットの【光輪】が5/10/20/30スタック以上の場合、3ターンの間、自身の攻撃力が15%/25%/50%/80%アップする。",
+            "kr": "[자부심의 별]통찰Ⅲ 추가 효과: 부대에 베릴이 존재할 경우, 베릴이 직접 [예견된 모든 순간] 사용 후 마틸다가 추가로 1단계 [모두 주목] 시전\n[모두 주목]효과 강화: 추가로 기본 정신 피해 200%에 해당하는 정신 피해를 줌. 주 목표의 [빛무리]가 5/10/20/30스택에 도달할 경우, 자신의 공격력 15%/25%/50%/80% 증가, 3턴간 지속",
             "vi": "Insight III của [The Proud Star] nhận hiệu ứng mới: Nếu phe ta có Beryl, sau khi Beryl chủ động thi triển [Nothing Unexpected], Matilda thi triển thêm [Attention Everyone] hạng 1.\nHiệu ứng của [Attention Everyone] được cường hóa: Gây thêm Mental DMG bằng 200% Mental DMG cơ bản; nếu [Halo] trên mục tiêu chính đạt 5/10/20/30 cộng dồn, giúp bản thân nhận ATK +15%/25%/50%/80%, duy trì 3 round."
           }
         },
         {
           "rank": 4,
           "description": {
-            "en": "[The Proud Star]'s Insight III gains a new effect: If Beryl is present in the team, after Beryl actively casts [A Shimmering Night], Matilda additionally casts [Instant of Prediction].\n[Instant of Prediction]'s effect is enhanced: Deals additional Mental DMG equal to 200% of the base Mental DMG; after attacking, inflicts [Deflection] on the target for 3 rounds.",
+            "en": "[The Proud Star] Insight III New Effect: If Beryl is present, after Beryl actively casts [A Shimmering Night], casts [Instant of Prediction].\n[Instant of Prediction] Effect Enhancement: Deals an additional (base Mental DMG x200%) Mental DMG. After attacking, inflicts [Refracted Light] on the target for 3 rounds.",
             "zh": "【骄傲之星】洞悉Ⅲ新增效果：若队伍中存在贝丽尔，贝丽尔主动使用【波光粼粼之夜】后玛蒂尔达将会额外释放【一瞬洞见的预示】\n【一瞬洞见的预示】效果增强：额外造成相当于基础精神创伤200%的精神创伤；攻击后赋予目标【偏折】，持续3回合",
-            "tw": "N/A",
-            "jp": "N/A",
-            "kr": "N/A",
+            "tw": "【驕傲之星】洞悉Ⅲ新增效果：若隊伍中存在貝麗爾，貝麗爾主動使用【波光粼粼之夜】後瑪蒂爾達將會額外釋放【一瞬洞見的預示】\n【一瞬洞見的預示】效果增強：額外造成相當於基礎精神創傷200%的精神創傷；攻擊後賦予目標【偏折】，持續3回合",
+            "jp": "【孤高の星】洞察Ⅲに効果追加：チームにベリルがいる場合、ベリルが自ら【湖光の夜】を使用した後、マチルダが追加で【一瞬の予知】を発動する。\n【一瞬の予知】の効果強化：追加で元のダメージの200%分のメンタルダメージを与え、攻撃後、対象に3ターンの【屈折】を付与する。",
+            "kr": "[자부심의 별]통찰Ⅲ 추가 효과: 부대에 베릴이 존재할 경우, 베릴이 직접 [반짝이는 밤] 사용 후 마틸다가 추가로 [눈 깜짝할 사이의 예시] 시전\n[눈 깜짝할 사이의 예시]효과 강화: 추가로 기본 정신 피해 200%에 해당하는 정신 피해를 줌. 공격 후 목표에게 [굴절] 부여, 3턴간 지속",
             "vi": "Insight III của [The Proud Star] nhận hiệu ứng mới: Nếu phe ta có Beryl, sau khi Beryl chủ động thi triển [A Shimmering Night], Matilda thi triển thêm [Instant of Prediction].\nHiệu ứng của [Instant of Prediction] được cường hóa: Gây thêm Mental DMG bằng 200% Mental DMG cơ bản; sau khi tấn công, gây [Deflection] lên mục tiêu, duy trì 3 round."
           }
         }
@@ -3591,6 +3723,83 @@
       "version": "3.7"
     }
   ],
+  "Rubuska": [
+    {
+      "name": {
+        "en": "Variations Kissed by Fangs",
+        "zh": "尖牙吻过变奏曲",
+        "tw": "N/A",
+        "jp": "N/A",
+        "kr": "N/A"
+      },
+      "id": 312501,
+      "tags": ["Bloodtithe"],
+      "materials": [
+        {
+          "id": 620103,
+          "amount": 12
+        },
+        {
+          "id": 620102,
+          "amount": 40
+        },
+        {
+          "id": 620101,
+          "amount": 200
+        },
+        {
+          "id": 111007,
+          "amount": 3
+        }
+      ],
+      "ranks": [
+        {
+          "rank": 1,
+          "description": {
+            "en": "[The Perky Piper] effect enhanced:\n[Shadow Friend]'s required value per +1% Ultimate Might is reduced, becoming the same as the value required per +1% Critical DMG;\n[Shadow Friend] additionally grants Incantation Might, with the required value per +1% the same as that required per +1% Critical DMG.",
+            "zh": "【快乐魔笛手】效果强化：\n【影子行头】提升仪式威力所需的值降低，每提升1%所需的值变为与提升1%暴击创伤所需值相同；\n【影子行头】额外提升术法威力，每提升1%所需的值与提升1%暴击创伤所需值相同",
+            "tw": "N/A",
+            "jp": "N/A",
+            "kr": "N/A",
+            "vi": "Cường hóa hiệu ứng [The Perky Piper]:\nGiá trị cần có cho mỗi +1% Ultimate Might của [Shadow Friend] giảm xuống, bằng với giá trị cần có cho mỗi +1% Critical DMG;\n[Shadow Friend] cộng thêm Incantation Might, giá trị cần có cho mỗi +1% bằng với giá trị cần có cho mỗi +1% Critical DMG."
+          }
+        },
+        {
+          "rank": 2,
+          "description": {
+            "en": "[Midnight Mischief] effect enhanced:\nNow causes all allies to lose 10% of current HP, and the Reality DMG dealt is increased by (base Reality DMG x100%);\nWhen this [Retribution] attack deals DMG, ATK is additionally increased by (all allies' total Max HP x2%).\n[Shadow Sentry] gains a new effect:\nDispels 1 [Stats Down], [Neg Status] or [Control] effect from all allies.",
+            "zh": "【午夜恶作剧】效果强化：\n变为使己方全体失去10%当前生命，造成的现实创伤提升，相当于基础现实创伤的100%；\n本次【伏罪】攻击造成伤害时攻击力额外提升，相当于己方全体最大生命的2%\n【影子护卫队】新增效果：\n驱散己方全体1种【属性削弱】【状态异常】【控制】",
+            "tw": "N/A",
+            "jp": "N/A",
+            "kr": "N/A",
+            "vi": "Cường hóa hiệu ứng [Midnight Mischief]:\nĐổi thành khiến toàn bộ phe ta mất 10% HP hiện tại, Reality DMG gây ra tăng thêm (Reality DMG gốc ×100%);\nKhi đòn tấn công [Retribution] này gây sát thương, ATK tăng thêm (tổng Max HP của toàn phe ta ×2%).\n[Shadow Sentry] Hiệu ứng mới:\nXóa 1 hiệu ứng [Stats Down], [Neg Status] hoặc [Control] khỏi toàn bộ phe ta."
+          }
+        },
+        {
+          "rank": 3,
+          "description": {
+            "en": "[The Perky Piper] gains a new effect: while Wild Raspberry is on the field, all allies are immune to [Control] up to 4 times per round;\n[The Perky Piper III] gains a new effect: while Wild Raspberry is on the field, the Ultimates of all [Bloodtithe] allies do not count toward the incantation acquisition limit;\n[The Perky Piper III] effect enhanced: Moxie storage now applies to all allies.",
+            "zh": "【快乐魔笛手】新增效果：野树莓在场时，己方全体每回合免疫至多4次【控制】；\n【快乐魔笛手Ⅲ】新增效果：野树莓在场时，己方全体【薪血】角色至终的仪式不占咒语获取数量上限；\n【快乐魔笛手Ⅲ】效果强化：激情存储变为对己方全体生效",
+            "tw": "N/A",
+            "jp": "N/A",
+            "kr": "N/A",
+            "vi": "[The Perky Piper] Hiệu ứng mới: khi Wild Raspberry có mặt, toàn bộ phe ta miễn nhiễm [Control] tối đa 4 lần mỗi round;\n[The Perky Piper III] Hiệu ứng mới: khi Wild Raspberry có mặt, Ultimate của toàn bộ đồng minh thuộc [Bloodtithe] không tính vào giới hạn số Incantation nhận được;\nCường hóa hiệu ứng [The Perky Piper III]: dự trữ Moxie áp dụng cho toàn bộ phe ta."
+          }
+        },
+        {
+          "rank": 4,
+          "description": {
+            "en": "[All Hail Rubuska the First] effect enhanced:\n[Shadow Feast]'s duration is increased by 1 round; for every 4000 Max HP Wild Raspberry has, the holder's DMG Bonus is increased by 12%, up to 60%.",
+            "zh": "【胜利属于“野树莓一世”！】效果强化：\n【影子盛宴】持续回合数增加1回合；野树莓每拥有4000最大生命，持有者创伤加成提升12%，至多提升60%",
+            "tw": "N/A",
+            "jp": "N/A",
+            "kr": "N/A",
+            "vi": "Cường hóa hiệu ứng [All Hail Rubuska the First]:\nThời gian duy trì [Shadow Feast] tăng thêm 1 round; mỗi 4000 Max HP của Wild Raspberry giúp người sở hữu tăng 12% DMG Bonus, tối đa 60%."
+          }
+        }
+      ]
+    }
+  ],
   "Semmelweis": [
     {
       "name": {
@@ -3918,11 +4127,11 @@
         {
           "rank": 1,
           "description": {
-            "en": "Accumulates [Lingering Glow] (mutually exclusive with [Bloodtithe]) whenever an enemy is inflicted with [Burn] or [Halo].\nWhen entering battle, inflicts 6 stacks of Burn on all enemies.\nWhenever allies inflict [Burn], [Lingering Glow] accumulation +100%. All enemies' [Burn] stack limits increase by 15.",
-            "zh": "新增效果：任意敌方被赋予【燃烧】【光晕】时将累计【余辉】，与【薪血】无法同时存在；\n进入战斗时，赋予目标全体6层燃烧；\n己方赋予目标【燃烧】时，【余辉】增加效率提升100%；使敌方全体的【燃烧】最大叠加层数额外提升15层",
-            "tw": "新增效果：任意敵方被賦予【燃燒】【光暈】時將累計【餘輝】，與【薪血】無法同時存在；\n進入戰鬥時，賦予目標全體6層燃燒；\n己方賦予目標【燃燒】時，【餘輝】增加效率提升100%；使敵方全體的【燃燒】最大疊加層數額外提升15層",
-            "jp": "効果追加：任意の敵が【燃焼】【光輪】を付与されると、【残光】を獲得する。残光は【血の薪】と同時に存在不可。\nバトル開始時、敵全員に燃焼を6スタック付与する。\n味方キャラが対象に【燃焼】を付与すると、【残光】の増加効率が100%アップする。敵全員の【燃焼】のスタック数上限が追加で15上昇する。",
-            "kr": "추가 효과: 적군이 [연소] [빛무리] 부여 시 [여광] 누적, [신혈]과 동시에 존재할 수 없음.\n전투 진입 시 모든 목표에게 [연소] 6스택 부여.\n아군이 목표에게 [연소] 부여 시 [여광] 증가 효율 100% 증가. 추가로 모든 적군의 [연소] 최대 중첩 스택 15스택 증가",
+            "en": "New Effects: Accumulates [Lingering Glow] whenever an enemy is inflicted with [Burn] or [Halo].\nWhen entering battle, inflicts 6 stacks of Burn on all enemies.\nWhenever allies inflict [Burn], [Lingering Glow] accumulation +100%. All enemies' [Burn] stack limits increase by 15.",
+            "zh": "新增效果：任意敌方被赋予【燃烧】【光晕】时将累计【余辉】；\n进入战斗时，赋予目标全体6层燃烧；\n己方赋予目标【燃烧】时，【余辉】增加效率提升100%；使敌方全体的【燃烧】最大叠加层数额外提升15层",
+            "tw": "新增效果：任意敵方被賦予【燃燒】【光暈】時將累計【餘輝】；\n進入戰鬥時，賦予目標全體6層燃燒；\n己方賦予目標【燃燒】時，【餘輝】增加效率提升100%；使敵方全體的【燃燒】最大疊加層數額外提升15層",
+            "jp": "効果追加：任意の敵が【燃焼】【光輪】を付与されると、【残光】を獲得する。\nバトル開始時、敵全員に燃焼を6スタック付与する。\n味方キャラが対象に【燃焼】を付与すると、【残光】の増加効率が100%アップする。敵全員の【燃焼】のスタック数上限が追加で15上昇する。",
+            "kr": "추가 효과: 적군에게 [연소] [빛무리]가 부여될 시 [여광] 누적.\n전투 진입 시 모든 목표에게 [연소] 6스택 부여.\n아군이 목표에게 [연소] 부여 시 [여광] 증가 효율 100% 증가. 추가로 모든 적군의 [연소] 최대 중첩 수 15스택 증가",
             "vi": "Tích lũy [Lingering Glow] (loại trừ lẫn nhau với [Bloodtithe]) mỗi khi kẻ địch bị gây [Burn] hoặc [Halo].\nKhi vào trận, gây 6 cộng dồn Burn lên toàn bộ kẻ địch.\nMỗi khi đồng minh gây [Burn], tích lũy [Lingering Glow] +100%. Giới hạn cộng dồn [Burn] của toàn bộ kẻ địch tăng thêm 15."
           }
         },

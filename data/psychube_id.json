@@ -15,6 +15,20 @@
       "release_patch": "1.0"
     },
     {
+      "id": "1454",
+      "name": "Where the Stairs Lead",
+      "nameCN": "拾级所至",
+      "tags": ["Critical", "Support"],
+      "release_patch": ""
+    },
+    {
+      "id": "1453",
+      "name": "Night Upon Night",
+      "nameCN": "夜以继夜",
+      "tags": ["ATK", "Critical"],
+      "release_patch": ""
+    },
+    {
       "id": "1452",
       "name": "The Path to Perfection",
       "nameCN": "完满之路",
@@ -310,6 +324,20 @@
     }
   ],
   "6": [
+    {
+      "id": "1583",
+      "name": "A Sapling's Resolve",
+      "nameCN": "柔软的誓言",
+      "tags": ["Survival", "Support"],
+      "release_patch": ""
+    },
+    {
+      "id": "1582",
+      "name": "The Dream-Eater's Dream",
+      "nameCN": "食梦者之梦",
+      "tags": ["Critical", "Support"],
+      "release_patch": ""
+    },
     {
       "id": "1581",
       "name": "An Edible Puzzle",

@@ -21,6 +21,14 @@
     "roleTagsZh": ["输出", "额外行动", "辅助", "追击", "灵光"],
     "nameZh": "37"
   },
+  "Bozzetto": {
+    "id": 3167,
+    "dmgType": "Reality",
+    "dmgTypeZh": "现实创伤",
+    "roleTags": ["DPS", "Bloodtithe"],
+    "roleTagsZh": ["输出", "薪血"],
+    "nameZh": "波泽蒂"
+  },
   "Glyndŵr": {
     "id": 3163,
     "dmgType": "Reality",
@@ -28,6 +36,14 @@
     "roleTags": ["DPS", "Support", "Extra Action", "Follow-Up"],
     "roleTagsZh": ["输出", "辅助", "额外行动", "追击"],
     "nameZh": "格林杜尔"
+  },
+  "Aisling": {
+    "id": 3161,
+    "dmgType": "Reality",
+    "dmgTypeZh": "现实创伤",
+    "roleTags": ["Support", "Bloodtithe"],
+    "roleTagsZh": ["辅助", "薪血"],
+    "nameZh": "爱丝琳"
   },
   "Evelyn": {
     "id": 3160,
@@ -89,8 +105,8 @@
     "id": 3151,
     "dmgType": "Reality",
     "dmgTypeZh": "现实创伤",
-    "roleTags": ["Support", "DPS"],
-    "roleTagsZh": ["辅助", "输出"],
+    "roleTags": ["Support", "DPS", "Rewrite"],
+    "roleTagsZh": ["辅助", "输出", "改写"],
     "nameZh": "诺拉"
   },
   "The Twins": {

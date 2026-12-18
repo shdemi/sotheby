@@ -95,8 +95,8 @@ githubfetch/
 
 Version stamps (from `data/meta.json`):
 
-- global: `111.0.1077`
-- CN: `113.0.1421`
+- global: `112.0.1112`
+- CN: `113.0.1455`
 
 **Rule:** numbers/tables come from St-Pavlov (global and/or CN). Text comes from
 **global's** `language_*.json` even for CN-only content, because the CN repo has no text.
@@ -129,7 +129,7 @@ Three classes. Class C is not "data" in the pipeline sense — it is content.
 | `skill_glossary.json` | skill/buff effect tables + global `language_*` | |
 | `name_map.json` | `character.json` + `language_en.json` + `language_zh.json` | EN↔CN name pairs |
 | `global_name_transfer.json` | `character.json → nameEng` + the canonical roster name | maps the game's own English label → canonical key whenever they differ |
-| `ArcanistMap.json` | `character.json`, `skin.json` (global + CN) + global `language_*` | **derived**: 139 entries / 431 skins, ascending by game id; one entry per canonical name (CN APPLe `3999` folds into `3028`); the dummy `9998` and the Myssal-only URL fields are not emitted (§4) |
+| `ArcanistMap.json` | `character.json`, `skin.json` (global + CN) + global `language_*` | **derived**: 139 entries / 431 skins, ascending by game id; one entry per canonical name (the second APPLe row `3999` is excluded like the dummy `9998`, see `EXCLUDED_CHARACTER_IDS`); the dummy `9998` and the Myssal-only URL fields are not emitted (§4) |
 | `future_sight.json` | `diff(CN, global)` on characters, equips, skins, destiny | **verified**: 6 CN-only characters + 10 psychubes |
 | `code_reward_index.json` | `power_item.json` + `equip.json` (`rare <= 3`) + global `language_*` | **derived**: the reward names the Codes tab cannot resolve through `items.json` (stamina candy, EXP-fodder psychubes like Enlighten II/III). Keyed by lowercased name; art copied to `images/code_items/` |
 | `stages/*.json` | `chapter.json`, `episode.json`, `battle.json`, `monster*.json`, `tower_permanent_episode.json`, `activity128_*.json` (CN) | already produced by `scripts/build_stages_data.mjs` |
@@ -175,7 +175,7 @@ Owned by the project, not the game. Lives in `content/` (moved out of `data/` in
 | `credits.json` | acknowledgements |
 | `skill_glossary.json` | InfoBook glossary terms (editorial tags + popover text) |
 | `curation.json` | exclude/collab policy; the pipeline still emits `data/exclude_character.json` and `data/collab_character.json` from it |
-| `translations/psychubes.json` | English for CN-only psychubes + every Vietnamese psychube/amplification string |
+| `translations/psychubes.json` | English for CN-only psychubes + every Vietnamese psychube/amplification string; an optional `nameEn` overrides the game's name (1453 is `Night Upon Night`: the CN client reuses 1426's `name_en`) |
 | `translations/euphorias.json` | English for CN-only Euphoria trees, the editorial `version` of each tree, and every Vietnamese rank description (`vi.ranks`) |
 | `translations/skills.json` | English for CN-only skills/insights/portrays + every Vietnamese skill string + the collab weapon charts |
 | `translations/items.json` | every Vietnamese item string (description/usage/source) + the editorial `source` prose + English for CN-only items |

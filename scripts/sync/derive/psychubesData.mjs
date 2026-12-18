@@ -20,7 +20,7 @@ import path from "node:path";
 import { CONTENT, RARITY_OFFSET } from "../config.mjs";
 import { tryReadJson } from "../util.mjs";
 import { lookup, table } from "../sources.mjs";
-import { allEquipRows, isRealPsychube, tagLabels } from "./psychubes.mjs";
+import { allEquipRows, isRealPsychube, psychubeNameOverrides, tagLabels } from "./psychubes.mjs";
 
 /** Fields the app reads off each breakthrough tier, in the shipped order. */
 const BREAK_KEYS = [
@@ -108,6 +108,7 @@ export function psychubesData() {
     // `equip.name`, so their English still comes from `name_en`.
     const langName = lookup("en", row.name);
     const name =
+      psychubeNameOverrides()[id] ||
       (langName.found && !hasChinese(langName.value) ? langName.value : "") ||
       lookup("en", row.name_en).value ||
       String(row.name ?? "");

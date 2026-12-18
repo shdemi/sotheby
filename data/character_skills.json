@@ -275,7 +275,7 @@
         "ranks": {
           "1": {
             "id": 306601511,
-            "descEn": "Mass attack. Deals 800% Mental DMG to all enemies. After attacking, grants self 1 stack of [Dichotomy Paradox].\nStrengthened by Euphoria: the DMG rises to 900% at E2 and 1000% at E5.",
+            "descEn": "Mass attack. Deals 800% Mental DMG to all enemies. After attacking, gains 1 stack of [Dichotomy Paradox].",
             "descZh": "群体攻击，对敌方全体造成800%精神创伤，攻击后赋予自身1层【两分悖论】",
             "descVi": "Tấn công diện rộng. Gây 800% Mental DMG lên toàn bộ kẻ địch. Sau khi tấn công, trao cho bản thân 1 cộng dồn [Dichotomy Paradox].\nĐược cường hóa bởi Euphoria: DMG tăng lên 900% ở E2 và 1000% ở E5.",
             "artEn": "",
@@ -295,7 +295,7 @@
               "zh": "洞知能力-1",
               "vi": "Pursuit Ability-1"
             },
-            "descEn": "During [Full Pursuit], all enemies' Pursuit DMG Taken Reduction -40% and DMG Taken Reduction -40%; after another ally casts a Pursuit Incantation, there is a 40% chance for 37 to gain 1 stack of [Return to Origin]; each failure increases the chance by 30%, and the bonus chance is cleared on success.",
+            "descEn": "During [Full Pursuit], inflicts Pursuit DMG Reduction -40% and DMG Taken Reduction -40% on all enemies; after another ally casts a Pursuit Incantation, 37 has a 40% chance to gain 1 stack of [Initial Point] (+30% chance when not triggered; reset on trigger).",
             "descZh": "【弱点洞穿】期间，令敌方全体洞知受创减免降低40%，受创减免降低40%；其余友方施放洞知咒语后有40%概率使37获得1层【复归原点】，每次未成功会令概率增加30%，成功后清空额外概率",
             "descVi": "Trong [Full Pursuit], giảm 40% Pursuit DMG Taken Reduction và 40% DMG Taken Reduction của toàn bộ kẻ địch; sau khi đồng minh khác thi triển Pursuit Incantation, có 40% xác suất giúp 37 nhận 1 cộng dồn [Return to Origin], mỗi lần không thành công tăng thêm 30% xác suất, xác suất cộng thêm được xóa khi thành công."
           },
@@ -305,7 +305,7 @@
               "zh": "洞知能力-2",
               "vi": "Pursuit Ability-2"
             },
-            "descEn": "After 37 casts a Pursuit Incantation, Moxie +1.",
+            "descEn": "After casting a Pursuit Incantation, gains Moxie +1.",
             "descZh": "自身施放洞知咒语后，使自身激情+1",
             "descVi": "Sau khi 37 thi triển Pursuit Incantation, Moxie +1."
           }
@@ -537,6 +537,177 @@
         "descEn": "[After AD 778]: If this attack defeats an enemy, gains 1 additional stack of [Rousing Morale].",
         "descZh": "【公元七七八年后】释放后若击败敌人，赋予自身1层【激昂】",
         "descVi": "[After AD 778]: Nếu đòn tấn công này đánh bại kẻ địch, nhận thêm 1 cộng dồn [Rousing Morale]."
+      }
+    ]
+  },
+  "Aisling": {
+    "id": 3161,
+    "nameEn": "Aisling",
+    "nameZh": "爱丝琳",
+    "nameVi": "Aisling",
+    "skills": [
+      {
+        "slot": 1,
+        "subSlot": "",
+        "type": "Incantation",
+        "nameEn": "\"One, Two, Three\"",
+        "nameZh": "“一，二，三”",
+        "nameVi": "\"One, Two, Three\"",
+        "icon": "images/skills/31610111.png",
+        "ranks": {
+          "1": {
+            "id": 31610111,
+            "descEn": "1-target attack. Deals 200% Reality DMG to the target; this attack counts as a [Retribution];\nThen inflicts [Shared Feast] on the target.",
+            "descZh": "单体攻击，对目标敌人造成200%现实创伤，本攻击为一次【伏罪】；\n之后赋予目标敌人【共食】状态",
+            "descVi": "Tấn công đơn mục tiêu. Gây 200% Reality DMG lên mục tiêu; đòn tấn công này được tính là một [Retribution];\nSau đó giáng trạng thái [Shared Feast] lên mục tiêu.",
+            "artEn": "People walk the world.",
+            "artZh": "人们在世上走。",
+            "artVi": "Người ta bước đi trên đời."
+          },
+          "2": {
+            "id": 31610112,
+            "descEn": "1-target attack. Deals 300% Reality DMG to the target; this attack counts as a [Retribution];\nThen inflicts [Shared Feast] on the target.",
+            "descZh": "单体攻击，对目标敌人造成300%现实创伤，本攻击为一次【伏罪】；\n之后赋予目标敌人【共食】状态",
+            "descVi": "Tấn công đơn mục tiêu. Gây 300% Reality DMG lên mục tiêu; đòn tấn công này được tính là một [Retribution];\nSau đó giáng trạng thái [Shared Feast] lên mục tiêu.",
+            "artEn": "People walk the world—who gazes upon the path?",
+            "artZh": "人们在世上走，谁在小路上凝注？",
+            "artVi": "Người ta bước đi trên đời—ai đang dõi nhìn con đường?"
+          },
+          "3": {
+            "id": 31610113,
+            "descEn": "1-target attack. Deals 500% Reality DMG to the target; this attack counts as a [Retribution];\nThen inflicts [Shared Feast] on the target.",
+            "descZh": "单体攻击，对目标敌人造成500%现实创伤，本攻击为一次【伏罪】；\n之后赋予目标敌人【共食】状态",
+            "descVi": "Tấn công đơn mục tiêu. Gây 500% Reality DMG lên mục tiêu; đòn tấn công này được tính là một [Retribution];\nSau đó giáng trạng thái [Shared Feast] lên mục tiêu.",
+            "artEn": "People walk the world, and dreams follow along the path, pressed close to the footsteps of those who come. A road with no return.",
+            "artZh": "人们在世上走，梦在小路上跟从，紧贴着来者的足迹。一条无回的路。",
+            "artVi": "Người ta bước đi trên đời, giấc mơ theo sau trên lối nhỏ, bám sát dấu chân kẻ đến. Một con đường không có lối về."
+          }
+        }
+      },
+      {
+        "slot": 2,
+        "subSlot": "",
+        "type": "Incantation",
+        "nameEn": "\"Do Not Look Back\"",
+        "nameZh": "“请勿回头”",
+        "nameVi": "\"Do Not Look Back\"",
+        "icon": "images/skills/31610121.png",
+        "ranks": {
+          "1": {
+            "id": 31610121,
+            "descEn": "1-target buff. Grants [Shared Feast] to 1 ally;\nand increases own Max HP by 12% (stacks up to 4 times);\nThen increases the Max HP of other allies by (Aisling's Max HP x12%) for 3 rounds.",
+            "descZh": "单体增强，使己方单体获得【共食】状态；\n并使自身最大生命提升12%（可叠加4层）；\n之后使其他友方提升爱丝琳最大生命*12%的最大生命，持续3回合",
+            "descVi": "Buff đơn mục tiêu. Cấp [Shared Feast] cho 1 đồng minh;\nđồng thời tăng 12% Max HP của bản thân (cộng dồn tối đa 4 lần);\nSau đó tăng Max HP của các đồng minh khác thêm (Max HP của Aisling ×12%), duy trì 3 round.",
+            "artEn": "Peering into the depths of consciousness.",
+            "artZh": "窥望意识深处。",
+            "artVi": "Nhìn vào chiều sâu của ý thức."
+          },
+          "2": {
+            "id": 31610122,
+            "descEn": "1-target buff. Grants [Shared Feast] to 1 ally;\nand increases own Max HP by 12% (stacks up to 4 times);\nThen increases the Max HP of other allies by (Aisling's Max HP x13%) for 3 rounds.",
+            "descZh": "单体增强，使己方单体获得【共食】状态；\n并使自身最大生命提升12%（可叠加4层）；\n之后使其他友方提升爱丝琳最大生命*13%的最大生命，持续3回合",
+            "descVi": "Buff đơn mục tiêu. Cấp [Shared Feast] cho 1 đồng minh;\nđồng thời tăng 12% Max HP của bản thân (cộng dồn tối đa 4 lần);\nSau đó tăng Max HP của các đồng minh khác thêm (Max HP của Aisling ×13%), duy trì 3 round.",
+            "artEn": "Peering into the depths of consciousness, that soft twilight.",
+            "artZh": "窥望意识深处，那片柔和的薄暮。",
+            "artVi": "Nhìn vào chiều sâu của ý thức, vùng chạng vạng dịu dàng ấy."
+          },
+          "3": {
+            "id": 31610123,
+            "descEn": "1-target buff. Grants [Shared Feast] to 1 ally;\nand increases own Max HP by 12% (stacks up to 4 times);\nThen increases the Max HP of other allies by (Aisling's Max HP x14%) for 3 rounds.",
+            "descZh": "单体增强，使己方单体获得【共食】状态；\n并使自身最大生命提升12%（可叠加4层）；\n之后使其他友方提升爱丝琳最大生命*14%的最大生命，持续3回合",
+            "descVi": "Buff đơn mục tiêu. Cấp [Shared Feast] cho 1 đồng minh;\nđồng thời tăng 12% Max HP của bản thân (cộng dồn tối đa 4 lần);\nSau đó tăng Max HP của các đồng minh khác thêm (Max HP của Aisling ×14%), duy trì 3 round.",
+            "artEn": "Peering into the depths of consciousness, that soft twilight. In a past not yet given form, joy and pain are equally formless.",
+            "artZh": "窥望意识深处，那片柔和的薄暮。在尚无形体的往日，快乐与痛苦同样无形。",
+            "artVi": "Nhìn vào chiều sâu của ý thức, vùng chạng vạng dịu dàng ấy. Trong quá khứ chưa thành hình, niềm vui và nỗi đau đều vô hình như nhau."
+          }
+        }
+      },
+      {
+        "slot": 3,
+        "type": "Ultimate",
+        "attribute": "Attack",
+        "attributeZh": "攻击",
+        "id": 31610131,
+        "nameEn": "Catching the Creatures of the Night",
+        "nameZh": "扑捉夜色的生灵",
+        "nameVi": "Catching the Creatures of the Night",
+        "icon": "images/skills/31610131.png",
+        "descEn": "1-target attack. Deals 500% Reality DMG to the target; this attack counts as a [Retribution];\nGrants [Sweet Dreams Brew] to all allies for 2 rounds.",
+        "descZh": "单体攻击，对目标敌人造成500%现实创伤，本攻击为一次【伏罪】；\n赋予己方全体【好梦调制】状态，持续2回合",
+        "descVi": "Tấn công đơn mục tiêu. Gây 500% Reality DMG lên mục tiêu; đòn tấn công này được tính là một [Retribution];\nCấp [Sweet Dreams Brew] cho toàn bộ phe ta, duy trì 2 round.",
+        "artEn": "You draw near to life, this game so astonishing.",
+        "artZh": "你临近生命，这如此惊异的游戏。",
+        "artVi": "Bạn đến gần sự sống, trò chơi kỳ diệu đến thế này."
+      }
+    ],
+    "insights": [
+      {
+        "insight": 0,
+        "nameEn": "Precognition",
+        "nameZh": "先觉",
+        "nameVi": "Precognition",
+        "descEn": "Accumulates [Bloodtithe] whenever the team loses HP;\nAfter a [Bloodtithe] ally attacks and breaks the target's Afflatus Guard, [Bloodtithe] +6, up to 1 time per round.",
+        "descZh": "己方队伍损失生命时将累计【薪血】；\n己方【薪血】角色攻击后若击穿目标灵感耐受度，【薪血】+6，每回合至多触发1次",
+        "descVi": "Tích lũy [Bloodtithe] mỗi khi phe ta mất HP;\nSau khi đồng minh thuộc [Bloodtithe] tấn công và phá vỡ Afflatus Guard của mục tiêu, [Bloodtithe] +6, kích hoạt tối đa 1 lần mỗi round."
+      },
+      {
+        "insight": 1,
+        "nameEn": "Dream of This World",
+        "nameZh": "此世之梦",
+        "nameVi": "Dream of This World",
+        "descEn": "Allied characters with [Shared Feast] gain DMG Bonus +30%; when casting the Ultimate, Aisling gains Moxie +1 and 1 stack of [Feast Tribute];\nEnemy characters with [Shared Feast] gain DMG Taken Reduction -30%; when casting the Ultimate, Aisling gains Moxie +1 and [\"Little Snack\"].",
+        "descZh": "持有【共食】状态的己方角色创伤加成+30%，释放至终的仪式时爱丝琳激情+1，并获得1层【饱餐致意】；\n持有【共食】状态的敌方角色受创减免-30%，释放至终的仪式时爱丝琳激情+1，并获得【“小零食”】",
+        "descVi": "Đồng minh có [Shared Feast] nhận DMG Bonus +30%; khi thi triển Ultimate, Aisling nhận Moxie +1 và 1 cộng dồn [Feast Tribute];\nKẻ địch có [Shared Feast] nhận DMG Taken Reduction -30%; khi thi triển Ultimate, Aisling nhận Moxie +1 và [\"Little Snack\"]."
+      },
+      {
+        "insight": 2,
+        "nameEn": "Dream of This World II",
+        "nameZh": "此世之梦Ⅱ",
+        "nameVi": "Dream of This World II",
+        "descEn": "When entering battle, Max HP +5%.",
+        "descZh": "进入战斗时，最大生命提升5%",
+        "descVi": "Khi vào trận, Max HP +5%."
+      },
+      {
+        "insight": 3,
+        "nameEn": "Dream of This World III",
+        "nameZh": "此世之梦Ⅲ",
+        "nameVi": "Dream of This World III",
+        "descEn": "When entering battle, Moxie +3, and gains 1 stack of [Feast Tribute] and [\"Little Snack\"].",
+        "descZh": "进入战斗时激情+3，并获得1层【饱餐致意】和【“小零食”】",
+        "descVi": "Khi vào trận, Moxie +3, đồng thời nhận 1 cộng dồn [Feast Tribute] và [\"Little Snack\"]."
+      }
+    ],
+    "portrays": [
+      {
+        "level": 1,
+        "descEn": "[Dream of This World]: The duration of [Continuous Action I] gained by Aisling when entering [Sin-Eating] is increased to 2 rounds;\n[Catching the Creatures of the Night]: Reality DMG dealt is increased to 800%; the ATK gained from stacks of [Feast Tribute] consumed, and from the total Max HP of all allies when [Sweet Dreams Brew] is added, is increased to 1.5%|3%.",
+        "descZh": "【此世之梦】进入【食罪】状态时爱丝琳获得的【连续行动Ⅰ】持续回合提升至2;\n【扑捉夜色的生灵】 造成的现实创伤提升至800%；【饱餐致意】基于消耗层数和添加【好梦调制】时己方全体最大生命总值增加攻击的比例提升至1.5%|3%",
+        "descVi": "[Dream of This World]: Thời gian duy trì [Continuous Action I] mà Aisling nhận khi tiến vào [Sin-Eating] tăng thành 2 round;\n[Catching the Creatures of the Night]: Reality DMG gây ra tăng thành 800%; ATK nhận được theo số cộng dồn [Feast Tribute] tiêu hao và theo tổng Max HP toàn phe ta khi thêm [Sweet Dreams Brew] tăng thành 1.5%|3%."
+      },
+      {
+        "level": 2,
+        "descEn": "[Dream of This World]: The DMG Bonus buff / DMG Taken Reduction debuff on allied / enemy characters with [Shared Feast] is increased to 45%; [Bloodtithe] gained when [Sin-Eating] ends is increased to 3;\n[Catching the Creatures of the Night]: The Incantation Might, Ultimate Might and Critical Rate provided by [Sweet Dreams Brew] are increased to 20%; the rounds added by [\"Little Snack\"] are increased to 2.",
+        "descZh": "【此世之梦】【共食】状态的己方/敌方角色创伤加成增益/受创减免减益提升至45%；结束【食罪】状态时获得的【薪血】提升至3;\n【扑捉夜色的生灵】【好梦调制】提供的术法威力、仪式威力和暴击率提升至20%；【“小零食”】增加的持续回合提升至2",
+        "descVi": "[Dream of This World]: Buff DMG Bonus / debuff DMG Taken Reduction lên đồng minh / kẻ địch có [Shared Feast] tăng thành 45%; [Bloodtithe] nhận được khi kết thúc [Sin-Eating] tăng thành 3;\n[Catching the Creatures of the Night]: Incantation Might, Ultimate Might và Critical Rate do [Sweet Dreams Brew] cung cấp tăng thành 20%; số round [\"Little Snack\"] cộng thêm tăng thành 2."
+      },
+      {
+        "level": 3,
+        "descEn": "[Precognition]: [Bloodtithe] gained when a [Bloodtithe] ally attacks and breaks the target's Afflatus Guard is increased to 9.",
+        "descZh": "【先觉】己方【薪血】角色攻击后若击穿目标灵感耐受度可获得的【薪血】提升至9",
+        "descVi": "[Precognition]: [Bloodtithe] nhận được khi đồng minh thuộc [Bloodtithe] tấn công và phá vỡ Afflatus Guard của mục tiêu tăng thành 9."
+      },
+      {
+        "level": 4,
+        "descEn": "[\"Do Not Look Back\"]: Each stack increases own Max HP by 30%; the maximum number of stacks is changed to 2; the duration of the Max HP increase on other allies is increased to 4 rounds.",
+        "descZh": "【“请勿回头”】每层使自身最大生命提升30%；可叠加层数改为2；其他友方最大生命提升的持续回合提升至4",
+        "descVi": "[\"Do Not Look Back\"]: Mỗi cộng dồn tăng 30% Max HP của bản thân; số cộng dồn tối đa đổi thành 2; thời gian duy trì Max HP tăng cho đồng minh khác tăng thành 4 round."
+      },
+      {
+        "level": 5,
+        "descEn": "[Dream of This World]: The number of [Shared Feast] that can exist on the field at the same time is increased to 2; the duration of entering [Sin-Eating] is reduced to 1 round.",
+        "descZh": "【此世之梦】【共食】战场上可以同时存在的数量提升至2；进入【食罪】状态的持续回合降低至1",
+        "descVi": "[Dream of This World]: Số [Shared Feast] có thể tồn tại đồng thời trên chiến trường tăng thành 2; thời gian duy trì khi tiến vào [Sin-Eating] giảm xuống 1 round."
       }
     ]
   },
@@ -2739,8 +2910,8 @@
         "nameEn": "Precognition",
         "nameZh": "先觉",
         "nameVi": "Precognition",
-        "descEn": "Accumulates [Lingering Glow] (mutually exclusive with [Bloodtithe]) whenever an enemy is inflicted with [Burn] or [Halo].\nWhen entering battle, if Vessel of Radiance is present, Beryl selects up to 2 Emanation crystals and up to 2 of each type.\nFor every 150 points of [Lingering Glow] accumulated, after any allied action, Beryl casts [Destined Doom] 1 time.",
-        "descZh": "任意敌方被赋予【燃烧】【光晕】时将累计【余辉】，与【薪血】无法同时存在；\n进入战斗时若存在【余辉】，选择贝丽尔的流溢组合，总计可选择2道流溢，每一种流溢最多选择2道；\n【余辉】每累计增加150，任意己方行动后，贝丽尔释放1次【劫数难逃】",
+        "descEn": "Accumulates [Lingering Glow] whenever an enemy is inflicted with [Burn] or [Halo].\nWhen entering battle, if [Lingering Glow] is active, Beryl selects up to 2 Emanation crystals and up to 2 of each type.\nFor every 150 points of [Lingering Glow] accumulated, after any allied action, Beryl casts [Destined Doom] 1 time.",
+        "descZh": "任意敌方被赋予【燃烧】【光晕】时将累计【余辉】；\n进入战斗时若存在【余辉】，选择贝丽尔的流溢组合，总计可选择2道流溢，每一种流溢最多选择2道；\n【余辉】每累计增加150，任意己方行动后，贝丽尔释放1次【劫数难逃】",
         "descVi": "Mỗi khi kẻ địch bị gây [Burn] hoặc [Halo], tích lũy [Lingering Glow] (loại trừ lẫn nhau với [Bloodtithe]).\nKhi vào trận, nếu Vessel of Radiance có mặt, Beryl chọn tối đa 2 tinh thể Emanation và tối đa 2 tinh thể mỗi loại.\nVới mỗi 150 điểm [Lingering Glow] tích lũy, sau bất kỳ hành động nào của phe ta, Beryl thi triển [Destined Doom] 1 lần."
       },
       {
@@ -3280,6 +3451,177 @@
         "descEn": "[Bloody Movie] Increases Critical Rate effect to 40%.",
         "descZh": "【粉浆电影】暴击率提升的效果变为40%",
         "descVi": "[Bloody Movie] tăng hiệu ứng Critical Rate thành 40%."
+      }
+    ]
+  },
+  "Bozzetto": {
+    "id": 3167,
+    "nameEn": "Bozzetto",
+    "nameZh": "波泽蒂",
+    "nameVi": "Bozzetto",
+    "skills": [
+      {
+        "slot": 1,
+        "subSlot": "",
+        "type": "Incantation",
+        "nameEn": "Mud Mixing",
+        "nameZh": "泥浆调和",
+        "nameVi": "Mud Mixing",
+        "icon": "images/skills/31670111.png",
+        "ranks": {
+          "1": {
+            "id": 31670111,
+            "descEn": "Mass attack. Consumes 20% of own current HP, deals 320% Reality DMG to 2 enemies; this attack counts as a [Retribution]; the [Bloodtithe] gained from this HP loss is increased by an additional 80%.",
+            "descZh": "群体攻击，消耗自身当前生命值20%，对2名敌方造成320%现实创伤，本攻击为一次【伏罪】；本次失去生命获得的薪血计数额外提升80%",
+            "descVi": "Tấn công diện rộng. Tiêu hao 20% HP hiện tại của bản thân, gây 320% Reality DMG lên 2 kẻ địch; đòn tấn công này được tính là một [Retribution]; lượng [Bloodtithe] nhận được từ lần mất HP này tăng thêm 80%.",
+            "artEn": "Instinct leads the way.",
+            "artZh": "遵循本能反应。",
+            "artVi": "Làm theo phản xạ bản năng."
+          },
+          "2": {
+            "id": 31670112,
+            "descEn": "Mass attack. Consumes 30% of own current HP, deals 450% Reality DMG to 2 enemies; this attack counts as a [Retribution]; the [Bloodtithe] gained from this HP loss is increased by an additional 80%.",
+            "descZh": "群体攻击，消耗自身当前生命值30%，对2名敌方造成450%现实创伤，本攻击为一次【伏罪】；本次失去生命获得的薪血计数额外提升80%",
+            "descVi": "Tấn công diện rộng. Tiêu hao 30% HP hiện tại của bản thân, gây 450% Reality DMG lên 2 kẻ địch; đòn tấn công này được tính là một [Retribution]; lượng [Bloodtithe] nhận được từ lần mất HP này tăng thêm 80%.",
+            "artEn": "Instinct leads the way, kicking up the earth.",
+            "artZh": "遵循本能反应，掀起泥土。",
+            "artVi": "Làm theo phản xạ bản năng, hất tung đất bùn."
+          },
+          "3": {
+            "id": 31670113,
+            "descEn": "Mass attack. Consumes 50% of own current HP, deals 650% Reality DMG to 2 enemies; this attack counts as a [Retribution]; the [Bloodtithe] gained from this HP loss is increased by an additional 80%.",
+            "descZh": "群体攻击，消耗自身当前生命值50%，对2名敌方造成650%现实创伤，本攻击为一次【伏罪】；本次失去生命获得的薪血计数额外提升80%",
+            "descVi": "Tấn công diện rộng. Tiêu hao 50% HP hiện tại của bản thân, gây 650% Reality DMG lên 2 kẻ địch; đòn tấn công này được tính là một [Retribution]; lượng [Bloodtithe] nhận được từ lần mất HP này tăng thêm 80%.",
+            "artEn": "Instinct leads the way, kicking up the earth and treating the enemy to a \"mud bath\".",
+            "artZh": "遵循本能反应，掀起泥土，回敬敌人一场“泥浆浴”。",
+            "artVi": "Làm theo phản xạ bản năng, hất tung đất bùn, đáp lễ kẻ địch bằng một trận \"tắm bùn\"."
+          }
+        }
+      },
+      {
+        "slot": 2,
+        "subSlot": "",
+        "type": "Incantation",
+        "nameEn": "What the Earth Hides",
+        "nameZh": "大地所藏",
+        "nameVi": "What the Earth Hides",
+        "icon": "images/skills/31670121.png",
+        "ranks": {
+          "1": {
+            "id": 31670121,
+            "descEn": "Self buff. Grants self 1 stack of [Mud Guard] for 3 rounds.",
+            "descZh": "自我增强，使自身获得1层【泥土护身】，持续3回合",
+            "descVi": "Tự cường hóa. Giúp bản thân nhận 1 cộng dồn [Mud Guard], duy trì 3 round.",
+            "artEn": "Finding what lies buried in the mud is never easy.",
+            "artZh": "寻找泥土中的潜藏之物绝非易事。",
+            "artVi": "Tìm thứ chôn vùi trong bùn chưa bao giờ dễ."
+          },
+          "2": {
+            "id": 31670122,
+            "descEn": "Self buff. Grants self 2 stacks of [Mud Guard] for 3 rounds.",
+            "descZh": "自我增强，使自身获得2层【泥土护身】，持续3回合",
+            "descVi": "Tự cường hóa. Giúp bản thân nhận 2 cộng dồn [Mud Guard], duy trì 3 round.",
+            "artEn": "Finding what lies buried in the mud is never easy, but she has always been patient.",
+            "artZh": "寻找泥土中的潜藏之物绝非易事，不过她一向耐心。",
+            "artVi": "Tìm thứ chôn vùi trong bùn chưa bao giờ dễ, nhưng cô luôn kiên nhẫn."
+          },
+          "3": {
+            "id": 31670123,
+            "descEn": "Self buff. Grants self 3 stacks of [Mud Guard] for 3 rounds.",
+            "descZh": "自我增强，使自身获得3层【泥土护身】，持续3回合",
+            "descVi": "Tự cường hóa. Giúp bản thân nhận 3 cộng dồn [Mud Guard], duy trì 3 round.",
+            "artEn": "Finding what lies buried in the mud is never easy, but she has always been patient—and quite good at it.",
+            "artZh": "寻找泥土中的潜藏之物绝非易事，不过她一向耐心，也确实擅长此道。",
+            "artVi": "Tìm thứ chôn vùi trong bùn chưa bao giờ dễ, nhưng cô luôn kiên nhẫn—và quả thực rất có tài trong việc này."
+          }
+        }
+      },
+      {
+        "slot": 3,
+        "type": "Ultimate",
+        "attribute": "Attack",
+        "attributeZh": "攻击",
+        "id": 31670131,
+        "nameEn": "The Golem Speaks in Silence",
+        "nameZh": "魔像诉以沉默",
+        "nameVi": "The Golem Speaks in Silence",
+        "icon": "images/skills/31670131.png",
+        "descEn": "Mass attack. Deals 960% Reality DMG to all enemies; this attack counts as a [Retribution];\nFor every [Malleable Clay] held when attacking, this attack gains an additional 4% Ultimate Might and 50% Reality DMG, and deals an additional 50% Reality DMG to the main target; after attacking, removes all [Malleable Clay]; destroys all of Bozzetto's [Mud Mixing] and [What the Earth Hides] in the Spelldock, and for each one destroyed, self gains 1 [Malleable Clay].",
+        "descZh": "群体攻击，对敌方全体造成960%现实创伤，本攻击为一次【伏罪】；\n攻击时每持有1枚【可塑黏土】，额外使本次攻击提升4%仪式威力与50%现实创伤，对主目标额外造成50%现实创伤；攻击后移除所有【可塑黏土】；摧毁咒语区中所有波泽蒂的【泥浆调和】【大地所藏】，每摧毁一张使自身获得1枚【可塑黏土】",
+        "descVi": "Tấn công diện rộng. Gây 960% Reality DMG lên toàn bộ kẻ địch; đòn tấn công này được tính là một [Retribution];\nMỗi [Malleable Clay] đang giữ khi tấn công sẽ giúp đòn này tăng thêm 4% Ultimate Might và 50% Reality DMG, đồng thời gây thêm 50% Reality DMG lên mục tiêu chính; sau khi tấn công, loại bỏ toàn bộ [Malleable Clay]; phá hủy toàn bộ [Mud Mixing] và [What the Earth Hides] của Bozzetto trong Spelldock, mỗi cái bị phá hủy giúp bản thân nhận 1 [Malleable Clay].",
+        "artEn": "Let the quiet speak for the silent; let the silent act for the quiet.",
+        "artZh": "令少言寡语的，替默不做声的发言；令默不作声的，替少言寡语的行动。",
+        "artVi": "Để kẻ ít lời lên tiếng thay người lặng thinh; để người lặng thinh hành động thay kẻ ít lời."
+      }
+    ],
+    "insights": [
+      {
+        "insight": 0,
+        "nameEn": "Precognition",
+        "nameZh": "先觉",
+        "nameVi": "Precognition",
+        "descEn": "Accumulates [Bloodtithe] whenever the team loses HP;\nEach time self loses HP, gains 1 [Malleable Clay] at the end of the round, triggering up to 2 times per round;\nDoes not gain the Ultimate; at the start of the round, if self holds at least 8 [Malleable Clay], gains the Ultimate; the Ultimate does not count toward the hand limit.",
+        "descZh": "己方队伍损失生命时将累计【薪血】；\n自身每失去一次生命，在回合结束时获得1枚【可塑黏土】，每回合至多触发2次；\n不会获得至终的仪式；回合开始时，若自身持有至少8枚【可塑黏土】，则获得至终的仪式；至终的仪式不占手牌上限",
+        "descVi": "Tích lũy [Bloodtithe] mỗi khi phe ta mất HP;\nMỗi lần bản thân mất HP, nhận 1 [Malleable Clay] khi kết thúc round, kích hoạt tối đa 2 lần mỗi round;\nKhông nhận Ultimate; khi bắt đầu round, nếu bản thân có ít nhất 8 [Malleable Clay] thì nhận Ultimate; Ultimate không tính vào giới hạn bài trên tay."
+      },
+      {
+        "insight": 1,
+        "nameEn": "From the Mudflats",
+        "nameZh": "来自滩涂",
+        "nameVi": "From the Mudflats",
+        "descEn": "At the end of the round, consumes [Bloodtithe] to convert as much of own Moxie as possible into [Malleable Clay]: every 10 [Bloodtithe] converts 1 Moxie into 1 [Malleable Clay];\nAfter casting the Ultimate, self enters [Hidden Mudflats] for 2 rounds; after leaving [Hidden Mudflats], gains 1 [Malleable Clay].",
+        "descZh": "回合结束时，消耗【薪血】将自身激情尽可能地转化为【可塑黏土】，每10点【薪血】使1点激情转化为1枚【可塑黏土】；\n释放至终的仪式后，自身进入【匿迹滩涂】状态，持续2回合；退出【匿迹滩涂】后，获得1枚【可塑黏土】",
+        "descVi": "Khi kết thúc round, tiêu hao [Bloodtithe] để chuyển hóa tối đa Moxie của bản thân thành [Malleable Clay]: mỗi 10 [Bloodtithe] đổi 1 Moxie thành 1 [Malleable Clay];\nSau khi thi triển Ultimate, bản thân tiến vào [Hidden Mudflats] trong 2 round; sau khi thoát khỏi [Hidden Mudflats], nhận 1 [Malleable Clay]."
+      },
+      {
+        "insight": 2,
+        "nameEn": "From the Mudflats II",
+        "nameZh": "来自滩涂Ⅱ",
+        "nameVi": "From the Mudflats II",
+        "descEn": "When entering battle, DMG Dealt +8%.",
+        "descZh": "进入战斗时，造成伤害提升8%",
+        "descVi": "Khi vào trận, Damage Dealt +8%."
+      },
+      {
+        "insight": 3,
+        "nameEn": "From the Mudflats III",
+        "nameZh": "来自滩涂Ⅲ",
+        "nameVi": "From the Mudflats III",
+        "descEn": "When entering battle, gains 1 Moxie and 2 [Malleable Clay], Max HP +20%.",
+        "descZh": "进入战斗时，获得1点激情和2枚【可塑黏土】，最大生命值提升20%",
+        "descVi": "Khi vào trận, nhận 1 Moxie và 2 [Malleable Clay], Max HP +20%."
+      }
+    ],
+    "portrays": [
+      {
+        "level": 1,
+        "descEn": "[Mud Mixing]: Reality DMG dealt at incantation rank 1/2/3 is increased to 500%/650%/900%.",
+        "descZh": "【泥浆调和】在咒语1/2/3阶时，造成的现实创伤提升至500%/650%/900%",
+        "descVi": "[Mud Mixing]: Reality DMG gây ra ở hạng Incantation 1/2/3 tăng thành 500%/650%/900%."
+      },
+      {
+        "level": 2,
+        "descEn": "[What the Earth Hides]: [Mud Guard]'s DMG Bonus is increased to 18%.",
+        "descZh": "【大地所藏】【泥土护身】创伤加成提升至18%",
+        "descVi": "[What the Earth Hides]: DMG Bonus của [Mud Guard] tăng thành 18%."
+      },
+      {
+        "level": 3,
+        "descEn": "[From the Mudflats III]: Moxie gained when entering battle is increased to 2, and [Malleable Clay] gained is increased to 4.",
+        "descZh": "【来自滩涂Ⅲ】进入战斗时，获得激情提升至2，【可塑黏土】提升至4",
+        "descVi": "[From the Mudflats III]: Moxie nhận khi vào trận tăng thành 2, [Malleable Clay] nhận được tăng thành 4."
+      },
+      {
+        "level": 4,
+        "descEn": "[The Golem Speaks in Silence]: Reality DMG dealt is increased to 1200%; the Ultimate Might bonus per [Malleable Clay] held is increased to 8%, the Reality DMG bonus to 80%, and the additional Reality DMG dealt to the main target to 80%.",
+        "descZh": "【魔像诉以沉默】造成的现实创伤提升至1200%，每1枚持有的【可塑黏土】提供的仪式威力加成提升至8%，现实创伤加成提升至80%，对主目标额外造成的现实创伤加成提升至80%",
+        "descVi": "[The Golem Speaks in Silence]: Reality DMG gây ra tăng thành 1200%; Ultimate Might cộng thêm cho mỗi [Malleable Clay] đang giữ tăng thành 8%, Reality DMG cộng thêm tăng thành 80%, Reality DMG gây thêm lên mục tiêu chính tăng thành 80%."
+      },
+      {
+        "level": 5,
+        "descEn": "[From the Mudflats]: [Malleable Clay] gained after leaving [Hidden Mudflats] is increased to 2.",
+        "descZh": "【来自滩涂】退出【匿迹滩涂】时，获得【可塑黏土】数量提升至2",
+        "descVi": "[From the Mudflats]: Số [Malleable Clay] nhận được sau khi thoát khỏi [Hidden Mudflats] tăng thành 2."
       }
     ]
   },
@@ -6298,35 +6640,35 @@
         "slot": 1,
         "subSlot": "",
         "type": "Incantation",
-        "nameEn": "A Flash of Wildfire",
+        "nameEn": "Flash Fire",
         "nameZh": "一瞬野火",
         "nameVi": "A Flash of Wildfire",
         "icon": "images/skills/31580111.png",
         "ranks": {
           "1": {
             "id": 31580111,
-            "descEn": "1-target attack. Deals 200% Mental DMG. On hit, inflicts 8 [Burn] stacks on the target and inflicts [Adder's Fire] on the target for 3 rounds.",
+            "descEn": "1-target attack. Deals 200% Mental DMG. Inflicts [Adder's Fire] for 3 rounds and 8 stacks of [Burn] on the target hit.",
             "descZh": "单体攻击，造成200%精神创伤，命中时赋予目标8层【燃烧】，并使目标陷入【蝰蛇之火】，持续3回合",
             "descVi": "Tấn công đơn mục tiêu. Gây 200% Mental DMG. Khi đánh trúng, gây 8 cộng dồn [Burn] lên mục tiêu và thi triển [Adder's Fire] lên mục tiêu, duy trì 3 round.",
-            "artEn": "A phantom of the past.",
+            "artEn": "Phantoms of the past.",
             "artZh": "往昔的幻影。",
             "artVi": "Bóng ma của quá khứ."
           },
           "2": {
             "id": 31580112,
-            "descEn": "1-target attack. Deals 300% Mental DMG. On hit, inflicts 10 [Burn] stacks on the target and inflicts [Adder's Fire] on the target for 3 rounds.",
+            "descEn": "1-target attack. Deals 300% Mental DMG. Inflicts [Adder's Fire] for 3 rounds and 10 stacks of [Burn] on the target hit.",
             "descZh": "单体攻击，造成300%精神创伤，命中时赋予目标10层【燃烧】，并使目标陷入【蝰蛇之火】，持续3回合",
             "descVi": "Tấn công đơn mục tiêu. Gây 300% Mental DMG. Khi đánh trúng, gây 10 cộng dồn [Burn] lên mục tiêu và thi triển [Adder's Fire] lên mục tiêu, duy trì 3 round.",
-            "artEn": "A phantom of the past, a lie of today.",
+            "artEn": "Phantoms of the past, lies of today.",
             "artZh": "往昔的幻影，今日的谎言。",
             "artVi": "Bóng ma của quá khứ, lời dối trá của hiện tại."
           },
           "3": {
             "id": 31580113,
-            "descEn": "1-target attack. Deals 500% Mental DMG. On hit, inflicts 12 [Burn] stacks on the target and inflicts [Adder's Fire] on the target for 3 rounds.",
+            "descEn": "1-target attack. Deals 500% Mental DMG. Inflicts [Adder's Fire] for 3 rounds and 12 stacks of [Burn] on the target hit.",
             "descZh": "单体攻击，造成500%精神创伤，命中时赋予目标12层【燃烧】，并使目标陷入【蝰蛇之火】，持续3回合",
             "descVi": "Tấn công đơn mục tiêu. Gây 500% Mental DMG. Khi đánh trúng, gây 12 cộng dồn [Burn] lên mục tiêu và thi triển [Adder's Fire] lên mục tiêu, duy trì 3 round.",
-            "artEn": "A phantom of the past, a lie of today—severing them one by one.",
+            "artEn": "Phantoms of the past, lies of today, cut down one by one.",
             "artZh": "往昔的幻影，今日的谎言，一一斩断。",
             "artVi": "Bóng ma của quá khứ, lời dối trá của hiện tại—cắt đứt từng thứ một."
           }
@@ -6345,28 +6687,28 @@
         "ranks": {
           "1": {
             "id": 31580121,
-            "descEn": "Mass buff. Grants [True Will] to all allies for 2 rounds, and inflicts 12 [Burn] stacks on self.",
+            "descEn": "Mass buff. Grants [True Will] to all allies for 2 rounds. Gains 12 stacks of [Burn].",
             "descZh": "群体增强，使己方全体获得【真实意志】，持续2回合，并赋予自身12层【燃烧】",
             "descVi": "Buff diện rộng. Cấp [True Will] cho toàn bộ phe ta, duy trì 2 round, và gây 12 cộng dồn [Burn] lên bản thân.",
-            "artEn": "First, criticize.",
+            "artEn": "Critique first.",
             "artZh": "先要批判。",
             "artVi": "Trước tiên, hãy phê phán."
           },
           "2": {
             "id": 31580122,
-            "descEn": "Mass buff. Grants [True Will] to all allies for 2 rounds, and inflicts 14 [Burn] stacks on self.",
+            "descEn": "Mass buff. Grants [True Will] to all allies for 2 rounds. Gains 14 stacks of [Burn].",
             "descZh": "群体增强，使己方全体获得【真实意志】，持续2回合，并赋予自身14层【燃烧】",
             "descVi": "Buff diện rộng. Cấp [True Will] cho toàn bộ phe ta, duy trì 2 round, và gây 14 cộng dồn [Burn] lên bản thân.",
-            "artEn": "Criticize, then rebel.",
+            "artEn": "Critique, then rebel.",
             "artZh": "批判，然后反叛。",
             "artVi": "Phê phán, rồi nổi loạn."
           },
           "3": {
             "id": 31580123,
-            "descEn": "Mass buff. Grants [True Will] to all allies for 2 rounds, and inflicts 16 [Burn] stacks on self.",
+            "descEn": "Mass buff. Grants [True Will] to all allies for 2 rounds. Gains 16 stacks of [Burn].",
             "descZh": "群体增强，使己方全体获得【真实意志】，持续2回合，并赋予自身16层【燃烧】",
             "descVi": "Buff diện rộng. Cấp [True Will] cho toàn bộ phe ta, duy trì 2 round, và gây 16 cộng dồn [Burn] lên bản thân.",
-            "artEn": "Criticize, rebel, betray even oneself—yet never betray the truth.",
+            "artEn": "Critique, rebel, even betray yourself, but never betray the truth.",
             "artZh": "批判，反叛，连自己也可以背叛，唯独无法背叛真实。",
             "artVi": "Phê phán, nổi loạn, phản bội cả chính mình—nhưng không bao giờ phản bội sự thật."
           }
@@ -6380,14 +6722,14 @@
         "attribute": "Buff",
         "attributeZh": "增益",
         "id": 31580131,
-        "nameEn": "Whither My Heart?",
+        "nameEn": "Between Will and Destiny",
         "nameZh": "我心何往",
         "nameVi": "Whither My Heart?",
         "icon": "images/skills/31580131.png",
-        "descEn": "Self channel. Enters [Heart of Rebellion] and increases self Progress by 20.",
+        "descEn": "Self channel. Enters the [Rebellious Heart] status. Gains Rebelliousness +20.",
         "descZh": "自我吟诵，进入【叛逆之心】状态，并使自身进度值+20",
         "descVi": "Self Channel. Tiến vào [Heart of Rebellion] và tăng Progress của bản thân thêm 20.",
-        "artEn": "The only thing he ever approves of is his refusal to approve of anything.",
+        "artEn": "The one thing he always accepts is that he accepts nothing.",
         "artZh": "唯有不认可一切这一点，他永远认可。",
         "artVi": "Thứ duy nhất anh ta tán thành chính là việc anh ta từ chối tán thành mọi thứ."
       }
@@ -6398,22 +6740,22 @@
         "nameEn": "Precognition",
         "nameZh": "先觉",
         "nameVi": "Precognition",
-        "descEn": "Accumulates [Lingering Glow] whenever any enemy is inflicted with [Burn] or [Halo].\nAt the end of the round, gains [Burn] stacks equal to the [Burn] stacks lost when settling the enemy with the most [Burn] stacks. Drake is immune to [Burn] DMG, his own [Burn] stacks are not deducted upon settlement, and his [Burn] cannot be cleansed when cleansing [Neg Status].\nAt round start, if in [Rebellious Act], gains 4 [Lingering Glow] for each [Burn] stack he possesses, and clears all [Burn] stacks on self.",
+        "descEn": "Accumulates [Lingering Glow] whenever an enemy is inflicted with [Burn] or [Halo].\nAt the end of the round, gains a number of [Burn] stacks equal to the [Burn] stacks removed from the enemy with the highest [Burn] stacks when resolved. Drake is immune to [Burn] DMG, and his [Burn] stacks are not removed when resolved and cannot be dispelled as a [Neg Status].\nIf in the [Rebellious Act] status at the start of the round, for each stack of [Burn] on Drake, accumulates 4 points of [Lingering Glow], then removes all [Burn] stacks from Drake.",
         "descZh": "任意敌方被赋予【燃烧】【光晕】时将累计【余辉】；\n回合结束时，根据敌方【燃烧】层数最高的角色结算失去的【燃烧】层数获得等量层数【燃烧】；德雷克自身免疫【燃烧】伤害，自身的【燃烧】不会因结算扣除层数，且【燃烧】无法在清除【状态异常】时移除；\n若回合开始时，德雷克若处于【叛逆之行】状态，则德雷克每拥有1层【燃烧】，可获得4点【余辉】，并清除自身全部【燃烧】层数",
         "descVi": "Tích lũy [Lingering Glow] mỗi khi bất kỳ kẻ địch nào bị gây [Burn] hoặc [Halo].\nKhi kết thúc round, nhận số cộng dồn [Burn] bằng số cộng dồn [Burn] bị mất khi kích hoạt hiệu ứng trên kẻ địch có nhiều cộng dồn [Burn] nhất. Drake miễn nhiễm DMG [Burn], cộng dồn [Burn] của bản thân không bị trừ khi hiệu ứng kích hoạt, và [Burn] của bản thân không thể bị thanh tẩy khi thanh tẩy [Neg Status].\nKhi bắt đầu round, nếu đang ở [Rebellious Act], nhận 4 [Lingering Glow] cho mỗi cộng dồn [Burn] mà bản thân sở hữu, đồng thời xóa toàn bộ cộng dồn [Burn] trên bản thân."
       },
       {
         "insight": 1,
-        "nameEn": "Firebrand Adder",
+        "nameEn": "Flaming Adder",
         "nameZh": "纵火的蝰蛇",
         "nameVi": "Firebrand Adder",
-        "descEn": "At the end of the round, if in [Heart of Rebellion], increases self Progress by 20; if in [Rebellious Act], casts [Inner Flame Unleashed] 1 time.\nWhen a [Lingering Glow] ally takes an active action, if in [Heart of Rebellion], increases self Progress by 15; otherwise, Drake gains Moxie +1.",
+        "descEn": "At the end of the round, if in the [Rebellious Heart] status, gains Rebelliousness +20; if in the [Rebellious Act] status, casts [Inner Flame Unleashed] 1 time instead.\nWhen a [Lingering Glow] ally actively takes an action, if in the [Rebellious Heart] status, gains Rebelliousness +15; otherwise, gains Moxie +1 instead.",
         "descZh": "回合结束时，若自身处于【叛逆之心】状态，则使自身进度值+20；若自身处于【叛逆之行】状态，则释放1次【心火不可囚】；\n【余辉】角色主动行动时，若自身处于【叛逆之心】状态，则使自身进度值+15，否则德雷克激情+1",
         "descVi": "Khi kết thúc round, nếu đang ở [Heart of Rebellion], Progress của bản thân tăng thêm 20; nếu đang ở [Rebellious Act], thi triển [Inner Flame Unleashed] 1 lần.\nKhi đồng minh thuộc [Lingering Glow] chủ động hành động, nếu đang ở [Heart of Rebellion], Progress của bản thân tăng thêm 15; nếu không, Drake nhận Moxie +1."
       },
       {
         "insight": 2,
-        "nameEn": "Firebrand Adder II",
+        "nameEn": "Flaming Adder II",
         "nameZh": "纵火的蝰蛇Ⅱ",
         "nameVi": "Firebrand Adder II",
         "descEn": "DMG Dealt +8% when entering battle.",
@@ -6422,10 +6764,10 @@
       },
       {
         "insight": 3,
-        "nameEn": "Firebrand Adder III",
+        "nameEn": "Flaming Adder III",
         "nameZh": "纵火的蝰蛇Ⅲ",
         "nameVi": "Firebrand Adder III",
-        "descEn": "When entering battle, if there are 3 or more [Lingering Glow] allies, his Ultimate does not consume AP.\nDrake's max [Burn] stack limit is additionally increased by 5.\nWhen a [Lingering Glow] ally attacks and breaks the target's Afflatus Guard, gains 100 [Lingering Glow] (triggers at most once per round).",
+        "descEn": "When entering battle, if at least 3 [Lingering Glow] allies are present, Drake's Ultimate does not consume AP.\nDrake's [Burn] stack limit increases by 5.\nAfter a [Lingering Glow] ally breaks an enemy's Afflatus Guard, accumulates 100 points of [Lingering Glow] (up to 1 time per round).",
         "descZh": "进入战斗时，若己方【余辉】角色数量在3名及以上，自身至终的仪式无需消耗行动点；\n德雷克自身【燃烧】最大叠加层数额外提升5层；\n己方【余辉】角色攻击后若击穿目标灵感耐受度，可获得100点【余辉】，每回合至多触发1次",
         "descVi": "Khi vào trận, nếu phe ta có ít nhất 3 nhân vật thuộc [Lingering Glow], Ultimate của bản thân không tiêu hao AP.\nGiới hạn cộng dồn [Burn] tối đa của Drake tăng thêm 5.\nSau khi đồng minh thuộc [Lingering Glow] tấn công và phá vỡ Afflatus Guard của mục tiêu, nhận 100 [Lingering Glow] (mỗi round tối đa kích hoạt 1 lần)."
       }
@@ -6433,31 +6775,31 @@
     "portrays": [
       {
         "level": 1,
-        "descEn": "[Whither My Heart?]: During [Rebellious Act], the [Lingering Glow] cap is additionally increased to 450, and the [Lingering Glow] required for Drake to cast [Inner Flame Unleashed] 1 time is reduced to 150. [Firebrand Adder]: Drake's maximum [Burn] stack limit is additionally increased by 30. When a [Lingering Glow] ally attacks and breaks the target's Afflatus Guard, the [Lingering Glow] gained is increased to 185.",
+        "descEn": "[Between Will and Destiny]: While in [Rebellious Act], Max [Lingering Glow] now increases by 450 and Drake now casts [Inner Flame Unleashed] for every 150 points of [Lingering Glow] accumulated. [Flaming Adder]: Drake's [Burn] stack limit now increases by 30. After a [Lingering Glow] ally breaks an enemy's Afflatus Guard, now accumulates 185 points of [Lingering Glow].",
         "descZh": "【我心何往】【叛逆之行】持续期间内【余辉】上限额外提升至450，德雷克释放1次【心火不可囚】所需的【余辉】刻度降低至150；【纵火的蝰蛇】德雷克【燃烧】最大叠加层数额外提升至30层；己方【余辉】角色攻击后若击穿目标灵感耐受度，可获得的【余辉】提升至185",
         "descVi": "[Whither My Heart?]: Trong [Rebellious Act], giới hạn [Lingering Glow] tăng thêm thành 450, và [Lingering Glow] cần để Drake thi triển [Inner Flame Unleashed] 1 lần giảm thành 150. [Firebrand Adder]: giới hạn cộng dồn [Burn] tối đa của Drake tăng thêm 30. Khi đồng minh thuộc [Lingering Glow] tấn công và phá vỡ Afflatus Guard của mục tiêu, [Lingering Glow] nhận được tăng thành 185."
       },
       {
         "level": 2,
-        "descEn": "[The Sole Pursuit]: [True Will]'s Critical DMG increase is raised to 60%, the DMG Bonus conversion rate is increased to 160%, and the upper limit is increased to 90%.",
+        "descEn": "[The Sole Pursuit]: [True Will] now grants Critical DMG +60%, DMG Bonus +(Drake's DMG Bonus x160%), up to 90%.",
         "descZh": "【所向唯真】【真实意志】暴击创伤提升至60%，创伤加成转化率提升至160%，上限提升至90%",
         "descVi": "[The Sole Pursuit]: mức tăng Critical DMG của [True Will] được nâng lên 60%, tỷ lệ chuyển đổi DMG Bonus tăng thành 160%, và giới hạn trên tăng thành 90%."
       },
       {
         "level": 3,
-        "descEn": "[A Flash of Wildfire]: [Adder's Fire]'s DMG Taken Reduction decrease is increased to 25%. When attacked, the [Burn] additionally inflicted by that attack is increased to 2 stacks, and the maximum [Burn] stack limit is additionally increased to 20.",
+        "descEn": "[Flash Fire]: [Adder's Fire] now decreases DMG Taken Reduction by 25%, inflicts 2 stacks of [Burn] when the holder is attacked, and increases the holder's [Burn] stack limit by 20.",
         "descZh": "【一瞬野火】【蝰蛇之火】受创减免降低至25%，受到攻击时，使本次攻击额外附加的【燃烧】提升至2，【燃烧】最大叠加层数额外提升至20层",
         "descVi": "[A Flash of Wildfire]: mức giảm DMG Taken Reduction của [Adder's Fire] tăng thành 25%. Khi bị tấn công, [Burn] gây thêm bởi đòn tấn công đó tăng thành 2 cộng dồn, và giới hạn cộng dồn [Burn] tối đa tăng thêm thành 20."
       },
       {
         "level": 4,
-        "descEn": "[A Flash of Wildfire]: At rank 1/2/3, the Mental DMG dealt is increased to 240/360/600%. [Whither My Heart?]: [Inner Flame Unleashed]'s Mental DMG dealt is increased to 1000%, and for every [Burn] stack the target has, this attack's Incantation Might is increased to 1.2%.",
+        "descEn": "[Flash Fire] now deals 240/360/600% Mental DMG at rank 1/2/3. [Between Will and Destiny]: [Inner Flame Unleashed] now deals 1000% Mental DMG and gains Incantation Might +1.2% for each stack of [Burn] on the target.",
         "descZh": "【一瞬野火】在咒语1/2/3阶时，造成的精神创伤提升至240/360/600%；【我心何往】【心火不可囚】造成的精神创伤提升至1000%，目标每有1层【燃烧】，本次攻击术法威力提升至1.2%",
         "descVi": "[A Flash of Wildfire]: Ở Incantation hạng 1/2/3, Mental DMG gây ra tăng thành 240%/360%/600%. [Whither My Heart?]: Mental DMG gây ra của [Inner Flame Unleashed] tăng thành 1000%, và với mỗi cộng dồn [Burn] trên mục tiêu, Incantation Might của đòn tấn công này tăng thành 1.2%."
       },
       {
         "level": 5,
-        "descEn": "[Whither My Heart?]: During [Rebellious Act], the [Lingering Glow] cap is additionally increased to 750; at the start of the round, if Drake is in [Rebellious Act], the [Lingering Glow] gained for each [Burn] stack Drake has is increased to 6; when a [Lingering Glow] ally attacks and breaks the target's Afflatus Guard, the [Lingering Glow] gained is increased to 325; for every 10 points of [Lingering Glow], [Inner Flame Unleashed] deals an additional 35% Mental DMG.",
+        "descEn": "[Between Will and Destiny]: While in [Rebellious Act], Max [Lingering Glow] now increases by 750. At the start of the round, if Drake is in [Rebellious Act], now accumulates 6 points of [Lingering Glow] for each stack of [Burn] on Drake. After a [Lingering Glow] ally breaks an enemy's Afflatus Guard, now accumulates 325 points of [Lingering Glow]. [Inner Flame Unleashed] now deals an additional 35% Mental DMG for every 10 points of [Lingering Glow].",
         "descZh": "【我心何往】【叛逆之行】持续期间内【余辉】上限额外提升至750；若回合开始时，德雷克若处于【叛逆之行】状态，则德雷克每拥有1层【燃烧】，可获得的【余辉】提升至6；己方【余辉】角色攻击后若击穿目标灵感耐受度，可获得的【余辉】提升至325；【心火不可囚】每有10点【余辉】，本次攻击额外造成的精神创伤提升至35%",
         "descVi": "[Whither My Heart?]: Trong [Rebellious Act], giới hạn [Lingering Glow] tăng thêm thành 750; khi bắt đầu round, nếu Drake đang trong [Rebellious Act], [Lingering Glow] nhận được cho mỗi cộng dồn [Burn] trên Drake tăng thành 6; khi đồng minh thuộc [Lingering Glow] tấn công và phá vỡ Afflatus Guard của mục tiêu, [Lingering Glow] nhận được tăng thành 325; với mỗi 10 điểm [Lingering Glow], [Inner Flame Unleashed] gây thêm 35% Mental DMG."
       }
@@ -8543,35 +8885,35 @@
         "slot": 1,
         "subSlot": "",
         "type": "Incantation",
-        "nameEn": "Shadowless Hunter",
+        "nameEn": "Sweeping Talon",
         "nameZh": "无影猎手",
         "nameVi": "Shadowless Hunter",
         "icon": "images/skills/31630111.png",
         "ranks": {
           "1": {
             "id": 31630111,
-            "descEn": "Mass attack. Deals 160% Reality DMG to 2 enemies.\nIf [Rhyfelwr Adar Llwch Gwin] is present, [Rhyfelwr Adar Llwch Gwin] performs 1 follow-up attack dealing 80% Reality DMG to the primary target and 1 random enemy. This follow-up attack is regarded as 1 extra action.",
+            "descEn": "Mass attack. Deals 160% Reality DMG to 2 enemies.\nIf [Valiant Fledgling] is present, it performs a follow-up attack that deals 80% Reality DMG to the main target and 1 other random enemy. This follow-up attack counts as 1 extra action.",
             "descZh": "群体攻击，对2名敌方造成160%现实创伤；\n若【勇士尘酿鹰】在场，【勇士尘酿鹰】将对本次行动的主目标和随机1名其它敌方追加1次80%现实创伤的攻击，该追击视为1次额外行动",
             "descVi": "Tấn công diện rộng. Gây 160% Reality DMG lên 2 kẻ địch.\nNếu [Rhyfelwr Adar Llwch Gwin] đang có mặt, [Rhyfelwr Adar Llwch Gwin] phát động 1 đòn tấn công tiếp theo, gây 80% Reality DMG lên mục tiêu chính và 1 kẻ địch ngẫu nhiên. Đòn tấn công tiếp theo này được tính là 1 extra action.",
-            "artEn": "A hawk's cry.",
+            "artEn": "A screech.",
             "artZh": "一声鹰啼。",
             "artVi": "Tiếng diều hâu kêu."
           },
           "2": {
             "id": 31630112,
-            "descEn": "Mass attack. Deals 240% Reality DMG to 2 enemies.\nIf [Rhyfelwr Adar Llwch Gwin] is present, [Rhyfelwr Adar Llwch Gwin] performs 1 follow-up attack dealing 120% Reality DMG to the primary target and 1 random enemy. This follow-up attack is regarded as 1 extra action.",
+            "descEn": "Mass attack. Deals 240% Reality DMG to 2 enemies.\nIf [Valiant Fledgling] is present, it performs a follow-up attack that deals 120% Reality DMG to the main target and 1 other random enemy. This follow-up attack counts as 1 extra action.",
             "descZh": "群体攻击，对2名敌方造成240%现实创伤；\n若【勇士尘酿鹰】在场，【勇士尘酿鹰】将对本次行动的主目标和随机1名其它敌方追加1次120%现实创伤的攻击，该追击视为1次额外行动",
             "descVi": "Tấn công diện rộng. Gây 240% Reality DMG lên 2 kẻ địch.\nNếu [Rhyfelwr Adar Llwch Gwin] đang có mặt, [Rhyfelwr Adar Llwch Gwin] phát động 1 đòn tấn công tiếp theo, gây 120% Reality DMG lên mục tiêu chính và 1 kẻ địch ngẫu nhiên. Đòn tấn công tiếp theo này được tính là 1 extra action.",
-            "artEn": "A hawk's cry, and the prey's throat is already crushed.",
+            "artEn": "A screech and the strangled cry of prey.",
             "artZh": "一声鹰啼，猎物的咽喉已碎。",
             "artVi": "Tiếng diều hâu kêu lên, và cổ họng con mồi đã bị nghiền nát."
           },
           "3": {
             "id": 31630113,
-            "descEn": "Mass attack. Deals 400% Reality DMG to 2 enemies.\nIf [Rhyfelwr Adar Llwch Gwin] is present, [Rhyfelwr Adar Llwch Gwin] performs 1 follow-up attack dealing 200% Reality DMG to the primary target and 1 random enemy. This follow-up attack is regarded as 1 extra action.",
+            "descEn": "Mass attack. Deals 400% Reality DMG to 2 enemies.\nIf [Valiant Fledgling] is present, it performs a follow-up attack that deals 200% Reality DMG to the main target and 1 other random enemy. This follow-up attack counts as 1 extra action.",
             "descZh": "群体攻击，对2名敌方造成400%现实创伤；\n若【勇士尘酿鹰】在场，【勇士尘酿鹰】将对本次行动的主目标和随机1名其它敌方追加1次200%现实创伤的攻击，该追击视为1次额外行动",
             "descVi": "Tấn công diện rộng. Gây 400% Reality DMG lên 2 kẻ địch.\nNếu [Rhyfelwr Adar Llwch Gwin] đang có mặt, [Rhyfelwr Adar Llwch Gwin] phát động 1 đòn tấn công tiếp theo, gây 200% Reality DMG lên mục tiêu chính và 1 kẻ địch ngẫu nhiên. Đòn tấn công tiếp theo này được tính là 1 extra action.",
-            "artEn": "A hawk's cry, and the prey's throat is already crushed before the wind arrives.",
+            "artEn": "A screech and the strangled cry of prey, finally followed by a languid breeze.",
             "artZh": "一声鹰啼，猎物的咽喉已碎，风才姗姗来迟。",
             "artVi": "Tiếng diều hâu kêu lên, và cổ họng con mồi đã bị nghiền nát trước khi cơn gió tới."
           }
@@ -8581,35 +8923,35 @@
         "slot": 2,
         "subSlot": "",
         "type": "Incantation",
-        "nameEn": "Annwn's Blessing",
+        "nameEn": "Annwn's Benediction",
         "nameZh": "安温赐福",
         "nameVi": "Annwn's Blessing",
         "icon": "images/skills/31630121.png",
         "ranks": {
           "1": {
             "id": 31630121,
-            "descEn": "Mass buff. Increases all allies' DMG Bonus by 30% for 2 rounds.\nIf [Rhyfelwr Adar Llwch Gwin] is present, [Rhyfelwr Adar Llwch Gwin] increases all allies' Extra Action DMG Bonus by 15% for 2 rounds.",
-            "descZh": "群体增强，使己方全体创伤加成提升30%，持续2回合；\n若【勇士尘酿鹰】在场，【勇士尘酿鹰】将使己方全体额外行动创伤加成提升15%，持续2回合",
+            "descEn": "Mass buff. Grants DMG Bonus +30% to all allies for 2 rounds.\nIf [Valiant Fledgling] is present, it grants Extra Action DMG Bonus +15% to all allies for 2 rounds.",
+            "descZh": "群体强化，使己方全体创伤加成提升30%，持续2回合；\n若【勇士尘酿鹰】在场，【勇士尘酿鹰】将使己方全体额外行动创伤加成提升15%，持续2回合",
             "descVi": "Buff diện rộng. Tăng DMG Bonus của toàn bộ phe ta thêm 30%, duy trì 2 round.\nNếu [Rhyfelwr Adar Llwch Gwin] đang có mặt, [Rhyfelwr Adar Llwch Gwin] tăng Extra Action DMG Bonus của toàn bộ phe ta thêm 15%, duy trì 2 round.",
-            "artEn": "The clan's ancestral blessing passed down through generations.",
+            "artEn": "A blessing passed down through the clan for generations.",
             "artZh": "族群代代相传的赐福。",
             "artVi": "Phúc lành tổ tiên của bộ tộc truyền qua bao thế hệ."
           },
           "2": {
             "id": 31630122,
-            "descEn": "Mass buff. Increases all allies' DMG Bonus by 40% for 2 rounds.\nIf [Rhyfelwr Adar Llwch Gwin] is present, [Rhyfelwr Adar Llwch Gwin] increases all allies' Extra Action DMG Bonus by 20% for 2 rounds.",
-            "descZh": "群体增强，使己方全体创伤加成提升40%，持续2回合；\n若【勇士尘酿鹰】在场，【勇士尘酿鹰】将使己方全体额外行动创伤加成提升20%，持续2回合",
+            "descEn": "Mass buff. Grants DMG Bonus +40% to all allies for 2 rounds.\nIf [Valiant Fledgling] is present, it grants Extra Action DMG Bonus +20% to all allies for 2 rounds.",
+            "descZh": "群体强化，使己方全体创伤加成提升40%，持续2回合；\n若【勇士尘酿鹰】在场，【勇士尘酿鹰】将使己方全体额外行动创伤加成提升20%，持续2回合",
             "descVi": "Buff diện rộng. Tăng DMG Bonus của toàn bộ phe ta thêm 40%, duy trì 2 round.\nNếu [Rhyfelwr Adar Llwch Gwin] đang có mặt, [Rhyfelwr Adar Llwch Gwin] tăng Extra Action DMG Bonus của toàn bộ phe ta thêm 20%, duy trì 2 round.",
-            "artEn": "The clan's ancestral blessing passed down through generations, unchanged since its feathers were tender.",
+            "artEn": "A blessing passed down through the clan for generations, just as it was when his feathers were still downy.",
             "artZh": "族群代代相传的赐福，从它羽毛稚嫩时就如此。",
             "artVi": "Phúc lành tổ tiên của bộ tộc truyền qua bao thế hệ, vẫn nguyên vẹn từ khi lông còn non."
           },
           "3": {
             "id": 31630123,
-            "descEn": "Mass buff. Increases all allies' DMG Bonus by 50% for 2 rounds.\nIf [Rhyfelwr Adar Llwch Gwin] is present, [Rhyfelwr Adar Llwch Gwin] increases all allies' Extra Action DMG Bonus by 25% for 2 rounds.",
-            "descZh": "群体增强，使己方全体创伤加成提升50%，持续2回合；\n若【勇士尘酿鹰】在场，【勇士尘酿鹰】将使己方全体额外行动创伤加成提升25%，持续2回合",
+            "descEn": "Mass buff. Grants DMG Bonus +50% to all allies for 2 rounds.\nIf [Valiant Fledgling] is present, it grants Extra Action DMG Bonus +25% to all allies for 2 rounds.",
+            "descZh": "群体强化，使己方全体创伤加成提升50%，持续2回合；\n若【勇士尘酿鹰】在场，【勇士尘酿鹰】将使己方全体额外行动创伤加成提升25%，持续2回合",
             "descVi": "Buff diện rộng. Tăng DMG Bonus của toàn bộ phe ta thêm 50%, duy trì 2 round.\nNếu [Rhyfelwr Adar Llwch Gwin] đang có mặt, [Rhyfelwr Adar Llwch Gwin] tăng Extra Action DMG Bonus của toàn bộ phe ta thêm 25%, duy trì 2 round.",
-            "artEn": "The blessing passed down through generations, unchanged since its youth, will continue to be inherited.",
+            "artEn": "A blessing passed down for generations, just as it has been since his youth, and he will pass it on in turn.",
             "artZh": "代代相传的赐福，从它儿时就如此，此后它将继续传承。",
             "artVi": "Phúc lành truyền qua bao thế hệ, vẫn nguyên vẹn từ thuở ban sơ, sẽ tiếp tục được kế thừa."
           }
@@ -8621,14 +8963,14 @@
         "attribute": "Health",
         "attributeZh": "治疗",
         "id": 31630131,
-        "nameEn": "Fight for Extra Treats",
+        "nameEn": "A Well-Earned Treat",
         "nameZh": "为加餐而战",
         "nameVi": "Fight for Extra Treats",
         "icon": "images/skills/31630131.png",
-        "descEn": "Self heal. Recovers (Glyndŵr's ATK x50%) HP. If [Rhyfelwr Adar Llwch Gwin] is not present, summons [Rhyfelwr Adar Llwch Gwin]; otherwise, uses rank 1 [Annwn's Blessing] and [Shadowless Hunter] once each in sequence (each is regarded as 1 extra action).",
+        "descEn": "Self heal. Recovers (ATK x50%) HP. If [Valiant Fledgling] is not present, summons [Valiant Fledgling]. Otherwise, casts a rank 1 [Annwn's Benediction] and a rank 1 [Sweeping Talon] consecutively (each counts as 1 extra action).",
         "descZh": "自我治疗，回复攻击*50%生命；若【勇士尘酿鹰】不在场，召唤【勇士尘酿鹰】，否则依次使用Ⅰ阶【安温赐福】和【无影猎手】各1次（均视为1次额外行动）",
         "descVi": "Tự hồi máu. Hồi phục (ATK của Glyndŵr ×50%) HP. Nếu [Rhyfelwr Adar Llwch Gwin] chưa xuất hiện, triệu hồi [Rhyfelwr Adar Llwch Gwin]; nếu không, lần lượt sử dụng [Annwn's Blessing] và [Shadowless Hunter] hạng 1, mỗi thứ 1 lần (mỗi lần được tính là 1 Extra Action).",
-        "artEn": "Little warrior, this is merely a trial before a legendary journey!",
+        "artEn": "Little warrior, this is only a trial before a legendary journey!",
         "artZh": "小小的勇士，这只是传奇旅程前的一次试炼！",
         "artVi": "Chiến binh nhỏ, đây chỉ là một thử thách trước một hành trình huyền thoại!"
       }
@@ -8639,7 +8981,7 @@
         "nameEn": "Silent Hunter",
         "nameZh": "无声狩猎",
         "nameVi": "Silent Hunter",
-        "descEn": "Casting the Ultimate does not consume AP.\nWhen entering battle, Moxie +3.",
+        "descEn": "Ultimate does not consume AP.\nWhen entering battle, gains Moxie +3.",
         "descZh": "释放至终仪式时不消耗行动点；\n进入战斗时，自身激情+3",
         "descVi": "Thi triển Ultimate không tiêu hao AP.\nKhi vào trận, Moxie +3."
       },
@@ -8648,7 +8990,7 @@
         "nameEn": "Silent Hunter II",
         "nameZh": "无声狩猎Ⅱ",
         "nameVi": "Silent Hunter II",
-        "descEn": "When entering battle, ATK +5%.",
+        "descEn": "ATK +5% when entering battle.",
         "descZh": "进入战斗时，攻击提升5%",
         "descVi": "Khi vào trận, ATK +5%."
       }
@@ -8656,31 +8998,31 @@
     "portrays": [
       {
         "level": 1,
-        "descEn": "[Silent Hunter]: The Moxie gained when entering battle is increased to 5.",
+        "descEn": "[Silent Hunter]: When entering battle, now gains Moxie +5.",
         "descZh": "【无声狩猎】进入战斗时获得激情提升至5",
         "descVi": "[Silent Hunter]: Moxie nhận được khi vào trận tăng thành 5."
       },
       {
         "level": 2,
-        "descEn": "[Fight for Extra Treats]: When [Rhyfelwr Adar Llwch Gwin] is present, the [Annwn's Blessing] and [Shadowless Hunter] used in sequence are increased to rank 2.",
+        "descEn": "[A Well-Earned Treat]: If [Valiant Fledgling] is present, it now casts [Annwn's Benediction] and [Sweeping Talon] at rank 2.",
         "descZh": "【为加餐而战】【勇士尘酿鹰】在场时依次使用的【安温赐福】和【无影猎手】提升至2阶",
         "descVi": "[Fight for Extra Treats]: Khi có [Rhyfelwr Adar Llwch Gwin], [Annwn's Blessing] và [Shadowless Hunter] khi sử dụng liên tiếp được tăng lên hạng 2."
       },
       {
         "level": 3,
-        "descEn": "[Shadowless Hunter]: When [Rhyfelwr Adar Llwch Gwin] is present, the additional Reality DMG dealt is increased to 160/240/400%.",
+        "descEn": "[Sweeping Talon]: If [Valiant Fledgling] is present, its follow-up attack now deals 160%/240%/400% Reality DMG at rank 1/2/3.",
         "descZh": "【无影猎手】【勇士尘酿鹰】在场时额外造成的现实创伤提升至160%/240%/400%",
         "descVi": "[Shadowless Hunter]: Khi có [Rhyfelwr Adar Llwch Gwin], Reality DMG gây thêm tăng thành 160%/240%/400%."
       },
       {
         "level": 4,
-        "descEn": "[Annwn's Blessing]: When [Rhyfelwr Adar Llwch Gwin] is present, all allies' Extra Action DMG Bonus is increased to 30/40/50%.",
+        "descEn": "[Annwn's Benediction]: If [Valiant Fledgling] is present, it now grants Extra Action DMG Bonus +30%/40%/50% to all allies at rank 1/2/3.",
         "descZh": "【安温赐福】【勇士尘酿鹰】在场时己方全体额外行动创伤加成提升至30%/40%/50%",
         "descVi": "[Annwn's Blessing]: Khi có [Rhyfelwr Adar Llwch Gwin], Extra Action DMG Bonus của toàn bộ phe ta tăng thành 30%/40%/50%."
       },
       {
         "level": 5,
-        "descEn": "[Fight for Extra Treats]: When [Rhyfelwr Adar Llwch Gwin] is present, the [Annwn's Blessing] and [Shadowless Hunter] used in sequence are increased to rank 3.",
+        "descEn": "[A Well-Earned Treat]: If [Valiant Fledgling] is present, it now casts [Annwn's Benediction] and [Sweeping Talon] at rank 3.",
         "descZh": "【为加餐而战】【勇士尘酿鹰】在场时依次使用的【安温赐福】和【无影猎手】提升至3阶",
         "descVi": "[Fight for Extra Treats]: Khi có [Rhyfelwr Adar Llwch Gwin], [Annwn's Blessing] và [Shadowless Hunter] khi sử dụng liên tiếp được tăng lên hạng 3."
       }
@@ -9229,28 +9571,28 @@
         "ranks": {
           "1": {
             "id": 31550111,
-            "descEn": "1-target attack. Deals 200% Reality DMG, triggering additional effects based on self's channeling state (limited to 1 [Maximum Dive] per round):\nIf in [Thunderous Rev], deals an additional 400% Reality DMG and increases DMG Dealt by this attack by 10%;\nIf in [Hyper Velocity], deals an additional 800% Reality DMG and increases DMG Dealt by this attack by 20%.",
+            "descEn": "1-target attack. Deals 200% Reality DMG. [Maximum Dive] gains additional effects based on which channel status is active (up to 1 time per round):\n[Thunderous Rev]: This attack deals an additional 400% Reality DMG and gains DMG Dealt +10%.\n[Hyper Velocity]: This attack deals an additional 800% Reality DMG and gains DMG Dealt +20%.",
             "descZh": "单体攻击，造成200%现实创伤，根据自身吟诵状态触发额外效果（每回合限1次【极限俯冲】）\n若处于【雷鸣引擎】状态中，额外造成400%现实创伤，攻击造成伤害提升10%；\n若处于【极限速度】状态中，额外造成800%现实创伤，攻击造成伤害提升20%",
             "descVi": "Tấn công đơn mục tiêu. Gây 200% Reality DMG, kích hoạt thêm hiệu ứng dựa trên trạng thái channel của bản thân (mỗi round tối đa 1 lần [Maximum Dive]):\nNếu đang ở [Thunderous Rev], gây thêm 400% Reality DMG và tăng DMG Dealt của đòn tấn công này thêm 10%;\nNếu đang ở [Hyper Velocity], gây thêm 800% Reality DMG và tăng DMG Dealt của đòn tấn công này thêm 20%.",
-            "artEn": "Be bolder.",
+            "artEn": "Show some guts.",
             "artZh": "胆子再大点。",
             "artVi": "Hãy táo bạo hơn."
           },
           "2": {
             "id": 31550112,
-            "descEn": "1-target attack. Deals 400% Reality DMG, triggering additional effects based on self's channeling state (limited to 1 [Maximum Dive] per round):\nIf in [Thunderous Rev], deals an additional 800% Reality DMG and increases DMG Dealt by this attack by 20%;\nIf in [Hyper Velocity], deals an additional 1600% Reality DMG and increases DMG Dealt by this attack by 40%.",
+            "descEn": "1-target attack. Deals 400% Reality DMG. [Maximum Dive] gains additional effects based on which channel status is active (up to 1 time per round):\n[Thunderous Rev]: This attack deals an additional 800% Reality DMG and gains DMG Dealt +20%.\n[Hyper Velocity]: This attack deals an additional 1600% Reality DMG and gains DMG Dealt +40%.",
             "descZh": "单体攻击，造成400%现实创伤，根据自身吟诵状态触发额外效果（每回合限1次【极限俯冲】）\n若处于【雷鸣引擎】状态中，额外造成800%现实创伤，攻击造成伤害提升20%；\n若处于【极限速度】状态中，额外造成1600%现实创伤，攻击造成伤害提升40%",
             "descVi": "Tấn công đơn mục tiêu. Gây 400% Reality DMG, kích hoạt thêm hiệu ứng dựa trên trạng thái channel của bản thân (mỗi round tối đa 1 lần [Maximum Dive]):\nNếu đang ở [Thunderous Rev], gây thêm 800% Reality DMG và tăng DMG Dealt của đòn tấn công này thêm 20%;\nNếu đang ở [Hyper Velocity], gây thêm 1600% Reality DMG và tăng DMG Dealt của đòn tấn công này thêm 40%.",
-            "artEn": "Be a little bolder, it's time to speed up.",
+            "artEn": "Show some guts. Time to speed up.",
             "artZh": "胆子再大一些，该提速了。",
             "artVi": "Hãy táo bạo hơn một chút, đã đến lúc tăng tốc."
           },
           "3": {
             "id": 31550113,
-            "descEn": "1-target attack. Deals 600% Reality DMG, triggering additional effects based on self's channeling state (limited to 1 [Maximum Dive] per round):\nIf in [Thunderous Rev], deals an additional 1200% Reality DMG and increases DMG Dealt by this attack by 30%;\nIf in [Hyper Velocity], deals an additional 2400% Reality DMG and increases DMG Dealt by this attack by 60%.",
+            "descEn": "1-target attack. Deals 600% Reality DMG. [Maximum Dive] gains additional effects based on which channel status is active (up to 1 time per round):\n[Thunderous Rev]: This attack deals an additional 1200% Reality DMG and gains DMG Dealt +30%.\n[Hyper Velocity]: This attack deals an additional 2400% Reality DMG and gains DMG Dealt +60%.",
             "descZh": "单体攻击，造成600%现实创伤，根据自身吟诵状态触发额外效果（每回合限1次【极限俯冲】）\n若处于【雷鸣引擎】状态中，额外造成1200%现实创伤，攻击造成伤害提升30%\n若处于【极限速度】状态中，额外造成2400%现实创伤，攻击造成伤害提升60%",
             "descVi": "Tấn công đơn mục tiêu. Gây 600% Reality DMG, kích hoạt thêm hiệu ứng dựa trên trạng thái channel của bản thân (mỗi round tối đa 1 lần [Maximum Dive]):\nNếu đang ở [Thunderous Rev], gây thêm 1200% Reality DMG và tăng DMG Dealt của đòn tấn công này thêm 30%;\nNếu đang ở [Hyper Velocity], gây thêm 2400% Reality DMG và tăng DMG Dealt của đòn tấn công này thêm 60%.",
-            "artEn": "Be bolder, speed up, speed up! Break the record!",
+            "artEn": "Show some guts! Faster, faster! Break that record!",
             "artZh": "胆子再大点，提速，提速！打破纪录！",
             "artVi": "Táo bạo hơn, tăng tốc, tăng tốc! Phá vỡ kỷ lục đi!"
           }
@@ -9269,28 +9611,28 @@
         "ranks": {
           "1": {
             "id": 31550121,
-            "descEn": "Self channel. Enters the [Thunderous Rev] state.\nIf already under [Thunderous Rev], instead gains 1 stack of [Ammo Loading];\nIf already under [Hyper Velocity], instead gains 2 stacks of [Ammo Loading].",
+            "descEn": "Self channel. Enters the [Thunderous Rev] status.\nIf already in the [Thunderous Rev] status, gains 1 stack of [Ammo Loading] instead.\nIf already in the [Hyper Velocity] status, gains 2 stacks of [Ammo Loading] instead.",
             "descZh": "自我吟诵，进入【雷鸣引擎】状态；\n若处于【雷鸣引擎】则变为获得1层【弹药装填】\n若处于【极限速度】则变为获得2层【弹药装填】",
             "descVi": "Self Channel. Tiến vào trạng thái [Thunderous Rev].\nNếu đang ở [Thunderous Rev], thay vào đó nhận 1 cộng dồn [Ammo Loading];\nNếu đang ở [Hyper Velocity], thay vào đó nhận 2 cộng dồn [Ammo Loading].",
-            "artEn": "Hunter in the forest.",
+            "artEn": "Hunter of the woods.",
             "artZh": "森林里的猎人。",
             "artVi": "Thợ săn trong rừng."
           },
           "2": {
             "id": 31550122,
-            "descEn": "Self channel. Enters the [Thunderous Rev] state.\nIf already under [Thunderous Rev], instead gains 2 stacks of [Ammo Loading];\nIf already under [Hyper Velocity], instead gains 4 stacks of [Ammo Loading].",
+            "descEn": "Self channel. Enters the [Thunderous Rev] status.\nIf already in the [Thunderous Rev] status, gains 2 stacks of [Ammo Loading] instead.\nIf already in the [Hyper Velocity] status, gains 4 stacks of [Ammo Loading] instead.",
             "descZh": "自我吟诵，进入【雷鸣引擎】状态；\n若处于【雷鸣引擎】则变为获得2层【弹药装填】\n若处于【极限速度】则变为获得4层【弹药装填】",
             "descVi": "Self Channel. Tiến vào trạng thái [Thunderous Rev].\nNếu đang ở [Thunderous Rev], thay vào đó nhận 2 cộng dồn [Ammo Loading];\nNếu đang ở [Hyper Velocity], thay vào đó nhận 4 cộng dồn [Ammo Loading].",
-            "artEn": "Hunter in the forest, stalker in the grass.",
+            "artEn": "Hunter of the woods, stalker in the grass.",
             "artZh": "森林里的猎人，草丛间的猎手。",
             "artVi": "Thợ săn trong rừng, kẻ rình rập trong cỏ."
           },
           "3": {
             "id": 31550123,
-            "descEn": "Self channel. Enters the [Thunderous Rev] state.\nIf already under [Thunderous Rev], instead gains 3 stacks of [Ammo Loading];\nIf already under [Hyper Velocity], instead gains 6 stacks of [Ammo Loading].",
+            "descEn": "Self channel. Enters the [Thunderous Rev] status.\nIf already in the [Thunderous Rev] status, gains 3 stacks of [Ammo Loading] instead.\nIf already in the [Hyper Velocity] status, gains 6 stacks of [Ammo Loading] instead.",
             "descZh": "自我吟诵，进入【雷鸣引擎】状态；\n若处于【雷鸣引擎】则变为获得3层【弹药装填】\n若处于【极限速度】则变为获得6层【弹药装填】",
             "descVi": "Self Channel. Tiến vào trạng thái [Thunderous Rev].\nNếu đang ở [Thunderous Rev], thay vào đó nhận 3 cộng dồn [Ammo Loading];\nNếu đang ở [Hyper Velocity], thay vào đó nhận 6 cộng dồn [Ammo Loading].",
-            "artEn": "Hunter in the forest, stalker in the grass—who is the real victor?",
+            "artEn": "Hunter of the woods, stalker in the grass. Who comes out on top?",
             "artZh": "森林里的猎人，草丛间的猎手，谁才是胜者？",
             "artVi": "Thợ săn trong rừng, kẻ rình rập trong cỏ—ai mới là người chiến thắng thật sự?"
           }
@@ -9302,14 +9644,14 @@
         "attribute": "Attack",
         "attributeZh": "攻击",
         "id": 31550131,
-        "nameEn": "Try This Move!",
+        "nameEn": "Try My Ace Card",
         "nameZh": "试试杀手锏",
         "nameVi": "Try This Move!",
         "icon": "images/skills/31550131.png",
-        "descEn": "Mass attack. Deals 900% Reality DMG to all enemies, dealing an additional 900% Reality DMG to the primary target;\nConsumes 6 stacks of [Ammo Loading] to deal an additional 1800% Reality DMG on this attack, increasing Ultimate Might by 100%, Critical DMG by 100%, and Penetration Rate by 20%;\nReleasing an Ultimate during [Hyper Velocity] will fill 4 [Star Pursuit Point] (triggers up to 1 time per [Hyper Velocity]).",
+        "descEn": "Mass attack. Deals 900% Reality DMG to all enemies, plus an additional 900% Reality DMG to the main target.\nConsumes 6 stacks of [Ammo Loading] to deal an additional 1800% Reality DMG and grant Ultimate Might +100%, Critical DMG +100%, and Penetration Rate +20% to this attack.\nWhen cast in the [Hyper Velocity] status, this attack grants [Star Pursuit Point] +4 (triggers up to 1 time per [Hyper Velocity] duration).",
         "descZh": "群体攻击，对敌方全体造成900%现实创伤，对主目标额外造成900%现实创伤；\n消耗6层【弹药装填】令本次攻击额外造成1800%现实创伤，仪式威力提升100%，暴击创伤提升100%，穿透率提升20%；\n【极限速度】状态中释放至终的仪式会填充4个【星系洞知点】，每次【极限速度】期间至多触发1次",
         "descVi": "Tấn công diện rộng. Gây 900% Reality DMG lên toàn bộ kẻ địch, gây thêm 900% Reality DMG lên mục tiêu chính;\nTiêu hao 6 cộng dồn [Ammo Loading] để gây thêm 1800% Reality DMG trong đòn tấn công này, đồng thời tăng Ultimate Might thêm 100%, Critical DMG thêm 100% và Penetration Rate thêm 20%;\nThi triển Ultimate trong trạng thái [Hyper Velocity] sẽ nạp đầy 4 [Star Pursuit Point] (mỗi [Hyper Velocity] tối đa kích hoạt 1 lần).",
-        "artEn": "Now that it's come to this, here's a big present for you!",
+        "artEn": "Now that it's come down to this, here's a parting gift from me!",
         "artZh": "事已至此，给你们送份大礼！",
         "artVi": "Đã đến nước này, đây là một món quà lớn cho ngươi!"
       },
@@ -9319,14 +9661,14 @@
         "type": "Special",
         "attribute": "Attack",
         "attributeZh": "攻击",
-        "nameEn": "Shoot Down",
+        "nameEn": "Obliterate",
         "nameZh": "击毁",
         "nameVi": "Shoot Down",
         "icon": "images/skills/790002.png",
         "ranks": {
           "1": {
             "id": 31550151,
-            "descEn": "1-target attack. Deals 900% Reality DMG, Critical DMG +60% when attacking.",
+            "descEn": "1-target attack. Deals 900% Reality DMG. This attack gains Critical DMG +60%.",
             "descZh": "单体攻击，造成900%现实创伤，攻击时暴击创伤提升60%",
             "descVi": "Tấn công đơn mục tiêu. Gây 900% Reality DMG, Critical DMG +60% khi tấn công.",
             "artEn": "",
@@ -9346,7 +9688,7 @@
               "zh": "洞知能力-1",
               "vi": "Pursuit Ability-1"
             },
-            "descEn": "During the [Full Pursuit] phase, every 2 actions self takes, the 3rd action becomes a Mass attack, dealing 2000% Reality DMG to all enemies, Critical DMG +80% when attacking.",
+            "descEn": "During a [Full Pursuit], every 3rd action from this unit becomes a mass attack that deals 2000% Reality DMG to all enemies; this attack gains Critical DMG +80%.",
             "descZh": "【弱点洞穿】阶段内，自身每行动2次，第3次行动变为群体攻击，对敌方全体造成2000%现实创伤，攻击时暴击创伤提升80%；",
             "descVi": "Trong giai đoạn [Full Pursuit], cứ mỗi 2 hành động của bản thân, hành động thứ 3 trở thành tấn công diện rộng, gây 2000% Reality DMG lên toàn bộ kẻ địch, Critical DMG +80% khi tấn công."
           },
@@ -9356,7 +9698,7 @@
               "zh": "洞知能力-2",
               "vi": "Pursuit Ability-2"
             },
-            "descEn": "Before exiting the [Full Pursuit] phase, self can perform an additional finishing attack, dealing 3000% Reality DMG to all enemies, Critical DMG +100% when attacking; for every action taken by all allies during this phase, this attack deals an additional 150% Reality DMG.\nExits the [Full Pursuit] phase after this attack.",
+            "descEn": "At the end of a [Full Pursuit], performs a Finisher Attack that deals 3000% Reality DMG to all enemies, plus an additional 150% Reality DMG for each allied action performed during the [Full Pursuit]; this attack gains Critical DMG +100%.\n[Full Pursuit] ends after the Finisher Attack.",
             "descZh": "在退出【弱点洞穿】阶段前，自身能够额外发动一次终结攻击，对敌方全体造成3000%现实创伤，攻击时暴击创伤提升100%，本次阶段内己方全体每行动1次，额外造成150%现实创伤；\n攻击后退出【弱点洞穿】阶段",
             "descVi": "Trước khi rời khỏi giai đoạn [Full Pursuit], bản thân có thể thực hiện thêm 1 đòn kết liễu, gây 3000% Reality DMG lên toàn bộ kẻ địch, Critical DMG +100% khi tấn công; với mỗi hành động của toàn bộ phe ta trong giai đoạn này, đòn tấn công này gây thêm 150% Reality DMG.\nSau đòn tấn công này, rời khỏi giai đoạn [Full Pursuit]."
           }
@@ -9369,34 +9711,34 @@
         "nameEn": "Precognition",
         "nameZh": "先觉",
         "nameVi": "Precognition",
-        "descEn": "Upon entering battle, gains [Pursuit Scope] and fills 4 [Star Pursuit Point].",
+        "descEn": "When entering battle, gains [Pursuit Scope] and [Star Pursuit Point] +4.",
         "descZh": "进入战斗时获得【洞知眼】并填充4个【星系洞知点】",
         "descVi": "Khi vào trận, nhận [Pursuit Scope] và lấp đầy 4 [Star Pursuit Point]."
       },
       {
         "insight": 1,
-        "nameEn": "Perpetual Motion Engine",
+        "nameEn": "Perpetual Engine",
         "nameZh": "永动引擎",
         "nameVi": "Perpetual Motion Engine",
-        "descEn": "During [Thunderous Rev], after the first [Maximum Dive] attack each round, grants self 1 stack of [Supercharger];\nUpon entering [Hyper Velocity], self Moxie +2; during [Hyper Velocity], generates 1 rank 3 [Precast-Maximum Dive] at the start of each round.",
+        "descEn": "In the [Thunderous Rev] status, after casting [Maximum Dive] for the first time each round, gains 1 stack of [Supercharger].\nWhen entering the [Hyper Velocity] status, gains Moxie +2. In the [Hyper Velocity] status, generates 1 rank 3 [Precast - Maximum Dive] at the start of each round.",
         "descZh": "【雷鸣引擎】期间每回合首次【极限俯冲】攻击后赋予自身1层【增压】；\n进入【极限速度】时使自身激情+2，【极限速度】期间每回合开始时生成1张3阶【预备-极限俯冲】；",
         "descVi": "Trong [Thunderous Rev], sau đòn tấn công [Maximum Dive] đầu tiên mỗi round, cấp cho bản thân 1 cộng dồn [Supercharger];\nKhi bước vào [Hyper Velocity], Moxie của bản thân +2; trong [Hyper Velocity], tạo 1 [Precast-Maximum Dive] hạng 3 vào đầu mỗi round."
       },
       {
         "insight": 2,
-        "nameEn": "Perpetual Motion Engine II",
+        "nameEn": "Perpetual Engine II",
         "nameZh": "永动引擎Ⅱ",
         "nameVi": "Perpetual Motion Engine II",
-        "descEn": "When entering battle, DMG Dealt +8%.",
+        "descEn": "DMG Dealt +8% when entering battle.",
         "descZh": "进入战斗时，造成伤害提升8%",
         "descVi": "Khi vào trận, DMG Dealt +8%."
       },
       {
         "insight": 3,
-        "nameEn": "Perpetual Motion Engine III",
+        "nameEn": "Perpetual Engine III",
         "nameZh": "永动引擎Ⅲ",
         "nameVi": "Perpetual Motion Engine III",
-        "descEn": "The first time [Cobra Drive] is used after entering battle, grants self 3 stacks of [Supercharger] and 6 stacks of [Ammo Loading], and increases self Moxie by 1;\nEach time self acts during the [Full Pursuit] phase, grants self 1 stack of [Ammo Loading].",
+        "descEn": "After casting [Cobra Drive] for the first time in battle, gains 3 stacks of [Supercharger], 6 stacks of [Ammo Loading], and Moxie +1.\nFor each action taken during a [Full Pursuit], gains 1 stack of [Ammo Loading].",
         "descZh": "进入战斗后首次使用【眼镜蛇机动】时赋予自身3层【增压】与6层【弹药装填】，并使自身激情+1；\n自身每在【弱点洞穿】阶段中行动1次，赋予自身1层【弹药装填】",
         "descVi": "Sau khi vào trận, lần đầu tiên sử dụng [Cobra Drive] sẽ cấp cho bản thân 3 cộng dồn [Supercharger] và 6 cộng dồn [Ammo Loading], đồng thời tăng Moxie của bản thân thêm 1;\nMỗi khi bản thân hành động trong giai đoạn [Full Pursuit], cấp cho bản thân 1 cộng dồn [Ammo Loading]."
       }
@@ -9404,31 +9746,31 @@
     "portrays": [
       {
         "level": 1,
-        "descEn": "[Precognition]: The [Star Pursuit Point] filled after entering battle is increased to 6. [Precognition] Pursuit Skill Set [Shoot Down] enhancement:\n[Pursuit Incantation] Reality DMG dealt is increased to 1500%;\n[Pursuit Ability-1] Reality DMG dealt by every third enhanced attack is increased to 3200%;\n[Pursuit Ability-2] Finishing attack's Reality DMG dealt is increased to 5000%, and for every action taken by all allies, additional Reality DMG dealt is increased to 250%.",
+        "descEn": "[Precognition]: Huntsworn Lilya now gains [Star Pursuit Point] +6 when entering battle.\n[Precognition] [Obliterate]:\n[Pursuit Incantation] now deals 1500% Reality DMG.\n[Pursuit Ability 1]: Every 3rd action now deals 3200% Reality DMG.\n[Pursuit Ability 2]: The Finisher Attack now deals 5000% Reality DMG plus an additional 250% Reality DMG for each allied action.",
         "descZh": "【先觉】进入战斗后填充的【星系洞知点】提升至6个；\n【先觉】洞知技能组【击毁】强化：\n【洞知咒语】造成的现实创伤提升至1500%;\n【洞知能力-1】每第三次强化攻击造成的现实创伤提升至3200%;\n【洞知能力-2】终结攻击造成的现实创伤提升至5000%，己方全体每行动1次，额外造成的现实创伤提升至250%",
         "descVi": "[Precognition]: [Star Pursuit Point] được nạp sau khi vào trận tăng thành 6. [Precognition] Cường hóa Pursuit Skill Set [Shoot Down]:\n[Pursuit Incantation] Reality DMG gây ra tăng thành 1500%;\n[Pursuit Ability-1] Reality DMG gây ra bởi mỗi đòn tấn công cường hóa thứ ba tăng thành 3200%;\n[Pursuit Ability-2] Reality DMG gây ra của đòn kết liễu tăng thành 5000%, và với mỗi hành động của toàn bộ phe ta, Reality DMG gây thêm tăng thành 250%."
       },
       {
         "level": 2,
-        "descEn": "[Perpetual Motion Engine]: During [Thunderous Rev], the stacks of [Supercharger] granted to self after the first [Maximum Dive] each round is increased to 2; [Supercharger] granted to self upon first casting [Cobra Drive] after entering battle is increased to 5 stacks;\n[Maximum Dive]: At rank 1/2/3, Reality DMG dealt is increased to 300%/600%/900%;\nAdditional Reality DMG dealt during [Thunderous Rev] is increased to 600%/1200%/1800%, and DMG Dealt is increased to 30%/40%/50%;\nAdditional Reality DMG dealt during [Hyper Velocity] is increased to 1200%/2400%/3600%, and DMG Dealt is increased to 60%/80%/100%.",
+        "descEn": "[Perpetual Engine]: In the [Thunderous Rev] status, after casting [Maximum Dive] for the first time each round, Huntsworn Lilya now gains 2 stacks of [Supercharger]. After casting [Cobra Drive] for the first time in battle, Huntsworn Lilya now gains 5 stacks of [Supercharger].\nAt rank 1/2/3, [Maximum Dive] now deals 300%/600%/900% Reality DMG,\ndeals an additional 600%/1200%/1800% Reality DMG and gains DMG Dealt +30%/40%/50% when in the [Thunderous Rev] status,\nand deals an additional 1200%/2400%/3600% Reality DMG and gains DMG Dealt +60%/80%/100% when in the [Hyper Velocity] status.",
         "descZh": "【永动引擎】【雷鸣引擎】期间，每回合首次【极限俯冲】攻击后赋予自身的【增压】提升至2层；进入战斗后首次使用【眼镜蛇机动】赋予自身的【增压】提升至5层；\n【极限俯冲】在1/2/3阶时，造成的现实创伤提升至300%/600%/900%;\n在处于【雷鸣引擎】状态中额外造成的现实创伤提升至600%/1200%/1800%，造成伤害提升至30%/40%/50%\n在处于【极限速度】状态中额外造成的现实创伤提升至1200%/2400%/3600%，造成伤害提升至60%/80%/100%",
         "descVi": "[Perpetual Motion Engine]: Trong [Thunderous Rev], số cộng dồn [Supercharger] cấp cho bản thân sau lần [Maximum Dive] đầu tiên mỗi round tăng thành 2; [Supercharger] cấp cho bản thân khi lần đầu thi triển [Cobra Drive] sau khi vào trận tăng thành 5 cộng dồn;\n[Maximum Dive]: Ở Incantation hạng 1/2/3, Reality DMG gây ra tăng thành 300%/600%/900%;\nReality DMG gây thêm trong [Thunderous Rev] tăng thành 600%/1200%/1800%, và DMG Dealt tăng thành 30%/40%/50%;\nReality DMG gây thêm trong [Hyper Velocity] tăng thành 1200%/2400%/3600%, và DMG Dealt tăng thành 60%/80%/100%."
       },
       {
         "level": 3,
-        "descEn": "[Try This Move!]'s Reality DMG dealt is increased to 1800%, and the additional Reality DMG dealt to the primary target is increased to 1800%;\nWhen consuming [Ammo Loading], additional Reality DMG dealt is increased to 3600%, Ultimate Might is increased to 180%, Critical DMG is increased to 180%, and Penetration Rate is increased to 50%.",
+        "descEn": "[Try My Ace Card] now deals 1800% Reality DMG, plus an additional 1800% Reality DMG to the main target.\nWhen consuming [Ammo Loading] stacks, the Ultimate now deals an additional 3600% Reality DMG and gains Ultimate Might +180%, Critical DMG +180%, and Penetration Rate +50%.",
         "descZh": "【试试杀手锏】造成的现实创伤提升至1800%，对主目标额外造成的现实创伤提升至1800%；\n消耗【弹药装填】时，额外造成的现实创伤提升至3600%，仪式威力提升至180%，暴击创伤提升至180%，穿透率提升至50%",
         "descVi": "[Try This Move!] Reality DMG gây ra tăng thành 1800%, và Reality DMG gây thêm lên mục tiêu chính tăng thành 1800%;\nKhi tiêu hao [Ammo Loading], Reality DMG gây thêm tăng thành 3600%, Ultimate Might tăng thành 180%, Critical DMG tăng thành 180%, và Penetration Rate tăng thành 50%."
       },
       {
         "level": 4,
-        "descEn": "[Cobra Drive]: [Thunderous Rev]'s Incantation Might is increased to 100%, [Hyper Velocity]'s Incantation Might is increased to 200%, [Supercharger]'s Incantation Might per stack is increased to 10%, and [Ammo Loading]'s Ultimate Might per stack is increased to 5%.",
+        "descEn": "[Cobra Drive]: [Thunderous Rev] now grants Incantation Might +100%. [Hyper Velocity] now grants Incantation Might +200%. [Supercharger] now grants Incantation Might +10%. [Ammo Loading] now grants Ultimate Might +5%.",
         "descZh": "【眼镜蛇机动】【雷鸣引擎】术法威力提升至100%，【极限速度】术法威力提升至200%，【增压】每层术法威力提升至10%，【弹药装填】每层仪式威力提升至5%",
         "descVi": "[Cobra Drive]: Incantation Might của [Thunderous Rev] tăng thành 100%, Incantation Might của [Hyper Velocity] tăng thành 200%, Incantation Might mỗi cộng dồn của [Supercharger] tăng thành 10%, và Ultimate Might mỗi cộng dồn của [Ammo Loading] tăng thành 5%."
       },
       {
         "level": 5,
-        "descEn": "[Try This Move!]: The [Star Pursuit Point] filled when cast while under [Hyper Velocity] is increased to 5;\nPursuit Skill Set [Shoot Down] enhancement:\n[Pursuit Incantation] Reality DMG dealt is increased to 2200%, and Critical DMG when attacking is increased to 80%;\n[Pursuit Ability-1] Reality DMG dealt by every third enhanced attack is increased to 4800%, and Critical DMG when attacking is increased to 100%;\n[Pursuit Ability-2] Finishing attack's Reality DMG dealt is increased to 7000%, additional Reality DMG dealt per ally action is increased to 350%, and Critical DMG when attacking is increased to 125%.",
+        "descEn": "[Try My Ace Card] now grants [Star Pursuit Point] +5 when cast in the [Hyper Velocity] status.\n [Obliterate]:\n[Pursuit Incantation] now deals 2200% Reality DMG, and this attack now gains Critical DMG +80%.\n[Pursuit Ability 1]: Every 3rd action now deals 4800% Reality DMG, and this attack now gains Critical DMG +100%.\n[Pursuit Ability 2]: The Finisher Attack now deals 7000% Reality DMG, plus an additional 350% Reality DMG for each allied action, and this attack now gains Critical DMG +125%.",
         "descZh": "【试试杀手锏】在处于【极限速度】中施放时填充的【星系洞知点】提升至5个；\n洞知技能组【击毁】强化：\n【洞知咒语】造成的现实创伤提升至2200%，攻击时暴击创伤提升至80%；\n【洞知能力-1】每第三次强化攻击造成的现实创伤提升至4800%，攻击时暴击创伤提升至100%；\n【洞知能力-2】终结攻击造成的现实创伤提升至7000%，己方全体每行动1次，额外造成的现实创伤提升至350%，攻击时暴击创伤提升至125%",
         "descVi": "[Try This Move!]: [Star Pursuit Point] được nạp khi thi triển trong [Hyper Velocity] tăng thành 5;\nCường hóa Pursuit Skill Set [Shoot Down]:\n[Pursuit Incantation] Reality DMG gây ra tăng thành 2200%, và Critical DMG khi tấn công tăng thành 80%;\n[Pursuit Ability-1] Reality DMG gây ra bởi mỗi đòn tấn công cường hóa thứ ba tăng thành 4800%, và Critical DMG khi tấn công tăng thành 100%;\n[Pursuit Ability-2] Reality DMG gây ra của đòn kết liễu tăng thành 7000%, Reality DMG gây thêm mỗi hành động của đồng minh tăng thành 350%, và Critical DMG khi tấn công tăng thành 125%."
       }
@@ -12755,8 +13097,8 @@
         "nameEn": "Nonperiodic Flow",
         "nameZh": "非周期流动",
         "nameVi": "Nonperiodic Flow",
-        "descEn": "Accumulates [Lingering Glow] (mutually exclusive with [Bloodtithe]) whenever an enemy is inflicted with [Burn] or [Halo].",
-        "descZh": "任意敌方被赋予【燃烧】【光晕】时将累计【余辉】，与【薪血】无法同时存在",
+        "descEn": "Accumulates [Lingering Glow] whenever an enemy is inflicted with [Burn] or [Halo].",
+        "descZh": "任意敌方被赋予【燃烧】【光晕】时将累计【余辉】",
         "descVi": "Mỗi khi kẻ địch bị gây [Burn] hoặc [Halo], tích lũy [Lingering Glow] (loại trừ lẫn nhau với [Bloodtithe])."
       },
       {
@@ -13355,8 +13697,8 @@
         "nameEn": "Precognition",
         "nameZh": "先觉",
         "nameVi": "Precognition",
-        "descEn": "Accumulates [Lingering Glow] (mutually exclusive with [Bloodtithe]) whenever an enemy is inflicted with [Burn] or [Halo].",
-        "descZh": "任意敌方被赋予【燃烧】【光晕】时将累计【余辉】，与【薪血】无法同时存在",
+        "descEn": "Accumulates [Lingering Glow] whenever an enemy is inflicted with [Burn] or [Halo].",
+        "descZh": "任意敌方被赋予【燃烧】【光晕】时将累计【余辉】",
         "descVi": "Mỗi khi kẻ địch bị gây [Burn] hoặc [Halo], tích lũy [Lingering Glow] (loại trừ lẫn nhau với [Bloodtithe])."
       },
       {

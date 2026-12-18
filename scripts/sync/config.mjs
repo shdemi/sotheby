@@ -58,5 +58,10 @@ export const SKILL_SHOW_TAGS = {
 /** The two psychube rarities the app tracks (5★ and 6★). */
 export const PSYCHUBE_RARITIES = [6, 5];
 
-/** Placeholder rows that exist in `character.json` but are not real arcanists. */
-export const EXCLUDED_CHARACTER_IDS = new Set([9998]);
+/**
+ * Placeholder rows that exist in `character.json` but are not real arcanists:
+ * `9998` the dummy "Machine D III", and `3999` the second APPLe row (a copy of
+ * `3028` with the same skills; global 112 renamed it "Residual Reflection", so it
+ * no longer folds into APPLe by name).
+ */
+export const EXCLUDED_CHARACTER_IDS = new Set([9998, 3999]);

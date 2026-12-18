@@ -10,7 +10,7 @@
  * 41 app-rarity 5). The 7 CN-only rows are appended so CN-ahead content still shows.
  */
 import path from "node:path";
-import { PSYCHUBE_RARITIES, RARITY_OFFSET } from "../config.mjs";
+import { CONTENT, PSYCHUBE_RARITIES, RARITY_OFFSET } from "../config.mjs";
 import { tryReadJson, writeJson } from "../util.mjs";
 import { table, text } from "../sources.mjs";
 
@@ -65,8 +65,21 @@ export function psychubeRows() {
   return out;
 }
 
+/**
+ * Editorial English names (`nameEn` in `content/translations/psychubes.json`) win over
+ * the game's: the CN client reuses a global psychube's `name_en` for a different
+ * Chinese name (1453 夜以继夜 ships as "Night After Night", which is 1426 夜夜亦然).
+ */
+export function psychubeNameOverrides() {
+  const overlay = tryReadJson(path.join(CONTENT, "translations", "psychubes.json")) || {};
+  const out = {};
+  for (const [id, entry] of Object.entries(overlay)) if (entry && entry.nameEn) out[id] = String(entry.nameEn);
+  return out;
+}
+
 export function psychubeId() {
   const labels = tagLabels();
+  const nameOverride = psychubeNameOverrides();
   const release = releaseMap();
   const rows = psychubeRows();
   const out = {};
@@ -76,7 +89,7 @@ export function psychubeId() {
       // The language table is the display name; `equip.name_en` is the stale
       // internal label the CN client ships for some rows ("The Unknown Artist"
       // vs. the shipped "The Loner"), so it is only a fallback.
-      name: String(
+      name: nameOverride[String(row.id)] || String(
         (String(row.name ?? "").startsWith("language_") ? text("en", row.name) : "") ||
           row.name_en ||
           row.name ||

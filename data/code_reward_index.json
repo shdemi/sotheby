@@ -104,10 +104,10 @@
     "kind": "power",
     "rarity": 4
   },
-  "picrasma gummy": {
-    "id": "power-30",
-    "name": "Picrasma Gummy",
-    "icon": "images/code_items/power-30.png",
+  "picrasma musical candy": {
+    "id": "power-32",
+    "name": "Picrasma Musical Candy",
+    "icon": "images/code_items/power-32.png",
     "kind": "power",
     "rarity": 4
   },

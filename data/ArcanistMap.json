@@ -4114,6 +4114,15 @@
         "characterSkin": "踏影歌",
         "characterSkinNameEng": "Song of the Shadow Dancer",
         "skinDescription": "笛声寻古寨，月影踏歌来。"
+      },
+      {
+        "id": 312505,
+        "name": "直到传奇成真",
+        "nameEng": "",
+        "des": "",
+        "characterSkin": "直到传奇成真",
+        "characterSkinNameEng": "The Legend-to-Be",
+        "skinDescription": "一点笛身与指尖的颤抖，借此，你吹出一首无惧的歌儿。"
       }
     ]
   },
@@ -4368,6 +4377,15 @@
         "characterSkin": "一个春日的记忆",
         "characterSkinNameEng": "Memories of Spring",
         "skinDescription": "当湖仅仅是湖，当她仅需做她自己。"
+      },
+      {
+        "id": 313603,
+        "name": "以舞曲描摹",
+        "nameEng": "",
+        "des": "",
+        "characterSkin": "以舞曲描摹",
+        "characterSkinNameEng": "A Portrait in Polka",
+        "skinDescription": "韶光随油彩流动，最后留一支波尔卡陪我。"
       }
     ]
   },
@@ -4560,6 +4578,15 @@
         "characterSkin": "灵与花之间",
         "characterSkinNameEng": "Between Spirits and Blossoms",
         "skinDescription": "不可听的，不可视的，都在走向她。"
+      },
+      {
+        "id": 314203,
+        "name": "曙光之前",
+        "nameEng": "",
+        "des": "",
+        "characterSkin": "曙光之前",
+        "characterSkinNameEng": "Before Dawn's Break",
+        "skinDescription": "它看着手掌：“永恒的力量，不在这里。”你点点头，指向心。"
       }
     ]
   },
@@ -4883,6 +4910,15 @@
         "characterSkin": "与过往碰杯",
         "characterSkinNameEng": "A Cheers to the Past",
         "skinDescription": "岩浆冷却之后，一场漫长的告别。"
+      },
+      {
+        "id": 315603,
+        "name": "以暮光传授",
+        "nameEng": "",
+        "des": "",
+        "characterSkin": "以暮光传授",
+        "characterSkinNameEng": "Beneath the Burning Glow",
+        "skinDescription": "鎏金般的火焰代替了钟声，宣告授课的开始。"
       }
     ]
   },
@@ -4909,6 +4945,15 @@
         "characterSkin": "涟漪的裙裾",
         "characterSkinNameEng": "Ripples Yet to Bloom",
         "skinDescription": "临行前夜，河岸覆满露水。"
+      },
+      {
+        "id": 315703,
+        "name": "穿行于圣吉尔斯",
+        "nameEng": "",
+        "des": "",
+        "characterSkin": "穿行于圣吉尔斯",
+        "characterSkinNameEng": "Through St. Giles' Fair",
+        "skinDescription": "兔子，兔子，兔子！——那么，会在本月的集市上迎来好运吗？"
       }
     ]
   },
@@ -4991,6 +5036,32 @@
     ]
   },
   {
+    "id": 3161,
+    "name": "爱丝琳",
+    "nameEng": "Aisling",
+    "roleBirthday": "6/21",
+    "live2d": [
+      {
+        "id": 316101,
+        "name": "爱丝琳",
+        "nameEng": "",
+        "des": "",
+        "characterSkin": "",
+        "characterSkinNameEng": "",
+        "skinDescription": "尘世梦见了一小滴水珠。"
+      },
+      {
+        "id": 316102,
+        "name": "爱丝琳",
+        "nameEng": "",
+        "des": "",
+        "characterSkin": "在不定的风里",
+        "characterSkinNameEng": "In the Rising Winds",
+        "skinDescription": "咬啮着夜，玩耍着，一切在映现。摇摇欲坠，永不停歇。"
+      }
+    ]
+  },
+  {
     "id": 3163,
     "name": "格林杜尔",
     "nameEng": "Glyndŵr",
@@ -5013,6 +5084,32 @@
         "characterSkin": "当风声停滞",
         "characterSkinNameEng": "Till the Wind Ceases",
         "skinDescription": "当一阵风愿意为人世停留。"
+      }
+    ]
+  },
+  {
+    "id": 3167,
+    "name": "波泽蒂",
+    "nameEng": "Bozzetto",
+    "roleBirthday": "2/2",
+    "live2d": [
+      {
+        "id": 316701,
+        "name": "波泽蒂",
+        "nameEng": "",
+        "des": "",
+        "characterSkin": "",
+        "characterSkinNameEng": "",
+        "skinDescription": "可以和她聊聊泥土。"
+      },
+      {
+        "id": 316702,
+        "name": "波泽蒂",
+        "nameEng": "",
+        "des": "",
+        "characterSkin": "“可塑”",
+        "characterSkinNameEng": "\"Plasticity\"",
+        "skinDescription": "此刻，她尚未受到雕琢，万事万物遥远，还无需考虑。"
       }
     ]
   }

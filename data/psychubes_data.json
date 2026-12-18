@@ -1,4 +1,217 @@
 {
+  "6:1583": {
+    "id": "1583",
+    "gameId": 1583,
+    "rarity": 6,
+    "name": "A Sapling's Resolve",
+    "nameCN": "柔软的誓言",
+    "nameVi": "A Sapling's Resolve",
+    "tags": ["Survival", "Support"],
+    "releasePatch": "",
+    "icon": "images/psychube_icon/6/1583.png",
+    "descZh": "轻跃过树梢，轻跃过昨日。\n拾起草地上的小石子，落叶夹入笔记。\n约定出发，约定回返。\n要将这春日延续，要牵住这风筝一般的明日。\n要摒弃这别离的结局。\n我发誓。",
+    "descEn": "Leaping lightly over the treetops, over yesterday.\nPicking up small pebbles from the grass, tucking fallen leaves into a notebook.\nA promise to set out, a promise to return.\nTo let this spring go on, to hold fast to a tomorrow like a kite.\nTo cast away an ending of parting.\nI swear.",
+    "descVi": "Khẽ nhảy qua ngọn cây, qua ngày hôm qua.\nNhặt những viên sỏi nhỏ trên bãi cỏ, kẹp lá rụng vào cuốn sổ tay.\nHẹn ngày lên đường, hẹn ngày trở về.\nĐể mùa xuân này tiếp diễn, để nắm chặt một ngày mai như cánh diều.\nĐể gạt bỏ một cái kết chia ly.\nTôi xin thề.",
+    "baseStats": {
+      "atk": 370,
+      "hp": 2200,
+      "def": 200,
+      "mdef": 150
+    },
+    "breakAttrs": [
+      {
+        "breakLevel": 0,
+        "attack": 0,
+        "hp": 100,
+        "def": 0,
+        "mdef": 0,
+        "cri": 0,
+        "recri": 0,
+        "criDmg": 0,
+        "criDef": 0,
+        "addDmg": 0,
+        "dropDmg": 0,
+        "heal": 0,
+        "revive": 0,
+        "clutch": 0,
+        "normalSkillRate": 0
+      },
+      {
+        "breakLevel": 1,
+        "attack": 0,
+        "hp": 120,
+        "def": 0,
+        "mdef": 0,
+        "cri": 0,
+        "recri": 0,
+        "criDmg": 0,
+        "criDef": 0,
+        "addDmg": 0,
+        "dropDmg": 0,
+        "heal": 0,
+        "revive": 0,
+        "clutch": 0,
+        "normalSkillRate": 0
+      },
+      {
+        "breakLevel": 2,
+        "attack": 0,
+        "hp": 140,
+        "def": 0,
+        "mdef": 0,
+        "cri": 0,
+        "recri": 0,
+        "criDmg": 0,
+        "criDef": 0,
+        "addDmg": 0,
+        "dropDmg": 0,
+        "heal": 0,
+        "revive": 0,
+        "clutch": 0,
+        "normalSkillRate": 0
+      },
+      {
+        "breakLevel": 3,
+        "attack": 0,
+        "hp": 160,
+        "def": 0,
+        "mdef": 0,
+        "cri": 0,
+        "recri": 0,
+        "criDmg": 0,
+        "criDef": 0,
+        "addDmg": 0,
+        "dropDmg": 0,
+        "heal": 0,
+        "revive": 0,
+        "clutch": 0,
+        "normalSkillRate": 0
+      }
+    ],
+    "amplifications": []
+  },
+  "6:1582": {
+    "id": "1582",
+    "gameId": 1582,
+    "rarity": 6,
+    "name": "The Dream-Eater's Dream",
+    "nameCN": "食梦者之梦",
+    "nameVi": "The Dream-Eater's Dream",
+    "tags": ["Critical", "Support"],
+    "releasePatch": "",
+    "icon": "images/psychube_icon/6/1582.png",
+    "descZh": "成形，张望，向往。\n噬咬，吞咽，消化。\n淌过那无光之梦的彼岸，\n想象人间生息，模仿人类舞步。\n最无情的兽类，也轻衔这火光。",
+    "descEn": "Taking shape, gazing out, yearning.\nBiting, swallowing, digesting.\nWading across to the far shore of the lightless dream,\nimagining the lives of humans, mimicking human dances.\nEven the most ruthless beast gently holds this firelight in its jaws.",
+    "descVi": "Thành hình, ngóng nhìn, khao khát.\nCắn xé, nuốt chửng, tiêu hóa.\nLội qua bờ bên kia của giấc mơ không ánh sáng,\ntưởng tượng cuộc sống nhân gian, bắt chước điệu múa của loài người.\nNgay cả loài thú tàn nhẫn nhất cũng khẽ ngậm lấy ánh lửa này.",
+    "baseStats": {
+      "atk": 380,
+      "hp": 3000,
+      "def": 150,
+      "mdef": 150
+    },
+    "breakAttrs": [
+      {
+        "breakLevel": 0,
+        "attack": 0,
+        "hp": 0,
+        "def": 0,
+        "mdef": 0,
+        "cri": 0,
+        "recri": 0,
+        "criDmg": 150,
+        "criDef": 0,
+        "addDmg": 0,
+        "dropDmg": 0,
+        "heal": 0,
+        "revive": 0,
+        "clutch": 0,
+        "normalSkillRate": 0
+      },
+      {
+        "breakLevel": 1,
+        "attack": 0,
+        "hp": 0,
+        "def": 0,
+        "mdef": 0,
+        "cri": 0,
+        "recri": 0,
+        "criDmg": 180,
+        "criDef": 0,
+        "addDmg": 0,
+        "dropDmg": 0,
+        "heal": 0,
+        "revive": 0,
+        "clutch": 0,
+        "normalSkillRate": 0
+      },
+      {
+        "breakLevel": 2,
+        "attack": 0,
+        "hp": 0,
+        "def": 0,
+        "mdef": 0,
+        "cri": 0,
+        "recri": 0,
+        "criDmg": 210,
+        "criDef": 0,
+        "addDmg": 0,
+        "dropDmg": 0,
+        "heal": 0,
+        "revive": 0,
+        "clutch": 0,
+        "normalSkillRate": 0
+      },
+      {
+        "breakLevel": 3,
+        "attack": 0,
+        "hp": 0,
+        "def": 0,
+        "mdef": 0,
+        "cri": 0,
+        "recri": 0,
+        "criDmg": 240,
+        "criDef": 0,
+        "addDmg": 0,
+        "dropDmg": 0,
+        "heal": 0,
+        "revive": 0,
+        "clutch": 0,
+        "normalSkillRate": 0
+      }
+    ],
+    "amplifications": [
+      {
+        "level": 1,
+        "descZh": "进入战斗时，若记忆者灵感为【灵】，使自身最大生命提升{5%}；\n任意己方每受到一次伤害，回合结束时使其暴击创伤提升{4%}，最多叠加4层，持续3回合",
+        "descEn": "When entering battle, if the carrier's Afflatus is [Spirit], Max HP +{5%};\nWhenever any ally takes DMG, they gain Critical DMG +{4%} at the end of the round, stacking up to 4 times, lasting 3 rounds.",
+        "descVi": "Khi vào trận, nếu Afflatus của người trang bị là [Spirit], Max HP +{5%};\nMỗi khi bất kỳ đồng minh nào chịu sát thương, nhận Critical DMG +{4%} khi kết thúc round, cộng dồn tối đa 4 lần, duy trì 3 round."
+      },
+      {
+        "level": 2,
+        "descZh": "进入战斗时，若记忆者灵感为【灵】，使自身最大生命提升{7.5%}；\n任意己方每受到一次伤害，回合结束时使其暴击创伤提升{4.5%}，最多叠加4层，持续3回合",
+        "descEn": "When entering battle, if the carrier's Afflatus is [Spirit], Max HP +{7.5%};\nWhenever any ally takes DMG, they gain Critical DMG +{4.5%} at the end of the round, stacking up to 4 times, lasting 3 rounds.",
+        "descVi": "Khi vào trận, nếu Afflatus của người trang bị là [Spirit], Max HP +{7.5%};\nMỗi khi bất kỳ đồng minh nào chịu sát thương, nhận Critical DMG +{4.5%} khi kết thúc round, cộng dồn tối đa 4 lần, duy trì 3 round."
+      },
+      {
+        "level": 3,
+        "descZh": "进入战斗时，若记忆者灵感为【灵】，使自身最大生命提升{10%}；\n任意己方每受到一次伤害，回合结束时使其暴击创伤提升{5%}，最多叠加4层，持续3回合",
+        "descEn": "When entering battle, if the carrier's Afflatus is [Spirit], Max HP +{10%};\nWhenever any ally takes DMG, they gain Critical DMG +{5%} at the end of the round, stacking up to 4 times, lasting 3 rounds.",
+        "descVi": "Khi vào trận, nếu Afflatus của người trang bị là [Spirit], Max HP +{10%};\nMỗi khi bất kỳ đồng minh nào chịu sát thương, nhận Critical DMG +{5%} khi kết thúc round, cộng dồn tối đa 4 lần, duy trì 3 round."
+      },
+      {
+        "level": 4,
+        "descZh": "进入战斗时，若记忆者灵感为【灵】，使自身最大生命提升{12.5%}；\n任意己方每受到一次伤害，回合结束时使其暴击创伤提升{5.5%}，最多叠加4层，持续3回合",
+        "descEn": "When entering battle, if the carrier's Afflatus is [Spirit], Max HP +{12.5%};\nWhenever any ally takes DMG, they gain Critical DMG +{5.5%} at the end of the round, stacking up to 4 times, lasting 3 rounds.",
+        "descVi": "Khi vào trận, nếu Afflatus của người trang bị là [Spirit], Max HP +{12.5%};\nMỗi khi bất kỳ đồng minh nào chịu sát thương, nhận Critical DMG +{5.5%} khi kết thúc round, cộng dồn tối đa 4 lần, duy trì 3 round."
+      },
+      {
+        "level": 5,
+        "descZh": "进入战斗时，若记忆者灵感为【灵】，使自身最大生命提升{15%}；\n任意己方每受到一次伤害，回合结束时使其暴击创伤提升{6%}，最多叠加4层，持续3回合",
+        "descEn": "When entering battle, if the carrier's Afflatus is [Spirit], Max HP +{15%};\nWhenever any ally takes DMG, they gain Critical DMG +{6%} at the end of the round, stacking up to 4 times, lasting 3 rounds.",
+        "descVi": "Khi vào trận, nếu Afflatus của người trang bị là [Spirit], Max HP +{15%};\nMỗi khi bất kỳ đồng minh nào chịu sát thương, nhận Critical DMG +{6%} khi kết thúc round, cộng dồn tối đa 4 lần, duy trì 3 round."
+      }
+    ]
+  },
   "6:1581": {
     "id": "1581",
     "gameId": 1581,
@@ -254,7 +467,7 @@
     "releasePatch": "4.0",
     "icon": "images/psychube_icon/6/1579.png",
     "descZh": "洞火，星光，浪花卷携真理。\n沙滩写上公式，再被抚平。\n一个关于日光的猜想，\n在夜里证而复证。\n微小的沙粒，请前行吧，\n你的足尖记得黎明。",
-    "descEn": "Cave fire, starlight, waves carrying truth.\nFormulas written upon the shore, only to be smoothed away.\nA hypothesis concerning the sunlight,\nProven and re-proven in the dead of night.\nO tiny grain of sand, press forward;\nThe soles of your feet still remember the dawn.",
+    "descEn": "Firelight, starlight, waves,\neach carries a fragment of truth.\nFormulas written in the sand, then smoothed away.\nA conjecture on sunlight, proved and reproved in the night.\nO tiny grain of sand, press onward—\nyour toes remember the dawn.",
     "descVi": "Lửa trong hang, ánh sao, những con sóng mang theo chân lý.\nNhững công thức viết trên bờ cát, chỉ để rồi bị xóa nhòa.\nMột giả thuyết về ánh sáng mặt trời,\nĐược chứng minh rồi lại chứng minh, giữa đêm tối mịt mùng.\nHỡi hạt cát nhỏ bé, hãy bước tới;\nGót chân ngươi vẫn còn nhớ buổi bình minh.",
     "baseStats": {
       "atk": 380,
@@ -336,31 +549,31 @@
       {
         "level": 1,
         "descZh": "进入战斗时，若记忆者灵感为【星】，暴击创伤提升{12%}；\n记忆者攻击时，若为额外行动，使己方全体洞知创伤加成提升{4%}，最多叠加4层，持续3回合",
-        "descEn": "When entering battle, if the carrier is a [Star] character, Critical DMG +{12%}.\nWhen the carrier attacks, if using an [Extra Action], grants all allies [Pursuit] DMG Bonus +{4%} for 3 rounds, stacking up to 4 times.",
+        "descEn": "When entering battle, if the carrier is a [Star] character, gains Critical DMG +{12%}.\nWhen the carrier attacks, if it is an extra action, grants Pursuit DMG Bonus +{4%} to all allies for 3 rounds (stackable up to 4 times).",
         "descVi": "Khi vào trận, nếu người trang bị là nhân vật [Star], Critical DMG +{12%}.\nKhi người trang bị tấn công, nếu sử dụng [Extra Action], giúp toàn bộ phe ta nhận [Pursuit] DMG Bonus +{4%}, duy trì 3 round, cộng dồn tối đa 4 lần."
       },
       {
         "level": 2,
         "descZh": "进入战斗时，若记忆者灵感为【星】，暴击创伤提升{15%}；\n记忆者攻击时，若为额外行动，使己方全体洞知创伤加成提升{5%}，最多叠加4层，持续3回合",
-        "descEn": "When entering battle, if the carrier is a [Star] character, Critical DMG +{15%}.\nWhen the carrier attacks, if using an [Extra Action], grants all allies [Pursuit] DMG Bonus +{5%} for 3 rounds, stacking up to 4 times.",
+        "descEn": "When entering battle, if the carrier is a [Star] character, gains Critical DMG +{15%}.\nWhen the carrier attacks, if it is an extra action, grants Pursuit DMG Bonus +{5%} to all allies for 3 rounds (stackable up to 4 times).",
         "descVi": "Khi vào trận, nếu người trang bị là nhân vật [Star], Critical DMG +{15%}.\nKhi người trang bị tấn công, nếu sử dụng [Extra Action], giúp toàn bộ phe ta nhận [Pursuit] DMG Bonus +{5%}, duy trì 3 round, cộng dồn tối đa 4 lần."
       },
       {
         "level": 3,
         "descZh": "进入战斗时，若记忆者灵感为【星】，暴击创伤提升{18%}；\n记忆者攻击时，若为额外行动，使己方全体洞知创伤加成提升{6%}，最多叠加4层，持续3回合",
-        "descEn": "When entering battle, if the carrier is a [Star] character, Critical DMG +{18%}.\nWhen the carrier attacks, if using an [Extra Action], grants all allies [Pursuit] DMG Bonus +{6%} for 3 rounds, stacking up to 4 times.",
+        "descEn": "When entering battle, if the carrier is a [Star] character, gains Critical DMG +{18%}.\nWhen the carrier attacks, if it is an extra action, grants Pursuit DMG Bonus +{6%} to all allies for 3 rounds (stackable up to 4 times).",
         "descVi": "Khi vào trận, nếu người trang bị là nhân vật [Star], Critical DMG +{18%}.\nKhi người trang bị tấn công, nếu sử dụng [Extra Action], giúp toàn bộ phe ta nhận [Pursuit] DMG Bonus +{6%}, duy trì 3 round, cộng dồn tối đa 4 lần."
       },
       {
         "level": 4,
         "descZh": "进入战斗时，若记忆者灵感为【星】，暴击创伤提升{21%}；\n记忆者攻击时，若为额外行动，使己方全体洞知创伤加成提升{7%}，最多叠加4层，持续3回合",
-        "descEn": "When entering battle, if the carrier is a [Star] character, Critical DMG +{21%}.\nWhen the carrier attacks, if using an [Extra Action], grants all allies [Pursuit] DMG Bonus +{7%} for 3 rounds, stacking up to 4 times.",
+        "descEn": "When entering battle, if the carrier is a [Star] character, gains Critical DMG +{21%}.\nWhen the carrier attacks, if it is an extra action, grants Pursuit DMG Bonus +{7%} to all allies for 3 rounds (stackable up to 4 times).",
         "descVi": "Khi vào trận, nếu người trang bị là nhân vật [Star], Critical DMG +{21%}.\nKhi người trang bị tấn công, nếu sử dụng [Extra Action], giúp toàn bộ phe ta nhận [Pursuit] DMG Bonus +{7%}, duy trì 3 round, cộng dồn tối đa 4 lần."
       },
       {
         "level": 5,
         "descZh": "进入战斗时，若记忆者灵感为【星】，暴击创伤提升{24%}；\n记忆者攻击时，若为额外行动，使己方全体洞知创伤加成提升{8%}，最多叠加4层，持续3回合",
-        "descEn": "When entering battle, if the carrier is a [Star] character, Critical DMG +{24%}.\nWhen the carrier attacks, if using an [Extra Action], grants all allies [Pursuit] DMG Bonus +{8%} for 3 rounds, stacking up to 4 times.",
+        "descEn": "When entering battle, if the carrier is a [Star] character, gains Critical DMG +{24%}.\nWhen the carrier attacks, if it is an extra action, grants Pursuit DMG Bonus +{8%} to all allies for 3 rounds (stackable up to 4 times).",
         "descVi": "Khi vào trận, nếu người trang bị là nhân vật [Star], Critical DMG +{24%}.\nKhi người trang bị tấn công, nếu sử dụng [Extra Action], giúp toàn bộ phe ta nhận [Pursuit] DMG Bonus +{8%}, duy trì 3 round, cộng dồn tối đa 4 lần."
       }
     ]
@@ -376,7 +589,7 @@
     "releasePatch": "4.0",
     "icon": "images/psychube_icon/6/1578.png",
     "descZh": "宿命说：你当顺从我。\n仅对其报以一哂，\n火焰怎能听从荆棘的训诫？\n我是，银杯倾泻不可扑灭的燃烧，\n芒刺也折作薪柴，\n任一万道伤口，不能使我头颅低垂。",
-    "descEn": "Fate declared: You shall submit to me.\nTo which she responded only with a sneer.\nHow could fire heed the admonitions of thorns?\nI am the unquenchable blaze poured forth from a silver cup;\nEven briars shall snap to serve as firewood.\nThough ten thousand wounds be inflicted, my head shall never bow.",
+    "descEn": "Fate says: You must obey me.\nMy answer is a scornful smile.\nDoes a flame heed the lessons of a thorn?\nI am the blaze poured forth from the silver cup.\nEven thorns serve as mere kindling amidst my inferno,\nand no matter how many wounds I bear,\nI will never bow my head.",
     "descVi": "Vận mệnh tuyên bố: Ngươi phải khuất phục ta.\nNàng chỉ đáp lại bằng một nụ cười khinh bỉ.\nLửa nào nghe lời răn dạy của gai nhọn?\nTa là ngọn lửa không thể dập tắt, tuôn trào từ chiếc chén bạc;\nDẫu gai góc cũng phải gãy để làm củi.\nDẫu thân chịu muôn vết thương, đầu ta quyết chẳng cúi.",
     "baseStats": {
       "atk": 380,
@@ -458,31 +671,31 @@
       {
         "level": 1,
         "descZh": "进入战斗时，若记忆者灵感为【兽】，造成伤害提升{8%}；\n记忆者攻击时，若自身处于【燃烧】状态，使己方全体术法威力提升{2%}，最多叠加4层，持续3回合",
-        "descEn": "When entering battle, if the carrier is a [Beast] character, DMG Dealt +{8%}.\nWhen the carrier attacks, if under the [Burn] status, grants Incantation Might +{2%} to all allies for 3 rounds, stacking up to 4 times.",
+        "descEn": "When entering battle, if the carrier is a [Beast] character, gains DMG Dealt +{8%}.\nWhen the carrier attacks, if they are afflicted with [Burn], grants Incantation Might +{2%} to all allies for 3 rounds (stackable up to 4 times).",
         "descVi": "Khi vào trận, nếu người trang bị là nhân vật [Beast], DMG Dealt +{8%}.\nKhi người trang bị tấn công, nếu đang chịu trạng thái [Burn], giúp toàn bộ phe ta nhận Incantation Might +{2%}, duy trì 3 round, cộng dồn tối đa 4 lần."
       },
       {
         "level": 2,
         "descZh": "进入战斗时，若记忆者灵感为【兽】，造成伤害提升{10%}；\n记忆者攻击时，若自身处于【燃烧】状态，使己方全体术法威力提升{2.5%}，最多叠加4层，持续3回合",
-        "descEn": "When entering battle, if the carrier is a [Beast] character, DMG Dealt +{10%}.\nWhen the carrier attacks, if under the [Burn] status, grants Incantation Might +{2.5%} to all allies for 3 rounds, stacking up to 4 times.",
+        "descEn": "When entering battle, if the carrier is a [Beast] character, gains DMG Dealt +{10%}.\nWhen the carrier attacks, if they are afflicted with [Burn], grants Incantation Might +{2.5%} to all allies for 3 rounds (stackable up to 4 times).",
         "descVi": "Khi vào trận, nếu người trang bị là nhân vật [Beast], DMG Dealt +{10%}.\nKhi người trang bị tấn công, nếu đang chịu trạng thái [Burn], giúp toàn bộ phe ta nhận Incantation Might +{2.5%}, duy trì 3 round, cộng dồn tối đa 4 lần."
       },
       {
         "level": 3,
         "descZh": "进入战斗时，若记忆者灵感为【兽】，造成伤害提升{12%}；\n记忆者攻击时，若自身处于【燃烧】状态，使己方全体术法威力提升{3%}，最多叠加4层，持续3回合",
-        "descEn": "When entering battle, if the carrier is a [Beast] character, DMG Dealt +{12%}.\nWhen the carrier attacks, if under the [Burn] status, grants Incantation Might +{3%} to all allies for 3 rounds, stacking up to 4 times.",
+        "descEn": "When entering battle, if the carrier is a [Beast] character, gains DMG Dealt +{12%}.\nWhen the carrier attacks, if they are afflicted with [Burn], grants Incantation Might +{3%} to all allies for 3 rounds (stackable up to 4 times).",
         "descVi": "Khi vào trận, nếu người trang bị là nhân vật [Beast], DMG Dealt +{12%}.\nKhi người trang bị tấn công, nếu đang chịu trạng thái [Burn], giúp toàn bộ phe ta nhận Incantation Might +{3%}, duy trì 3 round, cộng dồn tối đa 4 lần."
       },
       {
         "level": 4,
         "descZh": "进入战斗时，若记忆者灵感为【兽】，造成伤害提升{14%}；\n记忆者攻击时，若自身处于【燃烧】状态，使己方全体术法威力提升{3.5%}，最多叠加4层，持续3回合",
-        "descEn": "When entering battle, if the carrier is a [Beast] character, DMG Dealt +{14%}.\nWhen the carrier attacks, if under the [Burn] status, grants Incantation Might +{3.5%} to all allies for 3 rounds, stacking up to 4 times.",
+        "descEn": "When entering battle, if the carrier is a [Beast] character, gains DMG Dealt +{14%}.\nWhen the carrier attacks, if they are afflicted with [Burn], grants Incantation Might +{3.5%} to all allies for 3 rounds (stackable up to 4 times).",
         "descVi": "Khi vào trận, nếu người trang bị là nhân vật [Beast], DMG Dealt +{14%}.\nKhi người trang bị tấn công, nếu đang chịu trạng thái [Burn], giúp toàn bộ phe ta nhận Incantation Might +{3.5%}, duy trì 3 round, cộng dồn tối đa 4 lần."
       },
       {
         "level": 5,
         "descZh": "进入战斗时，若记忆者灵感为【兽】，造成伤害提升{16%}；\n记忆者攻击时，若自身处于【燃烧】状态，使己方全体术法威力提升{4%}，最多叠加4层，持续3回合",
-        "descEn": "When entering battle, if the carrier is a [Beast] character, DMG Dealt +{16%}.\nWhen the carrier attacks, if under the [Burn] status, grants Incantation Might +{4%} to all allies for 3 rounds, stacking up to 4 times.",
+        "descEn": "When entering battle, if the carrier is a [Beast] character, gains DMG Dealt +{16%}.\nWhen the carrier attacks, if they are afflicted with [Burn], grants Incantation Might +{4%} to all allies for 3 rounds (stackable up to 4 times).",
         "descVi": "Khi vào trận, nếu người trang bị là nhân vật [Beast], DMG Dealt +{16%}.\nKhi người trang bị tấn công, nếu đang chịu trạng thái [Burn], giúp toàn bộ phe ta nhận Incantation Might +{4%}, duy trì 3 round, cộng dồn tối đa 4 lần."
       }
     ]
@@ -498,7 +711,7 @@
     "releasePatch": "4.0",
     "icon": "images/psychube_icon/6/1577.png",
     "descZh": "发动机中盛满伏特加，\n狂饮，轰鸣，冲锋，\n每撕裂一次气流，\n便发表一声恣意的宣言。\n跨上不可跨越的雷暴，\n大笑着与飓风碰拳。\n胜利？噢，它正伏在我足下。",
-    "descEn": "Vodka fills the roaring engine,\nCarousing, thundering, charging ahead!\nWith every tear through the gale,\nA brazen declaration rings loud and clear.\nStraddling the insurmountable thunderstorm,\nLaughing as she trades blows with the hurricane.\nVictory? Ah, it lies tamed beneath my feet.",
+    "descEn": "With Vodka filling my engine,\nI glug, roar, and charge,\neach time I tear through the air an unabashed declaration.\nI mount the insurmountable tempest,\nlaugh and fist-bump the hurricane.\nVictory? Hah, it's right beneath my feet.",
     "descVi": "Vodka tràn đầy cỗ động cơ gầm vang,\nSay sưa, sấm dậy, lao thẳng về phía trước!\nMỗi lần xé toạc cơn gió lớn,\nMột lời tuyên ngôn ngang tàng lại vang lên rành rọt.\nCưỡi lên cơn giông tố không thể vượt qua,\nCười vang khi giao đấu cùng bão tố.\nChiến thắng ư? À, nó đang nằm thuần phục dưới chân ta.",
     "baseStats": {
       "atk": 390,
@@ -580,31 +793,31 @@
       {
         "level": 1,
         "descZh": "进入战斗时，若记忆者灵感为【星】，造成伤害提升{8%}；\n任意己方攻击后，若为洞知咒语，使记忆者洞知创伤加成提升{3%}，效果可叠加，退出【弱点洞穿】阶段后清空",
-        "descEn": "When entering battle, if the carrier is a [Star] character, DMG Dealt +{8%}.\nAfter any ally attacks, if casting a [Pursuit Incantation], grants the carrier [Pursuit] DMG Bonus +{3%}, stacking until leaving the [Full Pursuit] phase.",
+        "descEn": "When entering battle, if the carrier is a [Star] character, gains DMG Dealt +{8%}.\nAfter any ally attacks, if the attack is a Pursuit Incantation, the carrier gains Pursuit DMG Bonus +{3%} (stackable; removed after [Full Pursuit]).",
         "descVi": "Khi vào trận, nếu người trang bị là nhân vật [Star], DMG Dealt +{8%}.\nSau khi bất kỳ đồng minh nào tấn công, nếu thi triển [Pursuit Incantation], người trang bị nhận [Pursuit] DMG Bonus +{3%}, cộng dồn cho đến khi rời khỏi trạng thái [Full Pursuit]."
       },
       {
         "level": 2,
         "descZh": "进入战斗时，若记忆者灵感为【星】，造成伤害提升{12%}；\n任意己方攻击后，若为洞知咒语，使记忆者洞知创伤加成提升{3%}，效果可叠加，退出【弱点洞穿】阶段后清空",
-        "descEn": "When entering battle, if the carrier is a [Star] character, DMG Dealt +{12%}.\nAfter any ally attacks, if casting a [Pursuit Incantation], grants the carrier [Pursuit] DMG Bonus +{3%}, stacking until leaving the [Full Pursuit] phase.",
+        "descEn": "When entering battle, if the carrier is a [Star] character, gains DMG Dealt +{12%}.\nAfter any ally attacks, if the attack is a Pursuit Incantation, the carrier gains Pursuit DMG Bonus +{3%} (stackable; removed after [Full Pursuit]).",
         "descVi": "Khi vào trận, nếu người trang bị là nhân vật [Star], DMG Dealt +{12%}.\nSau khi bất kỳ đồng minh nào tấn công, nếu thi triển [Pursuit Incantation], người trang bị nhận [Pursuit] DMG Bonus +{3%}, cộng dồn cho đến khi rời khỏi trạng thái [Full Pursuit]."
       },
       {
         "level": 3,
         "descZh": "进入战斗时，若记忆者灵感为【星】，造成伤害提升{12%}；\n任意己方攻击后，若为洞知咒语，使记忆者洞知创伤加成提升{4.5%}，效果可叠加，退出【弱点洞穿】阶段后清空",
-        "descEn": "When entering battle, if the carrier is a [Star] character, DMG Dealt +{12%}.\nAfter any ally attacks, if casting a [Pursuit Incantation], grants the carrier [Pursuit] DMG Bonus +{4.5%}, stacking until leaving the [Full Pursuit] phase.",
+        "descEn": "When entering battle, if the carrier is a [Star] character, gains DMG Dealt +{12%}.\nAfter any ally attacks, if the attack is a Pursuit Incantation, the carrier gains Pursuit DMG Bonus +{4.5%} (stackable; removed after [Full Pursuit]).",
         "descVi": "Khi vào trận, nếu người trang bị là nhân vật [Star], DMG Dealt +{12%}.\nSau khi bất kỳ đồng minh nào tấn công, nếu thi triển [Pursuit Incantation], người trang bị nhận [Pursuit] DMG Bonus +{4.5%}, cộng dồn cho đến khi rời khỏi trạng thái [Full Pursuit]."
       },
       {
         "level": 4,
         "descZh": "进入战斗时，若记忆者灵感为【星】，造成伤害提升{16%}；\n任意己方攻击后，若为洞知咒语，使记忆者洞知创伤加成提升{4.5%}，效果可叠加，退出【弱点洞穿】阶段后清空",
-        "descEn": "When entering battle, if the carrier is a [Star] character, DMG Dealt +{16%}.\nAfter any ally attacks, if casting a [Pursuit Incantation], grants the carrier [Pursuit] DMG Bonus +{4.5%}, stacking until leaving the [Full Pursuit] phase.",
+        "descEn": "When entering battle, if the carrier is a [Star] character, gains DMG Dealt +{16%}.\nAfter any ally attacks, if the attack is a Pursuit Incantation, the carrier gains Pursuit DMG Bonus +{4.5%} (stackable; removed after [Full Pursuit]).",
         "descVi": "Khi vào trận, nếu người trang bị là nhân vật [Star], DMG Dealt +{16%}.\nSau khi bất kỳ đồng minh nào tấn công, nếu thi triển [Pursuit Incantation], người trang bị nhận [Pursuit] DMG Bonus +{4.5%}, cộng dồn cho đến khi rời khỏi trạng thái [Full Pursuit]."
       },
       {
         "level": 5,
         "descZh": "进入战斗时，若记忆者灵感为【星】，造成伤害提升{16%}；\n任意己方攻击后，若为洞知咒语，使记忆者洞知创伤加成提升{6%}，效果可叠加，退出【弱点洞穿】阶段后清空",
-        "descEn": "When entering battle, if the carrier is a [Star] character, DMG Dealt +{16%}.\nAfter any ally attacks, if casting a [Pursuit Incantation], grants the carrier [Pursuit] DMG Bonus +{6%}, stacking until leaving the [Full Pursuit] phase.",
+        "descEn": "When entering battle, if the carrier is a [Star] character, gains DMG Dealt +{16%}.\nAfter any ally attacks, if the attack is a Pursuit Incantation, the carrier gains Pursuit DMG Bonus +{6%} (stackable; removed after [Full Pursuit]).",
         "descVi": "Khi vào trận, nếu người trang bị là nhân vật [Star], DMG Dealt +{16%}.\nSau khi bất kỳ đồng minh nào tấn công, nếu thi triển [Pursuit Incantation], người trang bị nhận [Pursuit] DMG Bonus +{6%}, cộng dồn cho đến khi rời khỏi trạng thái [Full Pursuit]."
       }
     ]
@@ -1433,32 +1646,32 @@
     "amplifications": [
       {
         "level": 1,
-        "descZh": "若记忆者灵感为【岩】，进入战斗时，造成伤害提升{8%}；\n己方全体每消耗1点术具能量，使己方全体术具威力提升{0.6%}，最多叠加16层，持续3回合",
-        "descEn": "When entering battle, if the carrier is a [Mineral] character, gains DMG Dealt +{8%}.\nFor each Conduit Energy consumed among all allies, grants Conduit Might +{0.6%} to all allies for 3 rounds, stacking up to 16 times.",
+        "descZh": "若记忆者灵感为【岩】，进入战斗时，造成伤害提升{8%}；\n己方全体每消耗1点交感能量，使己方全体术具威力提升{0.6%}，最多叠加16层，持续3回合",
+        "descEn": "When entering battle, if the carrier is a [Mineral] character, gains DMG Dealt +{8%}.\nFor each Energy consumed among all allies, grants Conduit Might +{0.6%} to all allies for 3 rounds, stackable up to 16 times.",
         "descVi": "Khi vào trận, nếu người trang bị là nhân vật [Mineral], nhận DMG Dealt +{8%}.\nVới mỗi điểm Conduit Energy mà phe ta tiêu hao, giúp toàn bộ phe ta nhận Conduit Might +{0.6%}, duy trì 3 round, cộng dồn tối đa 16 lần."
       },
       {
         "level": 2,
-        "descZh": "若记忆者灵感为【岩】，进入战斗时，造成伤害提升{10%}；\n己方全体每消耗1点术具能量，使己方全体术具威力提升{0.7%}，最多叠加16层，持续3回合",
-        "descEn": "When entering battle, if the carrier is a [Mineral] character, gains DMG Dealt +{10%}.\nFor each Conduit Energy consumed among all allies, grants Conduit Might +{0.7%} to all allies for 3 rounds, stacking up to 16 times.",
+        "descZh": "若记忆者灵感为【岩】，进入战斗时，造成伤害提升{10%}；\n己方全体每消耗1点交感能量，使己方全体术具威力提升{0.7%}，最多叠加16层，持续3回合",
+        "descEn": "When entering battle, if the carrier is a [Mineral] character, gains DMG Dealt +{10%}.\nFor each Energy consumed among all allies, grants Conduit Might +{0.7%} to all allies for 3 rounds, stackable up to 16 times.",
         "descVi": "Khi vào trận, nếu người trang bị là nhân vật [Mineral], nhận DMG Dealt +{10%}.\nVới mỗi điểm Conduit Energy mà phe ta tiêu hao, giúp toàn bộ phe ta nhận Conduit Might +{0.7%}, duy trì 3 round, cộng dồn tối đa 16 lần."
       },
       {
         "level": 3,
-        "descZh": "若记忆者灵感为【岩】，进入战斗时，造成伤害提升{12%}；\n己方全体每消耗1点术具能量，使己方全体术具威力提升{0.8%}，最多叠加16层，持续3回合",
-        "descEn": "When entering battle, if the carrier is a [Mineral] character, gains DMG Dealt +{12%}.\nFor each Conduit Energy consumed among all allies, grants Conduit Might +{0.8%} to all allies for 3 rounds, stacking up to 16 times.",
+        "descZh": "若记忆者灵感为【岩】，进入战斗时，造成伤害提升{12%}；\n己方全体每消耗1点交感能量，使己方全体术具威力提升{0.8%}，最多叠加16层，持续3回合",
+        "descEn": "When entering battle, if the carrier is a [Mineral] character, gains DMG Dealt +{12%}.\nFor each Energy consumed among all allies, grants Conduit Might +{0.8%} to all allies for 3 rounds, stackable up to 16 times.",
         "descVi": "Khi vào trận, nếu người trang bị là nhân vật [Mineral], nhận DMG Dealt +{12%}.\nVới mỗi điểm Conduit Energy mà phe ta tiêu hao, giúp toàn bộ phe ta nhận Conduit Might +{0.8%}, duy trì 3 round, cộng dồn tối đa 16 lần."
       },
       {
         "level": 4,
-        "descZh": "若记忆者灵感为【岩】，进入战斗时，造成伤害提升{14%}；\n己方全体每消耗1点术具能量，使己方全体术具威力提升{0.9%}，最多叠加16层，持续3回合",
-        "descEn": "When entering battle, if the carrier is a [Mineral] character, gains DMG Dealt +{14%}.\nFor each Conduit Energy consumed among all allies, grants Conduit Might +{0.9%} to all allies for 3 rounds, stacking up to 16 times.",
+        "descZh": "若记忆者灵感为【岩】，进入战斗时，造成伤害提升{14%}；\n己方全体每消耗1点交感能量，使己方全体术具威力提升{0.9%}，最多叠加16层，持续3回合",
+        "descEn": "When entering battle, if the carrier is a [Mineral] character, gains DMG Dealt +{14%}.\nFor each Energy consumed among all allies, grants Conduit Might +{0.9%} to all allies for 3 rounds, stackable up to 16 times.",
         "descVi": "Khi vào trận, nếu người trang bị là nhân vật [Mineral], nhận DMG Dealt +{14%}.\nVới mỗi điểm Conduit Energy mà phe ta tiêu hao, giúp toàn bộ phe ta nhận Conduit Might +{0.9%}, duy trì 3 round, cộng dồn tối đa 16 lần."
       },
       {
         "level": 5,
-        "descZh": "若记忆者灵感为【岩】，进入战斗时，造成伤害提升{16%}；\n己方全体每消耗1点术具能量，使己方全体术具威力提升{1%}，最多叠加16层，持续3回合",
-        "descEn": "When entering battle, if the carrier is a [Mineral] character, gains DMG Dealt +{16%}.\nFor each Conduit Energy consumed among all allies, grants Conduit Might +{1%} to all allies for 3 rounds, stacking up to 16 times.",
+        "descZh": "若记忆者灵感为【岩】，进入战斗时，造成伤害提升{16%}；\n己方全体每消耗1点交感能量，使己方全体术具威力提升{1%}，最多叠加16层，持续3回合",
+        "descEn": "When entering battle, if the carrier is a [Mineral] character, gains DMG Dealt +{16%}.\nFor each Energy consumed among all allies, grants Conduit Might +{1%} to all allies for 3 rounds, stackable up to 16 times.",
         "descVi": "Khi vào trận, nếu người trang bị là nhân vật [Mineral], nhận DMG Dealt +{16%}.\nVới mỗi điểm Conduit Energy mà phe ta tiêu hao, giúp toàn bộ phe ta nhận Conduit Might +{1%}, duy trì 3 round, cộng dồn tối đa 16 lần."
       }
     ]
@@ -9300,6 +9513,250 @@
       }
     ]
   },
+  "5:1454": {
+    "id": "1454",
+    "gameId": 1454,
+    "rarity": 5,
+    "name": "Where the Stairs Lead",
+    "nameCN": "拾级所至",
+    "nameVi": "Where the Stairs Lead",
+    "tags": ["Critical", "Support"],
+    "releasePatch": "",
+    "icon": "images/psychube_icon/5/1454.png",
+    "descZh": "阶梯交错的间隙，踟蹰、徘徊——\n一级、再一级。\n自条例的斜纵，自规训的灰白，\n向上，行过光影起伏，行至期许所至。",
+    "descEn": "In the gaps where the staircases cross, hesitating, lingering—\nOne step, then another.\nFrom the slant of regulations, from the gray-white of discipline,\nUpward, past the rise and fall of light and shadow, to where expectation leads.",
+    "descVi": "Trong khoảng trống nơi những bậc thang đan chéo, do dự, quanh quẩn—\nMột bậc, rồi một bậc nữa.\nTừ nét nghiêng của điều lệ, từ sắc xám trắng của kỷ luật,\nLên cao, qua những thăng trầm của ánh sáng và bóng tối, đến nơi kỳ vọng dẫn tới.",
+    "baseStats": {
+      "atk": 340,
+      "hp": 2200,
+      "def": 120,
+      "mdef": 120
+    },
+    "breakAttrs": [
+      {
+        "breakLevel": 0,
+        "attack": 20,
+        "hp": 0,
+        "def": 0,
+        "mdef": 0,
+        "cri": 0,
+        "recri": 0,
+        "criDmg": 0,
+        "criDef": 0,
+        "addDmg": 0,
+        "dropDmg": 0,
+        "heal": 0,
+        "revive": 0,
+        "clutch": 0,
+        "normalSkillRate": 0
+      },
+      {
+        "breakLevel": 1,
+        "attack": 40,
+        "hp": 0,
+        "def": 0,
+        "mdef": 0,
+        "cri": 0,
+        "recri": 0,
+        "criDmg": 0,
+        "criDef": 0,
+        "addDmg": 0,
+        "dropDmg": 0,
+        "heal": 0,
+        "revive": 0,
+        "clutch": 0,
+        "normalSkillRate": 0
+      },
+      {
+        "breakLevel": 2,
+        "attack": 60,
+        "hp": 0,
+        "def": 0,
+        "mdef": 0,
+        "cri": 0,
+        "recri": 0,
+        "criDmg": 0,
+        "criDef": 0,
+        "addDmg": 0,
+        "dropDmg": 0,
+        "heal": 0,
+        "revive": 0,
+        "clutch": 0,
+        "normalSkillRate": 0
+      },
+      {
+        "breakLevel": 3,
+        "attack": 80,
+        "hp": 0,
+        "def": 0,
+        "mdef": 0,
+        "cri": 0,
+        "recri": 0,
+        "criDmg": 0,
+        "criDef": 0,
+        "addDmg": 0,
+        "dropDmg": 0,
+        "heal": 0,
+        "revive": 0,
+        "clutch": 0,
+        "normalSkillRate": 0
+      }
+    ],
+    "amplifications": [
+      {
+        "level": 1,
+        "descZh": "记忆者攻击时，若处于【属性提升】或【状态增益】，暴击创伤提升{6%}；\n任意己方击穿目标灵感耐受度后，使己方全体造成伤害提升{12%}",
+        "descEn": "When the carrier attacks, if it has [Stats Up] or [Pos Status], Critical DMG +{6%};\nAfter any ally breaks the target's Afflatus Guard, all allies gain DMG Dealt +{12%}.",
+        "descVi": "Khi người trang bị tấn công, nếu đang có [Stats Up] hoặc [Pos Status], Critical DMG +{6%};\nSau khi bất kỳ đồng minh nào phá vỡ Afflatus Guard của mục tiêu, toàn bộ phe ta nhận Damage Dealt +{12%}."
+      },
+      {
+        "level": 2,
+        "descZh": "记忆者攻击时，若处于【属性提升】或【状态增益】，暴击创伤提升{7.5%}；\n任意己方击穿目标灵感耐受度后，使己方全体造成伤害提升{15%}",
+        "descEn": "When the carrier attacks, if it has [Stats Up] or [Pos Status], Critical DMG +{7.5%};\nAfter any ally breaks the target's Afflatus Guard, all allies gain DMG Dealt +{15%}.",
+        "descVi": "Khi người trang bị tấn công, nếu đang có [Stats Up] hoặc [Pos Status], Critical DMG +{7.5%};\nSau khi bất kỳ đồng minh nào phá vỡ Afflatus Guard của mục tiêu, toàn bộ phe ta nhận Damage Dealt +{15%}."
+      },
+      {
+        "level": 3,
+        "descZh": "记忆者攻击时，若处于【属性提升】或【状态增益】，暴击创伤提升{9%}；\n任意己方击穿目标灵感耐受度后，使己方全体造成伤害提升{18%}",
+        "descEn": "When the carrier attacks, if it has [Stats Up] or [Pos Status], Critical DMG +{9%};\nAfter any ally breaks the target's Afflatus Guard, all allies gain DMG Dealt +{18%}.",
+        "descVi": "Khi người trang bị tấn công, nếu đang có [Stats Up] hoặc [Pos Status], Critical DMG +{9%};\nSau khi bất kỳ đồng minh nào phá vỡ Afflatus Guard của mục tiêu, toàn bộ phe ta nhận Damage Dealt +{18%}."
+      },
+      {
+        "level": 4,
+        "descZh": "记忆者攻击时，若处于【属性提升】或【状态增益】，暴击创伤提升{10.5%}；\n任意己方击穿目标灵感耐受度后，使己方全体造成伤害提升{21%}",
+        "descEn": "When the carrier attacks, if it has [Stats Up] or [Pos Status], Critical DMG +{10.5%};\nAfter any ally breaks the target's Afflatus Guard, all allies gain DMG Dealt +{21%}.",
+        "descVi": "Khi người trang bị tấn công, nếu đang có [Stats Up] hoặc [Pos Status], Critical DMG +{10.5%};\nSau khi bất kỳ đồng minh nào phá vỡ Afflatus Guard của mục tiêu, toàn bộ phe ta nhận Damage Dealt +{21%}."
+      },
+      {
+        "level": 5,
+        "descZh": "记忆者攻击时，若处于【属性提升】或【状态增益】，暴击创伤提升{12%}；\n任意己方击穿目标灵感耐受度后，使己方全体造成伤害提升{24%}",
+        "descEn": "When the carrier attacks, if it has [Stats Up] or [Pos Status], Critical DMG +{12%};\nAfter any ally breaks the target's Afflatus Guard, all allies gain DMG Dealt +{24%}.",
+        "descVi": "Khi người trang bị tấn công, nếu đang có [Stats Up] hoặc [Pos Status], Critical DMG +{12%};\nSau khi bất kỳ đồng minh nào phá vỡ Afflatus Guard của mục tiêu, toàn bộ phe ta nhận Damage Dealt +{24%}."
+      }
+    ]
+  },
+  "5:1453": {
+    "id": "1453",
+    "gameId": 1453,
+    "rarity": 5,
+    "name": "Night Upon Night",
+    "nameCN": "夜以继夜",
+    "nameVi": "Night Upon Night",
+    "tags": ["ATK", "Critical"],
+    "releasePatch": "",
+    "icon": "images/psychube_icon/5/1453.png",
+    "descZh": "归于夜与风，归于雪。\n归于褪色的往日。\n诉说比名字冗长，比情绪简短。\n归于寂静。",
+    "descEn": "To the night and wind, to the snow.\nTo bygone days faded.\nTelling—longer than a name, shorter than a feeling.\nTo silence.",
+    "descVi": "Trả về cho đêm và gió, cho tuyết.\nTrả về cho những ngày xưa đã phai màu.\nLời kể—dài hơn một cái tên, ngắn hơn một nỗi niềm.\nTrả về cho sự tĩnh lặng.",
+    "baseStats": {
+      "atk": 260,
+      "hp": 2800,
+      "def": 140,
+      "mdef": 140
+    },
+    "breakAttrs": [
+      {
+        "breakLevel": 0,
+        "attack": 0,
+        "hp": 0,
+        "def": 0,
+        "mdef": 0,
+        "cri": 70,
+        "recri": 0,
+        "criDmg": 0,
+        "criDef": 0,
+        "addDmg": 0,
+        "dropDmg": 0,
+        "heal": 0,
+        "revive": 0,
+        "clutch": 0,
+        "normalSkillRate": 0
+      },
+      {
+        "breakLevel": 1,
+        "attack": 0,
+        "hp": 0,
+        "def": 0,
+        "mdef": 0,
+        "cri": 90,
+        "recri": 0,
+        "criDmg": 0,
+        "criDef": 0,
+        "addDmg": 0,
+        "dropDmg": 0,
+        "heal": 0,
+        "revive": 0,
+        "clutch": 0,
+        "normalSkillRate": 0
+      },
+      {
+        "breakLevel": 2,
+        "attack": 0,
+        "hp": 0,
+        "def": 0,
+        "mdef": 0,
+        "cri": 110,
+        "recri": 0,
+        "criDmg": 0,
+        "criDef": 0,
+        "addDmg": 0,
+        "dropDmg": 0,
+        "heal": 0,
+        "revive": 0,
+        "clutch": 0,
+        "normalSkillRate": 0
+      },
+      {
+        "breakLevel": 3,
+        "attack": 0,
+        "hp": 0,
+        "def": 0,
+        "mdef": 0,
+        "cri": 130,
+        "recri": 0,
+        "criDmg": 0,
+        "criDef": 0,
+        "addDmg": 0,
+        "dropDmg": 0,
+        "heal": 0,
+        "revive": 0,
+        "clutch": 0,
+        "normalSkillRate": 0
+      }
+    ],
+    "amplifications": [
+      {
+        "level": 1,
+        "descZh": "记忆者获得激情时，暴击创伤提升{1.4%}，最多叠加6层，持续4回合；\n记忆者获得【状态增益】【特殊】时，创伤加成提升{0.4%}，最多叠加12层，持续4回合",
+        "descEn": "When the carrier gains Moxie, Critical DMG +{1.4%}, stacking up to 6 times, lasting 4 rounds;\nWhen the carrier gains [Pos Status] or [Special] effects, DMG Bonus +{0.4%}, stacking up to 12 times, lasting 4 rounds.",
+        "descVi": "Khi người trang bị nhận Moxie, Critical DMG +{1.4%}, cộng dồn tối đa 6 lần, duy trì 4 round;\nKhi người trang bị nhận hiệu ứng [Pos Status] hoặc [Special], DMG Bonus +{0.4%}, cộng dồn tối đa 12 lần, duy trì 4 round."
+      },
+      {
+        "level": 2,
+        "descZh": "记忆者获得激情时，暴击创伤提升{1.8%}，最多叠加6层，持续4回合；\n记忆者获得【状态增益】【特殊】时，创伤加成提升{0.6%}，最多叠加12层，持续4回合",
+        "descEn": "When the carrier gains Moxie, Critical DMG +{1.8%}, stacking up to 6 times, lasting 4 rounds;\nWhen the carrier gains [Pos Status] or [Special] effects, DMG Bonus +{0.6%}, stacking up to 12 times, lasting 4 rounds.",
+        "descVi": "Khi người trang bị nhận Moxie, Critical DMG +{1.8%}, cộng dồn tối đa 6 lần, duy trì 4 round;\nKhi người trang bị nhận hiệu ứng [Pos Status] hoặc [Special], DMG Bonus +{0.6%}, cộng dồn tối đa 12 lần, duy trì 4 round."
+      },
+      {
+        "level": 3,
+        "descZh": "记忆者获得激情时，暴击创伤提升{2.2%}，最多叠加6层，持续4回合；\n记忆者获得【状态增益】【特殊】时，创伤加成提升{0.8%}，最多叠加12层，持续4回合",
+        "descEn": "When the carrier gains Moxie, Critical DMG +{2.2%}, stacking up to 6 times, lasting 4 rounds;\nWhen the carrier gains [Pos Status] or [Special] effects, DMG Bonus +{0.8%}, stacking up to 12 times, lasting 4 rounds.",
+        "descVi": "Khi người trang bị nhận Moxie, Critical DMG +{2.2%}, cộng dồn tối đa 6 lần, duy trì 4 round;\nKhi người trang bị nhận hiệu ứng [Pos Status] hoặc [Special], DMG Bonus +{0.8%}, cộng dồn tối đa 12 lần, duy trì 4 round."
+      },
+      {
+        "level": 4,
+        "descZh": "记忆者获得激情时，暴击创伤提升{2.6%}，最多叠加6层，持续4回合；\n记忆者获得【状态增益】【特殊】时，创伤加成提升{1%}，最多叠加12层，持续4回合",
+        "descEn": "When the carrier gains Moxie, Critical DMG +{2.6%}, stacking up to 6 times, lasting 4 rounds;\nWhen the carrier gains [Pos Status] or [Special] effects, DMG Bonus +{1%}, stacking up to 12 times, lasting 4 rounds.",
+        "descVi": "Khi người trang bị nhận Moxie, Critical DMG +{2.6%}, cộng dồn tối đa 6 lần, duy trì 4 round;\nKhi người trang bị nhận hiệu ứng [Pos Status] hoặc [Special], DMG Bonus +{1%}, cộng dồn tối đa 12 lần, duy trì 4 round."
+      },
+      {
+        "level": 5,
+        "descZh": "记忆者获得激情时，暴击创伤提升{3%}，最多叠加6层，持续4回合；\n记忆者获得【状态增益】【特殊】时，创伤加成提升{1.2%}，最多叠加12层，持续4回合",
+        "descEn": "When the carrier gains Moxie, Critical DMG +{3%}, stacking up to 6 times, lasting 4 rounds;\nWhen the carrier gains [Pos Status] or [Special] effects, DMG Bonus +{1.2%}, stacking up to 12 times, lasting 4 rounds.",
+        "descVi": "Khi người trang bị nhận Moxie, Critical DMG +{3%}, cộng dồn tối đa 6 lần, duy trì 4 round;\nKhi người trang bị nhận hiệu ứng [Pos Status] hoặc [Special], DMG Bonus +{1.2%}, cộng dồn tối đa 12 lần, duy trì 4 round."
+      }
+    ]
+  },
   "5:1452": {
     "id": "1452",
     "gameId": 1452,
@@ -9433,7 +9890,7 @@
     "releasePatch": "",
     "icon": "images/psychube_icon/5/1451.png",
     "descZh": "酸奶、砂糖，秘诀是一点小青柠。\n滋味跃上舌尖，比预想中更富惊喜。\n未来、过去，秘诀是一点缺憾。\n酸涩与甜蜜，皆为爱的配方。",
-    "descEn": "Yogurt, sugar, and the secret lies in a dash of lime.\nA burst of flavor dancing on the tongue, even more delightful than imagined.\nThe future, the past, the secret lies in a hint of flaw.\nBoth tartness and sweetness make up the recipe of love.",
+    "descEn": "Yogurt, sugar, and a touch of lime.\nA flavor that dances across the tongue, a greater delight than expected.\nThe future, the past, and a touch of imperfection.\nTartness and sweetness—both are ingredients in love.",
     "descVi": "Sữa chua, đường, và bí quyết nằm ở một chút chanh xanh.\nMột luồng hương vị nhảy múa trên đầu lưỡi, còn ngọt ngào hơn cả tưởng tượng.\nTương lai, quá khứ, bí quyết nằm ở một chút khiếm khuyết.\nVị chua lẫn vị ngọt cùng tạo nên công thức của tình yêu.",
     "baseStats": {
       "atk": 360,
@@ -9515,31 +9972,31 @@
       {
         "level": 1,
         "descZh": "记忆者攻击时，目标每有1层【光晕】，受到伤害提升{0.6%}；\n回合开始时，若【余辉】大于等于120，使己方全体暴击创伤提升{8%}，持续1回合",
-        "descEn": "When the carrier attacks, for each stack of [Halo] on the target, DMG Dealt +{0.6%}.\nAt the start of the round, if [Lingering Glow] is at 120 or higher, grants Critical DMG +{8%} to all allies for 1 round.",
+        "descEn": "When the carrier attacks, for each stack of [Halo] on the enemy, the enemy gets DMG Taken +{0.6%}.\nAt the start of the round, if there are at least 120 points of [Lingering Glow], grants Critical DMG +{8%} to all allies for 1 round.",
         "descVi": "Khi người trang bị tấn công, với mỗi cộng dồn [Halo] trên mục tiêu, DMG Dealt +{0.6%}.\nKhi bắt đầu round, nếu [Lingering Glow] đạt 120 hoặc cao hơn, giúp toàn bộ phe ta nhận Critical DMG +{8%}, duy trì 1 round."
       },
       {
         "level": 2,
         "descZh": "记忆者攻击时，目标每有1层【光晕】，受到伤害提升{0.8%}；\n回合开始时，若【余辉】大于等于120，使己方全体暴击创伤提升{8%}，持续1回合",
-        "descEn": "When the carrier attacks, for each stack of [Halo] on the target, DMG Dealt +{0.8%}.\nAt the start of the round, if [Lingering Glow] is at 120 or higher, grants Critical DMG +{8%} to all allies for 1 round.",
+        "descEn": "When the carrier attacks, for each stack of [Halo] on the enemy, the enemy gets DMG Taken +{0.8%}.\nAt the start of the round, if there are at least 120 points of [Lingering Glow], grants Critical DMG +{8%} to all allies for 1 round.",
         "descVi": "Khi người trang bị tấn công, với mỗi cộng dồn [Halo] trên mục tiêu, DMG Dealt +{0.8%}.\nKhi bắt đầu round, nếu [Lingering Glow] đạt 120 hoặc cao hơn, giúp toàn bộ phe ta nhận Critical DMG +{8%}, duy trì 1 round."
       },
       {
         "level": 3,
         "descZh": "记忆者攻击时，目标每有1层【光晕】，受到伤害提升{0.8%}；\n回合开始时，若【余辉】大于等于120，使己方全体暴击创伤提升{13%}，持续1回合",
-        "descEn": "When the carrier attacks, for each stack of [Halo] on the target, DMG Dealt +{0.8%}.\nAt the start of the round, if [Lingering Glow] is at 120 or higher, grants Critical DMG +{13%} to all allies for 1 round.",
+        "descEn": "When the carrier attacks, for each stack of [Halo] on the enemy, the enemy gets DMG Taken +{0.8%}.\nAt the start of the round, if there are at least 120 points of [Lingering Glow], grants Critical DMG +{13%} to all allies for 1 round.",
         "descVi": "Khi người trang bị tấn công, với mỗi cộng dồn [Halo] trên mục tiêu, DMG Dealt +{0.8%}.\nKhi bắt đầu round, nếu [Lingering Glow] đạt 120 hoặc cao hơn, giúp toàn bộ phe ta nhận Critical DMG +{13%}, duy trì 1 round."
       },
       {
         "level": 4,
         "descZh": "记忆者攻击时，目标每有1层【光晕】，受到伤害提升{1%}；\n回合开始时，若【余辉】大于等于120，使己方全体暴击创伤提升{13%}，持续1回合",
-        "descEn": "When the carrier attacks, for each stack of [Halo] on the target, DMG Dealt +{1%}.\nAt the start of the round, if [Lingering Glow] is at 120 or higher, grants Critical DMG +{13%} to all allies for 1 round.",
+        "descEn": "When the carrier attacks, for each stack of [Halo] on the enemy, the enemy gets DMG Taken +{1%}.\nAt the start of the round, if there are at least 120 points of [Lingering Glow], grants Critical DMG +{13%} to all allies for 1 round.",
         "descVi": "Khi người trang bị tấn công, với mỗi cộng dồn [Halo] trên mục tiêu, DMG Dealt +{1%}.\nKhi bắt đầu round, nếu [Lingering Glow] đạt 120 hoặc cao hơn, giúp toàn bộ phe ta nhận Critical DMG +{13%}, duy trì 1 round."
       },
       {
         "level": 5,
         "descZh": "记忆者攻击时，目标每有1层【光晕】，受到伤害提升{1%}；\n回合开始时，若【余辉】大于等于120，使己方全体暴击创伤提升{18%}，持续1回合",
-        "descEn": "When the carrier attacks, for each stack of [Halo] on the target, DMG Dealt +{1%}.\nAt the start of the round, if [Lingering Glow] is at 120 or higher, grants Critical DMG +{18%} to all allies for 1 round.",
+        "descEn": "When the carrier attacks, for each stack of [Halo] on the enemy, the enemy gets DMG Taken +{1%}.\nAt the start of the round, if there are at least 120 points of [Lingering Glow], grants Critical DMG +{18%} to all allies for 1 round.",
         "descVi": "Khi người trang bị tấn công, với mỗi cộng dồn [Halo] trên mục tiêu, DMG Dealt +{1%}.\nKhi bắt đầu round, nếu [Lingering Glow] đạt 120 hoặc cao hơn, giúp toàn bộ phe ta nhận Critical DMG +{18%}, duy trì 1 round."
       }
     ]
