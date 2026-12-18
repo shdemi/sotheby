@@ -13172,10 +13172,9 @@ function renderBuildsDetail() {
 
   // A character with no recorded build gets one clear message instead of
   // four empty cards.
-  if (!characterHasBuild(name)) {
-    host.innerHTML = guideEmptyState("builds.noBuild");
-    return;
-  }
+  // The skills panel does not depend on a build, so a character without one
+  // (a fresh CN-only arcanist) still shows hero + skills above the message.
+  const noBuild = !characterHasBuild(name);
 
   const chartHtml = (chart) => {
     if (chart.type === "matrix") {
@@ -13340,12 +13339,12 @@ function renderBuildsDetail() {
 
     ${renderCharacterSkillsSection(name)}
 
-    ${notesHtml}
+    ${noBuild ? guideEmptyState("builds.noBuild") : `${notesHtml}
 
     <div class="builds-grid${singleColumn ? " is-single" : ""}${stacked ? " is-stacked" : ""}">
       ${chartSection}
       ${sideSections ? `<div class="builds-column">${sideSections}</div>` : ""}
-    </div>
+    </div>`}
   `;
   setupCharacterSkillsListeners(host);
 
