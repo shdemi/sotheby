@@ -101,7 +101,7 @@ check("every owned file is loaded", FILES.every((f) => model.doc(f) !== null), F
 check("no file is dirty on load", model.changedFiles().length === 0, model.changedFiles().join(", "));
 check("output() is empty on load", Object.keys(model.output()).length === 0);
 check("characters were derived", model.characters.length > 100, String(model.characters.length));
-check("psychubes were derived", model.psychubes.length === 119, String(model.psychubes.length));
+check("psychubes were derived", model.psychubes.length === 123, String(model.psychubes.length));
 check("team presets were derived", model.teamNames.length > 0, String(model.teamNames.length));
 check("shapes were derived", model.shapeNames.length === 4, model.shapeNames.join(", "));
 
@@ -126,15 +126,15 @@ console.log("\n=== derived values match the shipped data ===");
   check("6 arcanistEng", six.arcanistEng === "Six", six.arcanistEng);
 
   const drake = model.character("Drake");
-  check("Drake is future sight", drake.futureSight === true, String(drake.futureSight));
+  check("Bozzetto is future sight", model.character("Bozzetto").futureSight === true, String(model.character("Bozzetto").futureSight));
   check("Drake has an ArcanistMap entry", drake.arcanistId !== "", drake.arcanistId);
   check("some character has no shape (the tests rely on one)", model.characters.some((n) => model.character(n).shape === ""));
 
   const twins = model.character("The Twins");
   check("The Twins is collab", twins.collab === true, String(twins.collab));
 
-  const thirtySeven = model.character("37");
-  check("37 euphoria T1 is future sight", thirtySeven.eu1FutureSightFlag === true, String(thirtySeven.eu1FutureSightFlag));
+  const thirtySeven = model.character("Rubuska");
+  check("Rubuska euphoria T1 is future sight", thirtySeven.eu1FutureSightFlag === true, String(thirtySeven.eu1FutureSightFlag));
 }
 
 /* ------------------------------------------------------------------ *
@@ -194,12 +194,12 @@ expectChanged("setAfflatus", (m) => m.setAfflatus("Drake", "Plant"), ["character
 expectChanged("setShape", (m) => m.setShape(pickShapeLess(freshModel()), "Z shape"), ["character_reso_shape.json"]);
 expectChanged("setExcluded", (m) => m.setExcluded("Drake", true), ["exclude_character.json"]);
 expectChanged("setCollab", (m) => m.setCollab("Drake", true), ["collab_character.json"]);
-expectChanged("setFutureSight", (m) => m.setFutureSight("Drake", false), ["future_sight.json"]);
+expectChanged("setFutureSight", (m) => m.setFutureSight("Bozzetto", false), ["future_sight.json"]);
 expectChanged("setCnName (new)", (m) => m.setCnName("Newcomer", "新人"), ["name_map.json"]);
 expectChanged("setCnName (change)", (m) => m.setCnName("Druvis III", "槲寄生改"), ["name_map.json"]);
 expectChanged("setTransfer", (m) => m.setTransfer("6", false), ["global_name_transfer.json"]);
-expectChanged("setFutureSkin", (m) => m.setFutureSkin("315503", false), ["future_sight.json"]);
-expectChanged("setPsychubeFutureSight", (m) => m.setPsychubeFutureSight("6", "1579", false), ["future_sight.json"]);
+expectChanged("setFutureSkin", (m) => m.setFutureSkin("316701", false), ["future_sight.json"]);
+expectChanged("setPsychubeFutureSight", (m) => m.setPsychubeFutureSight("6", "1583", false), ["future_sight.json"]);
 expectChanged("setPsychubeField tags", (m) => m.setPsychubeField("6", "1579", "tags", ["ATK"]), ["psychube_id.json"]);
 expectChanged("setTeamSlot character", (m) => m.setTeamSlot("Conduit", 0, 0, "character", "Sotheby"), ["teams.json"]);
 expectChanged("setTeamSlot essential", (m) => {
@@ -247,8 +247,8 @@ console.log("\n=== edit content ===");
 }
 {
   const m = freshModel();
-  m.setFutureSkin("315503", false);
-  check("future skin removed", !(m.value("future_sight.json").Skin || []).includes("315503"));
+  m.setFutureSkin("316701", false);
+  check("future skin removed", !(m.value("future_sight.json").Skin || []).includes("316701"));
   check("only future_sight.json changed", m.changedFiles().join(",") === "future_sight.json", m.changedFiles().join(","));
 }
 {
@@ -382,8 +382,8 @@ console.log("\n=== characters are newest first ===");
 {
   const m = freshModel();
   const first = m.character(m.characters[0]);
-  check("the first character has the highest ArcanistMap id", first.arcanistId === "3163", `${m.characters[0]} (${first.arcanistId})`);
-  check("and it is the newest one, Glyndŵr", m.characters[0] === "Glyndŵr", m.characters[0]);
+  check("the first character has the highest ArcanistMap id", first.arcanistId === "3167", `${m.characters[0]} (${first.arcanistId})`);
+  check("and it is the newest one, Bozzetto", m.characters[0] === "Bozzetto", m.characters[0]);
 
   // Ids must be non-increasing down the list.
   const ids = m.characters.map((n) => m.arcanistIdByCanonical.get(n)).filter((x) => x !== undefined);
@@ -404,8 +404,8 @@ console.log("\n=== psychubes list rarity 6 first ===");
   const lastSix = m.psychubes.map((p) => p.rarity).lastIndexOf("6");
   const firstFive = m.psychubes.map((p) => p.rarity).indexOf("5");
   check("every 6-star comes before every 5-star", lastSix < firstFive, `last6=${lastSix} first5=${firstFive}`);
-  check("all 119 psychubes are listed", m.psychubes.length === 119, String(m.psychubes.length));
-  check("the highest id is first", m.psychubes[0].id === "1581", m.psychubes[0].id);
+  check("all 123 psychubes are listed", m.psychubes.length === 123, String(m.psychubes.length));
+  check("the highest id is first", m.psychubes[0].id === "1583", m.psychubes[0].id);
   check("the file's own order was 5 then 6", Object.keys(m.value("psychube_id.json"))[0] === "5");
 }
 
@@ -599,21 +599,21 @@ console.log("\n=== addPsychube ===");
   const m = freshModel();
   const original = m.doc("psychube_id.json").toString();
 
-  check("the next id for rarity 6 is 1582", m.nextPsychubeId("6") === "1582", m.nextPsychubeId("6"));
+  check("the next id for rarity 6 is 1584", m.nextPsychubeId("6") === "1584", m.nextPsychubeId("6"));
   check("the next id for rarity 5 is 4105", m.nextPsychubeId("5") === "4105", m.nextPsychubeId("5"));
 
   const countBefore = m.psychubes.length;
-  m.addPsychube("6", "1582", { name: "Brand New Chube", nameCN: "全新心相", tags: ["ATK"], releasePatch: "4.1" });
+  m.addPsychube("6", "1584", { name: "Brand New Chube", nameCN: "全新心相", tags: ["ATK"], releasePatch: "4.1" });
 
   check("the psychube count grew", m.psychubes.length === countBefore + 1, `${countBefore} -> ${m.psychubes.length}`);
   const list = m.value("psychube_id.json")["6"];
-  check("it is first, because ids descend", list[0].id === "1582", list[0].id);
+  check("it is first, because ids descend", list[0].id === "1584", list[0].id);
   check("it has the fields given", list[0].name === "Brand New Chube" && list[0].release_patch === "4.1", JSON.stringify(list[0]));
   check("tags render inline", /"tags": \["ATK"\]/.test(m.doc("psychube_id.json").toString()));
   check("only psychube_id.json changed", m.changedFiles().join(",") === "psychube_id.json", m.changedFiles().join(","));
   check("it validates", validate(m).errors.length === 0, validate(m).errors.join("; "));
 
-  m.removePsychube("6", "1582");
+  m.removePsychube("6", "1584");
   check("removing it restores the file byte-for-byte", m.doc("psychube_id.json").toString() === original, "differs");
 
   // Ids are sparse now (game ids), so re-adding a removed one must slot back in
@@ -633,7 +633,7 @@ console.log("\n=== addPsychube ===");
     ["a duplicate id", () => m.addPsychube("6", "1578", { name: "Dupe" })],
     ["the reserved special id", () => m.addPsychube("6", "1000", { name: "Reserved" })],
     ["a non-numeric id", () => m.addPsychube("6", "abc", { name: "Bad" })],
-    ["an empty name", () => m.addPsychube("6", "1582", { name: "  " })],
+    ["an empty name", () => m.addPsychube("6", "1584", { name: "  " })],
     ["an unknown rarity", () => m.addPsychube("4", "1000", { name: "Bad" })],
   ]) {
     let threw = false;
@@ -649,13 +649,13 @@ console.log("\n=== addPsychube ===");
 console.log("\n=== a new psychube can be flagged Future Sight ===");
 {
   const m = freshModel();
-  m.addPsychube("6", "1582", { name: "CN Only Chube", futureSight: true });
-  check("the flag is in future_sight.json", m.value("future_sight.json").Psychube["6"].includes("1582"), JSON.stringify(m.value("future_sight.json").Psychube));
+  m.addPsychube("6", "1584", { name: "CN Only Chube", futureSight: true });
+  check("the flag is in future_sight.json", m.value("future_sight.json").Psychube["6"].includes("1584"), JSON.stringify(m.value("future_sight.json").Psychube));
   check("two files changed", m.changedFiles().sort().join(",") === "future_sight.json,psychube_id.json", m.changedFiles().join(","));
   check("it validates", validate(m).errors.length === 0, validate(m).errors.join("; "));
 
-  m.removePsychube("6", "1582");
-  check("removing it clears the flag too", !m.value("future_sight.json").Psychube["6"].includes("1582"));
+  m.removePsychube("6", "1584");
+  check("removing it clears the flag too", !m.value("future_sight.json").Psychube["6"].includes("1584"));
   check("both files are back to their originals", m.changedFiles().length === 0, m.changedFiles().join(","));
 }
 
